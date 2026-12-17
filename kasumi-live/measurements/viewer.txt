@@ -1,0 +1,1 @@
+PASS 12 native 4K stills, 2 pairs, labels, zoom, pan, shortcuts, desktop and phone

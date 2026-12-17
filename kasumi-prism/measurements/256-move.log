@@ -1,0 +1,2 @@
+grid 384x256x192, bottom 12x8x6, 120 Hz
+Apple M4 Max h=256 samples=41 median=16.9761 p95=17.2083 mean=16.9296 ms GPU per step

@@ -1,0 +1,10 @@
+build/replay-dual.bin: OK
+build/replay-lift.bin: OK
+build/replay-live.bin: OK
+build/replay-norm.bin: OK
+build/replay-vector.bin: OK
+measurements/replay-live.csv: OK
+measurements/replay-norm.csv: OK
+measurements/replay-lift.csv: OK
+measurements/replay-dual.csv: OK
+measurements/replay-vector.csv: OK

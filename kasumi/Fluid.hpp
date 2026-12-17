@@ -1,0 +1,120 @@
+#pragma once
+#import <Metal/Metal.h>
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <initializer_list>
+#include <stdexcept>
+#include <string>
+
+// A single queue owns the simulation. All texture changes are encoded into
+// caller-supplied command buffers. Use volume() after the last step encoded.
+class Fluid final {
+    using Tex=id<MTLTexture>;
+    using PSO=id<MTLComputePipelineState>;
+    struct Level { Tex a=nil, b=nil; };
+    struct Params { float time,dt,x,z,heat,puff; };
+    Level velocity_, smoke_;
+    Tex temp_;
+    std::array<Level,5> grid_;
+    int coarse_=0;
+    PSO clear_, predict_, confine_, div_, jacobi_, down_, up_, solve_, project_, transport_, correct_;
+
+    static void pass(id<MTLComputeCommandEncoder> e, PSO pipe, Tex domain, std::initializer_list<Tex> args) {
+        [e setComputePipelineState:pipe];
+        NSUInteger i=0;
+        for(Tex t:args) [e setTexture:t atIndex:i++];
+        [e dispatchThreads:MTLSizeMake(domain.width,domain.height,domain.depth)
+             threadsPerThreadgroup:MTLSizeMake(8,4,4)];
+    }
+
+public:
+    Fluid(id<MTLDevice> device,id<MTLLibrary> lib,int n) {
+        if(n!=64 && n!=96 && n!=128)throw std::invalid_argument("Fluid height must be 64, 96 or 128");
+        auto load=[&](NSString* name) -> PSO {
+            auto function=[lib newFunctionWithName:name];
+            if(!function)throw std::runtime_error(std::string("missing fluid kernel ")+name.UTF8String);
+            NSError* error=nil;
+            auto p=[device newComputePipelineStateWithFunction:function error:&error];
+            if(!p)throw std::runtime_error(error.localizedDescription.UTF8String);
+            return p;
+        };
+        clear_=load(@"flowClear"); predict_=load(@"flowPredict"); confine_=load(@"flowConfine");
+        div_=load(@"flowRHS"); jacobi_=load(@"flowRelax"); down_=load(@"flowRestrict");
+        up_=load(@"flowProlong"); solve_=load(@"flowCoarseBiCGSTAB"); project_=load(@"flowProject");
+        transport_=load(@"flowTransport"); correct_=load(@"flowCorrect");
+        if(solve_.threadExecutionWidth!=32 || solve_.maxTotalThreadsPerThreadgroup<512)
+            throw std::runtime_error("Fluid needs 512 threads per group with SIMD width 32");
+        auto volume3d=[&](int h, MTLPixelFormat fmt) -> Tex {
+            auto desc=[[MTLTextureDescriptor alloc] init];
+            desc.textureType=MTLTextureType3D;
+            desc.width=h*3/2; desc.height=h; desc.depth=h*3/4;
+            desc.pixelFormat=fmt;
+            desc.storageMode=MTLStorageModePrivate;
+            desc.usage=MTLTextureUsageShaderRead | MTLTextureUsageShaderWrite;
+            Tex t=[device newTextureWithDescriptor:desc];
+            if(!t)throw std::runtime_error("failed to allocate smoke fields");
+            return t;
+        };
+        for(auto layer:{&velocity_,&smoke_}){
+            layer->a=volume3d(n,MTLPixelFormatRGBA16Float);
+            layer->b=volume3d(n,MTLPixelFormatRGBA16Float);
+        }
+        temp_=volume3d(n,MTLPixelFormatRGBA16Float);
+        for(int h=n;;h/=2,++coarse_){
+            auto fmt=h<=12?MTLPixelFormatRG32Float:MTLPixelFormatRG16Float;
+            grid_[coarse_].a=volume3d(h,fmt);
+            grid_[coarse_].b=volume3d(h,fmt);
+            if(h<=12)break;
+        }
+    }
+    void reset(id<MTLCommandBuffer> cb) {
+        auto e=[cb computeCommandEncoder];
+        e.label=@"Smoke initial conditions";
+        pass(e,clear_,velocity_.a,{velocity_.a,smoke_.a});
+        [e endEncoding];
+    }
+    void step(id<MTLCommandBuffer> cb,float time,float dt,float x,float z,float heat,float puff) {
+        Params u{time,dt,x,z,std::clamp(heat,0.f,1.5f),std::clamp(puff,0.f,1.f)};
+        auto e=[cb computeCommandEncoder];
+        e.label=@"Buoyancy, pressure projection, smoke transport";
+        [e setBytes:&u length:sizeof(u) atIndex:0];
+        pass(e,predict_,velocity_.a,{velocity_.a,smoke_.a,velocity_.b,temp_});
+        pass(e,confine_,velocity_.a,{velocity_.b,temp_,velocity_.a});
+        // Two geometric V-cycles. Each freshly constructed level starts with
+        // a damped Jacobi iteration from zero. Restrict the remaining defect.
+        pass(e,div_,velocity_.a,{velocity_.a,grid_[0].a});
+        for(int cycle=0;cycle<2;++cycle){
+            for(int i=0;i<coarse_;++i){
+                auto& g=grid_[i];
+                auto& next=grid_[i+1];
+                if(cycle==0 || i>0)pass(e,jacobi_,g.b,{g.a,g.b});
+                pass(e,down_,next.a,{g.b,next.a});
+            }
+            auto& bottom=grid_[coarse_];
+            [e setComputePipelineState:solve_];
+            [e setTexture:bottom.a atIndex:0];
+            [e setTexture:bottom.b atIndex:1];
+            [e dispatchThreadgroups:MTLSizeMake(1,1,1) threadsPerThreadgroup:MTLSizeMake(512,1,1)];
+            for(int i=coarse_-1;i>=0;--i){
+                auto& g=grid_[i];
+                pass(e,up_,g.a,{g.b,grid_[i+1].b,g.a});
+                pass(e,jacobi_,g.b,{g.a,g.b});
+                pass(e,jacobi_,g.a,{g.b,g.a});
+                pass(e,jacobi_,g.b,{g.a,g.b});
+            }
+        }
+        pass(e,project_,velocity_.a,{velocity_.a,grid_[0].b,velocity_.b});
+        std::swap(velocity_.a,velocity_.b);
+        pass(e,transport_,smoke_.a,{velocity_.a,smoke_.a,temp_});
+        pass(e,correct_,smoke_.a,{velocity_.a,smoke_.a,temp_,smoke_.b});
+        std::swap(smoke_.a,smoke_.b);
+        [e endEncoding];
+    }
+    Tex volume()const {return smoke_.a;}
+#ifdef KASUMI_FLUID_TEST
+    Tex predicted()const {return velocity_.b;}
+    Tex projected()const {return velocity_.a;}
+    Tex coarsePressure()const {return grid_[coarse_].b;}
+#endif
+};

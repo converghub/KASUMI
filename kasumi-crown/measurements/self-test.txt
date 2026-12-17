@@ -1,0 +1,4 @@
+film/D 0.16 t 2.7700 peak_res 3.150348e-06 max_vol_drift 4.63943e-09 R 6.08004 H 4.94239 mm
+film/D 0.18 t 2.7700 peak_res 3.159003e-06 max_vol_drift 2.97763e-09 R 5.81348 H 5.00172 mm
+film/D 0.20 t 2.7700 peak_res 3.159542e-06 max_vol_drift 1.387e-09 R 5.03901 H 4.23690 mm
+PASS

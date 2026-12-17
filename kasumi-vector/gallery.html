@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:">
+<title>KASUMI Vector　4K 比較</title>
+<style>
+:root{
+  --paper:#e3edf5;--muted:#9babb9;--amber:#ffba82;--cyan:#a6dcf4;
+  --line:#273744;--slab:#101b24;--edge:50%;--radius:7px;
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;
+  background:#060c11;color:var(--paper)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 49% -25%,#102332,transparent 72%)}
+[hidden]{display:none!important}
+button{font:inherit;font-size:13px;letter-spacing:.024em;border:1px solid transparent;
+  color:var(--paper);background:none;border-radius:var(--radius);cursor:pointer;min-height:38px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;white-space:nowrap}
+button:hover{color:white;background:#ffffff10}
+button[aria-pressed=true]{color:var(--amber);background:#35271e;border-color:#6e4c36}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+main{width:min(calc(100% - 5.2vw),max(1000px, calc((100dvh - 204px) * 16 / 9)));margin:auto}
+header,.brand,.tools,.choices,.bar,.bar-inner,.reel,.badge,.status,.segments,.actions{display:flex;align-items:center}
+header,.bar,.status{justify-content:space-between}
+header{min-height:72px;gap:16px}
+.brand svg{width:33px;height:30px;color:var(--amber);margin-right:12px}
+h1{margin:0;font-weight:600;letter-spacing:.32em;font-size:16px;white-space:nowrap}
+h1 span{color:var(--amber);font-weight:500;font-size:11px;letter-spacing:.2em;margin-left:10px}
+.tools{gap:6px}
+.tools button,#center{border-color:var(--line);font-size:12px}
+.tools button[aria-pressed=true]{border-color:#7b5135}
+#full{padding:0;width:38px}
+.choices{gap:12px}
+.legend{color:var(--muted);font-size:12px;letter-spacing:.05em;white-space:nowrap}
+.segments{border:1px solid var(--line);border-radius:9px;padding:3px;background:#071017ba;gap:1px}
+.segments button{font:500 13px/1.2 system-ui,sans-serif;min-height:32px;color:#b2c1cb}
+.segments button[aria-pressed=true]{background:#213541;color:#e1f6ff;border-color:#375666}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#02070d;isolation:isolate;overflow:hidden;border-radius:9px}
+#view,#photo,#mask{position:absolute;inset:0;overflow:hidden}
+#view{touch-action:none;cursor:col-resize}
+#view.pixel{cursor:grab}
+#view.panning{cursor:grabbing}
+#view img{position:absolute;left:0;top:0;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#mask{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+#edge{position:absolute;left:var(--edge);top:0;bottom:0;width:1px;background:#ecf4faca;box-shadow:0 0 4px #001423;cursor:col-resize;touch-action:none}
+#edge::before{content:"";position:absolute;inset:0 -18px}
+#edge span{display:grid;place-items:center;position:absolute;top:50%;transform:translate(-50%,-50%);width:39px;height:39px;
+  border-radius:50%;border:1px solid #e8f0f2cf;color:white;background:#061421aa;box-shadow:0 2px 10px #0003}
+#edge span svg{width:23px;height:23px}
+#edge:hover span,#edge:focus-visible span{background:#122636;border-color:white}
+#edge.solo{opacity:0;pointer-events:none}
+#edge.solo:focus-visible{opacity:1}
+.badge{position:absolute;top:17px;left:18px;background:#08131cd9;gap:10px;pointer-events:none;
+  border:1px solid #ffffff24;border-radius:6px;padding:8px 12px;font-size:12px;font-weight:450;color:#cbdbe4}
+#badgeB{left:auto;right:18px}
+.badge strong{color:var(--cyan);font:600 12px/1 system-ui,sans-serif}
+#badgeB strong{color:var(--amber)}
+.blind .badge strong{color:var(--paper)!important}
+.badge b{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.03em;color:white}
+.badge .explain{border-left:1px solid #5e6d79;padding-left:10px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#071017;pointer-events:none;color:var(--muted);font-size:13px}
+#loading:not(.curtain){inset:auto auto 17px 50%;transform:translateX(-50%);padding:8px 14px;border-radius:17px;background:#08131cee;white-space:nowrap}
+.bar{padding:14px 0;gap:16px}
+.reel{gap:7px}
+.reel button{position:relative;gap:11px;padding:5px 12px 5px 5px;justify-content:flex-start;
+  border-color:var(--line);text-align:left;font-size:12px;font-weight:480;line-height:1.45}
+.thumb{position:relative;width:78px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#101a22}
+.thumb i{display:grid;position:absolute;inset:0;place-items:center;font:12px ui-monospace,monospace;letter-spacing:.18em;color:#b3c4d0}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.thumb canvas.loaded{opacity:1}
+.blind canvas{visibility:hidden}
+small{display:block;letter-spacing:.02em;color:var(--muted);font:11px/1.55 ui-monospace,monospace}
+.reel button[aria-pressed=true] small{color:#e7cbb6}
+.actions{gap:12px}
+.actions .segments button{padding:0 15px}
+.actions .segments button[aria-pressed=true]{background:#30261f;color:#ffd3af;border-color:#74543d}
+#center{gap:6px;height:40px}
+.status{gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:10px 0 14px}
+#info{color:#bed4e3;letter-spacing:.025em}
+#hint{margin:0}
+#hint kbd{font:12px/1.3 ui-monospace,monospace;color:#c4d6e0}
+.touchHint,.shortInfo{display:none}
+@media(min-width:1041px) and (max-height:770px){
+ header{min-height:59px}.bar{padding:8px 0}.status{padding:7px 0}
+ #stage{width:min(100%,max(560px,calc((100dvh - 169px) * 16 / 9)));margin:auto}
+}
+@media(max-width:1200px){
+ .legend{display:none}.reel button{gap:8px;padding-right:10px}.thumb{width:67px}
+ header{gap:10px}.segments button{padding:0 10px}
+}
+@media(max-width:1040px){
+ main{width:calc(100% - 32px)}
+ header{display:grid;grid-template-columns:1fr auto;gap:11px;padding:13px 0}
+ .choices{grid-row:2;grid-column:1/-1}.legend{display:block}
+ .choices .segments{flex:1}.choices button{flex:1}
+ .reel{flex:1}.reel button{flex:1;flex-direction:column;text-align:center;padding:4px;gap:4px}.thumb{width:100%;max-width:90px}
+ .bar{gap:10px}.actions{gap:6px;flex-wrap:wrap;justify-content:center}.actions .segments button{padding:0 10px}
+ .badge{gap:7px;top:10px;left:10px;padding:6px 9px}#badgeB{right:10px}
+ .badge .explain{display:none}
+ .shortInfo{display:inline}.wideInfo{display:none}
+}
+@media(max-width:760px){
+ .bar{flex-direction:column;gap:14px}.reel{width:100%}.status{justify-content:center;text-align:center}
+ .deskHint{display:none}.touchHint{display:inline}
+ .tools button,#center{font-size:12px;padding:0 9px}
+ .legend{display:none}.brand svg{width:25px;margin-right:7px}h1{font-size:14px;letter-spacing:.22em}h1 span{display:block;font-size:9px;margin-left:0}
+ .actions .segments button{padding:0 14px}
+}
+@media(max-width:540px){
+ main{width:calc(100% - 20px)}
+ header{gap:8px}.tools{gap:4px}.tools button{padding:0 8px}.tools svg{width:16px}.tools #zoom svg{display:none}
+ .choices .segments button{padding:0 3px;font-size:12px;min-height:34px}
+ .badge{top:6px;left:6px;gap:6px;padding:4px 7px;border-radius:4px}#badgeB{right:6px}.badge b,.badge strong{font-size:11px}
+ #edge span{width:33px;height:33px}
+ .reel{gap:5px}.reel button{font-size:11px}.actions .segments button{min-height:34px;padding:0 12px}
+ #stage{border-radius:5px}.status{font-size:11px}.thumb{max-width:none}
+ .tools #blind{min-width:97px}
+}
+@media(max-width:390px){
+ .tools #blind svg{display:none}.tools #blind{min-width:80px}.tools button{font-size:11px}
+ .tools #full{width:33px}.actions .segments button{padding:0 9px;font-size:12px}
+ .reel button{padding:3px}.badge{padding:4px 6px}
+}
+body.theater{overflow:hidden}
+.theater main{position:fixed;inset:0;z-index:2;width:100%;height:100%;background:black}
+.theater #stage{border-radius:0;width:100%;height:100%}
+.theater #view:not(.pixel){
+  width:min(100%,calc(100dvh * 16 / 9));height:min(100%,calc(100dvw * 9 / 16));margin:auto
+}
+.theater header,.theater .bar{position:absolute;z-index:3;left:0;right:0;padding:14px max(14px,env(safe-area-inset-right));background:linear-gradient(#02090df5,#02090da0);transition:opacity .16s}
+.theater header{top:0;padding-top:max(14px,env(safe-area-inset-top))}
+.theater .bar{bottom:0;background:linear-gradient(#02090da0,#02090df5);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.theater .status{display:none}.theater .badge{top:calc(var(--head) + 9px);transition:opacity .16s}
+.theater.dim header,.theater.dim .bar,.theater.dim .badge{opacity:0;pointer-events:none}
+.theater.dim #view{cursor:none}
+@media(max-height:540px) and (orientation:landscape){
+ .theater header{display:flex;min-height:0;justify-content:space-between}.theater .brand,.theater .thumb,.theater .legend,.theater .tools svg:not(#full svg){display:none}
+ .theater .choices button{font-size:12px;padding:0 7px}.theater .bar{flex-direction:row;justify-content:space-between}
+ .theater .reel{flex:0 1 auto}.theater .reel button{min-width:58px}.theater .actions{flex-wrap:nowrap}
+}
+@media(max-width:640px) and (max-height:430px) and (orientation:landscape){
+ .theater .bar,.theater header{gap:6px;padding-inline:8px}
+ .theater .reel button{min-width:55px}.theater #center,.theater .actions .segments button{padding-inline:8px}
+ .theater .actions,.theater .reel{gap:3px}.theater .reel button{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="viewer">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 36 30" aria-hidden="true"><path d="M2 23C12 28 23 11 34 15 M4 16C14 21 20 5 32 9 M8 9C16 12 20 1 28 3"/></svg>
+    <h1>KASUMI<span>VECTOR</span></h1>
+  </div>
+  <nav class="choices" aria-label="比較対象">
+    <span class="legend">比較対象</span>
+    <div class="segments">
+      <button id="prism" title="前作の最高設定" aria-pressed="true">Prism</button>
+      <button id="live" title="従来のリアルタイム版">Live</button>
+      <button id="control" title="Vector と同じ流体で光学設定のみ最高に変更">Control</button>
+      <button id="norm" title="残差の向きを使わない設定">Norm</button>
+    </div>
+  </nav>
+  <div class="tools">
+    <button id="blind" aria-pressed="false" title="左右を無作為に決め、名前を隠す（B）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q10 12 20 0M6 13l-2 3m8-1v4m6-6 2 3"/></svg><span>目隠し比較</span>
+    </button>
+    <button id="zoom" aria-pressed="false" title="画像と画面の画素を 1 対 1 で表示（Z）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5M7.5 10.5h6m-3-3v6"/></svg><span>原寸</span>
+    </button>
+    <button id="full" title="全画面（F）" aria-label="全画面" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </button>
+  </div>
+</header>
+<section id="stage" aria-label="4K画像の比較" aria-busy="true">
+  <div id="view">
+    <div id="photo"></div>
+    <div id="edge" tabindex="0" role="slider" aria-label="左の画像の表示割合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </div>
+  </div>
+  <div id="badgeA" class="badge"><strong>A</strong><b></b><span class="explain"></span></div>
+  <div id="badgeB" class="badge"><strong>B</strong><b></b><span class="explain"></span></div>
+  <div id="loading" class="curtain" role="status">4K 画像を読み込み中…</div>
+</section>
+<div class="bar">
+  <nav class="reel" id="reel" aria-label="場面"></nav>
+  <div class="actions">
+    <button id="center" hidden>中央へ</button>
+    <div class="segments" role="group" aria-label="表示方法">
+      <button id="onlyA">A だけ</button><button id="split" aria-pressed="true">分割</button><button id="onlyB">B だけ</button>
+    </div>
+  </div>
+</div>
+<footer class="status"><div id="info" aria-live="polite"><span class="wideInfo"></span><span class="shortInfo"></span></div><p id="hint"></p></footer>
+</main>
+<!--KASUMI_STILLS-->
+<script>
+'use strict';
+const labels = {
+  prism:['Prism','前作の最高設定'],
+  live:['Live','従来のリアルタイム版'],
+  control:['Control','同じ流体で最高光学設定'],
+  norm:['Norm','残差の向きを使わない'],
+  vector:['Vector','残差の向きを使用']
+};
+const frames = [24,399,735,1092];
+const scenes = ['全景','点火','渦の接写','帰還'];
+const byId = id => document.getElementById(id);
+const viewer=byId('viewer'), stage=byId('stage'), view=byId('view'), photo=byId('photo');
+const edge=byId('edge'), loading=byId('loading');
+const mark=(id,value)=>byId(id).setAttribute('aria-pressed',String(value));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const sources=['prism','live','control','norm'];
+let wanted={ref:'prism',index:1,blind:false,flip:false}, visible=null;
+let fraction=50, pixel=false, pan=[0,0], drag=null, generation=0;
+const cache=new Map();
+
+// Data is embedded only once. Construct local URLs on demand, not a giant
+// inline JavaScript object, and discard each encoded text node after use.
+function imageURL(key) {
+  if(!cache.has(key)){
+    const node=byId(key);
+    const encoded=atob(node.textContent);
+    const bytes=new Uint8Array(encoded.length);
+    for(let i=0;i<bytes.length;i++)bytes[i]=encoded.charCodeAt(i);
+    cache.set(key,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})));
+    node.remove();
+  }
+  return cache.get(key);
+}
+async function loadStill(key,alt){
+  const img=new Image();
+  img.alt=alt;
+  img.decoding='async';
+  img.src=imageURL(key);
+  await img.decode();
+  if(img.naturalWidth!==3840 || img.naturalHeight!==2160)throw Error('画像サイズが異なります');
+  return img;
+}
+function side(sideID,source){
+  const tag=byId('badge'+sideID);
+  const [name,desc]=labels[source];
+  tag.querySelector('b').textContent=visible.blind?'':name;
+  tag.querySelector('span').textContent=visible.blind?'':desc;
+  for(const part of tag.querySelectorAll('b,span'))part.hidden=visible.blind;
+}
+function slide(next){
+  fraction=clamp(next,0,100);
+  view.style.setProperty('--edge',fraction+'%');
+  edge.setAttribute('aria-valuenow',String(Math.round(fraction)));
+  edge.classList.toggle('solo',fraction===0||fraction===100);
+  mark('onlyA',fraction===100);mark('onlyB',fraction===0);mark('split',fraction>0&&fraction<100);
+  const left=byId('badgeA'),right=byId('badgeB');
+  left.hidden=fraction===0;right.hidden=fraction===100;
+  if(fraction>0 && fraction<100){
+    left.hidden=(fraction/100*view.clientWidth)<left.offsetWidth+25;
+    right.hidden=((100-fraction)/100*view.clientWidth)<right.offsetWidth+25;
+  }
+}
+function place(){
+  const rect=view.getBoundingClientRect();
+  const dpi=window.devicePixelRatio||1;
+  const size=[rect.width,rect.height], origin=[rect.left,rect.top], native=[3840/dpi,2160/dpi];
+  const offset=size.map((extent,i)=>{
+    const room=Math.max(0,(native[i]-extent)/2);
+    pan[i]=clamp(pan[i],-room,room);
+    return Math.round((origin[i]+(extent-native[i])/2+pan[i])*dpi)/dpi-origin[i];
+  });
+  for(const img of photo.querySelectorAll('img')){
+    img.style.width=pixel?native[0]+'px':'100%';
+    img.style.height=pixel?native[1]+'px':'100%';
+    img.style.transform=pixel?'translate('+offset[0]+'px,'+offset[1]+'px)':'none';
+  }
+}
+function layout(){
+  view.classList.toggle('pixel',pixel);
+  byId('zoom').querySelector('span').textContent=pixel?'全体':'原寸';
+  byId('center').hidden=!pixel;
+  mark('zoom',pixel);
+  byId('hint').innerHTML=pixel?'画像をドラッグして移動　｜　境界線をドラッグして比較':
+     '<span class="deskHint">境界線をドラッグ　　<kbd>←</kbd> A だけ　<kbd>↓</kbd> 分割　<kbd>→</kbd> B だけ</span>'+
+     '<span class="touchHint">境界線をドラッグして比較</span>';
+  viewer.style.setProperty('--head',document.querySelector('header').offsetHeight+'px');
+  slide(fraction);place();
+}
+function commit(next,pair,images){
+  // The old pair stays in place until BOTH replacements have decoded.
+  const mask=document.createElement('div');mask.id='mask';
+  images[0].id='imageA';images[1].id='imageB';mask.append(images[0]);
+  if(visible && (visible.index!==next.index || visible.blind!==next.blind)){
+    fraction=50;
+    if(visible.index!==next.index)pan=[0,0];
+  }
+  photo.replaceChildren(images[1],mask);
+  visible=next;
+  viewer.classList.toggle('blind',next.blind);
+  side('A',pair[0]);side('B',pair[1]);
+  mark('blind',next.blind);
+  byId('blind').querySelector('span').textContent=next.blind?'答えを見る':'目隠し比較';
+  byId('blind').title=next.blind?'左右の名前を表示（B）':'左右を無作為に決め、名前を隠す（B）';
+  for(const r of sources)mark(r,next.ref===r);
+  frames.forEach((_,i)=>mark('frame'+i,next.index===i));
+  const assignment=next.blind?'A と B の順序はランダム':pair.map(r=>labels[r][0]).join('　×　');
+  byId('info').querySelector('.wideInfo').textContent='3840 × 2160　／　'+assignment;
+  byId('info').querySelector('.shortInfo').textContent=next.blind?assignment:
+    pair.map((r,i)=>(i?'B　':'A　')+labels[r][1]).join('　／　');
+  loading.hidden=true;
+  stage.setAttribute('aria-busy','false');
+  layout();
+}
+async function choose(patch){
+  const token=++generation;
+  const next={...wanted,...patch};
+  if(next.blind)next.flip=!!(crypto.getRandomValues(new Uint8Array(1))[0]&1);
+  else if(!wanted.blind)next.flip=false; // Revealing keeps the tested order.
+  wanted=next;
+  const pair=next.flip?['vector',next.ref]:[next.ref,'vector'];
+  stage.setAttribute('aria-busy','true');
+  const curtain=!visible || next.blind || visible.blind;
+  loading.classList.toggle('curtain',curtain);
+  loading.hidden=false;
+  loading.textContent=next.blind?'比較の準備中…':'4K 画像を読み込み中…';
+  if(next.blind)viewer.classList.add('blind');
+  try{
+    const both=Promise.all(pair.map((r,i)=>loadStill(r+'-'+frames[next.index],i?'B の画像':'A の画像')));
+    // Cover rapid A/B shuffles briefly so that the swap itself is not a cue.
+    const pause=curtain&&next.blind?new Promise(done=>setTimeout(done,240)):Promise.resolve();
+    const [images]=await Promise.all([both,pause]);
+    if(token!==generation)return;
+    commit(next,pair,images);
+  }catch(error){
+    if(token!==generation)return;
+    stage.setAttribute('aria-busy','false');
+    loading.textContent='画像を表示できません。別の場面を選んでください。';
+    console.error(error);
+  }
+}
+async function thumbnails(){
+  for(const [i,frame] of frames.entries()){
+    const img=await loadStill('vector-'+frame,'');
+    const canvas=byId('frame'+i).querySelector('canvas');
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    canvas.classList.add('loaded');
+  }
+}
+frames.forEach((frame,i)=>{
+  const b=document.createElement('button');b.id='frame'+i;
+  const sec=(frame/60).toFixed(2).padStart(5,'0');
+  b.innerHTML='<span class="thumb" aria-hidden="true"><i>0'+(i+1)+'</i><canvas width="208" height="117"></canvas></span>'+
+    '<span>'+scenes[i]+'<small>'+sec+' s</small></span>';
+  b.addEventListener('click',()=>choose({index:i}));
+  byId('reel').append(b);
+});
+for(const name of sources)byId(name).onclick=()=>choose({ref:name});
+byId('blind').onclick=()=>choose({blind:!wanted.blind});
+byId('onlyA').onclick=()=>slide(100);byId('onlyB').onclick=()=>slide(0);byId('split').onclick=()=>slide(50);
+byId('center').onclick=()=>{pan=[0,0];place()};
+byId('zoom').onclick=()=>{pixel=!pixel;pan=[0,0];layout()};
+
+view.addEventListener('pointerdown',event=>{
+  if(drag || event.button!==0)return;
+  const rect=view.getBoundingClientRect();
+  const x=event.clientX-rect.left;
+  const line=fraction>0 && fraction<100 && Math.abs(x-rect.width*fraction/100)<=22;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,pan:pan.slice(),move:pixel&&!line};
+  view.setPointerCapture(event.pointerId);
+  if(drag.move)view.classList.add('panning');
+  else slide(100*x/rect.width);
+});
+view.addEventListener('pointermove',event=>{
+  if(!drag || event.pointerId!==drag.id)return;
+  if(drag.move){
+    pan=[drag.pan[0]+event.clientX-drag.x,drag.pan[1]+event.clientY-drag.y];place();
+  }else{
+    const rect=view.getBoundingClientRect();slide(100*(event.clientX-rect.left)/rect.width);
+  }
+});
+function stopDrag(event){
+  if(drag && event.pointerId===drag.id){drag=null;view.classList.remove('panning')}
+}
+for(const eventName of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(eventName,stopDrag);
+let hideTimer;
+function wake(){
+  clearTimeout(hideTimer);
+  document.body.classList.remove('dim');
+  if(document.body.classList.contains('theater')){
+    hideTimer=setTimeout(()=>{
+      if(!drag&&!viewer.querySelector(':focus-visible'))document.body.classList.add('dim');
+    },3000);
+  }
+}
+function theater(on){
+  document.body.classList.toggle('theater',on);
+  mark('full',on);
+  const title=on?'全画面を終了':'全画面';
+  byId('full').title=title+'（F）';
+  byId('full').setAttribute('aria-label',title);
+  byId('full').querySelector('path').setAttribute('d',on?'M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
+  wake();layout();
+}
+byId('full').onclick=async()=>{
+  if(document.fullscreenElement){await document.exitFullscreen();return}
+  if(document.body.classList.contains('theater')){theater(false);return}
+  try {await viewer.requestFullscreen()}
+  catch {theater(true)} // Fit the tab on systems without the Fullscreen API.
+};
+document.onfullscreenchange=()=>theater(!!document.fullscreenElement);
+for(const evt of ['pointermove','pointerdown','pointerup','focusin','keydown'])document.addEventListener(evt,wake);
+document.addEventListener('keydown',event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey)return;
+  const key=event.key.toLowerCase();
+  if(event.target===edge&&key==='arrowleft')slide(fraction-5);
+  else if(event.target===edge&&key==='arrowright')slide(fraction+5);
+  else if(key==='arrowleft')slide(100);
+  else if(key==='arrowright')slide(0);
+  else if(key==='arrowdown')slide(50);
+  else if(key==='home')slide(0);
+  else if(key==='end')slide(100);
+  else if(/^[1-4]$/.test(key))byId('frame'+(Number(key)-1)).click();
+  else if(key==='z')byId('zoom').click();
+  else if(key==='b')byId('blind').click();
+  else if(key==='f')byId('full').click();
+  else if(key==='escape'&&!document.fullscreenElement)theater(false);
+  else return;
+  event.preventDefault();
+});
+new ResizeObserver(layout).observe(view);
+window.addEventListener('resize',layout);
+choose({}).then(thumbnails);
+</script>
+</body>
+</html>

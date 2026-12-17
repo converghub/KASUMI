@@ -1,0 +1,7 @@
+make: `build/fluid.metallib' is up to date.
+Apple M4 Max, 2698 coarse solves per pass, batch 64
+live BiCGSTAB 52296 CG 0 corrections 0 misses 0 median GPU ms 178.513
+norm BiCGSTAB 83857 CG 20 corrections 0 misses 0 median GPU ms 376.295
+vector BiCGSTAB 62255 CG 2 corrections 0 misses 0 median GPU ms 248.695
+lift BiCGSTAB 53409 CG 0 corrections 2695 misses 0 median GPU ms 206.595
+dual BiCGSTAB 52296 CG 0 corrections 2698 misses 0 median GPU ms 196.901

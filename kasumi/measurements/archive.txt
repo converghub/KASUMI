@@ -1,0 +1,2 @@
+AppKit labels: Burst / Auto
+Apple M4 Max, 1550 amber / 11102 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.

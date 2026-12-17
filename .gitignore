@@ -1,0 +1,27 @@
+# Build products and local captures
+/output/
+build/
+*.app/
+*.air
+*.metallib
+*.o
+*.f32
+*.bin
+*.mp4
+*.mov
+*.wav
+*.zip
+*.dSYM/
+*.icns
+*.iconset/
+
+# Local environments
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+*.xcuserstate

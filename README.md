@@ -1,0 +1,67 @@
+# KASUMI · 霞
+
+[日本語の案内](README.ja.md) · [Smoke experiments](kasumi-vector/README.md) · [Water impact](kasumi-crown/README.md) · [Air film](kasumi-crown-air/README.md)
+
+Move a heater through a glass chamber and watch the hot plume roll into vortices. Then slow down a falling water drop, step through the impact and see what changes when the air under it can compress.
+
+KASUMI is a collection of interactive fluid simulations and rendering experiments for Apple silicon. The repository includes the C++20, Objective-C++ and Metal code, numerical experiments, measurement traces and the scripts used to check them.
+
+![KASUMI Prism renders blue smoke rising from an amber ring inside a glass chamber.](docs/prism.jpg)
+
+*Prism, the optical reference for the smoke experiments.*
+
+## Run the smoke demo
+
+Use a Mac with Apple silicon, macOS 14 or later and Xcode with the Metal toolchain. Check the compiler with `xcrun -sdk macosx -find metal`. Dual needs `uv` and Python 3.12. The first build may fetch Python packages and generates about 85 MB of lookup tables. The apps are signed locally.
+
+```sh
+git clone https://github.com/converghub/KASUMI.git
+cd KASUMI
+make dual
+open output/Kasumi-Dual.app
+```
+
+Press **D** for a 20-second camera tour. Drag the heater, press **B** for a puff, then press **Space** to pause. Right-drag to orbit the frozen plume. **Q** switches optical quality and **⌘S** saves an 8K still.
+
+**Why Dual?** Two pressure solves can have similar residual norms and still move the plume differently. Dual uses two precomputed directions to correct the part of the coarse pressure error that affects the rising flow above the heater. The [fixed right-hand-side comparison](kasumi-vector/replay.md) records the extra GPU cost alongside the accuracy measurements.
+
+## Step through a water impact
+
+![KASUMI Crown renders a translucent water rim with decorative spikes and droplets.](docs/crown.jpg)
+
+*Crown with rim and spray effects enabled. Press A to inspect the underlying axisymmetric surface.*
+
+The water demos also need FFmpeg on the command line and a GPU with Metal ray tracing support.
+
+```sh
+make crown-air
+open kasumi-crown-air/build/Kasumi-Crown-Air.app
+```
+
+Press **Space** to pause, **→** to step one frame and **G** to cycle between compressible air, constant density and no air load. **1**, **2** and **3** change the water film thickness. The reduced air-film model estimates the pressure before contact. The spikes and detached droplets are visual effects and do not feed back into the liquid solve. The model has yet to be validated against laboratory measurements.
+
+## Choose a build
+
+| Command | Experiment | App location |
+| --- | --- | --- |
+| `make chamber` | [Original smoke chamber](kasumi/README.md) | `output/Kasumi.app` |
+| `make prism` | [Reference optics and still capture](kasumi-prism/README.md) | `output/Kasumi-Prism.app` |
+| `make live` | [Real-time rendering and frame pacing](kasumi-live/README.md) | `output/Kasumi-Live.app` |
+| `make vector` | [One-direction pressure correction](kasumi-vector/pressure-audit.md) | `output/Kasumi-Vector.app` |
+| `make dual` | [Two-direction pressure correction](kasumi-vector/README.md) | `output/Kasumi-Dual.app` |
+| `make crown` | [Drop impact on a thin film](kasumi-crown/README.md) | `kasumi-crown/build/Kasumi-Crown.app` |
+| `make crown-air` | [Air cushioning and surface response](kasumi-crown-air/README.md) | `kasumi-crown-air/build/Kasumi-Crown-Air.app` |
+
+## Check the results
+
+```sh
+make verify-data               # Verify saved water data and generate the HTML viewer
+MTL_DEBUG_LAYER=1 make check   # Build and exercise all seven apps in a Mac desktop session
+make fluid-check               # Run the smoke solver and tracer tests
+```
+
+The data check uses Python 3 and Make and needs no GPU. Open `kasumi-crown-air/build/Kasumi-Crown-Air.html` in a browser to compare four saved air-film histories.
+
+The measurements in the project notes were recorded on an Apple M4 Max. A 4K video encoded at 60 fps does not establish uniform presentation on a display. See [display timing](kasumi-vector/presentation-method.md) and [image comparisons](kasumi-vector/quality-method.md) for the measurement conditions and missed frames.
+
+The individual project notes are in Japanese. They also describe local app bundles, movies, raw field dumps and generated tables. Those products are excluded from this source distribution. [Recording and replay](kasumi-vector/RUN.md) explains how to produce the inputs for the full Vector/Dual audit. Run recording scripts in a separate checkout because some overwrite saved measurements.

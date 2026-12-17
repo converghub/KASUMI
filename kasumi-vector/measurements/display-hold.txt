@@ -1,0 +1,12 @@
+Display BenQ MA320UG, mode 3840x2160, nominal 120.0000 Hz (0 = unknown), backing 3840x2160, requested 60 Hz
+Apple M4 Max, tour, solver=dual detail=-0.5 grid=128 tracer=160 quality=7 frames=1200, fixed simulation dt=1/60 s. Ctrl-C in terminal to abort.
+opening=0 sim=2.5 start=2156874.864150459 presented=0.000000000
+opening=1 sim=2.5 start=2156874.881048625 presented=0.000000000
+opening=2 sim=2.5 start=2156874.897541542 presented=2156874.933350125
+opening=3 sim=2.5 start=2156874.913836834 presented=2156874.950017001
+opening=4 sim=2.5 start=2156874.930479000 presented=2156874.966683751
+opening submissions=5 ack=1
+requested=1200 submitted=1200 presented=1200 skipped=0 missing=0 invalid=0 no_drawable=0 over_16.667ms=1067 over_25ms=0
+CPU draw including drawable wait (ms) n=1200 p50=0.0719 p95=0.0907 p99=0.1030 max=3.2563
+Presentation interval (ms) n=1199 p50=16.6668 p95=16.6671 p99=16.6674 max=24.9999
+Observed cadence 59.999458 fps across 1199 intervals (19.983513875 s)

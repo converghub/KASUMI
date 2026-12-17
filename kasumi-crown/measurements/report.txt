@@ -1,0 +1,15 @@
+Apple M4 Max | 3840 x 2160 | offscreen | wall budget 1000/60 ms
+initial trial  n=300 median=8.99698 p99=14.73658 max=21.43646 ms over=1 GPUmax=12.62817 ms
+init 1         n=  3 median=10.12908 p99=24.29142 max=24.29142 ms over=1 GPUmax=16.47013 ms
+active 1       n=300 median=9.10302 p99=14.71004 max=15.56704 ms over=0 GPUmax=8.60425 ms
+init 2         n=  3 median=5.55400 p99=19.53333 max=19.53333 ms over=1 GPUmax=13.22600 ms
+active 2       n=300 median=8.98243 p99=14.76937 max=15.09938 ms over=0 GPUmax=8.69525 ms
+init 3         n=  3 median=5.93600 p99=19.20571 max=19.20571 ms over=1 GPUmax=12.95437 ms
+active 3       n=300 median=9.02619 p99=14.65096 max=15.06367 ms over=0 GPUmax=8.61542 ms
+active pooled  n=900 median=9.03900 p99=14.69129 max=15.56704 ms over=0 GPUmax=8.69525 ms
+Three timing runs + both captures: identical simulation columns at CSV precision.
+max pressure relative residual 3.159e-06
+max discrete divergence 2.38977e-06
+last cumulative pre-correction error 0.05247351
+first/last time (ms) -0.4265753 2.2767123
+last rim radius / height (mm) 5.81349 5.001720000000001

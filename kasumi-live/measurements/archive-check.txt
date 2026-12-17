@@ -1,0 +1,4 @@
+AppKit labels: Burst / Auto
+4K macro / wide / macro and odd-size resize verified.
+Still: 7680 x 4320, 16 bits/channel, 144090179 bytes.
+Apple M4 Max, 1368 amber / 11132 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.

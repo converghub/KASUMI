@@ -1,0 +1,5 @@
+Apple M4 Max, solver norm, grid 128, tracer 160, 3840x2160, 2 frames at 60 fps, quality 5, film
+frame 0 sim 2.5s GPU 4.29588 ms
+frame 1 sim 22.4833s GPU 8.285 ms
+pressure solves 2698 outside thresholds 3
+Pressure gate miss

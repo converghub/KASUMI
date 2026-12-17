@@ -1,0 +1,24 @@
+Apple M4 Max, grid 128, 1920x1080, 1201 frames at 60 fps, quality 2, interactive
+frame 0 sim 2.5s GPU 2.17946 ms
+frame 60 sim 3.5s GPU 4.32363 ms
+frame 120 sim 4.5s GPU 4.57546 ms
+frame 180 sim 5.5s GPU 4.53054 ms
+frame 240 sim 6.5s GPU 4.85733 ms
+frame 300 sim 7.5s GPU 4.88192 ms
+frame 360 sim 8.5s GPU 5.15592 ms
+frame 420 sim 9.5s GPU 5.26071 ms
+frame 480 sim 10.5s GPU 5.336 ms
+frame 540 sim 11.5s GPU 5.47946 ms
+frame 600 sim 12.5s GPU 5.59313 ms
+frame 660 sim 13.5s GPU 5.88713 ms
+frame 720 sim 14.5s GPU 5.85004 ms
+frame 780 sim 15.5s GPU 5.76463 ms
+frame 840 sim 16.5s GPU 5.91704 ms
+frame 900 sim 17.5s GPU 5.90437 ms
+frame 960 sim 18.5s GPU 6.30508 ms
+frame 1020 sim 19.5s GPU 6.13387 ms
+frame 1080 sim 20.5s GPU 6.02358 ms
+frame 1140 sim 21.5s GPU 6.10112 ms
+frame 1200 sim 22.5s GPU 5.90633 ms
+GPU frames over 16.6667 ms: 0 / 1201
+seconds 6.78538, throughput 176.998 fps, GPU ms median 5.75962 p95 6.18429 max 6.5485

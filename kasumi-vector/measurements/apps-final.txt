@@ -1,0 +1,40 @@
+xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -fobjc-arc -mmacosx-version-min=14.0 App.mm build/Render.o -framework Cocoa -framework QuartzCore -framework Metal -framework MetalKit -framework ImageIO -framework UniformTypeIdentifiers -o build/Kasumi
+plutil -lint Info.plist
+Info.plist: OK
+mkdir -p "../output/Kasumi-Vector.app/Contents/MacOS" "../output/Kasumi-Vector.app/Contents/Resources"
+install -m 755 build/Kasumi "../output/Kasumi-Vector.app/Contents/MacOS/Kasumi"
+cp Info.plist "../output/Kasumi-Vector.app/Contents"
+cp build/optics.metallib build/fluid.metallib build/Kasumi.icns "../output/Kasumi-Vector.app/Contents/Resources/"
+cp -R ja.lproj en.lproj "../output/Kasumi-Vector.app/Contents/Resources/"
+codesign --force --sign - --timestamp=none "../output/Kasumi-Vector.app"
+../output/Kasumi-Vector.app: replacing existing signature
+codesign --verify --strict --deep --verbose=2 "../output/Kasumi-Vector.app"
+mkdir -p "../output/Kasumi-Dual.app/Contents/MacOS" "../output/Kasumi-Dual.app/Contents/Resources"
+install -m 755 build/Kasumi "../output/Kasumi-Dual.app/Contents/MacOS/Kasumi"
+sed 's/Kasumi Vector/Kasumi Dual/g; s/local.kasumi.vector/local.kasumi.dual/' Info.plist > "../output/Kasumi-Dual.app/Contents/Info.plist"
+../output/Kasumi-Vector.app: valid on disk
+../output/Kasumi-Vector.app: satisfies its Designated Requirement
+"../output/Kasumi-Vector.app/Contents/MacOS/Kasumi" --check
+plutil -lint "../output/Kasumi-Dual.app/Contents/Info.plist"
+../output/Kasumi-Dual.app/Contents/Info.plist: OK
+cp build/optics.metallib build/fluid.metallib build/coarse2.f32 build/fine.f32 build/fine2.f32 build/Kasumi.icns "../output/Kasumi-Dual.app/Contents/Resources/"
+cp -R ja.lproj en.lproj "../output/Kasumi-Dual.app/Contents/Resources/"
+codesign --force --sign - --timestamp=none "../output/Kasumi-Dual.app"
+../output/Kasumi-Dual.app: replacing existing signature
+2026-12-16 20:32:23.226 Kasumi[61991:274353889] Metal API Validation Enabled
+codesign --verify --strict --deep --verbose=2 "../output/Kasumi-Dual.app"
+../output/Kasumi-Dual.app: valid on disk
+../output/Kasumi-Dual.app: satisfies its Designated Requirement
+"../output/Kasumi-Dual.app/Contents/MacOS/Kasumi" --check
+2026-12-16 20:32:24.151 Kasumi[61998:274354015] Metal API Validation Enabled
+AppKit labels: 噴出 / 自動
+4K macro / wide / macro and odd-size resize verified.
+Still: 7680 x 4320, 16 bits/channel, 144155788 bytes.
+Apple M4 Max, 1328 amber / 11684 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.
+ditto -c -k --keepParent --norsrc "../output/Kasumi-Vector.app" "../output/Kasumi-Vector-macOS.zip"
+AppKit labels: 噴出 / 自動
+4K macro / wide / macro and odd-size resize verified.
+Still: 7680 x 4320, 16 bits/channel, 144147376 bytes.
+Dual correction verified for 300 pressure solves.
+Apple M4 Max, 1388 amber / 11667 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.
+ditto -c -k --keepParent --norsrc "../output/Kasumi-Dual.app" "../output/Kasumi-Dual-macOS.zip"

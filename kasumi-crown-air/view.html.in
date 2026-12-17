@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>KASUMI Crown Air　水滴が押し縮める空気</title>
+<style>
+:root{color-scheme:dark;--paper:#08121f;--panel:#0c1a2a;--line:#23364b;--ink:#f2f7fc;--faint:#a3b7ca;--cyan:#88deff;--gold:#ffb965;--mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 35% -20%,#122d43,transparent 57%),var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+h1,h2,p,figure{margin:0}
+button,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--cyan)}
+button{background:none;border:0;border-radius:8px;padding:0;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:hover:enabled{background-color:#17334a}
+button:active:enabled{background-color:#23455e}
+main{width:min(1250px,94%);margin:auto;padding:clamp(16px,3vh,35px) 0 22px}
+header,.head,.row,.bar,.pair,.brand{display:flex;align-items:center}
+header,.head,.row,.bar{justify-content:space-between}
+header{gap:12px;margin-bottom:20px}
+.brand{color:var(--cyan);font:600 12px/1.2 var(--mono);letter-spacing:.17em;gap:10px;margin-bottom:7px}
+.brand span{color:#d9ebf8;letter-spacing:.08em;border-left:1px solid #46627c;padding-left:12px}
+h1{font-size:clamp(23px,2.3vw,34px);line-height:1.28;font-weight:600;letter-spacing:.045em}
+.spec{display:flex;gap:clamp(13px,2.5vw,40px);color:var(--faint);font-size:12px}
+.spec strong{display:block;color:#dcedf9;font:500 clamp(14px,1.35vw,18px)/1.7 var(--mono)}
+small{font:12px/1.5 var(--mono);color:var(--faint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,30%);grid-template-areas:"figure aside" "player player";gap:14px}
+figure,aside,.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+figure{grid-area:figure;display:flex;flex-direction:column}
+.head{padding:13px 18px 9px;gap:8px;flex-wrap:wrap}
+h2{font-size:14px;font-weight:600;letter-spacing:.04em;line-height:1.5}
+.options{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px}
+.pair{padding:3px;background:#07131f;border-radius:9px}
+.pair button{padding:5px 12px}
+.pair button[aria-pressed="true"]{background:#25465e;color:#e6f6ff}
+label{display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+canvas{display:block;width:100%}
+#scene{position:absolute;inset:0;height:100%;touch-action:pan-y;cursor:crosshair}
+.chart{position:relative;flex:1;min-height:clamp(340px,46vh,505px)}
+.probe{padding:12px 18px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.probe div{font-size:11px;color:var(--faint);white-space:nowrap}
+.probe strong{display:block;color:#f4f8fc;font:500 clamp(14px,1.34vw,18px)/1.55 var(--mono);letter-spacing:-.02em}
+.probe div:first-child strong{color:var(--cyan)}
+aside{grid-area:aside;padding:19px;display:flex;flex-direction:column;gap:12px}
+.caps{font:11px/1.3 var(--mono);letter-spacing:.09em;color:var(--faint)}
+#chosen{display:flex;align-items:center;font-size:13px;gap:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}
+.stats div{color:var(--faint);font-size:13px}
+.stats #gapCompare{display:flex;justify-content:space-between;gap:3px;align-items:center;font-size:12px;grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:10px}
+.stats #deltaP{font:500 13px var(--mono);color:#e7f0fb}
+.stats strong{display:block;font:500 clamp(23px,2.45vw,35px)/1.4 var(--mono);color:#ecf9ff;letter-spacing:-.05em}
+.note{font-size:12px;color:#acbfd2;line-height:1.75}
+.switch{display:grid;gap:5px}
+.choice{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;text-align:right;padding:9px 9px;gap:5px;border:1px solid transparent;border-radius:10px;white-space:nowrap;font-size:13px}
+.choice span:first-child{display:flex;align-items:center;gap:7px}
+.choice span:not(:first-child){font:13px/1.45 var(--mono)}
+.choice.legend{padding:0 9px;color:var(--faint);font-size:11px}
+.choice.legend span{font-family:inherit;font-size:11px}
+.swatch{width:17px;display:inline-block;border-top:2px solid var(--swatch)}
+.s1{border-top-style:dashed}.s2{border-top-width:1px}.s3{border-top:3px dotted var(--swatch)}
+.choice[aria-pressed="true"]{background:#162b3d;border-color:var(--swatch)}
+.choice[aria-pressed="true"] span:first-child{color:var(--swatch)}
+.extra{display:flex;order:1;gap:5px;align-items:center;justify-content:space-between;background:#122638;margin:0 -1px;padding:8px 10px;border-radius:8px;font-size:12px;color:#c7d9e6}.extra b{font:12px var(--mono);color:#e2eeff;white-space:nowrap}.model{font-size:13px;line-height:1.7;min-height:3.4em;color:#d2e0ed}
+.sizing{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.player{grid-area:player;padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.transport{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.transport button{display:flex;align-items:center;justify-content:center;padding:0 7px;height:40px;gap:6px;font-size:13px}
+.transport button svg{height:17px;width:17px;fill:currentColor;stroke:currentColor}
+#play,#play:hover{background:#b5e9ff;color:#081a28;width:82px;font-weight:600}
+#play:hover{background:#dff6ff}
+#speed{min-width:43px;color:var(--cyan);border:1px solid #345069;font:13px var(--mono)}
+.bar{font-size:11px;color:var(--faint);margin-bottom:6px}
+#counter{font:12px var(--mono)}
+#time{font:500 clamp(23px,2.2vw,32px)/1.3 var(--mono);letter-spacing:-.05em;white-space:nowrap;min-width:5.8ch}
+.clock{text-align:right;font-size:12px;color:var(--faint)}
+.clock output{color:var(--ink)}
+.track{position:relative;min-width:0}
+#trace{height:45px}
+#scrub{position:absolute;bottom:-4px;left:0;height:54px;margin:0;width:100%;appearance:none;-webkit-appearance:none;background:transparent}
+#scrub::-webkit-slider-runnable-track{background:transparent;height:100%}
+#scrub::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:10px;margin-top:0;clip-path:polygon(0 0,100% 0,50% 100%);background:#f5fbff}
+#scrub::-moz-range-thumb{width:14px;height:48px;background:transparent;border:0}
+footer{font-size:12px;color:#a3b8cd;line-height:1.75;padding:14px 5px 0}
+kbd{font-family:inherit;color:#d7e8f8}
+@media(max-width:1000px){
+main{width:96%}.layout{gap:10px}aside{padding:16px}.head{padding:12px 12px 6px}.probe{padding:10px 12px;grid-template-columns:repeat(3,1fr)}.probe div{display:flex;flex-direction:column}.player{gap:13px;padding:13px}.pair button{padding:5px 9px}.transport{gap:2px}.choice{font-size:12px}.spec{gap:14px}
+}
+@media(max-width:790px){
+main{width:min(96%,680px)}header{flex-wrap:wrap;margin:0 7px 14px;gap:11px}.spec{gap:1em;flex-wrap:wrap}.spec strong{display:inline;margin-left:.4em;font-size:13px}
+.layout{display:grid;grid-template-columns:100%;grid-template-areas:"figure" "player" "aside"}
+aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,1.2fr);column-gap:20px;align-items:start}.stats{border:0;padding-bottom:4px}.switch{grid-column:2;grid-row:1/4}
+.model{grid-column:2}.sizing{grid-column:1;grid-row:3/5;margin-top:0}
+.chart{min-height:365px}.probe{grid-template-columns:repeat(6,1fr)}.player{grid-template-columns:auto auto;gap:9px}.track{grid-row:2;grid-column:1/-1}.clock{grid-column:2}.transport{align-self:center}.transport button{min-width:37px}.choice{padding:12px 7px}
+}
+@media(max-width:560px){
+h1{font-size:24px}.brand{font-size:11px}.spec{font-size:11px;gap:10px}.spec strong{font-size:12px}.spec small{font-size:10px}h2{font-size:13px}.options{font-size:11px;gap:6px}
+.head{padding:9px 9px 3px}.pair button{padding:6px 7px}
+.probe{grid-template-columns:repeat(3,1fr);gap:5px}.probe div{font-size:10px}.probe strong{font-size:15px}
+aside{display:flex;align-items:stretch;gap:13px}.model{min-height:0}.sizing{padding-top:10px}.choice{font-size:13px}
+#time{font-size:20px}.player{padding:10px}.clock{font-size:10px}.clock small{font-size:10px}#play{width:68px}.transport button{padding:0 4px;min-width:31px}.transport button svg{height:14px;width:14px}#speed{min-width:36px}
+.chart{min-height:340px}.desktop{display:none}.bar{font-size:10px}.stats strong{font-size:29px}
+}
+@media(max-width:355px){
+.extra,.extra b{font-size:11px}.extra{padding:7px 5px}
+#time{font-size:16px}.player{padding:8px}.spec{gap:5px}.transport{gap:0}.options{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="brand">
+<svg width="23" height="25" viewBox="0 0 23 25" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11.5 1C10 4 5 9 5 12a6.5 6.5 0 0 0 13 0C18 9 13 4 11.5 1Z"/><path d="M2 18q9.5 8 19 0M6 23q5.5 2 11 0" stroke-width="1.2"/></svg>
+KASUMI<span>CROWN AIR</span></div>
+<h1>水滴が押し縮める空気</h1>
+</div>
+<div class="spec">
+<div>水滴径<strong>3.00 <small>mm</small></strong></div>
+<div>落下速度<strong>3.65 <small>m/s</small></strong></div>
+<div>水膜厚<strong>0.54 <small>mm</small></strong></div>
+</div>
+</header>
+<div class="layout">
+<figure>
+<div class="head">
+<h2>着水直前の断面</h2>
+<div class="options">
+<label><input type="checkbox" id="fixed">縦軸固定</label>
+<div class="pair" role="group" aria-label="表示範囲">
+<button id="near" aria-pressed="true">中央拡大</button>
+<button id="wide" aria-pressed="false">全域</button>
+</div></div></div>
+<div class="chart"><canvas tabindex="0" id="scene" role="img" aria-label="水滴下端と水膜、同じ位置の過圧分布。タップか左右キーで調べる位置を選べます。"></canvas></div>
+<div class="probe" aria-label="選んだ半径での値">
+<div>半径 μm<strong id="radius"></strong></div>
+<div>隙間 μm<strong id="gap"></strong></div>
+<div>過圧 kPa<strong id="press"></strong></div>
+<div>密度比<strong id="rho"></strong></div>
+<div>温度 K<strong id="temperature"></strong></div>
+<div>径方向速度 m/s<strong id="velocity"></strong></div>
+</div>
+</figure>
+<aside>
+<div class="row"><h2 id="chosen"></h2><span class="caps">全計算領域</span></div>
+<div class="stats">
+<div>最小の隙間 <small>μm</small><strong id="minGap"></strong></div>
+<div>最大過圧 <small>kPa</small><strong id="maxPress"></strong></div>
+<div id="gapCompare"><span id="deltaRef"></span><span id="deltaP"></span></div>
+</div>
+<div class="switch" id="models" role="group" aria-label="断面に表示する条件">
+<div class="choice legend"><span>条件を選ぶ</span><span>隙間最小</span><span>過圧最大</span></div>
+<div class="extra"><label><input type="checkbox" id="ghost" checked><span id="ghostLabel"></span></label><b id="diff"></b></div>
+</div>
+<p id="modelText" class="model"></p>
+<div class="sizing note"><p id="scale"></p><p>過圧は大気圧との差、密度比は初期値に対する比です。断面をタップすると、最も近い計算点の値を読めます。</p></div>
+</aside>
+<section class="player" aria-label="再生操作">
+<div class="transport">
+<button id="previous" aria-label="1コマ戻る" title="1コマ戻る"><svg viewBox="0 0 20 20"><path d="M4 3v14" stroke-width="1.8"/><path d="m16 3-10 7 10 7Z"/></svg></button>
+<button id="play" aria-label="最初から再生"><svg viewBox="0 0 20 20"><path id="symbol" d="M4 3v14l12-7Z"/></svg><span id="playLabel">再生</span></button>
+<button id="next" aria-label="1コマ進む" title="1コマ進む"><svg viewBox="0 0 20 20"><path d="M16 3v14" stroke-width="1.8"/><path d="M4 3v14l10-7Z"/></svg></button>
+<button id="speed" title="表示速度を変更" aria-label="表示速度を変更">1×</button>
+</div>
+<div class="track">
+<div class="bar"><span>最大過圧の推移 <span class="desktop">· 4 条件の比較</span></span><span id="counter"></span></div>
+<canvas id="trace" aria-hidden="true"></canvas>
+<input type="range" aria-label="表示するコマ" id="scrub" min="0" max="100" value="100" step="1">
+</div>
+<div class="clock">公称接触を 0 とする時刻<br><output id="time"></output> <small>μs</small></div>
+</section>
+</div>
+<footer>
+<p>水滴と水膜の間の空気を軸対称の薄膜として計算しました。橙色が明るいほど過圧が高く、破線の水面は比較用です。時刻 0 は、変形せずに等速で落ちると仮定した接触時刻です。空気膜の破断や、その後の飛沫は対象外です。</p>
+<p class="desktop"><kbd>Space</kbd> で再生・停止　<kbd>←</kbd> <kbd>→</kbd> でコマ送り　断面を選んでから <kbd>←</kbd> <kbd>→</kbd> で測定位置を移動</p>
+</footer>
+<noscript>断面を表示するにはブラウザで JavaScript を有効にしてください。</noscript>
+</main>
+<script type="application/json" id="data">@@PROFILES@@</script>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+const {r,t,profiles:p}=JSON.parse($("data").textContent);
+const names=["気液連成","密度一定","変形固定","等温連成"];
+const descriptions=[
+  "圧縮された空気の圧力で水滴と水膜が変形し、隙間の変化が空気に戻ります。温度変化も計算します。",
+  "空気の密度を一定とし、質量と運動量の収支から圧力を求めます。上下の水面は変形し、温度は計算しません。",
+  "水滴と水膜の形を保ち、落下によって隙間を狭めます。気液連成との差に液面の変形が表れます。",
+  "気液連成と同様に上下の水面が変形します。空気の温度を初期値に固定し、温度変化の影響を調べます。"
+];
+const colors=["#ffbc72","#ff90ae","#bbb4ed","#74e0dc"], dash=[[],[7,4],[],[1.5,4]];
+const last=t.length-1, outer=r[r.length-1], near=Math.min(120,outer/2);
+let model=0, frame=last, probe=0, side=1, zoom=true, playing=false;
+let geom=null, speedIndex=0, start=0, first=0, raf=0;
+const rates=[1,.5,.25,2], outerPressure=p.map(model=>model.map(line=>Math.max(...line.map(row=>row[3]))));
+const compare=p.map(model=>model.map(line=>Math.min(...line.map(row=>row[0]))));
+const pMax=Math.max(.001,...outerPressure.flat()), pMin=Math.min(0,...outerPressure.flat());
+const mono='ui-monospace,"SF Mono",Consolas,monospace', japanese='-apple-system,"Hiragino Sans","Yu Gothic",sans-serif';
+const fmt=(v,d=3)=> (Math.abs(v)<.5*10**(-d)?0:v).toFixed(d).replace("-","−");
+const short=v=>fmt(v,Math.abs(v)>=100?1:Math.abs(v)>=10?2:3);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const set=(name,text)=>$(name).textContent=text;
+const cases=names.map((name,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.style.setProperty("--swatch",colors[i]);
+  b.innerHTML='<span><i class="swatch s'+i+'"></i>'+name+'</span><span></span><span></span>';
+  b.onclick=()=>{model=i; update()};
+  $("models").appendChild(b);
+  return b;
+});
+function setup(id){
+  const el=$(id), box=el.getBoundingClientRect(), w=box.width, h=box.height;
+  const dpr=Math.min(window.devicePixelRatio||1,3), ctx=el.getContext("2d");
+  if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){
+    el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);
+  }
+  ctx.setTransform(el.width/w,0,0,el.height/h,0,0);ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function line(ctx,x,y,a,b,color,width=1,dashes=[]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashes);
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();ctx.setLineDash([]);
+}
+function label(ctx,text,x,y,color="#a7bed2",align="center",size=11,font=mono){
+  ctx.fillStyle=color;ctx.font=size+"px "+font;ctx.textAlign=align;ctx.textBaseline="middle";
+  ctx.fillText(text,x,y);
+}
+function dot(ctx,x,y,r,color,outline="#0a1421"){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  ctx.lineWidth=1.2;ctx.strokeStyle=outline;ctx.stroke();
+}
+function getBounds(span,fixed){
+  let top=0,bottom=0,low=0,high=0;
+  for(const profiles of p)for(const line of fixed?profiles:[profiles[frame]]){
+    for(let i=0;i<line.length && (i===0||r[i-1]<span);i++){
+      const row=line[i];
+      top=Math.max(top,row[1]);bottom=Math.min(bottom,row[2]);
+      low=Math.min(low,row[3]);high=Math.max(high,row[3]);
+    }
+  }
+  const dh=Math.max(.1,top-bottom);
+  const dp=Math.max(.1,high-low);
+  return {top:top+.12*dh,bottom:bottom-.24*dh,
+    low:low<-1e-10?low-.08*dp:0,high:Math.max(.1,high+.08*dp)};
+}
+function ticks(min,max,target){
+  const goal=(max-min)/target, scale=10**Math.floor(Math.log10(goal));
+  const step=scale*[1,2,2.5,5,10].find(s=>s>=goal/scale);
+  const result=[];
+  for(let i=Math.ceil(min/step);i<=Math.floor(max/step);i++){
+    const value=+(i*step).toPrecision(8);
+    result.push([value,String(value).replace("-","−")]);
+  }
+  return result;
+}
+function draw(){
+  const {ctx:g,w,h}=setup("scene"), compact=w<540, size=compact?10:11;
+  const span=zoom?near:outer, fixed=$("fixed").checked;
+  const {top,bottom,high,low}=getBounds(span,fixed);
+  const L=compact?44:54, R=w-(compact?21:28), X=(L+R)/2, half=(R-L)/2;
+  const A=25, B=Math.round(h*.56), C=B+37, D=h-34;
+  const x=pos=>X+half*pos/span;
+  const y=v=>A+(top-v)*(B-A)/(top-bottom);
+  const py=v=>C+(high-v)*(D-C)/(high-low);
+  const data=p[model][frame], current=data[probe], px=x(side*r[probe]);
+  geom={X,half,span};
+  const magnification=(B-A)*span/((top-bottom)*half);
+  set("scale","断面は横に対して縦を "+fmt(magnification,1)+" 倍に拡大。高さ 0 は初期の水膜表面です。"+(fixed?"縦軸は全時刻で共通です。":"縦軸は時刻に合わせて変わります。"));
+  let count=0;
+  while(count<r.length&&r[count]<span)count++;
+  if(count<r.length)count++;
+  function curve(rows,column,toY){
+    const q=new Path2D();
+    for(let i=count-1;i>=0;i--)q.lineTo(x(-r[i]),toY(rows[i][column]));
+    for(let i=0;i<count;i++)q.lineTo(x(r[i]),toY(rows[i][column]));
+    return q;
+  }
+  function region(path,height){
+    const q=new Path2D(path);
+    q.lineTo(x(r[count-1]),height);q.lineTo(x(-r[count-1]),height);q.closePath();
+    return q;
+  }
+  function linear(y1,y2,stops){
+    const gradient=g.createLinearGradient(0,y1,0,y2);
+    for(const [position,color] of stops)gradient.addColorStop(position,color);
+    return gradient;
+  }
+  const hticks=ticks(bottom,top,5), pticks=ticks(low,high,3);
+  const upper=curve(data,1,y), lower=curve(data,2,y);
+  g.save();g.beginPath();g.rect(L,A,R-L,B-A);g.clip();
+  const heat=g.createLinearGradient(L,0,R,0);
+  for(let i=0;i<count;i++){
+    const strength=Math.log1p(Math.max(0,data[i][3]))/Math.log1p(pMax);
+    const color="rgba(255,157,68,"+(.042+.46*strength)+")";
+    const d=.5*Math.min(r[i]/span,1);
+    heat.addColorStop(.5-d,color);heat.addColorStop(.5+d,color);
+  }
+  g.fillStyle="#0b1728";g.fillRect(L,A,R-L,B-A);
+  g.fillStyle=heat;g.fillRect(L,A,R-L,B-A);
+  g.fillStyle=linear(A,y(data[0][1])+1,[[0,"#0d2c49"],[.48,"#165479"],[.9,"#167ca2"],[1,"#26a0c2"]]);
+  g.fill(region(upper,A-2));
+  g.fillStyle=linear(y(0),B,[[0,"#147898"],[.24,"#165571"],[1,"#0e2d4c"]]);
+  g.fill(region(lower,B+2));
+  const light=g.createRadialGradient(X-half*.4,A,1,X-half*.4,A,half*.6);
+  light.addColorStop(0,"rgba(131,222,255,.13)");light.addColorStop(1,"rgba(131,222,255,0)");
+  g.save();g.clip(region(upper,A-2));g.fillStyle=light;g.fillRect(L,A,R-L,B-A);g.restore();
+  for(const [v] of hticks)line(g,L,y(v),R,y(v),v===0?"#c5eafd66":"#b5d2ec24",1,v===0?[4,4]:[]);
+  for(let k=-2;k<=2;k++)line(g,x(k*span/2),A,x(k*span/2),B,k===0?"#aacfe866":"#a7c5de21",1,k===0?[3,4]:[]);
+  g.shadowBlur=6;g.shadowColor="#53dcff";g.strokeStyle="#a3efff";g.lineWidth=1.7;g.stroke(upper);
+  g.strokeStyle="#a7effc";g.stroke(lower);g.shadowBlur=0;
+  if($("ghost").checked){
+    const ref=model===0?2:0;
+    g.lineWidth=1.4;g.strokeStyle=colors[ref]+"ce";g.setLineDash([6,5]);
+    for(const col of [1,2])g.stroke(curve(p[ref][frame],col,y));
+    g.setLineDash([]);
+  }
+  label(g,"水滴",X-half*.38,A+16,"#d7f6ff","center",12,japanese);
+  label(g,"水膜",X+half*.51,B-13,"#dbf8ff","center",12,japanese);
+  const tagX=X-half*.78, tagIndex=clamp(Math.round(.78*span/outer*(r.length-1)),0,count-1);
+  const tagY=y((data[tagIndex][1]+data[tagIndex][2])*.5);
+  label(g,"空気膜",tagX,tagY,"#ffdaab","center",compact?10:12,japanese);
+  line(g,px,A,px,B,"#e9f6ffbb",1,[2,3]);
+  dot(g,px,y(current[1]),3.5,"#ebffff");dot(g,px,y(current[2]),3.5,"#ebffff");
+  g.restore();
+  label(g,"高さ  μm",L,11,"#acc0d5","left",size,japanese);
+  label(g,names[model],X,11,colors[model],"center",size,japanese);
+  label(g,"縦 ×"+fmt(magnification,1),R,11,"#d3e2ee","right",size,japanese);
+  for(const [v,s] of hticks)label(g,s,L-7,y(v),"#9eb6cd","right",size);
+  label(g,"過圧  kPa",L,B+20,"#acc0d5","left",size,japanese);
+  label(g,"横位置  μm",R,B+20,"#acc0d5","right",size,japanese);
+  const legends=compact?["連成","定密度","固定","等温"]:names;
+  const spacing=Math.min(compact?49:92,(R-L-108)/4);
+  if(spacing>=32){
+    for(let k=0;k<legends.length;k++){
+      const tag=X+(k-1.5)*spacing-(compact?4:0);
+      if(spacing>48)line(g,tag-(compact?21:34),B+20,tag-(compact?10:18),B+20,colors[k],k===2?1:2,dash[k]);
+      label(g,legends[k],tag+(spacing<=48?0:compact?7:9),B+20,colors[k],"center",size,japanese);
+    }
+  }
+  for(const [v,s] of pticks){
+    line(g,L,py(v),R,py(v),v===0?"#55738c":"#233a50",1);
+    label(g,s,L-7,py(v),"#a9bed2","right",size);
+  }
+  for(let k=-2;k<=2;k++){
+    const v=k*span/2;
+    line(g,x(v),C,x(v),D,"#274055",1,k===0?[3,4]:[]);
+    label(g,String(+v.toFixed(2)).replace("-","−"),x(v),D+17,"#adc3d6","center",size);
+  }
+  g.save();g.beginPath();g.rect(L,C-1,R-L,D-C+3);g.clip();
+  const index=[0,1,2,3].filter(i=>i!==model);index.push(model);
+  for(const i of index){
+    const q=curve(p[i][frame],3,py);
+    if(i===model){
+      g.fillStyle=linear(C,D,[[0,colors[i]+"42"],[1,colors[i]+"08"]]);
+      g.fill(region(q,py(0)));
+    }
+    g.strokeStyle=colors[i];g.lineWidth=i===model?2.4:(i===2?1.15:1.7);
+    g.setLineDash(dash[i]);g.lineJoin="round";g.stroke(q);g.setLineDash([]);
+  }
+  line(g,px,C,px,D,"#fbfeff99",1,[2,3]);
+  g.restore();
+  dot(g,px,py(current[3]),4,colors[model],"#fff");
+  set("radius",fmt(r[probe],2));set("gap",short(current[0]));
+  set("press",short(current[3]));set("rho",fmt(current[4],4));
+  set("temperature",current[5]===null?"—":fmt(current[5],2));set("velocity",fmt(current[6],2));
+  $("scene").setAttribute("aria-label",names[model]+"の断面。半径 "+fmt(r[probe],2)+" μm の隙間は "+short(current[0])+" μm、過圧は "+short(current[3])+" kPa。左右キーで位置を変更。");
+}
+function timeline(){
+  const {ctx:g,w,h}=setup("trace");
+  const x=i=>7+i*(w-14)/last, y=v=>h-3-(h-12)*(v-pMin)/(pMax-pMin);
+  line(g,7,y(0),w-7,y(0),"#456078");
+  for(let j=0;j<=10;j++)line(g,x(j*last/10),9,x(j*last/10),h-3,"#20384e");
+  const order=[0,1,2,3].filter(i=>i!==model);order.push(model);
+  for(const i of order){
+    g.lineWidth=i===model?2:1.4;g.setLineDash(dash[i]);g.strokeStyle=colors[i];
+    g.beginPath();
+    outerPressure[i].forEach((v,k)=>g.lineTo(x(k),y(v)));
+    g.stroke();g.setLineDash([]);
+  }
+  g.fillStyle="#06111f66";g.fillRect(x(frame),8,w-x(frame),h);
+  line(g,x(frame),4,x(frame),h,"#fff");
+  dot(g,x(frame),y(outerPressure[model][frame]),3.5,colors[model]);
+}
+function update(){
+  draw();timeline();
+  set("time",fmt(t[frame]));set("counter",frame+" / "+last);
+  $("scrub").value=frame;
+  $("scrub").setAttribute("aria-valuetext",frame+" コマ、時刻 "+fmt(t[frame])+" マイクロ秒");
+  $("previous").disabled=frame===0;$("next").disabled=frame===last;
+  const selected=cases[model].firstElementChild.cloneNode(true);
+  $("chosen").style.setProperty("--swatch",colors[model]);$("chosen").replaceChildren(...selected.childNodes);
+  const ref=model===0?2:0;
+  set("ghostLabel",names[ref]+"の断面を重ねる");
+  const diff=compare[model][frame]-compare[ref][frame];
+  set("diff","隙間差 "+(diff>=.0005?"+":"")+fmt(diff)+" μm");
+  $("diff").title="最小の隙間の差（"+names[model]+" − "+names[ref]+"）";
+  const refP=model===0?1:0;
+  const dp=outerPressure[model][frame]-outerPressure[refP][frame];
+  set("deltaRef","最大過圧の差（対"+names[refP]+"）");
+  set("deltaP",(dp>=.0005?"+":"")+short(dp)+" kPa");
+  set("modelText",descriptions[model]);
+  set("minGap",short(compare[model][frame]));
+  set("maxPress",short(outerPressure[model][frame]));
+  $("maxPress").style.color=colors[model];
+  cases.forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(i===model));
+    b.children[1].textContent=short(compare[i][frame]);
+    b.children[2].textContent=short(outerPressure[i][frame]);
+    b.setAttribute("aria-label",names[i]+"、最小隙間 "+short(compare[i][frame])+" μm、最大過圧 "+short(outerPressure[i][frame])+" kPa");
+  });
+}
+function setPlay(enabled){
+  playing=enabled;cancelAnimationFrame(raf);
+  $("symbol").setAttribute("d",enabled?"M4 3h4v14H4ZM12 3h4v14h-4Z":"M4 3v14l12-7Z");
+  set("playLabel",enabled?"停止":"再生");
+  $("play").setAttribute("aria-label",enabled?"一時停止":"再生");
+  if(!playing)return;
+  if(frame===last){frame=0;update()}
+  start=performance.now();first=frame;
+  const step=now=>{
+    if(!playing)return;
+    const f=clamp(first+Math.floor((now-start)*rates[speedIndex]/65),first,last);
+    if(f!==frame){frame=f;update()}
+    if(frame===last)setPlay(false);else raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+function seek(newFrame){
+  setPlay(false);frame=clamp(newFrame,0,last);update();
+}
+function zoomTo(center){
+  zoom=center;
+  $("near").setAttribute("aria-pressed",String(zoom));
+  $("wide").setAttribute("aria-pressed",String(!zoom));
+  if(zoom&&r[probe]>near)probe=0;
+  draw();
+}
+function select(x){
+  const dx=x-geom.X, radius=geom.span*Math.abs(dx)/geom.half;
+  probe=0;side=dx<0?-1:1;
+  for(let i=1;i<r.length&&r[i]<=geom.span;i++)
+    if(Math.abs(radius-r[i])<Math.abs(radius-r[probe]))probe=i;
+  draw();
+}
+$("scene").addEventListener("pointermove",e=>{
+  if(e.pointerType==="mouse"||e.buttons)select(e.clientX-$("scene").getBoundingClientRect().left);
+});
+$("scene").addEventListener("pointerdown",e=>select(e.clientX-$("scene").getBoundingClientRect().left));
+$("fixed").onchange=draw;$("ghost").onchange=draw;
+$("near").onclick=()=>zoomTo(true);$("wide").onclick=()=>zoomTo(false);
+$("play").onclick=()=>setPlay(!playing);
+$("next").onclick=()=>seek(frame+1);$("previous").onclick=()=>seek(frame-1);
+$("scrub").oninput=e=>seek(+e.target.value);
+$("speed").onclick=()=>{
+  speedIndex=(speedIndex+1)%rates.length;
+  set("speed",rates[speedIndex]+"×");
+  if(playing)setPlay(true);
+};
+window.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==="Space"&&!e.target.matches("button,input")){
+    e.preventDefault();if(!e.repeat)setPlay(!playing);return;
+  }
+  if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||e.target===$("scrub"))return;
+  const dir=e.key==="ArrowRight"?1:-1;
+  e.preventDefault();
+  if(e.target===$("scene")){
+    if(probe===0&&side!==dir)side=dir;
+    else if(probe+side*dir<r.length&&r[probe+side*dir]<=geom.span)probe+=side*dir;
+    draw();
+  }else seek(frame+dir);
+});
+window.addEventListener("resize",()=>{draw();timeline()});
+if("ResizeObserver" in window){
+  const observer=new ResizeObserver(()=>{draw();timeline()});
+  observer.observe($("scene"));observer.observe($("trace"));
+}
+update();
+})();
+</script>
+</body>
+</html>

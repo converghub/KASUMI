@@ -1,0 +1,31 @@
+coupled         t=-0.273973 us  p=44.138466 kPa gauge  h=2.263984 um
+constant_rho    t=-0.273973 us  p=58.091307 kPa gauge  h=2.411911 um
+rigid           t=-0.273973 us  p=133.737416 kPa gauge  h=1.002083 um
+isothermal      t=-0.273973 us  p=44.790958 kPa gauge  h=2.258830 um
+Paired 3 x 3 pressure difference: 21.8866 to 25.7274 percent lower
+Standard max mass balance 9.927e-16, per-step internal energy 3.756e-17
+plain    2000  C=0.1903  max_it= 7  total=10241  p=44.138466 kPa  median 42.7882 ms
+acoustic 2000  C=0.1903  max_it= 3  total=5752  p=44.138466 kPa  median 35.3541 ms
+plain    1000  C=0.3807  max_it=20  total=13595  p=44.162931 kPa  median 44.7922 ms
+acoustic 1000  C=0.3807  max_it= 4  total=3306  p=44.162931 kPa  median 20.0895 ms
+plain     800  implicit face pressure failed after 0 steps
+acoustic  800  C=0.4758  max_it= 5  total=2858  p=44.175918 kPa  median 17.0612 ms
+plain     500  singular film increment after 0 steps
+acoustic  500  C=0.7613  max_it= 6  total=2202  p=44.217139 kPa  median 12.4924 ms
+plain     400  singular film increment after 0 steps
+acoustic  400  C=0.9517  max_it= 7  total=1940  p=44.246037 kPa  median 10.2019 ms
+plain     200  singular film increment after 0 steps
+acoustic  200  C=1.9033  max_it=10  total=1369  p=44.399159 kPa  median 6.5816 ms
+air minus no_load  final dR=-1.96981 um  dH=-2.12002 um
+air minus constant_rho  final dR=0.04721 um  dH=0.05531 um
+split_air minus split_no_load  final dR=-5.14269 um  dH=0.00620 um
+no_load minus original  final dR=-85.11162 um  dH=-123.33918 um
+startup 1    n=  3 median=8.49425 p99=21.44271 max=21.44271 ms over_60fps_budget=1 max_GPU=14.91408
+active 1     n=300 median=8.93769 p99=14.39717 max=14.96775 ms over_60fps_budget=0 max_GPU=8.30067
+startup 2    n=  3 median=5.61813 p99=19.78933 max=19.78933 ms over_60fps_budget=1 max_GPU=13.16379
+active 2     n=300 median=8.87059 p99=14.34667 max=14.64750 ms over_60fps_budget=0 max_GPU=8.25271
+startup 3    n=  3 median=5.84396 p99=21.11096 max=21.11096 ms over_60fps_budget=1 max_GPU=14.31662
+active 3     n=300 median=9.41906 p99=14.59117 max=15.42008 ms over_60fps_budget=0 max_GPU=9.84846
+active total n=900 median=9.14379 p99=14.49383 max=15.42008 ms over_60fps_budget=0 max_GPU=9.84846
+Capture and three timing runs agree on every non-timing CSV column.
+Data and regression checks passed. Timing overruns and benchmark failures are reported separately.

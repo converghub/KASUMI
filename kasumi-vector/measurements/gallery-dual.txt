@@ -1,0 +1,2 @@
+PASS desktop, 20 native 4K stills, keyboard, rapid switching, blind reveal, slider, zoom, pan, fit, fullscreen (native), responsive layout
+PASS phone touch, DPR 3, blind reveal, slider, zoom, pan, fit, fullscreen (native), responsive layout

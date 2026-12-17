@@ -1,0 +1,21 @@
+xcrun swift Icon.swift
+iconutil -c icns -o build/Kasumi.icns build/Kasumi.iconset
+plutil -lint Info.plist
+Info.plist: OK
+mkdir -p "../output/Kasumi-Live.app/Contents/MacOS" "../output/Kasumi-Live.app/Contents/Resources"
+install -m 755 build/Kasumi "../output/Kasumi-Live.app/Contents/MacOS/Kasumi"
+cp Info.plist "../output/Kasumi-Live.app/Contents"
+cp build/optics.metallib build/fluid.metallib build/Kasumi.icns "../output/Kasumi-Live.app/Contents/Resources/"
+cp -R ja.lproj en.lproj "../output/Kasumi-Live.app/Contents/Resources/"
+codesign --force --sign - --timestamp=none "../output/Kasumi-Live.app"
+../output/Kasumi-Live.app: replacing existing signature
+codesign --verify --strict --deep --verbose=2 "../output/Kasumi-Live.app"
+../output/Kasumi-Live.app: valid on disk
+../output/Kasumi-Live.app: satisfies its Designated Requirement
+"../output/Kasumi-Live.app/Contents/MacOS/Kasumi" --check
+2026-12-16 19:19:10.882 Kasumi[66135:273677859] Metal API Validation Enabled
+AppKit labels: 噴出 / 自動
+4K macro / wide / macro and odd-size resize verified.
+Still: 7680 x 4320, 16 bits/channel, 144090179 bytes.
+Apple M4 Max, 1368 amber / 11132 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.
+ditto -c -k --keepParent --norsrc "../output/Kasumi-Live.app" "../output/Kasumi-Live-macOS.zip"

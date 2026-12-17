@@ -1,0 +1,3 @@
+stream|codec_name=h264|width=1920|height=1080|pix_fmt=yuv420p|duration=20.000000|nb_frames=1200
+stream|codec_name=aac|duration=20.000000|nb_frames=939
+format|size=43781291

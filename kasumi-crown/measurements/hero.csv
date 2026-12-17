@@ -1,0 +1,2 @@
+frame,time_ms,fluid_ms,gpu_ms,wall_ms,substeps,it,true_rel,max_div,volume,offset_sum_cells,volume_before_shift_sum,rimR,rimH,rings,decorative_drops
+260,1.9241096,1.51013,15.70925,23.71550,1,18,2.64066e-06,7.28284e-07,9.571637384,0.299092,0.03711159,1.77621,1.45717,426,53

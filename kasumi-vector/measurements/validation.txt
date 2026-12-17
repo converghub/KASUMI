@@ -1,0 +1,12 @@
+display 1198 59.999355 fps 16.66579209268093 16.667916905134916 over 1/60 native: 1051
+display-hold 1200 59.999458 fps 8.33324994891882 24.999875109642744 over 1/60 native: 1067
+Dual application libraries and tables match, flow dump matches control
+Vector application libraries and tables match, flow dump matches control
+2698 Dual pressure rows match film and all 3 tours
+quality 14 comparisons, file hashes match
+quality-dual 3 comparisons, file hashes match
+pressure-audit input hashes verified; independent violations per policy: {'live': 1, 'norm': 0, 'vector': 0, 'lift': 0}
+replay-audit input hashes verified; independent violations per policy: {'live': 0, 'norm': 0, 'vector': 0, 'lift': 0, 'dual': 0}
+film-audit input hashes verified; independent violations per policy: {'live': 0, 'norm': 0, 'vector': 1, 'lift': 0, 'dual': 0}
+film-guarded input hashes verified; independent violations per policy: {'live': 0, 'norm': 0, 'vector': 0, 'lift': 0, 'dual': 0}
+Fine adjoint 10 data hashes match

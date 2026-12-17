@@ -1,0 +1,6 @@
+build/package-Vector/Kasumi-Vector.app: valid on disk
+build/package-Vector/Kasumi-Vector.app: satisfies its Designated Requirement
+Vector contents identical
+build/package-Dual/Kasumi-Dual.app: valid on disk
+build/package-Dual/Kasumi-Dual.app: satisfies its Designated Requirement
+Dual contents identical

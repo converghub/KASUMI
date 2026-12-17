@@ -1,0 +1,3 @@
+isothermal piston nSteps=500 p=202650 expected=202650 error=1.110223025e-15
+adiabatic piston nSteps=500 p=267473.2276 expected=267398.2781 error=0.0002802914573
+adiabatic piston nSteps=1000 p=267435.7334 expected=267398.2781 error=0.0001400728322

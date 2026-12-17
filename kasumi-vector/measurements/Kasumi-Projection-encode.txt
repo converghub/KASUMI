@@ -1,0 +1,45 @@
+Apple M4 Max, solver vector sparse, detail 0.5, grid 128, tracer 160, 3840x2160, 1200 frames at 60 fps, quality 7, film
+frame 0 sim 2.5s GPU 4.30313 ms
+frame 30 sim 3s GPU 8.22279 ms
+frame 60 sim 3.5s GPU 8.52175 ms
+frame 90 sim 4s GPU 8.63496 ms
+frame 120 sim 4.5s GPU 8.98625 ms
+frame 150 sim 5s GPU 9.2945 ms
+frame 180 sim 5.5s GPU 9.32063 ms
+frame 210 sim 6s GPU 9.77513 ms
+frame 240 sim 6.5s GPU 10.0291 ms
+frame 270 sim 7s GPU 10.9119 ms
+frame 300 sim 7.5s GPU 11.3702 ms
+frame 330 sim 8s GPU 11.6247 ms
+frame 360 sim 8.5s GPU 11.1113 ms
+frame 390 sim 9s GPU 10.8623 ms
+frame 420 sim 9.5s GPU 11.1363 ms
+frame 450 sim 10s GPU 11.5396 ms
+frame 480 sim 10.5s GPU 11.2963 ms
+frame 510 sim 11s GPU 11.802 ms
+frame 540 sim 11.5s GPU 11.7509 ms
+frame 570 sim 12s GPU 13.0371 ms
+frame 600 sim 12.5s GPU 12.8417 ms
+frame 630 sim 13s GPU 13.2373 ms
+frame 660 sim 13.5s GPU 14.055 ms
+frame 690 sim 14s GPU 14.4456 ms
+frame 720 sim 14.5s GPU 14.3764 ms
+frame 750 sim 15s GPU 14.9549 ms
+frame 780 sim 15.5s GPU 14.9923 ms
+frame 810 sim 16s GPU 15.0481 ms
+frame 840 sim 16.5s GPU 14.7176 ms
+frame 870 sim 17s GPU 15.1431 ms
+frame 900 sim 17.5s GPU 14.8215 ms
+frame 930 sim 18s GPU 14.3339 ms
+frame 960 sim 18.5s GPU 14.0893 ms
+frame 990 sim 19s GPU 13.0126 ms
+frame 1020 sim 19.5s GPU 12.9393 ms
+frame 1050 sim 20s GPU 12.7816 ms
+frame 1080 sim 20.5s GPU 12.5903 ms
+frame 1110 sim 21s GPU 12.6309 ms
+frame 1140 sim 21.5s GPU 12.907 ms
+frame 1170 sim 22s GPU 12.4484 ms
+frame 1199 sim 22.4833s GPU 12.5302 ms
+pressure solves 2698 outside thresholds 0
+GPU frames over 16.6667 ms: 0 / 1200
+seconds 38.3808, throughput 31.2657 fps, GPU ms median 12.4643 p95 15.0675 max 15.8221

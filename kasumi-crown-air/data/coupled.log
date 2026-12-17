@@ -1,0 +1,10 @@
+original mapped_nNs=0 steps=0 peak_relative_residual=3.159e-06 R=5.81348 H=5.00172
+no_load mapped_nNs=0 steps=0 peak_relative_residual=3.159e-06 R=5.72836 H=4.87838
+air mapped_nNs=2.16067 steps=2 peak_relative_residual=3.15904e-06 R=5.7264 H=4.87626
+constant_rho mapped_nNs=2.31831 steps=2 peak_relative_residual=3.1591e-06 R=5.72635 H=4.8762
+fine_air mapped_nNs=2.16064 steps=2 peak_relative_residual=3.159e-06 R=5.72635 H=4.8762
+split_no_load mapped_nNs=0 steps=0 peak_relative_residual=3.16176e-06 R=5.72543 H=4.88412
+split_air mapped_nNs=2.16067 steps=4 peak_relative_residual=3.159e-06 R=5.72029 H=4.88413
+thin mapped_nNs=2.1607 steps=2 peak_relative_residual=3.1617e-06 R=6.09037 H=5.01409
+thick mapped_nNs=2.16066 steps=2 peak_relative_residual=3.16124e-06 R=5.13528 H=4.3443
+PASS

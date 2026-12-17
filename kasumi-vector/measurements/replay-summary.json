@@ -1,0 +1,111 @@
+{
+  "hashes": {
+    "measurements/probe-live.csv": "b03a405ef4503ef82c6740cdea0c480c47c7678f5014b1f94c8c12b488cb7f9d",
+    "build/live.bin": "25c4b5c6e969e301f744c65ef4625c24023c6e8d21f826085270d8fd3662594b",
+    "fluid.metal": "effd0760a89195492838710dae7f642bd531e5dd8af79b75c0c5009ab87bfb17",
+    "build/fluid.metallib": "e4cd6b881499d7626eac5dfda4f23276dff0322dae4206bf99da32496eeec417",
+    "Replay.mm": "a9bd7f22c5d8a711f63873d3acc770d93684d69faaf4287987231457bcbd8b88",
+    "Pressure.hpp": "b49f9b0cd4f9ee42ab09c1b414ba1aaadffb4965a6b8c8636ab802c41cfb4c87",
+    "Plume.hpp": "655a95d4edf0ba38a1cccd495b21916da953e20b413b51ddce9fcd490ff7f16a"
+  },
+  "modes": {
+    "live": {
+      "iterations": 52296,
+      "halfsteps": 102854,
+      "rejected": 0,
+      "repairs": 0,
+      "corrections": 0,
+      "solves": 2698,
+      "misses": 0,
+      "directional_misses": 2288,
+      "max_abs_proj": 0.0006885128678,
+      "max_rel": 0.0009999688482,
+      "median_ms": {
+        "cpu_upload_ms": 1.79387,
+        "cpu_encode_commit_ms": 0.606039,
+        "gpu_ms": 178.5134589,
+        "wall_ms": 187.783208
+      },
+      "median_gpu_us_per_case": 66.16510707931802
+    },
+    "norm": {
+      "iterations": 83857,
+      "halfsteps": 166175,
+      "rejected": 61069,
+      "repairs": 20,
+      "corrections": 0,
+      "solves": 2698,
+      "misses": 0,
+      "directional_misses": 0,
+      "max_abs_proj": 3.333586938e-05,
+      "max_rel": 4.9991384e-05,
+      "median_ms": {
+        "cpu_upload_ms": 1.826333,
+        "cpu_encode_commit_ms": 0.679748,
+        "gpu_ms": 376.2953761,
+        "wall_ms": 386.07925
+      },
+      "median_gpu_us_per_case": 139.4719703854707
+    },
+    "vector": {
+      "iterations": 62255,
+      "halfsteps": 122967,
+      "rejected": 18887,
+      "repairs": 2,
+      "corrections": 0,
+      "solves": 2698,
+      "misses": 0,
+      "directional_misses": 0,
+      "max_abs_proj": 4.998930308e-05,
+      "max_rel": 0.0009995328728,
+      "median_ms": {
+        "cpu_upload_ms": 1.736124,
+        "cpu_encode_commit_ms": 0.734751,
+        "gpu_ms": 248.6948743,
+        "wall_ms": 257.7055
+      },
+      "median_gpu_us_per_case": 92.17749232765011
+    },
+    "lift": {
+      "iterations": 53409,
+      "halfsteps": 105117,
+      "rejected": 2042,
+      "repairs": 0,
+      "corrections": 2695,
+      "solves": 2698,
+      "misses": 0,
+      "directional_misses": 0,
+      "max_abs_proj": 4.839680696e-05,
+      "max_rel": 0.0009999176254,
+      "median_ms": {
+        "cpu_upload_ms": 1.829583,
+        "cpu_encode_commit_ms": 0.650706,
+        "gpu_ms": 206.5945016,
+        "wall_ms": 216.14625
+      },
+      "median_gpu_us_per_case": 76.57320296515937
+    },
+    "dual": {
+      "iterations": 52296,
+      "halfsteps": 102854,
+      "rejected": 0,
+      "repairs": 0,
+      "corrections": 2698,
+      "solves": 2698,
+      "misses": 0,
+      "directional_misses": 0,
+      "max_abs_proj": 3.086018907e-08,
+      "max_abs_fine": 2.593600179e-08,
+      "max_rel": 0.000999531243,
+      "median_ms": {
+        "cpu_upload_ms": 1.7695,
+        "cpu_encode_commit_ms": 0.743622,
+        "gpu_ms": 196.9013754,
+        "wall_ms": 206.456625
+      },
+      "median_gpu_us_per_case": 72.98049495922906
+    }
+  },
+  "rhs_sha256": "c6b7bb66efc87d55d32652776257191c0ff732cd086e351ca0e424e7b1749de8",
+  "rhs_changed_by_second_mean_projection": 2399
+}

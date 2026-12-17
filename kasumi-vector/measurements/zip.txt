@@ -1,0 +1,3 @@
+build/restore/Kasumi-Vector.app: valid on disk
+build/restore/Kasumi-Vector.app: satisfies its Designated Requirement
+Contents match extracted application

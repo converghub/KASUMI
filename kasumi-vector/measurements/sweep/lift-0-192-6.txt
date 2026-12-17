@@ -1,0 +1,6 @@
+Apple M4 Max, solver lift, detail 0, grid 128, tracer 192, 960x540, 10 frames at 60 fps, quality 6, film
+frame 0 sim 2.5s GPU 2.07538 ms
+frame 9 sim 20.5s GPU 8.34008 ms
+pressure solves 2460 outside thresholds 0
+GPU frames over 16.6667 ms: 0 / 10
+seconds 3.42451, throughput 2.92013 fps, GPU ms median 8.01 p95 9.63213 max 9.9405

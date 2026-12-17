@@ -1,0 +1,1 @@
+Apple M4 Max, 2698 coarse solves per pass, batch 64

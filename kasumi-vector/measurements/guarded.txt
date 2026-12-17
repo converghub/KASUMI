@@ -1,0 +1,6 @@
+Apple M4 Max, solver guarded sparse, detail 0.5, grid 128, tracer 160, 3840x2160, 2 frames at 60 fps, quality 7, film
+frame 0 sim 2.5s GPU 4.422 ms
+frame 1 sim 22.4833s GPU 9.529 ms
+pressure solves 2698 outside thresholds 0
+GPU frames over 16.6667 ms: 0 / 2
+seconds 3.9533, throughput 0.505907 fps, GPU ms median 9.529 p95 4.422 max 9.529

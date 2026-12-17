@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASUMI　4K 光学比較</title>
+<style>
+:root{color-scheme:dark;--metal:#fdb283;--ink:#d6e8f0;--line:#243440;--muted:#8aa0ae;--split:50%;font:14px -apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif}
+*{box-sizing:border-box} body{margin:0;background:#070d12;color:var(--ink);user-select:none;min-height:100svh}
+main{max-width:2300px;margin:auto;padding:0 clamp(12px,3.4vw,62px) 18px}
+nav,header,footer,.group,.line,.row{display:flex;align-items:center}header,footer{justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{min-height:75px;padding:17px 0}
+h1{font-size:16px;letter-spacing:.3em;color:#fff;margin:0 14px 0 11px;font-weight:560}
+.brand{color:var(--muted);letter-spacing:.06em;font-size:12px}
+svg{width:36px;stroke:var(--metal);fill:none;stroke-width:1.6}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:transparent;min-height:36px;padding:8px 14px;font-size:13px}
+button.on,button[aria-pressed=true]{color:#ffd0af;background:#36251e;border-color:#75523b}button:hover{border-color:#879fae}
+button:focus-visible,#edge:focus-visible{outline:2px solid var(--metal);outline-offset:2px}
+nav{gap:12px;flex-wrap:wrap}.group{gap:5px}
+#panel{position:relative;width:100%;height:min(calc(100svh - 234px),52.4vw);min-height:260px;background:#04090e;overflow:hidden;border-radius:5px;touch-action:none;cursor:col-resize;isolation:isolate}
+img{display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#panel>img{position:absolute;inset:0;width:100%;height:100%}
+#mask{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#mask img{height:100%;width:100%}
+#edge{position:absolute;top:0;bottom:0;left:var(--split);width:1px;background:#f2f7fcaf;box-shadow:0 0 4px #071929}
+#edge:after{content:'‹  ›';white-space:pre;display:grid;place-items:center;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);font:22px/1 system-ui;width:41px;height:41px;border-radius:50%;border:1px solid #f5fcffcc;color:white;background:#112331c9}
+.tag{position:absolute;top:17px;z-index:2;letter-spacing:.06em;border-radius:4px;padding:8px 12px;font-size:12px;background:#0d1720c7;color:#dfedf7;pointer-events:none}
+#lt{left:18px}#rt{right:18px}#panel .tag b{color:var(--metal);margin-right:.6em}
+.row{justify-content:space-between;gap:16px;padding-top:16px;flex-wrap:wrap}
+#frames{display:flex;gap:9px;white-space:nowrap}
+#frames button{display:flex;align-items:center;padding:5px 11px 5px 5px;gap:9px}
+#frames img{width:64px;aspect-ratio:16/9;border-radius:3px}
+#frames small{display:block;font:11px/1.5 ui-monospace,monospace;color:#9db0bd;margin-top:2px}
+#mode{color:#f1bd93;font-size:12px}
+footer{border-top:1px solid var(--line);margin-top:16px;padding-top:11px;color:var(--muted);font-size:12px;line-height:1.7}
+#hint{margin:0}#reset{display:none}.pixel #reset{display:block}
+@media(max-width:940px){header{min-height:0}#panel{min-height:0;height:52.5vw}.row,header{gap:10px}#frames{gap:4px;width:100%}#frames button{flex:1}nav{gap:6px}}
+@media(max-width:650px){.brand{font-size:11px}button{padding:6px 9px;font-size:12px}.tag{padding:5px;font-size:10px;top:6px}#lt{left:6px}#rt{right:6px}#frames button{flex-direction:column;gap:4px;padding:3px;font-size:11px}#frames img{width:100%;max-width:92px}.row{padding-top:10px}#mode{font-size:11px}#edge:after{width:33px;height:33px}footer{gap:5px;font-size:11px}h1{font-size:14px}header{padding:11px 0}nav{width:100%}.group{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand line"><svg viewBox="0 0 36 26"><path d="M3 22C15 22 21 13 32 13M6 16C18 16 19 7 30 7M9 10C19 10 19 2 27 2"/></svg><h1>KASUMI</h1>4K 光学比較</div>
+<nav><div class="group"><button id="prism">前作と比較</button><button id="control">同じ流体で比較</button></div>
+<div class="group"><button id="zoom">原寸</button><button id="blind">目隠し比較</button></div></nav>
+</header>
+<div id="panel">
+<img id="right" alt="右の画像">
+<div id="mask"><img id="left" alt="左の画像"></div>
+<div id="lt" class="tag"></div><div id="rt" class="tag"></div>
+<div id="edge" role="slider" aria-label="左の画像を表示する割合" aria-valuemin="0" aria-valuemax="100" tabindex="0"></div>
+</div>
+<div class="row"><div id="frames"></div>
+<div class="group"><button id="reset">中央へ</button><button id="onlyL">左だけ</button><button id="split">分割</button><button id="onlyR">右だけ</button></div></div>
+<footer><p id="hint"></p><span id="mode"></span></footer>
+</main>
+<script>
+const shots=__DATA__;
+const $=id=>document.getElementById(id);
+const panel=$('panel'),left=$('left'),right=$('right');
+const names=['全景','点火','渦の接写','帰還'],stamp=['00.40','06.65','12.25','18.20'];
+let shot=1,ref='prism',pixel=false,blind=false,flip=false,split=50,pan=[0,0],drag=null;
+const toggled=(id,state)=>$(id).setAttribute('aria-pressed',String(state));
+const coin=()=>crypto.getRandomValues(new Uint8Array(1))[0]<128;
+function slide(value){
+ split=Math.max(0,Math.min(100,value));
+ panel.style.setProperty('--split',split+'%');
+ $('edge').setAttribute('aria-valuenow',Math.round(split));
+ $('edge').style.opacity=split===0||split===100?0:1;
+ $('lt').hidden=split<23;$('rt').hidden=split>77;
+ toggled('onlyL',split===100);toggled('onlyR',split===0);toggled('split',split>0&&split<100);
+}
+function resize(){
+ const natural=3840/devicePixelRatio, tall=2160/devicePixelRatio;
+ let dx=Math.max(0,(natural-panel.clientWidth)/2),dy=Math.max(0,(tall-panel.clientHeight)/2);
+ pan[0]=Math.max(-dx,Math.min(dx,pan[0]));pan[1]=Math.max(-dy,Math.min(dy,pan[1]));
+ for(const img of [left,right]){
+   img.style.width=pixel?natural+'px':'100%';img.style.height=pixel?tall+'px':'100%';
+   img.style.transform=pixel?'translate('+Math.round((panel.clientWidth-natural)/2+pan[0])+'px,'+Math.round((panel.clientHeight-tall)/2+pan[1])+'px)':'none';
+ }
+ panel.style.cursor=pixel?'grab':'col-resize';
+ $('mode').textContent=pixel?'原寸　画像の1画素を画面の1画素で表示':'3840 × 2160　／　'+(ref==='prism'?'前作の最高設定とライブ版':'光学設定のみ変更');
+ $('hint').textContent=pixel?'画像をドラッグで移動。中央の線で比較位置を変更。':'線をドラッグして見比べる。左右の矢印キーで全体を切り替え、下矢印で分割。';
+ document.body.classList.toggle('pixel',pixel);$('zoom').textContent=pixel?'全体表示':'原寸';toggled('zoom',pixel);
+}
+function draw(){
+ let a=ref,b='live'; if(flip)[a,b]=[b,a];
+ const title={prism:'Prism　最高設定',control:'同じ流体　高精度',live:'Live　実時間設定'};
+ left.src=shots[a][shot]; right.src=shots[b][shot];
+ $('lt').innerHTML='<b>A</b>'+(blind?'':title[a]);$('rt').innerHTML='<b>B</b>'+(blind?'':title[b]);
+ $('blind').textContent=blind?'答えを見る':'目隠し比較';toggled('blind',blind);
+ for(const k of ['prism','control'])toggled(k,ref===k);
+ for(let i=0;i<4;i++)toggled('f'+i,i===shot);
+ resize();slide(split);
+}
+for(let i=0;i<4;i++){
+ let b=document.createElement('button');b.id='f'+i;
+ b.innerHTML='<img alt=""><span>'+names[i]+'<small>'+stamp[i]+' s</small></span>';
+ b.querySelector('img').src=shots.live[i];
+ // Hide the source of the thumbnail while the order is randomized.
+ b.onclick=()=>{shot=i;pan=[0,0];flip=blind&&coin();slide(50);draw()};
+ $('frames').appendChild(b);
+}
+for(const k of ['prism','control'])$(k).onclick=()=>{ref=k;flip=blind&&coin();slide(50);draw()};
+$('blind').onclick=()=>{blind=!blind;if(blind)flip=coin();slide(50);draw();document.querySelectorAll('#frames img').forEach(m=>m.style.visibility=blind?'hidden':'visible')};
+$('zoom').onclick=()=>{pixel=!pixel;pan=[0,0];resize()};
+$('reset').onclick=()=>{pan=[0,0];resize()};
+$('split').onclick=()=>slide(50);$('onlyL').onclick=()=>slide(100);$('onlyR').onclick=()=>slide(0);
+panel.onpointerdown=e=>{
+ panel.setPointerCapture(e.pointerId);
+ let x=e.clientX-panel.getBoundingClientRect().left;
+ drag={kind:pixel&&Math.abs(x-panel.clientWidth*split/100)>20?'move':'slide',x:e.clientX,y:e.clientY,p:pan.slice()};
+ if(drag.kind==='slide')slide(100*x/panel.clientWidth);
+};
+panel.onpointermove=e=>{
+ if(!drag)return;
+ if(drag.kind==='move'){pan=[drag.p[0]+e.clientX-drag.x,drag.p[1]+e.clientY-drag.y];resize()}
+ else slide(100*(e.clientX-panel.getBoundingClientRect().left)/panel.clientWidth);
+};
+panel.onpointerup=panel.onpointercancel=panel.onlostpointercapture=()=>{drag=null};
+document.onkeydown=e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='ArrowLeft')slide(100);
+ else if(e.key==='ArrowRight')slide(0);
+ else if(e.key==='ArrowDown')slide(50);
+ else if('1234'.includes(e.key)&&e.key.length===1)$('f'+(Number(e.key)-1)).click();
+ else return;
+ e.preventDefault();
+};
+window.onresize=resize;draw();
+</script>
+</body></html>

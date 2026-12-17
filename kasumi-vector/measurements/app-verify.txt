@@ -1,0 +1,10 @@
+codesign --verify --strict --deep --verbose=2 "../output/Kasumi-Vector.app"
+../output/Kasumi-Vector.app: valid on disk
+../output/Kasumi-Vector.app: satisfies its Designated Requirement
+"../output/Kasumi-Vector.app/Contents/MacOS/Kasumi" --check
+2026-12-16 20:26:53.797 Kasumi[58459:274325215] Metal API Validation Enabled
+AppKit labels: 噴出 / 自動
+4K macro / wide / macro and odd-size resize verified.
+Still: 7680 x 4320, 16 bits/channel, 144155788 bytes.
+Apple M4 Max, 1328 amber / 11684 cyan pixels. PASS: pause, orbit, zoom, input, restart, 20 s camera, Metal presentation.
+ditto -c -k --keepParent --norsrc "../output/Kasumi-Vector.app" "../output/Kasumi-Vector-macOS.zip"

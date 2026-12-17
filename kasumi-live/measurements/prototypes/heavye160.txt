@@ -1,0 +1,9 @@
+Apple M4 Max, grid 128, tracer 160, 3840x2160, 151 frames at 60 fps, quality 5, film
+frame 0 sim 13.75s GPU 9.60525 ms
+frame 30 sim 14.25s GPU 12.5662 ms
+frame 60 sim 14.75s GPU 12.8721 ms
+frame 90 sim 15.25s GPU 12.964 ms
+frame 120 sim 15.75s GPU 12.8921 ms
+frame 150 sim 16.25s GPU 12.9933 ms
+GPU frames over 16.6667 ms: 0 / 151
+seconds 2.00755, throughput 75.216 fps, GPU ms median 12.9343 p95 13.4261 max 13.603

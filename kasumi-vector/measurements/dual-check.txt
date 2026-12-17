@@ -1,0 +1,5 @@
+1200 frames, 1200 distinct thumbnails, 0 timestamp gaps
+    I:         -20.7 LUFS
+    LRA:         1.5 LU
+    Peak:       -9.7 dBFS
+PASS: 3840 x 2160, 60 fps, 20 s, stereo 48 kHz

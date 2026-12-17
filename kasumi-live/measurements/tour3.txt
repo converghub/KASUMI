@@ -1,0 +1,44 @@
+Apple M4 Max, grid 128, tracer 160, 3840x2160, 1201 frames at 60 fps, quality 5, camera pass
+frame 0 sim 2.5s GPU 4.46558 ms
+frame 30 sim 3s GPU 7.12962 ms
+frame 60 sim 3.5s GPU 7.79346 ms
+frame 90 sim 4s GPU 7.90729 ms
+frame 120 sim 4.5s GPU 7.75992 ms
+frame 150 sim 5s GPU 7.98662 ms
+frame 180 sim 5.5s GPU 8.82437 ms
+frame 210 sim 6s GPU 8.9955 ms
+frame 240 sim 6.5s GPU 9.48225 ms
+frame 270 sim 7s GPU 10.2273 ms
+frame 300 sim 7.5s GPU 10.034 ms
+frame 330 sim 8s GPU 10.0173 ms
+frame 360 sim 8.5s GPU 9.89887 ms
+frame 390 sim 9s GPU 10.1464 ms
+frame 420 sim 9.5s GPU 10.2879 ms
+frame 450 sim 10s GPU 10.2993 ms
+frame 480 sim 10.5s GPU 9.87429 ms
+frame 510 sim 11s GPU 10.009 ms
+frame 540 sim 11.5s GPU 10.6024 ms
+frame 570 sim 12s GPU 10.3684 ms
+frame 600 sim 12.5s GPU 10.7981 ms
+frame 630 sim 13s GPU 11.8522 ms
+frame 660 sim 13.5s GPU 11.9642 ms
+frame 690 sim 14s GPU 13.0361 ms
+frame 720 sim 14.5s GPU 12.7225 ms
+frame 750 sim 15s GPU 12.8885 ms
+frame 780 sim 15.5s GPU 13.0239 ms
+frame 810 sim 16s GPU 13.7361 ms
+frame 840 sim 16.5s GPU 13.4905 ms
+frame 870 sim 17s GPU 13.9422 ms
+frame 900 sim 17.5s GPU 13.0758 ms
+frame 930 sim 18s GPU 13.0092 ms
+frame 960 sim 18.5s GPU 11.7915 ms
+frame 990 sim 19s GPU 11.2508 ms
+frame 1020 sim 19.5s GPU 11.0324 ms
+frame 1050 sim 20s GPU 11.4939 ms
+frame 1080 sim 20.5s GPU 11.5354 ms
+frame 1110 sim 21s GPU 11.0415 ms
+frame 1140 sim 21.5s GPU 11.3357 ms
+frame 1170 sim 22s GPU 10.8189 ms
+frame 1200 sim 22.5s GPU 10.7708 ms
+GPU frames over 16.6667 ms: 0 / 1201
+seconds 13.1552, throughput 91.2946 fps, GPU ms median 10.852 p95 13.5339 max 14.1053

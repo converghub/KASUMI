@@ -1,0 +1,22 @@
+isothermal piston nSteps=500 p=202650 expected=202650 error=1.110223025e-15
+adiabatic piston nSteps=500 p=267473.2276 expected=267398.2781 error=0.0002802914573
+adiabatic piston nSteps=1000 p=267435.7334 expected=267398.2781 error=0.0001400728322
+adiabatic piston nSteps=2000 p=267417.0009 expected=267398.2781 error=7.001820402e-05
+linear liquid modal displaced volume per radian (m3) -9.403954807e-37
+          coupled center_kPa=44.13846614 Hmin_um=2.263984056 J_nNs=2.160669637 runtime_including_IO_ms=51.438458
+            rigid center_kPa=133.7374165 Hmin_um=1.002083335 J_nNs=2.366118466 runtime_including_IO_ms=35.925
+       isothermal center_kPa=44.79095849 Hmin_um=2.258829675 J_nNs=2.245724988 runtime_including_IO_ms=41.757542
+     constant_rho center_kPa=58.09130713 Hmin_um=2.411910587 J_nNs=2.318309768 runtime_including_IO_ms=28.81925
+       old_face_p center_kPa=44.14191922 Hmin_um=2.26402409 J_nNs=2.1606796 runtime_including_IO_ms=23.351875
+      first_order center_kPa=44.0578734 Hmin_um=2.255430858 J_nNs=2.160233952 runtime_including_IO_ms=34.04175
+       rest_start center_kPa=33.24059678 Hmin_um=2.537434482 J_nNs=2.881391712 runtime_including_IO_ms=36.687458
+           coarse center_kPa=44.10101676 Hmin_um=2.270952219 J_nNs=2.159726175 runtime_including_IO_ms=6.619
+          half_dt center_kPa=44.12715751 Hmin_um=2.263978073 J_nNs=2.161094468 runtime_including_IO_ms=64.935666
+             fine center_kPa=44.13793404 Hmin_um=2.262123331 J_nNs=2.160642245 runtime_including_IO_ms=176.440416
+     fine_half_dt center_kPa=44.13211356 Hmin_um=2.262113669 J_nNs=2.160848959 runtime_including_IO_ms=354.298917
+           narrow center_kPa=45.26950582 Hmin_um=2.243648633 J_nNs=1.865319834 runtime_including_IO_ms=24.423917
+             wide center_kPa=44.51739098 Hmin_um=2.267592522 J_nNs=2.442285152 runtime_including_IO_ms=50.106875
+      short_start center_kPa=53.73918693 Hmin_um=1.946140342 J_nNs=1.627520121 runtime_including_IO_ms=19.053084
+      early_start center_kPa=39.89012225 Hmin_um=2.442094382 J_nNs=2.478508178 runtime_including_IO_ms=54.35025
+           stop_2 center_kPa=29.07787479 Hmin_um=2.9586529 J_nNs=1.86576167 runtime_including_IO_ms=36.05625
+PASS

@@ -1,0 +1,28 @@
+make: `build/capture' is up to date.
+make: `build/breath.wav' is up to date.
+Apple M4 Max, grid 128, 3840x2160, 1200 frames at 60 fps
+frame 0 sim 2.5s GPU 11.8975 ms
+frame 60 sim 3.5s GPU 15.9122 ms
+frame 120 sim 4.5s GPU 17.681 ms
+frame 180 sim 5.5s GPU 19.7949 ms
+frame 240 sim 6.5s GPU 24.3272 ms
+frame 300 sim 7.5s GPU 37.3417 ms
+frame 360 sim 8.5s GPU 46.7088 ms
+frame 420 sim 9.5s GPU 51.9001 ms
+frame 480 sim 10.5s GPU 49.1757 ms
+frame 540 sim 11.5s GPU 50.1149 ms
+frame 600 sim 12.5s GPU 63.6315 ms
+frame 660 sim 13.5s GPU 91.4658 ms
+frame 720 sim 14.5s GPU 104.681 ms
+frame 780 sim 15.5s GPU 102.395 ms
+frame 840 sim 16.5s GPU 79.185 ms
+frame 900 sim 17.5s GPU 65.5394 ms
+frame 960 sim 18.5s GPU 37.1823 ms
+frame 1020 sim 19.5s GPU 30.5195 ms
+frame 1080 sim 20.5s GPU 27.9723 ms
+frame 1140 sim 21.5s GPU 27.536 ms
+frame 1199 sim 22.4833s GPU 27.3614 ms
+seconds 73.9484, throughput 16.2275 fps, GPU ms median 44.3693 p95 105.769 max 115.128
+Apple M4 Max, grid 128, 3840x2160, 1 frames at 60 fps
+frame 0 sim 2.9s GPU 12.4274 ms
+seconds 0.0281513, throughput 35.5223 fps, GPU ms median 12.4274 p95 12.4274 max 12.4274
