@@ -1,0 +1,95 @@
+theorem	module	declaration
+Lemma 1	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.halves
+Lemma 1	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.local_center
+Lemma 1	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.response_iff
+2.1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.floor_bound
+2.1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_family
+2.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_least
+2.1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_width
+2.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_one
+2.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_brackets
+2.1	FiniteWidthSlots	Kasumi.Buried.Moment.Higher.FiniteWidth.field_slots
+2.1	FiniteWidthSufficiency	Kasumi.Buried.Moment.Higher.FiniteWidth.sufficient
+2.1	FiniteWidthSufficiency	Kasumi.Buried.Moment.Higher.FiniteWidth.field_leader
+2.2	FiniteWidthActive	Kasumi.Buried.Moment.Higher.FiniteWidth.active_iff
+2.2	FiniteWidthCheck	Kasumi.Buried.Moment.Higher.FiniteWidth.check_exact
+2.2	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_reentry
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.mesh_sides
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.mesh_changes
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.pair_eval
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.pair_d
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.pair_changes
+Theorem 1	FiniteWidthResponseMesh	Kasumi.Buried.Moment.Higher.FiniteWidth.pair_root
+Theorem 1	FiniteWidthResponseRoots	Kasumi.Buried.Moment.Higher.FiniteWidth.separate
+Theorem 1	FiniteWidthResponseRoots	Kasumi.Buried.Moment.Higher.FiniteWidth.pair_split
+Theorem 1	FiniteWidthResponseRoots	Kasumi.Buried.Moment.Higher.FiniteWidth.gap_unique
+Theorem 1	FiniteWidthResponseRoots	Kasumi.Buried.Moment.Higher.FiniteWidth.no_double
+Theorem 1	FiniteWidthResponseRoots	Kasumi.Buried.Moment.Higher.FiniteWidth.left_nonzero
+Theorem 1	FiniteWidthResponseCrest	Kasumi.Buried.Moment.Higher.FiniteWidth.rising_somewhere
+Theorem 1	FiniteWidthResponseCrest	Kasumi.Buried.Moment.Higher.FiniteWidth.falling_somewhere
+Theorem 1	FiniteWidthResponseCrest	Kasumi.Buried.Moment.Higher.FiniteWidth.valley
+Theorem 1	FiniteWidthResponseCrest	Kasumi.Buried.Moment.Higher.FiniteWidth.gap_rising
+Theorem 1	FiniteWidthResponseCrest	Kasumi.Buried.Moment.Higher.FiniteWidth.crest_control
+Theorem 1	FiniteWidthResponsePeak	Kasumi.Buried.Moment.Higher.FiniteWidth.narrow_over
+Theorem 1	FiniteWidthResponsePeak	Kasumi.Buried.Moment.Higher.FiniteWidth.peak_over
+Theorem 1	FiniteWidthResponsePeak	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_upper
+Theorem 1	FiniteWidthResponseWindow	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_control
+Theorem 2	FiniteWidthResponseWindow	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_unit
+Theorem 2	FiniteWidthResponseWindow	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_design
+Theorem 2	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.clipped
+Theorem 2	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.unclipped
+Theorem 2	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.clip_width
+Theorem 2	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_bound
+Theorem 2	FiniteWidthResponseScalar	Kasumi.Buried.Moment.Higher.FiniteWidth.response_formula
+Theorem 2	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.response_floor
+Theorem 2	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.response_family
+Theorem 2	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.endpoint_optimal
+Theorem 2	FiniteWidthTransport	Kasumi.Buried.Moment.Higher.FiniteWidth.design_hit
+4.1	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.strict_improvement
+4.1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.optimal
+4.2	FiniteWidthResponseCenter	Kasumi.Buried.Moment.Higher.FiniteWidth.wrong_window
+Theorem 3	FiniteWidthResponseLists	Kasumi.Buried.Moment.Higher.FiniteWidth.additive_response
+Theorem 3	FiniteWidthResponseLists	Kasumi.Buried.Moment.Higher.FiniteWidth.response_total
+Theorem 3	FiniteWidthResponseLists	Kasumi.Buried.Moment.Higher.FiniteWidth.shift_reverse
+Theorem 3	FiniteWidthResponseLists	Kasumi.Buried.Moment.Higher.FiniteWidth.surcharge_neg
+Theorem 3	FiniteWidthResponseDiagonal	Kasumi.Buried.Moment.Higher.FiniteWidth.shifted_replica
+Theorem 3	FiniteWidthResponseDiagonal	Kasumi.Buried.Moment.Higher.FiniteWidth.diagonal_forced
+Theorem 3	FiniteWidthResponseDiagonal	Kasumi.Buried.Moment.Higher.FiniteWidth.responds_iff
+Theorem 3	FiniteWidthResponseDiagonal	Kasumi.Buried.Moment.Higher.FiniteWidth.equivalent_box
+Theorem 3	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_bound
+Theorem 3	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_floor
+Theorem 3	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_family
+Theorem 3	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_minimax
+Theorem 3	FiniteWidthResponseMinimax	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_cutoff
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.radius_exact
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.radius_pos
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.response_target
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.feedback_history
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_transfer
+Theorem 4	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_reference_free
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_eligible
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_cost
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_polynomial
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_target
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_six
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_step
+7	FiniteWidthResponseExample	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sample_coarser
+8.1	FiniteWidthResponseDigital	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_test
+8.1	FiniteWidthResponseDigital	Kasumi.Buried.Moment.Higher.FiniteWidth.lift_radius
+8.1	FiniteWidthResponseDigital	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_sum
+8.1	FiniteWidthResponseDigital	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_cast
+8.1	FiniteWidthResponseDigital	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_digital
+8.1	FiniteWidthCheck	Kasumi.Buried.Moment.Higher.FiniteWidth.terms_exact
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.radiusQ_nonneg
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_pass_exact
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_finer
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_small
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_eventual
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_exponent
+Proposition 5	FiniteWidthResponsePrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_six
+Proposition 5	FiniteWidthResponseForce	Kasumi.Buried.Moment.Higher.FiniteWidth.can_respond_iff
+Proposition 5	FiniteWidthResponseForce	Kasumi.Buried.Moment.Higher.FiniteWidth.subwindow_forces
+Proposition 5	FiniteWidthResponseForce	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_pass_iff
+Proposition 5	FiniteWidthResponseWitness	Kasumi.Buried.Moment.Higher.FiniteWidth.witness_range
+Proposition 5	FiniteWidthResponseWitness	Kasumi.Buried.Moment.Higher.FiniteWidth.witness_prior
+Proposition 5	FiniteWidthResponseWitness	Kasumi.Buried.Moment.Higher.FiniteWidth.centered_global
