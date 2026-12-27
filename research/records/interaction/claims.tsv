@@ -1,0 +1,239 @@
+theorem	module	declaration
+Theorem 1	InteractionResult	Kasumi.Interaction.three_phase_result
+Theorem 1	InteractionResult	Kasumi.Interaction.policy_result
+Theorem 1	InteractionResult	Kasumi.Interaction.field_certificate
+Theorem 1	InteractionBlindResult	Kasumi.Interaction.unknown_exposure
+Theorem 1	InteractionConditional	Kasumi.Interaction.local_joint_minimax
+Theorem 1	InteractionConditional	Kasumi.Interaction.local_scalar_minimax
+Theorem 1	InteractionScan	Kasumi.Interaction.scan_minimax
+Theorem 1	InteractionScan	Kasumi.Interaction.scan_sharp
+Theorem 1	InteractionBlindRisk	Kasumi.Interaction.full_blind_minimax
+Theorem 1	InteractionBlindRisk	Kasumi.Interaction.blind_scalar_minimax
+Theorem 1	InteractionDecision	Kasumi.Interaction.least_bound
+Theorem 1	InteractionHullDecision	Kasumi.Interaction.sharp_magnitude
+2.1	InteractionPrior	Kasumi.Interaction.contains_train
+2.1	InteractionPrior	Kasumi.Interaction.train_sum
+2.1	InteractionCompatible	Kasumi.Interaction.compact_support
+2.1	InteractionBlindSupport	Kasumi.Interaction.blind_compact
+2.2	InteractionComponents	Kasumi.Interaction.terms_eq
+2.2	InteractionComponents	Kasumi.Interaction.scheme_closed
+2.2	InteractionComponents	Kasumi.Interaction.trial_closed
+2.2	InteractionBaseline	Kasumi.Interaction.first_three
+2.2	InteractionBaseline	Kasumi.Interaction.last_three
+Lemma 1	InteractionConcentration	Kasumi.Interaction.concentrate
+Lemma 1	InteractionTangent	Kasumi.Interaction.average_lower
+Lemma 1	InteractionFixedSum	Kasumi.Interaction.vertical_fill
+Lemma 1	InteractionFiniteImage	Kasumi.Interaction.concentrated_high
+Lemma 1	InteractionFiniteImage	Kasumi.Interaction.homogeneous_low
+Lemma 1	InteractionFiniteImage	Kasumi.Interaction.finite_image
+Lemma 1	InteractionLipschitz	Kasumi.Interaction.low_increasing
+Lemma 1	InteractionLipschitz	Kasumi.Interaction.high_increasing
+Lemma 1	InteractionLipschitz	Kasumi.Interaction.axis_increasing
+Lemma 2	InteractionRectangle	Kasumi.Interaction.crossing_rectangle
+4.1	InteractionDiamond	Kasumi.Interaction.taxicab
+4.1	InteractionDiamond	Kasumi.Interaction.diamond
+Lemma 3	InteractionBlindEliminate	Kasumi.Interaction.gain_elimination
+Lemma 3	InteractionBlindPlanes	Kasumi.Interaction.slope_unit
+Lemma 3	InteractionBlindPlanes	Kasumi.Interaction.ends_unit
+Lemma 3	InteractionBlindSupport	Kasumi.Interaction.blind_equiv
+Lemma 3	InteractionBlindSupport	Kasumi.Interaction.blind_windows
+4.3	InteractionBlindOne	Kasumi.Interaction.singleton_inversion
+4.3	InteractionBlindOne	Kasumi.Interaction.singleton_exact
+5.1	InteractionParabolas	Kasumi.Interaction.low_parabola
+5.1	InteractionParabolas	Kasumi.Interaction.high_parabola
+5.1	InteractionWindows	Kasumi.Interaction.branch_windows
+5.1	InteractionBlindParabolas	Kasumi.Interaction.both_upper
+5.1	InteractionBlindParabolas	Kasumi.Interaction.both_lower
+5.1	InteractionBlindTilt	Kasumi.Interaction.tilted_exclusion
+5.1	InteractionBlindGaps	Kasumi.Interaction.gaps_iff
+5.1	InteractionBlindWindows	Kasumi.Interaction.blind_windows_iff
+5.1	InteractionBlindRows	Kasumi.Interaction.blind_interval
+Theorem 2	InteractionCorners	Kasumi.Interaction.candidates_cover
+Theorem 2	InteractionCorners	Kasumi.Interaction.candidate_count
+Theorem 2	InteractionCornerScan	Kasumi.Interaction.scan_bound
+Theorem 2	InteractionCornerScan	Kasumi.Interaction.scan_support
+Theorem 2	InteractionFiniteHull	Kasumi.Interaction.exact_extrema
+Theorem 2	InteractionScan	Kasumi.Interaction.scan_decision
+Theorem 2	InteractionScan	Kasumi.Interaction.scan_radius
+Theorem 2	InteractionScan	Kasumi.Interaction.scan_estimate
+Theorem 2	InteractionBlindCorners	Kasumi.Interaction.blind_cover
+Theorem 2	InteractionBlindCorners	Kasumi.Interaction.blind_count
+Theorem 2	InteractionBlindScan	Kasumi.Interaction.blind_scan_support
+Theorem 2	InteractionBlindScan	Kasumi.Interaction.bounded_count
+Theorem 2	InteractionBlindScan	Kasumi.Interaction.bounded_exact
+Theorem 2	InteractionBlindBrackets	Kasumi.Interaction.blind_extrema
+Theorem 2	InteractionBlindBrackets	Kasumi.Interaction.blind_radius
+Theorem 2	InteractionBlindBrackets	Kasumi.Interaction.blind_report
+Theorem 2	InteractionBlindResult	Kasumi.Interaction.blind_decision
+5.3	InteractionDisjoint	Kasumi.Interaction.disconnected_example
+5.3	InteractionEvidence	Kasumi.Interaction.one_cost
+5.3	InteractionEvidence	Kasumi.Interaction.one_projection
+Lemma 4	InteractionCompatible	Kasumi.Interaction.supported_axes
+Lemma 4	InteractionDiameters	Kasumi.Interaction.directional_widths
+Lemma 4	InteractionBlindCrossing	Kasumi.Interaction.blind_axes
+Lemma 4	InteractionBlindWidths	Kasumi.Interaction.blind_widths
+6.2	InteractionBoxCenter	Kasumi.Interaction.center_error
+6.2	InteractionBoxCenter	Kasumi.Interaction.center_margins
+6.2	InteractionCorrection	Kasumi.Interaction.recenter_exact
+6.2	InteractionCorrection	Kasumi.Interaction.posterior_close
+6.2	InteractionCorrection	Kasumi.Interaction.report_delta
+6.2	InteractionCorrection	Kasumi.Interaction.numerical_delta
+6.2	InteractionCorrectBound	Kasumi.Interaction.corrected_bound
+6.2	InteractionCorrectBound	Kasumi.Interaction.corrected_total
+6.2	InteractionCorrectBound	Kasumi.Interaction.absolute_bounds
+6.3	InteractionRisk	Kasumi.Interaction.threshold_eq
+6.3	InteractionSaddle	Kasumi.Interaction.worst_data
+6.3	InteractionGlobalRisk	Kasumi.Interaction.joint_certified_minimax
+6.3	InteractionGlobalRisk	Kasumi.Interaction.signed_minimax
+6.3	InteractionGlobalRisk	Kasumi.Interaction.complete_minimax
+Theorem 3	InteractionEvidence	Kasumi.Interaction.fraction_identity
+Theorem 3	InteractionEvidence	Kasumi.Interaction.rail_factor
+Theorem 3	InteractionEvidence	Kasumi.Interaction.rail_cut
+Theorem 3	InteractionEvidence	Kasumi.Interaction.mean_cut
+Theorem 3	InteractionEvidence	Kasumi.Interaction.exact_ray
+Theorem 3	InteractionEvidence	Kasumi.Interaction.end_closed
+Theorem 3	InteractionEvidence	Kasumi.Interaction.start_closed
+Theorem 3	InteractionEvidence	Kasumi.Interaction.ray_cap
+Theorem 3	InteractionEvidence	Kasumi.Interaction.end_radius
+Theorem 3	InteractionEvidence	Kasumi.Interaction.end_minimax
+Theorem 3	InteractionEvidence	Kasumi.Interaction.critical_test
+Theorem 3	InteractionEvidence	Kasumi.Interaction.threshold_value
+Theorem 3	InteractionEvidence	Kasumi.Interaction.calibration_classification
+Theorem 3	InteractionEvidence	Kasumi.Interaction.endpoint_reading
+Theorem 3	InteractionEvidence	Kasumi.Interaction.endpoint_sharpness
+7.1	InteractionEvidence	Kasumi.Interaction.limited_projection
+7.1	InteractionEvidence	Kasumi.Interaction.transition_minimax
+7.1	InteractionEvidence	Kasumi.Interaction.calibration_jump
+7.1	InteractionEvidence	Kasumi.Interaction.discontinuous_radius
+10.1	BuriedGeometry	Kasumi.Buried.space
+10.1	BuriedGeometry	Kasumi.Buried.inside
+10.1	BuriedGeometry	Kasumi.Buried.junction
+10.1	FanField	Kasumi.Fan.density_pos
+10.1	FanField	Kasumi.Fan.pressure_pos
+10.2	InteractionMarker	Kasumi.Interaction.label_deriv
+10.2	InteractionMarker	Kasumi.Interaction.label_same
+10.3	FanLocal	Kasumi.Fan.equations
+10.3	FanLocal	Kasumi.Fan.solves
+10.3	InteractionMix	Kasumi.Interaction.exchange_zero
+11.1	FanScales	Kasumi.Fan.guard_bound
+11.1	FanScales	Kasumi.Fan.seed_lower
+11.1	InteractionSquare	Kasumi.Interaction.calm_same
+11.1	InteractionSquare	Kasumi.Interaction.wake_same
+11.1	InteractionSquare	Kasumi.Interaction.wake_floor
+11.2	FanGauge	Kasumi.Fan.postT_inverse
+11.2	FanGauge	Kasumi.Fan.scale_inner
+11.2	FanGauge	Kasumi.Fan.scale_outer
+11.2	FanAuto	Kasumi.Fan.resistance_pos
+11.2	FanAuto	Kasumi.Fan.resistance_continuous
+11.2	FanAuto	Kasumi.Fan.auto_law
+11.2	FanAuto	Kasumi.Fan.actual_drag
+11.2	FanAuto	Kasumi.Fan.actual_drag_strict
+11.3	InteractionStrong	Kasumi.Interaction.entropy_derivative
+11.3	InteractionStrong	Kasumi.Interaction.net_rhs
+11.3	InteractionStrong	Kasumi.Interaction.strong_form
+11.3	InteractionStrong	Kasumi.Interaction.layer_solves
+11.4	InteractionBulk	Kasumi.Interaction.advective_form
+11.4	InteractionBulk	Kasumi.Interaction.separate_sources
+11.4	InteractionStrong	Kasumi.Interaction.entropy_source
+12.1	InteractionSurface	Kasumi.Interaction.shock_difference
+12.1	InteractionSurface	Kasumi.Interaction.contact_difference
+12.1	InteractionSurface	Kasumi.Interaction.jump_surface
+12.1	InteractionPhysical	Kasumi.Interaction.physical_shock
+12.1	InteractionPhysical	Kasumi.Interaction.physical_interfaces
+12.1	InteractionMix	Kasumi.Interaction.exchanges_cancel
+12.1	InteractionMix	Kasumi.Interaction.mixture_conservative
+12.2	InteractionTraces	Kasumi.Interaction.jump_entropy
+12.2	InteractionTraces	Kasumi.Interaction.jump_at
+12.2	InteractionPositive	Kasumi.Interaction.irreversible_pos
+12.2	InteractionPositive	Kasumi.Interaction.entropy_sheets
+12.2	InteractionPositive	Kasumi.Interaction.heat_sheets
+12.3	InteractionBalance	Kasumi.Interaction.weak_balance
+12.3	InteractionBalance	Kasumi.Interaction.weak_conservation
+12.3	InteractionBalance	Kasumi.Interaction.weak_internal
+12.3	InteractionFirstLaw	Kasumi.Interaction.weak_first_law
+12.3	InteractionEntropy	Kasumi.Interaction.entropy_inequality
+12.3	InteractionEntropy	Kasumi.Interaction.interior_entropy
+12.3	InteractionSolution	Kasumi.Interaction.weak_solution
+12.4	FanAmplify	Kasumi.Fan.amplify
+12.4	FanAmplify	Kasumi.Fan.drag_trace_jump
+12.4	InteractionCurl	Kasumi.Interaction.curl_limit
+12.4	InteractionSolution	Kasumi.Interaction.vortical_solution
+13.1	InteractionMach	Kasumi.Interaction.speed_sq
+13.1	InteractionMach	Kasumi.Interaction.lab_formula
+13.1	InteractionAttain	Kasumi.Interaction.any_phase
+13.1	InteractionMachSharp	Kasumi.Interaction.fixed_max_floor
+13.1	InteractionMachSharp	Kasumi.Interaction.max_attain
+13.1	InteractionAllMach	Kasumi.Interaction.all_mach
+13.1	InteractionFrontier	Kasumi.Interaction.independent_mach_certificate
+Proposition 6	InteractionMargin	Kasumi.Interaction.core_margin
+Proposition 6	InteractionDetector	Kasumi.Interaction.core_detector
+Proposition 6	InteractionDetector	Kasumi.Interaction.zero_detector
+Proposition 6	InteractionSection	Kasumi.Interaction.sensor_section
+Proposition 6	InteractionChannels	Kasumi.Interaction.detector_exact
+Proposition 6	InteractionChannels	Kasumi.Interaction.detector_signals
+13.3	InteractionDeadband	Kasumi.Interaction.sensor_bound
+13.3	InteractionDeadband	Kasumi.Interaction.cost_reached
+13.3	InteractionPrimitiveNoise	Kasumi.Interaction.product_error
+13.3	InteractionPrimitiveNoise	Kasumi.Interaction.curl_error
+13.3	InteractionPrimitiveNoise	Kasumi.Interaction.primitive_bound
+14.1	InteractionAperture	Kasumi.Interaction.expose_eq
+14.1	InteractionAperture	Kasumi.Interaction.combined_iff
+14.1	InteractionMasked	Kasumi.Interaction.shape_equivalent
+14.1	InteractionBlindAperture	Kasumi.Interaction.all_responses
+14.1	InteractionOptimal	Kasumi.Interaction.latest_only
+14.1	InteractionOptimal	Kasumi.Interaction.best_time
+14.1	InteractionNetwork	Kasumi.Interaction.received
+14.2	InteractionUnit	Kasumi.Interaction.transported_internal
+14.2	InteractionWeighted	Kasumi.Interaction.shock_identity
+14.2	InteractionWeighted	Kasumi.Interaction.drag_identity
+14.2	InteractionLedger	Kasumi.Interaction.observed_law
+14.2	InteractionLedger	Kasumi.Interaction.gain_identity
+14.2	InteractionLedger	Kasumi.Interaction.work_identity
+14.2	FanTrain	Kasumi.Fan.pressure_gain
+14.2	FanTrain	Kasumi.Fan.friction_affine
+14.2	FanTrain	Kasumi.Fan.train_budget
+14.3	FanColumn	Kasumi.Fan.column_mass
+14.3	FanColumn	Kasumi.Fan.column_momentum
+14.3	FanColumn	Kasumi.Fan.column_energy
+14.3	FanProjection	Kasumi.Fan.energy_projection
+14.3	FanProjection	Kasumi.Fan.erased
+15.1	FanCooling	Kasumi.Fan.initial_match
+15.1	FanCooling	Kasumi.Fan.exact_deriv
+15.1	FanALE	Kasumi.Fan.row_momentum_rate
+15.1	FanALE	Kasumi.Fan.row_energy_rate
+15.1	FanOperator	Kasumi.Fan.row_mechanics
+15.2	FanIteration	Kasumi.Fan.exact_resolvent
+15.2	FanIteration	Kasumi.Fan.implicit_iff
+15.2	FanIteration	Kasumi.Fan.repeated_iff
+15.2	FanThermal	Kasumi.Fan.cg_two
+15.2	FanKrylov	Kasumi.Fan.backward_cg
+15.2	FanOneStep	Kasumi.Fan.single_cg
+15.2	FanOneStep	Kasumi.Fan.profile_cg
+15.3	FanThermalLedger	Kasumi.Fan.computed_formula
+15.3	FanThermalLedger	Kasumi.Fan.spatial_error
+15.3	FanThermalLedger	Kasumi.Fan.temporal_error
+15.3	FanThermalLedger	Kasumi.Fan.iteration_error
+15.3	FanThermalLedger	Kasumi.Fan.joint_balance
+15.3	FanCancellation	Kasumi.Fan.first_exact
+15.3	FanCancellation	Kasumi.Fan.first_cancel
+15.3	FanCancellation	Kasumi.Fan.total_sign
+15.3	InteractionAdvance	Kasumi.Interaction.policy_positive
+15.3	InteractionAdvance	Kasumi.Interaction.policy_cooled
+15.4	FanResidual	Kasumi.Fan.path_bound
+15.4	FanResidual	Kasumi.Fan.path_signed
+15.4	FanFeedback	Kasumi.Fan.monitored_phase
+15.4	FanFeedback	Kasumi.Fan.monitored_signed
+15.4	FanFeedback	Kasumi.Fan.monitor_energy
+Table 2	InteractionEvidence	Kasumi.Interaction.bound_runtime_log
+Table 2	InteractionEvidence	Kasumi.Interaction.known_gain
+Table 2	InteractionEvidence	Kasumi.Interaction.known_rounded
+Table 2	InteractionEvidence	Kasumi.Interaction.known_certificate
+Table 2	InteractionEvidence	Kasumi.Interaction.known_sharp
+Table 2	InteractionEvidence	Kasumi.Interaction.returned_gain
+Table 2	InteractionEvidence	Kasumi.Interaction.drag_rounded
+Table 2	InteractionEvidence	Kasumi.Interaction.returned_certificate
+Table 2	InteractionEvidence	Kasumi.Interaction.returned_sharp
+Table 2	InteractionEvidence	Kasumi.Interaction.exact_twin_signed
+Table 2	InteractionEvidence	Kasumi.Interaction.exact_known_signed
+Table 2	InteractionEvidence	Kasumi.Interaction.reported_pressure_sets
+Table 2	InteractionEvidence	Kasumi.Interaction.reported_radii
