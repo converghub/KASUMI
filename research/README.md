@@ -12,6 +12,7 @@
 | 04 | 渦度が変わる衝撃波を二つの積分量で観測するとき、校正の不確かさで最小誤差がなぜ跳ぶか | [英語論文](output/pdf/interaction.pdf) · [編集用原稿](papers/interaction.typ) · [日本語要旨と実行例](records/interaction/README.md) · [Lean の対応表](records/interaction/claims.tsv) · [校正幅を動かす図](examples/interaction/cascade_interaction_demo.html) |
 | 05 | 圧力計の読値が許す両端を使って、べき和の最悪誤差をどこまで下げられるか | [英語論文](output/pdf/endpoint-response.pdf) · [編集用原稿](papers/endpoint-response.typ) · [日本語要旨と実行例](records/endpoint-response/README.md) · [Lean の対応表](records/endpoint-response/claims.tsv) |
 | 06 | 同じ観測・同じ正次数で、空間離散後のエネルギー増分の計算区間をどれだけ狭められるか | [英語論文](output/pdf/hybrid.pdf) · [編集用原稿](papers/hybrid.typ) · [日本語要旨と実行例](records/hybrid/README.md) · [Lean の対応表](records/hybrid/claims.tsv) |
+| 07 | 三次のべき和を復元するとき、どの読取誤差幅でも最適な低次補正を選べるか | [英語論文](output/pdf/cubic-window.pdf) · [編集用原稿](papers/cubic-window.typ) · [日本語要旨と実行例](records/cubic-window/README.md) · [Lean の対応表](records/cubic-window/claims.tsv) |
 
 ## 証明を調べる
 
