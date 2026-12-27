@@ -10,6 +10,8 @@
 | [Parés らの目標量の両側評価](https://doi.org/10.1016/j.cma.2021.114088) と [Bottazzi・Conde の直交射影不等式](https://arxiv.org/abs/2204.14233) | 主・補助の残差の積や射影の半径評価そのものに優先性を求めない。実装した複数の量を同じグラム行列で評価し、整数の不等式で効果の符号を確定した。 |
 | [John の三次元円柱の抗力と揚力の評価](https://www.wias-berlin.de/people/john/ELECTRONIC_PAPERS/Joh06.IJNMF.pdf#page=4)、[Endtmayer らの評価量別誤差推定](https://arxiv.org/abs/1912.04819) | 力の弱形式や、残差以外に目的量を見る必要性は既知。今回の反例は、**理想補正に対する誤差そのもの**が減るという条件も同時に課す。 |
 | [Piatkowski・Bastian の圧力分割と発散のない再構成](https://arxiv.org/abs/1912.10242)、[Lederer らの連続圧力要素の発散補正](https://arxiv.org/abs/1609.03701) | 力の検査をする前に、どの移流速度を使うかを固定した。圧力に頑健な要素や RT 再構成一般の新規性は主張しない。 |
+| [Piatkowski・Müthing・Bastian の局所的な圧力補正の再構成](https://arxiv.org/abs/1612.00657) | 連続の式を離散的に満たす速度と局所保存には先例がある。第19稿が比較するのは流量を書き込む段階の二つの同距離の丸め先である。[第20稿](../simplex/README.md)ではさらに曲面要素内の発散と出口での逆流量を調べる。 |
+| [Liu・Nakao・Oishi の三次元定常 Navier–Stokes 方程式の解の存在検証](https://arxiv.org/abs/2101.03727) | 同論文は近似解の近傍に元の定常偏微分方程式の解が存在することを不動点定理で検証する。第19稿と第20稿の比較対象は入力を固定した離散系の厳密解であり、連続解までの距離は保証しない。 |
 | [Marshall・Olkin・Arnold の majorization](https://doi.org/10.1007/978-0-387-68276-1) と [Bertsimas・Sim の変更数制約](https://doi.org/10.1287/opre.1030.0065) | 2 成分の平準化と上位 $k$ 項和は古典的な手法。今回の証明は具体的な流量の両向きの反例、最終丸め先の全称判定、最小面数とその達成例を結ぶ。 |
 | [de Dinechin らの Ziv の判定](https://perso.citi-lab.fr/fdedinec/recherche/publis/2013-TOMS-OnZivRoundingTest.pdf) | 区間全体が一つの丸め領域に入るかを検査する。今回は未知の理想射影の一項を、適用した内積と符号付き誤差区間から復元する。 |
 | [Sharma・Raman の科学計算における精度選択](https://arxiv.org/abs/2611.40410)、[George らの Navier–Stokes に関する形式化](https://arxiv.org/abs/2612.04720) | 精度の効果や流体方程式の形式化は関連する研究領域である。ここで証明した命題は固定したグラフにおける有限個の書込みについてのもの。 |
