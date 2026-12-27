@@ -1,6 +1,6 @@
 # KASUMI 研究論文と形式証明
 
-三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** シミュレーションアプリの検証や性能評価とは独立した研究です。
+三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** 第15稿以降では、実際の計算コードから読み戻した値も検査します。各証明の仮定と検査対象は論文ごとに示しています。
 
 ## 論文
 
@@ -21,6 +21,7 @@
 | 13 | 最初の N−1 個のべき和が正確なとき、どの順位の圧力を残せばあらゆる対称な判断ができるか | [英語論文](output/pdf/interior-rank.pdf) · [編集用原稿](papers/interior-rank.typ) · [日本語要旨と実行例](records/interior-rank/README.md) · [Lean の対応表](records/interior-rank/claims.tsv) |
 | 14 | 正定値でも圧力補正が止まる条件と、共通のクリロフ解法 | [英語論文](output/pdf/scaled-pressure.pdf) · [編集用原稿](papers/scaled-pressure.typ) · [日本語要旨と実行例](records/scaled-pressure/README.md) · [Lean の対応表](records/scaled-pressure/claims.tsv) · [再現試験](examples/scaled-pressure/README.md) |
 | 15 | 規則配置した27,648個の固定物体を、各点につき一つの候補だけで判定できるか | [英語論文](output/pdf/folded-wall.pdf) · [編集用原稿](papers/folded-wall.typ) · [日本語要旨と実行例](records/folded-wall/README.md) · [Lean の対応表](records/folded-wall/claims.tsv) |
+| 16 | 固定壁のある格子で、保存後の速度と運動エネルギーの誤差を一緒に囲めるか | [英語論文](output/pdf/wall-ledger.pdf) · [編集用原稿](papers/wall-ledger.typ) · [日本語要旨と実行例](records/wall-ledger/README.md) · [Lean の対応表](records/wall-ledger/claims.tsv) · [検査器](examples/wall-ledger) |
 
 ## 証明を調べる
 

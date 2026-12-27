@@ -1,0 +1,483 @@
+[
+  {
+    "audit": {
+      "ambiguous_before_save": 2257788,
+      "faces": 6715008,
+      "mismatches_u_minus_pj_first": [
+        63,
+        80,
+        76
+      ],
+      "mismatches_u_plus_pi_first": [
+        78,
+        66,
+        96
+      ],
+      "per_face_energy": [
+        "54392151011965575679100408101/9671406556917033397649408",
+        "27196077045398470596369678383/4835703278458516698824704"
+      ],
+      "per_face_half_work": [
+        "-4924618168887209459759/4835703278458516698824704",
+        "-6770404972260779970853/9671406556917033397649408"
+      ],
+      "per_face_kinetic_excess": [
+        "-24884550079394296418258283/158456325028528675187087900672",
+        "12779511506590582186050407/79228162514264337593543950336"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "137c9091970c651557209baeb3fc72e667d19e0f4f8d1b8cdaf23520cb2f3030",
+        "witness": "9fb714f1d9970a07cb62a56b236ffec1b46193e1e7f7dae4ee19677bdc65254f"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "bed-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2030869,
+      "faces": 6792556,
+      "mismatches_u_minus_pj_first": [
+        65,
+        74,
+        76
+      ],
+      "mismatches_u_plus_pi_first": [
+        84,
+        72,
+        79
+      ],
+      "per_face_energy": [
+        "29816439943610555826782129685/9671406556917033397649408",
+        "29816441637399869376880500781/9671406556917033397649408"
+      ],
+      "per_face_half_work": [
+        "-3271753699553139286061/9671406556917033397649408",
+        "-1577964386003040914965/9671406556917033397649408"
+      ],
+      "per_face_kinetic_excess": [
+        "-8793173699277187556674439/158456325028528675187087900672",
+        "2369733801740953050730965/19807040628566084398385987584"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "1e91b8816d4d670bb1349158a3828d439d6f13952af41353c40ef6388469ee63",
+        "witness": "d809301993885b9720aa0c9ad6961c877778676a23c81aaac5c3cb060d8744c0"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "fork-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2209222,
+      "faces": 6993194,
+      "mismatches_u_minus_pj_first": [
+        66,
+        77,
+        71
+      ],
+      "mismatches_u_plus_pi_first": [
+        62,
+        75,
+        52
+      ],
+      "per_face_energy": [
+        "1264745637876984279640231799187/309485009821345068724781056",
+        "39523303486162037638516014517/9671406556917033397649408"
+      ],
+      "per_face_half_work": [
+        "-82534093161451583012277/9671406556917033397649408",
+        "-2567410780241658375727507/309485009821345068724781056"
+      ],
+      "per_face_kinetic_excess": [
+        "347857916350867591438157685/158456325028528675187087900672",
+        "96395544806090309975970195/39614081257132168796771975168"
+      ],
+      "per_face_reversal": true,
+      "per_face_sign": "positive",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "f357707278a8e4e97efd2586526088018e58f471b0e2e3461ef258e915727a95",
+        "witness": "7ca37923b926eb5a408ac0e1833920b37cbe9679089719d43cb7c1b9974493ac"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "mirror-128-300"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2138198,
+      "faces": 6027264,
+      "mismatches_u_minus_pj_first": [
+        74,
+        77,
+        60
+      ],
+      "mismatches_u_plus_pi_first": [
+        69,
+        72,
+        58
+      ],
+      "per_face_energy": [
+        "14921417586520760376667312445/2417851639229258349412352",
+        "14921418447795627585420546277/2417851639229258349412352"
+      ],
+      "per_face_half_work": [
+        "-25329587894782684451045/2417851639229258349412352",
+        "-24468313027573931217213/2417851639229258349412352"
+      ],
+      "per_face_kinetic_excess": [
+        "-12207875354107912169309241/79228162514264337593543950336",
+        "16014379494588513903278927/79228162514264337593543950336"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "dbd4dbb14237c5fbb1d92b26fd34dd418ee71456530fa7d686dc1941f11f69d0",
+        "witness": "68f320c1b0d77191ec8ebea237b36f3f44c29cc7bdb905020025409f5ad08fa5"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "pack-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 724249,
+      "faces": 6564096,
+      "mismatches_u_minus_pj_first": [
+        25,
+        32,
+        18
+      ],
+      "mismatches_u_plus_pi_first": [
+        27,
+        13,
+        34
+      ],
+      "per_face_energy": [
+        "2792497669955368416795847523/1208925819614629174706176",
+        "5584995664453022767849482373/2417851639229258349412352"
+      ],
+      "per_face_half_work": [
+        "-12328411123812931020933/2417851639229258349412352",
+        "-6001934418939336616803/1208925819614629174706176"
+      ],
+      "per_face_kinetic_excess": [
+        "-10440999088339229735946877/158456325028528675187087900672",
+        "169190690041379510842253/2475880078570760549798248448"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "feae043438b3a91eeb7ee35341a4b454ca2d58124deaaff4cb28ee082d3ec567",
+        "witness": "316bdb7c7a1cf14c6572eb0db9e70c3065d84e89b3422022a03f3c0605c74f47"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "partition-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 84881,
+      "faces": 811584,
+      "mismatches_u_minus_pj_first": [
+        4,
+        6,
+        2
+      ],
+      "mismatches_u_plus_pi_first": [
+        1,
+        3,
+        1
+      ],
+      "per_face_energy": [
+        "1280900821545578065414567205/9671406556917033397649408",
+        "80056305724008351507016329/604462909807314587353088"
+      ],
+      "per_face_half_work": [
+        "1463785653694822749559/604462909807314587353088",
+        "23490609014675861687003/9671406556917033397649408"
+      ],
+      "per_face_kinetic_excess": [
+        "-591723574921007193901889/158456325028528675187087900672",
+        "277894059676347915121167/79228162514264337593543950336"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "ae45c7f968b9643947a9380574af08fa5dface4bf43c19f9d8fe66f1a7b4c1cb",
+        "witness": "979790517803e863009f47d2d8732d1c5ca8d681eb89c4e78af9ad4f78569910"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "partition-64-70"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2169085,
+      "faces": 6905199,
+      "mismatches_u_minus_pj_first": [
+        87,
+        70,
+        53
+      ],
+      "mismatches_u_plus_pi_first": [
+        76,
+        66,
+        101
+      ],
+      "per_face_energy": [
+        "923553248030017377063025920217/154742504910672534362390528",
+        "115444162741713974117081370481/19342813113834066795298816"
+      ],
+      "per_face_half_work": [
+        "133604196783123563196559/19342813113834066795298816",
+        "1122737268680862130616103/154742504910672534362390528"
+      ],
+      "per_face_kinetic_excess": [
+        "-4636511756139901142001115/39614081257132168796771975168",
+        "2290708503580936733837137/9903520314283042199192993792"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "88fa1fe609d1fcf53880230a6437e44ff858a4b0dae9af0a5ab7d5ce20ef331f",
+        "witness": "71e6bcaaf14894515718cdad6b0a9f8d8577b178f507a57c64d180e11f472398"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "pipe-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2082090,
+      "faces": 6900484,
+      "mismatches_u_minus_pj_first": [
+        61,
+        78,
+        70
+      ],
+      "mismatches_u_plus_pi_first": [
+        90,
+        76,
+        49
+      ],
+      "per_face_energy": [
+        "28784988654171782337754237401/4835703278458516698824704",
+        "115139961213915096359558946107/19342813113834066795298816"
+      ],
+      "per_face_half_work": [
+        "16540997039398798779077/19342813113834066795298816",
+        "5784556251601835193895/4835703278458516698824704"
+      ],
+      "per_face_kinetic_excess": [
+        "-26830296916869466168989997/158456325028528675187087900672",
+        "3401774323608063764184787/19807040628566084398385987584"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "7b655dfb743f4fb8ceb1f2772a8277fe9f82d0313ed6a14bb0224b823086433d",
+        "witness": "7b0deb02c71b4db162018eb779e6955e92951bfbf47f14106c1477361a240df5"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "ring-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2222407,
+      "faces": 6947208,
+      "mismatches_u_minus_pj_first": [
+        75,
+        99,
+        80
+      ],
+      "mismatches_u_plus_pi_first": [
+        79,
+        76,
+        84
+      ],
+      "per_face_energy": [
+        "7220836386885528543386930651/1208925819614629174706176",
+        "57766694462303945647364187493/9671406556917033397649408"
+      ],
+      "per_face_half_work": [
+        "82476209928388124400283/9671406556917033397649408",
+        "10730428705711049142821/1208925819614629174706176"
+      ],
+      "per_face_kinetic_excess": [
+        "-6865342619208891734398637/39614081257132168796771975168",
+        "13853578685706018193010859/79228162514264337593543950336"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "6af3c167d9c16ab2f2cb83fb4a64a44471f48934089f3e0a5b80f3a5463c17b4",
+        "witness": "6672d9b53de8edd20a87281eeb4712d69838ccc7770ef136e219ea0c583f855a"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "side-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 1915101,
+      "faces": 6947064,
+      "mismatches_u_minus_pj_first": [
+        59,
+        57,
+        68
+      ],
+      "mismatches_u_plus_pi_first": [
+        72,
+        77,
+        67
+      ],
+      "per_face_energy": [
+        "1565926642605919428769654181997/618970019642690137449562112",
+        "195740841975535843063153008179/77371252455336267181195264"
+      ],
+      "per_face_half_work": [
+        "-544175387876717424254515/77371252455336267181195264",
+        "-4260204735698003824152685/618970019642690137449562112"
+      ],
+      "per_face_kinetic_excess": [
+        "-182884448402345388782557/2475880078570760549798248448",
+        "1519272166884775158276685/19807040628566084398385987584"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "8cc547db6c6deb43ddccf0053b5c6ddab1686e8f5e1ecb0eda1647a367298dcb",
+        "witness": "5ddbfa51f8495b197be6abd1e939d600d5da42b965d1ae580d56377bc6b80bac"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "sphere-128-240"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 169835,
+      "faces": 861048,
+      "mismatches_u_minus_pj_first": [
+        5,
+        8,
+        4
+      ],
+      "mismatches_u_plus_pi_first": [
+        5,
+        7,
+        5
+      ],
+      "per_face_energy": [
+        "237849980636481970189848783305/2475880078570760549798248448",
+        "59462498609487853670969314671/618970019642690137449562112"
+      ],
+      "per_face_half_work": [
+        "583906626768980166898321/618970019642690137449562112",
+        "2349427976520414696068663/2475880078570760549798248448"
+      ],
+      "per_face_kinetic_excess": [
+        "-402815148446772620896763/158456325028528675187087900672",
+        "120119724000211304851579/39614081257132168796771975168"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "unresolved",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "651255dc8e5d666e44786de829994d642141fb55a8df374a7d7ec62fd3876cbb",
+        "witness": "7ea82aa1b92ccf70ac2a93a868e97ca910b3da4ba21008c94a08bc321bfe34a8"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "sphere-64-70"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 2199555,
+      "faces": 6993194,
+      "mismatches_u_minus_pj_first": [
+        85,
+        103,
+        77
+      ],
+      "mismatches_u_plus_pi_first": [
+        74,
+        73,
+        95
+      ],
+      "per_face_energy": [
+        "2443605294132727418153922691209/618970019642690137449562112",
+        "1221802716781110887949243651089/309485009821345068724781056"
+      ],
+      "per_face_half_work": [
+        "-1221125599465809549071377/309485009821345068724781056",
+        "-2302821704573874533531785/618970019642690137449562112"
+      ],
+      "per_face_kinetic_excess": [
+        "241510258938078413197780803/158456325028528675187087900672",
+        "34650526186707627758327019/19807040628566084398385987584"
+      ],
+      "per_face_reversal": true,
+      "per_face_sign": "positive",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "0b63dfd446e66a0d23e0c24561b45806530a53dbbd7cdef03041aa5860e3f2ce",
+        "witness": "9a02fcc560a67f0ae864bd04a0839ece998718265893cbe0cc5a4ff821c39f12"
+      },
+      "uniform_axis_order_forced": true
+    },
+    "name": "vanes-128-300"
+  },
+  {
+    "audit": {
+      "ambiguous_before_save": 0,
+      "faces": 861048,
+      "mismatches_u_minus_pj_first": [
+        0,
+        0,
+        0
+      ],
+      "mismatches_u_plus_pi_first": [
+        0,
+        0,
+        0
+      ],
+      "per_face_energy": [
+        "0",
+        "0"
+      ],
+      "per_face_half_work": [
+        "0",
+        "0"
+      ],
+      "per_face_kinetic_excess": [
+        "0",
+        "0"
+      ],
+      "per_face_reversal": false,
+      "per_face_sign": "zero",
+      "schema": "KASUMI wall order 1",
+      "sha256": {
+        "snapshot": "da7f4c03d3b61b03dde43d218846029ca8d2d0ce41aac503cdcea3b99986bcbc",
+        "witness": "456b14008e2c8e8599a5afe4b7833b24ea50dffe772871c949aa50047b086cad"
+      },
+      "uniform_axis_order_forced": false
+    },
+    "name": "zero-64-70"
+  }
+]
