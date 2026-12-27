@@ -1,6 +1,12 @@
 .DEFAULT_GOAL := dual
 
-.PHONY: dual vector objects objects-check live prism chamber crown crown-air apps check fluid-check verify-data
+.PHONY: dual vector objects objects-check live prism chamber crown crown-air apps check fluid-check verify-data cae cae-check
+
+cae:
+	$(MAKE) -C kasumi-cae app
+
+cae-check:
+	$(MAKE) -C kasumi-cae check
 
 dual:
 	$(MAKE) -C kasumi-vector dual-app

@@ -1,0 +1,8 @@
+# Tested on arm64 macOS with CPython 3.12.14. Geometry and numerical kernels only.
+numpy==2.5.5
+scipy==1.18.1
+netgen-mesher==6.2.2608
+netgen-occt==7.8.1
+shapely==2.2.0
+trimesh==5.2.6
+rtree==1.4.1

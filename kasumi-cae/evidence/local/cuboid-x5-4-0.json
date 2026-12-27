@@ -1,0 +1,27 @@
+{
+  "model": "aero",
+  "parameters": {
+    "shape": "cuboid",
+    "length": 1.0,
+    "height": 0.41,
+    "width": 0.41,
+    "bore": 0.04,
+    "size": 0.1,
+    "thickness": 0.055,
+    "span": 0.11,
+    "cx": 0.33,
+    "cy": 0.205,
+    "cz": 0.205,
+    "angle": 20.0,
+    "pitch": 0.0,
+    "speed": 0.04,
+    "rho": 1.0,
+    "nu": 0.001,
+    "resolution": 4,
+    "surface_refine": 5.0,
+    "edge_refine": 1.0,
+    "levels": 0,
+    "linear": "auto"
+  },
+  "error": "格子が大きすぎます。寸法と最小隙間を確認し、分割数を減らしてください。"
+}

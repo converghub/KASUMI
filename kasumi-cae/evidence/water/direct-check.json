@@ -1,0 +1,14 @@
+{
+  "direct_max_residual_mps": 9.14361853620488e-15,
+  "residual_mps": 3.97227902996232e-05,
+  "residual_bound_mps": 3.9722792092734295e-05,
+  "pressure_Pa": 0.0012061178627001156,
+  "pressure_bound_Pa": 0.23445037313331818,
+  "force_N": 5.193737472525617e-05,
+  "force_bound_N": 0.04740510599794329,
+  "coarse_bound_N": 2.271741774020179,
+  "wall_consistency_N": 0.0,
+  "moment_Nm": 2.6037189032219875e-05,
+  "moment_bound_Nm": 0.007390951235510393,
+  "moment_consistency_Nm": 2.842170943040401e-14
+}

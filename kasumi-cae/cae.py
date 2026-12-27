@@ -1,0 +1,142 @@
+"""Local command-line interface and isolated simulation worker for KASUMI CAE."""
+
+import argparse
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
+
+import project as pr
+
+
+def calculate(folder, worker=False):
+    def progress(fraction, message, status="running"):
+        f = max(0.0, min(1.0, float(fraction)))
+        pr.store(
+            folder / "progress.json",
+            {"state": status, "fraction": f, "message": str(message), "at": pr.now()},
+        )
+        if not worker:
+            print(f"{f:6.1%}  {message}", file=sys.stderr, flush=True)
+
+    try:
+        progress(0, "入力を確認")
+        result = pr.execute(folder, progress)
+    except (
+        ArithmeticError,
+        RuntimeError,
+        ValueError,
+        OSError,
+        KeyError,
+        TypeError,
+        IndexError,
+        MemoryError,
+    ) as exc:
+        progress(0, str(exc)[:360] or type(exc).__name__, "error")
+        if worker:
+            traceback.print_exc()
+        return 2
+    progress(1, "計算終了", "done")
+    if not worker:
+        print(
+            json.dumps(
+                dict(
+                    model=pr.load(folder / "case.json")["model"],
+                    primary=result["primary"],
+                    **result["quality"],
+                ),
+                ensure_ascii=False,
+            )
+        )
+    return 0 if result["quality"]["passed"] else 1
+
+
+def run(args):
+    label = args.label
+    suffix, payload = "", None
+    if args.case:
+        if args.model or args.preset is not None:
+            raise ValueError("--case と解析の種類・例題番号は同時に指定できません。")
+        src = args.case / "case.json" if args.case.is_dir() else args.case
+        cfg = pr.load(src)
+        model = cfg["model"]
+        p = cfg["parameters"].copy()
+        label = label or cfg["label"]
+    else:
+        model = args.model
+        p = pr.select(model, args.preset if args.preset is not None else 0)
+    for arg in args.set:
+        k, sep, v = arg.partition("=")
+        if not sep or k not in p or not v:
+            raise ValueError(f"解析条件を確認してください  {arg}")
+        p[k] = v if isinstance(p[k], str) else float(v)
+    if args.case and not args.geometry and p.get("shape") in pr.EXTENSIONS:
+        suffix, payload = pr.read_geometry(src.parent, cfg)
+    if args.geometry:
+        suffix = args.geometry.suffix
+        with args.geometry.open("rb") as f:
+            payload = f.read(pr.MAX_BYTES + 1)
+    pr.create(args.out, model, p, label, suffix, payload)
+    return calculate(args.out)
+
+
+def main():
+    for k in ("OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS"):
+        os.environ[k] = "1"
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    a = sub.add_parser(
+        "run", help="solve into a new directory, exit 1 on a missed engineering target"
+    )
+    a.add_argument("model", choices=list(pr.SPECS), nargs="?")
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--label", default="")
+    a.add_argument("--case", type=Path, help="case.json or saved case directory")
+    a.add_argument("--preset", type=int, help="zero-based preset index")
+    a.add_argument("--set", metavar="KEY=VALUE", action="append", default=[])
+    a.add_argument("--geometry", type=Path)
+    a = sub.add_parser(
+        "verify", help="check saved files and applicable projection certificates"
+    )
+    a.add_argument("directory", type=Path)
+    a = sub.add_parser(
+        "worker", help="internal child process for the local application"
+    )
+    a.add_argument("folder", type=Path)
+    a = sub.add_parser("serve", help="start loopback application")
+    a.add_argument("--root", type=Path, default=pr.ROOT / "build" / "runs")
+    a.add_argument("--open", action="store_true")
+    a.add_argument("--parent", type=int)
+    sub.add_parser("models", help="export parameters and example cases as JSON")
+    args = parser.parse_args()
+    try:
+        if args.action == "run":
+            return run(args)
+        if args.action == "verify":
+            status = pr.verify(args.directory)
+            print(json.dumps(status, ensure_ascii=False))
+            return int(not status["passed"])
+        if args.action == "worker":
+            return calculate(args.folder, True)
+        if args.action == "models":
+            print(json.dumps(pr.SPECS, ensure_ascii=False, indent=2))
+        if args.action == "serve":
+            from local_server import serve
+
+            serve(args.root, args.open, args.parent)
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        RuntimeError,
+        ArithmeticError,
+        TypeError,
+    ) as exc:
+        print("KASUMI", exc, file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

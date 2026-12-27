@@ -1,0 +1,79 @@
+.DEFAULT_GOAL := all
+.PHONY: all setup water app run check studies study-water study-shock
+.PHONY: check-evidence check-records check-simplex check-shock-lean study-steady study-local study-cad study-edges study-outlet
+PY = build/runtime/bin/python
+ARCHIVE = ../research/records/force-write
+FORMAL = ../research/proofs/formal
+SIMPLEX = check_arithmetic check_domain quadcheck check_mismatch check_pairing check_outlet check_force_interval
+T = ../kasumi-transport
+W = build/water
+APP = ../output/Kasumi-CAE.app
+export PYTHONPATH := .
+export PYTHONDONTWRITEBYTECODE := 1
+export VECLIB_MAXIMUM_THREADS := 1
+export OPENBLAS_NUM_THREADS := 1
+export OMP_NUM_THREADS := 1
+all: setup water
+setup: build/runtime/.ready
+build/runtime/.ready: requirements.txt
+	@mkdir -p build
+	test -x $(PY) || uv venv --python 3.12.14 build/runtime
+	uv pip sync --python $(PY) requirements.txt
+	uv pip check --python $(PY)
+	touch $@
+water: $(W)/solver $(W)/transport.metallib
+$(W):
+	mkdir -p $@
+$(W)/solver: solvers/water.mm solvers/water.hpp $(wildcard $(T)/*.hpp) $(T)/Transport.h | $(W)
+	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=14.0 -I$(T) $< -framework Metal -framework Foundation -o $@
+$(W)/transport.air: $(T)/transport.metal $(T)/Transport.h $(wildcard $(T)/*.metalh) | $(W)
+	xcrun -sdk macosx metal -std=metal3.1 -mmacosx-version-min=14.0 -Wall -Wextra -fno-fast-math -c $< -o $@
+$(W)/transport.metallib: $(W)/transport.air
+	xcrun -sdk macosx metallib $< -o $@
+
+app: all
+	mkdir -p $(APP)/Contents/MacOS
+	xcrun -sdk macosx swiftc -parse-as-library -target arm64-apple-macos14 -O -warnings-as-errors -framework Cocoa -framework WebKit desktop/Main.swift -o $(APP)/Contents/MacOS/KasumiCAE
+	cp desktop/Info.plist $(APP)/Contents/
+	codesign --force --sign - $(APP)
+	codesign --verify --strict $(APP)
+
+run: all
+	$(PY) cae.py serve --open
+check: all check-records check-simplex check-evidence
+	MTL_DEBUG_LAYER=1 $(PY) -W error -m unittest discover -s tests -v
+
+check-evidence: setup
+	$(PY) -W error tests/check_evidence.py
+
+check-records: setup
+	$(PY) tests/encode_case.py $(ARCHIVE)/cylinder | cmp - $(FORMAL)/CaseForceCylinder.lean
+	$(PY) tests/encode_case.py --drag $(ARCHIVE)/drag | cmp - $(FORMAL)/CaseForceDrag.lean
+	$(PY) tests/encode_patch.py $(ARCHIVE)/drag | cmp - $(FORMAL)/CaseForcePatch.lean
+	$(PY) tests/encode_cube.py $(ARCHIVE)/cube-x | cmp - $(FORMAL)/CaseForceCubeSource.lean
+	$(PY) tests/encode_polish.py $(ARCHIVE)/cube-x | cmp - $(FORMAL)/CaseForcePolish.lean
+	$(PY) -W error ../research/examples/check_force_write.py
+	$(PY) -W error tests/check_budget.py
+	$(PY) -W error tests/check_budget_cube.py
+
+check-simplex: setup
+	@set -e; test -z "$$PYTHONOPTIMIZE" || { echo 'Enable Python assertions'; exit 1; }; \
+	for test in $(SIMPLEX); do echo "Running $$test"; $(PY) -W error tests/simplex/$$test.py; done
+
+check-shock-lean: setup
+	test -n "$(MATHLIB_PROJECT)"
+	cd "$(MATHLIB_PROJECT)" && lake env "$(CURDIR)/$(PY)" "$(CURDIR)/tests/test_shock.py" --lean
+
+# These studies keep their engineering targets. Exit 1 records missed targets.
+studies:
+	$(MAKE) -k study-steady study-local study-edges study-cad study-outlet study-shock study-water
+study-steady study-local study-edges study-cad: setup
+	@out=$$(mktemp -d build/$@.XXXXXXXX) && echo "$@ results in $$out/data" && \
+	$(PY) -u tests/study_steady.py $(patsubst study-%,--%,$(filter-out study-steady,$@)) "$$out/data"
+study-outlet: setup
+	$(PY) -W error tests/test_outlet.py --stress
+	$(PY) -W error tests/test_outlet.py --study >build/outlet.csv
+study-shock: all
+	$(PY) tests/test_shock.py --study
+study-water: all
+	$(PY) tests/test_water.py --study

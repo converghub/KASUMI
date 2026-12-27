@@ -1,0 +1,23 @@
+{
+  "shape": "circle",
+  "length": 1.5,
+  "height": 1.0,
+  "width": 1.0,
+  "bore": 0.04,
+  "size": 0.9,
+  "thickness": 0.027,
+  "span": 0.11,
+  "cx": 0.74,
+  "cy": 0.5,
+  "cz": 0.5,
+  "angle": 0.0,
+  "pitch": 0.0,
+  "speed": 0.375,
+  "rho": 1.0,
+  "nu": 0.125,
+  "resolution": 3,
+  "surface_refine": 1.0,
+  "edge_refine": 1.0,
+  "levels": 0,
+  "linear": "auto"
+}

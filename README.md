@@ -1,6 +1,6 @@
 # KASUMI · 霞
 
-[日本語の案内](README.ja.md) · [Smoke experiments](kasumi-vector/README.md) · [Water impact](kasumi-crown/README.md) · [Air film](kasumi-crown-air/README.md) · [Research papers and Lean proofs](research/README.md)
+[日本語の案内](README.ja.md) · [Smoke experiments](kasumi-vector/README.md) · [Water impact](kasumi-crown/README.md) · [Air film](kasumi-crown-air/README.md) · [CAE](kasumi-cae/README.md) · [Research papers and Lean proofs](research/README.md)
 
 Move a heater through a glass chamber and watch the hot plume roll into vortices. Then slow down a falling water drop, step through the impact and see what changes when the air under it can compress.
 
@@ -9,6 +9,10 @@ KASUMI is a collection of interactive fluid simulations and rendering experiment
 ![KASUMI Prism renders blue smoke rising from an amber ring inside a glass chamber.](docs/prism.jpg)
 
 *Prism, the optical reference for the smoke experiments.*
+
+## Measure forces, heat and pressure
+
+Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the Metal toolchain and uv. [KASUMI CAE](kasumi-cae/README.md) imports a section or a single solid, runs a mesh study, and saves fields, checks and replayable projection data. Its five workspaces cover steady loads, duct losses, heat transport, free surfaces and shocks with different models. [WP 19](research/output/pdf/force-write.pdf) shows why a smaller flux error can still spoil the last bit of a frozen force contribution. These checks have specific discrete targets and leave model and mesh errors open.
 
 ## Place a solid in the flow
 
@@ -21,7 +25,7 @@ See the [guide and checks](kasumi-vector/OBJECTS.md) and [WP 15](research/record
 Use a Mac with Apple silicon, macOS 14 or later and Xcode with the Metal toolchain. Check the compiler with `xcrun -sdk macosx -find metal`. Dual needs `uv` and Python 3.12. The first build may fetch Python packages and generates about 85 MB of lookup tables. The apps are signed locally.
 
 ```sh
-git clone --branch research/heat-recovery https://github.com/converghub/KASUMI.git
+git clone https://github.com/converghub/KASUMI.git
 cd KASUMI
 make dual
 open output/Kasumi-Dual.app
@@ -50,6 +54,7 @@ Press **Space** to pause, **→** to step one frame and **G** to cycle between c
 
 | Command | Experiment | App location |
 | --- | --- | --- |
+| `make cae` | [Engineering cases and error checks](kasumi-cae/README.md) | `output/Kasumi-CAE.app` |
 | `make chamber` | [Original smoke chamber](kasumi/README.md) | `output/Kasumi.app` |
 | `make prism` | [Reference optics and still capture](kasumi-prism/README.md) | `output/Kasumi-Prism.app` |
 | `make live` | [Real-time rendering and frame pacing](kasumi-live/README.md) | `output/Kasumi-Live.app` |
@@ -63,7 +68,8 @@ Press **Space** to pause, **→** to step one frame and **G** to cycle between c
 
 ```sh
 make verify-data               # Verify saved water data and generate the HTML viewer
-MTL_DEBUG_LAYER=1 make check   # Build and exercise all seven apps in a Mac desktop session
+MTL_DEBUG_LAYER=1 make check   # Exercise the smoke and impact apps in a Mac desktop session
+make cae-check                 # Check the CAE solvers, projection data and rounding choices
 make fluid-check               # Run the smoke solver and tracer tests
 ```
 

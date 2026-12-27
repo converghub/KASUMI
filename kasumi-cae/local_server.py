@@ -1,0 +1,256 @@
+"""Single-user, loopback-only interface. No external resources or path inputs."""
+
+import json
+import mimetypes
+import os
+import re
+import secrets
+import shutil
+import signal
+import tempfile
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+from zipfile import ZIP_DEFLATED, ZipFile
+
+import project as pr
+from jobs import Jobs
+
+
+def packet(metadata, parts):
+    """JSON line followed by little-endian Float32 arrays, only for display."""
+    import numpy as np
+
+    return b"\n".join(
+        (
+            json.dumps(metadata, ensure_ascii=True, allow_nan=False).encode(),
+            b"".join(np.asarray(a, dtype="<f4").tobytes() for a in parts),
+        )
+    )
+
+
+def picture(folder, report, q):
+    import numpy as np
+
+    field = q["field"]
+    if field not in {k[0] for k in report["fields"]}:
+        raise ValueError("物理量を選択してください。")
+    frame = int(q.get("frame", "-1"))
+    if frame < -1 or frame >= len(report.get("frames", ())):
+        raise ValueError("表示時刻が範囲外です。")
+    file = report["frames"][frame][0] if frame >= 0 else "fields.npz"
+    if not re.fullmatch("[A-Za-z0-9_-]+[.]npz", file) or (folder / file).is_symlink():
+        raise ValueError("出力データ形式が違います。")
+    with np.load(folder / file, allow_pickle=False) as data:
+        names = "xyz" if report["dim"] == 3 else "xy"
+        plane = q.get("axis", "z")
+        if plane not in ("x", "y", "z") or (len(names) == 2 and plane != "z"):
+            raise ValueError("切断面を確認してください。")
+        pair = names.replace(plane, "")
+        axes = [data[c] for c in pair]
+        info = {
+            "axes": pair,
+            "size": [len(a) for a in axes],
+            "dim": report["dim"],
+            "height": None,
+        }
+        inputs = [field]
+        if all("u" + c in data for c in pair) and report["dim"] > 1:
+            inputs += ["u" + c for c in pair]
+        if len(names) == 3:
+            normal = data[plane]
+            pos = float(q.get("position", ".5"))
+            if not 0 <= pos <= 1:
+                raise ValueError("位置が範囲外です。")
+            idx = round(pos * (len(normal) - 1))
+            info.update(height=float(normal[idx]), index=idx, samples=len(normal))
+            arrays = [
+                np.take(data[k], idx, axis=names[::-1].index(plane)) for k in inputs
+            ]
+        else:
+            arrays = [data[k] for k in inputs]
+        return packet(dict(info, channels=inputs), axes + arrays)
+
+
+def skin(folder):
+    import numpy as np
+
+    with np.load(folder / "skin.npz", allow_pickle=False) as data:
+        keys = ("edges", "border") if "edges" in data else ("xyz", "tri", "pressure")
+        arrays = [data[k] for k in keys]
+        return packet({k: int(a.size) for k, a in zip(keys, arrays)}, arrays)
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "KASUMI"
+    sys_version = ""
+
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(30)
+
+    def log_message(self, *args):
+        # Keep the random session URL out of request logs.
+        pass
+
+    def headers_for(self, length, kind, status=200):
+        self.send_response(status)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(length))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
+        )
+
+    def send(self, data, kind="application/json; charset=utf-8", status=200):
+        if not isinstance(data, bytes):
+            data = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
+        self.headers_for(len(data), kind, status)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def archive(self, folder):
+        receipt = pr.load(folder / "receipt.json")
+        files = pr.datafiles(folder)
+        if {p.name: pr.digest(p) for p in files} != receipt["files"]:
+            raise ValueError("保存後に変更されたファイルがあります。")
+        with tempfile.TemporaryFile() as f:
+            with ZipFile(f, "w", compression=ZIP_DEFLATED, compresslevel=2) as z:
+                for p in [*files, folder / "receipt.json"]:
+                    z.write(p, p.name)
+            self.headers_for(f.tell(), "application/zip")
+            self.send_header(
+                "Content-Disposition",
+                f'attachment; filename="KASUMI-{folder.name}.zip"',
+            )
+            self.end_headers()
+            f.seek(0)
+            shutil.copyfileobj(f, self.wfile)
+
+    def dispatch(self, post):
+        srv = self.server
+        jobs = srv.jobs
+        url = urlsplit(self.path)
+        origin = self.headers.get("Origin")
+        if (
+            not url.path.startswith(srv.prefix)
+            or self.headers.get("Host") != srv.address
+            or url.netloc
+            or url.scheme
+            or (origin is not None and origin != "http://" + srv.address)
+            or self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none")
+            or (post and self.headers.get("X-Kasumi") != "1")
+        ):
+            return self.send(
+                {"error": "ローカル画面を開き直してください。"}, status=403
+            )
+        path = url.path[len(srv.prefix) :]
+        if post:
+            n = int(self.headers.get("Content-Length", "0"))
+            if not 0 <= n <= pr.MAX_BYTES + 16384 or self.headers.get(
+                "Transfer-Encoding"
+            ):
+                raise ValueError("ファイルは24 MiB以下にしてください。")
+            if path == "run":
+                body = self.rfile.read(n)
+                line, _, data = body.partition(b"\n")
+                if len(line) > 16384 or len(body) != n:
+                    raise ValueError("設定データを読み込めません。")
+                return self.send(jobs.add(json.loads(line), data or None))
+            if path.endswith("/cancel"):
+                jobs.cancel(path[:-7])
+                return self.send(True)
+        elif path in srv.static:
+            item = srv.static[path]
+            kind = mimetypes.guess_type(str(item))[0] or "application/octet-stream"
+            return self.send(item.read_bytes(), kind + "; charset=utf-8")
+        elif path == "models":
+            return self.send(pr.SPECS)
+        elif path == "list":
+            return self.send(jobs.rows())
+        elif path.count("/") == 1:
+            name, view = path.split("/")
+            folder = jobs.path(name, True)
+            report = pr.load(folder / "report.json")
+            if view == "result":
+                return self.send(dict(report, hasSkin=(folder / "skin.npz").is_file()))
+            if view == "plane":
+                q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=6).items()}
+                return self.send(picture(folder, report, q), "application/octet-stream")
+            if view == "skin" and (folder / "skin.npz").is_file():
+                return self.send(skin(folder), "application/octet-stream")
+            if view == "bundle":
+                return self.archive(folder)
+            if view == "verify":
+                return self.send(pr.verify(folder))
+        self.send({"error": "対象がありません。"}, status=404)
+
+    def respond(self, post):
+        try:
+            self.dispatch(post)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass
+        except (
+            ArithmeticError,
+            ValueError,
+            RuntimeError,
+            KeyError,
+            TypeError,
+            IndexError,
+            OSError,
+        ) as e:
+            self.send(
+                {
+                    "error": str(e)
+                    if isinstance(e, (RuntimeError, ValueError))
+                    else "入力と保存データを確認してください。"
+                },
+                status=400,
+            )
+
+    def do_POST(self):
+        self.respond(True)
+
+    def do_GET(self):
+        self.respond(False)
+
+
+def application(root):
+    static = pr.ROOT / "web"
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    try:
+        server.jobs = Jobs(root)
+    except Exception:
+        server.server_close()
+        raise
+    server.address = "127.0.0.1:" + str(server.server_port)
+    server.prefix = "/" + secrets.token_urlsafe(24) + "/"
+    server.static = {
+        f.name: f
+        for f in static.iterdir()
+        if f.suffix in (".js", ".css", ".html", ".svg")
+    }
+    server.static[""] = static / "index.html"
+    return server
+
+
+def serve(root, launch, parent):
+    stopping = threading.Event()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: stopping.set())
+    with application(root) as server:
+        try:
+            url = "http://" + server.address + server.prefix
+            print(url, flush=True)
+            if launch:
+                webbrowser.open(url)
+            server.timeout = 0.35
+            while not stopping.is_set() and (not parent or os.getppid() == parent):
+                server.handle_request()
+        finally:
+            server.jobs.close()
