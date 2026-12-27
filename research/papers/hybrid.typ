@@ -8,7 +8,7 @@
 
 #block(inset:(x:0pt,y:3pt))[
 #label("Abstract") \
-Even when the pressure data are fixed, separating spatial and temporal errors can require a certified value of an exponential. We reuse two coefficients from a rational enclosure to narrow the computational uncertainty in a three-continuum shock model. At every positive order, the new interval has less than $2/201$ of the previous width on every admissible time grid of positive duration. From order eight onward the fraction is below $1/59357$. The denominator and the numerator degree limit are unchanged. For the cap given by the largest time step, we derive the exact worst ratio at fixed total dimensionless time. One positive step attains it. A finite selector retains the original order zero and never requires a higher order to certify the same tolerance. We give Lean proofs of the uniform bounds, enclosure, reporting and selection guarantees, a separate sharpness argument, and reproducible rational checks.
+Separating spatial and temporal errors in a three-continuum shock model requires a certified value of an exponential. We reuse two coefficients of a rational enclosure while keeping its denominator and numerator degree limit. Using the largest time step gives a sharp upper bound on the ratio of new to original widths at each positive order. The ratio is below $1/103$ at all such orders and below $1/60948$ from order eight onward. One positive step is worst at fixed total time. The same sharp constants govern the excess of a six-component error bound over its pressure floor, even with one rational gauge of positive width. A finite selector retains the original order zero and never requires a higher order for the same tolerance. We prove these results in Lean and check 610 rational input lines independently.
 ]
 
 #mini[Keywords #h(5pt) Shock heating · Rational enclosures · Verified computation · Optimal recovery]
@@ -128,11 +128,11 @@ For the identity, the case $n=0$ is immediate, and the sum of the two equations 
 
 Write the two endpoints of order $n+1$ in the basis of order $n$. Their last coefficients become $u_n (x)$ and $u_n (x(1-z theta_n))$. Both arguments lie in $[0,z]$. Since $r_n^u (x)$ increases weakly with $u$, this proves nesting. Every later interval lies within its own original pair, which brackets the target and has width at most $x^(n+1)$ at order $n$. Letting the order grow proves containment in each fixed new interval. #box[$square.stroked.small$]
 
-#slot([Why keep order zero?])[At $n=0$ both proposed coefficients vanish. Their common value yields $(1-x)/(1+x)$, strictly below $e^(-2x)$ for $0<x<1$, as seen by differentiating the log ratio. The hybrid rule uses the original pair at zero. It makes no assertion that this pair is the best possible order-zero enclosure.]
+#slot([Why keep order zero?])[At $n=0$ both proposed coefficients vanish. Their common value yields $(1-x)/(1+x)$, strictly below even the old order-three lower bound when $0<x<1$ since $c_3=2/3$. The hybrid rule uses the original pair at zero. It makes no assertion that this pair is the best possible order-zero enclosure.]
 
 == 3.2#h(.45em)How close are the local coefficients to optimal?
 
-For $0<z<=1/14$ one can allow exact real coefficients for the same lower-degree terms. Let $H(x)=(1+x)e^(-2x)$. The coefficient giving the exact value at $x>0$ is
+For $n>=1$ and $0<z<=1/14$ allow exact real coefficients for the same lower-degree terms. Let $H(x)=(1+x)e^(-2x)$. The coefficient giving the exact value at $x>0$ is
 $ u_n^* (x)=(H(x)-(1-x)p_n (x))/x^(n+1)
  = c_n + 1/(n!) integral_0^1 (1-t)^n H^((n+1)) (t x) dif t . $
 The last expression follows from Taylor’s integral remainder. It is monotone since $H^((k)) (x)=(-2)^k e^(-2x)(1+x-k/2)$ has fixed sign for $k=n+2$ on this interval. Thus the optimal endpoints are $c_(n+1)$ and $u_n^* (z)$. This is a one-sided version of the monotone derivative principle in Streeter and Dillon [3, Theorem 1].
@@ -181,7 +181,7 @@ Now $abs(d_n)<=2/3$ always and $abs(d_n)<=abs(d_8)=16/14175$ for $n>=8$. The res
 
 #linebreak-section(5,[The exact worst grid at a prescribed total])
 
-The preceding proof allows a common cap independent of the partition. The executable rule uses $z=m$. That choice yields a stronger result. This section gives its paper proof separately from the uniform Lean bounds in Theorem 3.
+Theorem 3 allows a cap independent of the partition. Using the largest step itself gives the following exact result. Appendix A extends it to rational observations and six-component reports.
 
 #lead([Theorem 4. Sharp reduction with the actual maximum.])[
 Fix $0<s<=1/14$, $n>=1$. Over all finite nonnegative lists of total $s$, when $z=m$,
@@ -190,17 +190,19 @@ Equality holds precisely for one positive step, allowing any number of zero step
 $ s_* = 16/(17(33+12 sqrt(7))) approx 0.014535765 . $
 ]
 
-#emph[Proof.] We first compare two product differences on the *same* list, with $0<=u<=w<=1$ and $q=w-u$. Let $g(L)=Delta_L (0,1)$ and $E(L)=Delta_L (u,w)-q g(L)$. The excess $E$ vanishes for a single step. For the list $L'$ obtained by prepending $x$ to $L$, write $l=r_n^0 (x)$, $h=x^(n+1)/(1+x)$. Direct subtraction gives
+#emph[Proof.] We first compare two product differences on the *same* list, with $0<=u<=w<=1$ and $q=w-u$. Let $g(L)=Delta_L (0,1)$ and $E(L)=Delta_L (u,w)-q g(L)$. The excess $E$ vanishes for a single step. For the list $L'$ obtained by prepending $x$ to $L$, put $h=x^(n+1)/(1+x)$. Direct subtraction gives
 $ E(L')=r_n^u (x) E(L)+q u h g(L) - q h(M_L (1)-M_L (w)). $
-Here $0<=r_n^u (x)<=1$, $h<=x$ and $0<=g(L)<=P_(n+1)(L)$ by Lemma 2. Place a largest entry last. At each insertion the excess increases above its previous nonnegative upper bound by at most $q x$ times the power sum on the full list. Induction gives
-$ E <= q(s-m) P_(n+1). $
-Taking $u=a_n$, $w=b_n$, so that $q=m abs(d_n)$, and using $g_n>=(1-2s)P_(n+1)>0$ gives
+Here $0<=r_n^u (x)<=1$, $h<=x$ and $0<=g(L)<=P_(n+1) (L)$ by Lemma 2. Place a largest entry last. If $E(L)<=b$ for a nonnegative $b$, then $E(L')<=b+q x P_(n+1)$ using the power sum on the full list. This avoids any assumption on the sign of $E(L)$. Induction gives $E<=q(s-m)P_(n+1)$. In fact the argument allows any one distinguished entry in place of $m$.
+
+If $q=m r$ with $r>0$, rearranging that last bound gives
+$ Delta_L (u,w)+(s-m)r(g_n-m P_(n+1)) <= s r g_n . $
+By Lemma 2, $g_n>=(1-2s)P_(n+1)>m P_(n+1)$ since $m<=s<=1/14$ and $s>0$. Thus the correction on the left is positive precisely when $m<s$. For $u=a_n$ and $w=b_n$, take $r=abs(d_n)$ to get
 $ hat(g)_n/g_n <= m abs(d_n)(1+(s-m)/(1-2s)) <= s abs(d_n) . $
-The last inequality is strict if $m<s$, since $m<1-2s$. If $m=s$, zero entries contribute factors of one and the local width ratio is exact.
+If $m=s$, zero entries contribute factors of one and the local width ratio is exact.
 
 To maximize $s$ take $v=ell$ and the full allowed time. Putting $p=ell-1>0$ gives
 $ 16/(17s)= 9p+33+28/p >= 33+12 sqrt(7) . $
-Equality requires $p=2 sqrt(7)/3$. Nondegenerate bands and rational inputs approach the same supremum by continuity. The smallest possible old-to-new width ratio is approximately $103.194$ across positive orders and $60948.805$ across orders at least eight. #box[$square.stroked.small$]
+Equality requires $p=2 sqrt(7)/3$. Thus the maximum requires one positive step, the full window, and $ell=v=1+2 sqrt(7)/3$. Over these real schedules the minimum original-to-new width ratio is approximately $103.194$ across positive orders and $60948.805$ across orders at least eight. #box[$square.stroked.small$]
 
 == 5.1#h(.45em)Why the largest step alone can mislead
 
@@ -234,7 +236,7 @@ since $A+abs(w)=lambda max(g-a,b-g)<=R$. The other components cost at most $R$.
 
 The excess above $R$ is $(h-(R-A))_+$, with $t_+=max(t,0)$. If $0<=hat(h)<=c h$ for $0<=c<=1$, the excess at $hat(h)$ is at most $c$ times the original excess. Apply Theorem 3. #box[$square.stroked.small$]
 
-#slot([Sharpness of the excess ratio.])[The same argument transfers Theorem 4. When $R=A$, the excess equals the half-width, so the sharp ratio for $z=m$ is attained by one positive step. One gauge suffices, since both $f$ and $p-f(p)$ are increasing and change by at most the change in $p$. If $R>A$, both bounds can coincide with $R$ even when the two half-widths differ substantially.]
+#slot([Sharpness of the excess ratio.])[The same argument transfers Theorem 4. When $R=A$, the excess equals the half-width. One positive step attains the fixed-total ratio. A single gauge suffices. Appendix A shows why no smaller universal multiplier works even if the inputs must be rational and the band has positive width. If $R>A$, both bounds can coincide with $R$ even when the two half-widths differ substantially.]
 
 == 6.2#h(.45em)How to reproduce the pressure triple
 
@@ -361,7 +363,7 @@ Of 330 reports at positive time and positive order, 120 had one positive step an
 
 == 10.1#h(.45em)Tracing each claim
 
-The eight new modules prove 67 named results under `Kasumi.InstrumentReview`. The correspondence in `records/hybrid/claims.tsv` includes relevant earlier results.
+The eight modules below prove 67 named results. The twelve in Appendix B prove 85 more. The 194 entries in `records/hybrid/claims.tsv` also include selected earlier results.
 
 #tight[#table(columns:(95pt,100pt,1fr),
 [Result],[Lean module],[Selected theorems],
@@ -375,7 +377,7 @@ The eight new modules prove 67 named results under `Kasumi.InstrumentReview`. Th
 [Corollary 7],[`ReviewHybrid`],[`same_none`, `earliest`, `never_later`, `hybrid_six`],
 )]
 
-The audit uses Lean 4.19.0 with a pinned mathlib, trust level zero and a kernel replay of the local import closure. The allowed foundational dependencies are propositional extensionality, classical choice and quotient soundness. Sections 3.2, 5 and 7.2, and sharpness of the excess ratio in Section 6, are paper arguments. The printed manuscript, interface, runtime and test harness are outside the statements checked in Lean.
+The audit uses Lean 4.19.0 with a pinned mathlib, trust level zero and a kernel replay of the local import closure. The allowed foundational dependencies are propositional extensionality, classical choice and quotient soundness. The local optimality comparison in Section 3.2 and the transcendence argument in Section 7.2 remain paper proofs. For Corollary 9 the formal statements use the exact radicals. The integer comparisons are also checked in Appendix B. The printed manuscript, interface, runtime and test harness are outside the statements checked in Lean.
 
 == 10.2#h(.45em)Which results are specific to this model?
 
@@ -395,3 +397,74 @@ An AI coding assistant contributed to the arguments, formalization, tests and te
 #ref(8)[S. Park and H. Thies (2024). #link("https://doi.org/10.4230/LIPIcs.ITP.2024.30")[A Coq formalization of Taylor models and power series for solving ordinary differential equations]. #emph[LIPIcs, ITP] 309, article 30.]
 #ref(9)[M. Vocciante, V. Mantelli, N. Aloi, A. P. Reverberi and V. G. Dovì (2014). #link("https://doi.org/10.3303/CET1439280")[Application of interval analysis to the reconciliation of process data when models subject to uncertainties are used]. #emph[Chem. Eng. Trans.] 39, 1675–1680.]
 ]
+
+#linebreak-section("A",[Sharpness with rational pressure measurements])
+
+The maximizing pressure in Theorem 4 is irrational, and the maximizing band has zero width. An implementation taking rational data with nonzero measurement uncertainty might therefore admit a better universal bound. We address that question using a single gauge.
+
+#lead([Theorem 8. Least universal multipliers.])[
+Fix $n>=1$, use $z=m$, and write $c=s_* abs(d_n)$. For rational data as in Section 2 with $T>0$,
+$ hat(h)_n <= s abs(d_n) h_n <= c h_n, quad
+hat(B)_n-R <= s abs(d_n) (B_n-R) <= c (B_n-R). $
+In either comparison the number $c$ is the least multiplier valid on all such inputs. This remains true if $N=1$, $ell<v$ and the sole pressure and sum intervals both equal $[ell,v]$. The width ratio $hat(h)_n/h_n$ is then strictly below $c$. We state the second comparison without division, since $B_n-R$ may be zero on other data.
+]
+
+== A.1#h(.45em)How far is a band from the maximum?
+
+Since $K>0$, Theorem 4 gives the width bound after scaling by $K/2$. Proposition 5 transfers it to excess, using $0<s abs(d_n)<=c<1$. To see why smaller constants fail, take one step occupying the full allowed window. Put $ell_* = 1+2 sqrt(7)/3$ and $D_0=(3ell+1)(3v+4)$. Direct expansion gives
+$ D_0-(ell-1)(33+12 sqrt(7))=9(ell-ell_*)^2+3(3ell+1)(v-ell), $
+$ s_*-s=s_* (9(ell-ell_*)^2+3(3ell+1)(v-ell))/D_0. $
+In particular $s<s_*$ whenever $ell<v$. For $0<delta<=1$ choose rational endpoints $ell_*<ell<v<ell_*+delta$. The numerator on the right is less than $delta (9+3(3ell+1))<delta D_0$, using $9<4(3ell+1)$ and $3v+4>7$. Thus $s_*-delta<s<s_*$. The one-step width ratio $s abs(d_n)$ can exceed any prescribed $y<c$ by taking $delta<=s_*-y/abs(d_n)$. This proves sharpness for the rational widths.
+
+== A.2#h(.45em)One gauge also realizes the excess
+
+Use that same band as both intervals of the sole gauge. The sum coordinate forces worst error at least $(v-ell)/2$ before multiplication by $lambda$. Reporting the midpoint and its own two responses attains it. Indeed $f'(p)=1-16/(p+3)^2$ lies in $[0,1]$ for $p>=1$, so the same is true of the derivative of $p-f(p)$. Hence $R=A=lambda (v-ell)/2>0$. Both excesses equal the corresponding positive half-widths. The very same rational example disproves every $y<c$ for the six-component excess. #box[$square.stroked.small$]
+
+#lead([Corollary 9. Two ranges of orders.])[
+The least multipliers for both comparisons across $n>=1$ and across $n>=8$ are respectively
+$ (2s_*)/3 < 1/103, quad (16s_*)/14175 < 1/60948 . $
+]
+
+By Table 1 the two ranges include an order realizing their largest $abs(d_n)$. Apply Theorem 8 separately at those orders. The reciprocal multipliers lie strictly between $103$ and $104$, and between $60948$ and $60949$, as follows by squaring after isolating the positive radical. These integers summarize the exact constants. The bounds concern excess above $R$. The full guarantee can stay unchanged.
+
+#linebreak-section("B",[Tests of sharpness and proof correspondence])
+
+== B.1#h(.45em)Rational approach to the limiting band
+
+In addition to the 428 lines in Table 3, we check 182 fixed-order reports. From the research directory, with the verified modules retained, run
+
+#block(inset:(left:8pt))[
+`python3 -B examples/check_hybrid_sharp.py build/hybrid-sharp-cases`
+]
+
+For $k in {1,2,4,6,8,12,16,20,24}$ take $Q=10^k$, $j=floor(2 Q sqrt(7)/3)$ and
+$ ell=1+(j+1)/Q, quad v=ell+1/Q. $
+The pressure width is $1/Q$. The gap $s_*-s$ is between zero and $2/Q$ by Appendix A. We use one step, the full window, one gauge and orders $1,2,3,4,8,10$. The resulting 54 ratios agree with the equality in Theorem 4 at each total. We compare each ratio with the irrational upper bound by integer squares. Rounded reciprocals appear below.
+
+#align(center,table(columns:(100pt,130pt,140pt),align:(left,right,right),
+[Band width],[$h_1/hat(h)_1$],[$h_8/hat(h)_8$],
+[$10^(-1)$],[105.701042],[62429.677734],
+[$10^(-2)$],[103.445540],[61097.522213],
+[$10^(-4)$],[103.196262],[60950.292527],
+[$10^(-6)$],[103.193769],[60948.819822],
+table.hline(stroke:.5pt+rule),
+[Limit],[103.193744],[60948.804946],
+))
+#caption([Table 4.])[A single gauge with a narrowing pressure band. The two columns also give the ratios of original to new excess above $R$. The limit row uses the exact constants from Corollary 9.]
+
+== B.2#h(.45em)Splitting a fixed time
+
+For each of the 32 ordered compositions of six, let each part give that many sixths of the full window for $[2,4]$. Insert a zero step at both ends. Run orders $1,2,3,8$ on this one-gauge problem. Of these 128 reports, four use just one positive step and attain equality at the given $s$. On the 124 other reports the width ratio lies strictly below $s abs(d_n)$. Every one of the 31 split grids at order two exceeds $m abs(d_2)$. Across both experiments the test also checks the positive correction in Section 5, the failure of direct substitution at order zero and equality of the width and excess ratios.
+
+== B.3#h(.45em)Additional Lean results
+
+The following modules have prefix `HybridSharp`. The theorem names are in `Kasumi.HybridSharp`.
+
+#tight[#table(columns:(95pt,120pt,1fr),
+[Result],[Module suffixes],[Selected theorems],
+[Section 5],[`Product`, `Grid`, `Extrema`],[`omit_one`, `compensated`, `sharp_ratio`, `fixed_best`],
+[Sections 3 and 5.1],[`Exception`],[`zero_missing`, `equal_pair_failure`],
+[Theorem 4],[`Clock`, `Mesh`, `Physical`],[`schedule_max`, `physical_upper`, `physical_best`, `best_all`, `best_late`],
+[Theorem 8],[`Transfer`, `Near`, `Rational`],[`rational_strict`, `gauge_limit`, `rational_best`, `same_time`],
+[Theorem 8 and Corollary 9],[`OneGauge`, `Reports`],[`one_radius`, `best_excess`, `best_excess_all`, `best_excess_late`],
+)]

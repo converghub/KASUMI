@@ -1,0 +1,11 @@
+{
+  "above_local": 31,
+  "approach": 54,
+  "composition": 128,
+  "equal": 58,
+  "order_at_least_eight": 50,
+  "order_zero_failure": 182,
+  "strict": 124,
+  "total": 182,
+  "two_equal_exception": 1
+}

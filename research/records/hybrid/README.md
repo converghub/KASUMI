@@ -1,6 +1,6 @@
 # 06　圧力観測を変えずに六成分の計算区間を狭める
 
-**同じ正次数で、計算に由来する区間幅を第1稿の $2/201$ 未満に抑える。** 8次以上では $1/59357$ 未満になる。正の比較時間と、この解族の時間条件が必要である。[英語原稿](../../output/pdf/hybrid.pdf)・[組版ソース](../../papers/hybrid.typ)・[Leanの定理対応表](claims.tsv)・[監査記録](audit.txt)を収めた。
+**実際の最大刻みを使うと、同じ正次数での計算区間の幅は第1稿の $1/103$ 未満に縮む。8次以上では $1/60948$ 未満になる。** 六成分の誤差上限が圧力観測で決まる下限を超えていれば、その差にも同じ評価が成り立つ。すでに差がゼロならゼロのまま保つ。正の比較時間と、この解族の時間条件が必要である。[英語原稿](../../output/pdf/hybrid.pdf)・[組版ソース](../../papers/hybrid.typ)・[Leanの定理対応表](claims.tsv)・[監査記録](audit.txt)を収めた。
 
 ここで比較するのは、空間離散後の連続時間解の総内部エネルギー増分 $U$ を挟む有理区間の幅である。圧力観測の限界は変わらず、計算時間の倍率も意味しない。対象は第1稿の三相の平面衝撃波と横せん断を持つ解族で、所定の射影の下で異なる圧力列が同じ数値履歴を持つ。一般の格子データでの熱源識別や、全マッハ数での連成方程式全体の解誤差は保証していない。
 
@@ -68,10 +68,26 @@ id order ell v a b n   m dt1 ... dtm l1 u1 ... lN uN
 
 無次元刻みを $x_i=256\Delta t_i/(17(3v+4))$、総和を $s$、上限を $z$ とする。第1稿の漸化式で既に得ている $c_{n+1},c_{n+2}$ を使い、$d_n=c_{n+2}-c_{n+1}$ と置く。$n\ge1$ では分子の末尾への補正係数を $0,1$ から、$c_{n+1}$ と $c_{n+1}+zd_n$ の小さい方・大きい方に替える。分母 $1+x_i$ と分子の次数上限 $n+1$ を保つ。0次ではこの二係数がともに0となり真値を挟めないので、第1稿の0次を残す。
 
-- [局所区間](../../proofs/formal/ReviewCage.lean)・[積の評価](../../proofs/formal/ReviewProduct.lean)・[時間窓の評価](../../proofs/formal/ReviewPhysical.lean)により、$\max_i x_i\le z\le1/68$ で冒頭の保証を得た。実装は $z=\max_i x_i$ を使う。固定値 $1/68$ でも一律保証は有効である。
+- [局所区間](../../proofs/formal/ReviewCage.lean)・[積の評価](../../proofs/formal/ReviewProduct.lean)・[時間窓の評価](../../proofs/formal/ReviewPhysical.lean)により、$\max_i x_i\le z\le1/68$ の範囲で計算幅は同じ正次数の旧方式の $2/201$ 未満、8次以上では $1/59357$ 未満になる。定数 $z=1/68$ でも使える。実装は $z=\max_i x_i$ を使い、さらに強い冒頭の保証が効く。
 - [有理演算](../../proofs/formal/ReviewRational.lean)と[六成分](../../proofs/formal/ReviewReceipt.lean)は、すべての許容圧力列と $U$ の区間全体の組合せに対して、実現可能な報告の最小最悪半径が $\max(R,A+\hat h_n)$ であることを保証する。真の $U$ は区間内にあるので同じ上限が効く。真の $U$ を厳密に知っているときの最適半径は $R$。
 - [二候補への絞り込み](../../proofs/formal/ReviewPilot.lean)、[正次数の選択](../../proofs/formal/ReviewAuto.lean)、[0次を含む選択](../../proofs/formal/ReviewHybrid.lean)により、許容上限 $R+\varepsilon$ を満たす最初の次数を選ぶ。両方式の返却不能条件は一致し、新次数は旧次数以下。この区間列の中での最初の合格である。
-- **紙面証明**の定理4は、$s>0$ を固定し $z$ を実際の最大刻みにすると、同次数の計算幅の比が最大 $s|d_n|$ になり、正の刻みが1個のときに限り等号となると示す。第3.2節の局所最適な係数との比較、第6節末の上乗せ分の鋭さ、第7.2節の超越数による議論も紙面の範囲。査読と先取性の確認は済んでいない。
+
+## 今回の改訂で証明した最良定数
+
+旧方式と現方式の計算半幅を $h_n,\hat h_n$、六成分の保証上限を $B_n,\hat B_n$ とする。$n\ge1$、$T>0$、$z=m=\max_i x_i$ では
+
+$$
+\frac{\hat h_n}{h_n}\le s\lvert d_n\rvert\le s_*\lvert d_n\rvert,\qquad
+\hat B_n-R\le s\lvert d_n\rvert(B_n-R),
+\qquad
+s_*=\frac{16}{17(33+12\sqrt7)}.
+$$
+
+1. [定理4の積の評価](../../proofs/formal/HybridSharpProduct.lean)と[補正項](../../proofs/formal/HybridSharpGrid.lean)により、総和 $0<s\le1/14$ を固定すると、計算半幅の比が最大 $s\lvert d_n\rvert$ になる。[等号の必要十分条件](../../proofs/formal/HybridSharpExtrema.lean)は正の刻みが1個だけあること。長さ0の刻みは任意の位置に挿入できる。右辺の $s$ を $m$ に替えた式は、正の等しい2刻みを2次で計算すると[破れる](../../proofs/formal/HybridSharpException.lean)。
+2. [許容時間の最大値](../../proofs/formal/HybridSharpClock.lean)と[実際の最大刻み](../../proofs/formal/HybridSharpMesh.lean)を合わせると、実数上で比が $s_*\lvert d_n\rvert$ に達するのは、正の刻みが1個、比較時間が窓の上限、圧力比の帯域が $\ell=v=1+2\sqrt7/3$ のときに限る。[実数での最良定数](../../proofs/formal/HybridSharpPhysical.lean)は全正次数で $2s_*/3$、8次以上で $16s_*/14175$ になる。逆数はそれぞれ約103.194と60948.805。ここでは旧方式の幅を現方式の幅で割った。
+3. [有理データへの移行](../../proofs/formal/HybridSharpTransfer.lean)では、$\ell<v$ のときこの最大値には届かない。それでも[幅が正の有理区間の列](../../proofs/formal/HybridSharpNear.lean)で任意に近づける。[定理8](../../proofs/formal/HybridSharpRational.lean)はこの最良定数を有理演算にも保証する。さらに[計器を1個にした例](../../proofs/formal/HybridSharpOneGauge.lean)で、計器と和に同じ区間を与えると $R=A>0$ となる。このとき二方式の上乗せ分はそれぞれの計算半幅に等しい。[系9](../../proofs/formal/HybridSharpReports.lean)では、上乗せ分に関する一律の倍率にもこれ以上小さい値を採用できないと証明した。$B_n=R$ の場合にも式が意味を持つよう、上乗せ分による割り算はしない。
+
+今回の12モジュール85件を含む計20モジュール152件をLeanで証明した。対応表には既存42件も収録した。第3.2節の局所最適な係数との比較と第7.2節の超越数による議論は紙面証明である。系9の最良定数は根号を含む式までLeanで示し、整数103・60948との比較は独立検算でも確認した。査読と先取性の確認は済んでいない。
 
 ## 独立再計算
 
@@ -79,8 +95,13 @@ id order ell v a b n   m dt1 ... dtm l1 u1 ... lN uN
 python3 -B examples/check_hybrid.py build/hybrid-cases
 diff records/hybrid/summary.json build/hybrid-cases/summary.json
 diff records/hybrid/orders.csv build/hybrid-cases/orders.csv
+python3 -B examples/check_hybrid_sharp.py build/hybrid-sharp-cases
+diff records/hybrid/sharp.json build/hybrid-sharp-cases/sharp.json
+diff records/hybrid/sharp.csv build/hybrid-sharp-cases/sharp.csv
 ```
 
 [検査コード](../../examples/check_hybrid.py)はPython標準ライブラリの有理数で、圧力断面の全頂点と停留候補、指数関数の交代級数、各方式の先行する全次数を検査する。最初の166行は旧実験の入力とバイト単位で同じことをハッシュで検査する。検査結果に実行速度は含めていない。
 
 [集計](summary.json)の428件中、六成分を返したものは自動299件・固定82件。27件は `symbolic`、20件は不正入力を拒否した。[条件別の次数表](orders.csv)で、自動299件のうち231件は次数低下、68件は同じ次数だった。各方式が最初に合格したところで止めると、保証上限は124件で縮小、42件で同じ、133件で拡大した。いずれも許容範囲内である。計算幅の一律改善は**同じ次数で比べた場合**に成立する。
+
+[最良定数の追加検査](../../examples/check_hybrid_sharp.py)はすべて計器1個で、幅が正の有理データを使う。[182件の集計](sharp.json)と[各件の比](sharp.csv)を収録した。最良定数に近づく帯域9種類を6通りの次数で試した54件と、許容時間の6分の1を単位とする順序付き分割32種類を4通りの次数で試した128件から成る。正の刻みが1個の58件は総和を固定した上限に一致し、残る124件はすべて下回った。2次で複数に分けた31件はすべて $m\lvert d_2\rvert$ を超えた。帯域の幅を $10^{-24}$ まで狭めた例を含み、論文の表4の丸めも分数と整数の平方で検算できる。
