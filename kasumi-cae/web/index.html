@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KASUMI CAE</title>
+    <link rel="stylesheet" href="lab.css" />
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="40"
+          height="34"
+          viewBox="0 0 40 34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+        >
+          <path
+            d="M2 11H10C19 11 18 3 28 3H37 M2 17H9C20 17 18 9 28 9H37 M2 23H10C19 23 18 31 28 31H37 M16 17H22"
+          />
+          <circle cx="29" cy="18" r="4.7" fill="#ef8745" stroke="none" />
+        </svg>
+        <span>KASUMI<em>CAE</em></span>
+      </div>
+      <nav aria-label="解析対象" id="models"></nav>
+      <button id="openHistory" class="soft">
+        <span data-icon="time"></span>履歴<b id="total">0</b>
+      </button>
+    </header>
+    <div class="workspace">
+      <aside>
+        <div class="scroller" id="setup">
+          <div class="kicker">INPUT <i></i> SI</div>
+          <h1 id="modelTitle">解析条件</h1>
+          <div id="description" class="help"></div>
+          <label class="over">例題から設定<select id="preset"></select></label>
+          <label class="over">保存名<input id="label" maxlength="80" autocomplete="off" /></label>
+          <div id="form"></div>
+          <div id="batchFields">
+            <label class="batch"><input type="checkbox" id="study" />格子を3段階で比較</label>
+            <div hidden id="sizes">
+              <p></p>
+              <div id="suite"></div>
+            </div>
+          </div>
+        </div>
+        <div id="footer">
+          <p id="error" role="alert" hidden></p>
+          <button class="primary" id="solve">
+            <span data-icon="play"></span><span>この条件で計算</span><kbd>⌘ ↵</kbd>
+          </button>
+          <p>端末内で計算・自動保存</p>
+        </div>
+      </aside>
+      <main id="result">
+        <div id="top">
+          <div class="clip">
+            <div class="kicker" id="stamp">RESULT</div>
+            <h2 id="title">解析結果を準備中</h2>
+          </div>
+          <span id="edited" hidden>条件を編集中</span>
+          <button id="reuse" class="soft" title="計算時の入力を左側に復元" hidden>
+            <span data-icon="reset"></span>条件を戻す
+          </button>
+          <a id="save" class="soft" hidden download><span data-icon="save"></span>結果一式</a>
+        </div>
+        <div id="progressArea" hidden>
+          <div id="waiting"></div>
+          <h3 id="stage"></h3>
+          <progress id="progress" max="1"></progress>
+          <p id="hint"></p>
+          <button id="stop">計算を中止</button>
+        </div>
+        <div id="series" hidden></div>
+        <article id="readings" hidden>
+          <section class="display" id="display">
+            <div class="toolbar">
+              <select id="field" aria-label="表示する物理量"></select>
+              <label id="planeBox" hidden
+                ><select id="axis" aria-label="断面">
+                  <option value="z">XY</option>
+                  <option value="y">XZ</option>
+                  <option value="x">YZ</option></select
+                ><input
+                  aria-label="断面位置"
+                  type="range"
+                  id="slice"
+                  min="0"
+                  max="1000"
+                  value="500" /><output id="at"></output
+              ></label>
+              <button id="orbit" aria-pressed="false" hidden>物体表面</button>
+              <span class="fill"></span>
+              <button id="lines" aria-pressed="true">流線</button>
+              <button id="mesh" aria-pressed="false">格子</button>
+              <button id="fit" title="全体を表示" aria-label="表示をリセット" data-icon="fit"></button>
+              <button
+                id="expand"
+                aria-pressed="false"
+                title="表示を広げる"
+                aria-label="拡大"
+                data-icon="expand"
+              ></button>
+            </div>
+            <div class="canvas">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="計算した物理量の表示。ドラッグで移動、スクロールで拡大"
+              ></canvas>
+              <output id="probe" hidden></output>
+              <div id="notice" hidden></div>
+            </div>
+            <div class="legend">
+              <span id="unit"></span><span id="min"></span>
+              <div id="scale"></div>
+              <span id="max"></span><span class="fill"></span><span id="tip"></span>
+            </div>
+            <div id="player" hidden>
+              <button id="play" aria-label="時間変化を再生・停止">再生</button
+              ><input id="frame" aria-label="時刻" type="range" min="0" /><output id="time"></output
+              ><button id="last">最終場</button>
+            </div>
+          </section>
+          <div id="summary"></div>
+          <div class="lower">
+            <div class="tabs" id="tabs" aria-label="出力項目">
+              <button data-tab="checks">検査<span id="badge"></span></button>
+              <button data-tab="metrics">物理量</button>
+              <button data-tab="graphs">グラフ</button>
+              <button data-tab="bound">誤差保証</button>
+              <button data-tab="scope">適用範囲</button>
+              <button data-tab="config">計算条件</button>
+            </div>
+            <div id="panel"></div>
+          </div>
+          <div id="bottom"><span id="method"></span><button id="verify">記録を再検査</button></div>
+          <div id="verified" role="status"></div>
+        </article>
+      </main>
+    </div>
+    <dialog id="history">
+      <div class="row">
+        <h2>解析履歴</h2>
+        <button id="closeHistory">閉じる</button>
+      </div>
+      <div class="row">
+        <input type="search" id="search" placeholder="保存名を検索" aria-label="履歴を検索" /><select
+          id="filter"
+          aria-label="種類で絞り込む"
+        >
+          <option value="">すべての解析</option>
+        </select>
+      </div>
+      <div id="past"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

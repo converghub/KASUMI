@@ -1,0 +1,63 @@
+theorem	module	declaration
+2.1	FiniteWidthRigidity	Kasumi.Buried.Moment.Higher.FiniteWidth.rigid_at_nodes
+2.1	FiniteWidthRigidity	Kasumi.Buried.Moment.Higher.FiniteWidth.rigid
+Lemma 1	FiniteWidthNecessary	Kasumi.Buried.Moment.Higher.FiniteWidth.end_signs
+Lemma 1	FiniteWidthNecessary	Kasumi.Buried.Moment.Higher.FiniteWidth.signs_force
+Lemma 2	FiniteWidthCriticalSign	Kasumi.Buried.Moment.Higher.FiniteWidth.turn
+Lemma 2	FiniteWidthCriticalSign	Kasumi.Buried.Moment.Higher.FiniteWidth.falling
+Lemma 3	FiniteWidthEnclosure	Kasumi.Buried.Moment.Higher.FiniteWidth.bracket
+Lemma 3	FiniteWidthEnclosure	Kasumi.Buried.Moment.Higher.FiniteWidth.better
+4.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_unique
+4.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_one
+4.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_brackets
+4.1	FiniteWidthCritical	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_least
+Lemma 4	FiniteWidthSlots	Kasumi.Buried.Moment.Higher.FiniteWidth.slot
+Lemma 4	FiniteWidthSlots	Kasumi.Buried.Moment.Higher.FiniteWidth.field_slots
+Lemma 4	FiniteWidthSufficiency	Kasumi.Buried.Moment.Higher.FiniteWidth.field_apart
+5.1	FiniteWidthLocal	Kasumi.Buried.Moment.Higher.FiniteWidth.test_all
+5.1	FiniteWidthNecessary	Kasumi.Buried.Moment.Higher.FiniteWidth.unit_sharp
+5.2	FiniteWidthJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.improvement
+1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_width
+1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.basic_width
+1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.requested_width
+1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.design_monic
+1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_family
+1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.floor_bound
+1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.optimal
+1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.sharp_cutoff
+1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.above
+Algorithm 1	FiniteWidthRational	Kasumi.Buried.Moment.Higher.FiniteWidth.row_exact
+Algorithm 1	FiniteWidthSweep	Kasumi.Buried.Moment.Higher.FiniteWidth.coeffs_exact
+Algorithm 1	FiniteWidthSweep	Kasumi.Buried.Moment.Higher.FiniteWidth.chi_exact
+Algorithm 1	FiniteWidthCheck	Kasumi.Buried.Moment.Higher.FiniteWidth.check_exact
+Algorithm 1	FiniteWidthCheck	Kasumi.Buried.Moment.Higher.FiniteWidth.terms_exact
+Algorithm 1	FiniteWidthReadout	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_allowance
+Algorithm 1	FiniteWidthReadout	Kasumi.Buried.Moment.Higher.FiniteWidth.digital
+6.2	FiniteWidthCubic	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_chi
+6.2	FiniteWidthCubic	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_critical
+6.2	FiniteWidthCubic	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_design
+6.2	FiniteWidthCubic	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_failure
+6.2	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_reentry
+2	FiniteWidthMeasurement	Kasumi.Buried.Moment.Higher.FiniteWidth.replica_loss
+2	FiniteWidthNoisy	Kasumi.Buried.Moment.Higher.FiniteWidth.noisy_iff
+2	FiniteWidthNoisy	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_box
+2	FiniteWidthNoisy	Kasumi.Buried.Moment.Higher.FiniteWidth.optimal_sum
+3	FiniteWidthJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.from_history
+3	FiniteWidthJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.transfer_budget
+3	FiniteWidthJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.reference_free
+3	FiniteWidthJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.readout_target
+7.2	FiniteWidthPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_test
+7.2	FiniteWidthPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.exponent_exact
+7.2	FiniteWidthPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.applies_to_six
+7.2	FiniteWidthWitness	Kasumi.Buried.Moment.Higher.FiniteWidth.globally_minimal
+9	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.sample_cost
+9	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.sample_polynomial
+9	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.sample_six
+9	FiniteWidthExample	Kasumi.Buried.Moment.Higher.FiniteWidth.sample_coarser
+5.2	LobeOptimal	Kasumi.Buried.Moment.Higher.Optic.Lobe.tight
+8	BuriedFVComplete	Kasumi.BuriedFV.complete
+8	HigherJoint	Kasumi.Buried.Moment.Higher.joint
+8	LobeHistory	Kasumi.Buried.Moment.Higher.Optic.Lobe.normalized
+8	LobeJoint	Kasumi.Buried.Moment.Higher.Optic.Lobe.transfer
+8	OpticAccuracy	Kasumi.Buried.Moment.Higher.Optic.pure_power
+8	LobeBudget	Kasumi.Buried.Moment.Higher.Optic.Lobe.first_budget

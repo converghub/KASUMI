@@ -1,0 +1,193 @@
+#pragma once
+#include "Water.metalh"
+
+// Matrix-free Neumann graph. Pressure is stored as p*dt/(rho_water*h).
+// The second component of an iterate always holds its own level's RHS.
+namespace mg {
+inline float2 rr(device const float2* a, device const float4* w,uint3 p,uint3 d){
+    uint i=wt::at(p,d);
+    uint3 h=wt::stride(d);
+    float2 pair=a[i];
+    float3 wp=w[i].xyz,wm=wt::incoming(w,i,p,h);
+    float3 hi=float3(a[i+(p.x+1<d.x)].x,a[i+(p.y+1<d.y)*h.y].x,a[i+(p.z+1<d.z)*h.z].x);
+    float3 lo=float3(a[i-(p.x>0)].x,a[i-(p.y>0)*h.y].x,a[i-(p.z>0)*h.z].x);
+    return float2(pair.y-dot(wp,pair.x-hi)-dot(wm,pair.x-lo),wt::sum(wp+wm));
+}
+}
+
+kernel void makeRhs(constant uint4& config [[buffer(0)]],
+                    device const float4* provisional [[buffer(1)]],
+                    device const float2* old [[buffer(2)]],
+                    device float2* rhs [[buffer(3)]],
+                    device const float2* head [[buffer(4)]],
+                    uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz;
+    uint i=wt::at(p,d);
+    float b=wt::sum(wt::incoming(provisional,i,p,wt::stride(d))-provisional[i].xyz);
+    // Subtract one top pressure so the light phase uses the fine end of FP32.
+    float base=old[d.x*(d.y*d.z-1)].x;
+    rhs[i]=float2((old[i].x-base)*as_type<float>(config.w)+head[p.y].y,b);
+}
+
+kernel void mgFaces(constant uint4& config [[buffer(0)]],
+                    device const float4* fine [[buffer(1)]],
+                    device float4* coarse [[buffer(2)]],
+                    uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz;
+    float3 w=0;
+    for(uint j=0;j<8;++j){
+        uint3 b=gx::bit(j);
+        w+=float3(b)*fine[wt::at(2*p+b,2*d)].xyz;
+    }
+    coarse[wt::at(p,d)]=float4(.25f*w,0.f);
+}
+
+kernel void mgJacobi(constant uint4& config [[buffer(0)]],
+                     device const float2* a [[buffer(1)]],
+                     device const float4* w [[buffer(2)]],
+                     device float2* b [[buffer(3)]],
+                     uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz;
+    uint i=wt::at(p,d);
+    float2 defect=mg::rr(a,w,p,d);
+    float omega=as_type<float>(config.w);
+    b[i]=float2(a[i].x+omega*defect.x/defect.y,a[i].y);
+}
+
+kernel void mgRestrict(constant uint4& config [[buffer(0)]],
+                       device const float2* a [[buffer(1)]],
+                       device const float4* w [[buffer(2)]],
+                       device float2* b [[buffer(3)]],
+                       uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz;
+    float r=0;
+    for(uint j=0;j<8;++j)r+=mg::rr(a,w,2*p+gx::bit(j),2*d).x;
+    b[wt::at(p,d)]=float2(0.f,.25f*r);
+}
+
+kernel void mgLift(constant uint4& config [[buffer(0)]],
+                   device const float2* fine [[buffer(1)]],
+                   device const float2* coarse [[buffer(2)]],
+                   device float2* out [[buffer(3)]],
+                   device const float4* weights [[buffer(4)]],
+                   uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz,cd=d/2,q=p/2;
+    uint i=wt::at(p,d),j=wt::at(q,cd);
+    float center=coarse[j].x;
+    float slope=0;
+    for(uint k=0;k<3;++k){
+        uint3 r=q;
+        r[k]=(p[k]&1u)?min(q[k]+1,cd[k]-1):max(q[k],1u)-1;
+        uint n=wt::at(r,cd);
+        float w=weights[min(n,j)][k];
+        float local=weights[j][k];
+        if(q[k])local=max(local,weights[j-wt::stride(cd)[k]][k]);
+        slope+=min(w/max(local,1.f),1.f)*(coarse[n].x-center);
+    }
+    out[i]=float2(fine[i].x+as_type<float>(config.w)*(center+.25f*slope),fine[i].y);
+}
+
+// The last graph fits into one hardware threadgroup. No global barriers
+// or CPU readbacks are needed during a V-cycle.
+kernel void mgBottom(constant uint4& config [[buffer(0)]],
+                     device const float2* a [[buffer(1)]],
+                     device const float4* w [[buffer(2)]],
+                     device float2* b [[buffer(3)]],
+                     uint t [[thread_position_in_threadgroup]]){
+    threadgroup float value[512];
+    uint3 d=config.xyz,h=wt::stride(d);
+    uint n=d.x*d.y*d.z,i=min(t,n-1u);
+    uint3 p=uint3(i%d.x,(i/d.x)%d.y,i/h.z);
+    uint3 ip=i+select(uint3(0),h,p+1u<d);
+    uint3 im=i-select(uint3(0),h,p>0u);
+    float3 wp=w[i].xyz,wm=wt::incoming(w,i,p,h);
+    float inv=1.f/wt::sum(wp+wm);
+    float2 pair=a[i];
+    float center=pair.x;
+    value[t]=center;
+    for(uint j=0;j<config.w;++j){
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        float3 hi=float3(value[ip.x],value[ip.y],value[ip.z]);
+        float3 lo=float3(value[im.x],value[im.y],value[im.z]);
+        float r=pair.y-dot(wp,center-hi)-dot(wm,center-lo);
+        center+=(j%2?.54f:1.68f)*inv*r;
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        value[t]=center;
+    }
+    if(t<n)b[i]=float2(center,pair.y);
+}
+
+kernel void waterProject(constant uint4& config [[buffer(0)]],
+                         device const float2* a [[buffer(1)]],
+                         device const float4* w [[buffer(2)]],
+                         device const float4* provisional [[buffer(3)]],
+                         device float4* out [[buffer(4)]],
+                         uint3 p [[thread_position_in_grid]]){
+    uint3 d=config.xyz;
+    uint i=wt::at(p,d);
+    uint3 ip=uint3(i)+select(uint3(0),wt::stride(d),p+1u<d);
+    float3 hi=float3(a[ip.x].x,a[ip.y].x,a[ip.z].x);
+    float4 u=provisional[i];
+    out[i]=float4(u.xyz+w[i].xyz*(a[i].x-hi),u.w);
+}
+
+// For each cut perpendicular to a coordinate axis, compute the weighted
+// projection of the original face field on the single constant pressure
+// jump across that cut. Distinct cuts have disjoint normal faces, so the
+// entire coarse problem is diagonal even at a density discontinuity.
+kernel void cutJumps(constant uint4& config [[buffer(0)]],
+                     device const float4* star [[buffer(1)]],
+                     device const float4* w [[buffer(2)]],
+                     device float2* jumps [[buffer(3)]],
+                     uint3 group [[threadgroup_position_in_grid]],
+                     uint lane [[thread_index_in_threadgroup]]){
+    uint3 d=config.xyz;
+    uint a=group.y,b=(a+1)%3,c=(a+2)%3,j=group.x;
+    if(j+1>=d[a])return;
+    uint3 p=uint3(0);
+    p[a]=j;
+    float2 sum=0.f;
+    for(uint k=lane;k<d[b]*d[c];k+=256){
+        p[b]=k%d[b];p[c]=k/d[b];
+        uint i=wt::at(p,d);
+        sum+=float2(star[i][a],w[i][a]);
+    }
+    threadgroup float2 part[256];
+    part[lane]=sum;
+    for(uint len=128;len;len/=2){
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        if(lane<len)part[lane]+=part[lane+len];
+    }
+    if(!lane)jumps[a*d.x+j]=float2(part[0].x/part[0].y,part[0].y);
+}
+
+// Centre the pressure gauge near the cuts with large conductance.
+// Use separate storage for the original jumps to avoid in-place hazards.
+kernel void cutPressure(constant uint4& config [[buffer(0)]],
+                        device const float2* jumps [[buffer(1)]],
+                        device float* pressure [[buffer(2)]],
+                        uint a [[thread_position_in_grid]]){
+    float p=0.f,scale=0.f,sum=0.f;
+    uint first=config.x*a;
+    for(uint j=0;j+1<config[a];++j){
+        float2 q=jumps[first+j];
+        sum+=q.y*(p+.5f*q.x);
+        scale+=q.y;
+        p+=q.x;
+    }
+    p=-sum/scale;
+    pressure[first]=p;
+    for(uint j=1;j<config[a];++j){
+        p+=jumps[first+j-1].x;
+        pressure[first+j]=p;
+    }
+}
+
+kernel void cutSeed(constant uint4& config [[buffer(0)]],
+                    device const float* pressure [[buffer(1)]],
+                    device const float2* current [[buffer(2)]],
+                    device float2* trial [[buffer(3)]],
+                    uint3 p [[thread_position_in_grid]]){
+    uint i=wt::at(p,config.xyz),n=config.x;
+    trial[i]=float2(pressure[p.x]+pressure[n+p.y]+pressure[2*n+p.z],current[i].y);
+}

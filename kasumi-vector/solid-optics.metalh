@@ -1,0 +1,55 @@
+// Distance and material code share voxel centres with the pressure graph.
+inline float solidRange(Volume objects,float3 p){
+    return float(objects.sample(tri,(p+origin)*scale3).x);
+}
+inline float solidShadow(Volume objects,float3 x,float3 direction,float end){
+    float v=1.f,t=.009f;
+    for(int i=0;i<15 && t<end;++i){
+        float3 p=x+t*direction;
+        if(any(abs(p-float3(0,.5f,0))>float3(.75f,.5f,.375f)))break;
+        float d=solidRange(objects,p);
+        v=min(v,6.f*d/t);
+        if(v<=0.f)break;
+        t+=max(d*.85f,.006f);
+    }
+    return smoothstep(0.f,.94f,sat(v));
+}
+inline float3 solidNormal(Volume objects,float3 p,float3 fallback,float h){
+    float3 x=float3(h,0,0),y=x.yxz,z=x.yzx;
+    float3 g=float3(solidRange(objects,p+x)-solidRange(objects,p-x),
+                    solidRange(objects,p+y)-solidRange(objects,p-y),
+                    solidRange(objects,p+z)-solidRange(objects,p-z));
+    return dot(g,g)<1.e-14f?fallback:normalize(g);
+}
+inline float3 solidLighting(Volume objects,Volume medium,float3 p,float3 ray,float h,constant Uniform& u){
+    constexpr sampler idSampler(coord::normalized,address::clamp_to_edge,filter::nearest);
+    int label=int(objects.sample(idSampler,(p+origin)*scale3).y);
+    float3 n=solidNormal(objects,p,-ray,.83f*h);
+    if(dot(n,ray)>0.f)n=-n;
+    float3 r=reflect(ray,n);
+    float facing=sat(-dot(n,ray));
+    int color=label&7;
+    float3 pigment=color==1?float3(.055f,.33f,.44f):
+                   color==2?float3(.66f,.72f,.75f):
+                   color==3?float3(.45f,.095f,.049f):
+                   color==4?float3(.045f,.052f,.062f):
+                            float3(.71f,.37f,.12f);
+    float3 source=float3(u.frame.y,.026f,u.frame.z)-p;
+    float3 fireDir=source*rsqrt(max(dot(source,source),.00001f));
+    float3 l=normalize(float3(-.52f,.85f,.37f));
+    float3 uv=(p+origin)*scale3;
+    float ambient=sat(.38f+solidRange(objects,p+n*.041f)*15.f);
+    float occlusion=solidShadow(objects,p+n*h,l,.8f)*through(medium,uv,l*.49f,12);
+    float direct=sat(dot(n,l)*.8f+.2f)*(.24f+.76f*occlusion);
+    float rim=sat(dot(n,rimDir))*(.28f+.72f*solidShadow(objects,p+n*h,rimDir,.46f));
+    float light=u.frame.w*.036f/(.026f+dot(source,source));
+    float3 fill=float3(.14f,.17f,.21f)+n.y*float3(.039f,.086f,.091f);
+    float3 diffuse=pigment*(fill*ambient+direct*float3(.95f,.96f,1.01f)+rim*float3(.42f,.68f,1.17f));
+    float3 spec=float3(1,.95f,.87f)*(.32f*lens(dot(r,l),1.f,.13f)+.84f*lens(dot(r,l),1.f,.016f))*occlusion;
+    spec+=ice*(.12f+.81f*powr(1.f-facing,3.f))*(.13f+.76f*sat(n.y)+.61f*rim);
+    spec+=float3(.29f,.47f,.63f)*lens(r.x,.34f,.045f)*sat(r.y+.36f);
+    float3 fire=copperLight*light*(pigment*sat(dot(n,fireDir))*1.3f+.28f*lens(dot(r,fireDir),1.f,.077f));
+    bool selected=label/8==int(u.objects.y) && u.objects.y>0.f;
+    float3 edge=selected?float3(1.5f,.62f,.17f)*powr(1.f-facing,6.f):float3(0);
+    return diffuse+fire+edge+spec*mix(float3(1),pigment,color==0?.33f:.07f);
+}

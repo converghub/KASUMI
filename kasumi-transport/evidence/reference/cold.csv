@@ -1,0 +1,3 @@
+step,gpu_ms,water_m3,kinetic_J,div_L2,relative_div,max_div,max_face,wet_face,cfl,mean_body,max_body,max_specific_L,pairs,walls,overlap_m,floor_J,impulse_Ns,flags,substeps,max_input_cfl,round_bound_J,rejected,max_over,max_under,peak_div
+1,163.250250,1062.5,8.91428037,4.58242,0.21542,0.00199303,0.0893824,0.0893824,0.0104523,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0.0019930303
+2,96.929750,1062.4998,34.5107559,0.0552248,0.00251839,5.006418e-05,0.1792323,0.1792323,0.0220623,0,0,0,0,0,0,0,0,0,1,0.01045227,0,0,2.9325485e-05,0,5.0064176e-05

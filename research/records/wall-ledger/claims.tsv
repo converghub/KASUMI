@@ -1,0 +1,142 @@
+theorem	module	declaration
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.gauge_solves
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.closed
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.face_unique
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.p_value
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.q_value
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.recover
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.solenoidal
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.proj_gradient
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.fixes
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.normal
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.splits
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.orthogonal
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.nearest
+1 Projection and minimum flow	WallLedgerProjection	Kasumi.WallLedger.unique_nearest
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.residual_norm
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.exact_residual
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.excess_flow
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.least_flow
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.unique_flow
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.remainder
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.greatest_gain
+1 Projection and minimum flow	WallLedgerNormal	Kasumi.WallLedger.bracket
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.corrected_proj
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.corrected_normal
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.exact_cross
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.energy_measure
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.kinetic_read
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.pressure_read
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.split_storage
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.polar_identity
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.distance_read
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.two_residuals
+2 Energy and polar errors	WallLedgerOutputs	Kasumi.WallLedger.one_residual
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.cs
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.compress
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.diagonal_bounds
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.isometry
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.cross
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.cross_abs
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.ellipse_general
+2 Energy and polar errors	WallLedgerEllipse	Kasumi.WallLedger.ellipse
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.distance_nn
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.simultaneous
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.signed_interval
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.dissipation_interval
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.pressure_interval
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.distance_interval
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.settled_sign
+2 Energy and polar errors	WallLedgerCertificate	Kasumi.WallLedger.joint_width
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.combo_square
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.cross_mixed
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.all_contrasts
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.clipped_contrast
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.no_wider
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.strictly_narrower
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.cancelled_component
+3 Sharp shared-projector support	WallLedgerContrast	Kasumi.WallLedger.line_exact
+3 Sharp shared-projector support	WallLedgerRelax	Kasumi.WallLedger.ray_apply
+3 Sharp shared-projector support	WallLedgerRelax	Kasumi.WallLedger.ray_twice
+3 Sharp shared-projector support	WallLedgerRelax	Kasumi.WallLedger.ray_swap
+3 Sharp shared-projector support	WallLedgerRelax	Kasumi.WallLedger.realizes
+3 Sharp shared-projector support	WallLedgerRelax	Kasumi.WallLedger.hits
+3 Sharp shared-projector support	WallLedgerReach	Kasumi.WallLedger.coordinates
+3 Sharp shared-projector support	WallLedgerReach	Kasumi.WallLedger.realize_pair
+3 Sharp shared-projector support	WallLedgerReach	Kasumi.WallLedger.attainable
+3 Sharp shared-projector support	WallLedgerReach	Kasumi.WallLedger.exact_disk
+3 Sharp shared-projector support	WallLedgerSupport	Kasumi.WallLedger.reaches_bound
+3 Sharp shared-projector support	WallLedgerSupport	Kasumi.WallLedger.center_form
+3 Sharp shared-projector support	WallLedgerSupport	Kasumi.WallLedger.relaxed_support
+3 Sharp shared-projector support	WallLedgerSupport	Kasumi.WallLedger.sharp_support
+3 Sharp shared-projector support	WallLedgerSupport	Kasumi.WallLedger.optimal_width
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_polar
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_step
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_gram
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_norm
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_net
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.unpack_accept
+4 Integer witnesses	WallLedgerIntegers	Kasumi.WallLedger.polar_accept
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.netZ_add
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.netZ_sub
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.edge_path
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.extend_path
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.reverse_path
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.route_identity
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.route_balance
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.route_accept
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.net_duality
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.route_from_residual
+4 Integer witnesses	WallLedgerRoutes	Kasumi.WallLedger.component_balance
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.refl_path
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.flip_path
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.join_path
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.anchor_path
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.agree_edge
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.integer_paths
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.rooted_checked
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.always_routable
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.step_polar
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.dual_k
+4 Integer witnesses	WallLedgerComponents	Kasumi.WallLedger.single_checked
+4 Integer witnesses	WallLedgerScalars	Kasumi.WallLedger.convert_read
+4 Integer witnesses	WallLedgerScalars	Kasumi.WallLedger.upward_round
+4 Integer witnesses	WallLedgerScalars	Kasumi.WallLedger.verified
+4 Integer witnesses	WallLedgerScalars	Kasumi.WallLedger.verified_pressure
+4 Integer witnesses	WallLedgerClip	Kasumi.WallLedger.kept
+4 Integer witnesses	WallLedgerClip	Kasumi.WallLedger.clipped
+5 Arithmetic and attribution	WallLedgerStages	Kasumi.WallLedger.budget
+5 Arithmetic and attribution	WallLedgerStages	Kasumi.WallLedger.change_of_sign
+5 Arithmetic and attribution	WallLedgerStages	Kasumi.WallLedger.reversal
+5 Arithmetic and attribution	WallLedgerStages	Kasumi.WallLedger.rounded_data
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.widened
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.unpack_add
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.unpack_sub
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.exact_stats
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.bin_equation
+5 Arithmetic and attribution	WallLedgerDyadic	Kasumi.WallLedger.exact_stages
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.round_parts
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.rounded
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.no_greater_round
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.unique_round
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.true_nearest
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.signed_round
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.large_shift
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.exact_or_tied
+5 Arithmetic and attribution	WallLedgerRounding	Kasumi.WallLedger.inconsistent_rhs
+5 Arithmetic and attribution	WallLedgerOrders	Kasumi.WallLedger.detects
+5 Arithmetic and attribution	WallLedgerOrders	Kasumi.WallLedger.uniform_unique
+5 Arithmetic and attribution	WallLedgerOrders	Kasumi.WallLedger.independent_faces
+5 Arithmetic and attribution	WallLedgerOrders	Kasumi.WallLedger.order_interval
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.loop_closed
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.changed
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.ideal
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.numbers
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.lattice
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.faithful
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.store
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.rounds_down
+6 Four-face sign examples	WallLedgerCycle	Kasumi.WallLedger.Cycle.rounds_up
+7 End-to-end algebra	WallLedgerAll	Kasumi.WallLedger.snapshot
+7 End-to-end algebra	WallLedgerAll	Kasumi.WallLedger.q48_snapshot
+7 End-to-end algebra	WallLedgerAll	Kasumi.WallLedger.q48_scale

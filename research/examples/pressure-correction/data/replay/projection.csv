@@ -1,0 +1,6 @@
+model,cells,columns,jump_faces,changed_products,singular_base,failures_without_left_projection,trial_fields,failures_without_final_projection
+zero,96,64,86,0,1,0,7,0
+localized,96,64,86,10,1,0,7,7
+tiny,96,64,86,22,0,64,7,7
+variable,96,64,86,26,0,64,7,7
+wings,96,64,86,0,0,64,7,0

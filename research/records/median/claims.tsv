@@ -1,0 +1,104 @@
+theorem	module	declaration
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_narrow
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_wide
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.reach_bounds
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.amount_mono
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_mono
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_nonneg
+Theorem 1	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_step
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.raw_exact
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.median_exact
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.minimax
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.compressed_iff
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.pair_bound
+Theorem 1	MedianOptimum	Kasumi.Buried.Moment.Higher.Median.all_tolerances
+2.1	MedianWitness	Kasumi.Buried.Moment.Higher.Median.first_measured
+2.1	MedianWitness	Kasumi.Buried.Moment.Higher.Median.second_measured
+2.1	MedianWitness	Kasumi.Buried.Moment.Higher.Median.first_two
+2.1	MedianWitness	Kasumi.Buried.Moment.Higher.Median.third_gap
+2.1	MedianWitness	Kasumi.Buried.Moment.Higher.Median.lower_box
+2.2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.middle_stable
+2.2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.middle_ordered
+2.2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.sort_pair
+2.2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.sort
+2.2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.compress
+3.1	MedianCost	Kasumi.Buried.Moment.Higher.Median.symmetric_two
+3.1	MedianCost	Kasumi.Buried.Moment.Higher.Median.mean_identity
+3.1	MedianCost	Kasumi.Buried.Moment.Higher.Median.value_identity
+3.1	MedianCost	Kasumi.Buried.Moment.Higher.Median.gradient_identity
+Algorithm 1	MedianRule	Kasumi.Buried.Moment.Higher.Median.ordered_safe
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.given_median
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.median_rule
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.raw_rule
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.upper_list
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.upper_median
+Algorithm 1	MedianList	Kasumi.Buried.Moment.Higher.Median.using_median
+3.2	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_reading
+Lemma 2	MedianEdge	Kasumi.Buried.Moment.Higher.Median.endpoint_length
+Lemma 2	MedianEdge	Kasumi.Buried.Moment.Higher.Median.clipped_product
+Lemma 2	MedianEdge	Kasumi.Buried.Moment.Higher.Median.product_gain
+Lemma 2	MedianEdge	Kasumi.Buried.Moment.Higher.Median.product_interval
+4.1	MedianReflect	Kasumi.Buried.Moment.Higher.Median.upper_safe
+4.1	MedianReflect	Kasumi.Buried.Moment.Higher.Median.gradient_flip
+4.1	MedianReflect	Kasumi.Buried.Moment.Higher.Median.lower_safe
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.centered_gradient
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.centered_value
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.central_slope
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.window_spread
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.cubic_center_bound
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.cubic_small
+Lemma 3	MedianMiddle	Kasumi.Buried.Moment.Higher.Median.central_bound
+5.2	MedianRule	Kasumi.Buried.Moment.Higher.Median.terminal_value
+5.2	MedianRule	Kasumi.Buried.Moment.Higher.Median.plateau_bound
+Theorem 4	CubicWindowMode	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.signal_exact
+Theorem 4	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.hard_floor
+Theorem 4	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.envelope_forced
+Theorem 4	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.long_iff
+Theorem 4	MedianSeparation	Kasumi.Buried.Moment.Higher.Median.separating_point
+Theorem 4	MedianSeparation	Kasumi.Buried.Moment.Higher.Median.strict_floor
+Theorem 4	MedianSeparation	Kasumi.Buried.Moment.Higher.Median.flexible_strict
+Theorem 4	MedianSeparation	Kasumi.Buried.Moment.Higher.Median.flexible_plateau
+Theorem 4	MedianSeparation	Kasumi.Buried.Moment.Higher.Median.direct_strict
+Theorem 5	BuriedInformation	Kasumi.Buried.same_information
+Theorem 5	LobeHistory	Kasumi.Buried.Moment.Higher.Optic.Lobe.normalized
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.inflate_admits
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.inflate_unit
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.embedded
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.first_valid
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.second_valid
+Theorem 5	MedianLift	Kasumi.Buried.Moment.Higher.Median.matched
+Theorem 5	MedianHistory	Kasumi.Buried.Moment.Higher.Median.history_bound
+Theorem 5	MedianHistory	Kasumi.Buried.Moment.Higher.Median.history_exact
+Theorem 5	MedianHistory	Kasumi.Buried.Moment.Higher.Median.history_minimax
+Corollary 6	MedianJoint	Kasumi.Buried.Moment.Higher.Median.apply_list
+Corollary 6	MedianJoint	Kasumi.Buried.Moment.Higher.Median.transfer
+Corollary 6	MedianJoint	Kasumi.Buried.Moment.Higher.Median.six
+Corollary 6	MedianPacket	Kasumi.Buried.Moment.Higher.Median.from_packet
+Corollary 6	MedianPacket	Kasumi.Buried.Moment.Higher.Median.selected_six
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_data
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_pos
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_exponent
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.earlier_trials
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.earlier_exponent
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_goal
+8.1	MedianExample	Kasumi.Buried.Moment.Higher.Median.sample_six
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.cost_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.value_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.gradient_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.offset_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.upper_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.lower_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.recover_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.middle_cast
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.digital
+9.1	MedianCast	Kasumi.Buried.Moment.Higher.Median.digital_raw
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.accepts_exact
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.decision
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.small_passes
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.finer_passes
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.eventual
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.exponent_exact
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.chosen
+9	MedianPrecision	Kasumi.Buried.Moment.Higher.Median.globally_minimal
+9	MedianPacket	Kasumi.Buried.Moment.Higher.Median.history_decision
+9	MedianPacket	Kasumi.Buried.Moment.Higher.Median.history_exponent

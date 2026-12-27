@@ -14,6 +14,7 @@ struct Uniform {
     simd_float4 camera;   // turntable, pitch, zoom, focus X
     simd_float4 config;   // focus height, quality, exposure, transient injection
     simd_float4 extent;   // active ray grid, native output size
+    simd_float4 objects;  // active, selected index plus one, reserved
 };
 
 id<MTLLibrary> library(id<MTLDevice> d, NSString* dir, NSString* file){
@@ -39,7 +40,9 @@ struct Scene::State {
     id<MTLCommandQueue> queue;
     id<MTLCommandBuffer> last=nil,older=nil;
     Fluid fluid;
-    PSO derive,light,scatter,ray,down,finish,noisePS,blocks,expand,integrate,compose;
+    solid::Layout bodies;
+    bool changed=false;
+    PSO pickBody,derive,light,scatter,ray,down,finish,noisePS,blocks,expand,integrate,compose;
     Tex medium,direct,field,mask,flags,noise,hdr=nil,radiance=nil,reflection=nil,refraction=nil;
     const int substeps;
     std::array<Tex,5> bloom;
@@ -60,6 +63,7 @@ struct Scene::State {
             if(!p)throw std::runtime_error(e.localizedDescription.UTF8String);
             return p;
         };
+        pickBody=pipeline(@"pickBody");
         derive=pipeline(@"buildMedium");light=pipeline(@"illuminate");scatter=pipeline(@"bounce");
         blocks=pipeline(@"markBricks");expand=pipeline(@"growBricks");ray=pipeline(@"photograph");
         integrate=pipeline(@"liveVolume");compose=pipeline(@"liveGlass");
@@ -108,6 +112,7 @@ struct Scene::State {
     }
     void evolve(Scene& a,id<MTLCommandBuffer> cb,int count){
         if(clear){fluid.reset(cb);clear=false;}
+        if(changed){fluid.place(cb,bodies);changed=false;}
         for(int i=0;i<count;i++){
             float t=float(tick/60.0);
             if(a.automatic){
@@ -161,7 +166,8 @@ struct Scene::State {
                 if(s>=20.f)a.stopCamera();
             }
         }else zoom*=.896f;
-        return {{t,sx,sz,strength},{spin,tilt,zoom,dx},{focus,(float)a.quality,a.exposure,injection},{}};
+        return {{t,sx,sz,strength},{spin,tilt,zoom,dx},{focus,(float)a.quality,a.exposure,injection},{},
+                {fluid.geometry()?1.f:0.f,float(a.selected+1),0,0}};
     }
     void capture(Scene& a,id<MTLCommandBuffer> cb,Tex dst) {
         const bool live=a.quality>=5;
@@ -186,12 +192,13 @@ struct Scene::State {
         };
         run(derive,medium,{fluid.volume(),noise});
         run(blocks,mask,{medium}); run(expand,flags,{mask});
-        run(light,direct,{medium,fluid.volume()});
+        Tex objects=fluid.geometry()?:fluid.volume();
+        run(light,direct,{medium,fluid.volume(),objects});
         run(scatter,field,{direct});
         if(live){
-            run(integrate,radiance,{reflection,refraction,field,medium,flags});
+            run(integrate,radiance,{reflection,refraction,field,medium,flags,objects});
             run(compose,hdr,{radiance,reflection,refraction});
-        } else run(ray,hdr,{field,medium,flags,noise});
+        } else run(ray,hdr,{field,medium,flags,noise,objects});
         Tex from=hdr;
         for(auto level:bloom){run(down,level,{from});from=level;}
         run(finish,dst,{hdr,bloom[0],bloom[1],bloom[2],bloom[3],bloom[4]});
@@ -204,10 +211,40 @@ struct Scene::State {
     }
 };
 
-Scene::Scene(id<MTLDevice> device, NSString *dir,int n,int tracer,Pressure mode,bool dump,float detail):state(std::make_unique<State>(device,dir,n,tracer,mode,dump,detail)){
-    advance(150);
+Scene::Scene(id<MTLDevice> device, NSString *dir,int n,int tracer,Pressure mode,bool dump,float detail,bool warm):state(std::make_unique<State>(device,dir,n,tracer,mode,dump,detail)){
+    if(warm)advance(150);
 }
 Scene::~Scene(){ [state->last waitUntilCompleted]; }
+void Scene::setBodies(const solid::Layout& bodies){
+    solid::validate(bodies);
+    state->bodies=bodies;
+    state->changed=true;
+}
+const solid::Layout& Scene::bodies()const{return state->bodies;}
+solid::View Scene::view(float aspect){
+    auto u=state->params(*this);
+    return solid::camera(u.camera.x,u.camera.y,u.camera.z,u.camera.w,u.config.x,aspect);
+}
+int Scene::pick(float x,float y,float width,float height){
+    if(!solid::active(state->bodies) || width<1 || height<1)return -1;
+    auto cb=[state->queue commandBuffer];
+    state->evolve(*this,cb,0);
+    auto hit=[state->device newBufferWithLength:sizeof(int) options:MTLResourceStorageModeShared];
+    if(!hit)throw std::runtime_error("Cannot allocate picking result");
+    Uniform u=state->params(*this);
+    simd_float4 point={x,height-y,width,height};
+    auto e=[cb computeCommandEncoder];
+    [e setComputePipelineState:state->pickBody];
+    [e setTexture:state->fluid.geometry() atIndex:0];
+    [e setBytes:&u length:sizeof(u) atIndex:0];
+    [e setBytes:&point length:sizeof(point) atIndex:1];
+    [e setBuffer:hit offset:0 atIndex:2];
+    [e dispatchThreads:MTLSizeMake(1,1,1) threadsPerThreadgroup:MTLSizeMake(1,1,1)];
+    [e endEncoding];
+    state->submit(cb);sync();
+    int slot=*static_cast<const int*>(hit.contents);
+    return slot>=0 && size_t(slot)<state->bodies.size()?slot:-1;
+}
 void Scene::reset(){
     stopCamera();
     state->tick=0;state->carry=0;state->injection=0;

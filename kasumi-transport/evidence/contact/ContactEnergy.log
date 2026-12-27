@@ -1,0 +1,4 @@
+'Kasumi.ContactEnergy.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.ContactEnergy.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.ContactEnergy.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.ContactEnergy.tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]

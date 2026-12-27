@@ -1,0 +1,44 @@
+[tests.log]
+zero exact rational solution, signed error and replay checked
+small exact rational solution, signed error and replay checked
+label3 exact rational solution, signed error and replay checked
+point exact rational solution, signed error and replay checked
+bands exact rational solution, signed error and replay checked
+continuous exact rational solution, signed error and replay checked
+exact signed products, including non-bipartite grids and large values 36
+PASS 22 rational enclosures, 36 stress fields, 51 negative controls
+[sanitizer.log]
+ASan/UBSan: 12 grids x 3 modes x 2 density paths, 36 forged witnesses rejected
+[verify.log]
+rejected h b'witness row mismatch'
+rejected u ('input differs',)
+rejected claim ('recorded claim differs',)
+{
+  "balance_upper": "0.0000000000000330675136631670",
+  "beta": "642020407175859247681322635436932194187799747546630819344709784445/1306202175383628362940498707721628418557197425692869820258948481024",
+  "blended_flux_upper": "0.0000000000000258921219698760",
+  "blended_pressure_upper": "0.0000000000000235735400872315",
+  "clipped": 0,
+  "color_lower": "0.000000000000000000000000000001651155",
+  "d_norm_upper": "0.0000000000000023185818826445",
+  "denominator": 1536,
+  "equation_upper": "0.0000000000000166156245580364",
+  "face_upper": "0.0000000000000000816058542260",
+  "h_norm_upper": "0.0000000000000331756281860971",
+  "positive": 96,
+  "pressure_energy_upper": "0.0000000000000330696984420196",
+  "pressure_gap_lower": "0.000000000000000000000000000019559646",
+  "pressure_gap_upper": "0.000000000000000000000000000277855897",
+  "reaction_upper": "0.0000000000000336359928859556",
+  "residual_upper": "0.0000000000000161259894326804",
+  "rounding_lower": "0.000000000000000302468185776322474469",
+  "rounding_upper": "0.000000000000000302468185776325162381",
+  "scale": 96,
+  "separation2_lower": "0.000000000000000000000000002226481874",
+  "sign": "positive",
+  "signed_error_lower": "0.000000000000000302468185776044618573",
+  "signed_error_upper": "0.000000000000000302468185776305602735",
+  "stored_flux_upper": "0.0000000000000353882803246641",
+  "t_norm_upper": "0.0000000000000003801252193335",
+  "unit_lower": "0.000000000000000000000000000019559646"
+}

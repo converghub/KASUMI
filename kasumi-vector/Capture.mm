@@ -1,4 +1,5 @@
-#include "Render.hpp"
+#include "Chamber.hpp"
+#include "SolidImport.hpp"
 #include <cstdio>
 #include <algorithm>
 #include <chrono>
@@ -14,7 +15,9 @@ int main(int argc,const char** argv) try { @autoreleasepool {
     int w=1280,h=720,res=128,frames=1,fps=30,quality=2;
     float detail=0,start=0,zoom=1,exposure=1;
     bool sparse=false,movie=true,benchmark=false,tour=false,deep=false;
-    int interval=0,tracer=0;
+    int interval=0,tracer=0,experiment=-1,warmup=150;
+    std::string layout,model,saveLayout;
+    bool overrideZoom=false;
     std::string plates,timings,trace,dump,solver="live";
     for(int i=1;i<argc;i++){
         std::string a(argv[i]);
@@ -39,7 +42,12 @@ int main(int argc,const char** argv) try { @autoreleasepool {
         else if(a=="--frames")frames=std::stoi(argv[i]);
         else if(a=="--fps")fps=std::stoi(argv[i]);
         else if(a=="--start")start=std::stof(argv[i]);
-        else if(a=="--zoom")zoom=std::stof(argv[i]);
+        else if(a=="--zoom"){zoom=std::stof(argv[i]);overrideZoom=true;}
+        else if(a=="--layout")layout=argv[i];
+        else if(a=="--model")model=argv[i];
+        else if(a=="--preset"){experiment=std::stoi(argv[i]);if(experiment<0)throw std::invalid_argument("Negative preset");}
+        else if(a=="--save-layout")saveLayout=argv[i];
+        else if(a=="--warmup")warmup=std::stoi(argv[i]);
         else if(a=="--exposure")exposure=std::stof(argv[i]);
         else throw std::runtime_error("Unknown option "+a);
     }
@@ -51,7 +59,27 @@ int main(int argc,const char** argv) try { @autoreleasepool {
         throw std::runtime_error("--plates requires the 60 Hz film, --deep and --quality 4");
     auto dir=NSProcessInfo.processInfo.arguments.firstObject.stringByDeletingLastPathComponent;
     if(!dump.empty()&&trace.empty())throw std::runtime_error("--dump requires --trace");
-    Scene scene(device,dir,res,tracer,parsePressure(solver),!dump.empty(),sparse?-detail:detail);scene.cinema=movie;scene.zoom=zoom;scene.exposure=exposure;
+    auto file=[](const std::string& s){return [NSURL fileURLWithFileSystemRepresentation:s.c_str() isDirectory:NO relativeToURL:nil];};
+    if((!layout.empty()&&!model.empty())||(experiment>=0&&(!layout.empty()||!model.empty()))||warmup<0||warmup>108000)
+        throw std::invalid_argument("Choose a single layout, preset or model and a valid warm-up length");
+    const bool custom=!layout.empty()||!model.empty()||experiment>=0;
+    auto chamber=layout.empty()?solid::preset(std::max(experiment,0)):solid::file::read(file(layout));
+    if(!model.empty()){
+        auto b=solid::initial(solid::Kind::Mesh);
+        b.mesh=solid::importMesh(model);
+        b.label=file(model).lastPathComponent.UTF8String;
+        chamber.bodies.push_back(b);
+    }
+    if(solid::active(chamber.bodies)){
+        if(!trace.empty()||!plates.empty())throw std::invalid_argument("Rectangular pressure logs and film plates require an empty chamber");
+        std::cerr<<"wall projection, "<<chamber.bodies.size()<<" object(s)\n";
+    }
+    Scene scene(device,dir,res,tracer,parsePressure(solver),!dump.empty(),sparse?-detail:detail,false);
+    if(custom)chamber.install(scene);
+    if(overrideZoom)scene.zoom=zoom;
+    if(!saveLayout.empty())solid::file::write(file(saveLayout),solid::Chamber::snapshot(scene));
+    scene.cinema=movie;scene.exposure=exposure;
+    scene.advance(warmup);
     scene.quality=quality;scene.advance(int(std::round(start*60)));
     if(tour)scene.cameraPass();
     scene.sync();
@@ -62,7 +90,7 @@ int main(int argc,const char** argv) try { @autoreleasepool {
     if(!tex)throw std::runtime_error("Failed to allocate output");
     const size_t bpp=deep?8:4;
     std::vector<unsigned char> buf(w*h*bpp);
-    std::cerr<<device.name.UTF8String<<", solver "<<solver<<(sparse?" sparse":"")<<", detail "<<detail<<", grid "<<res<<", tracer "<<tracer<<", "<<w<<"x"<<h<<", "<<frames<<" frames at "<<fps
+    std::cerr<<device.name.UTF8String<<", solver "<<(solid::active(scene.bodies())?"wall":solver)<<(sparse?" sparse":"")<<", detail "<<detail<<", grid "<<res<<", tracer "<<tracer<<", "<<w<<"x"<<h<<", "<<frames<<" frames at "<<fps
              <<" fps, quality "<<quality<<", "<<(tour?"camera pass":(movie?"film":"interactive"))<<"\n";
     std::vector<double> times;
     std::vector<double> clockMs;times.reserve(frames);clockMs.reserve(frames);

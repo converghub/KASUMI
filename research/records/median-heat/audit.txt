@@ -1,0 +1,7 @@
+source-sha256 37b2ff9dc98485713b7bed8bcd7e8ea1a57b1f2a466fef2049b4c8ce89c92570
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Named source theorems 3698
+AXIOMS #[propext, Quot.sound, Classical.choice]
+AUDIT modules=712 safe=10017 theorems=6874 skipped_nonproofs=3683 identical_theorem_copies=15
+KERNEL modules=712 safe=10017 theorems=6874 skipped_nonproofs=3683 identical_theorem_copies=15

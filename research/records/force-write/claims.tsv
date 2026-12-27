@@ -1,0 +1,425 @@
+theorem	module	declaration
+2–3 projection and linear responses	CaseForceDual	Kasumi.CaseForce.dual_error
+2–3 projection and linear responses	CaseForceDual	Kasumi.CaseForce.compare_force
+2–3 projection and linear responses	CaseForceDual	Kasumi.CaseForce.audit
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.load_Q
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.stationary_Q
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.sees
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.normal_test
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.target_load
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.target_gradient
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.affine_nearest
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.affine_unique
+2–3 projection and linear responses	CaseForceFlow	Kasumi.CaseForce.band
+2–3 projection and linear responses	CaseForceSupport	Kasumi.CaseForce.arbitrary
+2–3 projection and linear responses	CaseForceSupport	Kasumi.CaseForce.interval
+2–3 projection and linear responses	CaseForceSupport	Kasumi.CaseForce.extremum
+2–3 projection and linear responses	CaseForceSupport	Kasumi.CaseForce.exact_contrast
+2–3 projection and linear responses	CaseForceWrite	Kasumi.CaseForce.adjust
+2–3 projection and linear responses	CaseForceWrite	Kasumi.CaseForce.transfer_value
+2–3 projection and linear responses	CaseForceWrite	Kasumi.CaseForce.lift_effect
+2–3 projection and linear responses	CaseForceWrite	Kasumi.CaseForce.translated_sign
+2–3 projection and linear responses	CaseForceWrite	Kasumi.CaseForce.identity_pair
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.orientation_checks
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.incidence_checks
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.net_checks
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.force_checks
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.residual_checks
+4 integer sign test and translation	CaseForceCheck	Kasumi.CaseForce.Patch.Snapshot.size_check
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.total_eq
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.every_eq
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.netAt_eq
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.accept_weights
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.accept_flows
+4 integer sign test and translation	CaseForceEval	Kasumi.CaseForce.accept_sign
+4 integer sign test and translation	CaseForceFamily	Kasumi.CaseForce.kinetic_read
+4 integer sign test and translation	CaseForceFamily	Kasumi.CaseForce.error_read
+4 integer sign test and translation	CaseForceFamily	Kasumi.CaseForce.linear_read
+4 integer sign test and translation	CaseForceFamily	Kasumi.CaseForce.combine
+4 integer sign test and translation	CaseForceFamily	Kasumi.CaseForce.enclose
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.pred_rule
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.load_rule
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.diff_rule
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.polar_Z
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.integer_cap
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.divergence_Z
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.primal
+4 integer sign test and translation	CaseForceInput	Kasumi.CaseForce.dual_load
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.same_subtraction
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.same_response_input
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.accept_margin
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.below
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.least
+4 integer sign test and translation	CaseForceRebase	Kasumi.CaseForce.Patch.uniform_negative
+4 integer sign test and translation	CaseForceSign	Kasumi.CaseForce.offset_Z
+4 integer sign test and translation	CaseForceSign	Kasumi.CaseForce.center_real
+4 integer sign test and translation	CaseForceSign	Kasumi.CaseForce.force_window
+4 integer sign test and translation	CaseForceSign	Kasumi.CaseForce.flip
+4 integer sign test and translation	CaseForceSign	Kasumi.CaseForce.certified
+4,9 integrated planar trace and weak form	CaseForceAdjacency	Kasumi.CaseForce.Patch.Snapshot.word_inj
+4,9 integrated planar trace and weak form	CaseForceAdjacency	Kasumi.CaseForce.Patch.Snapshot.check_internal
+4,9 integrated planar trace and weak form	CaseForceAdjacency	Kasumi.CaseForce.Patch.Snapshot.internal
+4,9 integrated planar trace and weak form	CaseForceAdjacency	Kasumi.CaseForce.Patch.Snapshot.unique_slots
+4,9 integrated planar trace and weak form	CaseForceAdjacency	Kasumi.CaseForce.Patch.Snapshot.stationary
+4,9 integrated planar trace and weak form	CaseForceBoundary	Kasumi.CaseForce.Patch.Snapshot.free_trace_nodes
+4,9 integrated planar trace and weak form	CaseForceBoundary	Kasumi.CaseForce.Patch.Snapshot.free_trace
+4,9 integrated planar trace and weak form	CaseForceCell	Kasumi.CaseForce.Patch.cubic_expansion
+4,9 integrated planar trace and weak form	CaseForceEdge	Kasumi.CaseForce.Patch.simpson
+4,9 integrated planar trace and weak form	CaseForceEdge	Kasumi.CaseForce.Patch.tangent_deriv
+4,9 integrated planar trace and weak form	CaseForceEdge	Kasumi.CaseForce.Patch.product_cubic
+4,9 integrated planar trace and weak form	CaseForceEdge	Kasumi.CaseForce.Patch.edge_integral
+4,9 integrated planar trace and weak form	CaseForceEdge	Kasumi.CaseForce.Patch.net_integral
+4,9 integrated planar trace and weak form	CaseForcePatch	Kasumi.CaseForce.Patch.Snapshot.total_demand
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.sided
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.oriented
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.demand_integral
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.signed_integral
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.drag_integral
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.valid_graph
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.balanced
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.negative
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.minimum_correction
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.rescale
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.read_reaction
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.exact_origin
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.scale_positive
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.reference_shift
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.neg_scale
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.signs_at_exact_change
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.strict_shift
+4,9 integrated planar trace and weak form	CaseForceStages	Kasumi.CaseForce.Patch.Snapshot.two_targets
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.along_eq
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.cubic_identity
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.skew_eq
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.load_weak
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.regular_mul
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.regular_sum
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.regular_skew
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.alongLift_eq
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.liftedSkew_eq
+4,9 integrated planar trace and weak form	CaseForceWeak	Kasumi.CaseForce.Patch.load_combination
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.exponent_sum
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.repeated
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.bary_exp
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.cubic_monomial
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.cubic_moment
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.cubic_inner
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.cubic_outer
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.triangle_sum
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.integral_cubic
+4,9 integrated planar trace and weak form	CaseForceWeakCubic	Kasumi.CaseForce.Patch.load_cubic
+4,9 integrated planar trace and weak form	CaseForceWeakMoments	Kasumi.CaseForce.Patch.betaSegment
+4,9 integrated planar trace and weak form	CaseForceWeakMoments	Kasumi.CaseForce.Patch.baryMoment
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.vertex_coord
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.bary_ray
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.node_symm
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.net_symm
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.pol_symm
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.pol_sub
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.row
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.nodal
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.pol_mid
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.mid_nodal
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.pol_derivative
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.dr_eq
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.dr_ray
+4,9 integrated planar trace and weak form	CaseForceWeakP2	Kasumi.CaseForce.Patch.dr_cartesian
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.rate_eq
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.rate_sum
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.face_response
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.lift_ray
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.pol_sum
+4,9 integrated planar trace and weak form	CaseForceWeakRT	Kasumi.CaseForce.Patch.lift_deriv
+5,9 binary64 values and planar reversals	CaseForceCylinder	Kasumi.CaseForce.positive
+5,9 binary64 values and planar reversals	CaseForceCylinder	Kasumi.CaseForce.feasible
+5,9 binary64 values and planar reversals	CaseForceCylinder	Kasumi.CaseForce.adjoint_load
+5,9 binary64 values and planar reversals	CaseForceCylinder	Kasumi.CaseForce.separates
+5,9 binary64 values and planar reversals	CaseForceCylinder	Kasumi.CaseForce.cylinder_reversal
+5,9 binary64 values and planar reversals	CaseForceDrag	Kasumi.CaseForce.Drag.positive
+5,9 binary64 values and planar reversals	CaseForceDrag	Kasumi.CaseForce.Drag.feasible
+5,9 binary64 values and planar reversals	CaseForceDrag	Kasumi.CaseForce.Drag.adjoint_load
+5,9 binary64 values and planar reversals	CaseForceDrag	Kasumi.CaseForce.Drag.separates
+5,9 binary64 values and planar reversals	CaseForceDrag	Kasumi.CaseForce.Drag.cylinder_reversal
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.contrast_lower_word
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.contrast_down
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.drag_lower_word
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.drag_down
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.contrast_reversal
+5,9 binary64 values and planar reversals	CaseForceIEEE	Kasumi.CaseForce.Binary64.drag_reversal
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.test_contrast
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.test_drag
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.contrast_offset
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.drag_offset
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.contrast_word
+5,9 binary64 values and planar reversals	CaseForceIEEEData	Kasumi.CaseForce.Binary64.drag_word
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.down_grid
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.upper_nearest
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.faithful_cases
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.other_at
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.other_off
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.directed_upper
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.directed_lower
+5,9 binary64 values and planar reversals	CaseForceIEEEDirected	Kasumi.CaseForce.Binary64.only_two
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.restore
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.restore_difference
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.restore_written
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.response_before
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.response_after
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.response_other
+5,9 binary64 values and planar reversals	CaseForceIEEEEffect	Kasumi.CaseForce.Binary64.split_signs
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.representable_exact
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.strict_nearest
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.tie_even
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.round_unique
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.significand_shift
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.grid_aligned
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.grid_even
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.competing_gap
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.competing_distance
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.nearest_closed
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.midpoint_tie
+5,9 binary64 values and planar reversals	CaseForceIEEEGrid	Kasumi.CaseForce.Binary64.nearest_grid
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.flux_pos
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.read_value
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.read_binary
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.accept_changes
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.unique_discrepancy
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.strict_off_index
+5,9 binary64 values and planar reversals	CaseForceIEEERead	Kasumi.CaseForce.Binary64.offset_input
+5,9 binary64 values and planar reversals	CaseForceIEEERounding	Kasumi.CaseForce.Binary64.contrast_strict
+5,9 binary64 values and planar reversals	CaseForceIEEERounding	Kasumi.CaseForce.Binary64.drag_nearest
+5,9 binary64 values and planar reversals	CaseForceIEEERounding	Kasumi.CaseForce.Binary64.drag_tie
+5,9 binary64 values and planar reversals	CaseForceIEEERounding	Kasumi.CaseForce.Binary64.drag_rounded
+5,9 binary64 values and planar reversals	CaseForceIEEERounding	Kasumi.CaseForce.Binary64.drag_unique_tie
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.even_field
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.away_field
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.policy_ratio
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.uniform_reversal
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.changed_iff
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.pair_masks
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.single_midpoint
+5,6 cube data, signs, alternatives and census	CaseForceCube	Kasumi.CaseForce.Cube.cube_reversal
+5,6 cube data, signs, alternatives and census	CaseForceCubeChecks	Kasumi.CaseForce.Cube.scales_checked
+5,6 cube data, signs, alternatives and census	CaseForceCubeChecks	Kasumi.CaseForce.Cube.policy_limits
+5,6 cube data, signs, alternatives and census	CaseForceCubeChecks	Kasumi.CaseForce.Cube.pair_limits
+5,6 cube data, signs, alternatives and census	CaseForceCubeChecks	Kasumi.CaseForce.Cube.score_tests
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.input_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.even_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.words
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.fixed
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.to_even
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.to_away
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.midpoint
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.off_midpoint
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.face_census
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.at_bit
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.at_strict
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.fields_nearest
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.fields_injective
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.fields_cover
+5,6 cube data, signs, alternatives and census	CaseForceCubeChoices	Kasumi.CaseForce.Cube.count_nearest
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.pack_lt
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.pack_bit
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.bit_coding
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.bit_ext
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.at_point
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.point_of_slot
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.point_inj
+5,6 cube data, signs, alternatives and census	CaseForceCubeCode	Kasumi.CaseForce.Cube.mapped_bits
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.finite_neg
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.up_grid
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.lower_nearest
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.nearest_faithful
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.neighbors_checked
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.nearby
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.inexact_choices
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.exact_choice
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.rounded_faithful
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.count_row
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.count_faithful
+5,6 cube data, signs, alternatives and census	CaseForceCubeFaithful	Kasumi.CaseForce.Cube.width_bound
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.origin
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.drag_bound
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.side_bound
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.policy_bands
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.pair_bands
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.neg_if
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.pos_if
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.policy_signs
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.pair_drag
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.pair_side
+5,6 cube data, signs, alternatives and census	CaseForceCubeForce	Kasumi.CaseForce.Cube.pair_independent
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.leaders
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.remaining
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.decode_add
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.decode_abs
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.gather_read
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.cell_bound
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.frozen_cell
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.ranked
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.leading_three
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.peak_box
+5,6 cube data, signs, alternatives and census	CaseForceCubePeak	Kasumi.CaseForce.Cube.faithful_peak
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.graph_certificate
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.load_units
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.feasible
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.least_correction
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.residual_zero
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.physical_component
+5,6 cube data, signs, alternatives and census	CaseForceCubeProjection	Kasumi.CaseForce.Cube.readings
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.scale_pos
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.decode_inj
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.decode_sub
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.grid_word
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.finite_word
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.even_word
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.odd_word
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.away_unique
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.strict_only
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.strict_away
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.tie_away
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.grid_safe
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.grid_distance
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.grid_mag
+5,6 cube data, signs, alternatives and census	CaseForceCubeRound	Kasumi.CaseForce.Cube.accept_row
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.other_gap
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.flag_iff
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.positive_count
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.field_count
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.sign_counts
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.away_gap
+5,6 cube data, signs, alternatives and census	CaseForceCubeSigns	Kasumi.CaseForce.Cube.unique_best
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.words_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.fixed_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.weights_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.signs_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.incoming_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.outgoing_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.primal_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.dual_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSource	Kasumi.CaseForce.Cube.side_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeSparse	Kasumi.CaseForce.Cube.gather_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeSparse	Kasumi.CaseForce.Cube.sparse_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeSparse	Kasumi.CaseForce.Cube.sparse_primal
+5,6 cube data, signs, alternatives and census	CaseForceCubeSparse	Kasumi.CaseForce.Cube.sparse_dual
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.admissible
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.graph_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.transverse_ok
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.denom_pos
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.ticks_pos
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.restore_field
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.anchor_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.span_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.gain_eq
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.same_projection
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.component_shift
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.force_square
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.force_enclosure
+5,6 cube data, signs, alternatives and census	CaseForceCubeWindow	Kasumi.CaseForce.Cube.bracket
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.residual_eq
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.decode_order
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.pair_endpoints
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.pair_field
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.pair_delta
+6,7 one-face transfers and load direction	CaseForceCubePair	Kasumi.CaseForce.Cube.pair_cells
+6,7 one-face transfers and load direction	CaseForceFaceError	Kasumi.CaseForce.same_target
+6,7 one-face transfers and load direction	CaseForceFaceError	Kasumi.CaseForce.coordinate_sq
+6,7 one-face transfers and load direction	CaseForceFaceError	Kasumi.CaseForce.closer_single
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.polished_same
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.midpoint_gap
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.better_flux
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.contraction
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.comparison
+6,7 one-face transfers and load direction	CaseForceParadox	Kasumi.CaseForce.Cube.all_ratios
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.distinct
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.mixture
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.decreases
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.strict
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.one_equal
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.Pinch.strict_powers
+6,7 one-face transfers and load direction	CaseForcePinch	Kasumi.CaseForce.direction
+6,7 one-face transfers and load direction	CaseForcePolish	Kasumi.CaseForce.Cube.polished_ok
+6,7 one-face transfers and load direction	CaseForcePolish	Kasumi.CaseForce.Cube.excess_ok
+6,7 loss intervals, rounding and adjacency	CaseForceBit	Kasumi.CaseForce.Cube.bit_unique
+6,7 loss intervals, rounding and adjacency	CaseForceBit	Kasumi.CaseForce.Cube.bit_adjacent
+6,7 loss intervals, rounding and adjacency	CaseForceBit	Kasumi.CaseForce.Cube.bit_outputs
+6,7 loss intervals, rounding and adjacency	CaseForceBit	Kasumi.CaseForce.Cube.bit_comparison
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.loss_correction_cap
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.loss_identity
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.loss_cross_bound
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.loss_interval
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.bit_loss
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.bit_better_flux
+6,7 loss intervals, rounding and adjacency	CaseForceBitBound	Kasumi.CaseForce.Cube.pair_loss
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_endpoints
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_field
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_delta
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_cells
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_midpoint
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_contraction
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_convex
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_strict
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_powers
+6,7 loss intervals, rounding and adjacency	CaseForceBitFlux	Kasumi.CaseForce.Cube.bit_one
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_floor_values
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_data
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_scale_pos
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_div
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_term_bound
+6,7 loss intervals, rounding and adjacency	CaseForceBitLoss	Kasumi.CaseForce.Cube.loss_sum_bound
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.bit_limits
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.bit_bands
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.bit_drag
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.bit_offsets
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.bit_rounding
+6,7 loss intervals, rounding and adjacency	CaseForceBitRound	Kasumi.CaseForce.Cube.pair_rounding
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.recover
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.stage_eq
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.stage_ok
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.stage_location
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.solution_location
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.word_interior
+6,7 loss intervals, rounding and adjacency	CaseForceRecover	Kasumi.CaseForce.Cube.one_ulp
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.other_value
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.alternatives
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.toggle_load
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.toggle_allowed
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.complete
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.reduce
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.all_iff
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.all_even
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.all_words
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.zero_changes
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.initial_failure
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.failure_step
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.first_failure
+8 minimum midpoint changes	CaseForceBudget	Kasumi.CaseForce.Budget.failure_witness
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.largest_zero
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.extend
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.largest_exists
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.weak_bound
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.cutoff
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.exact_cutoff
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.maximize
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.minimize
+8 minimum midpoint changes	CaseForceBudgetOrder	Kasumi.CaseForce.Budget.optimal
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.closer
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.strictly_closer
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.from_endpoint
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.strict_interval
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.nearest_interval
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.competitor
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.even_interval
+8 minimum midpoint changes	CaseForceBudgetCell	Kasumi.CaseForce.Budget.word_interval
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.no_change
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.exit_step
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.ends_exist
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.bounds
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.sharp
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.interval_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.convex_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.strict_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.even_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.word_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.first_iff
+8 minimum midpoint changes	CaseForceBudgetBounds	Kasumi.CaseForce.Budget.witness

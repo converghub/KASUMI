@@ -1,0 +1,370 @@
+#pragma once
+#include "Contact.metalh"
+
+// Two gathers on the same overlap graph. The first forms the ordinary
+// degree-weighted step. The second chooses *one* multiplier per unordered
+// edge using only the two endpoint proposals. See CLUSTER.md for proofs.
+namespace cl {
+struct Proposal {
+    float4 uT;   // p.linear, T in [0,1] or -1 for a single active impulse
+    float4 lA;   // p.angular, A
+};
+struct Eligible {
+    float4 uAlpha,lBeta;  // eligible impulse sum, two line coefficients
+    uint4 edge;           // eligible mask, cap, as_uint(slack), as_uint(depth)
+};
+constant uint broad=0x80000000u;
+struct Ledger {
+    float4 loss;       // D(degree), D(local), normal restitution, friction
+    float4 correction; // overlap work, wall work lost, changed edges, largest t
+    float4 check;      // baseline pair work, local pair work, sum of t*C, |delta|^2
+};
+struct Kick { float3 u,l; };
+inline float inner(Grain g,Kick a,Kick b){
+    return ct::mass(g)*(dot(a.u,b.u)+dot(a.l,ct::inertiaInverse(g,b.l)));
+}
+inline Kick kick(float3 arm,float3 du){return {du,cross(arm,du)};}
+inline float squared(Grain g,Kick v){return inner(g,v,v);}
+inline Kick scaled(Kick a,float s){return {s*a.u,s*a.l};}
+inline Kick sub(Kick a,Kick b){return {a.u-b.u,a.l-b.l};}
+inline void increment(thread Kick& a,Kick v,float s){
+    a.u+=s*v.u;
+    a.l+=s*v.l;
+}
+inline Kick mean(Proposal p){return {p.uT.xyz,p.lA.xyz};}
+
+// For a single endpoint, return (q,C,u,v) where u*t + q*t^2 <= v
+// certifies nonnegative loss after summing both ends and all contacts.
+inline float4 bounds(Grain g,Kick d,Proposal r,uint degree,uint denominator){
+    Kick p=mean(r);
+    float T=abs(r.uT.w);
+    float q=squared(g,d);
+    // Compute C this way so that a dyadic half kick has exactly zero C.
+    float C=inner(g,sub(scaled(p,2.f),d),d);
+    float missing=float(denominator-degree)/float(degree);
+    Kick diff=sub(d,p);
+    float variance=squared(g,diff)+missing*squared(g,p);
+    return float4(q,C,(1.f+T)*C-T*q,(1.f-T*T)*variance);
+}
+
+// q>0, c>=0. Rescale before the discriminant and rationalize when b>=0.
+inline float root(float q,float b,float c){
+    float scale=max(q,max(abs(b),c));
+    q/=scale;b/=scale;c/=scale;
+    if(q+b<=c)return 1.f;
+    float r=sqrt(b*b+4.f*q*c);
+    if(b>=0.f)return c>0.f?min(1.f,(2.f*c)/(r+b)):0.f;
+    return min(1.f,(r-b)/(2.f*q));
+}
+inline float multiplier(Grain a,Grain b,Kick da,Kick db,Proposal pa,Proposal pb,
+                        uint na,uint nb,thread uint& bad){
+    uint d=max(na,nb);
+    if(!na || !nb){bad|=4;return 0.f;}
+    // A component with exactly one nonzero edge needs no mixing at all.
+    if(pa.uT.w<0.f && pb.uT.w<0.f)return float(d-1);
+    float4 h=bounds(a,da,pa,na,d)+bounds(b,db,pb,nb,d);
+    if(!all(isfinite(h)) || h.x<0.f || h.w<0.f){bad|=32;return 0.f;}
+    if(h.y<0.f || h.x==0.f)return 0.f;
+    return root(h.x,h.z,h.w);
+}
+
+struct Row {
+    Kick total;
+    float depth,separate;
+    Kick eligible;
+    float selected;
+    uint bits,cap;
+    uint count,active,bad;
+    Ledger report;
+};
+
+// Always orient the pair by its input indices. Even when the gathers
+// visit in different orders they compute the same impulse and multiplier.
+template<bool predict>
+inline void pair(uint i,uint j,Grain me,device const Grain* bodies,device const uint4* rows,
+                 device const Proposal* proposals,constant ContactParams& p,bool audit,float group,thread Row& row){
+    Grain other=ct::oriented(bodies[j]);
+    Grain a=i<j?me:other,b=i<j?other:me;
+    ct::Hit hit=ct::classify(a,b);
+    if(hit.depth<=0.f)return;
+    ++row.count;row.depth=max(row.depth,hit.depth);
+    float3 d=b.x.xyz-a.x.xyz;
+    if(dot(d,d)==0.f)row.bad|=2;
+    float3 ra=.5f*(d+ct::support(a,hit.axis)-ct::support(b,hit.axis)),rb=ra-d;
+    float3 J=ct::impulse(a,b,ra,rb,hit,p);
+    if(!all(isfinite(J))){row.bad|=32;return;}
+    if(all(J==0.f))return;
+    ++row.active;
+    uint ia=min(i,j),ib=max(i,j);
+    uint na=rows[ia].w,nb=rows[ib].w,dmax=max(na,nb);
+    if(!na || !nb){row.bad|=4;return;}
+    float w=1.f/float(dmax);
+    Kick da=kick(ra,-J/ct::mass(a)),db=kick(rb,J/ct::mass(b));
+    Kick local=i<j?da:db;
+
+    float3 relative=ct::velocity(b,rb)-ct::velocity(a,ra);
+    float g=dot(relative,hit.axis);
+    float approach=max(-g,0.f);
+    float bias=p.law.w*hit.depth/p.box.w;
+    // With this guard, even the normal impulse alone has nonpositive work.
+    bool allowed=dmax>1u && bias<=(1.f-p.law.z)*approach;
+    if(predict){
+        increment(row.total,local,w);
+        float value=w*squared(me,local);
+        row.separate+=value;
+        if(allowed){
+            row.bits|=rows[i].w<=7u?(1u<<(row.count-1)):broad;
+            row.cap=min(row.cap,dmax-1);
+            increment(row.eligible,local,w);
+            row.selected+=value;
+        }
+        return;
+    }
+    float t=0.f;
+    if(allowed){
+        t=group>=0.f?group:multiplier(a,b,da,db,proposals[ia],proposals[ib],na,nb,row.bad);
+    }
+    float corrected=(1.f+t)*w;
+    increment(row.total,local,corrected);
+    if(audit){
+        float q=squared(me,local);
+        row.separate+=corrected*q;
+        Kick base=mean(proposals[i]);
+        row.report.check.z+=.5f*w*t*inner(me,sub(scaled(base,2.f),local),local);
+        if(i<j){
+            float3 n=hit.axis;
+            float ia=1.f/ct::mass(a),ib=1.f/ct::mass(b);
+            float3 kn=ia*ct::response(a,ra,n)+ib*ct::response(b,rb,n);
+            float k=dot(n,kn),e=p.law.z;
+            float rebound=.5f*(1.f-e)*(1.f+e)*approach*approach/k;
+            float correction=(g<0.f?bias*(bias+2.f*e*approach):(bias-g)*(bias+g))/(2.f*k);
+            // Evaluate friction directly. Inferring it from the residual
+            // of the other works can give a negative value even at mu=0.
+            float friction=0.f;
+            if(p.law.y>0.f){
+                float jn=(bias-e*min(g,0.f)-g)/k;
+                float3 v=relative+jn*kn;
+                float3 tangent=v-dot(v,n)*n;
+                float t2=dot(tangent,tangent);
+                if(t2>1.e-22f){
+                    float3 dir=tangent*rsqrt(t2);
+                    float3 kt=ia*ct::response(a,ra,dir)+ib*ct::response(b,rb,dir);
+                    float d=dot(dir,kt),mag=sqrt(t2);
+                    float impulse=min(p.law.y*jn,mag/d);
+                    friction=impulse*(mag-.5f*d*impulse);
+                }
+            }
+            float work=dot(relative,J)+.5f*(squared(a,da)+squared(b,db));
+            row.report.loss.z+=corrected*rebound;
+            row.report.loss.w+=corrected*friction;
+            row.report.correction.x+=corrected*correction;
+            row.report.correction.z+=t>0.f?1.f:0.f;
+            row.report.correction.w=max(row.report.correction.w,t);
+            row.report.check.x+=w*work;
+            row.report.check.y+=corrected*work;
+        }
+    }
+}
+
+// Keep the same traversal order as ct::walk. Nothing is discarded for
+// longer rows; in that case both gathers repeat the full neighbour walk.
+template<bool predict>
+inline Row gather(uint i,Grain me,device const Grain* bodies,device const uint* heads,
+                  device const uint* links,constant ContactParams& p,device const uint4* rows,
+                  device const uint4* extras,device const Proposal* proposals,bool audit,float group){
+    Row sum={};sum.cap=ct::invalid;
+    uint4 row=rows[i];
+    if(row.w<=7u){
+        uint4 extra=row.w>3u?extras[i]:uint4(0);
+        for(uint k=0;k<row.w;++k){
+            uint j=k<3u?row[k]:extra[k-3u];
+            pair<predict>(i,j,me,bodies,rows,proposals,p,audit,group,sum);
+        }
+    }else{
+        uint3 grid=p.bins.xyz,pos=ct::cell(me.x.xyz,p);
+        uint3 lo=max(pos,1u)-1u,hi=min(grid,pos+2u);
+        float bound=.5f*p.law.x+ct::radius(me);
+        float cutoff=bound*bound*(1.f+2.e-6f);
+        for(uint z=lo.z;z<hi.z;++z)for(uint y=lo.y;y<hi.y;++y)
+            for(uint x=lo.x;x<hi.x;++x){
+                uint current=heads[(z*grid.y+y)*grid.x+x];
+                while(current){
+                    uint j=current-1;current=links[j];
+                    if(j==i)continue;
+                    float3 r=bodies[j].x.xyz-me.x.xyz;
+                    if(dot(r,r)<=cutoff)pair<predict>(i,j,me,bodies,rows,proposals,p,audit,group,sum);
+                }
+            }
+    }
+    if(sum.count!=row.w)sum.bad|=4;
+    return sum;
+}
+} // namespace cl
+
+kernel void clPredict(device const Grain* bodies [[buffer(0)]],
+                      device const uint* heads [[buffer(1)]],
+                      device const uint* links [[buffer(2)]],
+                      constant ContactParams& p [[buffer(3)]],
+                      device const uint4* rows [[buffer(4)]],
+                      device const uint* schedule [[buffer(5)]],
+                      device const uint4* extras [[buffer(6)]],
+                      device cl::Proposal* proposals [[buffer(7)]],
+                      device cl::Eligible* active [[buffer(10)]],
+                      constant uint& grouped [[buffer(11)]],
+                      uint i [[thread_position_in_grid]]){
+    if(heads[p.bins.x*p.bins.y*p.bins.z])return;
+#ifndef KASUMI_CONTACT_BY_ID
+    if(i>=schedule[0])return;
+    i=schedule[1+i];
+#else
+    (void)schedule;
+    if(links[i]==ct::invalid)return;
+#endif
+    if(!rows[i].w)return;
+    Grain me=ct::oriented(bodies[i]);
+    auto s=cl::gather<true>(i,me,bodies,heads,links,p,rows,extras,proposals,false,-1.f);
+    float B=cl::squared(me,s.total),A=s.separate;
+    float T=s.active==1u?-1.f:(B>0.f?clamp((A-B)/B,0.f,1.f):0.f);
+    if(!isfinite(A) || !isfinite(B) || A<0.f || B<0.f)s.bad|=32;
+    cl::Proposal record={float4(s.total.u,T),float4(s.total.l,A)};
+    if(s.bad)record=cl::Proposal{float4(0.f),float4(0.f,0.f,0.f,-float(s.bad))};
+    if(grouped){
+        float alpha=2.f*cl::inner(me,s.total,s.eligible)-s.selected;
+        float beta=cl::squared(me,s.eligible);
+        if(!isfinite(alpha) || !isfinite(beta) || beta<0.f){
+            s.bad|=32;record=cl::Proposal{float4(0.f),float4(0.f,0.f,0.f,-float(s.bad))};
+        }
+        uint4 meta=uint4(s.bad?cl::broad:s.bits,s.cap,as_type<uint>(max(A-B,0.f)),as_type<uint>(s.depth));
+        active[i]=cl::Eligible{float4(s.eligible.u,alpha),float4(s.eligible.l,beta),meta};
+    }
+    proposals[i]=record;
+}
+
+namespace cl {
+// Clipped root of a*t^2 + b*t = c, t>=0, along an eligible component.
+// A binding cap can leave the gain negative. In that case keep t=0.
+inline float line(float a,float b,float c,uint cap){
+    if(!(a>0.f && c>0.f && cap>0u))return 0.f;
+    float limit=float(cap);
+    float s=max(a,max(abs(b),c));
+    a/=s;b/=s;c/=s;
+    if(a*limit+b<=0.f)return 0.f;
+    if((a*limit+b)*limit<=c)return limit;
+    float r=sqrt(b*b+4.f*a*c);
+    return b>=0.f?2.f*c/(r+b):(r-b)/(2.f*a);
+}
+constant uint countLimit=8;
+// Either every vertex of the eligible component reconstructs the same
+// sorted list, or every vertex falls back. No edge is cut at a search cap.
+inline float choose(uint i,device const uint4* rows,device const uint4* extras,
+                    device const Eligible* active){
+    uint ids[countLimit]={i};
+    uint size=1u;
+    if(!active[i].edge.x)return 0.f;
+    for(uint k=0;k<size;++k){
+        uint j=ids[k],mask=active[j].edge.x;
+        if(mask&broad)return -1.f;
+        uint4 row=rows[j],extra=row.w>3u?extras[j]:uint4(0);
+        while(mask){
+            uint bit=ctz(mask);mask&=mask-1;
+            uint v=bit<3u?row[bit]:extra[bit-3u];
+            bool found=false;
+            for(uint h=0;h<size;++h)found=found || ids[h]==v;
+            if(!found){
+                if(size==countLimit)return -1.f;
+                ids[size++]=v;
+            }
+        }
+    }
+    for(uint k=1;k<size;++k){
+        uint j=k,v=ids[k];
+        while(j && ids[j-1]>v){ids[j]=ids[j-1];--j;}
+        ids[j]=v;
+    }
+    float a=0.f,b=0.f,c=0.f;
+    uint cap=ct::invalid;
+    for(uint k=0;k<size;++k){
+        Eligible h=active[ids[k]];
+        a+=h.lBeta.w;b+=h.uAlpha.w;c+=as_type<float>(h.edge.z);
+        cap=min(cap,h.edge.y);
+    }
+    return line(a,b,c,cap);
+}
+} // namespace cl
+
+// The output buffer is now free. Save the common multiplier in its own
+// lane before clResolve consumes the same lane and writes a complete body.
+kernel void clPlan(device const uint* heads [[buffer(1)]],
+                   device const uint* links [[buffer(2)]],
+                   constant ContactParams& p [[buffer(3)]],
+                   device const uint4* rows [[buffer(4)]],
+                   device Grain* output [[buffer(5)]],
+                   device const uint4* extras [[buffer(6)]],
+                   device const cl::Eligible* active [[buffer(10)]],
+                   uint i [[thread_position_in_grid]]){
+    if(heads[p.bins.x*p.bins.y*p.bins.z] || links[i]==ct::invalid || !rows[i].w)return;
+    output[i].x.w=cl::choose(i,rows,extras,active);
+}
+
+kernel void clResolve(device const Grain* bodies [[buffer(0)]],
+                      device const uint* heads [[buffer(1)]],
+                      device const uint* links [[buffer(2)]],
+                      constant ContactParams& p [[buffer(3)]],
+                      device const uint4* rows [[buffer(4)]],
+                      device Grain* output [[buffer(5)]],
+                      device uint4* diagnostics [[buffer(6)]],
+                      device const cl::Proposal* proposals [[buffer(7)]],
+                      device cl::Ledger* records [[buffer(8)]],
+                      constant uint& audit [[buffer(9)]],
+                      device const cl::Eligible* active [[buffer(10)]],
+                      constant uint& grouped [[buffer(11)]],
+                      uint i [[thread_position_in_grid]]){
+    Grain me=bodies[i];
+    uint failure=heads[p.bins.x*p.bins.y*p.bins.z]?16u:(links[i]==ct::invalid?1u:0u);
+    if(failure){
+        output[i]=me;
+        diagnostics[i]=as_type<uint4>(float4(0,0,0,float(failure)));
+        if(audit)records[i]=cl::Ledger{};
+        return;
+    }
+    me=ct::oriented(me);
+    cl::Row sum={};
+    if(rows[i].w){
+        float group=grouped?output[i].x.w:-1.f;
+        if(group<0.f || audit)
+            sum=cl::gather<false>(i,me,bodies,heads,links,p,rows,diagnostics,proposals,audit!=0u,group);
+        auto r=proposals[i];
+        if(group>=0.f){
+            auto z=active[i];
+            sum.total=cl::mean(r);
+            cl::increment(sum.total,cl::Kick{z.uAlpha.xyz,z.lBeta.xyz},group);
+            sum.count=rows[i].w;sum.depth=as_type<float>(z.edge.w);
+        }
+        if(r.lA.w<0.f)sum.bad|=uint(-r.lA.w);
+        if(audit){
+            cl::Kick base=cl::mean(r);
+            sum.report.loss.x=.5f*(r.lA.w-cl::squared(me,base));
+            sum.report.loss.y=.5f*(sum.separate-cl::squared(me,sum.total));
+            sum.report.check.w=.5f*cl::squared(me,cl::sub(sum.total,base));
+        }
+        me.u.xyz+=sum.total.u;
+        me.ell.xyz+=sum.total.l;
+    }
+    cl::Kick start={me.u.xyz,me.ell.xyz};
+    uint walls=ct::drift(me,p);
+    if(!ct::valid(me,p))sum.bad|=8;
+    if(audit){
+        // Keep the final orientation fixed when isolating wall work. The
+        // free-rotation rounding residual stays in the measured remainder.
+        if(walls){
+            cl::Kick last={me.u.xyz,me.ell.xyz};
+            cl::Kick both={start.u+last.u,start.l+last.l};
+            sum.report.correction.y=.5f*cl::inner(me,cl::sub(start,last),both);
+        }
+        if(!all(isfinite(sum.report.loss)) || !all(isfinite(sum.report.correction))
+            || !all(isfinite(sum.report.check)))sum.bad|=32;
+        records[i]=sum.report;
+    }
+    output[i]=me;
+    diagnostics[i]=as_type<uint4>(float4(float(sum.count),sum.depth,float(walls),float(sum.bad)));
+}

@@ -1,0 +1,146 @@
+#pragma once
+#include "Transport.h"
+
+namespace wt {
+inline uint at(uint3 p,uint3 d){return p.x+d.x*(p.y+d.y*p.z);}
+inline uint3 stride(uint3 d){return uint3(1,d.x,d.x*d.y);}
+inline float density(float water,constant WaterParams& c){
+    return c.fluid.z+(1.f-c.fluid.z)*water;
+}
+inline float3 incoming(device const float4* a,uint i,uint3 p,uint3 s){
+    return float3(p.x?a[i-1].x:0.f,p.y?a[i-s.y].y:0.f,p.z?a[i-s.z].z:0.f);
+}
+inline float3 outgoing(device const float4* u,uint i,uint3 p,uint3 s){
+    return max(float3(0),u[i].xyz)-min(float3(0),incoming(u,i,p,s));
+}
+inline float sum(float3 v){return v.x+v.y+v.z;}
+inline float slope(float u,float v){
+    return u*v>0.f?copysign(max(min(2.f*abs(u),abs(v)),min(abs(u),2.f*abs(v))),v):0.f;
+}
+inline float3 massFlux(device const float4* a,device const float4* vol,uint i,constant WaterParams& c){
+    return c.fluid.z*a[i].xyz+(1.f-c.fluid.z)*vol[i].xyz;
+}
+inline void fault(device atomic_uint* flags,uint mask){
+    atomic_fetch_or_explicit(flags,mask,memory_order_relaxed);
+}
+}
+
+// Superbee reconstruction, limited by the total volume leaving the same
+// donor in all directions. Water and air each keep a nonnegative share.
+kernel void waterFlux(constant WaterParams& c [[buffer(0)]],
+                      device const float4* flow [[buffer(1)]],
+                      device float4* flux [[buffer(2)]],
+                      device atomic_uint* flags [[buffer(3)]],
+                      uint3 pos [[thread_position_in_grid]]){
+    uint3 d=c.dim.xyz,s=wt::stride(d);
+    uint i=wt::at(pos,d);
+    float lambda=c.extent.w/c.fluid.x;
+    float4 q=flow[i];
+    float cfl=lambda*wt::sum(wt::outgoing(flow,i,pos,s));
+    if(!all(isfinite(q))||q.w<0.f||q.w>1.f)wt::fault(flags,1u);
+    if(!(cfl<=1.f))wt::fault(flags,2u);
+    float3 f=0;
+    for(uint k=0;k<3;++k){
+        if(pos[k]+1==d[k]||q[k]==0.f)continue;
+        uint j=i+s[k];
+        float L=q.w,R=flow[j].w,v=q[k];
+        bool forward=v>0.f;
+        float center=forward?L:R;
+        float left=forward?(pos[k]?flow[i-s[k]].w:L):L;
+        float right=forward?R:(pos[k]+2<d[k]?flow[j+s[k]].w:R);
+        float a=center+.5f*(copysign(1.f,v)-v*lambda)*wt::slope(center-left,right-center);
+        uint3 next=pos;next[k]++;
+        float leaving=forward?cfl:lambda*wt::sum(wt::outgoing(flow,j,next,s));
+        float r=1.f/max(leaving,1.e-12f);
+        float lo=max(0.f,1.f-(1.f-center)*r),hi=min(1.f,center*r);
+        f[k]=v*min(hi,max(lo,a));
+    }
+    flux[i]=float4(f,cfl);
+}
+
+// The dual mass flux through a MAC control volume is the arithmetic
+// mean of the neighbouring primal fluxes. Use it for momentum as well.
+kernel void waterAdvect(constant WaterParams& c [[buffer(0)]],
+                        device const float4* a [[buffer(1)]],
+                        device const float4* vol [[buffer(2)]],
+                        device float4* next [[buffer(3)]],
+                        device atomic_uint* flags [[buffer(4)]],
+                        uint3 pos [[thread_position_in_grid]],
+                        uint lane [[thread_index_in_simdgroup]]){
+    uint3 d=c.dim.xyz,s=wt::stride(d);
+    uint i=wt::at(pos,d);
+    float lambda=c.extent.w/c.fluid.x;
+    float3 f0=wt::massFlux(a,vol,i,c);
+    float3 g0=0;
+    for(uint k=0;k<3;++k)if(pos[k])g0[k]=wt::massFlux(a,vol,i-s[k],c)[k];
+    float alpha=a[i].w-lambda*wt::sum(vol[i].xyz-wt::incoming(vol,i,pos,s));
+    float3 u=0;
+    for(uint face=0;face<3;++face){
+        if(pos[face]+1u==d[face])continue;
+        uint j=i+s[face];
+        float3 f=.5f*(f0+wt::massFlux(a,vol,j,c));
+        float3 g=g0;
+        for(uint k=0;k<3;++k)if(pos[k]||k==face)g[k]+=wt::massFlux(a,vol,j-s[k],c)[k];
+        g*=.5f;
+        float oldMass=.5f*(wt::density(a[i].w,c)+wt::density(a[j].w,c));
+        float mass=oldMass-lambda*wt::sum(f-g);
+        float center=a[i][face];
+        float impulse=0.f,diffusion=0.f;
+        for(uint k=0;k<3;++k){
+            float l=pos[k]?a[i-s[k]][face]:(k==face?0.f:center);
+            float r=pos[k]+1<d[k]?a[i+s[k]][face]:center;
+            impulse+=max(g[k],0.f)*(l-center)-min(f[k],0.f)*(r-center);
+            diffusion+=l+r-2.f*center;
+        }
+        if(!(mass>0.f))wt::fault(flags,4u);
+        u[face]=center+lambda*(impulse/max(mass,1.e-12f)+c.run.z/c.fluid.x*diffusion);
+    }
+    float spill=simd_max(max(alpha-1.f,0.f));
+    float low=simd_max(max(-alpha,0.f));
+    if(lane==0){
+        if(spill>0)atomic_fetch_max_explicit(flags+6,as_type<uint>(spill),memory_order_relaxed);
+        if(low>0)atomic_fetch_max_explicit(flags+7,as_type<uint>(low),memory_order_relaxed);
+    }
+    next[i]=float4(u,saturate(alpha));
+}
+
+// A horizontal reference profile is a discrete gradient on this MAC
+// graph. Removing it before projection does not change an exact solve.
+// The layer minimum cannot exceed either local fraction at the same
+// elevation. Unlike a prescribed flat column it adds no large force in
+// a gas pocket when the free surface falls.
+kernel void layerMinimum(constant WaterParams& c [[buffer(0)]],
+                         device const float4* flow [[buffer(1)]],
+                         device atomic_uint* rows [[buffer(2)]],
+                         uint2 p [[thread_position_in_grid]],
+                         uint2 stride [[threads_per_grid]],
+                         uint lane [[thread_index_in_simdgroup]]){
+    uint3 d=c.dim.xyz;
+    float value=1.f;
+    for(uint j=p.x;j<d.x*d.z;j+=stride.x){
+        uint i=(j%d.x)+d.x*(p.y+d.y*(j/d.x));
+        value=min(value,flow[i].w);
+    }
+    float v=simd_min(value);
+    if(lane==0)atomic_fetch_min_explicit(rows+p.y,as_type<uint>(abs(v)),memory_order_relaxed);
+}
+
+kernel void layerShift(constant WaterParams& c [[buffer(0)]],
+                       device const float* rows [[buffer(1)]],
+                       device const float2* previous [[buffer(2)]],
+                       device float2* next [[buffer(3)]],
+                       uint y [[thread_position_in_grid]]){
+    // Scaled dynamic pressure changes by (old head - new head) dt.
+    // At initialization both reference columns are the new one.
+    float offset=0.f;
+    if(previous[y].x>=0.f && c.run.y>0.f){
+        float cell=previous[y].x-rows[y];
+        for(uint j=y+1;j<c.dim.y;++j){
+            float other=previous[j].x-rows[j];
+            offset+=.5f*(cell+other);
+            cell=other;
+        }
+    }
+    float p=offset*(c.fluid.y*c.extent.w*(1.f-c.fluid.z));
+    next[y]=float2(c.run.y>0.f?rows[y]:0.f,p);
+}

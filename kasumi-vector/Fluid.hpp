@@ -8,6 +8,7 @@
 #include <string>
 #include "Plume.hpp"
 #include "Pressure.hpp"
+#include "SolidFlow.hpp"
 
 // A single queue owns the simulation. All texture changes are encoded into
 // caller-supplied command buffers. Use volume() after the last step encoded.
@@ -31,6 +32,9 @@ class Fluid final {
     // 12 x 8 x 6 or 18 x 12 x 9 grid enters the fixed-size BiCGSTAB kernel.
     std::array<Level,6> grid_;
     int coarse_=0;
+    id<MTLDevice> device_;
+    id<MTLLibrary> library_;
+    std::unique_ptr<SolidFlow> walls_;
     PSO clear_, predict_, confine_, div_, jacobi_, down_, up_, solve_, project_, transport_, correct_;
 
     static void pass(id<MTLComputeCommandEncoder> e, PSO pipe, Tex domain, std::initializer_list<Tex> args) {
@@ -42,7 +46,7 @@ class Fluid final {
     }
 
 public:
-    Fluid(id<MTLDevice> device,id<MTLLibrary> lib,int n,int tracer=0,Pressure mode=Pressure::Live,bool dump=false,float detail=0, std::string resource="build"): detail_(detail),dump_(dump),mode_(mode) {
+    Fluid(id<MTLDevice> device,id<MTLLibrary> lib,int n,int tracer=0,Pressure mode=Pressure::Live,bool dump=false,float detail=0, std::string resource="build"): detail_(detail),dump_(dump),mode_(mode),device_(device),library_(lib) {
         if(mode!=Pressure::Live && n!=128)
             throw std::invalid_argument("The calibrated plume operator requires grid 128");
         auto w=plume::makeTable();
@@ -101,6 +105,18 @@ public:
             if(h<=12)break;
         }
     }
+    void place(id<MTLCommandBuffer> cb,const solid::Layout& bodies){
+        solid::validate(bodies);
+        if(!solid::active(bodies)){walls_.reset();return;}
+        if(dump_)throw std::invalid_argument("The rectangular pressure dump requires an empty chamber");
+        if(!walls_)walls_=std::make_unique<SolidFlow>(device_,library_,int(velocity_.a.height),int(tracer_.a.height));
+        walls_->rebuild(cb,bodies);
+        walls_->clearCovered(cb,velocity_.a,velocity_.b,smoke_.a,smoke_.b,tracer_.a,tracer_.b);
+        std::swap(velocity_.a,velocity_.b);
+        std::swap(smoke_.a,smoke_.b);
+        std::swap(tracer_.a,tracer_.b);
+    }
+    Tex geometry()const{return walls_?walls_->distanceField():nil;}
     void reset(id<MTLCommandBuffer> cb) {
         auto e=[cb computeCommandEncoder];
         used_=0;
@@ -114,6 +130,14 @@ public:
         auto e=[cb computeCommandEncoder];
         e.label=@"Buoyancy, pressure projection, smoke transport";
         [e setBytes:&u length:sizeof(u) atIndex:0];
+        if(walls_){
+            walls_->step(e,velocity_.a,velocity_.b,temp_,smoke_.a,smoke_.b,tracer_.a,tracer_.b,predictor_);
+            std::swap(velocity_.a,velocity_.b);
+            std::swap(smoke_.a,smoke_.b);
+            std::swap(tracer_.a,tracer_.b);
+            [e endEncoding];
+            return;
+        }
         pass(e,predict_,velocity_.a,{velocity_.a,smoke_.a,velocity_.b,temp_});
         pass(e,confine_,velocity_.a,{velocity_.b,temp_,velocity_.a});
         // Two geometric V-cycles. Each freshly constructed level starts with
@@ -169,6 +193,10 @@ public:
     const char* raw()const{return dump_?static_cast<const char*>(output_.contents):nullptr;}
     Tex volume()const {return predictor_?tracer_.a:smoke_.a;}
 #ifdef KASUMI_FLUID_TEST
+    Tex wallMask()const{return walls_?walls_->openings():nil;}
+    Tex tracerMask()const{return walls_?walls_->passiveOpenings():nil;}
+    Tex wallPressure()const{return walls_?walls_->pressure():nil;}
+    Tex activeDye()const{return smoke_.a;}
     Tex predicted()const {return velocity_.b;}
     Tex projected()const {return velocity_.a;}
     Tex coarsePressure()const {return grid_[coarse_].b;}

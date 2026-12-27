@@ -1,0 +1,150 @@
+theorem	module	declaration
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cubic_monic
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.eval_curve
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.decompose_cubic
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.endpoint_pair
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.center_pair
+Lemma 2	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.curve_anti
+Lemma 2	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.upper_arc
+Lemma 2	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.lower_arc
+Lemma 2	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.descent_increasing
+2.1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.design_monic
+2.1	FiniteWidthTransport	Kasumi.Buried.Moment.Higher.FiniteWidth.designed_iff
+2.1	FiniteWidthCubic	Kasumi.Buried.Moment.Higher.FiniteWidth.cubic_critical
+2.1	FiniteWidthScale	Kasumi.Buried.Moment.Higher.FiniteWidth.critical_width
+2.1	CubicWindowTransition	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.transition_bounds
+2.1	CubicWindowTransition	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.transition_ratio
+2.1	CubicWindowTransition	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.transition_eq
+2.1	CubicWindowTransition	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.before
+2.1	CubicWindowTransition	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.after
+3.1	CubicWindowContact	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.crest_value
+3.1	CubicWindowContact	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.crest_highest
+3.1	CubicWindowContact	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.crest_strict
+3.1	CubicWindowContact	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.excess_strict
+3.1	CubicWindowContact	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.unique_contact
+3.1	CubicWindowRoot	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.start_zero
+3.1	CubicWindowRoot	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.to_left
+3.1	CubicWindowRoot	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.to_right
+3.1	CubicWindowRoot	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.balanced
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.contact_shape
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.contact_budget
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.contact_floor
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.contact_optimal
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.force_shape
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.force_center
+3.2	CubicWindowBalanced	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.contact_family
+3.3	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.flat_top
+3.3	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_top
+3.3	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_drop
+3.3	CubicWindowArcs	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_curve
+3.3	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.terminal
+3.3	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_budget
+3.3	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_minimal
+3.3	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.long_family
+Theorem 1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.optimal
+Theorem 1	FiniteWidthSharp	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_family
+Theorem 1	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.first_regime
+Theorem 1	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.middle_regime
+Theorem 1	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.final_regime
+Theorem 1	CubicWindowAll	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.all_widths
+4.1	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.descent_choice
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.boundary_forced
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.center_forced
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.shape_forced
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.envelope_forced
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.middle_floor
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.envelope_floor
+4.1	CubicWindowRequired	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.hard_floor
+4.1	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.build_short
+4.1	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.short_iff
+4.1	CubicWindowReduction	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.long_iff
+4.2	CubicWindowCorners	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.corner_zero
+4.2	CubicWindowCorners	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.corner_right
+4.2	CubicWindowCorners	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.corner_interior
+4.2	CubicWindowCorners	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.inside_root
+4.2	CubicWindowSquare	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.square_iff
+4.2	CubicWindowSquare	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.corner_square
+4.2	CubicWindowSquare	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.fits_iff
+4.2	CubicWindowSquare	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.passes_iff
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.prescribed
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_curve
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_choice
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_half
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_parameter
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_test
+Theorem 3	CubicWindowDecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.decide_exact
+Theorem 4	FiniteWidthNoisy	Kasumi.Buried.Moment.Higher.FiniteWidth.exact_box
+Theorem 4	FiniteWidthNoisy	Kasumi.Buried.Moment.Higher.FiniteWidth.cost_iff
+Theorem 4	FiniteWidthResponseDiagonal	Kasumi.Buried.Moment.Higher.FiniteWidth.equivalent_box
+Theorem 4	CubicWindowMode	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.span_pos
+Theorem 4	CubicWindowMode	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.span_mono
+Theorem 4	CubicWindowMode	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.signal_exact
+Theorem 4	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.shape_curve
+Theorem 4	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.fixed_box
+Theorem 4	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.span_reflect
+Theorem 4	CubicWindowOptimal	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.span_unscale
+Theorem 4	CubicWindowOptimal	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.selected_mean
+Theorem 4	CubicWindowOptimal	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.global_optimum
+Theorem 4	CubicWindowOptimal	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.optimal_shape
+Proposition 5	CubicWindowCurve	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.curve_flip
+Proposition 5	CubicWindowSide	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.slope
+Proposition 5	CubicWindowSide	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.no_valley
+Proposition 5	CubicWindowSide	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.left_minimum
+Proposition 5	CubicWindowSide	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.right_maximum
+Proposition 5	CubicWindowRule	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.left_return
+Proposition 5	CubicWindowRule	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.right_return
+Proposition 5	CubicWindowRule	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.one_side_error
+Proposition 5	CubicWindowReport	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.report_scalar
+Proposition 5	CubicWindowReport	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.scalar_realizable
+Proposition 5	CubicWindowReport	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.optimal_report
+Proposition 5	CubicWindowReport	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.all_reports
+Proposition 5	CubicWindowMode	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.signal_bound
+Proposition 5	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.short_tight
+Proposition 5	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.long_tight
+Proposition 5	CubicWindowTight	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.fixed_exact
+6.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_data
+6.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_endpoint
+7.1	CubicWindowBracket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_span
+7.1	CubicWindowBracket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.broad_yes
+7.1	CubicWindowBracket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.zero_no
+7.1	CubicWindowBracket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.bracket_valid
+7.1	CubicWindowBracket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.bracket_exact
+7.1	CubicWindowOptimal	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.bracket_contains
+Corollary 6	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.accepts_exact
+Corollary 6	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.exact_solver
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.smaller
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.simple
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.small_passes
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.finer_port
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.eventual
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.exponent_exact
+Corollary 6	CubicWindowPrecision	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.globally_minimal
+Corollary 6	CubicWindowPacket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.chosen
+7.3	FiniteWidthResponseLists	Kasumi.Buried.Moment.Higher.FiniteWidth.additive_response
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_span
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_tune
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_side
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_answer
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cast_raw
+7.3	CubicWindowExecutable	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.single_exact
+7.3	CubicWindowSensor	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.sum_rational
+7.3	CubicWindowSensor	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.correction
+7.3	CubicWindowSensor	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.fee
+7.3	CubicWindowSensor	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.report_cast
+7.3	CubicWindowSensor	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.digital
+Corollary 7	FiniteWidthResponseJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.feedback_history
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.target_cost
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.target_cast
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.target_positive
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.cubic_fraction
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.transfer
+Corollary 7	CubicWindowJoint	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.six
+Corollary 7	CubicWindowPacket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.scalar_target
+Corollary 7	CubicWindowPacket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.fraction_exact
+Corollary 7	CubicWindowPacket	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.from_packet
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_trials
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_earlier
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.sample_pos
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_levels
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_goal
+8.1	CubicWindowExample	Kasumi.Buried.Moment.Higher.FiniteWidth.CubicWindow.example_six

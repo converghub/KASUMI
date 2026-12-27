@@ -1,0 +1,145 @@
+{
+  "cases": 15,
+  "seconds": 28.652,
+  "certificate": 27.219,
+  "replay": 7.194,
+  "input_sha256": "c7c6592c10c9b0d6916d6de76983901a02acd93fe7bd449b7aa392c6dfe97688",
+  "report_sha256": "ce0359f38cfbd667b089bb8dc13344d5a18bb164032591cdf4112c93a4c12918",
+  "results": [
+    {
+      "name": "torus_2_lt",
+      "vertices": 8,
+      "faces": 24,
+      "peak": "1/3",
+      "value": "3",
+      "sample": "1/3",
+      "calls": 6
+    },
+    {
+      "name": "torus_2_eq",
+      "vertices": 8,
+      "faces": 24,
+      "peak": "1/3",
+      "value": "3",
+      "sample": "1/3",
+      "calls": 6
+    },
+    {
+      "name": "torus_2_gt",
+      "vertices": 8,
+      "faces": 24,
+      "peak": "1/3",
+      "value": "3",
+      "sample": "1/3",
+      "calls": 6
+    },
+    {
+      "name": "torus_4_lt",
+      "vertices": 64,
+      "faces": 192,
+      "peak": "2/7",
+      "value": "512/27",
+      "sample": "2/7",
+      "calls": 12
+    },
+    {
+      "name": "torus_4_eq",
+      "vertices": 64,
+      "faces": 192,
+      "peak": "2/7",
+      "value": "512/27",
+      "sample": "2/7",
+      "calls": 12
+    },
+    {
+      "name": "torus_4_gt",
+      "vertices": 64,
+      "faces": 192,
+      "peak": "2/7",
+      "value": "512/27",
+      "sample": "2/7",
+      "calls": 12
+    },
+    {
+      "name": "torus_6_lt",
+      "vertices": 216,
+      "faces": 648,
+      "peak": "1/2",
+      "value": "144",
+      "sample": "1/2",
+      "calls": 1
+    },
+    {
+      "name": "torus_6_eq",
+      "vertices": 216,
+      "faces": 648,
+      "peak": "1/2",
+      "value": "144",
+      "sample": "1/2",
+      "calls": 1
+    },
+    {
+      "name": "torus_6_gt",
+      "vertices": 216,
+      "faces": 648,
+      "peak": "1/2",
+      "value": "144",
+      "sample": "1/2",
+      "calls": 1
+    },
+    {
+      "name": "box_2_lt",
+      "vertices": 8,
+      "faces": 12,
+      "peak": "2/5",
+      "value": "0",
+      "sample": "2/5",
+      "calls": 12
+    },
+    {
+      "name": "box_2_eq",
+      "vertices": 8,
+      "faces": 12,
+      "peak": "2/5",
+      "value": "0",
+      "sample": "2/5",
+      "calls": 12
+    },
+    {
+      "name": "box_2_gt",
+      "vertices": 8,
+      "faces": 12,
+      "peak": "2/5",
+      "value": "0",
+      "sample": "2/5",
+      "calls": 12
+    },
+    {
+      "name": "box_3_lt",
+      "vertices": 27,
+      "faces": 54,
+      "peak": "1/3",
+      "value": "0",
+      "sample": "1/3",
+      "calls": 6
+    },
+    {
+      "name": "box_3_eq",
+      "vertices": 27,
+      "faces": 54,
+      "peak": "1/3",
+      "value": "0",
+      "sample": "1/3",
+      "calls": 6
+    },
+    {
+      "name": "box_3_gt",
+      "vertices": 27,
+      "faces": 54,
+      "peak": "1/3",
+      "value": "0",
+      "sample": "1/3",
+      "calls": 6
+    }
+  ]
+}

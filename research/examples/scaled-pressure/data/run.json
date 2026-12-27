@@ -1,0 +1,31 @@
+{
+  "cap": 3000,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "eps": 1e-09,
+  "fft": "vDSP",
+  "full": true,
+  "hashes": {
+    "cases.py": "5d6d2185e07edf54dd3f5bb4d4a9014cc982103207fe0feef7e962552962695c",
+    "measure.py": "7bac44f62f22a92f8dbf9ade078ba92ec08f125009703fafb632f0cc677e5a3a",
+    "response.diff": "17df9f2ee081493575dc1626e82a3f9cac72eb81995945c300f38fa4cc5e9509",
+    "results.csv": "39aa971089d4ccad54b46a603fb58c966126c0bf333427d5552d47c0d6c8f22e",
+    "scaled.diff": "1e2a2218b70d5fcf4ce3734b9395c27c1d5d2b3a977ecfcbc4bf7df4057820e1",
+    "times.csv": "36ccb5b3b6dae99236cfb292e1fe6121c32a3051e290eb9076872e1b47c75a61",
+    "variants.py": "444ddbc30ce0942d423c48d8ddea401c459af0da10cd2353a5ad273c842f5d27"
+  },
+  "methods": [
+    "legacy",
+    "scaled",
+    "peak",
+    "least",
+    "half",
+    "small"
+  ],
+  "numpy": "2.5.5",
+  "order": "scaled-mean-14",
+  "passes": 6,
+  "python": "3.12.14",
+  "scipy": "1.18.1",
+  "strict": true,
+  "verifier_workers": 8
+}

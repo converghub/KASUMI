@@ -1,0 +1,202 @@
+theorem	module	declaration
+Theorem 1	BuriedInformation	Kasumi.Buried.same_information
+Theorem 1	LobeHistory	Kasumi.Buried.Moment.Higher.Optic.Lobe.normalized
+Theorem 1	BuriedGap	Kasumi.Buried.rates_rewritten
+Theorem 1	BuriedGap	Kasumi.Buried.shock_sum
+Theorem 1	BuriedGap	Kasumi.Buried.drag_sum
+Theorem 1	BuriedGap	Kasumi.Buried.work_sum
+Theorem 1	BuriedFVDirect	Kasumi.BuriedFV.exact_direct
+Theorem 1	PressureScanJoint	Kasumi.PressureScan.ideal_error
+Theorem 1	MedianJoint	Kasumi.Buried.Moment.Higher.Median.apply_list
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.ratio_pos
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.amp_nonneg
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.units_sum
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.units_inv
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.gross_sum
+Theorem 1	MedianHeatPhysical	Kasumi.Buried.Moment.Higher.MedianHeat.shock_formula
+Theorem 1	MedianHeatJoint	Kasumi.Buried.Moment.Higher.MedianHeat.closed_sum
+Theorem 1	MedianHeatJoint	Kasumi.Buried.Moment.Higher.MedianHeat.same_risk
+Theorem 1	MedianHeatJoint	Kasumi.Buried.Moment.Higher.MedianHeat.upper
+Theorem 1	MedianHeatLower	Kasumi.Buried.Moment.Higher.MedianHeat.joint_match
+Theorem 1	MedianHeatLower	Kasumi.Buried.Moment.Higher.MedianHeat.forced
+Theorem 1	MedianHeatLower	Kasumi.Buried.Moment.Higher.MedianHeat.lower
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.joint_exact
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.median_joint_exact
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.minimax
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.risk_increases
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.risk_saturated
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.risk_zero
+Theorem 1	MedianHeatMinimax	Kasumi.Buried.Moment.Higher.MedianHeat.risk_order
+Theorem 2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.middle_stable
+Theorem 2	MedianOrder	Kasumi.Buried.Moment.Higher.Median.compress
+Theorem 2	MedianHeatOrdering	Kasumi.Buried.Moment.Higher.MedianHeat.balance
+Theorem 2	MedianHeatOrdering	Kasumi.Buried.Moment.Higher.MedianHeat.outside
+Theorem 2	MedianHeatOrdering	Kasumi.Buried.Moment.Higher.MedianHeat.movement
+Theorem 2	MedianHeatOrdering	Kasumi.Buried.Moment.Higher.MedianHeat.parameter
+Theorem 2	MedianHeatFibers	Kasumi.Buried.Moment.Higher.MedianHeat.put_bound
+Theorem 2	MedianHeatFibers	Kasumi.Buried.Moment.Higher.MedianHeat.bounded_safe
+Theorem 2	MedianHeatFibers	Kasumi.Buried.Moment.Higher.MedianHeat.trace_diam
+Theorem 2	MedianHeatFibers	Kasumi.Buried.Moment.Higher.MedianHeat.simulate
+Theorem 2	MedianHeatDecision	Kasumi.Buried.Moment.Higher.MedianHeat.arranged_pair
+Theorem 2	MedianHeatDecision	Kasumi.Buried.Moment.Higher.MedianHeat.arranged
+Theorem 2	MedianHeatDecision	Kasumi.Buried.Moment.Higher.MedianHeat.trace
+Theorem 2	MedianHeatDecision	Kasumi.Buried.Moment.Higher.MedianHeat.decision_equivalence
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.pole_pos
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.pole_strict
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.pole_le
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_pos
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_le
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_strict
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_identity
+Lemma 3	MedianHeatDivided	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_diag
+Lemma 3	MedianHeatExpansion	Kasumi.Buried.Moment.Higher.MedianHeat.gap_zero
+Lemma 3	MedianHeatExpansion	Kasumi.Buried.Moment.Higher.MedianHeat.grows_right
+Lemma 3	MedianHeatExpansion	Kasumi.Buried.Moment.Higher.MedianHeat.grows_left
+Lemma 3	MedianHeatExpansion	Kasumi.Buried.Moment.Higher.MedianHeat.fill
+Lemma 3	MedianHeatStrict	Kasumi.Buried.Moment.Higher.MedianHeat.strict_kernel
+Lemma 3	MedianHeatStrict	Kasumi.Buried.Moment.Higher.MedianHeat.extend_strict
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.left_pos
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.right_pos
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.rearrange
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.symmetry
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.quotient
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.secant_le
+Lemma 4	MedianHeatSurface	Kasumi.Buried.Moment.Higher.MedianHeat.score_strict
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.unit_of_half
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.root_range
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.start_score
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.end_score
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.kernel_continuous
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.score_continuous
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.single_root
+Lemma 4	MedianHeatRoot	Kasumi.Buried.Moment.Higher.MedianHeat.split_root
+Lemma 4	MedianHeatTangent	Kasumi.Buried.Moment.Higher.MedianHeat.score_order
+Lemma 4	MedianHeatTangent	Kasumi.Buried.Moment.Higher.MedianHeat.score_ceiling
+Lemma 4	MedianHeatTangent	Kasumi.Buried.Moment.Higher.MedianHeat.enclosure
+Lemma 4	MedianHeatTangent	Kasumi.Buried.Moment.Higher.MedianHeat.linear_bound
+Lemma 4	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.ascend
+Lemma 4	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.descend
+Lemma 4	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.fixed_optimum
+Lemma 4	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.ascending_side
+Lemma 5	MedianHeatDiagonal	Kasumi.Buried.Moment.Higher.MedianHeat.lift_pos
+Lemma 5	MedianHeatDiagonal	Kasumi.Buried.Moment.Higher.MedianHeat.lift_strict
+Lemma 5	MedianHeatDiagonal	Kasumi.Buried.Moment.Higher.MedianHeat.diag_den
+Lemma 5	MedianHeatDiagonal	Kasumi.Buried.Moment.Higher.MedianHeat.diag_increases
+Lemma 5	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.peak_strict
+Lemma 5	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.peak_mono
+Lemma 5	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.peak_zero
+Lemma 5	MedianHeatPeak	Kasumi.Buried.Moment.Higher.MedianHeat.peak_nonneg
+6.1	MedianHeatWitness	Kasumi.Buried.Moment.Higher.MedianHeat.high_valid
+6.1	MedianHeatWitness	Kasumi.Buried.Moment.Higher.MedianHeat.low_valid
+6.1	MedianHeatWitness	Kasumi.Buried.Moment.Higher.MedianHeat.common_reports
+6.1	MedianHeatWitness	Kasumi.Buried.Moment.Higher.MedianHeat.witness_powers
+6.1	MedianHeatWitness	Kasumi.Buried.Moment.Higher.MedianHeat.witness_gap
+6.1	MedianHeatDiameter	Kasumi.Buried.Moment.Higher.MedianHeat.parameter_gap
+6.1	MedianHeatDiameter	Kasumi.Buried.Moment.Higher.MedianHeat.ordered_bound
+6.1	MedianHeatDiameter	Kasumi.Buried.Moment.Higher.MedianHeat.trace_bound
+6.1	MedianHeatDiameter	Kasumi.Buried.Moment.Higher.MedianHeat.diameter
+7	MedianHeatScalar	Kasumi.Buried.Moment.Higher.MedianHeat.estimate_bound
+7	MedianHeatScalar	Kasumi.Buried.Moment.Higher.MedianHeat.scalar_exact
+7	MedianHeatScalar	Kasumi.Buried.Moment.Higher.MedianHeat.scalar_strict
+7	MedianHeatScalar	Kasumi.Buried.Moment.Higher.MedianHeat.scalar_plateau
+7	MedianHeatContinuity	Kasumi.Buried.Moment.Higher.MedianHeat.span_change
+7	MedianHeatContinuity	Kasumi.Buried.Moment.Higher.MedianHeat.peak_change
+7	MedianHeatContinuity	Kasumi.Buried.Moment.Higher.MedianHeat.peak_continuous
+7	MedianHeatContinuity	Kasumi.Buried.Moment.Higher.MedianHeat.risk_continuous
+Theorem 6	MedianHeatThreshold	Kasumi.Buried.Moment.Higher.MedianHeat.maximum
+Theorem 6	MedianHeatThreshold	Kasumi.Buried.Moment.Higher.MedianHeat.width_exists
+Theorem 6	MedianHeatThreshold	Kasumi.Buried.Moment.Higher.MedianHeat.threshold_iff
+Theorem 6	MedianHeatThreshold	Kasumi.Buried.Moment.Higher.MedianHeat.width_box
+Theorem 6	MedianHeatThreshold	Kasumi.Buried.Moment.Higher.MedianHeat.width_plan
+Theorem 6	MedianHeatPacket	Kasumi.Buried.Moment.Higher.MedianHeat.scale_cast
+Theorem 6	MedianHeatPacket	Kasumi.Buried.Moment.Higher.MedianHeat.heat_bracket
+Theorem 6	MedianHeatPacket	Kasumi.Buried.Moment.Higher.MedianHeat.all_widths
+Theorem 6	MedianHeatPacket	Kasumi.Buried.Moment.Higher.MedianHeat.largest_width
+Lemma 7	MedianHeatForms	Kasumi.Buried.Moment.Higher.MedianHeat.level_value
+Lemma 7	MedianHeatForms	Kasumi.Buried.Moment.Higher.MedianHeat.level_diff
+Lemma 7	MedianHeatEliminate	Kasumi.Buried.Moment.Higher.MedianHeat.elim_line
+Lemma 7	MedianHeatEliminate	Kasumi.Buried.Moment.Higher.MedianHeat.elim_factor
+Lemma 7	MedianHeatEliminate	Kasumi.Buried.Moment.Higher.MedianHeat.repeated
+Lemma 7	MedianHeatMultiplicity	Kasumi.Buried.Moment.Higher.MedianHeat.decompose
+Lemma 7	MedianHeatMultiplicity	Kasumi.Buried.Moment.Higher.MedianHeat.centered_pos
+Lemma 7	MedianHeatMultiplicity	Kasumi.Buried.Moment.Higher.MedianHeat.bottom_pair
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.first_quad
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.second_quad
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.first_linear
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.second_linear
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.quad_pos
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.fall_value
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.span_value
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.score_value
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.penalty_value
+Lemma 7	MedianHeatPenalty	Kasumi.Buried.Moment.Higher.MedianHeat.penalty_diff
+Lemma 7	MedianHeatContact	Kasumi.Buried.Moment.Higher.MedianHeat.side_values
+Lemma 7	MedianHeatContact	Kasumi.Buried.Moment.Higher.MedianHeat.leading_neg
+Lemma 7	MedianHeatContact	Kasumi.Buried.Moment.Higher.MedianHeat.trial_at_peak
+Lemma 7	MedianHeatContact	Kasumi.Buried.Moment.Higher.MedianHeat.contact_iff
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.span_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.score_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.bound_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.ratio_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.amp_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.reach_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.candidate_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.trial_cast
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.cast_half
+Algorithm 1	MedianHeatCast	Kasumi.Buried.Moment.Higher.MedianHeat.hit_iff
+Algorithm 1	MedianHeatBracket	Kasumi.Buried.Moment.Higher.MedianHeat.cut_correct
+Algorithm 1	MedianHeatBracket	Kasumi.Buried.Moment.Higher.MedianHeat.locate_valid
+Algorithm 1	MedianHeatBracket	Kasumi.Buried.Moment.Higher.MedianHeat.certified
+Algorithm 1	MedianHeatCompare	Kasumi.Buried.Moment.Higher.MedianHeat.resolution
+Algorithm 1	MedianHeatCompare	Kasumi.Buried.Moment.Higher.MedianHeat.result_spec
+Algorithm 1	MedianHeatCompare	Kasumi.Buried.Moment.Higher.MedianHeat.outcome_valid
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.scaled_sign
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.ratio_valid
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.reach_valid
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.verdict_spec
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.pass_spec
+Algorithm 1	MedianHeatPlan	Kasumi.Buried.Moment.Higher.MedianHeat.decision
+Algorithm 1	MedianHeatPrecision	Kasumi.Buried.Moment.Higher.MedianHeat.eventual_precision
+Algorithm 1	MedianHeatPrecision	Kasumi.Buried.Moment.Higher.MedianHeat.exponent_exact
+Algorithm 1	MedianHeatPrecision	Kasumi.Buried.Moment.Higher.MedianHeat.selected
+Algorithm 1	MedianHeatPrecision	Kasumi.Buried.Moment.Higher.MedianHeat.optimal_design
+9.2	MedianHeatEquality	Kasumi.Buried.Moment.Higher.MedianHeat.equality_ok
+9.2	MedianHeatEquality	Kasumi.Buried.Moment.Higher.MedianHeat.equality_root
+9.2	MedianHeatEquality	Kasumi.Buried.Moment.Higher.MedianHeat.equality_risk
+9.2	MedianHeatEquality	Kasumi.Buried.Moment.Higher.MedianHeat.equality_sign
+9.2	MedianHeatEquality	Kasumi.Buried.Moment.Higher.MedianHeat.split_not_dyadic
+Theorem 8	MedianHistory	Kasumi.Buried.Moment.Higher.Median.history_exact
+Theorem 8	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_narrow
+Theorem 8	MedianCost	Kasumi.Buried.Moment.Higher.Median.cost_wide
+Theorem 8	MedianJoint	Kasumi.Buried.Moment.Higher.Median.transfer
+Theorem 8	TransferValue	Kasumi.Buried.Moment.Higher.Transfer.cutoff_value
+Theorem 8	MedianHeatBroad	Kasumi.Buried.Moment.Higher.MedianHeat.fall_order
+Theorem 8	MedianHeatBroad	Kasumi.Buried.Moment.Higher.MedianHeat.ceiling
+Theorem 8	MedianHeatBroad	Kasumi.Buried.Moment.Higher.MedianHeat.broad_baseline
+Theorem 8	MedianHeatBroad	Kasumi.Buried.Moment.Higher.MedianHeat.broad_peak
+Theorem 8	MedianHeatBroad	Kasumi.Buried.Moment.Higher.MedianHeat.old_cap
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.baseline_gap
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.third_state
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.third_value
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.scale_pole
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.scaled_baseline
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.goal_formula
+Theorem 8	MedianHeatTransfer	Kasumi.Buried.Moment.Higher.MedianHeat.saturated_goal
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.baseline_positive
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.baseline_strict
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.goal_window
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.fractional_width
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.broad_limits
+Theorem 8	MedianHeatGain	Kasumi.Buried.Moment.Higher.MedianHeat.factor_gain
+Theorem 8	MedianHeatFamily	Kasumi.Buried.Moment.Higher.MedianHeat.family_data
+Theorem 8	MedianHeatFamily	Kasumi.Buried.Moment.Higher.MedianHeat.unbounded_gain
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_valid
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_time
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_goal
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_risk
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_pass
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_split
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_fail
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_minimum
+11	MedianHeatExample	Kasumi.Buried.Moment.Higher.MedianHeat.sample_old
+11	MedianPacket	Kasumi.Buried.Moment.Higher.Median.history_exponent

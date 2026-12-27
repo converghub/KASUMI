@@ -1,0 +1,128 @@
+[
+  {
+    "cases": [
+      "still-48",
+      "still-96"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "still-48",
+      "still-192"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "still-96",
+      "still-192"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "offgrid-48",
+      "offgrid-96"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "offgrid-48",
+      "offgrid-192"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "offgrid-96",
+      "offgrid-192"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "wave-48",
+      "wave-96"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "wave-48",
+      "wave-192"
+    ],
+    "gap_m": 0.0002457295280597626
+  },
+  {
+    "cases": [
+      "wave-96",
+      "wave-192"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "gate-48",
+      "gate-96"
+    ],
+    "gap_m": 0.0016419465773069087
+  },
+  {
+    "cases": [
+      "gate-48",
+      "gate-192"
+    ],
+    "gap_m": 0.002524750783214596
+  },
+  {
+    "cases": [
+      "gate-96",
+      "gate-192"
+    ],
+    "gap_m": 0.0008581097566394065
+  },
+  {
+    "cases": [
+      "cylinder-48",
+      "cylinder-96"
+    ],
+    "gap_m": 0.0010780938197701912
+  },
+  {
+    "cases": [
+      "cylinder-48",
+      "cylinder-192"
+    ],
+    "gap_m": 0.0016596804916416544
+  },
+  {
+    "cases": [
+      "cylinder-96",
+      "cylinder-192"
+    ],
+    "gap_m": 0.0005798324464473952
+  },
+  {
+    "cases": [
+      "bodies-48",
+      "bodies-96"
+    ],
+    "gap_m": 0.0
+  },
+  {
+    "cases": [
+      "bodies-48",
+      "bodies-192"
+    ],
+    "gap_m": 0.0044134716847921964
+  },
+  {
+    "cases": [
+      "bodies-96",
+      "bodies-192"
+    ],
+    "gap_m": 0.0006001093887534613
+  }
+]

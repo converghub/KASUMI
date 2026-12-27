@@ -1,0 +1,45 @@
+{
+  "rounds": 6,
+  "measurements": 72,
+  "distinct_replays": 7,
+  "half_first": {
+    "both_swap": 3,
+    "surd_touch": 3,
+    "gap": 3,
+    "cut3": 3,
+    "cut4": 3,
+    "long_list": 3
+  },
+  "cases": {
+    "both_swap": {
+      "rank_ms": 386.430416,
+      "half_ms": 41.052021,
+      "ratio": 9.413188597949903
+    },
+    "surd_touch": {
+      "rank_ms": 439.29225,
+      "half_ms": 42.2519375,
+      "ratio": 10.396972919880895
+    },
+    "gap": {
+      "rank_ms": 137.0811875,
+      "half_ms": 14.468563,
+      "ratio": 9.474416187702953
+    },
+    "cut3": {
+      "rank_ms": 4415.76,
+      "half_ms": 191.072813,
+      "ratio": 23.1103521776277
+    },
+    "cut4": {
+      "rank_ms": 8584.8090625,
+      "half_ms": 512.2548125,
+      "ratio": 16.758864637313682
+    },
+    "long_list": {
+      "rank_ms": 25691.784521,
+      "half_ms": 3412.87375,
+      "ratio": 7.527903580084086
+    }
+  }
+}

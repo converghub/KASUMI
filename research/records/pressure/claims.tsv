@@ -1,0 +1,21 @@
+theorem	module	declaration
+fixed-sum minimum	BoxProjected	Kasumi.PressureBox.flat_minimum
+fixed-sum maximum	BoxMajor	Kasumi.PressureBox.pack_maximum
+section	BoxFibers	Kasumi.PressureBox.values
+1	BoxEstimator	Kasumi.PressureBox.realizable
+1	BoxEstimator	Kasumi.PressureBox.actual_optimum
+1	BoxTest	Kasumi.PressureBox.radius_identity
+2	BoxUniversal	Kasumi.PressureBox.smallest
+2	BoxUniversal	Kasumi.PressureBox.cannot_improve
+2	BoxSharp	Kasumi.PressureBox.sharp
+2	BoxRateBound	Kasumi.PressureBox.loss
+corollary	BoxMach	Kasumi.PressureBox.relative
+corollary	BoxMach	Kasumi.PressureBox.exact_regime
+weak solution	BuriedWeakSolution	Kasumi.BuriedWeak.vortical_solution
+projected evolution	BuriedFVComplete	Kasumi.BuriedFV.complete
+3	BoxSix	Kasumi.PressureBox.all_six
+3	BoxSix	Kasumi.PressureBox.physical_iff
+3	BoxSlack	Kasumi.PressureBox.bare_balance
+3	BoxSlack	Kasumi.PressureBox.independent
+4	BoxAdaptive	Kasumi.PressureBox.robust_iff
+4	BoxAdaptive	Kasumi.PressureBox.stop_exactly

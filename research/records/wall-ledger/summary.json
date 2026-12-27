@@ -1,0 +1,214 @@
+{
+  "final_velocity_upper": {
+    "bed-128-240": {
+      "l2": "0.022147529422",
+      "relative_l2": "0.000208827163",
+      "rms_per_face": "0.000008546771"
+    },
+    "fork-128-240": {
+      "l2": "0.017999512234",
+      "relative_l2": "0.000229225359",
+      "rms_per_face": "0.000006906280"
+    },
+    "mirror-128-300": {
+      "l2": "0.070642535537",
+      "relative_l2": "0.000781393172",
+      "rms_per_face": "0.000026713359"
+    },
+    "pack-128-240": {
+      "l2": "0.024018770076",
+      "relative_l2": "0.000216194950",
+      "rms_per_face": "0.000009783420"
+    },
+    "partition-128-240": {
+      "l2": "0.014105141087",
+      "relative_l2": "0.000207522814",
+      "rms_per_face": "0.000005505414"
+    },
+    "partition-64-70": {
+      "l2": "0.003375420791",
+      "relative_l2": "0.000207395814",
+      "rms_per_face": "0.000003746806"
+    },
+    "pipe-128-240": {
+      "l2": "0.025084437882",
+      "relative_l2": "0.000229595416",
+      "rms_per_face": "0.000009545887"
+    },
+    "ring-128-240": {
+      "l2": "0.022839819734",
+      "relative_l2": "0.000209326619",
+      "rms_per_face": "0.000008694666"
+    },
+    "side-128-240": {
+      "l2": "0.022672622793",
+      "relative_l2": "0.000207440158",
+      "rms_per_face": "0.000008601945"
+    },
+    "sphere-128-240": {
+      "l2": "0.014655219054",
+      "relative_l2": "0.000206028078",
+      "rms_per_face": "0.000005560217"
+    },
+    "sphere-64-70": {
+      "l2": "0.002959481291",
+      "relative_l2": "0.000213507846",
+      "rms_per_face": "0.000003189349"
+    },
+    "vanes-128-300": {
+      "l2": "0.059988157859",
+      "relative_l2": "0.000675102771",
+      "rms_per_face": "0.000022684424"
+    },
+    "zero-64-70": {
+      "l2": "0.000000000000",
+      "relative_l2": null,
+      "rms_per_face": "0.000000000000"
+    }
+  },
+  "per_face_reversal": [
+    "mirror-128-300",
+    "vanes-128-300"
+  ],
+  "settings": {
+    "0_single": {
+      "distance_width_max": "26315760100745510084999314837/39614081257132168796771975168",
+      "kinetic_width_max": "102694081228581470195980767/309485009821345068724781056",
+      "rounded_rhs_count": 0,
+      "signs": {
+        "negative": 3,
+        "positive": 5,
+        "unresolved": 4,
+        "zero": 1
+      }
+    },
+    "16_dual": {
+      "distance_width_max": "136590445/4951760157141521099596496896",
+      "kinetic_width_max": "765060311/158456325028528675187087900672",
+      "rounded_rhs_count": 0,
+      "signs": {
+        "negative": 7,
+        "positive": 5,
+        "zero": 1
+      }
+    },
+    "4_dual": {
+      "distance_width_max": "199472359149958568076363/4951760157141521099596496896",
+      "kinetic_width_max": "889273137094030914151809/158456325028528675187087900672",
+      "rounded_rhs_count": 0,
+      "signs": {
+        "negative": 7,
+        "positive": 5,
+        "zero": 1
+      }
+    },
+    "4_single": {
+      "distance_width_max": "18756202916264051281391709/39614081257132168796771975168",
+      "kinetic_width_max": "889273137094030914151809/158456325028528675187087900672",
+      "rounded_rhs_count": 0,
+      "signs": {
+        "negative": 7,
+        "positive": 5,
+        "zero": 1
+      }
+    }
+  },
+  "signs_final_pressure_sub32_add32_save16": {
+    "bed-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "fork-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "mirror-128-300": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "pack-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "partition-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "partition-64-70": [
+      "positive",
+      "positive",
+      "negative",
+      "positive"
+    ],
+    "pipe-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    "ring-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    "side-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    "sphere-128-240": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "sphere-64-70": [
+      "positive",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    "vanes-128-300": [
+      "positive",
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "zero-64-70": [
+      "zero",
+      "zero",
+      "zero",
+      "zero"
+    ]
+  },
+  "uniform_axis_order_forced": [
+    "bed-128-240",
+    "fork-128-240",
+    "mirror-128-300",
+    "pack-128-240",
+    "partition-128-240",
+    "partition-64-70",
+    "pipe-128-240",
+    "ring-128-240",
+    "side-128-240",
+    "sphere-128-240",
+    "sphere-64-70",
+    "vanes-128-300"
+  ],
+  "width_ratio_single_dual_4_range": [
+    "6252067638754683760463903/531926291066556181536968",
+    "3682239551346493347023/1772546483807146178"
+  ]
+}

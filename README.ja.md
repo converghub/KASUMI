@@ -1,12 +1,24 @@
 # KASUMI · 霞
 
-[English](README.md) · [煙と圧力補正](kasumi-vector/README.md) · [水滴の衝突](kasumi-crown/README.md) · [着水前の空気膜](kasumi-crown-air/README.md)
+[English](README.md) · [煙と圧力補正](kasumi-vector/README.md) · [水滴の衝突](kasumi-crown/README.md) · [着水前の空気膜](kasumi-crown-air/README.md) · [CAE](kasumi-cae/README.md) · [研究論文とLean証明](research/README.md)
 
 ガラス槽の底で熱源を動かすと、先に放出した煙と新しい噴流の間に渦が生まれます。水滴のデモでは、着水直前の空気の扱いを変えながら、薄い水膜から王冠が立ち上がる様子をコマ送りで観察できます。
 
 ![Prismで描画したガラス槽と琥珀色の熱源から立ち上る青い煙](docs/prism.jpg)
 
 *煙の画質比較の基準に使った Prism の描画例です。*
+
+## 物体に働く力や熱量を調べる
+
+Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+
+## 物体を置いて試す
+
+リポジトリを取得したら `make objects`、続いて `open output/Kasumi-Objects.app` を実行します。熱源の上にV字の整流板と球が現れます。**O** で物体パネルを開閉し、ドラッグで物体を移動できます。OBJ・STLをウィンドウに落とすと、その形を煙の計算に取り込みます。
+
+![固定物体の配置画面。中央の隙間を抜けた煙が球を回り込む](docs/objects.jpg)
+
+「実験を選ぶ」から球を27,648個並べた配置も選べます。物体は固定壁で、配置を編集したときに格子を作り直します。[動かし方・ファイルの仕様・検証と制限](kasumi-vector/OBJECTS.md) も参照してください。
 
 ## 煙を動かす
 
@@ -38,14 +50,16 @@ open kasumi-crown-air/build/Kasumi-Crown-Air.app
 
 **スペース** で一時停止、**右矢印** で1コマ進みます。**G** で圧縮性空気、密度一定、気体荷重なしを切り替え、**1・2・3** で水膜の厚さを選びます。空気膜の縮約モデルが推定するのは接触前の圧力です。突起と飛沫は描画上の演出で、液体の計算には戻しません。実験との定量的な照合は今後の課題です。
 
-## 7種類のアプリ
+## アプリの一覧
 
 | ビルド | 内容 | 生成先 |
 | --- | --- | --- |
+| `make cae` | [工学計算と誤差の検査](kasumi-cae/README.md) | `output/Kasumi-CAE.app` |
 | `make chamber` | [初代の煙の実験槽](kasumi/README.md) | `output/Kasumi.app` |
 | `make prism` | [高精度の光学計算と静止画](kasumi-prism/README.md) | `output/Kasumi-Prism.app` |
 | `make live` | [実時間描画と画面への提示間隔](kasumi-live/README.md) | `output/Kasumi-Live.app` |
 | `make vector` | [1方向の圧力補正](kasumi-vector/pressure-audit.md) | `output/Kasumi-Vector.app` |
+| `make objects` | [固定物体と煙](kasumi-vector/OBJECTS.md) | `output/Kasumi-Objects.app` |
 | `make dual` | [2方向の圧力補正](kasumi-vector/README.md) | `output/Kasumi-Dual.app` |
 | `make crown` | [水滴と水膜の衝突](kasumi-crown/README.md) | `kasumi-crown/build/Kasumi-Crown.app` |
 | `make crown-air` | [圧縮性空気と液面の応答](kasumi-crown-air/README.md) | `kasumi-crown-air/build/Kasumi-Crown-Air.app` |
@@ -54,7 +68,8 @@ open kasumi-crown-air/build/Kasumi-Crown-Air.app
 
 ```sh
 make verify-data               # 保存した水滴・空気膜の数値を検算し、HTMLを生成
-MTL_DEBUG_LAYER=1 make check   # Macのデスクトップ環境で全アプリの動作を検査
+MTL_DEBUG_LAYER=1 make check   # Macで煙と着水の各アプリの動作を検査
+make cae-check                 # CAEの各解法、保存データ、圧力補正と丸めを検査
 make fluid-check               # 煙の流体計算とトレーサーのテスト
 ```
 

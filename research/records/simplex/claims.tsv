@@ -1,0 +1,1005 @@
+theorem	module	declaration
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified2
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified3
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.floor_positive
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified_floor2
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified_floor3
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.strictly_conservative
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.tolerance2
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.tolerance3
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified_backflow2
+1 Exact and approximate problems	SimplexMain	Kasumi.Simplex.certified_backflow3
+1 Exact and approximate problems	SimplexSolution	Kasumi.Simplex.solution
+1 Exact and approximate problems	SimplexNodal	Kasumi.Simplex.domain_quadratic
+1 Exact and approximate problems	SimplexNodal	Kasumi.Simplex.exact_corners
+1 Exact and approximate problems	SimplexNodal	Kasumi.Simplex.valid_grid
+1 Exact and approximate problems	SimplexNodal	Kasumi.Simplex.valid_triangle
+1 Exact and approximate problems	SimplexNodal	Kasumi.Simplex.valid_tetrahedron
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.raw_traces
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.raw_signed
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.cell_family
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.grid_traces
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.grid_degree
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.grid_injective
+1 Exact and approximate problems	SimplexMesh	Kasumi.Simplex.grid_physical
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.flat_map
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.flat_jac
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.grouped_constant
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.flat_checked
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.checked_flat2
+1 Exact and approximate problems	SimplexIdentity	Kasumi.Simplex.checked_flat3
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.face_powers2
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.face_powers3
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.face_total2
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.face_total3
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.area_terms2
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.area_terms3
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.rotated_component
+2 Integer geometry and physical coordinates	SimplexAreaExpansion	Kasumi.Simplex.products_component
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.mixed2_product
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.det2_expansion
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.mixed3_product
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.det3_expansion
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.grouped_real
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.coefficient_eq
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.det2_integer
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.det3_integer
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.grouped_invariant
+2 Integer geometry and physical coordinates	SimplexBernstein	Kasumi.Simplex.enclose
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.unit_deriv
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.point_deriv
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.coord_deriv
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.jac_deriv
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.contract_jac
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.chain_column
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.chain_rule
+2 Integer geometry and physical coordinates	SimplexChain	Kasumi.Simplex.physical_div
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.simplex_convex
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.simplex_compact
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.admissible_domain
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.single_chart
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.field_on_cell
+2 Integer geometry and physical coordinates	SimplexChart	Kasumi.Simplex.physical_field
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.corners_inside
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.mid_weight
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.midpoint_condition
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.regular_bend_positive
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.regular_bend_rejected
+2 Integer geometry and physical coordinates	SimplexConservative	Kasumi.Simplex.scaled_regular_bend
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.bary_nonneg
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.bary_sum
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.weight_nonneg
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.weight_sum
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.affine_term
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.affine_corner
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.jac_corner
+2 Integer geometry and physical coordinates	SimplexCorner	Kasumi.Simplex.mixed_product
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.axis_zero
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.HasD.der
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.HasD.plus
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.HasD.minus
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.HasD.smul
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.HasD.times
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.hasD_sum
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.hasD_const
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.hasD_coord
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.hasD_mon
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_mon
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.regular
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_add
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_sub
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_scale
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_mul
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.D_sum
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.poly_D
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.mixed_monomial
+2 Integer geometry and physical coordinates	SimplexDerivative	Kasumi.Simplex.mixed
+2 Integer geometry and physical coordinates	SimplexDyadic	Kasumi.Simplex.common_exponent
+2 Integer geometry and physical coordinates	SimplexDyadic	Kasumi.Simplex.dyadic_jac
+2 Integer geometry and physical coordinates	SimplexDyadic	Kasumi.Simplex.element_shape
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.shiftX_degree
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.bend_degree
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.bend_jac
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.bend_det
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.probe_window
+2 Integer geometry and physical coordinates	SimplexFiniteProbe	Kasumi.Simplex.hidden_fold
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.mon_contDiff
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.poly_contDiff
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.point_contDiff
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.derivative_column
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.unit_value
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.unit_expansion
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.derivative_action
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.derivative_left
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.derivative_equiv
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.chart
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.represent
+2 Integer geometry and physical coordinates	SimplexInverse	Kasumi.Simplex.transport_representation
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.keeps_value
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.keeps_value_inv
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.induced_value
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.induced_inverse
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.stabilizer_size
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.orbit_factorial
+2 Integer geometry and physical coordinates	SimplexMultiplicity	Kasumi.Simplex.multiplicity_factorial
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.rearrange_mul
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.rearrange_one
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.mem_orbit
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_positive
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_reverse
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_subset
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_same
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_weight
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.fiber_card
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_divides
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.multiplicity_exact
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.multiplicity_real
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.multiply_orbit
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.invariant_average
+2 Integer geometry and physical coordinates	SimplexOrbit	Kasumi.Simplex.orbit_average
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.score_swap
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.ordered_representative
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.oriented_all
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.decScale_pos
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.certified_integer
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.orientation_abs
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.orientation2
+2 Integer geometry and physical coordinates	SimplexOrientation	Kasumi.Simplex.orientation3
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.orient
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.poly_jac
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.poly_apply
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.poly_pull
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.piola
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.poly_piola
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.poly_weighted
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.apply_jac
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.weighted_div
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.pull_push
+2 Integer geometry and physical coordinates	SimplexPiola	Kasumi.Simplex.smooth_push
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.poly_minor
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.D_neg
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.cofactor2_degree
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.cofactor2_left
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.cofactor2_right
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.cofactor2_columns
+2 Integer geometry and physical coordinates	SimplexPlane	Kasumi.Simplex.geometry2
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.exp_le
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.lower_degree
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.mon_mul
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.mon_axis
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.mon_lower
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.mon_origin
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.mon_zeroth
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_const
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_coord
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_mono
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_neg
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_sub
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_mul
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_sum
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_prod
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_slack
+2 Integer geometry and physical coordinates	SimplexPolynomial	Kasumi.Simplex.poly_zero_degree
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.linear_monomial
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.mon_split
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.midpoint_value
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.secant_coord
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.secant_pair
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.secant
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.secant_action
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.inverse_secant
+2 Integer geometry and physical coordinates	SimplexSecant	Kasumi.Simplex.injective_convex
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.poly_bary
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.poly_vertex
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.poly_edge
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.poly_nodal
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.nodal_shape
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.bary_der
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.vertex_der
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.edge_der
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.nodal_derivative
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.bary_knot
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.bary_middle
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.vertex_at_knot
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.vertex_at_middle
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.nodal_at_knot
+2 Integer geometry and physical coordinates	SimplexShape	Kasumi.Simplex.nodal_at_middle
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.slot_degree
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.poly_slotMon
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.poly_shapeFn
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.bary_zero
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.shape_decompose
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.slot_integral
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.tensor_skew
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.tensor_zero
+2 Integer geometry and physical coordinates	SimplexShapeUnits	Kasumi.Simplex.tensor_local
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.label_injective
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.unique_ordered
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.sorted_spec
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.sorted_invariant
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.mem_sorted
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.sorted_fiber
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.sum_sorted
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.mem_face_rows
+2 Integer geometry and physical coordinates	SimplexSorted	Kasumi.Simplex.ordered_count
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.cofactor3_degree
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.det3_degree
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.cofactor3_left
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.cofactor3_right
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.D_minor
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.div_cross
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.cofactor3_columns
+2 Integer geometry and physical coordinates	SimplexTetra	Kasumi.Simplex.geometry3
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.tri_term
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.tri_sum
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.assembled_eq
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.gradient_eq
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.assembled_result
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.assembled_bubble
+3 Projection and element reconstruction	SimplexAssembly	Kasumi.Simplex.assembled_lift
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.H_side
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.H_cap
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_side
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_cap
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.divergence_add
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.divergence_scale
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.poly_divergence
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.euler_term
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.euler_mon
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_add
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_scale
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_mon
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.poly_bubble
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.op_add
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.op_scale
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.op_sub
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.op_const
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.poly_op
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.bubble_term_derivative
+3 Projection and element reconstruction	SimplexBubble	Kasumi.Simplex.op_mon
+3 Projection and element reconstruction	SimplexCell	Kasumi.Simplex.cell
+3 Projection and element reconstruction	SimplexCell	Kasumi.Simplex.cell2
+3 Projection and element reconstruction	SimplexCell	Kasumi.Simplex.cell3
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.curved_identity
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.curved_bound
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.curved_attained
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.physical_balance
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.physical_zero_iff
+3 Projection and element reconstruction	SimplexCurved	Kasumi.Simplex.curved_solution
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.edgeWeight_pos
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.signed_sub
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.correction_signed
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.projected_signed
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.projected_fixed
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.net_sub
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.net_test
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.graph_adjoint
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.graph_energy
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.jump_zero
+3 Projection and element reconstruction	SimplexGraph	Kasumi.Simplex.graph_kernel
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.poly_normal
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.opposite_test
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.opposite_rates
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.opposite_update
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.match_rates
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.shared_interface
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.transported_pair
+3 Projection and element reconstruction	SimplexInterface	Kasumi.Simplex.opposite_boundary
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.potential_eq
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.potential_solves
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_const
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_add
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_sub
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_scale
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_sum
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_tri
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.avg_op
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.bubble_remains
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.bubble_iff
+3 Projection and element reconstruction	SimplexMean	Kasumi.Simplex.potential_unique
+3 Projection and element reconstruction	SimplexMobility	Kasumi.Simplex.sum_cells_pos
+3 Projection and element reconstruction	SimplexMobility	Kasumi.Simplex.sum_cells_symmetric
+3 Projection and element reconstruction	SimplexMobility	Kasumi.Simplex.reachable_strengthen
+3 Projection and element reconstruction	SimplexMobility	Kasumi.Simplex.grounded_inertia
+3 Projection and element reconstruction	SimplexMobility	Kasumi.Simplex.geometric_inertia
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.fact_pos
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.fact_succ
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.fact_one
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.fact_nonzero
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.fact_down
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.numerator_lower
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.moment_lower
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.moment_one
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.avg_monomial
+3 Projection and element reconstruction	SimplexMoment	Kasumi.Simplex.side_factor
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.powers_deg
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.offset_eq
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.node_cap
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.node_inside
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.exponents_distinguish
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.falling_full
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.falling_zero
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.poly_falling
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.poly_lagrange
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.lagrange_node
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.poly_interp
+3 Projection and element reconstruction	SimplexNode	Kasumi.Simplex.interp_node
+3 Projection and element reconstruction	SimplexPair	Kasumi.Simplex.face_iff
+3 Projection and element reconstruction	SimplexPair	Kasumi.Simplex.normal_dot
+3 Projection and element reconstruction	SimplexPair	Kasumi.Simplex.H_normal
+3 Projection and element reconstruction	SimplexPair	Kasumi.Simplex.normal_ray
+3 Projection and element reconstruction	SimplexPair	Kasumi.Simplex.paired_trace
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.correction_add
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.correction_scale
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.graph_injective
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.residual_eq
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.project_exists
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.projected_feasible
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.pythagoras
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.no_free_change
+3 Projection and element reconstruction	SimplexProjection	Kasumi.Simplex.closest_projection
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.poly_rt
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.normal_rt
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.rate_rt
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.divergence_rt
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.normal_updated
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.rate_updated
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.apply_rows
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.updated_divergence
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.exact_update
+3 Projection and element reconstruction	SimplexRT	Kasumi.Simplex.divergence_iff
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.y_continuous
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.z_continuous
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.ySlice_add
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.ySlice_scale
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.ySlice_cont
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.avg_real2
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.zSlice_add
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.zSlice_scale
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.zSlice_cont
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.yzSlice_add
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.yzSlice_scale
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.yzSlice_cont
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.avg_real3
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.eliminate2
+3 Projection and element reconstruction	SimplexRealMean	Kasumi.Simplex.eliminate3
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.poly_expansion
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.expand_term
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.expand_poly
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.vandermonde_bijective
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.unisolvent
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.reconstruct
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.expansion_injective
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.rows_bijective
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.rows_solution
+3 Projection and element reconstruction	SimplexSampling	Kasumi.Simplex.rows_result
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.poly_delta
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.push_distributes
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.smooth_transport
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.transport_pull
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.transport_derivative
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.transport_piola
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.transport_trace
+3 Projection and element reconstruction	SimplexTransport	Kasumi.Simplex.transport_rate
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_const
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_add
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_sub
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_scale
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.poly_tri
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.poly_remainder
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_layer
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.diagonal_ne
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_zero
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_inj
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_surj
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.tri_unique
+3 Projection and element reconstruction	SimplexTriangle	Kasumi.Simplex.only_constants
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.normal_carry
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.poly_carry
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.carry_div
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.carry_free
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.carry_green
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.skew_energy
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.advect_constant
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.skew_constant
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.consistent_constant
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.advect_product
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.consistent_skew
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.poly_updated
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.constant2
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.constant3
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.consistent2
+4 Traces and assembly	SimplexAdvection	Kasumi.Simplex.consistent3
+4 Traces and assembly	SimplexAlias	Kasumi.Simplex.cap_error
+4 Traces and assembly	SimplexAlias	Kasumi.Simplex.corrected_degree
+4 Traces and assembly	SimplexAlias	Kasumi.Simplex.form_error
+4 Traces and assembly	SimplexAlias	Kasumi.Simplex.exact_alias
+4 Traces and assembly	SimplexAlias	Kasumi.Simplex.manufactured
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.poly_power
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.poly_extended
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.raiseExp_total
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.raised_monomial
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.lower_raise
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.numerator_raise
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.next_raise
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.next_offset
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.extended_step
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.extended_next
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.avg_extended
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.bary_total
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.bary_expansion
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.poly_baryMon
+4 Traces and assembly	SimplexBaryMoment	Kasumi.Simplex.avg_baryMon
+4 Traces and assembly	SimplexBeta	Kasumi.Simplex.beta_zero
+4 Traces and assembly	SimplexBeta	Kasumi.Simplex.beta_step
+4 Traces and assembly	SimplexBeta	Kasumi.Simplex.segment_powers
+4 Traces and assembly	SimplexBeta	Kasumi.Simplex.beta_one
+4 Traces and assembly	SimplexBeta	Kasumi.Simplex.beta_two
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.density2
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.density3
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.rank_compose
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.rank_plus
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.determinant_pair
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.density_pair
+4 Traces and assembly	SimplexDensity	Kasumi.Simplex.contact_normal
+4 Traces and assembly	SimplexDomain	Kasumi.Simplex.sum_exterior
+4 Traces and assembly	SimplexDomain	Kasumi.Simplex.sum_faceTerm
+4 Traces and assembly	SimplexDomain	Kasumi.Simplex.external_test
+4 Traces and assembly	SimplexDomain	Kasumi.Simplex.assembled_consistency
+4 Traces and assembly	SimplexDomain	Kasumi.Simplex.assembled_energy
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.triangle_on
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.triangle_inside
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.area_powers
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.area_total
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.area_moment
+4 Traces and assembly	SimplexDuffy	Kasumi.Simplex.area_rule_moments
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.outlet_side
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.tested_side
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.tested_cap
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.sum_one
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.tested_total
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.tested_moment
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.sixth_order_three
+4 Traces and assembly	SimplexExposure	Kasumi.Simplex.sixth_order_four
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.incidence_add
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.incidence_sub
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.normal_add
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.normal_bubble
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.rule_const
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.rule_local
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.coordinate_moment
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.coordinate_green
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.rate_add
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.rate_bubble
+4 Traces and assembly	SimplexFace	Kasumi.Simplex.flux_green
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.normal_relabel
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.area_increment2
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.area_increment3
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.matrix_det2
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.matrix_det3
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.test2_det
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.test3_det
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.sense2
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.sense3
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.outward2
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.outward3
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.sense_pair2
+4 Traces and assembly	SimplexFaceSense	Kasumi.Simplex.sense_pair3
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.ray_div
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.ray_flux
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.ray_green
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.facet_moment_high
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.facet_moment
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.total_labels
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.moment_labels
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.bary_labels
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.bary_inclusion
+4 Traces and assembly	SimplexFacet	Kasumi.Simplex.remap_integral
+4 Traces and assembly	SimplexFifth	Kasumi.Simplex.orthogonal5
+4 Traces and assembly	SimplexFifth	Kasumi.Simplex.brackets5
+4 Traces and assembly	SimplexFifth	Kasumi.Simplex.order5_exists
+4 Traces and assembly	SimplexFifth	Kasumi.Simplex.order5_interior
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.flare_degree
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.test_degree
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.stream_degree
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.pulled_degree
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.flare_derivative
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.flare_det
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.flare_regular
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.pulled_values
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.pulled_side
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.pulled_cap
+4 Traces and assembly	SimplexFlare	Kasumi.Simplex.pulled_rate
+4 Traces and assembly	SimplexFourth	Kasumi.Simplex.orthogonal4
+4 Traces and assembly	SimplexFourth	Kasumi.Simplex.brackets4
+4 Traces and assembly	SimplexFourth	Kasumi.Simplex.order4_exists
+4 Traces and assembly	SimplexFourth	Kasumi.Simplex.order4_interior
+4 Traces and assembly	SimplexGaussRule	Kasumi.Simplex.monic_cont
+4 Traces and assembly	SimplexGaussRule	Kasumi.Simplex.bracket_roots
+4 Traces and assembly	SimplexGaussRule	Kasumi.Simplex.high_recurrence
+4 Traces and assembly	SimplexGaussRule	Kasumi.Simplex.complete_moments
+4 Traces and assembly	SimplexGaussRule	Kasumi.Simplex.gauss_exists
+4 Traces and assembly	SimplexGaussian	Kasumi.Simplex.jacobiDen_pos
+4 Traces and assembly	SimplexGaussian	Kasumi.Simplex.three_moments
+4 Traces and assembly	SimplexGaussian	Kasumi.Simplex.root_recurrence
+4 Traces and assembly	SimplexGaussian	Kasumi.Simplex.gauss_moments
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.unit_beta
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.integrate_power
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.integrate_beta
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.integrate_two
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.integrate_two_cap
+4 Traces and assembly	SimplexIntegral	Kasumi.Simplex.integrate_three
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.line_positive
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.surface_positive
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.square_inside
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.cube_inside
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.area_positive
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.solid_positive
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.area_pairing
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.measure_positive
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.measured_area
+4 Traces and assembly	SimplexMeasures	Kasumi.Simplex.measured_volume
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.seam_shape
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.seam_jac
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.seam_det
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.seam_trace
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.bottom_monomial
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.seam_moments
+4 Traces and assembly	SimplexMismatch	Kasumi.Simplex.mismatched_edges
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.remap_bary
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.mapped_bary
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.remap_inside
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.remap_face
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.bary_shift
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.remap_shift
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.conormal_shift
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.conormal_labels
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.nodal_twice
+4 Traces and assembly	SimplexPermutation	Kasumi.Simplex.shared_values
+4 Traces and assembly	SimplexPositive	Kasumi.Simplex.square_test
+4 Traces and assembly	SimplexPositive	Kasumi.Simplex.square_functional_pos
+4 Traces and assembly	SimplexPositive	Kasumi.Simplex.gauss_positive
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.remap_knot
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.remap_inverse
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.labels_inverse
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.labels_compose
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.labels_int
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.labels_sign
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.opposite_labels
+4 Traces and assembly	SimplexRelabel	Kasumi.Simplex.label_column
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.orthogonal_jacobi
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.jacobi_sign
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.jacobi_roots
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.abscissa_inside
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.abscissa_root
+4 Traces and assembly	SimplexRoots	Kasumi.Simplex.abscissa_strict
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.poly_affine_comp
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.edge_exact
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.triangle_exact
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.line_continuous
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.triangle_continuous
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.row_continuous
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.edge_mono
+4 Traces and assembly	SimplexSideIntegral	Kasumi.Simplex.triangle_mono
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.contact_nodes
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.contact_point
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.centered_points
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.centered_action
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.shift_face
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.tangent_action
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.normal_rank
+4 Traces and assembly	SimplexTangential	Kasumi.Simplex.contact_rank
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.affine_midpoint
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.edge_derivative
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.edge_at_knot
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.local_column
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.inward_column
+4 Traces and assembly	SimplexTangents	Kasumi.Simplex.local_affine
+4 Traces and assembly	SimplexVandermonde	Kasumi.Simplex.zero_on_factors
+4 Traces and assembly	SimplexVandermonde	Kasumi.Simplex.moment_kernel
+4 Traces and assembly	SimplexVandermonde	Kasumi.Simplex.moments_bijective
+4 Traces and assembly	SimplexVandermonde	Kasumi.Simplex.moment_fit
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.volume_exact
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.area_volume_moment
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.beta_three
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.space_powers
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.space_volume_moment
+4 Traces and assembly	SimplexVolume	Kasumi.Simplex.same_rule
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.weighted_continuous
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.beta_density
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.segment_real
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.vanished_degree
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.gauss_weight
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.order4_positive
+4 Traces and assembly	SimplexWeights	Kasumi.Simplex.order5_positive
+5 Divergence and mass norm	SimplexBalance	Kasumi.Simplex.issued_rate
+5 Divergence and mass norm	SimplexBalance	Kasumi.Simplex.balance
+5 Divergence and mass norm	SimplexBalance	Kasumi.Simplex.balance_bound
+5 Divergence and mass norm	SimplexBalance	Kasumi.Simplex.balance_attained
+5 Divergence and mass norm	SimplexBalance	Kasumi.Simplex.balanced
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.integrate_nonnegative
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.graph_green
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.skew_defect
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.two_by_two
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.defect_kernel
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.mass_positive_form
+5 Divergence and mass norm	SimplexMass	Kasumi.Simplex.skew_mass_bound
+5 Divergence and mass norm	SimplexResidual	Kasumi.Simplex.table_criterion
+5 Divergence and mass norm	SimplexResidual	Kasumi.Simplex.table_exists
+5 Divergence and mass norm	SimplexResidual	Kasumi.Simplex.whole_cell_bound
+5 Divergence and mass norm	SimplexResidual	Kasumi.Simplex.finite_triangle
+5 Divergence and mass norm	SimplexResidual	Kasumi.Simplex.finite_tetrahedron
+5 Divergence and mass norm	SimplexTolerance	Kasumi.Simplex.controlled_cell
+5 Divergence and mass norm	SimplexTolerance	Kasumi.Simplex.tested_tolerance
+5 Divergence and mass norm	SimplexTolerance	Kasumi.Simplex.detTable_symmetric
+5 Divergence and mass norm	SimplexTolerance	Kasumi.Simplex.detTable2
+5 Divergence and mass norm	SimplexTolerance	Kasumi.Simplex.detTable3
+5 Divergence and mass norm	SimplexUniform	Kasumi.Simplex.blend_ratio
+5 Divergence and mass norm	SimplexUniform	Kasumi.Simplex.fits_exists
+5 Divergence and mass norm	SimplexUniform	Kasumi.Simplex.uniform_divergence
+5 Divergence and mass norm	SimplexUniform	Kasumi.Simplex.signed_blend
+5 Divergence and mass norm	SimplexUniform	Kasumi.Simplex.ordered_test
+5 Divergence and mass norm	SimplexWeakError	Kasumi.Simplex.jump_identity
+5 Divergence and mass norm	SimplexWeakError	Kasumi.Simplex.missing_zero
+5 Divergence and mass norm	SimplexWeakError	Kasumi.Simplex.domain_mass
+5 Divergence and mass norm	SimplexWeakError	Kasumi.Simplex.jump_bound
+5 Divergence and mass norm	SimplexWeakError	Kasumi.Simplex.domain_mass_bound
+6 Velocity and weak force enclosure	SimplexBudget	Kasumi.Simplex.faceGain_bound
+6 Velocity and weak force enclosure	SimplexBudget	Kasumi.Simplex.sampleGain_bound
+6 Velocity and weak force enclosure	SimplexBudget	Kasumi.Simplex.budget_bound
+6 Velocity and weak force enclosure	SimplexBudget	Kasumi.Simplex.velocity_uniform
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.covariance_form
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.covariance_positive
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.coord_upper
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.H_bound
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.H_bound_attained
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.mon_unit
+6 Velocity and weak force enclosure	SimplexCovariance	Kasumi.Simplex.ray_unit
+6 Velocity and weak force enclosure	SimplexEstimate	Kasumi.Simplex.signed_from_solution
+6 Velocity and weak force enclosure	SimplexEstimate	Kasumi.Simplex.issued_bound
+6 Velocity and weak force enclosure	SimplexEstimate	Kasumi.Simplex.speed_certificate
+6 Velocity and weak force enclosure	SimplexEstimate	Kasumi.Simplex.repaired_witness
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.sampleMode_poly
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.sampleMode_tri
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.expansion_modes
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.bubble_sum
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.bubble_modes
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.push_modes
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.push_bubble
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.push_face
+6 Velocity and weak force enclosure	SimplexGain	Kasumi.Simplex.transport_modes
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.mode_column_expands
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.mode_column_test
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.mode_column_unique
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.gradCost_pos
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.derivative_bound
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.modeCost_pos
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.mode_bound
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.rowSize_pos
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.row_enclosure
+6 Velocity and weak force enclosure	SimplexModes	Kasumi.Simplex.push_bound
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.avg_interp
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.centered_interp
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.centered_reproduces
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.local_div_exact
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.response_bound
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.local_div_bound
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.sample_error_surj
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.local_div_attained
+6 Velocity and weak force enclosure	SimplexRadius	Kasumi.Simplex.shifted_attained
+6 Velocity and weak force enclosure	SimplexVelocity	Kasumi.Simplex.box_estimate
+6 Velocity and weak force enclosure	SimplexVelocity	Kasumi.Simplex.peak_box
+6 Velocity and weak force enclosure	SimplexVelocity	Kasumi.Simplex.velocity_error
+6 Velocity and weak force enclosure	SimplexVelocity	Kasumi.Simplex.velocity_bound
+6 Velocity and weak force enclosure	SimplexVelocity	Kasumi.Simplex.velocity_attained
+6 Velocity and weak force enclosure	SimplexDualPair	Kasumi.Simplex.dual_signed
+6 Velocity and weak force enclosure	SimplexDualPair	Kasumi.Simplex.readout_sub
+6 Velocity and weak force enclosure	SimplexDualPair	Kasumi.Simplex.dual_functional
+6 Velocity and weak force enclosure	SimplexDualPair	Kasumi.Simplex.pair_projection
+6 Velocity and weak force enclosure	SimplexDualPair	Kasumi.Simplex.feasible_gap
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.inside_knot
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.signed_cast
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.speed_trace
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.rate_denominator
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.denominator_cast
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.dyadic_rate2
+6 Velocity and weak force enclosure	SimplexDyadicFlux	Kasumi.Simplex.dyadic_rate3
+6 Velocity and weak force enclosure	SimplexFaceTable	Kasumi.Simplex.nodal_trace
+6 Velocity and weak force enclosure	SimplexFaceTable	Kasumi.Simplex.integer_moment
+6 Velocity and weak force enclosure	SimplexFaceTable	Kasumi.Simplex.integer_table
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.normalized_rate
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.normalized_scale
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.normalized_sum
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.facet_product
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.facet_normalized
+6 Velocity and weak force enclosure	SimplexFacetUnits	Kasumi.Simplex.slot_normalized
+6 Velocity and weak force enclosure	SimplexFlux	Kasumi.Simplex.remap_surjective
+6 Velocity and weak force enclosure	SimplexFlux	Kasumi.Simplex.flux2
+6 Velocity and weak force enclosure	SimplexFlux	Kasumi.Simplex.flux3
+6 Velocity and weak force enclosure	SimplexForce	Kasumi.Simplex.geometry_cancels
+6 Velocity and weak force enclosure	SimplexForce	Kasumi.Simplex.fixed_on
+6 Velocity and weak force enclosure	SimplexForce	Kasumi.Simplex.exterior_unchanged
+6 Velocity and weak force enclosure	SimplexForce	Kasumi.Simplex.frozen_force
+6 Velocity and weak force enclosure	SimplexForceEstimate	Kasumi.Simplex.repair_dual
+6 Velocity and weak force enclosure	SimplexForceEstimate	Kasumi.Simplex.sensor_response
+6 Velocity and weak force enclosure	SimplexForceEstimate	Kasumi.Simplex.force_certificate
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.bary_product
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.total_sum
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.total_down
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.moment_product
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.integrate_units
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.integrate_scale
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.integrate_sub
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.integrate_add
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.integrate_sum
+6 Velocity and weak force enclosure	SimplexForceMoment	Kasumi.Simplex.derivative_formula
+6 Velocity and weak force enclosure	SimplexGoalEstimate	Kasumi.Simplex.pair_cauchy
+6 Velocity and weak force enclosure	SimplexGoalEstimate	Kasumi.Simplex.pair_center
+6 Velocity and weak force enclosure	SimplexGoalEstimate	Kasumi.Simplex.goal_identity
+6 Velocity and weak force enclosure	SimplexGoalEstimate	Kasumi.Simplex.goal_estimate
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.local_int
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.inward_int
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.side2_scaled
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.side3_scaled
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.flip_scale
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.side2_flip
+6 Velocity and weak force enclosure	SimplexIntegerTangents	Kasumi.Simplex.side3_flip
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.poly_combine
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.combine_derivative
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.advect_combination
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.integrate_combine
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.ray_combination
+6 Velocity and weak force enclosure	SimplexLinearTest	Kasumi.Simplex.rt_integral
+6 Velocity and weak force enclosure	SimplexLoad	Kasumi.Simplex.local_units_scale
+6 Velocity and weak force enclosure	SimplexLoad	Kasumi.Simplex.assembly_dot
+6 Velocity and weak force enclosure	SimplexLoad	Kasumi.Simplex.global_response
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.poly_trial
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.force_load_formula
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.advect_add
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.volume_shift
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.update_shift
+6 Velocity and weak force enclosure	SimplexReaction	Kasumi.Simplex.frozen_volume
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.net_atom
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.arc_signed
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.arc_fixed
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.arc_outlet
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.arc_internal
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.route_exists
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.repair_feasible
+6 Velocity and weak force enclosure	SimplexRoute	Kasumi.Simplex.repaired_pressure
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.net_add
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.signed_add
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.projected_twice
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.feasible_shift
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.feasible_reflection
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.effort_reflection
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.sphere
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.squared_face
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.sphere_coordinate
+6 Velocity and weak force enclosure	SimplexSphere	Kasumi.Simplex.sphere_radius
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.count_zero
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.count_weight
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.count_total
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.trace_degree
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.trace_polynomial
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.trace_integral
+6 Velocity and weak force enclosure	SimplexTraceMoment	Kasumi.Simplex.omitted_words
+6 Velocity and weak force enclosure	SimplexTraceProducts	Kasumi.Simplex.trace_contraction
+6 Velocity and weak force enclosure	SimplexTraceProducts	Kasumi.Simplex.expand_trace2
+6 Velocity and weak force enclosure	SimplexTraceProducts	Kasumi.Simplex.expand_trace3
+7 Computing inward flux	SimplexAffineBound	Kasumi.Simplex.clip_continuous
+7 Computing inward flux	SimplexAffineBound	Kasumi.Simplex.edge_mean
+7 Computing inward flux	SimplexAffineBound	Kasumi.Simplex.area_mean
+7 Computing inward flux	SimplexAffineBound	Kasumi.Simplex.affine_inward
+7 Computing inward flux	SimplexAffineBound	Kasumi.Simplex.intersect_bounds
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.measure2
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.measure3
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.side_negative
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.side_trace
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.inward_bounds
+7 Computing inward flux	SimplexBackflow	Kasumi.Simplex.scaled_inward
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_cont
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_line_cont
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_primitive
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_difference
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_linear
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_mean
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_first
+7 Computing inward flux	SimplexClip	Kasumi.Simplex.clip_power_identity
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.row_nondegenerate
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.row_parallel
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.parallel_identity
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.area_constant
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.area_parallel
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.area_distinct
+7 Computing inward flux	SimplexClipArea	Kasumi.Simplex.clip_area
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.reverse_clip
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.opposite_clip
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.clip_cube
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.repeated_clip
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.distinct_clip
+7 Computing inward flux	SimplexClipPermutation	Kasumi.Simplex.exchange_clip
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.shift_edge
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.triangle_add
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.shift_triangle
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.inward_abs
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.centered_clip_upper
+7 Computing inward flux	SimplexClipShift	Kasumi.Simplex.centered_clip
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.net_symmetric
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.neg_symmetric
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.factorial_weight
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.sorted_integrand
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.compressed
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.row_factor
+7 Computing inward flux	SimplexCompressed	Kasumi.Simplex.compressed_bounds
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.weight_degree
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.blend_degree
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.factors_exist
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.mon_controls
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.control_expansion
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.symmetric_expansion
+7 Computing inward flux	SimplexControls	Kasumi.Simplex.sampled_expansion
+7 Computing inward flux	SimplexInteger	Kasumi.Simplex.vertexInt_cast
+7 Computing inward flux	SimplexInteger	Kasumi.Simplex.gradInt_cast
+7 Computing inward flux	SimplexInteger	Kasumi.Simplex.scaled_jac
+7 Computing inward flux	SimplexInteger	Kasumi.Simplex.mixed2_cast
+7 Computing inward flux	SimplexInteger	Kasumi.Simplex.mixed3_cast
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.edge_ratio_sorted
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.area_ratio_sorted
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.line_ratio
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.last_clip
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.insert_ratio
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.triangle_ratio
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.edge_integer
+7 Computing inward flux	SimplexIntegerMeans	Kasumi.Simplex.area_integer
+7 Computing inward flux	SimplexLeaf	Kasumi.Simplex.rounded_fraction
+7 Computing inward flux	SimplexLeaf	Kasumi.Simplex.rounded_ratio
+7 Computing inward flux	SimplexLeaf	Kasumi.Simplex.rounded_leaf
+7 Computing inward flux	SimplexLeaf	Kasumi.Simplex.leaf_exists
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.data_pairs
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.traceDen_pos
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.traceDen_cast
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.shift_cast
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.rows2
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.rows3
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.outlet_profile2
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.outlet_profile3
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.envelope_extrema
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.outlet_bounds2
+7 Computing inward flux	SimplexOutlet	Kasumi.Simplex.outlet_bounds3
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.polarized_symm
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.polarized_affine
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.twice_quadratic
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.twice_local
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.control_scale
+7 Computing inward flux	SimplexQuadraticControl	Kasumi.Simplex.tangent_controls
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.clip_zero
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.linear_nonnegative
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.quadratic_nonnegative
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.triangle_nonnegative
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.sorted_line
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.only_positive
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.only_negative
+7 Computing inward flux	SimplexSortedClip	Kasumi.Simplex.sorted_area
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.affine_position
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.affine_residual
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.defect_symmetric
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.active_sorted
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.trace_interval
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.affine_translate
+7 Computing inward flux	SimplexTraceAffine	Kasumi.Simplex.affine_envelope
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_nonnegative
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_unity
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_permute
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_group
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_net
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_symmetric
+7 Computing inward flux	SimplexTraceControls	Kasumi.Simplex.trace_inward
+7 Computing inward flux	SimplexTraceFlux	Kasumi.Simplex.area_net2
+7 Computing inward flux	SimplexTraceFlux	Kasumi.Simplex.area_net3
+7 Computing inward flux	SimplexTraceFlux	Kasumi.Simplex.normal_net2
+7 Computing inward flux	SimplexTraceFlux	Kasumi.Simplex.normal_net3
+8 Refinement and projection error	SimplexAdaptive	Kasumi.Simplex.bounds_valid
+8 Refinement and projection error	SimplexAdaptive	Kasumi.Simplex.bounds_scaled
+8 Refinement and projection error	SimplexBackflowCertificate	Kasumi.Simplex.adaptive2
+8 Refinement and projection error	SimplexBackflowCertificate	Kasumi.Simplex.adaptive3
+8 Refinement and projection error	SimplexBinomial	Kasumi.Simplex.restrict_row
+8 Refinement and projection error	SimplexBinomial	Kasumi.Simplex.compressed_child
+8 Refinement and projection error	SimplexDischarge	Kasumi.Simplex.combine_backflow
+8 Refinement and projection error	SimplexDischarge	Kasumi.Simplex.discharge
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.enclosed_bounds
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.enclosed_order
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.intersect_enclosed
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.sum_enclosed
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.outward_checked
+8 Refinement and projection error	SimplexEnclosure	Kasumi.Simplex.enclose_face
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.shifted_knot
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.moved_bary
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.remap_move
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.move_face
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.remap_cont
+8 Refinement and projection error	SimplexKnotMove	Kasumi.Simplex.move_cont
+8 Refinement and projection error	SimplexOutletCenter	Kasumi.Simplex.centered_face
+8 Refinement and projection error	SimplexOutletCenter	Kasumi.Simplex.centered_total
+8 Refinement and projection error	SimplexOutletCenter	Kasumi.Simplex.centered_projection
+8 Refinement and projection error	SimplexOutletCenter	Kasumi.Simplex.midpoint_radius
+8 Refinement and projection error	SimplexOutletError	Kasumi.Simplex.profile_shift
+8 Refinement and projection error	SimplexOutletError	Kasumi.Simplex.profile_continuous
+8 Refinement and projection error	SimplexOutletError	Kasumi.Simplex.inward_change
+8 Refinement and projection error	SimplexOutletError	Kasumi.Simplex.outlet_error
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.mem_outlets
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.budget_sum
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.outlet_l1
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.outlet_balance
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.common_discharge
+8 Refinement and projection error	SimplexOutletGraph	Kasumi.Simplex.outlet_sphere
+8 Refinement and projection error	SimplexPartitions	Kasumi.Simplex.partitions_checked
+8 Refinement and projection error	SimplexPartitions	Kasumi.Simplex.fits_den
+8 Refinement and projection error	SimplexPartitions	Kasumi.Simplex.evidence2
+8 Refinement and projection error	SimplexPartitions	Kasumi.Simplex.evidence3
+8 Refinement and projection error	SimplexPicks	Kasumi.Simplex.count_orbit
+8 Refinement and projection error	SimplexPicks	Kasumi.Simplex.count_change
+8 Refinement and projection error	SimplexPicks	Kasumi.Simplex.choice_invariant
+8 Refinement and projection error	SimplexPicks	Kasumi.Simplex.select_positions
+8 Refinement and projection error	SimplexPicks	Kasumi.Simplex.sorted_change
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.ray_degree
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.rt_columns
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.rt_direction
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.ray_bary
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.bary_mon
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.bary_raised
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.raise_lower
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.separate_lower
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.removed_recover
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.removed_step
+8 Refinement and projection error	SimplexRay	Kasumi.Simplex.ray_monomial
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.radix_pos
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.radix_succ
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.guard_scale
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.guard_positive
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.sum_quotients
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.refined_valid
+8 Refinement and projection error	SimplexRefinement	Kasumi.Simplex.guarded_valid
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.part_inside
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.part_complement
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.splitDen_positive
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.split_entry
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.split_product
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.moved_trace
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.child_identity
+8 Refinement and projection error	SimplexRestrict	Kasumi.Simplex.child_symmetric
+8 Refinement and projection error	SimplexSegment	Kasumi.Simplex.line_on
+8 Refinement and projection error	SimplexSegment	Kasumi.Simplex.line_inside
+8 Refinement and projection error	SimplexSegment	Kasumi.Simplex.line_total
+8 Refinement and projection error	SimplexSegment	Kasumi.Simplex.line_moment
+8 Refinement and projection error	SimplexSegment	Kasumi.Simplex.line_rule_moments
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.reverse_division
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.relabel_division
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.split_segment
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.line_left
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.line_right
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.divide_line
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.area_left
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.area_right
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.divide_area
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.edge_divides
+8 Refinement and projection error	SimplexSplitIntegral	Kasumi.Simplex.triangle_divides
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.clipped_rescale
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.child_mass
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.split_mass
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.boost_symmetric
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.boost_mass
+8 Refinement and projection error	SimplexSplitMass	Kasumi.Simplex.mass_conversion
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.entry_moved
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.entry_outside
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.kernel_powerset
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.choice_ne
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.choice_main
+8 Refinement and projection error	SimplexSplitTerms	Kasumi.Simplex.child_expansion
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.compact_triangle
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.triangle_pair
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.triangle_exchange
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.swapXY_point
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.swapOY_point
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.triangle_swapXY
+8 Refinement and projection error	SimplexSwapIntegral	Kasumi.Simplex.triangle_swapOY

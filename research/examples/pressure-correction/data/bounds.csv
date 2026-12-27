@@ -1,0 +1,8 @@
+group,n,active,improved,beyond_rounding,same_better,probe_better,split_better,above_ref,median_ratio,best_ratio,best_case,best_frame,best_method
+benchmark,578,301,578,578,578,276,386,0,0.99958272125446,0.50000398557207,stiff,2,strip_mg
+adaptive,111,65,111,111,111,60,80,0,0.99955056156544,0.50000943415505,stiff,3,strip_lift
+adaptive_positive,65,65,65,65,65,60,35,0,0.99601266001114,0.50000943415505,stiff,3,strip_lift
+adaptive_other,46,0,46,46,46,0,45,0,0.99988171103853,0.97516954284315,transitions,2,strip
+historical,166,89,166,166,166,89,79,0,0.99235456619422,0.50000000000050,tiny,0,strip_mg
+rational,22,12,22,22,22,12,11,22,0.99954047472180,0.50000000000017,small,,
+band,21,0,21,21,21,0,18,21,0.99999625987396,0.50000000000017,tiny,,strip_dc

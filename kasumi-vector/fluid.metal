@@ -83,6 +83,34 @@ inline float filtered(State v,float3 pos,float3 inv,float fraction){
     return mix(float(v.sample(tri,pos)[C]),clamp(value,lo,hi),fraction);
 }
 
+inline float3 flowSource(float3 pred,State dye,uint3 p,uint3 d,float h,constant FlowParams& a){
+    const float2 heat=.5f*(float2(dye.read(p).xy)+float2(dye.read(min(p+ey,d-1u)).xy));
+    pred.y+=a.dt*(2.35f*heat.y-.15f*heat.x);
+    // Smoothly varying momentum and swirl at the nozzle. No volumetric
+    // velocity noise is used: the structures above it evolve by transport.
+    const float3 world=toWorld(p,h);
+    const float2 r=world.xz-float2(a.x,a.z);
+    if(world.y<.105f && dot(r,r)<.026f){
+        const float t=a.time;
+        const float2 q=r/.042f;
+        const float2 sway=float2(sin(t*4.1f)+.45f*cos(t*13.3f),cos(t*5.7f)+.4f*sin(t*10.8f));
+        const float2 f=q-.14f*sway;
+        const float y=(world.y+.5f*h-.033f)/.028f;
+        const float jet=exp(-1.04f*dot(f,f)-y*y);
+        const float flow=a.heat*(.87f+.19f*sin(t*5.6f)+.13f*cos(t*10.9f))+1.28f*a.puff;
+        const float2 torque=float2(-q.y,q.x)*(.28f+.1f*cos(5.7f*t))+.14f*sway;
+        pred+=a.dt*7.8f*jet*flow*float3(torque.x,1.f,torque.y);
+    }
+    return pred;
+}
+inline void writeCurl(State v, Dest curl,uint3 p,uint3 d){
+    // Centred first differences of MAC velocities. Curl is multiplied by h.
+    const float3 dx=.5f*(center(v,min(p+ex,d-1u))-center(v,max(p,ex)-ex));
+    const float3 dy=.5f*(center(v,min(p+ey,d-1u))-center(v,max(p,ey)-ey));
+    const float3 dz=.5f*(center(v,min(p+ez,d-1u))-center(v,max(p,ez)-ez));
+    const float3 w=float3(dy.z-dz.y,dz.x-dx.z,dx.y-dy.x);
+    curl.write(half4(float4(w,length(w))),p);
+}
 kernel void flowPredict(State v [[texture(0)]],State dye [[texture(1)]],
                         Dest adv [[texture(2)]],Dest curl [[texture(3)]],
                         constant FlowParams& a [[buffer(0)]],uint3 p [[thread_position_in_grid]]) {
@@ -105,30 +133,9 @@ kernel void flowPredict(State v [[texture(0)]],State dye [[texture(1)]],
                     filtered<1>(v,uv-scale*my,inv,a.detail),
                     filtered<2>(v,uv-scale*mz,inv,a.detail))*exp(-.18f*a.dt);
     }
-    const float2 heat=.5f*(float2(dye.read(p).xy)+float2(dye.read(min(p+ey,d-1u)).xy));
-    pred.y+=a.dt*(2.35f*heat.y-.15f*heat.x);
-    // Smoothly varying momentum and swirl at the nozzle. No volumetric
-    // velocity noise is used: the structures above it evolve by transport.
-    const float3 world=toWorld(p,h);
-    const float2 r=world.xz-float2(a.x,a.z);
-    if(world.y<.105f && dot(r,r)<.026f){
-        const float t=a.time;
-        const float2 q=r/.042f;
-        const float2 sway=float2(sin(t*4.1f)+.45f*cos(t*13.3f),cos(t*5.7f)+.4f*sin(t*10.8f));
-        const float2 f=q-.14f*sway;
-        const float y=(world.y+.5f*h-.033f)/.028f;
-        const float jet=exp(-1.04f*dot(f,f)-y*y);
-        const float flow=a.heat*(.87f+.19f*sin(t*5.6f)+.13f*cos(t*10.9f))+1.28f*a.puff;
-        const float2 torque=float2(-q.y,q.x)*(.28f+.1f*cos(5.7f*t))+.14f*sway;
-        pred+=a.dt*7.8f*jet*flow*float3(torque.x,1.f,torque.y);
-    }
+    pred=flowSource(pred,dye,p,d,h,a);
     adv.write(half4(half3(pred),0.h),p);
-    // Centred first differences of MAC velocities. Curl is multiplied by h.
-    const float3 dx=.5f*(center(v,min(p+ex,d-1u))-center(v,max(p,ex)-ex));
-    const float3 dy=.5f*(center(v,min(p+ey,d-1u))-center(v,max(p,ey)-ey));
-    const float3 dz=.5f*(center(v,min(p+ez,d-1u))-center(v,max(p,ez)-ez));
-    const float3 w=float3(dy.z-dz.y,dz.x-dx.z,dx.y-dy.x);
-    curl.write(half4(float4(w,length(w))),p);
+    writeCurl(v,curl,p,d);
 }
 
 inline float3 confineForce(State curl,uint3 p,uint3 d) {
@@ -140,8 +147,7 @@ inline float3 confineForce(State curl,uint3 p,uint3 d) {
     return cross(axis,w.xyz)/(1.f+5.f*w.w);
 }
 
-kernel void flowConfine(State pred [[texture(0)]],State curl [[texture(1)]],Dest vel [[texture(2)]],
-                        constant FlowParams& a [[buffer(0)]],uint3 p [[thread_position_in_grid]]) {
+inline half4 velocityWithCurl(State pred,State curl,uint3 p,constant FlowParams& a){
     const uint3 d=dims(pred);
     const float4 w=float4(curl.read(p));
     const float3 f=confineForce(curl,p,d);
@@ -151,7 +157,11 @@ kernel void flowConfine(State pred [[texture(0)]],State curl [[texture(1)]],Dest
     float3 v=at(pred,p)+a.dt*13.5f*.5f*(f+n);
     v=clamp(v,float3(-1.55f),float3(1.55f));
     v=select(v,0.f,p+1u==d);
-    vel.write(half4(float4(v,saturate(7.f*w.w))),p);
+    return half4(float4(v,saturate(7.f*w.w)));
+}
+kernel void flowConfine(State pred [[texture(0)]],State curl [[texture(1)]],Dest vel [[texture(2)]],
+                        constant FlowParams& a [[buffer(0)]],uint3 p [[thread_position_in_grid]]) {
+    vel.write(velocityWithCurl(pred,curl,p,a),p);
 }
 
 // p solves L p = -div(v) in grid units. The MAC divergence and negative
@@ -229,6 +239,24 @@ kernel void flowTransport(State vel [[texture(0)]], State src [[texture(1)]],
     dst.write(src.sample(tri,back),p);
 }
 
+inline float3 flowEmission(float3 dye,float3 world,constant FlowParams& a){
+    const float ceiling=smoothstep(.78f,1.f,world.y);
+    dye*=exp(-a.dt*(float3(.32f,.98f,.46f)+ceiling*float3(1.5f,1.75f,1.55f)));
+    const float2 r=world.xz-float2(a.x,a.z);
+    if(world.y<.115f && dot(r,r)<.028f) {
+        const float t=a.time;
+        const float2 xy=r/.042f;
+        const float2 q=xy-.11f*float2(sin(4.1f*t),cos(5.7f*t));
+        const float flare=sin(2.7f*q.x+t*5.3f)*sin(2.3f*q.y-7.1f*t);
+        const float radius=dot(q,q);
+        const float y=(world.y-.028f)/.028f;
+        const float inject=exp(-1.52f*radius-y*y);
+        const float rate=a.heat*(.8f+.16f*sin(t*5.6f)+.16f*flare)+1.5f*a.puff;
+        const float3 target=float3(.89f+.11f*flare,1.f,.5f+.49f*sin(t*10.f+xy.x*2.f-xy.y));
+        dye=mix(dye,target,1.f-exp(-a.dt*68.f*rate*inject));
+    }
+    return dye;
+}
 kernel void flowCorrect(State vel [[texture(0)]],State src [[texture(1)]],State transported [[texture(2)]],
                         Dest dst [[texture(3)]],constant FlowParams& a [[buffer(0)]],
                         uint3 p [[thread_position_in_grid]]){
@@ -250,21 +278,7 @@ kernel void flowCorrect(State vel [[texture(0)]],State src [[texture(1)]],State 
         mn=min(mn,q); mx=max(mx,q);
     }
     dye=clamp(dye,float3(mn),float3(mx));
-    const float ceiling=smoothstep(.78f,1.f,world.y);
-    dye*=exp(-a.dt*(float3(.32f,.98f,.46f)+ceiling*float3(1.5f,1.75f,1.55f)));
-    const float2 r=world.xz-float2(a.x,a.z);
-    if(world.y<.115f && dot(r,r)<.028f) {
-        const float t=a.time;
-        const float2 xy=r/.042f;
-        const float2 q=xy-.11f*float2(sin(4.1f*t),cos(5.7f*t));
-        const float flare=sin(2.7f*q.x+t*5.3f)*sin(2.3f*q.y-7.1f*t);
-        const float radius=dot(q,q);
-        const float y=(world.y-.028f)/.028f;
-        const float inject=exp(-1.52f*radius-y*y);
-        const float rate=a.heat*(.8f+.16f*sin(t*5.6f)+.16f*flare)+1.5f*a.puff;
-        const float3 target=float3(.89f+.11f*flare,1.f,.5f+.49f*sin(t*10.f+xy.x*2.f-xy.y));
-        dye=mix(dye,target,1.f-exp(-a.dt*68.f*rate*inject));
-    }
+    dye=flowEmission(dye,world,a);
     half curl=d.y==vel.get_height()?vel.read(p).w:vel.sample(tri,(origin+.5f)/float3(d)).w;
     dst.write(half4(half3(saturate(dye)),curl),p);
 }
@@ -513,3 +527,4 @@ kernel void flowCoarseBiCGSTAB(Scalar src [[texture(0)]],Target dst [[texture(1)
         for(uint j=0,i=tid;i<N;++j,i+=512)output[ctrl.slot*576+i]=float2(best[j],b[j]);
     for(uint j=0,i=tid;i<N;++j,i+=512)dst.write(float4(best[j],b[j],0.f,0.f),cell[j]);
 }
+#include "solid.metalh"

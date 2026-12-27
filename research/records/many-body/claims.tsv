@@ -1,0 +1,15 @@
+theorem	module	declaration
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.limiter
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.cancellation
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.stock
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.defect
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.raw
+Theorem 1 phase budget	TankClip	Kasumi.TankClip.balance
+Theorem 1 full-liquid reconstruction	TankClip	Kasumi.TankClip.wet
+Theorem 1 sharp endpoint	TankClip	Kasumi.TankClip.sharp
+Stored extension, one cell	TankClip	Kasumi.TankClip.write
+Stored extension, total	TankClip	Kasumi.TankClip.measured
+Proposition 2 averaging	ContactEnergy	Kasumi.ContactEnergy.row
+Proposition 2 scaling	ContactEnergy	Kasumi.ContactEnergy.safe
+Normal work with a target speed	ContactEnergy	Kasumi.ContactEnergy.correction
+Tetrahedron coefficients	ContactEnergy	Kasumi.ContactEnergy.tetrahedron

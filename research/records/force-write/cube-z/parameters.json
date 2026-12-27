@@ -1,0 +1,23 @@
+{
+  "shape": "cuboid",
+  "length": 1.0,
+  "height": 1.0,
+  "width": 1.0,
+  "bore": 0.04,
+  "size": 0.45,
+  "thickness": 0.45,
+  "span": 0.45,
+  "cx": 0.5,
+  "cy": 0.47,
+  "cz": 0.5,
+  "angle": 5.0,
+  "pitch": 0.0,
+  "speed": 1.0,
+  "rho": 1.0,
+  "nu": 0.025,
+  "resolution": 3,
+  "surface_refine": 1.0,
+  "edge_refine": 1.0,
+  "levels": 0,
+  "linear": "auto"
+}

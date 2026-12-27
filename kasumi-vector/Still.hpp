@@ -15,7 +15,12 @@ inline NSData *prismPNG(Scene& scene, id<MTLDevice> device) {
     desc.usage=MTLTextureUsageShaderWrite|MTLTextureUsageShaderRead;
     auto texture=[device newTextureWithDescriptor:desc];
     if(!texture) throw std::runtime_error("Unable to allocate an 8K image");
-    struct Restore { Scene& scene; int mode; ~Restore(){scene.quality=mode;} } restore{scene,scene.quality};
+    struct Restore {
+        Scene& scene;
+        int mode,selection;
+        ~Restore(){scene.quality=mode;scene.selected=selection;}
+    } restore{scene,scene.quality,scene.selected};
+    scene.selected=-1;
     scene.quality=4;
     double time=scene.time();
     scene.draw(texture,nil);

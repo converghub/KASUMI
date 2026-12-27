@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KASUMI  |  校正幅と最適誤差</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:auto;padding:clamp(16px,3.5vw,50px);max-width:1220px;color:#162a33;
+    font-family:"Helvetica Neue","Hiragino Sans","Yu Gothic",sans-serif;background:#f5f6f3}
+  h1,h2,p {margin:0;text-wrap:pretty}
+  h1 span,.nowrap {white-space:nowrap}
+  h1 {font-size:clamp(1.52rem,3.4vw,2.38rem);line-height:1.45;font-weight:650}
+  h2 {font-size:1rem}
+  p {line-height:1.75;font-size:.94rem}
+  .kicker {font-size:.76rem;color:#28645f;letter-spacing:.13em;font-weight:650;margin-bottom:9px}
+  .intro {color:#40555d;margin:10px 0 24px}
+  .panel {padding:clamp(14px,2.2vw,26px);border:1px solid #d6e0e0;border-radius:14px;background:white}
+  .controls,.row {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  button {appearance:none;font:inherit;font-size:.83rem;cursor:pointer;border:1px solid #b0c4c1;
+    background:white;color:#193d3c;padding:8px 14px;border-radius:18px}
+  button[aria-pressed=true] {background:#135857;border-color:#135857;color:white}
+  button:hover {box-shadow:0 0 0 2px #91b6b0}
+  .row {gap:8px}
+  #gain {color:#164c50;display:inline-block;font-size:1.32em;min-width:5em;margin-left:.55em}
+  #bar {width:100%;margin:20px 0 5px;accent-color:#135857;cursor:pointer}
+  .ends {color:#40555d;font-size:.8rem;display:flex;justify-content:space-between}
+  .plots {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .plots article {min-width:0}
+  .values {font-size:1.6rem;margin:7px 0 0;line-height:1.5;color:#104e4c;
+           font-variant-numeric:tabular-nums;font-weight:560}
+  #radius {color:#a53812}
+  .caption {color:#40555d;font-size:.85rem}
+  .answer {font-weight:600;font-size:1rem;margin:18px 0 7px;line-height:1.65}
+  footer {margin-top:22px;padding-top:12px;border-top:1px solid #d6e0e0}
+  footer p {font-size:.77em;color:#40555d;line-height:1.65}
+  svg {width:100%;height:auto;display:block;overflow:visible;margin:6px 0 10px}
+  svg .line {stroke:#bac6c9;stroke-width:1}
+  svg .guide {stroke:#a8bbb8;stroke-dasharray:4 4}
+  svg text {font:14px 'Helvetica Neue','Hiragino Sans',sans-serif;fill:#365159}
+  svg .anno {fill:#a53812;font-weight:550}
+  @media(max-width:820px) {.plots {grid-template-columns:1fr} svg {max-width:530px;margin:auto}}
+  @media(max-width:490px) {h1 {font-size:min(6.2vw,1.52rem)} button {padding:7px 11px;font-size:.75rem} .values {font-size:1.16rem}}
+  @media print {.row,#bar,.ends {display:none} .plots {grid-template-columns:1fr 1fr} .panel {break-inside:avoid}}
+</style>
+<main>
+<p class="kicker">KASUMI　/　INTERACTION</p>
+<h1><span>雑音がゼロでも、</span><wbr><span>校正幅で最適誤差が跳ぶ</span></h1>
+<p class="intro">三相流の二区画で、同じ観測値 <span class="nowrap">(13/245, 22/245)</span> に合う解を調べます。露光量 W の範囲を <span class="nowrap">[1/(112g), 1/112]</span> とし、上限と下限の比 g を動かしてください。</p>
+<section class="panel">
+  <div class="controls">
+    <h2><label for="bar">校正幅の比 g</label><output id="gain" for="bar"></output></h2>
+    <div class="row" role="group" aria-label="代表的な条件">
+      <button data-k="0">校正済み</button>
+      <button data-k="15">直前の目盛</button>
+      <button data-k="16">臨界値</button>
+      <button data-k="128">最大幅</button>
+    </div>
+  </div>
+  <input id="bar" type="range" min="0" max="128" step="1" value="16">
+  <div class="ends"><span>1</span><span>1 目盛は 1/704</span><span>13/11</span></div>
+</section>
+<div class="plots">
+  <article class="panel">
+    <h2>整合する圧力比の和から 2 を引いた値 d</h2>
+    <p id="support" class="values"></p>
+    <svg viewBox="0 0 440 220" role="img" aria-label="d と観測値の整合性。4 は常に可能で、45/11 までの間には解がない">
+      <path d="M30 150H404" class="line"/>
+      <path d="M30 78V162 M76.75 78V162 M404 78V162" class="guide"/>
+      <path d="M30 106H76.75" stroke="#e3c2af" stroke-width="6" stroke-dasharray="2 4"/>
+      <text x="30" y="185" text-anchor="middle">4</text>
+      <text x="76.75" y="185" text-anchor="middle">45/11</text>
+      <text x="404" y="185" text-anchor="middle">52/11</text>
+      <path d="M53 96V49H85" stroke="#a53812" fill="none"/>
+      <text x="94" y="54" class="anno">途中に解のない区間</text>
+      <circle cx="30" cy="106" r="6" fill="#116761"/>
+      <g id="second" fill="#116761">
+        <line id="run" x1="76.75" y1="106" y2="106" stroke="#116761" stroke-width="6"/>
+        <circle cx="76.75" cy="106" r="6"/>
+        <circle id="end" cy="106" r="6"/>
+      </g>
+    </svg>
+    <p class="caption">緑が可能な値です。各区画の圧力比は 2 以上 4 以下です。</p>
+  </article>
+  <article class="panel">
+    <h2>六成分の同時推定に必要な最小半径</h2>
+    <p id="radius" class="values"></p>
+    <svg viewBox="0 0 440 220" role="img" aria-label="最適半径は g が 45/44 未満ならゼロ、以上なら (g−1)/14">
+      <path d="M65 15V170H413" class="line" fill="none"/>
+      <path d="M65 34H409V170 M65 153H108V170 M108 170V34" class="guide" fill="none"/>
+      <text x="55" y="39" text-anchor="end">1/77</text>
+      <text x="55" y="151" text-anchor="end">1/616</text>
+      <text x="55" y="175" text-anchor="end">0</text>
+      <text x="65" y="195" text-anchor="middle">1</text>
+      <text x="108" y="195" text-anchor="middle">45/44</text>
+      <text x="409" y="195" text-anchor="middle">13/11</text>
+      <text x="258" y="195" text-anchor="middle">校正幅の比 g</text>
+      <path d="M65 170H108 M108 153L409 34" stroke="#0c6059" stroke-width="3" fill="none"/>
+      <circle cx="108" cy="170" r="4" fill="white" stroke="#0c6059" stroke-width="2"/>
+      <circle cx="108" cy="153" r="4" fill="#0c6059"/>
+      <path d="M123 155L150 155" stroke="#a53812"/>
+      <text class="anno" x="158" y="160">1/616 の跳び</text>
+      <circle id="now" r="8" fill="#c84a1d" stroke="white" stroke-width="2"/>
+    </svg>
+    <p class="caption">橙色は選択中の条件です。d の最大値と最小値の差を 56 で割ると、この例の半径になります。</p>
+  </article>
+</div>
+<p class="answer" id="status" role="status"></p>
+<p>計算値そのものの誤差は別の量です。この半径は、圧縮仕事・衝撃発熱・抗力発熱・空間誤差・時間誤差・反復誤差を推定するときに避けられない最大絶対偏差を示します。</p>
+<footer>
+<p>明示解族の一例。終了時刻 T = 1/112。Lean の limited_projection、transition_minimax、discontinuous_radius で実数区間全体を検証しました。画面では 129 条件に絞っています。</p>
+</footer>
+</main>
+<script>
+"use strict";
+const node = id => document.getElementById(id);
+const keys = document.querySelectorAll("button[data-k]");
+function fraction(p, q) {
+  let a = p, b = q;
+  while (b) [a, b] = [b, a % b];
+  return q === a ? String(p / a) : (p / a) + "/" + (q / a);
+}
+function update(k) {
+  const u = fraction(704 + k, 704), d = fraction(704 + k, 176);
+  const support = k < 16 ? "{4}" : k === 16 ? "{4, 45/11}" : "{4} ∪ [45/11, " + d + "]";
+  const radius = k < 16 ? "0" : fraction(k, 9856);
+  node("bar").value = k;
+  node("bar").setAttribute("aria-valuetext", u);
+  node("gain").textContent = u;
+  node("support").textContent = support;
+  node("radius").textContent = radius;
+  node("second").style.display = k < 16 ? "none" : "";
+  node("end").setAttribute("cx", 30 + 374 * k / 128);
+  node("run").setAttribute("x2", 30 + 374 * k / 128);
+  node("now").setAttribute("cx", 65 + 344 * k / 128);
+  node("now").setAttribute("cy", 170 - (k < 16 ? 0 : 136 * k / 128));
+  const effect = k < 16 ? "圧力比の和は一意です。六成分を正確に決定できます。"
+    : k === 16 ? "圧力比の和に二つ目の候補が現れ、最適半径は 0 から 1/616 に跳びます。"
+    : "孤立点と閉区間の両方を考慮する必要があります。最適半径は (g − 1)/14 です。";
+  node("status").textContent = "g = " + u + "　" + effect;
+  for (const button of keys) button.setAttribute("aria-pressed", +button.dataset.k === k);
+}
+node("bar").addEventListener("input", event => update(+event.target.value));
+for (const button of keys) button.addEventListener("click", () => update(+button.dataset.k));
+update(16);
+</script>
+</html>

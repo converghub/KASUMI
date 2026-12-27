@@ -1,0 +1,4 @@
+2026-12-27 22:25:45.807 transport[94130:63097042] Metal API Validation Enabled
+Apple M4 Max, 14155776 cells, 0 grains, 4 cycles, dt 0.00300000003, tank buffers 1141.7 MiB
+0 contacts sampled over all rigid substeps
+0.418s elapsed, GPU step median 42.0761 ms p95 42.0761 ms (1 samples)
