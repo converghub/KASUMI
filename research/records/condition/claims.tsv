@@ -1,0 +1,72 @@
+theorem	module	declaration
+Theorem 1	ConditionTransition	Kasumi.Condition.sharp_support
+Theorem 1	ConditionTransition	Kasumi.Condition.sharp_size
+2.1	ConditionPrefix	Kasumi.Condition.unrestricted
+2.1	ConditionFull	Kasumi.Condition.history_total
+2.1	ConditionAnyHistory	Kasumi.Condition.any_history
+2.1	ConditionHistory	Kasumi.Condition.pressure_iff
+2.2	ConditionGeneral	Kasumi.Condition.conforms_iff
+2.2	ConditionGeneral	Kasumi.Condition.preimage
+2.2	HermiteInterval	Kasumi.Buried.Hermite.feasible_iff
+2.2	HermiteThermal	Kasumi.Buried.Hermite.thermal
+2.2	ConditionKernel	Kasumi.Condition.response
+Proposition 2	ConditionGeneralRisk	Kasumi.Condition.physical_band
+Proposition 2	ConditionGeneralRisk	Kasumi.Condition.extreme_attained
+Proposition 2	ConditionGeneralRisk	Kasumi.Condition.nonlinear_price
+Proposition 2	ConditionGeneralRisk	Kasumi.Condition.nonlinear_optimal
+3.2	ConditionVacuous	Kasumi.Condition.low_information
+3.2	ConditionDegree	Kasumi.Condition.degree_bound
+3.2	ConditionDegree	Kasumi.Condition.linear_below_twice
+3.2	ConditionPairOrder	Kasumi.Condition.pair_order
+3.2	ConditionClass	Kasumi.Condition.below_six
+3.2	ConditionSupport	Kasumi.Condition.two_support
+3.3	ConditionOuter	Kasumi.Condition.exterior_order
+3.3	ConditionClass	Kasumi.Condition.directed_record
+Theorem 3	ConditionFixedBudget	Kasumi.Condition.uniform_threshold
+Theorem 3	ConditionFixedBudget	Kasumi.Condition.same_threshold
+4.1	ConditionCommon	Kasumi.Condition.pair_common
+4.1	ConditionUniformPair	Kasumi.Condition.common_value
+4.1	ConditionFixedBudget	Kasumi.Condition.pair_minimum
+4.1	ConditionCommon	Kasumi.Condition.pair_exact
+4.1	ConditionCommon	Kasumi.Condition.cannot_drop
+4.2	ConditionCubic	Kasumi.Condition.realize_deviation
+4.2	ConditionCubic	Kasumi.Condition.centered_cubic
+4.2	ConditionCubicMoment	Kasumi.Condition.shifted_sixth
+4.2	ConditionCubicMoment	Kasumi.Condition.sixth_readout
+5.1	ConditionUniform	Kasumi.Condition.slot_match
+5.1	ConditionDistinct	Kasumi.Condition.strip_distinct
+5.1	ConditionCommon	Kasumi.Condition.strip_common
+5.1	ConditionStrip	Kasumi.Condition.complete_end
+5.1	ConditionAbsolute	Kasumi.Condition.uniform_exact
+5.2	ConditionUncovered	Kasumi.Condition.remove_gate
+5.2	ConditionUncovered	Kasumi.Condition.remove_middle
+5.2	ConditionUncovered	Kasumi.Condition.remove_guard
+5.2	ConditionAbsolute	Kasumi.Condition.absolute_separation
+5.2	ConditionUnbounded	Kasumi.Condition.losing_one
+5.2	ConditionUnbounded	Kasumi.Condition.uniform_loss
+6.2	ConditionTree	Kasumi.Condition.chain_focus
+6.2	ConditionTree	Kasumi.Condition.child_wf
+6.2	ConditionAny	Kasumi.Condition.any_point
+6.2	ConditionEnvelope	Kasumi.Condition.envelope
+6.2	ConditionGeneralGuarantee	Kasumi.Condition.broad_total
+6.3	ConditionUniversality	Kasumi.Condition.arbitrary_islands
+7.1	ConditionEnvelope	Kasumi.Condition.extreme_hit
+7.1	ConditionComparison	Kasumi.Condition.compareBoxes_sound
+7.1	ConditionComparison	Kasumi.Condition.contact_found
+7.1	ConditionGeneralQuery	Kasumi.Condition.recover_box
+7.1	ConditionGeneralTargets	Kasumi.Condition.ask_any
+7.1	ConditionGeneralTargets	Kasumi.Condition.broad_targets
+7.2	ConditionGeneralGuarantee	Kasumi.Condition.broad_guarantee
+7.2	ConditionAnyHistory	Kasumi.Condition.any_strict
+7.2	ConditionPolyTargets	Kasumi.Condition.polynomial_prefix
+7.2	ConditionPolyTargets	Kasumi.Condition.polynomial_data
+7.2	ConditionPolyTargets	Kasumi.Condition.polynomial_strict
+8.1	ConditionSide	Kasumi.Condition.no_plateau
+8.1	ConditionCross	Kasumi.Condition.cross_iff
+8.1	ConditionBlocks	Kasumi.Condition.winner
+8.1	ConditionSweep	Kasumi.Condition.sweeps
+8.1	ConditionStream	Kasumi.Condition.selected_data
+8.1	ConditionStream	Kasumi.Condition.selected_prefix
+10.1	ConditionSurd	Kasumi.Condition.surd_product
+10.1	ConditionSurd	Kasumi.Condition.surd_heat
+10.1	ConditionSurd	Kasumi.Condition.rational_obstruction

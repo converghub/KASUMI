@@ -7,6 +7,7 @@
 | 番号 | 研究上の問い | 原稿と証明 |
 |---|---|---|
 | 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) · [数値例を実行](records/ledger/README.md) |
+| 02 | 追加の圧力測定を何本まで減らせるか。5次と6次の境界を決め、六項の誤差目標を等号まで判定する | [英語論文](output/pdf/condition.pdf) · [編集用原稿](papers/condition.typ) · [日本語要旨と実行例](records/condition/README.md) · [Lean の対応表](records/condition/claims.tsv) |
 
 ## 証明を調べる
 

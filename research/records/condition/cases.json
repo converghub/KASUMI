@@ -1,0 +1,26 @@
+{
+  "size": 302,
+  "strict_queries": 30,
+  "selection_cases": 34,
+  "selection_replays": 30,
+  "replay_queries": 92,
+  "strict_synthesis": 10,
+  "elapsed": 314.323,
+  "peak_degree": 201,
+  "peak_length": 8,
+  "peak_count": 34,
+  "max_ratio": 0.1418634680883977,
+  "max_rounds": 51,
+  "max_existence": 50,
+  "counts": {
+    "verified": 153,
+    "absent": 23,
+    "domain": 18,
+    "malformed": 14
+  },
+  "irrational": 8,
+  "family_cases": 46,
+  "uniform_cases": 42,
+  "exact_queries": 536,
+  "decision_depth": 84
+}
