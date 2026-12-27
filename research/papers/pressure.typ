@@ -193,7 +193,7 @@ $ 0 <= T <= tau = 1/(32(1+c(ell))). $
 The incident normal speed relative to the front is $1+c(p)$ and the upstream sound speed is $sqrt(2/rho_u)$. Their quotient equals $cal(M)(p)$. A $C^1$ transverse shear with nonzero mass-coordinate slope gives a regular vorticity component amplified by $rho_d/rho_u$. No uniform bound on laboratory translation is used. The time window shrinks as $ell$ tends to one.
 
 The shock contribution uses the internal energy excess over isentropic compression to the same density, transported by the mass flux. For $gamma=2$, unit effective upstream pressure factor and density ratio $R=rho_d/rho_u$, the excess rate per phase and face is
-$ j_i(p-1) (p-R^2)/rho_d = (j_i)/2 f(p) . $
+$ j_i (p-1) (p-R^2)/rho_d = (j_i)/2 f(p) . $
 The complementary pressure work includes interface and smooth terms. Summing both faces and all phases gives shock heat $Q=4T S$. Integrating the drag and work in this solution family gives $D=16N T$, $C=4T(W-N)$, and the total increase $Theta=4T(G+3N)$. The five-term identity below uses these particular physical definitions.
 
 == 5.2#h(.45em)The common numerical history
@@ -399,11 +399,11 @@ Both endpoints are attained. Its optimal scalar radius is $A$, independent of th
 == A.1#h(.45em)First order that certifies a target
 
 For $x=x_j$ in Section 5, use $c_0=1$, $c_1=c_2=0$ and
-$ (k+3)c_(k+3)=(k+1)c_(k+1)+2c_k, quad p_n(x)=sum_(k=0)^n c_k x^k. $
+$ (k+3)c_(k+3)=(k+1)c_(k+1)+2c_k, quad p_n (x)=sum_(k=0)^n c_k x^k. $
 These coefficients are those of $(1+x)exp(-2x)/(1-x)$ and lie between zero and one by induction. The geometric tail gives
-$ L_n(x)=(1-x)/(1+x) p_n(x) <= exp(-2x) <= L_n(x)+x^(n+1)/(1+x) = U_n(x). $
+$ L_n (x)=(1-x)/(1+x) p_n (x) <= exp(-2x) <= L_n (x)+x^(n+1)/(1+x) = U_n (x). $
 All endpoints lie in $[0,1]$. Multiply over the steps and subtract the resulting bounds from one in reverse order. The total half-width is
-$ h_n=N/(2rho) (product_j U_n(x_j) - product_j L_n(x_j)). $
+$ h_n=N/(2rho) (product_j U_n (x_j) - product_j L_n (x_j)). $
 
 #lead([Proposition A.1.])[
 For $eta=R-A+epsilon>0$ the reader returns the least order $n>=0$ with $h_n<=eta$. Its six estimates sum to $N F$ and each is within $R+epsilon$ of the physical comparison, for every admissible pressure vector. Here $epsilon>=0$.
@@ -421,12 +421,12 @@ The companion program checked 313 input lines. Of 288 valid lines, 68 requested 
 
 #linebreak-section([B], [Sharp width bounds on a nonuniform time grid])
 
-Can a cheap estimate of $h_n$ avoid repeated evaluations of the product in Appendix A? Write $s=sum_j x_j$, $P_k=sum_j x_j^k$ and $D=exp(-2s)$. The steps are nonnegative with $s<=1/14$. Denote the product difference $product_j U_n(x_j)-product_j L_n(x_j)$ by $g_n$, so $h_n=N g_n/(2rho)$.
+Can a cheap estimate of $h_n$ avoid repeated evaluations of the product in Appendix A? Write $s=sum_j x_j$, $P_k=sum_j x_j^k$ and $D=exp(-2s)$. The steps are nonnegative with $s<=1/14$. Denote the product difference $product_j U_n (x_j)-product_j L_n (x_j)$ by $g_n$, so $h_n=N g_n/(2rho)$.
 
 #lead([Theorem B.1.])[
 At fixed $0<s<=1/14$ the best two constants, over all finite partitions of the total $s$, are
-$ a_n(s) P_(n+1) <= g_n <= P_(n+1)/(1+s), quad
-a_n(s) = cases(
+$ a_n (s) P_(n+1) <= g_n <= P_(n+1)/(1+s), quad
+a_n (s) = cases(
 (exp(-s)-D)/s & quad n=0,
 D & quad n>=1
 ). $
@@ -441,12 +441,12 @@ $ log(D/Z)=2sum_j sum_(k>=1) x_j^(2k+1)/(2k+1)
  <= 2P_3/(3(1-s^2)) <= P_3/(1+P_3) <= log(1+P_3). $
 If $m=max_j x_j$, then $P_3 P_(n+1)<=s^2 m^(n+2)<=s^2 P_(n+2)$. This proves $D P_(n+1)<=g_n$.
 
-For $n>=1$, divide each replacement term by the product of the upper factors. Since $U_n(x)>=t(x)$, we obtain
-$ (1-m)g_n <= P_(n+1) product_j U_n(x_j)
+For $n>=1$, divide each replacement term by the product of the upper factors. Since $U_n (x)>=t(x)$, we obtain
+$ (1-m)g_n <= P_(n+1) product_j U_n (x_j)
   <= P_(n+1)(D+P_(n+1)). $
 Here $P_(n+1)<=s m^n<=m$, and $m<=1/2$, so $g_n/P_(n+1)<=D+4m$. Taking equal steps with $m$ arbitrarily small proves sharpness, uniformly in $n>=1$.
 
-For $n=0$, the lower product is $Z$, while $U_0(x)=1/(1+x)$. Since
+For $n=0$, the lower product is $Z$, while $U_0 (x)=1/(1+x)$. Since
 $ 0<=1/(1+x)-exp(-x)<=x^2, quad 0<=D-Z<=P_3, $
 the difference $g_0-(exp(-s)-D)$ lies between zero and $P_2+P_3<=2m s$. As $P_1=s$, division by $s$ gives the stated constant and proves its sharpness. #box[$square.stroked.small$]
 
@@ -476,7 +476,7 @@ It is long enough because $h_K<=N/(2rho 14^(K+1))<eta$ and $6B_K/7<=h_K$. At mos
 
 == C.2#h(.45em)A paired test at the decision boundary
 
-We used two identical pressure intervals $[2,7]$, sum $[4,14]$, and $T=1/128$, hence $R=A=5/32$. Normalize each of $(1)$, $(1,4,1,0)$, $(5,4,3,2,1,0,0,1)$ and a list of sixteen ones to sum to $T$. At each $j$ below we set $eta$ to $6 B_j/7$, $h_j(1-2^(-120))$, $h_j$ or $B_j$. Independent polynomial arithmetic computes all targets. Exactly 64 cases accept the first candidate and 64 use its neighbor.
+We used two identical pressure intervals $[2,7]$, sum $[4,14]$, and $T=1/128$, hence $R=A=5/32$. Normalize each of $(1)$, $(1,4,1,0)$, $(5,4,3,2,1,0,0,1)$ and a list of sixteen ones to sum to $T$. At each $j$ below we set $eta$ to $6 B_j/7$, $h_j (1-2^(-120))$, $h_j$ or $B_j$. Independent polynomial arithmetic computes all targets. Exactly 64 cases accept the first candidate and 64 use its neighbor.
 
 #tight[#table(columns:(1fr, ..(39pt,)*8),align:(left,..(center,)*8),
 [Candidate $j$],[0],[1],[2],[4],[8],[16],[32],[48],
