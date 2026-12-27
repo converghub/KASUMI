@@ -1,5 +1,5 @@
 import NumericInput
-import BoxClip
+import BoxPowerPilot
 
 /- Interval pressure observations. Every numeric input is an integer or an exact fraction. -/
 open Kasumi.PressureBox
@@ -37,7 +37,8 @@ def process (mode : String) (l v a b tol : ℚ) (k : ℕ) (H : List ℚ) (P : Li
   let summary := (triples o).map rat
   if mode="box" then return String.intercalate " " ("exact"::summary)
   if !permitted q P a' b' then return "domain"
-  let w? := if mode="order" then some (issue q a' b' o k) else selectReceipt q P a' b' tol
+  let w? := if mode="order" then some (issue q a' b' o k) else
+    if mode="scan" then selectReceipt q P a' b' tol else shortReceipt q P a' b' tol
   match w? with
   | none => return String.intercalate " " ("symbolic"::summary)
   | some w =>
@@ -51,14 +52,14 @@ def parse : List String → Option (Unit → String)
     let p ← spans xs
     return fun _ => process "box" 0 0 lo hi 0 0 [] p
   | mode::l::v::a::b::arg::n::xs => do
-    guard (mode="auto" ∨ mode="order")
+    guard (mode="auto" ∨ mode="scan" ∨ mode="order")
     let count ← nat? n
     guard (count≤xs.length)
     let lo ← rational l
     let hi ← rational v
     let low ← rational a
     let high ← rational b
-    let tol ← if mode="auto" then rational arg else some 0
+    let tol ← if mode="auto" ∨ mode="scan" then rational arg else some 0
     let k ← if mode="order" then nat? arg else some 0
     let steps ← (xs.take count).mapM rational
     let boxes ← spans (xs.drop count)

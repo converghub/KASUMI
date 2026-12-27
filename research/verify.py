@@ -58,6 +58,7 @@ def main():
     parser.add_argument('--list', action='store_true', help='print the source closure and SHA-256')
     parser.add_argument('--record', action='store_true', help='save a summary after successful replay')
     parser.add_argument('--keep', action='store_true', help='retain compiled modules for examples')
+    parser.add_argument('--reuse', action='store_true', help='reuse locally replayed artifacts and replay the whole target again')
     opt = parser.parse_args()
     record = HERE/'records'/opt.target
     if opt.target == 'all':
@@ -101,9 +102,10 @@ def main():
         if digest(local, src) != fingerprint:
             raise RuntimeError('Snapshot differs from source')
         env.update(root=str(src), out=str(out), LEAN_NUM_THREADS='2')
+        script = HERE/'recheck.py' if opt.reuse else src/'proofs.py'
         lake('bash', '-eu', '-c',
-             'export LEAN_PATH="$out:$1:$LEAN_PATH"\nexec "$2" "$root/proofs.py" "$3"',
-             'proof', str(lib), python, str(logs))
+             'export LEAN_PATH="$out:$1:$LEAN_PATH"\nexec "$2" -B "$3" "$4"',
+             'proof', str(lib), python, str(script), str(logs))
         if digest(local) != fingerprint:
             raise RuntimeError('Proof sources changed during replay')
         if opt.keep:
@@ -113,6 +115,10 @@ def main():
     if not result[-1].startswith('AUDIT ') or result[-1][6:] != replay[7:]:
         raise RuntimeError('Replay differs from audit')
     summary = '\n'.join(['source-sha256 '+fingerprint, *result[:3], *result[-2:], replay])+'\n'
+    if opt.reuse:
+        reused = sum(n for _,n in json.loads((logs/'reuse.json').read_text()))
+        helper = hashlib.sha256((HERE/'recheck.py').read_bytes()).hexdigest()
+        summary += f'Reused {reused} local modules before full replay\nrecheck-sha256 {helper}\n'
     print(summary)
     if opt.keep:
         compiled = {n: hashlib.sha256((logs/'olean'/(n+'.olean')).read_bytes()).hexdigest()

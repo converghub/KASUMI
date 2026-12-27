@@ -418,3 +418,74 @@ For Section 8 use one step of length $1/128$ and $epsilon=0$. The allowed half-w
 The companion program checked 313 input lines. Of 288 valid lines, 68 requested the pressure result alone, 60 achieved $R$, 127 returned a larger bound and 33 returned a symbolic result. Another 25 were rejected. A separate rational calculation enumerated slice vertices for at most eight gauges and used symmetry for larger equal boxes, up to 1,024. It also checked the exponential against alternating Taylor bounds.
 
 #tight[#slot([Formal anchors.])[`BoxSigned.signed_iff`, `BoxClip.combinedQ`, `BoxGuarantee.optimal_receipt` and `BoxAuto.minimal`, `returns`, `honest`. Here prefixes denote files. See `records/ledger` for inputs and checks.]]
+
+#linebreak-section([B], [Sharp width bounds on a nonuniform time grid])
+
+Can a cheap estimate of $h_n$ avoid repeated evaluations of the product in Appendix A? Write $s=sum_j x_j$, $P_k=sum_j x_j^k$ and $D=exp(-2s)$. The steps are nonnegative with $s<=1/14$. Denote the product difference $product_j U_n(x_j)-product_j L_n(x_j)$ by $g_n$, so $h_n=N g_n/(2rho)$.
+
+#lead([Theorem B.1.])[
+At fixed $0<s<=1/14$ the best two constants, over all finite partitions of the total $s$, are
+$ a_n(s) P_(n+1) <= g_n <= P_(n+1)/(1+s), quad
+a_n(s) = cases(
+(exp(-s)-D)/s & quad n=0,
+D & quad n>=1
+). $
+One step gives equality on the right. Equal steps approach the factor on the left.
+]
+
+#emph[Proof.] Each lower factor is at least $t(x)=(1-x)/(1+x)$ and each upper factor is at most $1/(1+x)$. Replace one factor at a time in the product. Since the local difference is $x^(n+1)/(1+x)$, the upper bound is $P_(n+1)/(product_j (1+x_j))<=P_(n+1)/(1+s)$. This is exact on a single step. Writing $Z=product_j t(x_j)$, the same replacement gives
+$ g_n >= Z sum_j x_j^(n+1)/(1-x_j) >= Z (P_(n+1)+P_(n+2)). $
+
+We need $D<=Z(1+P_3)$. In `BuriedFV.decay_interval` the upper factor multiplying $Z$ is $1+2P_3/3+2P_5/5+s P_5$. It suffices to use $P_5<=s^2 P_3$. A direct check uses
+$ log(D/Z)=2sum_j sum_(k>=1) x_j^(2k+1)/(2k+1)
+ <= 2P_3/(3(1-s^2)) <= P_3/(1+P_3) <= log(1+P_3). $
+If $m=max_j x_j$, then $P_3 P_(n+1)<=s^2 m^(n+2)<=s^2 P_(n+2)$. This proves $D P_(n+1)<=g_n$.
+
+For $n>=1$, divide each replacement term by the product of the upper factors. Since $U_n(x)>=t(x)$, we obtain
+$ (1-m)g_n <= P_(n+1) product_j U_n(x_j)
+  <= P_(n+1)(D+P_(n+1)). $
+Here $P_(n+1)<=s m^n<=m$, and $m<=1/2$, so $g_n/P_(n+1)<=D+4m$. Taking equal steps with $m$ arbitrarily small proves sharpness, uniformly in $n>=1$.
+
+For $n=0$, the lower product is $Z$, while $U_0(x)=1/(1+x)$. Since
+$ 0<=1/(1+x)-exp(-x)<=x^2, quad 0<=D-Z<=P_3, $
+the difference $g_0-(exp(-s)-D)$ lies between zero and $P_2+P_3<=2m s$. As $P_1=s$, division by $s$ gives the stated constant and proves its sharpness. #box[$square.stroked.small$]
+
+== B.1#h(.45em)How close is the inexpensive estimate?
+
+At $s=1/14$, the ratio $g_n/P_(n+1)$ is between $0.86687$ and $0.93334$ for every positive order. At order zero the lower bound rises to about $0.89859$. The first decimal pair is rounded outwards. The theorem optimizes over step lists with the specified total. In the shock model the physical time window may impose a stricter bound on $s$. In either case zero steps are harmless. For $s=0$ all widths vanish and a multiplicative ratio is undefined.
+
+#tight[#slot([Formal anchors.])[`BoxPower.mult_upper` and `mult_lower`, `BoxPowerTails.width_sharp`, `BoxPowerMesh.mesh_rate`, `BoxPowerZero.zero_rate`, `BoxPowerOptimal.best_factors`. Lean uses the rational bound for $D/Z$ above. The logarithmic check is a separate derivation.]]
+
+#linebreak-section([C], [Two possible orders suffice])
+
+The sharp factors simplify to a rational test. Let $B_n=N P_(n+1)/(2rho)$. For every allowed schedule, including a schedule of zero length,
+$ 6/7 B_n <= h_n <= B_n, quad 14 B_(n+1) <= B_n. $
+Indeed, $D>=1-2s>=6/7$ and $P_(n+2)<=s P_(n+1)$. Fix the same allowance $eta$ as in Proposition A.1.
+
+#lead([Theorem C.1.])[
+For $eta>0$ take the first index $j$ with $6 B_j/7<=eta$. The least order satisfying $h_n<=eta$ is either $j$ or $j+1$. In fact $12h_(j+1)<=eta$. When $eta=0$ a finite order in this family exists exactly when $T=0$.
+]
+
+#proof[Every lower order fails by the first inequality. Moreover $12h_(j+1)<=12B_(j+1)<=6B_j/7$. If $T>0$, at least one clock is positive, so $B_n>0$ at every finite order. If $T=0$ then $B_0=0$.]
+
+== C.1#h(.45em)Algorithm and cost
+
+The code bisects the integer interval from zero to
+$ K=floor(log_14 ceil((N+1)/(2rho eta))). $
+It is long enough because $h_K<=N/(2rho 14^(K+1))<eta$ and $6B_K/7<=h_K$. At most $floor(log_2 K)+1$ power sum comparisons suffice for $K>=1$. For $K=0$ the index is already known. Evaluate the full report at $j$. Return it if its width passes, and otherwise evaluate and return the report at $j+1$. This saves product evaluations. Computing a power sum still visits the time steps, and the bit cost of each rational operation grows with the input and order.
+
+== C.2#h(.45em)A paired test at the decision boundary
+
+We used two identical pressure intervals $[2,7]$, sum $[4,14]$, and $T=1/128$, hence $R=A=5/32$. Normalize each of $(1)$, $(1,4,1,0)$, $(5,4,3,2,1,0,0,1)$ and a list of sixteen ones to sum to $T$. At each $j$ below we set $eta$ to $6 B_j/7$, $h_j(1-2^(-120))$, $h_j$ or $B_j$. Independent polynomial arithmetic computes all targets. Exactly 64 cases accept the first candidate and 64 use its neighbor.
+
+#tight[#table(columns:(1fr, ..(39pt,)*8),align:(left,..(center,)*8),
+[Candidate $j$],[0],[1],[2],[4],[8],[16],[32],[48],
+[Time ratio],[1.00],[1.04],[1.30],[1.36],[1.95],[2.74],[5.86],[6.69],
+[Scan (ms)],[1.22],[1.79],[2.65],[3.91],[9.78],[22.64],[82.11],[206.92],
+[Bisection (ms)],[1.36],[1.91],[2.18],[3.11],[4.14],[6.82],[14.73],[29.13],
+)]
+#caption([Table C.1.])[For each input, divide the median elapsed time for the linear scan by that for bisection. The first row gives the median of 16 such ratios. The time rows give separate medians, so their quotient may differ. Seven repetitions in one Lean process alternated the order of the two methods. Other computations ran on the host. Small differences near one are inconclusive.]
+
+All 1,792 replies matched their paired result after excluding the identifier and timer. The timer covers the computation and result formatting on an Apple M4 Max. It excludes parsing, external I/O and startup. These results are for the error certificate alone. The same six entries and bound are returned by construction.
+
+#tight[#slot([Formal anchors.])[`BoxPowerExact.envelope_bounds` and `clock_exact`, `BoxPowerSearch.two_orders` and `BoxPowerPilot.short_eq`, `no_zero_budget`. See `examples/check_power.py` and `records/ledger`.]]

@@ -1,2 +1,3 @@
-BoxClip
+BoxPowerOptimal
+BoxPowerPilot
 NumericInput

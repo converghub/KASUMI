@@ -36,9 +36,9 @@ id auto  ell v a b eps m dt1 ... dtm l1 u1 ... lN uN
 ```
 
 - $[a,b]$ は圧力比の和に対する測定区間。取り得る和の範囲と交差させて使う。
-- `order` は非負整数の次数 $n$ を指定する。`auto` は理論半径に許す上乗せ $\varepsilon\ge0$ を指定し、この級数で保証できる最初の次数を返す。
+- `order` は非負整数の次数 $n$ を指定する。`auto` と `scan` は理論半径に許す上乗せ $\varepsilon\ge0$ を指定し、この級数で保証できる最初の次数を返す。
 - $1<\ell\le v$ は全区間を含む帯域。非負の時間刻み $m$ 個の和を $T$ とし、$T\le 1/(32(1+(\ell+3)/(2(\ell-1))))$ を満たすこと。$m=0$ なら $T=0$。
-- `domain` は範囲違反、`empty` は和と両立する圧力がない、`unordered` は指定の極値計算に必要な順序を満たさない、`malformed` は入力形式の誤り。`symbolic` は上乗せゼロで級数による有限の判定が返らず、圧力の結果のみを出した場合。
+- `domain` は範囲違反、`empty` は和と両立する圧力がない、`unordered` は指定の極値計算に必要な順序を満たさない、`malformed` は入力形式の誤り。`symbolic` は上乗せゼロで級数による有限の次数では目標を達成できず、圧力の結果のみを出した場合。
 
 有効な行は以下の順で出力する。全行の末尾に処理時間の参考値をナノ秒で付ける。
 
@@ -58,3 +58,24 @@ diff records/ledger/reports.csv build/ledger-cases/reports.csv
 [Pythonによる独立計算](../../examples/check_ledger.py)は標準ライブラリだけを使う。8区画までは和を固定した断面の頂点を全列挙し、それを超える同形区間では置換対称性を使う。指数関数は交代級数で別途挟み、全成分の端点と保証の達成を分数のまま照合する。[集計](summary.json)は313入力、[表](reports.csv)は有効288件。時間列は比較から外し、実行時の生の入出力を `build/ledger-cases` に残す。検査は `-O` なしで実行する。
 
 `--keep` が残すコンパイル結果の出所は自分の検査環境を前提とする。配布されたバイナリを信用する仕組みではない。Leanで証明した数学的な判定、[入力と表示](../../examples/ledger.lean)、独立試験の境界を区別する。
+
+## 付録B・C　次数を二候補に絞る
+
+`auto` は時間刻みのべき和を二分探索し、隣り合う二つの次数だけを候補にする。比較用の `scan` は次数0から順に検査する。同じ入力なら計算結果の全成分が一致することを [Leanで証明](../../proofs/formal/BoxPowerPilot.lean)した。正の時間窓で、上乗せがゼロ、かつ理論半径と圧力比の和だけで決まる半径が等しいときに限り、この級数区間では有限次数による達成が不可能になる。
+
+$x_j=128\,\Delta t_j/(17\rho)$、$s=\sum x_j$、$P_k=\sum x_j^k$、$0<s\le1/14$ とする。$h_n$ は $NE$ に対する次数 $n$ の区間半幅。$B_n=NP_{n+1}/(2\rho)$ で割ると、任意の時間分割について
+
+$$
+a_n(s)\le\frac{h_n}{B_n}\le\frac{1}{1+s},\qquad
+a_0(s)=\frac{e^{-s}-e^{-2s}}{s},\quad a_n(s)=e^{-2s}\ (n\ge1).
+$$
+
+[両側の係数は最良](../../proofs/formal/BoxPowerOptimal.lean)。上端は一刻みで達し、下端は等分割でいくらでも近づく。$h_n\ge6B_n/7$ と $14 B_{n+1}\le B_n$ だけを使えば、指数関数を評価せずに有理数のまま次数を絞れる。許される半幅を $\eta>0$ とし、$6B_j/7\le\eta$ となる最小の $j$ を探す。$j$ 未満は失敗し、$j+1$ は $12h_{j+1}\le\eta$ を満たすため、$j$ の検査一度で次数が確定する。どちらの場合も決まった次数の六成分を実際に計算する。
+
+```sh
+python3 examples/check_power.py build/power-cases 7
+diff records/ledger/power.json build/power-cases/summary.json
+diff records/ledger/orders.csv build/power-cases/orders.csv
+```
+
+[128条件の次数](orders.csv)と[実測](timings.csv)を分けて保存した。時間は機種や負荷で変わる。Apple M4 Max 上で他の計算と並行し、各入力について各方式を交互に7回ずつ実行した。各方式の経過時間の中央値をとって `scan` を `auto` で割り、各候補次数で16件の比の中央値をとった。候補48では6.69倍、候補0では1.00倍だった。コマンド起動、入出力、入力解釈は計測外で、計算した分数の文字列化を含む。流体計算全体の速度を測った値ではない。

@@ -1,5 +1,6 @@
 """Check source fingerprints, Lean name mappings and recorded kernel totals without building."""
 import csv
+import hashlib
 import re
 from verify import HERE, PIN, SOURCES, closure, digest
 
@@ -20,6 +21,12 @@ def check(root):
         require(lines[2] == 'mathlib '+PIN, root.name+' library')
         require(lines[5].startswith('AUDIT modules='+str(len(names))+' '), root.name+' closure')
         require(lines[6]=='KERNEL '+lines[5][6:], root.name+' kernel')
+        if len(lines) != 7:
+            require(len(lines)==9, root.name+' audit length')
+            reused = re.fullmatch(r'Reused ([0-9]+) local modules before full replay',lines[7])
+            require(reused and int(reused[1])<=len(names), root.name+' reuse count')
+            sha = hashlib.sha256((HERE/'recheck.py').read_bytes()).hexdigest()
+            require(lines[8]=='recheck-sha256 '+sha, root.name+' recheck driver')
         require(set(re.findall(r'[\w.]+',lines[4])) ==
                 {'AXIOMS','propext','Classical.choice','Quot.sound'}, root.name+' axioms')
         named = sum((SOURCES/(n+'.lean')).read_text().count('#print axioms ') for n in names)

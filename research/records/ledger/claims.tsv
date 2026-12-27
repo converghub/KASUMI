@@ -12,3 +12,13 @@ signed total	BoxSigned	Kasumi.PressureBox.signed_iff
 sharp rational endpoints	BoxClip	Kasumi.PressureBox.combinedQ
 clipping	BoxClip	Kasumi.PressureBox.clipped_sumQ
 strict parser	NumericInput	Kasumi.NumericInput.sign_only
+upper factor	BoxPower	Kasumi.PressureBox.mult_upper
+lower factor	BoxPowerTails	Kasumi.PressureBox.width_sharp
+positive orders	BoxPowerMesh	Kasumi.PressureBox.mesh_rate
+order zero	BoxPowerZero	Kasumi.PressureBox.zero_rate
+best factors	BoxPowerOptimal	Kasumi.PressureBox.best_factors
+rational estimate	BoxPowerExact	Kasumi.PressureBox.envelope_bounds
+zero width	BoxPowerExact	Kasumi.PressureBox.clock_exact
+two candidates	BoxPowerSearch	Kasumi.PressureBox.two_orders
+same record	BoxPowerPilot	Kasumi.PressureBox.short_eq
+impossibility	BoxPowerPilot	Kasumi.PressureBox.no_zero_budget
