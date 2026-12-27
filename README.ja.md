@@ -1,6 +1,6 @@
 # KASUMI · 霞
 
-[English](README.md) · [煙と圧力補正](kasumi-vector/README.md) · [水滴の衝突](kasumi-crown/README.md) · [着水前の空気膜](kasumi-crown-air/README.md)
+[English](README.md) · [煙と圧力補正](kasumi-vector/README.md) · [水滴の衝突](kasumi-crown/README.md) · [着水前の空気膜](kasumi-crown-air/README.md) · [研究論文とLean証明](research/README.md)
 
 ガラス槽の底で熱源を動かすと、先に放出した煙と新しい噴流の間に渦が生まれます。水滴のデモでは、着水直前の空気の扱いを変えながら、薄い水膜から王冠が立ち上がる様子をコマ送りで観察できます。
 

@@ -1,0 +1,5 @@
+theorem	module	declaration
+example	BoxExample	Kasumi.PressureBox.sample_values
+example	BoxExample	Kasumi.PressureBox.sharp_sample
+ordering guard	BoxExample	Kasumi.PressureBox.crossing_intervals
+rational transfer	BoxDeviceCast	Kasumi.PressureBox.report_cast

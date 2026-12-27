@@ -40,7 +40,7 @@
     footer: [
       #line(length:100%, stroke:.48pt+rule)
       #v(3pt)
-      #grid(columns:(1fr,auto), mini[Working paper #h(4pt)·#h(4pt) #date #h(4pt)·#h(4pt) Unpublished],
+      #grid(columns:(1fr,auto), mini[Working paper #h(4pt)·#h(4pt) #date #h(4pt)·#h(4pt) Preprint for review],
         context text(fill:ink,size:10pt,weight:"bold",counter(page).display("1 / 1",both:true)))
     ])
   set text(font: "Libertinus Serif", size: 11.25pt, fill: ink, lang: "en", hyphenate:true)

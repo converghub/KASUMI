@@ -26,7 +26,7 @@ $ r_0 <= r_* <= K(ell,v) r_0, quad
 No smaller multiplier works uniformly in the data. Enforcing $W=G-S$ already incurs the full cost of realizability.
 ]
 
-The constant $4/3$ for a general normed plane and the fixed-sum extremizers are classical. Our question concerns the restricted images of pressure data, the sharp dependence on the pressure band, and the distinction between the sum check and a report faithful to all known terms. We make no claim of historical priority.
+The constant $4/3$ for a general normed plane and the fixed-sum extremizers are classical. Our question concerns the restricted images of pressure data, the sharp dependence on the pressure band, and a distinction between the sum check and a report faithful to all known terms. We make no claim of historical priority.
 
 #let band-plot = {
   let fx(x) = 22pt + (x - 1) * 35pt
@@ -378,7 +378,7 @@ The proofs accompany this manuscript under `proofs/formal`. Unless stated otherw
 
 From the research directory, use Lean 4.19.0 with the mathlib revision fixed in `proofs/lakefile.toml`. Initialize dependencies once as described in the repository guide, then run `python3 verify.py pressure` for the core statements and `python3 verify.py ledger` for the rational application. The checker rebuilds the relevant import closure with warnings as errors and trust level zero, inspects local axiom dependencies and independently replays the kernel declarations. The three standard dependencies allowed by the audit are propositional extensionality, classical choice and quotient soundness.
 
-The trusted boundary includes the Lean kernel, its foundations and the pinned library. The typeset narrative, figures, complexity estimates, parsers, host runtime, measurements and priority assessment are outside the logical statements. All figures use analytic formulas and the worked fractions are verified separately in Lean.
+An AI coding assistant helped develop the mathematical arguments, Lean proofs and text of this working paper. The manuscript has not been peer reviewed. The trusted boundary includes the Lean kernel, its foundations and the pinned library. The typeset narrative, figures, complexity estimates, parsers, host runtime, measurements and priority assessment are outside the logical statements. All figures use analytic formulas and the worked fractions are verified separately in Lean.
 
 == References
 

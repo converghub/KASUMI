@@ -1,6 +1,6 @@
 # KASUMI · 霞
 
-[日本語の案内](README.ja.md) · [Smoke experiments](kasumi-vector/README.md) · [Water impact](kasumi-crown/README.md) · [Air film](kasumi-crown-air/README.md)
+[日本語の案内](README.ja.md) · [Smoke experiments](kasumi-vector/README.md) · [Water impact](kasumi-crown/README.md) · [Air film](kasumi-crown-air/README.md) · [Research papers and Lean proofs](research/README.md)
 
 Move a heater through a glass chamber and watch the hot plume roll into vortices. Then slow down a falling water drop, step through the impact and see what changes when the air under it can compress.
 
