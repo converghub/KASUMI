@@ -1,0 +1,551 @@
+theorem	module	declaration
+Section 2, body rule and transfer	GrainExchangeBalance	Kasumi.GrainExchange.linear_drift
+Section 2, body rule and transfer	GrainExchangeBalance	Kasumi.GrainExchange.linear_conserved
+Section 2, body rule and transfer	GrainExchangeBalance	Kasumi.GrainExchange.angular_drift
+Section 2, body rule and transfer	GrainExchangeBalance	Kasumi.GrainExchange.angular_error
+Section 2, body rule and transfer	GrainExchangeBalance	Kasumi.GrainExchange.angular_conserved
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pair_eval
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pair_comm
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pair_nn
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pair_zero
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pair_ext
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.weighed_eval
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.weighed_comm
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.weighed_nn
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.weighed_zero
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.weighed_strict
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.pairing_relax
+Section 2, body rule and transfer	GrainExchangeBilinear	Kasumi.GrainExchange.relax_injective
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.corner_nonneg
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.corner_sum
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.corner_first
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.corner_interp
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.trilinear_apply
+Section 2, body rule and transfer	GrainExchangeCorners	Kasumi.GrainExchange.trilinear_center
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.inertia_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.response_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.kinetic_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.rigid_cost_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.pull_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.fluid_cost_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.exchange_cost_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.work_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.spread_smul
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.loss_curve
+Section 2, body rule and transfer	GrainExchangeDilation	Kasumi.GrainExchange.null_work
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.rigid_cost_split
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.rigid_cost_nn
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.fluid_cost_nn
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.exchange_cost_nn
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.total_nonnegative
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.direct_loss
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.deposit_direct
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.spread_work
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.spread_cost
+Section 2, body rule and transfer	GrainExchangeDynamics	Kasumi.GrainExchange.ideal_direct
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.count_axes
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.axis_aggregate
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.constant_faces
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.face_positive
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.face_partition
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.face_linear
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.face_work
+Section 2, body rule and transfer	GrainExchangeFaces	Kasumi.GrainExchange.face_angular
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.integer_rows
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.integer_columns
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.integer_balance
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.fixed_error
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.quantified_lower
+Section 2, body rule and transfer	GrainExchangeFixed	Kasumi.GrainExchange.certified_rounded
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.closed_next
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.face_update_momentum
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.fluid_linear
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.fluid_angular
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.face_update_cost
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.carrier_work
+Section 2, body rule and transfer	GrainExchangeFluid	Kasumi.GrainExchange.carrier_loss
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.node_positive
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.factor_sq
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.shape_adjoint
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.shape_cov
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_mass
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_centroid
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_mean
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.arm_component
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_covariance
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_trace
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.transverse_positive
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.axial_positive
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.inertia_axial
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.inertia_transverse
+Section 2, body rule and transfer	GrainExchangeGeometry	Kasumi.GrainExchange.six_inertia
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.half_nonneg
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.half_positive
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.half_eval
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.half_unit
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.mac_average
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.mac_aligned
+Section 2, body rule and transfer	GrainExchangeMAC	Kasumi.GrainExchange.half_pair_rule
+Section 2, body rule and transfer	GrainExchangeOrbit	Kasumi.GrainExchange.compass_pair
+Section 2, body rule and transfer	GrainExchangeOrbit	Kasumi.GrainExchange.even_quadrants
+Section 2, body rule and transfer	GrainExchangeOrbit	Kasumi.GrainExchange.antipodal_point
+Section 2, body rule and transfer	GrainExchangeOrbit	Kasumi.GrainExchange.support_quadratic
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.point_positive
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.body_linear
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.body_angular
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.population_gap_nn
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.population_gap_zero
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.population_linear
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.population_angular
+Section 2, body rule and transfer	GrainExchangePopulation	Kasumi.GrainExchange.population_gain
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.cost_nonnegative
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.point_defect
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.gap_positive
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.kinetic_nonnegative
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.discrepancy_identity
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.projection_decomposition
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.rigid_sub
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.metric_distance
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.closest_identity
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.closest
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.dot_zero_iff
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.kinetic_zero
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.closest_unique
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.gap_zero
+Section 2, body rule and transfer	GrainExchangeProjection	Kasumi.GrainExchange.rigid_gain
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.axial_projection
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.inverse_projection
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.inertia_inverse
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.inverse_inertia
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.inertia_add
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.rigid_add
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.sum_spin
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.spin_energy
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.six_metric
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.six_kinetic
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.kinetic_change
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.response_solves
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.response_unique
+Section 2, body rule and transfer	GrainExchangeRigid	Kasumi.GrainExchange.response_work
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.cost_add
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.cost_array
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.penalty_nn
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.defect_expand
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.perturbed_columns
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.perturbed_rows
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.scatter_ledger
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.scatter_lower
+Section 2, body rule and transfer	GrainExchangeScatter	Kasumi.GrainExchange.scatter_angle
+Section 2, body rule and transfer	GrainExchangeTorque	Kasumi.GrainExchange.direction_bound
+Section 2, body rule and transfer	GrainExchangeTorque	Kasumi.GrainExchange.retain_scatter
+Section 2, body rule and transfer	GrainExchangeTorque	Kasumi.GrainExchange.retain_box
+Section 2, body rule and transfer	GrainExchangeTorque	Kasumi.GrainExchange.retained_angular
+Section 2, body rule and transfer	GrainExchangeTorque	Kasumi.GrainExchange.fixed_angular
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.negative_cross
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.negative_dot
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.paired_even
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.rigid_even
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_mass
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_mean
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_second
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_metric
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_energy
+Section 2, body rule and transfer	GrainExchangeUniform	Kasumi.GrainExchange.volume_response
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_right_add
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_right_sub
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_right_smul
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_axis
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.part_axis
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_la
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_ra
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_ls
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_rs
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_self
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_rev
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_axial
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_abs
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.vector_sq
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.vector_sub_sq
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_zero_vec
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.dot_sum
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.sum_dot
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.cross_sum
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.sum_cross
+Section 2, body rule and transfer	GrainExchangeVectors	Kasumi.GrainExchange.vector_ext
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.polar_polynomial
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.radial_polynomial
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.radius_sq
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.azimuth_eval
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.spherical_eval
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.uniform_eval
+Section 2, body rule and transfer	GrainExchangeVolume	Kasumi.GrainExchange.six_integral
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.distributed_columns
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.distributed_rows
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.column_add
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.row_add
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_total
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_work
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_angle
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_conserved
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_torque
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_loss
+Section 3, Theorem 1	GrainExchangeDeposit	Kasumi.GrainExchange.deposit_exact
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.scaled_cost
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.scaled_budget
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.payout_nonnegative
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.scaled_ledger
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.scaled_safe
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.allowance_nn
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.trial_budget
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.factor_allowance
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.trial_floor_nn
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.trial_ledger
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.trial_lower
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.trial_safe
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.simultaneous
+Section 3, Theorem 1	GrainExchangeDiagonal	Kasumi.GrainExchange.universal
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_variance_nn
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_variance_zero
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.held_cost_nn
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_gap_nn
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_gap_zero
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_split
+Section 3, Theorem 1	GrainExchangeFaceGap	Kasumi.GrainExchange.face_decomposition
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.factor_ge
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.factor_pos
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.split_nn
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.budget_identity
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.separate_impulses
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.exact_ledger
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.arbitrary_lower
+Section 3, Theorem 1	GrainExchangeLedger	Kasumi.GrainExchange.equal_budget
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.complete_square
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.optimum_budget
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.exact_regret
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.regret_nn
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.regret_zero
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.best_budget
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.unique_best
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.payout_scale
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.payout_zero
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.payout_best_scalar
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.payout_strict
+Section 3, Theorem 1	GrainExchangeOptimal	Kasumi.GrainExchange.interior_dissipation
+Section 3, Theorem 1	GrainExchangeSharp	Kasumi.GrainExchange.mass_strict
+Section 3, Theorem 1	GrainExchangeSharp	Kasumi.GrainExchange.packed_ratio
+Section 3, Theorem 1	GrainExchangeSharp	Kasumi.GrainExchange.attained
+Section 3, Theorem 1	GrainExchangeSharp	Kasumi.GrainExchange.sharp_interval
+Section 3, Theorem 1	GrainExchangeSharp	Kasumi.GrainExchange.dense_overshoot
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.weight_nn
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.load_nn
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.crowd_nn
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.diagonal_one
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.diagonal_positive
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.load_conserved
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.gather_constant
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.transfer_work
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.transfer_linear
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.transfer_angular
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.weighted_cost
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.weighted_spread
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.cell_identity
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.cell_decomposition
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.cell_gap_nn
+Section 3, Theorem 1	GrainExchangeStencil	Kasumi.GrainExchange.cell_gap_zero
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.variance_pairs
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.variance_nn
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.variance_zero
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.vector_variance_pairs
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.vector_variance_nn
+Section 3, Theorem 1	GrainExchangeVariance	Kasumi.GrainExchange.vector_variance_zero
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.box_dot
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.box_cost
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.box_sum
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.columns_box
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.rows_box
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.penalty_le
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.probe_radius
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.defect_interval
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.rounded_lower
+Section 3, Theorem 2	GrainExchangeEnvelope	Kasumi.GrainExchange.observed_lower
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.retained_support
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.retained_margin
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.accept_iff
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.accepted_margin
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.mask_best
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.mask_safe
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.accepted_lower
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.accepted_safe
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.accepted_strict
+Section 3, Theorem 2	GrainExchangeGate	Kasumi.GrainExchange.guarded_compare
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.marker_pays
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.marker_rule
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.column_charges
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.row_charges
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.total_charges
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.marker_ledger
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.marker_lower
+Section 3, Theorem 2	GrainExchangeMarker	Kasumi.GrainExchange.marker_certificate
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_supported
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_work
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_cost
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_charge
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_margin
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.nominal_accepted
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.decode_retain
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.decode_supported
+Section 3, Theorem 2	GrainExchangeNominal	Kasumi.GrainExchange.fixed_guard
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.packet_variance
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.edge_mass_nn
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.edge_mass_sum
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.edge_supported
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.edge_nn
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.marker_variance_nn
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.deposit_variance_nn
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.load_surplus_nn
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.marker_variance
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.deposit_variance
+Section 3, Theorem 2	GrainExchangePacket	Kasumi.GrainExchange.covered_variance
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.up_bounds
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.up_sparse
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.nearest_half
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.nearest_error
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.up_for_cover
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.ceil_load
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.charged_mono
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.charged_ge
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.up_diagonal
+Section 3, Theorem 2	GrainExchangeQuantize	Kasumi.GrainExchange.upward_floor
+Section 3, Theorem 2	GrainExchangeStorage	Kasumi.GrainExchange.total_metric
+Section 3, Theorem 2	GrainExchangeStorage	Kasumi.GrainExchange.total_variation
+Section 3, Theorem 2	GrainExchangeStorage	Kasumi.GrainExchange.vector_box_square
+Section 3, Theorem 2	GrainExchangeStorage	Kasumi.GrainExchange.storage_bound
+Section 3, Theorem 2	GrainExchangeStorage	Kasumi.GrainExchange.stored_lower
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.hot_range
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.hot_values
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.pulse_closed
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.pulse_cells
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.bead_mass
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.bead_weight
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.line_load
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.line_factor
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.line_slip
+Section 4, exact reversal	GrainExchangeBox	Kasumi.GrainExchange.line_trial
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.line_floor
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.line_ideal
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.tick_rigid_cost
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.line_share
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.line_face_cost
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.tick_fluid_cost
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.rounded_injection
+Section 4, exact reversal	GrainExchangeCounter	Kasumi.GrainExchange.line_reversal
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.bead_shape
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.bead_arm
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.bead_extent
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.disk_hot
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.disk_inside
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.disk_cube
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.disk_trilinear
+Section 4, exact reversal	GrainExchangeDisk	Kasumi.GrainExchange.disk_reversal
+Section 4, exact reversal	GrainExchangeRescue	Kasumi.GrainExchange.cold_packets
+Section 4, exact reversal	GrainExchangeRescue	Kasumi.GrainExchange.cold_work
+Section 4, exact reversal	GrainExchangeRescue	Kasumi.GrainExchange.cold_charge
+Section 4, exact reversal	GrainExchangeRescue	Kasumi.GrainExchange.cold_rejected
+Section 4, exact reversal	GrainExchangeRescue	Kasumi.GrainExchange.disk_rescued
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.strict_nearest
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_ticks
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_nearest
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_rounding
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.ticks_exact_load
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.ticks_diagonal
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_columns
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_rows
+Section 4, exact reversal	GrainExchangeTick	Kasumi.GrainExchange.line_work
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_smul
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_work
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_path
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_curve
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.surplus_nn
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_identity
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.trial_active
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_ge
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_gain
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_optimal
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_best
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_extra
+Section 5, Theorem 3 and line search	GrainExchangeAccelerate	Kasumi.GrainExchange.adaptive_interval
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_eval
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.drag_post
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.drag_law_iff
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_grade
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_symmetry
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_energy
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_window
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.zero_resistance
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_positive
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.implicit_injective
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.drag_cg_iff
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.drag_unique
+Section 5, Theorem 3 and line search	GrainExchangeDrag	Kasumi.GrainExchange.drag_finite
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.first_cg
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.drive_square
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.drive_cost
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.first_accelerated
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.first_drag
+Section 5, Theorem 3 and line search	GrainExchangeFirst	Kasumi.GrainExchange.first_optimal
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_action
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_symmetry
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_cost
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_nn
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_kinetic
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.total_zero
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_null
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.null_kicks
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.gram_zero
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.compatible_slip
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.slip_update
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.unique_state
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.energy_objective
+Section 5, Theorem 3 and line search	GrainExchangeGram	Kasumi.GrainExchange.no_slip_best
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.search_inclusion
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.grade_needed
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.restricted_minimum
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.grade_exact
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.grade_rank
+Section 5, Theorem 3 and line search	GrainExchangeKrylov	Kasumi.GrainExchange.grade_safe
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.cost_active
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_square
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_attained
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_zero
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_best
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_unique
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_interval
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.line_global_bound
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.work_cauchy
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.admissible_iff
+Section 5, Theorem 3 and line search	GrainExchangeLine	Kasumi.GrainExchange.guarded
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.resistance_pos
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.drive_unit
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_eval
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_symmetry
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_nn
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_pos
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_apply
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.form_drive
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.act_symmetric
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.act_null
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.act_solve
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.act_compatible
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.act_majorized
+Section 5, Theorem 3 and line search	GrainExchangeMobility	Kasumi.GrainExchange.diagonal_slack
+Section 5, Theorem 3 and line search	GrainExchangeMode	Kasumi.GrainExchange.constant_kick
+Section 5, Theorem 3 and line search	GrainExchangeMode	Kasumi.GrainExchange.plug_decrement
+Section 5, Theorem 3 and line search	GrainExchangeMode	Kasumi.GrainExchange.plug_gram
+Section 5, Theorem 3 and line search	GrainExchangeMode	Kasumi.GrainExchange.plug_eigen
+Section 5, Theorem 3 and line search	GrainExchangeMode	Kasumi.GrainExchange.plug_solution
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.rigid_translation
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.response_translation
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.all_free
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.plug_slip
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.plug_factor
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.plug_trial
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.together_packet
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.together_rigid
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.together_cells
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.together_spread
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.together_faces
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.plug_sharp
+Section 5, Theorem 3 and line search	GrainExchangePlug	Kasumi.GrainExchange.plug_drop
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.functional_value
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.drag_domain
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.prefix_growth
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.prefix_safe
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.sticking_monotone
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.prefix_line
+Section 5, Theorem 3 and line search	GrainExchangePrefix	Kasumi.GrainExchange.prefix_decrease
+Section 5, Theorem 3 and line search	GrainExchangeProgress	Kasumi.GrainExchange.value_variation
+Section 5, Theorem 3 and line search	GrainExchangeProgress	Kasumi.GrainExchange.progress_amount
+Section 5, Theorem 3 and line search	GrainExchangeProgress	Kasumi.GrainExchange.progress_iff
+Section 5, Theorem 3 and line search	GrainExchangeProgress	Kasumi.GrainExchange.restricted_value
+Section 5, Theorem 3 and line search	GrainExchangeProgress	Kasumi.GrainExchange.restricted_progress
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.compact_null
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.impulse_dimension
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.face_dimension
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.body_dimension
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.same_rank
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.rank_bound
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.finite_steps
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.finite_solution
+Section 5, Theorem 3 and line search	GrainExchangeRank	Kasumi.GrainExchange.overlap_kernel
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.response_add
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.body_kick
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.cell_kick
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.face_kick
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.post_body
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.post_faces
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.final_slip
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.metric_comm
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.body_kick_work
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.face_kick_work
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.removed_work
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.removed_symmetric
+Section 5, Theorem 3 and line search	GrainExchangeResponse	Kasumi.GrainExchange.removed_energy
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restore_zero
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restore_next
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restore_step
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restore_run
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restore_solution
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restricted_setup
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restricted_exact
+Section 5, Theorem 3 and line search	GrainExchangeRestrict	Kasumi.GrainExchange.restricted_denominators
+Section 5, Theorem 3 and line search	GrainExchangeShift	Kasumi.GrainExchange.shifted_apply
+Section 5, Theorem 3 and line search	GrainExchangeShift	Kasumi.GrainExchange.shift_inclusion
+Section 5, Theorem 3 and line search	GrainExchangeShift	Kasumi.GrainExchange.shift_spaces
+Section 5, Theorem 3 and line search	GrainExchangeShift	Kasumi.GrainExchange.shift_grade
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.seed_current
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.stuck_iff
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.null_orthogonal
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.cyclic_positive
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.slip_cg_iff
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.slip_full_iff
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.slip_no_breakdown
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.index_rank
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.solved
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.projected_loss
+Section 5, Theorem 3 and line search	GrainExchangeSolve	Kasumi.GrainExchange.projected_optimal
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.scale_energy
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.scale_metric
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.quadratic_pos
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.weighted_triangle
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.kinetic_difference
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.observed_triangle
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.observed_bound
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.observed_energy
+Sections 5–6, sharp residual estimate	GrainExchangeDistance	Kasumi.GrainExchange.observed_loss_bound
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.state_error
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.consistency
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.expanded_sq
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.residual_exact
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.residual_square
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.objective_exact
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.state_bound
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.packet_bound
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.objective_bound
+Sections 5–6, sharp residual estimate	GrainExchangePosterior	Kasumi.GrainExchange.posterior
+Sections 5–6, sharp residual estimate	GrainExchangeSharpError	Kasumi.GrainExchange.mode_window
+Sections 5–6, sharp residual estimate	GrainExchangeSharpError	Kasumi.GrainExchange.state_distinct
+Sections 5–6, sharp residual estimate	GrainExchangeSharpError	Kasumi.GrainExchange.mode_majorant
+Sections 5–6, sharp residual estimate	GrainExchangeSharpError	Kasumi.GrainExchange.mode_nonzero
+Sections 5–6, sharp residual estimate	GrainExchangeSharpError	Kasumi.GrainExchange.sharp_window
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.cap_positive
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.norm_scale
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.firm
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.sweep_nonexpansive
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.sweep_contraction
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.residual_refined
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.window_bound
+Sections 5–6, sharp residual estimate	GrainExchangeWindow	Kasumi.GrainExchange.sweep_fixed
+Section 3, Theorem 1	GrainExchangeMain	Kasumi.GrainExchange.proposal_result
+Section 3, Theorem 2	GrainExchangeMain	Kasumi.GrainExchange.guarded_result
+Section 5, Theorem 3	GrainExchangeMain	Kasumi.GrainExchange.solver_result
+Sections 5–6, finite resistance	GrainExchangeMain	Kasumi.GrainExchange.implicit_result

@@ -23,6 +23,7 @@
 | 15 | 規則配置した27,648個の固定物体を、各点につき一つの候補だけで判定できるか | [英語論文](output/pdf/folded-wall.pdf) · [編集用原稿](papers/folded-wall.typ) · [日本語要旨と実行例](records/folded-wall/README.md) · [Lean の対応表](records/folded-wall/claims.tsv) |
 | 16 | 固定壁のある格子で、保存後の速度と運動エネルギーの誤差を一緒に囲めるか | [英語論文](output/pdf/wall-ledger.pdf) · [編集用原稿](papers/wall-ledger.typ) · [日本語要旨と実行例](records/wall-ledger/README.md) · [Lean の対応表](records/wall-ledger/claims.tsv) · [検査器](examples/wall-ledger) |
 | 17 | 気液の体積率の切り詰めで最大いくら水が失われるか。100万体と209万体で何を検査したか | [英語論文](output/pdf/many-body.pdf) · [編集用原稿](papers/many-body.typ) · [日本語要旨と実行例](records/many-body/README.md) · [Lean の対応表](records/many-body/claims.tsv) |
+| 18 | 丸め後の力積をどの支持点で受け入れるか。共役勾配法の終了回数と速度誤差の上限はどう決まるか | [英語論文](output/pdf/marker-rule.pdf) · [編集用原稿](papers/marker-rule.typ) · [日本語要旨と実行例](records/marker-rule/README.md) · [Lean の対応表](records/marker-rule/claims.tsv) · [三次元有理数例](examples/marker-rule) |
 
 ## 証明を調べる
 
