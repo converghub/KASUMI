@@ -1,6 +1,6 @@
 # KASUMI Transport
 
-自由表面を動かしながら、回転楕円体の並進・回転、物体間と壁の接触、気液との力積交換を計算する Apple Silicon 用の実験コード。形状を編集する [Objects](../kasumi-vector/OBJECTS.md) と独立に実行できる。[接触法の研究ノート](CONTACT.md) は単体の収支導出、4体の反例、補正案、100万体と200万体の比較と検証方法を含む。比較の生ログは [evidence/contact](evidence/contact) にある。
+自由表面を動かしながら、回転楕円体の並進・回転、物体間と壁の接触、気液との力積交換を計算する Apple Silicon 用の実験コード。形状を編集する [Objects](../kasumi-vector/OBJECTS.md) と独立に実行できる。[接触法の研究ノート](CONTACT.md) は単体の収支導出、4体の反例、補正案、100万体と200万体の比較と検証方法を含む。比較の生ログは [evidence/contact](evidence/contact) にある。[同時接触の局所補正](CLUSTER.md) は標準処理から分けた比較実験で、Lean の証明、GPU の丸めによる反例、再現手順を掲載した。
 
 ## 実行
 
