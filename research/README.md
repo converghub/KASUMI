@@ -13,6 +13,7 @@
 | 05 | 圧力計の読値が許す両端を使って、べき和の最悪誤差をどこまで下げられるか | [英語論文](output/pdf/endpoint-response.pdf) · [編集用原稿](papers/endpoint-response.typ) · [日本語要旨と実行例](records/endpoint-response/README.md) · [Lean の対応表](records/endpoint-response/claims.tsv) |
 | 06 | 同じ観測・同じ正次数で、空間離散後のエネルギー増分の計算区間をどれだけ狭められるか | [英語論文](output/pdf/hybrid.pdf) · [編集用原稿](papers/hybrid.typ) · [日本語要旨と実行例](records/hybrid/README.md) · [Lean の対応表](records/hybrid/claims.tsv) |
 | 07 | 三次のべき和を復元するとき、どの読取誤差幅でも最適な低次補正を選べるか | [英語論文](output/pdf/cubic-window.pdf) · [編集用原稿](papers/cubic-window.typ) · [日本語要旨と実行例](records/cubic-window/README.md) · [Lean の対応表](records/cubic-window/claims.tsv) |
+| 08 | 圧力計と区画の対応を失ったとき、整合する圧力列すべてを元の順位条件いくつで保存できるか | [英語論文](output/pdf/raw-rank.pdf) · [編集用原稿](papers/raw-rank.typ) · [日本語要旨と実行例](records/raw-rank/README.md) · [Lean の対応表](records/raw-rank/claims.tsv) |
 | 09 | 三つの圧力の和と二乗和が正確なら、中央値一つだけで三次モーメントの最小最大誤差に届くか | [英語論文](output/pdf/median.pdf) · [編集用原稿](papers/median.typ) · [日本語要旨と実行例](records/median/README.md) · [Lean の対応表](records/median/claims.tsv) |
 
 ## 証明を調べる
