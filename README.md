@@ -12,7 +12,7 @@ KASUMI is a collection of interactive fluid simulations and rendering experiment
 
 ## Measure forces, heat and pressure
 
-Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the Metal toolchain and uv. [KASUMI CAE](kasumi-cae/README.md) imports a section or a single solid, runs a mesh study, and saves fields, checks and replayable projection data. Its five workspaces cover steady loads, duct losses, heat transport, free surfaces and shocks with different models. [WP 19](research/output/pdf/force-write.pdf) shows why a smaller flux error can still spoil the last bit of a frozen force contribution. These checks have specific discrete targets and leave model and mesh errors open.
+Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the Metal toolchain and uv. [KASUMI CAE](kasumi-cae/README.md) imports a section or a single solid, runs a mesh study, and saves fields, checks and replayable projection data. Its five workspaces cover steady loads, duct losses, heat transport, free surfaces and shocks with different models. [WP 19](research/output/pdf/force-write.pdf) shows why a smaller flux error can still spoil the last bit of a frozen force contribution. [WP 20](research/output/pdf/simplex.pdf) bounds inward flow through curved outlets after an exact discrete pressure correction. Model and mesh errors remain open.
 
 ## Place a solid in the flow
 

@@ -57,6 +57,7 @@ P=build/runtime/bin/python
 "$P" cae.py models > build/models.json
 "$P" cae.py run aero --preset 0 --out build/cylinder
 "$P" cae.py verify build/cylinder
+"$P" -m solvers.outlet_projection build/cylinder
 "$P" cae.py run --case build/cylinder --set levels=2 --out build/fine
 "$P" cae.py run aero --preset 4 --geometry examples/lens.csv --out build/lens
 "$P" cae.py run aero --preset 5 --geometry examples/bevel.obj \
@@ -64,6 +65,8 @@ P=build/runtime/bin/python
 ```
 
 `run` は全検査を通ると 0、結果を保存して未達があると 1、入力不備や計算失敗では 2 を返す。`verify` は `receipt.json` に記録したハッシュ、検査の集計、場の軸を確認する。定常流では二種類の射影を整数で再検査し、反力への寄与、伝熱では要素内の温度範囲も照合する。`same_sources` は手元のソースとの一致を別に示す。記録一式の真正性や PDE の再計算を保証する仕組みではない。
+
+保存した定常流から `python -m solvers.outlet_projection` を実行すると、出口の逆流量が圧力補正を解き切ることでどれだけ変わり得るかを検査できる。`installed` が適用した場、`projected` が同じ節点と重みを使う厳密な離散射影の区間。両者とも入口断面積で規格化する前の無次元流量である。[第20稿](../research/records/simplex/README.md)に条件、式、照合結果を収録した。
 
 - `make check` で保存データ、Lean 入力の再生成、独立検算、回帰試験を実行する。
 - `make -k studies` で工学的な目標を調べる。未達の例を含むため、今回の一括実行は非ゼロ終了する。

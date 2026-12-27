@@ -25,6 +25,7 @@
 | 17 | 気液の体積率の切り詰めで最大いくら水が失われるか。100万体と209万体で何を検査したか | [英語論文](output/pdf/many-body.pdf) · [編集用原稿](papers/many-body.typ) · [日本語要旨と実行例](records/many-body/README.md) · [Lean の対応表](records/many-body/claims.tsv) |
 | 18 | 丸め後の力積をどの支持点で受け入れるか。共役勾配法の終了回数と速度誤差の上限はどう決まるか | [英語論文](output/pdf/marker-rule.pdf) · [編集用原稿](papers/marker-rule.typ) · [日本語要旨と実行例](records/marker-rule/README.md) · [Lean の対応表](records/marker-rule/claims.tsv) · [三次元有理数例](examples/marker-rule) |
 | 19 | 流量誤差も残差の偏りも改善したのに、なぜ抗力の一項の最終丸めを失うか | [英語論文](output/pdf/force-write.pdf) · [編集用原稿](papers/force-write.typ) · [日本語要旨と実行例](records/force-write/README.md) · [Lean の対応表](records/force-write/claims.tsv) · [先行研究](records/force-write/prior-art.md) |
+| 20 | 曲面格子の輸送速度を補正すると、反力と出口逆流量はどこまで変わるか | [英語論文](output/pdf/simplex.pdf) · [編集用原稿](papers/simplex.typ) · [日本語要旨と実行例](records/simplex/README.md) · [Lean の対応表](records/simplex/claims.tsv) · [逆流量の検算](../kasumi-cae/solvers/outlet_projection.py) |
 
 ## 証明を調べる
 

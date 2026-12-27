@@ -103,8 +103,20 @@ def main():
             raise RuntimeError('Snapshot differs from source')
         env.update(root=str(src), out=str(out), LEAN_NUM_THREADS='2')
         script = HERE/'recheck.py' if opt.reuse else src/'proofs.py'
+        stack = ''
+        if opt.target == 'all':
+            # The aggregate Audit.lean evaluates an array of over 10,000
+            # names in Lean's interpreter. Use a larger worker stack in this
+            # temporary build, preserving Lake's toolchain and every argument
+            # (including --trust=0) from the per-paper verification drivers.
+            launcher = Path(tmp)/'bin'/'lean'
+            launcher.parent.mkdir()
+            launcher.write_text('#!/bin/sh\nexec "$KASUMI_LEAN" -s65536 "$@"\n')
+            launcher.chmod(0o700)
+            stack = ('KASUMI_LEAN=$(type -P lean)\n'
+                     'export KASUMI_LEAN PATH="$root/../bin:$PATH"\n')
         lake('bash', '-eu', '-c',
-             'export LEAN_PATH="$out:$1:$LEAN_PATH"\nexec "$2" -B "$3" "$4"',
+             stack + 'export LEAN_PATH="$out:$1:$LEAN_PATH"\nexec "$2" -B "$3" "$4"',
              'proof', str(lib), python, str(script), str(logs))
         if digest(local) != fingerprint:
             raise RuntimeError('Proof sources changed during replay')
