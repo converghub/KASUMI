@@ -1,0 +1,3 @@
+Apple M4 Max, 14155776 cells, 1000000 grains, 4 cycles, dt 0.00300000003, tank buffers 1772.1 MiB
+3210771156 contacts sampled over all rigid substeps
+332.883s elapsed, GPU step median 62.6453 ms p95 125.0405 ms (3990 samples)
