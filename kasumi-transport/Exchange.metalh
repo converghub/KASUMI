@@ -38,9 +38,18 @@ inline float4 interp(device const float4* grid,Stencil q,uint3 d){
     }
     return v;
 }
+inline float fraction(device const float4* grid,Stencil q,uint3 d){
+    // Interpolate differences so a constant fraction is exact.
+    float v=grid[q.base].w,a=v;
+    for(uint j=1;j<8;++j){
+        uint3 b=bit(j);
+        a+=weight(b,q)*(grid[q.base+wt::at(b,d)].w-v);
+    }
+    return saturate(a);
+}
 inline void add(device atomic_int* a,int v,device atomic_uint* flags){
     int was=atomic_fetch_add_explicit(a,v,memory_order_relaxed);
-    if(was>limit||was< -limit)wt::fault(flags,8u);
+    if(v>0?was>limit-v:was< -limit-v)wt::fault(flags,8u);
 }
 }
 
@@ -89,12 +98,13 @@ kernel void grainExchange(constant WaterParams& c [[buffer(0)]],
     Grain g=old[id];
     float M=ct::mass(g),scaled=M/gx::cellMass(c);
     if(!all(isfinite(g.x))||!all(isfinite(g.n))||!(scaled>0.f&&scaled<768.f)){wt::fault(flags,16u);return;}
-    float rho=c.fluid.w*wt::density(gx::interp(a,gx::node(g.x.xyz,c),c.dim.xyz).w,c);
+    float rho=c.fluid.w*wt::density(gx::fraction(a,gx::node(g.x.xyz,c),c.dim.xyz),c);
     float3 u=g.u.xyz;
     u.y-=c.fluid.y*c.extent.w*(1.f-rho/g.u.w);
     float3 omega=ct::inertiaInverse(g,g.ell.xyz);
     float3 linear=0,angular=0;
-    float floorLoss=0.f,dragWork=0.f;
+    float floorLoss=0.f,roundedBound=0.f;
+    uint rejected=0;
     for(uint k=0;k<6;++k){
         float3 r=gx::support(g,k);
         auto q=gx::node(g.x.xyz+r,c);
@@ -105,11 +115,32 @@ kernel void grainExchange(constant WaterParams& c [[buffer(0)]],
         float3 impulse=scaled*(lambda/6.f)*slip;
         if(!(D>=1.f&&all(abs(impulse)<128.f))){wt::fault(flags,32u);continue;}
         floorLoss+=M/12.f*lambda*(2.f-c.run.x)*dot(slip,slip);
-        int3 sum=0;
+        // For a rounded deposit J_i, bound the kinetic quadratic by
+        // 1/2 sum_i (1+load_i/rho_i) |J_i|^2 / (w_i m_q). Test its
+        // actual work against each receiving cell, before any scatter.
+        // This FP32 guard has a safety margin, not directed rounding.
+        int3 parts[8],sum=0;
+        float bound=0.f,scale=0.f;
+        float3 rigid=u+cross(omega,r);
         for(uint j=0;j<8;++j){
             uint3 b=gx::bit(j);
-            int3 part=int3(rint(impulse*(gx::unit*gx::weight(b,q))));
-            uint offset=4*(q.base+wt::at(b,c.dim.xyz));
+            float weight=gx::weight(b,q);
+            int3 part=int3(rint(impulse*(gx::unit*weight)));
+            parts[j]=part;
+            if(all(part==0))continue;
+            float4 node=sample[q.base+wt::at(b,c.dim.xyz)];
+            float3 v=float3(part)/gx::unit;
+            float work=dot(v,node.xyz-rigid);
+            float cap=(3.f*(1.f+node.w)*dot(v,v))/(scaled*weight);
+            bound+=work-cap;
+            scale+=dot(abs(v),abs(node.xyz)+abs(rigid))+cap;
+        }
+        if(!isfinite(bound)||!isfinite(scale)){wt::fault(flags,32u);continue;}
+        if(c.methods.x && bound<1.e-5f*scale){++rejected;continue;}
+        roundedBound+=gx::cellMass(c)*bound;
+        for(uint j=0;j<8;++j){
+            int3 part=parts[j];
+            uint offset=4*(q.base+wt::at(gx::bit(j),c.dim.xyz));
             if(part.x)gx::add(acc+offset,part.x,flags);
             if(part.y)gx::add(acc+offset+1,part.y,flags);
             if(part.z)gx::add(acc+offset+2,part.z,flags);
@@ -118,23 +149,24 @@ kernel void grainExchange(constant WaterParams& c [[buffer(0)]],
         float3 delta=float3(sum)/(gx::unit*scaled);
         linear+=delta;
         angular+=cross(r,delta);
-        dragWork+=M*dot(delta,slip);
     }
     float gain=M*(dot(linear,u+.5f*linear)+dot(angular,omega+.5f*ct::inertiaInverse(g,angular)));
     g.u.xyz=u+linear;
     g.ell.xyz+=angular;
     out[id]=g;
-    budget[id]=float4(floorLoss,dragWork,gain,M*length(linear));
+    budget[id]=float4(floorLoss,roundedBound,gain,M*length(linear));
+    if(rejected)atomic_fetch_add_explicit(flags+5,rejected,memory_order_relaxed);
 }
 
 // Split the opposite impulse equally over each pair of faces. Exterior
 // normal faces are fixed: a wall support carries that part of the impulse.
-// Gravity is written relative to the hydrostatic column of pure gas.
+// Subtract the common hydrostatic force before applying the projection.
 kernel void waterForce(constant WaterParams& c [[buffer(0)]],
                        device const float4* src [[buffer(1)]],
                        device const int4* acc [[buffer(2)]],
                        device float4* dst [[buffer(3)]],
                        device float4* weight [[buffer(4)]],
+                       device const float2* head [[buffer(5)]],
                        uint3 p [[thread_position_in_grid]]){
     uint3 d=c.dim.xyz,s=wt::stride(d);
     uint i=wt::at(p,d);
@@ -146,7 +178,11 @@ kernel void waterForce(constant WaterParams& c [[buffer(0)]],
         w[k]=2.f/(rho+wt::density(src[j].w,c));
         if(c.dim.w)v[k]-=.5f*w[k]*(float(acc[i][k])+float(acc[j][k]))/gx::unit;
     }
-    if(p.y+1<d.y)v.y-=c.fluid.y*c.extent.w*(1.f-c.fluid.z*w.y);
+    if(p.y+1<d.y){
+        float lower=v.w-head[p.y].x;
+        float upper=src[i+s.y].w-head[p.y+1].x;
+        v.y-=c.fluid.y*c.extent.w*(1.f-c.fluid.z)*(.5f*(lower+upper))*w.y;
+    }
     weight[i]=float4(w,0.f);
     dst[i]=v;
 }

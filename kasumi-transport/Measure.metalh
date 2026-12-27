@@ -14,7 +14,10 @@ kernel void measureContact(device const float4* values [[buffer(0)]],
     if(lane==0){
         if(bad)wt::fault(status,64u);
         if(overlap>0.f)atomic_fetch_max_explicit(status+1,as_type<uint>(overlap),memory_order_relaxed);
-        if(contacts)atomic_fetch_add_explicit(status+2,contacts,memory_order_relaxed);
+        if(contacts){
+            uint start=atomic_fetch_add_explicit(status+2,contacts,memory_order_relaxed);
+            if(start+contacts<start)wt::fault(status,256u);
+        }
         if(walls)atomic_fetch_add_explicit(status+3,walls,memory_order_relaxed);
     }
 }
@@ -27,9 +30,11 @@ kernel void measureRate(constant WaterParams& c [[buffer(0)]],
     uint i=wt::at(p,c.dim.xyz);
     float outgoing=wt::sum(wt::outgoing(a,i,p,wt::stride(c.dim.xyz)));
     float maximum=simd_max(outgoing/c.fluid.x);
+    float div=simd_max(abs(wt::sum(a[i].xyz-wt::incoming(a,i,p,wt::stride(c.dim.xyz)))));
     bool bad=simd_any(!all(isfinite(a[i])));
     if(lane==0){
         if(bad)wt::fault(status,128u);
+        if(div>0.f)atomic_fetch_max_explicit(status+8,as_type<uint>(div),memory_order_relaxed);
         atomic_fetch_max_explicit(status+4,as_type<uint>(maximum),memory_order_relaxed);
     }
 }

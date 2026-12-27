@@ -19,7 +19,8 @@ struct Settings {
     float4 material={.043f,.036f,1000,0};
     float4 water={2.5f,2.5f,0,0};
     float gravity=9.81f,air=.0012f,theta=1.f,viscosity=1.e-6f,width=5.f;
-    int cycles=4,contactsPerStep=1;
+    int cycles=4,contactsPerStep=1,initialCycles=12;
+    bool balance=true,guard=true;
     float lift=1.95f;
     int bottom=96;
     unsigned count()const{return layers.x*layers.y*layers.z;}
@@ -28,14 +29,14 @@ struct Settings {
             throw std::invalid_argument("Unsupported resolution");
         if(layers.x>1024||layers.y>256||layers.z>1024||count()>8388608)
             throw std::invalid_argument("Invalid body count");
-        if(contactsPerStep<1 || contactsPerStep>64 || cycles<1 || cycles>64 || bottom<2 || bottom>2048 || !(theta>=0 && theta<=2 && lift>=0.f && lift<=2.f))
+        if(initialCycles<1||initialCycles>64||contactsPerStep<1 || contactsPerStep>64 || cycles<1 || cycles>64 || bottom<2 || bottom>2048 || !(theta>=0 && theta<=2 && lift>=0.f && lift<=2.f))
             throw std::invalid_argument("Invalid iteration controls");
         if(!(box.x>0&&box.z==box.x&&box.x==4.f*box.y&&box.w>0.f&&std::isfinite(box.w)&&
              air>0 && air<=1.f && gravity>=0 && gravity<=100 && width>=0 && width<=box.x &&
              water.x>=0 && water.y>=0 && water.x+water.y<=box.y && water.z>=0 && water.w>=0 &&
-             water.z+width<=box.x && water.w+width<=box.z && viscosity>=0))
+             water.z+width<=box.x && water.w+width<=box.z && viscosity>=0 && std::isfinite(viscosity) && std::isfinite(box.x)))
             throw std::invalid_argument("Invalid tank parameters");
-        if(count() && !(material.x>0 && material.y>=.6f*material.x && material.y<=1.5f*material.x &&
+        if(count() && !(law.x>=.01f && std::isfinite(law.x) && material.x>0 && material.y>=.6f*material.x && material.y<=1.5f*material.x &&
             material.z>0 && material.z<=50000 && std::max(material.x,material.y)*2<=law.x))
             throw std::invalid_argument("Invalid particle shape");
     }
@@ -53,7 +54,9 @@ class Tank {
     };
     std::vector<Level> grid;
     id<MTLDevice> device;
-    PSO flux,advect,load,gather,exchange,force,rhs,coarsen,relax,restrictPS,prolong,bottom,project,measure,rate;
+    PSO flux,advect,minimum,shift,load,gather,exchange,force,rhs,coarsen,relax,restrictPS,prolong,bottom,project,measure,rate;
+    bool beginning=true;
+    Buffer layers,profile,oldProfile;
     Buffer liquid,freeFlow,provisional,sample,acc,grains,driven,budget,flags,temporary;
     std::unique_ptr<Contact> contacts;
     Settings opts;
@@ -119,6 +122,7 @@ public:
             return pipe;
         };
         flux=make(@"waterFlux");advect=make(@"waterAdvect");
+        minimum=make(@"layerMinimum");shift=make(@"layerShift");
         rate=make(@"measureRate");
         measure=make(@"measureContact");
         load=make(@"grainLoad");gather=make(@"gatherFluid");exchange=make(@"grainExchange");
@@ -128,9 +132,13 @@ public:
         c.dim={s.side,s.side/4,s.side,s.count()};
         c.extent=s.box;
         c.fluid={s.box.x/s.side,s.gravity,s.air,1000};
-        c.run={s.theta,1,s.viscosity,s.width};
+        c.run={s.theta,s.balance?1.f:0.f,s.viscosity,s.width};
         c.depth=s.water;
+        c.methods={uint32_t(s.guard),0,0,0};
         size_t size=cells(c.dim)*sizeof(float4),n=s.count();
+        layers=allocate(c.dim.y*sizeof(float),@"Layer minimum");
+        profile=allocate(c.dim.y*sizeof(simd_float2),@"Hydrostatic profile",true);
+        oldProfile=allocate(c.dim.y*sizeof(simd_float2),@"Last profile",true);
         liquid=allocate(size,@"Projected flow and liquid fraction",true);
         freeFlow=allocate(size,@"Advected MAC flow",true);
         provisional=allocate(size,@"Phase flux then provisional velocity",true);
@@ -183,6 +191,10 @@ public:
             g.n={0,1,0,shape.y};
             g.ell={0,0,0,0};
         }
+        beginning=true;
+        c.extent.w=opts.box.w;
+        auto rows=static_cast<simd_float2*>(profile.contents);
+        for(unsigned y=0;y<c.dim.y;++y)rows[y]={-1.f,0};
         std::memset(flags.contents,0,flags.length);
         std::memset(grid[0].pressure.contents,0,grid[0].pressure.length);
     }
@@ -196,6 +208,7 @@ public:
         {
             auto b=[cb blitCommandEncoder];
             [b fillBuffer:flags range:NSMakeRange(4,flags.length-4) value:0];
+            [b fillBuffer:layers range:NSMakeRange(0,layers.length) value:255];
             if(d.w)[b fillBuffer:acc range:NSMakeRange(0,acc.length) value:0];
             [b endEncoding];
         }
@@ -207,12 +220,15 @@ public:
         };
         run(flux,{liquid,provisional,flags});
         run(advect,{liquid,provisional,freeFlow,flags});
+        pass(e,minimum,{freeFlow,layers},MTLSizeMake(std::min(4096u,d.x*d.z),d.y,1),MTLSizeMake(128,1,1));
+        std::swap(oldProfile,profile);
+        pass(e,shift,{layers,oldProfile,profile},MTLSizeMake(d.y,1,1),MTLSizeMake(128,1,1));
         if(d.w){
             run(load,{grains,acc,flags},true);
             run(gather,{freeFlow,acc,sample});
             run(exchange,{grains,driven,freeFlow,sample,acc,budget,flags},true);
         }
-        run(force,{freeFlow,acc,provisional,l.w});
+        run(force,{freeFlow,acc,provisional,l.w,profile});
         [e endEncoding];
         if(contacts){
             Buffer in=driven;
@@ -229,10 +245,12 @@ public:
             }
         }
         e=[cb computeCommandEncoder];e.label=@"Density-weighted MAC projection";
-        volume(e,rhs,{provisional,l.pressure,l.other},control(d,ratio));
+        volume(e,rhs,{provisional,l.pressure,l.other,profile},control(d,ratio));
         std::swap(l.pressure,l.other);
         for(size_t i=1;i<grid.size();++i)volume(e,coarsen,{grid[i-1].w,grid[i].w},grid[i].config);
-        for(int k=0;k<opts.cycles;++k)cycle(e);
+        int cycles=beginning?std::max(opts.cycles,opts.initialCycles):opts.cycles;
+        for(int k=0;k<cycles;++k)cycle(e);
+        beginning=false;
         volume(e,project,{l.pressure,l.w,provisional,liquid},d);
         [e setBytes:&c length:sizeof(c) atIndex:0];
         run(rate,{liquid,flags});
@@ -245,6 +263,7 @@ public:
     Buffer star()const{return provisional;}
     Buffer masks()const{return grid[0].w;}
     Buffer potentials()const{return grid[0].pressure;}
+    Buffer reference()const{return profile;}
     Buffer impulses()const{return acc;}
     Buffer support()const{return sample;}
     Buffer bodies()const{return grains;}

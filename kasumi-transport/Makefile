@@ -10,5 +10,5 @@ build/transport.air: transport.metal Transport.h Contact.metalh Water.metalh Exc
 	$(METAL) -c $< -o $@
 build/transport.metallib: build/transport.air
 	xcrun -sdk macosx metallib $< -o $@
-build/transport: Run.mm Transport.h Contact.hpp Transport.hpp | build
+build/transport: Run.mm Advance.hpp Reading.hpp Transport.h Contact.hpp Transport.hpp | build
 	$(CXX) $(FLAGS) Run.mm $(LINK) -o $@

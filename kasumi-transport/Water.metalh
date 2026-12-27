@@ -65,7 +65,8 @@ kernel void waterAdvect(constant WaterParams& c [[buffer(0)]],
                         device const float4* vol [[buffer(2)]],
                         device float4* next [[buffer(3)]],
                         device atomic_uint* flags [[buffer(4)]],
-                        uint3 pos [[thread_position_in_grid]]){
+                        uint3 pos [[thread_position_in_grid]],
+                        uint lane [[thread_index_in_simdgroup]]){
     uint3 d=c.dim.xyz,s=wt::stride(d);
     uint i=wt::at(pos,d);
     float lambda=c.extent.w/c.fluid.x;
@@ -94,5 +95,52 @@ kernel void waterAdvect(constant WaterParams& c [[buffer(0)]],
         if(!(mass>0.f))wt::fault(flags,4u);
         u[face]=center+lambda*(impulse/max(mass,1.e-12f)+c.run.z/c.fluid.x*diffusion);
     }
+    float spill=simd_max(max(alpha-1.f,0.f));
+    float low=simd_max(max(-alpha,0.f));
+    if(lane==0){
+        if(spill>0)atomic_fetch_max_explicit(flags+6,as_type<uint>(spill),memory_order_relaxed);
+        if(low>0)atomic_fetch_max_explicit(flags+7,as_type<uint>(low),memory_order_relaxed);
+    }
     next[i]=float4(u,saturate(alpha));
+}
+
+// A horizontal reference profile is a discrete gradient on this MAC
+// graph. Removing it before projection does not change an exact solve.
+// The layer minimum cannot exceed either local fraction at the same
+// elevation. Unlike a prescribed flat column it adds no large force in
+// a gas pocket when the free surface falls.
+kernel void layerMinimum(constant WaterParams& c [[buffer(0)]],
+                         device const float4* flow [[buffer(1)]],
+                         device atomic_uint* rows [[buffer(2)]],
+                         uint2 p [[thread_position_in_grid]],
+                         uint2 stride [[threads_per_grid]],
+                         uint lane [[thread_index_in_simdgroup]]){
+    uint3 d=c.dim.xyz;
+    float value=1.f;
+    for(uint j=p.x;j<d.x*d.z;j+=stride.x){
+        uint i=(j%d.x)+d.x*(p.y+d.y*(j/d.x));
+        value=min(value,flow[i].w);
+    }
+    float v=simd_min(value);
+    if(lane==0)atomic_fetch_min_explicit(rows+p.y,as_type<uint>(abs(v)),memory_order_relaxed);
+}
+
+kernel void layerShift(constant WaterParams& c [[buffer(0)]],
+                       device const float* rows [[buffer(1)]],
+                       device const float2* previous [[buffer(2)]],
+                       device float2* next [[buffer(3)]],
+                       uint y [[thread_position_in_grid]]){
+    // Scaled dynamic pressure changes by (old head - new head) dt.
+    // At initialization both reference columns are the new one.
+    float offset=0.f;
+    if(previous[y].x>=0.f && c.run.y>0.f){
+        float cell=previous[y].x-rows[y];
+        for(uint j=y+1;j<c.dim.y;++j){
+            float other=previous[j].x-rows[j];
+            offset+=.5f*(cell+other);
+            cell=other;
+        }
+    }
+    float p=offset*(c.fluid.y*c.extent.w*(1.f-c.fluid.z));
+    next[y]=float2(c.run.y>0.f?rows[y]:0.f,p);
 }

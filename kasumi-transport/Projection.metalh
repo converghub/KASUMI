@@ -19,13 +19,14 @@ kernel void makeRhs(constant uint4& config [[buffer(0)]],
                     device const float4* provisional [[buffer(1)]],
                     device const float2* old [[buffer(2)]],
                     device float2* rhs [[buffer(3)]],
+                    device const float2* head [[buffer(4)]],
                     uint3 p [[thread_position_in_grid]]){
     uint3 d=config.xyz;
     uint i=wt::at(p,d);
     float b=wt::sum(wt::incoming(provisional,i,p,wt::stride(d))-provisional[i].xyz);
     // Subtract one top pressure so the light phase uses the fine end of FP32.
     float base=old[d.x*(d.y*d.z-1)].x;
-    rhs[i]=float2((old[i].x-base)*as_type<float>(config.w),b);
+    rhs[i]=float2((old[i].x-base)*as_type<float>(config.w)+head[p.y].y,b);
 }
 
 kernel void mgFaces(constant uint4& config [[buffer(0)]],

@@ -35,9 +35,10 @@ struct WaterParams {
     uint4 dim;      // numbers of cells along x,y,z and number of grains
     float4 extent;  // box dimensions (m), dt (s)
     float4 fluid;   // cell width (m), g, air/water density ratio, water density
-    float4 run;     // relaxation theta, contact flag, kinematic viscosity, column side
+    float4 run;     // relaxation theta, layer balance flag, kinematic viscosity, column side
     float4 depth;   // base depth, added column height, x and z offsets
+    uint4 methods;  // marker work guard, reserved
 };
 #ifndef __METAL_VERSION__
-static_assert(sizeof(WaterParams)==80);
+static_assert(sizeof(WaterParams)==96);
 #endif
