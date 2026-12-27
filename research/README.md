@@ -18,6 +18,7 @@
 | 10 | 三つの圧力読値または中央値だけから、六成分の保証に必要な計器精度を測定前に決められるか | [英語論文](output/pdf/median-heat.pdf) · [編集用原稿](papers/median-heat.typ) · [日本語要旨と実行例](records/median-heat/README.md) · [Lean の対応表](records/median-heat/claims.tsv) |
 | 11 | 連続の式を満たす面流束から、保存された圧力仕事の誤差の向きまで判定できるか | [英語論文](output/pdf/pressure-correction.pdf) · [編集用原稿](papers/pressure-correction.typ) · [日本語要旨と実行例](records/pressure-correction/README.md) · [Lean の対応表](records/pressure-correction/claims.tsv) · [速度予測との連成](records/face-fusion/README.md) · [三次元格子の検算](examples/pressure-correction/README.md) |
 | 13 | 最初の N−1 個のべき和が正確なとき、どの順位の圧力を残せばあらゆる対称な判断ができるか | [英語論文](output/pdf/interior-rank.pdf) · [編集用原稿](papers/interior-rank.typ) · [日本語要旨と実行例](records/interior-rank/README.md) · [Lean の対応表](records/interior-rank/claims.tsv) |
+| 14 | 正定値でも圧力補正が止まる条件と、共通のクリロフ解法 | [英語論文](output/pdf/scaled-pressure.pdf) · [編集用原稿](papers/scaled-pressure.typ) · [日本語要旨と実行例](records/scaled-pressure/README.md) · [Lean の対応表](records/scaled-pressure/claims.tsv) · [再現試験](examples/scaled-pressure/README.md) |
 
 ## 証明を調べる
 

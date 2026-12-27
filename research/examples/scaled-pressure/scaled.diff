@@ -1,0 +1,87 @@
+--- a/cascade_band.cpp
++++ b/cascade_band.cpp
+@@ -135,2 +135,2 @@
+-                compact.support(*modal,A.g,rho+off,sigma+off,a,profile,left.dtn[0],right.dtn[0],
+-                                left.integrated()+right.integrated(),r.data());
++                shift=compact.support(*modal,A.g,rho+off,sigma+off,a,profile,left.dtn[0],right.dtn[0],
++                                left.integrated()+right.integrated(),r.data(),full.data()+off);
+@@ -140 +140 @@
+-                                r.data(),p.data(),.5*eps,cap,resets,shift);
++                                r.data(),p.data(),.5*eps,cap,resets);
+--- a/cascade_band_jump.hpp
++++ b/cascade_band_jump.hpp
+@@ -23,2 +23,2 @@
+-    V h,eta,tau;
+-    R denom=0.,target=0.,tauSum=0.;
++    V eta,tau;
++    R denom=0.,tauSum=0.;
+@@ -33,6 +33,6 @@
+-    // Keep the first DC plane of the transformed provisional pressure
+-    // zero, introduce a constant c in physical pressure p=rho*w+c,
+-    // and enforce the exact integrated equation before every iteration.
+-    // eta=S^T 1 for changed storage; tau=S0 1 for the modal base.
+-    void support(Modal& S0,Layout l,Ptr rho,Ptr sig,int start,const Profile& ref,
+-                 R low,R high,R integrated,R* s){
++    // Separate the physical mean pressure before iteration.  For S the
++    // condensed physical matrix, C = diag(rho * unscale) and m = sum,
++    // chi = S 1, eta = m S C.  The denominator eta 1 is a positive sum.
++    // For zero storage, no support is needed: keep the first-plane pin.
++    R support(Modal& S0,Layout l,Ptr rho,Ptr sig,int start,const Profile& ref,
++              R low,R high,R integrated,R* chi,R* load){
+@@ -41 +41 @@
+-        h.resize(n); eta.resize(n); tau.resize(n);
++        eta.resize(n); tau.resize(n);
+@@ -50 +50 @@
+-                s[i]=sig[i]+edge/p;
++                chi[i]=sig[i]+edge/p;
+@@ -54 +53,0 @@
+-        target=integrated;
+@@ -56,7 +55,11 @@
+-        const R base=sum(n,s);
+-        S0.solve(s,h.data(),nullptr);
+-        denom=base-dot(n,eta.data(),h.data());
+-        require(std::isfinite(denom)&&std::abs(denom)>1.e-12*base,"singular DC projection");
+-    }
+-
+-    R inverse(Modal& S0,int n,Ptr load,R* out,R goal){
++        const R base=sum(n,chi);
++        denom=sum(n,eta.data());
++        require(std::isfinite(tauSum)&&tauSum>0.&&std::isfinite(base)&&base>0.&&
++                std::isfinite(denom)&&denom>0.,"nonpositive or nonfinite storage mass");
++        const R c=integrated/base;
++        require(std::isfinite(c),"physical mean overflow");
++        if(c)for(int i=0;i<n;++i)load[i]-=c*chi[i];
++        return c;
++    }
++
++    void inverse(Modal& S0,int n,Ptr load,R* out){
+@@ -64,4 +67,4 @@
+-        if(!project)return 0.;
+-        const R c=(goal-dot(n,eta.data(),out))/denom;
+-        for(int i=0;i<n;++i)out[i]-=c*h[i];
+-        return c;
++        if(!project)return;
++        const R mean=dot(n,eta.data(),out)/denom;
++        require(std::isfinite(mean),"scaled mean overflow");
++        for(int i=0;i<n;++i)out[i]-=mean;
+@@ -70 +73 @@
+-        plane=l.m; project=false; target=0.;
++        plane=l.m; project=false;
+@@ -140 +143 @@
+-    // Restarted GMRES on I+T*S0^{-1}D. An iterate is accepted only
++    // Restarted GMRES on I+T*L*D. An iterate is accepted only
+@@ -143 +146 @@
+-    int solve(Modal& S0,int n,Ptr b,R* w,R* s,R* v,R tol,int cap,int& resets,R& shift){
++    int solve(Modal& S0,int n,Ptr b,R* w,R* s,R* v,R tol,int cap,int& resets){
+@@ -149 +152 @@
+-            shift=inverse(S0,n,s,w,target);
++            inverse(S0,n,s,w);
+@@ -170 +173 @@
+-                inverse(S0,n,s,v,0.);
++                inverse(S0,n,s,v);
+--- a/cascade_band_modal.hpp
++++ b/cascade_band_modal.hpp
+@@ -115 +115,2 @@
+-                    shiftGauge=scaled && (singular||center);
++                    // A positive reference already returns the difference to the last plane.
++                    shiftGauge=scaled && singular;

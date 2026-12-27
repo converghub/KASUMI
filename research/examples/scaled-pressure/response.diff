@@ -1,0 +1,62 @@
+--- a/cascade_band_jump.hpp
++++ b/cascade_band_jump.hpp
+@@ -33,2 +33,2 @@
+-    // Keep the first DC plane of the transformed provisional pressure
+-    // zero, introduce a constant c in physical pressure p=rho*w+c,
++    // Keep the first DC plane of the provisional response zero.
++    // Use a shifted auxiliary response in physical pressure p=rho*w+c,
+@@ -57,3 +57,26 @@
+-        S0.solve(s,h.data(),nullptr);
+-        denom=base-dot(n,eta.data(),h.data());
+-        require(std::isfinite(denom)&&std::abs(denom)>1.e-12*base,"singular DC projection");
++        S0.meanResponse(s,h.data());
++        // Replace only the auxiliary response h by h-beta*1.
++        // The ordinary responses and the interface space stay unchanged.
++        R beta=0.;
++        if constexpr(KASUMI_PEAK){
++            beta=std::max(0.,*std::max_element(h.begin(),h.end()));
++            if(beta)for(auto& x:h)x-=beta;
++            denom=base-dot(n,eta.data(),h.data());
++        }else{
++            // Least nonnegative shift giving denom >= gamma*base.
++            constexpr R gamma=KASUMI_MARGIN;
++            static_assert(0.<gamma&&gamma<=1.);
++            const R gain=dot(n,eta.data(),h.data());
++            require(std::isfinite(gain),"invalid DC response");
++            const R extra=gain-(1.-gamma)*base;
++            if(extra>0.){
++                const R weight=sum(n,eta.data());
++                require(std::isfinite(weight)&&weight>0.,"invalid scaling mass");
++                beta=extra/weight;
++                for(auto& x:h)x-=beta;
++                denom=gamma*base;
++            }else denom=base-gain;
++        }
++        require(std::isfinite(beta)&&std::isfinite(tauSum)&&tauSum>0.&&
++                std::isfinite(base)&&base>0.&&std::isfinite(denom)&&
++                denom>1.e-12*base,"invalid shifted DC projection");
+--- a/cascade_band_modal.hpp
++++ b/cascade_band_modal.hpp
+@@ -130,0 +131,22 @@
++    // If chi is constant on each plane, only the DC mode contributes.
++    // Use the same factors, cancellation correction and first-plane pin
++    // as the full solve. Never infer constancy from the material labels.
++    void meanResponse(Ptr chi,R* out){
++        require(!extra && shiftGauge,"DC response requires the scaled modal base");
++        for(int i=0;i<total;++i){
++            const R* row=chi+i*m;
++            for(int k=1;k<m;++k)if(row[k]!=row[0]){
++                solve(chi,out,nullptr);
++                return;
++            }
++            work[i*m]=(row[0]*(2*m)+(i?b[i-1]*work[(i-1)*m]:0.))*inv[i*m];
++        }
++        const R dc=work[(total-1)*m];
++        if(centered)work[(total-1)*m]=0.;
++        for(int i=total-2;i>=0;--i){
++            work[i*m]+=b[i]*inv[i*m]*work[(i+1)*m];
++            if(centered)work[i*m]-=cancel[i]*dc;
++        }
++        const R origin=work[0];
++        for(int i=0;i<total;++i)std::fill_n(out+i*m,m,(work[i*m]-origin)/(2*m));
++    }
