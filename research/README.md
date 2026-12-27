@@ -15,6 +15,7 @@
 | 07 | 三次のべき和を復元するとき、どの読取誤差幅でも最適な低次補正を選べるか | [英語論文](output/pdf/cubic-window.pdf) · [編集用原稿](papers/cubic-window.typ) · [日本語要旨と実行例](records/cubic-window/README.md) · [Lean の対応表](records/cubic-window/claims.tsv) |
 | 08 | 圧力計と区画の対応を失ったとき、整合する圧力列すべてを元の順位条件いくつで保存できるか | [英語論文](output/pdf/raw-rank.pdf) · [編集用原稿](papers/raw-rank.typ) · [日本語要旨と実行例](records/raw-rank/README.md) · [Lean の対応表](records/raw-rank/claims.tsv) |
 | 09 | 三つの圧力の和と二乗和が正確なら、中央値一つだけで三次モーメントの最小最大誤差に届くか | [英語論文](output/pdf/median.pdf) · [編集用原稿](papers/median.typ) · [日本語要旨と実行例](records/median/README.md) · [Lean の対応表](records/median/claims.tsv) |
+| 10 | 三つの圧力読値または中央値だけから、六成分の保証に必要な計器精度を測定前に決められるか | [英語論文](output/pdf/median-heat.pdf) · [編集用原稿](papers/median-heat.typ) · [日本語要旨と実行例](records/median-heat/README.md) · [Lean の対応表](records/median-heat/claims.tsv) |
 
 ## 証明を調べる
 
