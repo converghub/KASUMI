@@ -1,0 +1,539 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "chip": "Apple M4 Max",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "python": "3.12.14 (main, Sep 24 2026, 17:46:32) [Clang 22.1.3 ]",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "fft": "vDSP",
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "eps": 1e-09,
+  "cap": 3000,
+  "sha256": {
+    "cascade_band.cpp": "7f88028232e52e26caef6fd541c1f503b9674bc0b3c91d32466a1be54036e7f8",
+    "cascade_band.py": "16b70dec042ce2eada92074595760065826da69a3f353215502b29d58b9f2a76",
+    "cascade_band_integer.cpp": "6205ca9b8e0a049b0f8e00977a238bc670da55a2c5174ef8431bd09e63ff8752",
+    "cascade_band_integer.py": "eeafde7939cda2f42aaaa115c961b27c28e8702951b41f5c1530db91b55afe08",
+    "cascade_band_bench.py": "711d26d1bf6021a5f84b36b62ce4b2fa3974052c0738f5c8097c8448172a9bd3",
+    "cascade_band_fft.hpp": "fe739393d25b8e2d818667b8c8b4bbf6f293862d3349ea9d89681cc78ebd0029",
+    "cascade_band_jump.hpp": "8dd51cb89fe3f2112566f3d651c37d2ef48bce29b252e33d334df9a4ad7ddbbd",
+    "cascade_band_mg.hpp": "28355d46859210c88b1489f3aba308519a7e908a709691ed75b883aec8886c04",
+    "cascade_band_modal.hpp": "ac6408d076a450c696e5cce772e4f8cf8cc2d6d15707367e71303cb86bf135c6",
+    "cascade_band_stencil.hpp": "accf2e42fa5716a12ed6993034f8b19b5c5a6cad0673524c8d306d2269627df6",
+    "cascade_adaptive.cpp": "71b17c790642e21e3559097f73b8510c2f67388df0b32db9d146d0a10f28817d",
+    "cascade_adaptive.py": "5b63e580e6e5f89494376b0874b60544ab7d35f243ba791abdc8849004b5b0b7",
+    "cascade_adaptive_bench.py": "3c341d55d3d0b20a69b16695f7d645e709785fe90a735e791d970caff5df907d",
+    "cascade_band_work.py": "0d6cd3d38bd10855793d675be0914df5780038a088da8d4649e6eeafa9b62079",
+    "cascade_band_work.cpp": "9a837441904f0aac6aa9dac132b965e4975343242db70ab46431097c25145793"
+  },
+  "cases": [
+    {
+      "name": "wave0",
+      "n": 96,
+      "m": 128,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 0.0,
+      "mode": "wave",
+      "steps": 7,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "wave6",
+      "n": 96,
+      "m": 128,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 1e-06,
+      "mode": "wave",
+      "steps": 7,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "three0",
+      "n": 64,
+      "m": 128,
+      "w": 8,
+      "contrast": 2700,
+      "storage": 0.0,
+      "mode": "three",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "three6",
+      "n": 64,
+      "m": 128,
+      "w": 8,
+      "contrast": 2700,
+      "storage": 1e-06,
+      "mode": "three",
+      "steps": 5,
+      "methods": [
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "moderate",
+      "n": 64,
+      "m": 64,
+      "w": 8,
+      "contrast": 1000,
+      "storage": 0.01,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "broad0",
+      "n": 32,
+      "m": 64,
+      "w": 26,
+      "contrast": 1000,
+      "storage": 0.0,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "broad2",
+      "n": 32,
+      "m": 64,
+      "w": 26,
+      "contrast": 1000,
+      "storage": 0.01,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "uniform",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1,
+      "storage": 0.0,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "flat",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 0.01,
+      "mode": "flat",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "ratio10",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 10,
+      "storage": 0.0001,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "ratio10000",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 10000,
+      "storage": 0.0,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "stiff",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 10000,
+      "storage": 1.0,
+      "mode": "wave",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "diffuse",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 1e-05,
+      "mode": "diffuse",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "rough",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 0.0,
+      "mode": "rough",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "layered",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 0.0001,
+      "mode": "layers",
+      "steps": 5,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": false
+    },
+    {
+      "name": "tiny",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 1e-16,
+      "mode": "wave",
+      "steps": 3,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_jump",
+        "strip_jump",
+        "full_scale",
+        "strip_scale",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    },
+    {
+      "name": "balance",
+      "n": 40,
+      "m": 32,
+      "w": 6,
+      "contrast": 1000,
+      "storage": 0.01,
+      "mode": "wave",
+      "steps": 3,
+      "methods": [
+        "full",
+        "strip",
+        "full_lift",
+        "strip_lift",
+        "full_jump",
+        "strip_jump",
+        "full_scale",
+        "strip_scale",
+        "full_dc",
+        "strip_dc",
+        "mg",
+        "strip_mg"
+      ],
+      "proof": true
+    }
+  ],
+  "pressure_archive": "fbd76d8c6d151bc35ebec0e42a1755f5ad8361334b39757122988844589034d2",
+  "holdout": [
+    {
+      "name": "bubble",
+      "shape": [
+        23,
+        16,
+        32
+      ],
+      "w": 9,
+      "first": 2,
+      "contrast": 2700,
+      "storage": 0.0,
+      "steps": 3
+    },
+    {
+      "name": "oblique",
+      "shape": [
+        21,
+        32,
+        16
+      ],
+      "w": 7,
+      "first": 11,
+      "contrast": 1370,
+      "storage": 3e-06,
+      "steps": 3
+    },
+    {
+      "name": "checker",
+      "shape": [
+        24,
+        16,
+        32
+      ],
+      "w": 12,
+      "first": 5,
+      "contrast": 8192,
+      "storage": 0.04,
+      "steps": 3
+    },
+    {
+      "name": "mist",
+      "shape": [
+        26,
+        16,
+        16
+      ],
+      "w": 9,
+      "first": 8,
+      "contrast": 128,
+      "storage": 0.0005,
+      "steps": 3
+    },
+    {
+      "name": "point",
+      "shape": [
+        20,
+        16,
+        32
+      ],
+      "w": 8,
+      "first": 3,
+      "contrast": 250,
+      "storage": 0.0,
+      "steps": 3
+    },
+    {
+      "name": "transitions",
+      "shape": [
+        28,
+        16,
+        32
+      ],
+      "w": 8,
+      "first": 12,
+      "contrast": 700,
+      "storage": 0.0,
+      "steps": 5
+    },
+    {
+      "name": "tiny_rect",
+      "shape": [
+        27,
+        16,
+        8
+      ],
+      "w": 11,
+      "first": 1,
+      "contrast": 1107,
+      "storage": 1e-18,
+      "steps": 3
+    },
+    {
+      "name": "wide",
+      "shape": [
+        32,
+        16,
+        32
+      ],
+      "w": 24,
+      "first": 4,
+      "contrast": 900,
+      "storage": 0.01,
+      "steps": 3
+    }
+  ],
+  "policies": {
+    "adaptive": [
+      null,
+      8,
+      false
+    ],
+    "one_worker": [
+      null,
+      1,
+      false
+    ],
+    "scalar": [
+      null,
+      1,
+      true
+    ],
+    "mg": [
+      "mg",
+      8,
+      false
+    ],
+    "strip_mg": [
+      "strip_mg",
+      8,
+      false
+    ],
+    "strip_dc": [
+      "strip_dc",
+      8,
+      false
+    ]
+  },
+  "random_order_seed": 59138,
+  "physical_checks": "C++/integer/NumPy"
+}

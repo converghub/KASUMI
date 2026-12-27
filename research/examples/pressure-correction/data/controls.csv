@@ -1,0 +1,52 @@
+name,response
+labels witness 0:0,b'witness row mismatch'
+labels witness 0:1,b'witness row mismatch'
+labels witness 1:0,b'witness row mismatch'
+labels witness 1:1,b'witness row mismatch'
+labels witness 2:0,b'witness row mismatch'
+labels witness 2:1,b'witness row mismatch'
+labels wall witness,b'wall flux'
+labels wall flux,b'wall flux'
+labels wall prediction,b'wall flux'
+labels changed density,b'unlisted density'
+labels density below scale,b'unlisted density'
+labels nonfinite coefficient,b'unlisted density'
+labels negative storage,b'negative storage'
+labels storage infinity,b'nonfinite input'
+labels nonfinite prediction,b'nonfinite input'
+labels nonfinite pressure,b'nonfinite input'
+labels scale overflow,b'integer scale overflow'
+labels inexact lift,b'integer scale too small'
+labels changed physical load,"('exact pressure or flux tolerance exceeded', Fraction(108086391059830081, 18014398509481984))"
+labels large flux,b'integer product overflow'
+labels nonfinite flux,b'nonfinite input'
+labels closed verifier,"('expired or changed verifier',)"
+continuous witness 0:0,b'witness row mismatch'
+continuous witness 0:1,b'witness row mismatch'
+continuous witness 1:0,b'witness row mismatch'
+continuous witness 1:1,b'witness row mismatch'
+continuous witness 2:0,b'witness row mismatch'
+continuous witness 2:1,b'witness row mismatch'
+continuous wall witness,b'wall flux'
+continuous wall flux,b'wall flux'
+continuous wall prediction,b'wall flux'
+continuous changed density,"('exact pressure or flux tolerance exceeded', Fraction(5179040479945023965285790517, 19807040628566084398385987584))"
+continuous density below scale,b'density scale'
+continuous nonfinite coefficient,b'density scale'
+continuous negative storage,b'negative storage'
+continuous storage infinity,b'nonfinite input'
+continuous nonfinite prediction,b'nonfinite input'
+continuous nonfinite pressure,b'nonfinite input'
+continuous scale overflow,b'integer scale overflow'
+continuous inexact lift,b'integer scale too small'
+continuous changed physical load,"('exact pressure or flux tolerance exceeded', Fraction(108086391059830081, 18014398509481984))"
+continuous large flux,b'integer product overflow'
+continuous nonfinite flux,b'nonfinite input'
+continuous closed verifier,"('expired or changed verifier',)"
+nonzero reaction witness,b'nonzero reaction witness'
+wall predictor,b'wall predictor'
+outside predictor,b'predictor face'
+increased iteration budget,"('tolerance or budget',)"
+weaker tolerance,"('tolerance or budget',)"
+first-iteration nonconvergence,"('pressure solve failed', {'prep_ms': np.float64(0.001541), 'condense_ms': np.float64(0.001667), 'krylov_ms': np.float64(0.00625), 'restore_ms': np.float64(0.000833), 'check_ms': np.float64(0.001), 'defect': np.float64(0.11778749071772542), 'its': np.float64(1.0), 'restarts': np.float64(1.0), 'jump_faces': np.float64(0.0), 'storage_cells': np.float64(0.0), 'update_ms': np.float64(0.004792), 'code': 1, 'wall_ms': 0.017707999999999998})"
+changed exterior,b'changed exterior'

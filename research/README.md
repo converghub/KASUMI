@@ -16,6 +16,7 @@
 | 08 | 圧力計と区画の対応を失ったとき、整合する圧力列すべてを元の順位条件いくつで保存できるか | [英語論文](output/pdf/raw-rank.pdf) · [編集用原稿](papers/raw-rank.typ) · [日本語要旨と実行例](records/raw-rank/README.md) · [Lean の対応表](records/raw-rank/claims.tsv) |
 | 09 | 三つの圧力の和と二乗和が正確なら、中央値一つだけで三次モーメントの最小最大誤差に届くか | [英語論文](output/pdf/median.pdf) · [編集用原稿](papers/median.typ) · [日本語要旨と実行例](records/median/README.md) · [Lean の対応表](records/median/claims.tsv) |
 | 10 | 三つの圧力読値または中央値だけから、六成分の保証に必要な計器精度を測定前に決められるか | [英語論文](output/pdf/median-heat.pdf) · [編集用原稿](papers/median-heat.typ) · [日本語要旨と実行例](records/median-heat/README.md) · [Lean の対応表](records/median-heat/claims.tsv) |
+| 11 | 連続の式を満たす面流束から、保存された圧力仕事の誤差の向きまで判定できるか | [英語論文](output/pdf/pressure-correction.pdf) · [編集用原稿](papers/pressure-correction.typ) · [日本語要旨と実行例](records/pressure-correction/README.md) · [Lean の対応表](records/pressure-correction/claims.tsv) · [速度予測との連成](records/face-fusion/README.md) · [三次元格子の検算](examples/pressure-correction/README.md) |
 
 ## 証明を調べる
 
