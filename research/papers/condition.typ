@@ -31,7 +31,7 @@ For a consistent record with degrees at most $K$, the least uniform upper bound 
 
 The bound is on the number of unchanged entries selected *after* their values have been observed. There is no bound here on acquisition cost, no choice of two instruments in advance and no lower bound on memory if one may encode new numbers.
 
-The first surprise is that one real parameter describes all remaining pressure ambiguity. The second is that a single parameter can still require arbitrarily many original readings. Sections 2–5 explain this distinction and prove Theorem 1 alongside the quantitative version for heat. Sections 6–9 give algorithms and tests of the reconstruction.
+The first surprise is that one real parameter describes all remaining pressure ambiguity. The second is that a single parameter can still require arbitrarily many original readings. Sections 2–5 explain this distinction and prove Theorem 1 alongside the quantitative version for heat. Sections 6–9 give algorithms and tests of the reconstruction. Appendices A–C treat the extra cost of requiring the reported six entries to come from a single compatible flow, and give an exact comparison method.
 
 #linebreak-section(2, [One scalar controls the heating uncertainty])
 
@@ -304,7 +304,7 @@ A real answer at equality can be impossible to print as rational numbers. For ex
 
 == 10.2#h(.45em)Replication
 
-Run `python3 verify.py condition --keep` in `research` after installing the pinned dependencies. The recorded clean audit of 510 local modules with Lean 4.19.0 checks 2,532 named results. A separate kernel replay counts 5,011 theorems including generated ones. The parser, compiler, wall-clock measurements and Python comparisons lie outside these mathematical claims. The scripts `examples/check_condition.py` and `examples/compare_condition.py` reproduce the test inputs and the selection experiment. Environment details and exact output fields are given in the Japanese notes.
+Run `python3 verify.py condition --keep` in `research` after installing the pinned dependencies. The clean audit in `records/condition-original` checked 2,532 named results in 510 modules using Lean 4.19.0. The revision adds 73 in 20 modules. The combined audit reused the checked objects and repeated the full dependency check and kernel replay, counting 5,137 theorems including generated ones. The parser, compiler, wall-clock measurements and Python comparisons lie outside these mathematical claims. The scripts `examples/check_condition.py` and `examples/compare_condition.py` reproduce the test inputs and the selection experiment. Environment details and exact output fields are given in the Japanese notes.
 
 == References
 #tight[
@@ -315,4 +315,102 @@ Run `python3 verify.py condition --keep` in `research` after installing the pinn
 #ref(5)[É. Colin de Verdière, G. Ginot and X. Goaoc. Helly numbers of acyclic families. #link("https://arxiv.org/abs/1101.6006")[arXiv:1101.6006].]
 #ref(6)[M. Ettehad and S. Foucart. Instances of computational optimal recovery. Dealing with observation errors. #link("https://arxiv.org/abs/2004.00192")[arXiv:2004.00192].]
 #ref(7)[Lean community. #link("https://github.com/leanprover/hex-real-roots")[HexRealRoots], source and specification, consulted 27 December 2026.]
+]
+
+#linebreak-section("A", [What if the report must describe a compatible flow?])
+
+The estimate in Proposition 2 balances the computed energy exactly. Its shock component can nevertheless fall in a gap of the allowed heats. A modeller who wants to continue the simulation from a compatible state may require a report drawn from one consistent pressure vector.
+
+Let $cal(C)$ be the nonempty compact set of feasible products. Use the six components and time grid in Section 2.3, with $A=64t e_(N-1)$ and $0<l=min cal(C)<=u=max cal(C)$. Let $R_"fit"$ be the least achievable worst error under this extra constraint. It concerns the existence of a compatible source for the six entries. It imposes no accuracy requirement on the recovered pressure field.
+
+#lead([Theorem A.1.])[
+The minimum is attained, and
+$ R_"fit" = R_* + min_(x in cal(C)) abs(H(x)-(H(l)+H(u))/2), quad R_*<=R_"fit"<=2R_*. $
+For $A>0$, equality on the left is equivalent to $(2l u)/(l+u) in cal(C)$. Equality on the right is equivalent to $cal(C)={l,u}$. Both tests allow $l=u$.
+]
+
+#proof[
+Choosing a compatible report fixes a product $x in cal(C)$, and conversely each such choice is realized by a pressure vector. Only compression and shock heat depend on it. Their differences have opposite signs. The largest distance to any consistent report is thus
+$ L(x)=max{H(l)-H(x), H(x)-H(u)} . $
+Taking the maximum of two numbers of fixed sum gives the first formula. Continuity and compactness imply attainment. Either endpoint has cost $2R_*$. For $A>0$ the function $H$ decreases strictly. Its heat midpoint occurs precisely at the harmonic mean of the products, and every strictly interior product costs less than the diameter. If $A=0$ all choices have cost zero.
+]
+
+== A.2#h(.45em)Two candidates in the presence of gaps
+
+Suppose the harmonic mean $h$ lies outside $cal(C)$ and $l<u$. Define $a_-$ and $a_+$ as the largest feasible product below $h$ and the smallest above it. Both exist by compactness. For $A>0$, $L$ decreases up to $h$ and increases thereafter. Hence
+$ R_"fit"=R_* + A min{1/a_- - 1/h,1/h - 1/a_+}. $
+A nearest product in the ordinary distance on the product axis can select the wrong side. In fact $a_-$ wins precisely when $h<=(2a_- a_+)/(a_-+a_+)$. This follows by comparing reciprocals. One must measure proximity in heat, since $H$ is affine in $1/C$.
+
+== A.3#h(.45em)Relation to constrained recovery
+
+Worst-case estimation with restrictions on the space of answers was studied by Kacewicz, Milanese and Vicino #link("https://doi.org/10.1016/0885-064X(88)90009-X")[\[8\]]. The factor two follows already from the diameter bound for any method that returns a feasible element. Here the restriction depends on the received data. The construction in Appendix B realizes every rational ratio *after optimizing* over all feasible answers, using one fixed instrument.
+
+The tests allow any finite family of closed rational polynomial bands in the product, including records with gaps. Under the hypotheses giving connected feasible products, the harmonic mean is always feasible. In particular there is no extra cost for consistent records of degree at most five.
+
+#tight[
+#ref(8)[B. Kacewicz, M. Milanese and A. Vicino (1988). Conditionally optimal algorithms and estimation of reduced order models. _Journal of Complexity_ 4(1), 73–85. #link("https://usiena-air.unisi.it/handle/11365/30260")[Bibliographic record].]
+]
+
+#linebreak-section("B", [A single display realizes the entire range])
+
+Fix the three-tile history of Section 4, $[a,b]=[2,8]$, $s=0$, $t=1/112$, and one backward Euler step of length $t$. The additional instrument measures the sixth power sum about origin $5$ at time zero. Its absolute error limit is fixed at $6$. Only the displayed value changes.
+
+#lead([Theorem B.1.])[
+For each rational $k in [1,2]$ there is a rational display for which the smallest worst error of a compatible report is exactly $k$ times the unconstrained optimum. The latter remains $2/2205$ for all these displays.
+]
+
+#proof[
+The deviations $p_i-5$ have product $c=C-488 in [-2,2]$ and power sum of degree six $54+3c^2$. Set $y=60+3v^2$ with $0<=v<=2$. The upper edge $y+6$ always admits the whole range. The lower edge imposes $abs(c)>=v$, leaving
+$ cal(C)=[486,488-v] union [488+v,490]. $
+The endpoints never move. Thus $H(C)=108/C$ gives
+$ R_* = 54(1/486-1/490)=2/2205, quad h=(2 dot 486 dot 490)/(486+490)=488-1/122 . $
+
+For $v<=1/122$ the product $h$ is legal. Otherwise the left endpoint of the gap is a best choice. Indeed the harmonic mean of $488-v$ and $488+v$ is $488-v^2/488>=h$. The two-candidate argument of Appendix A gives, in both regimes,
+$ R_"fit"=max{2/2205,108/(488-v)-108/490}. $
+Choose $v=(488k-486)/(243+k)$. This increasing function takes the values $1/122$ and $2$ at the two extremes. Substitution gives the assertion.
+]
+
+== B.2#h(.45em)A record that changes the decision
+
+#align(center,table(columns:(83pt,80pt,106pt,115pt),align:center,
+ [Gap half-width],[Display],[$R_"fit"/R_*$],[Best product],
+ [$0$],[$60$],[$1$],[$h$],
+ [$1/122$],[$60+3/122^2$],[$1$],[$h$],
+ [$1$],[$63$],[$729/487$],[$487$],
+ [$2$],[$72$],[$2$],[$486$ or $490$],
+))
+#caption([Table B.1.])[The exposure, history and instrument stay fixed. For $v=2$ a target of $1/735$ is strictly attainable by a balanced report but impossible for a report from any compatible train.]
+
+The report values and their existence are separate issues. The center need not identify the pressure vector even when it is compatible. Reports arising from different permutations of the pressures agree. A second observation locating a particular tile would be a different recovery problem.
+
+#linebreak-section("C", [An exact decision without reporting a root])
+
+#lead([Theorem C.1.])[
+For consistent data satisfying the assumptions of Proposition 4 and any rational $R$, there is a terminating test for $R_"fit"<R$, $R_"fit"=R$ and $R_"fit">R$. The test allows a disconnected feasible set, isolated points and irrational extrema.
+]
+
+#proof[
+Handle $R<0$ and $A=0$ directly. Otherwise put $s=R/A$ and $phi_s (x)=x/(1+s x)$. By Theorem A.1, $L(x)<=R$ holds exactly when
+$ phi_s (u)<=x, quad phi_s (x)<=l. $
+The strict version replaces both weak inequalities by strict ones. The function $phi_s$ is increasing and $phi_s (phi_s (u))=phi_(2s) (u)$. The comparison from Section 7 now gives three cases.
+
+#slot([1. Too small.])[If $phi_(2s) (u)>l$ no such $x$ exists, even without the restriction.]
+
+#slot([2. Single candidate.])[If $phi_(2s) (u)=l$, the only possible product is $x=phi_s (u)$. It lies in $[l,u]$. The interval bounds and positive semidefinite constraints hold throughout this segment by convexity. Each remaining condition $p(x)>=0$ pulls back to a polynomial inequality at $u$ by clearing the positive denominator. Append all these conditions to the old system. The candidate is legal if and only if the augmented system is nonempty and has the same largest product $u$. Section 7 can test that equality without writing down $u$. Strict attainment is impossible.]
+
+#slot([3. A genuine interval.])[If $phi_(2s) (u)<l$, refine rational enclosures until one obtains a rational $r$ with $phi_s (u)<r$ and $phi_s (r)<l$. Such cuts exist by continuity. For feasible products at most $r$ only the first inequality is in doubt. Compare the largest such product, if any, with $phi_s (u)$. For products at least $r$ compare the image of the smallest such product with $l$. These are comparisons of extrema for possibly different systems, covered by the same polynomial test. Take the better outcome. This settles both weak and strict feasibility.]
+]
+
+== C.2#h(.45em)A rational test with irrational solutions
+
+In the two-tile history of Section 4 take $b=21sqrt(2)/200$ and impose one polynomial equality
+$ product_(z in Z) ((64/7-z C)^2-2(21 C/200)^2)=0. $
+With $Z={0,3/500}$ the only possible heats are $b$ and $b+3/500$. Indeed $55<=C<=64$ forces a positive heat and excludes the negative conjugates. Both positive choices are in the allowed range. Thus $R_*=3/1000$ and $R_"fit"=3/500$. Adding $3/1000$ to the *set of offsets* $Z$ leaves the first answer unchanged and halves the second. Comparisons at equality need not recover the underlying irrational values.
+
+== C.3#h(.45em)Reproducing the decision
+
+Append `@` followed by rational targets to a `wide`, `wideDirect`, `mix` or `mixDirect` query. Each pair of flags compares $R_*$ and $R_"fit"$ to the target in that order. In the last row of Table B.1, targets $2/2205$, $1/735$ and $4/2205$ return `EQ/GT`, `LT/GT` and `LT/EQ`. The answer concerns real-valued centers. The program does not synthesize a compatible pressure vector.
+
+#tight[
+See `records/centers` for replication. In `Kasumi.Condition.RealCenter`, `exact_range` gives the endpoint criteria and `every_factor` the one-instrument construction. The rational comparisons use `touch_exact`, `divide_at` and `correct`. The theorem `physical_decision` connects them to the six-component report. The extended checker compares 67 paired decisions, including ties between expressions with radicals.
 ]

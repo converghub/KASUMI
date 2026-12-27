@@ -2,6 +2,7 @@ import NumericInput
 import ConditionStream
 import ConditionSynthesize
 import ConditionPolyTargets
+import RealCenterDevices
 
 /- Text I/O around the verified posterior. Fields separated by spaces.
    id prefix N lo hi s t eta steps dt... M0...M(N-1) k o time reading error ...
@@ -9,6 +10,7 @@ import ConditionPolyTargets
    Use wide / wideDirect for arbitrary rational origins.
    Use mix / mixDirect for polynomial constraints, each center error RPN .
    Append ? R1 R2 ... for exact threshold decisions or ! R for strict synthesis.
+   In wide and mix modes, @ R1 R2 ... compares free and realizable radii side by side.
    Use pick / pickDirect for two original sensors, without threshold queries.
    Accepted if every sensor has k<2N, N=2, even k−N or an exterior origin.
    An empty device list is permitted. -/
@@ -66,9 +68,11 @@ def readInput (fields : List String) : Option (Data × List String × List ℚ �
 
 def printQ (q : ℚ) : String := toString q.num ++ "/" ++ toString q.den
 
+def symbol (d : Ordering) : String :=
+  match d with | .lt => "LT" | .eq => "EQ" | .gt => "GT"
+
 def printDecision (d : Decision) : String :=
-  let tag := match d.outcome with | .lt => "LT" | .eq => "EQ" | .gt => "GT"
-  tag ++ "/" ++ toString d.depth
+  symbol d.outcome ++ "/" ++ toString d.depth
 
 def summaryLine (name : String) (r : Summary) (extra : List String) : String :=
     let t := r.solution.terms
@@ -99,9 +103,12 @@ def outputLine (name : String) (o : Data) (devices : List Device) (steps : List 
     else name ++ " absent " ++ toString r.finding.count
 
 def fullLine {o : Data} {S : List Band} {steps : List ℚ} {η : ℚ} {r : Summary}
-    (name : String) (strict : Bool) (questions : List ℚ)
+    (name : String) (strict centers : Bool) (questions : List ℚ)
     (hr : broadSolve o S steps η=some (some r)) : String :=
-  if strict then
+  if centers then
+    String.intercalate " " ([name,"centers"] ++ questions.map fun R =>
+      symbol (askAny hr R).outcome ++ "/" ++ symbol (RealCenter.query hr R))
+  else if strict then
     match questions with
     | [R] =>
       match tightenAny hr R with
@@ -119,7 +126,7 @@ def pickedLine (name : String) (o : Data) (P : List Device) (grid : List ℚ) (�
       Z.flatMap fun f => toString f.degree::[f.origin,f.time,f.center,f.error].map printQ)
 
 def render (name : String) (o : Data) (fields : List String) (steps : List ℚ) (η : ℚ)
-    (strict wide mix pick : Bool) (questions : List ℚ) : String :=
+    (strict centers wide mix pick : Bool) (questions : List ℚ) : String :=
   if mix then
     match readConstraints fields with
     | none => name ++ " malformed"
@@ -127,7 +134,7 @@ def render (name : String) (o : Data) (fields : List String) (steps : List ℚ) 
       match hr : polynomialSolve o J steps η with
       | none => name ++ " domain"
       | some none => name ++ " absent"
-      | some (some _) => fullLine name strict questions (polynomial_checked hr).2
+      | some (some _) => fullLine name strict centers questions (polynomial_checked hr).2
   else
     match readDevices fields with
     | none => name ++ " malformed"
@@ -137,7 +144,7 @@ def render (name : String) (o : Data) (fields : List String) (steps : List ℚ) 
         match hr : anyOrigin o P steps η with
         | none => name ++ " domain"
         | some none => name ++ " absent"
-        | some (some _) => fullLine name strict questions (valid_any hr).2
+        | some (some _) => fullLine name strict centers questions (valid_any hr).2
       else outputLine name o P steps η strict questions
 
 def main : IO Unit := do
@@ -147,9 +154,10 @@ def main : IO Unit := do
     let line ← input.getLine
     if line.isEmpty then break
     let name::fields := (line.trim.splitOn " ").filter (fun s => !s.isEmpty) | continue
-    let before := fields.takeWhile fun s => s != "?" && s != "!"
+    let before := fields.takeWhile fun s => s != "?" && s != "!" && s != "@"
     let suffix := fields.drop before.length
     let strict := suffix.head? == some "!"
+    let centers := suffix.head? == some "@"
     let rest := suffix.drop 1
     let pick := before.head? == some "pick" || before.head? == some "pickDirect"
     let (wide,mix,legal) := match before with
@@ -162,8 +170,8 @@ def main : IO Unit := do
       | _ => (false,false,before)
     match readInput legal, rest.mapM readQ with
     | some (o,devices,steps,η), some thresholds =>
-      if (pick && !suffix.isEmpty) || (strict && thresholds.length != 1) || (!suffix.isEmpty && thresholds.isEmpty) then
+      if (centers && !(wide || mix)) || (pick && !suffix.isEmpty) || (strict && thresholds.length != 1) || (!suffix.isEmpty && thresholds.isEmpty) then
         out.putStrLn (name ++ " malformed")
-      else out.putStrLn (render name o devices steps η strict wide mix pick thresholds)
+      else out.putStrLn (render name o devices steps η strict centers wide mix pick thresholds)
     | _, _ => out.putStrLn (name ++ " malformed")
     out.flush
