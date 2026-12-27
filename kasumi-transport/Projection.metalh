@@ -130,3 +130,64 @@ kernel void waterProject(constant uint4& config [[buffer(0)]],
     float4 u=provisional[i];
     out[i]=float4(u.xyz+w[i].xyz*(a[i].x-hi),u.w);
 }
+
+// For each cut perpendicular to a coordinate axis, compute the weighted
+// projection of the original face field on the single constant pressure
+// jump across that cut. Distinct cuts have disjoint normal faces, so the
+// entire coarse problem is diagonal even at a density discontinuity.
+kernel void cutJumps(constant uint4& config [[buffer(0)]],
+                     device const float4* star [[buffer(1)]],
+                     device const float4* w [[buffer(2)]],
+                     device float2* jumps [[buffer(3)]],
+                     uint3 group [[threadgroup_position_in_grid]],
+                     uint lane [[thread_index_in_threadgroup]]){
+    uint3 d=config.xyz;
+    uint a=group.y,b=(a+1)%3,c=(a+2)%3,j=group.x;
+    if(j+1>=d[a])return;
+    uint3 p=uint3(0);
+    p[a]=j;
+    float2 sum=0.f;
+    for(uint k=lane;k<d[b]*d[c];k+=256){
+        p[b]=k%d[b];p[c]=k/d[b];
+        uint i=wt::at(p,d);
+        sum+=float2(star[i][a],w[i][a]);
+    }
+    threadgroup float2 part[256];
+    part[lane]=sum;
+    for(uint len=128;len;len/=2){
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        if(lane<len)part[lane]+=part[lane+len];
+    }
+    if(!lane)jumps[a*d.x+j]=float2(part[0].x/part[0].y,part[0].y);
+}
+
+// Centre the pressure gauge near the cuts with large conductance.
+// Use separate storage for the original jumps to avoid in-place hazards.
+kernel void cutPressure(constant uint4& config [[buffer(0)]],
+                        device const float2* jumps [[buffer(1)]],
+                        device float* pressure [[buffer(2)]],
+                        uint a [[thread_position_in_grid]]){
+    float p=0.f,scale=0.f,sum=0.f;
+    uint first=config.x*a;
+    for(uint j=0;j+1<config[a];++j){
+        float2 q=jumps[first+j];
+        sum+=q.y*(p+.5f*q.x);
+        scale+=q.y;
+        p+=q.x;
+    }
+    p=-sum/scale;
+    pressure[first]=p;
+    for(uint j=1;j<config[a];++j){
+        p+=jumps[first+j-1].x;
+        pressure[first+j]=p;
+    }
+}
+
+kernel void cutSeed(constant uint4& config [[buffer(0)]],
+                    device const float* pressure [[buffer(1)]],
+                    device const float2* current [[buffer(2)]],
+                    device float2* trial [[buffer(3)]],
+                    uint3 p [[thread_position_in_grid]]){
+    uint i=wt::at(p,config.xyz),n=config.x;
+    trial[i]=float2(pressure[p.x]+pressure[n+p.y]+pressure[2*n+p.z],current[i].y);
+}

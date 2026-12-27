@@ -25,15 +25,19 @@ kernel void measureContact(device const float4* values [[buffer(0)]],
 kernel void measureRate(constant WaterParams& c [[buffer(0)]],
                         device const float4* a [[buffer(1)]],
                         device atomic_uint* status [[buffer(2)]],
+                        device const float4* provisional [[buffer(3)]],
                         uint3 p [[thread_position_in_grid]],
                         uint lane [[thread_index_in_simdgroup]]){
     uint i=wt::at(p,c.dim.xyz);
     float outgoing=wt::sum(wt::outgoing(a,i,p,wt::stride(c.dim.xyz)));
     float maximum=simd_max(outgoing/c.fluid.x);
     float div=simd_max(abs(wt::sum(a[i].xyz-wt::incoming(a,i,p,wt::stride(c.dim.xyz)))));
-    bool bad=simd_any(!all(isfinite(a[i])));
+    float initial=simd_max(abs(wt::sum(provisional[i].xyz-wt::incoming(provisional,i,p,wt::stride(c.dim.xyz)))));
+    bool bad=simd_any(!all(isfinite(a[i])) || !all(isfinite(provisional[i])) ||
+                      !isfinite(div) || !isfinite(initial) || !isfinite(maximum));
     if(lane==0){
         if(bad)wt::fault(status,128u);
+        if(initial>0.f)atomic_fetch_max_explicit(status+9,as_type<uint>(initial),memory_order_relaxed);
         if(div>0.f)atomic_fetch_max_explicit(status+8,as_type<uint>(div),memory_order_relaxed);
         atomic_fetch_max_explicit(status+4,as_type<uint>(maximum),memory_order_relaxed);
     }

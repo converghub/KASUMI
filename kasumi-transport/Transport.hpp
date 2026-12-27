@@ -23,15 +23,29 @@ struct Settings {
     bool balance=true,guard=true;
     float lift=1.95f;
     int bottom=96;
+    int maxCycles=128;
+    // Maximum signed volume imbalance per cell over an accepted update,
+    // and absolute + relative limits on the unscaled normal speed sum.
+    double volumeLimit=1.e-5,absLimit=5.e-6,relLimit=1.e-3;
+    uint32_t bins(float span) const {
+        float v=std::ceil(span/law.x);
+        if(!(v>=1 && v<=0xffffff))throw std::invalid_argument("Invalid bin resolution");
+        return uint32_t(v);
+    }
     unsigned count()const{return layers.x*layers.y*layers.z;}
     void check()const{
         if(side!=32 && side!=48 && side!=64 && side!=96 && side!=128 && side!=192 && side!=256 && side!=384 && side!=512)
             throw std::invalid_argument("Unsupported resolution");
         if(layers.x>1024||layers.y>256||layers.z>1024||count()>8388608)
             throw std::invalid_argument("Invalid body count");
+        if(count()==0 && (layers.x||layers.y||layers.z))
+            throw std::invalid_argument("Use zero for all three counts for an empty tank");
+        if(!(maxCycles>=std::max(cycles,initialCycles) && maxCycles<=4096 &&
+             volumeLimit>0 && volumeLimit<=1 && absLimit>=0 && std::isfinite(absLimit)
+             && relLimit>=0 && relLimit<1))throw std::invalid_argument("Invalid projection tolerances");
         if(initialCycles<1||initialCycles>64||contactsPerStep<1 || contactsPerStep>64 || cycles<1 || cycles>64 || bottom<2 || bottom>2048 || !(theta>=0 && theta<=2 && lift>=0.f && lift<=2.f))
             throw std::invalid_argument("Invalid iteration controls");
-        if(!(box.x>0&&box.z==box.x&&box.x==4.f*box.y&&box.w>0.f&&std::isfinite(box.w)&&
+        if(!(box.x>0&&box.z==box.x&&box.x==4.f*box.y&&box.w>=0x1p-103f&&std::isfinite(box.w)&&
              air>0 && air<=1.f && gravity>=0 && gravity<=100 && width>=0 && width<=box.x &&
              water.x>=0 && water.y>=0 && water.x+water.y<=box.y && water.z>=0 && water.w>=0 &&
              water.z+width<=box.x && water.w+width<=box.z && viscosity>=0 && std::isfinite(viscosity) && std::isfinite(box.x)))
@@ -39,6 +53,7 @@ struct Settings {
         if(count() && !(law.x>=.01f && std::isfinite(law.x) && material.x>0 && material.y>=.6f*material.x && material.y<=1.5f*material.x &&
             material.z>0 && material.z<=50000 && std::max(material.x,material.y)*2<=law.x))
             throw std::invalid_argument("Invalid particle shape");
+        if(count())for(int k=0;k<3;++k)(void)bins(box[k]);
     }
 };
 
@@ -54,8 +69,11 @@ class Tank {
     };
     std::vector<Level> grid;
     id<MTLDevice> device;
+    PSO jumps,prefix,seed;
+    Buffer cutFlux,cutHead;
     PSO flux,advect,minimum,shift,load,gather,exchange,force,rhs,coarsen,relax,restrictPS,prolong,bottom,project,measure,rate;
     bool beginning=true;
+    int cyclesDone=0;
     Buffer layers,profile,oldProfile;
     Buffer liquid,freeFlow,provisional,sample,acc,grains,driven,budget,flags,temporary;
     std::unique_ptr<Contact> contacts;
@@ -124,6 +142,9 @@ public:
         flux=make(@"waterFlux");advect=make(@"waterAdvect");
         minimum=make(@"layerMinimum");shift=make(@"layerShift");
         rate=make(@"measureRate");
+        jumps=make(@"cutJumps");prefix=make(@"cutPressure");seed=make(@"cutSeed");
+        cutFlux=allocate(3*s.side*sizeof(simd_float2),@"Cut projection coefficients");
+        cutHead=allocate(3*s.side*sizeof(float),@"Cut pressure");
         measure=make(@"measureContact");
         load=make(@"grainLoad");gather=make(@"gatherFluid");exchange=make(@"grainExchange");
         force=make(@"waterForce");rhs=make(@"makeRhs");
@@ -149,7 +170,7 @@ public:
         driven=allocate(n*sizeof(Grain),@"After wet exchange",true);
         budget=allocate(n*sizeof(float4),@"Energy diagnostics",true);
         if(n){
-            auto bins=[&](float x){return uint32_t(std::ceil(x/s.law.x));};
+            auto bins=[&](float x){return s.bins(x);};
             ContactParams p{{bins(s.box.x),bins(s.box.y),bins(s.box.z),s.count()},s.box,s.law};
             p.box.w/=s.contactsPerStep;
             contacts=std::make_unique<Contact>(dev,lib,p);
@@ -244,18 +265,65 @@ public:
                 in=out;
             }
         }
-        e=[cb computeCommandEncoder];e.label=@"Density-weighted MAC projection";
+        projectStar(cb,ratio);
+    }
+    // For independent tests the caller may instead supply a stored
+    // provisional velocity, inverse face inertias and warm start directly.
+    void projectStar(CB cb,float ratio){
+        auto& l=grid.front();
+        auto d=c.dim;
+        auto e=[cb computeCommandEncoder];e.label=@"Density-weighted MAC projection";
         volume(e,rhs,{provisional,l.pressure,l.other,profile},control(d,ratio));
         std::swap(l.pressure,l.other);
         for(size_t i=1;i<grid.size();++i)volume(e,coarsen,{grid[i-1].w,grid[i].w},grid[i].config);
-        int cycles=beginning?std::max(opts.cycles,opts.initialCycles):opts.cycles;
+        int cycles=cyclesDone=beginning?std::max(opts.cycles,opts.initialCycles):opts.cycles;
         for(int k=0;k<cycles;++k)cycle(e);
         beginning=false;
         volume(e,project,{l.pressure,l.w,provisional,liquid},d);
         [e setBytes:&c length:sizeof(c) atIndex:0];
-        run(rate,{liquid,flags});
+        pass(e,rate,{liquid,flags,provisional},MTLSizeMake(d.x,d.y,d.z),MTLSizeMake(16,4,2));
         [e endEncoding];
     }
+    // Repeat only pressure work, always projecting the same provisional
+    // velocity. Neither the material step nor the contacts may run twice.
+    void restoreProjection(){
+        auto& l=grid.front();
+        std::swap(l.pressure,l.other);
+    }
+    int refineProjection(CB cb,bool tryCuts=false){
+        const int count=std::min(tryCuts?1:4,opts.maxCycles-cyclesDone);
+        if(count<=0)throw std::runtime_error("Pressure iteration limit exceeded");
+        auto clear=[cb blitCommandEncoder];
+        [clear fillBuffer:flags range:NSMakeRange(16,4) value:0];
+        [clear fillBuffer:flags range:NSMakeRange(32,8) value:0];
+        [clear endEncoding];
+        auto e=[cb computeCommandEncoder];
+        auto& l=grid.front();
+        auto d=c.dim;
+        if(tryCuts){
+            e.label=@"Independent section flux projection";
+            [e setBytes:&d length:sizeof(d) atIndex:0];
+            pass(e,jumps,{provisional,l.w,cutFlux},MTLSizeMake(256*d.x,3,1),MTLSizeMake(256,1,1));
+            pass(e,prefix,{cutFlux,cutHead},MTLSizeMake(3,1,1),MTLSizeMake(3,1,1));
+            volume(e,seed,{cutHead,l.pressure,l.other},d);
+            std::swap(l.pressure,l.other);
+        }else{
+            e.label=@"Repeat MAC projection on the original pressure RHS";
+            for(int j=0;j<count;++j)cycle(e);
+        }
+        cyclesDone+=count;
+        volume(e,project,{l.pressure,l.w,provisional,liquid},d);
+        [e setBytes:&c length:sizeof(c) atIndex:0];
+        pass(e,rate,{liquid,flags,provisional},MTLSizeMake(d.x,d.y,d.z),MTLSizeMake(16,4,2));
+        [e endEncoding];
+        return count;
+    }
+    double tolerance(double initial)const{
+        return std::min(opts.absLimit+opts.relLimit*initial,
+                        opts.volumeLimit*double(c.fluid.x)/c.extent.w);
+    }
+    int projectionCycles()const{return cyclesDone;}
+    int maxCycles()const{return opts.maxCycles;}
     const WaterParams& params()const{return c;}
     size_t buffers()const{return bytes;}
     Buffer flow()const{return liquid;}

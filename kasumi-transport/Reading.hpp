@@ -1,5 +1,5 @@
 #pragma once
-#include "Transport.hpp"
+#include "Advance.hpp"
 #include <cstdio>
 struct Reading {
     double water=0,kinetic=0,defect=0,load=0,maxspeed=0,maxDiv=0,cfl=0,peakWater=0;
@@ -31,7 +31,7 @@ struct Reading {
                 if(!std::isfinite(f)||!std::isfinite(t))throw std::runtime_error("Nonfinite velocity");
                 if(pos[k]+1==d[k]&&(f!=0||t!=0))throw std::runtime_error("Boundary leak");
                 maxspeed=std::max(maxspeed,std::abs(f));
-                if(v[i].w>.5f)peakWater=std::max(peakWater,std::abs(f));
+                if(pos[k]+1<d[k] && v[i].w+v[i+s[k]].w>1.f)peakWater=std::max(peakWater,std::abs(f));
                 if(w[i][k]>0)kinetic+=f*f/w[i][k];
                 double low=pos[k]?double(v[i-s[k]][k]):0;
                 a+=f-low;b+=t-(pos[k]?double(u[i-s[k]][k]):0);
@@ -58,10 +58,11 @@ struct Reading {
         if(pairs%2)throw std::runtime_error("Unpaired contact");
         if(d.w)move/=d.w;
     }
-    void row(int tick,double ms)const{
-        printf("%d,%.6f,%.10g,%.9g,%.6g,%.6g,%.7g,%.7g,%.7g,%.6g,%.6g,%.6g,%.6g,%zu,%zu,%.6g,%.7g,%.7g,%u,%u,%.8g,%.9g,%llu,%.8g,%.8g,%.8g\n",
+    void row(int tick,double ms,const Interval& info)const{
+        printf("%d,%.6f,%.10g,%.9g,%.6g,%.6g,%.7g,%.7g,%.7g,%.6g,%.6g,%.6g,%.6g,%zu,%zu,%.6g,%.7g,%.7g,%u,%u,%.8g,%.9g,%llu,%.8g,%.8g,%.8g,%u,%u,%u,%.9g,%.9g,%.8g,%.8g\n",
             tick,ms,water,kinetic,std::sqrt(defect),std::sqrt(defect/std::max(1.e-30,load)),
-            maxDiv,maxspeed,peakWater,cfl,move,maxGrain,spin,pairs/2,wall,depth,slip,impact,errors,parts,maxInput,rounded,(unsigned long long)skipped,over,under,div);
+            maxDiv,maxspeed,peakWater,cfl,move,maxGrain,spin,pairs/2,wall,depth,slip,impact,errors,parts,maxInput,rounded,(unsigned long long)skipped,over,under,div,
+            info.extraCycles,info.cutTrials,info.cutUsed,info.minStep,info.maxStep,info.imbalance,info.residualFraction);
         fflush(stdout);
     }
 };
