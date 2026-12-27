@@ -1,0 +1,376 @@
+#pragma once
+#include "Transport.h"
+
+// Axisymmetric homogeneous bodies, linear velocity and world-space angular
+// momentum per unit mass. The caller has already applied all external forces.
+// Positions and axes are sampled at the beginning of the discrete contact step.
+namespace ct {
+constant uint invalid = 0xffffffffu;
+inline uint3 cell(float3 x, constant ContactParams& p){
+    // Correct a quotient rounded across an integer boundary. With a diameter
+    // no larger than a bin, every overlapping pair then occupies touching bins.
+    float width=p.law.x;
+    float3 g=floor(x/width);
+    g+=select(float3(0.f),float3(-1.f),fma(-g,width,x)<0.f);
+    g+=select(float3(0.f),float3(1.f),fma(-g-1.f,width,x)>=0.f);
+    return min(uint3(max(g,0.f)),p.bins.xyz-1u);
+}
+inline uint linear(uint3 q, uint3 bins){return q.x+bins.x*(q.y+bins.y*q.z);}
+
+inline bool valid(Grain g,constant ContactParams& p){
+    return all(isfinite(g.x)) && all(isfinite(g.n)) && all(isfinite(g.u)) && all(isfinite(g.ell)) &&
+        all(g.x.xyz>=0.f) && all(g.x.xyz<=p.box.xyz) && g.u.w>0.f &&
+        g.x.w>0.f && g.n.w>0.f && abs(dot(g.n.xyz,g.n.xyz)-1.f)<1.e-3f &&
+        2.f*max(g.x.w,g.n.w)<=p.law.x && all(2.f*max(g.x.w,g.n.w)<=p.box.xyz) &&
+        g.n.w>=.59999f*g.x.w && g.n.w<=1.50001f*g.x.w;
+}
+// Normalizing accepted input removes roundoff drift from both the inertia
+// and shape tensor. The rank-one inverse assumes unit eigenvectors.
+inline Grain oriented(Grain g){g.n.xyz=normalize(g.n.xyz);return g;}
+inline float mass(Grain g){return 4.18879020478639f*g.u.w*g.x.w*g.x.w*g.n.w;}
+inline float3 inertiaInverse(Grain g,float3 l){
+    float a2=g.x.w*g.x.w, c2=g.n.w*g.n.w;
+    float normal=2.5f/a2,tangent=5.f/(a2+c2);
+    return tangent*l+g.n.xyz*((normal-tangent)*dot(g.n.xyz,l));
+}
+inline float3 supportMatrix(Grain g,float3 w){
+    float a2=g.x.w*g.x.w;
+    return a2*w+(g.n.w*g.n.w-a2)*dot(w,g.n.xyz)*g.n.xyz;
+}
+inline float3 support(Grain g,float3 n){
+    float3 a=supportMatrix(g,n);
+    return a*rsqrt(dot(a,n));
+}
+
+// Two rank-one updates invert C=(1-t)A+tB up to scale s. In exact
+// arithmetic apply(d)=s C^-1 d. The scale cancels from the normal vector.
+struct Inverse {
+    float3 u,v;float s,h,k;
+    float3 apply(float3 d) const {
+        return d-(h*dot(u,d))*u-(k*dot(v,d))*v;
+    }
+};
+inline Inverse pencil(Grain a,Grain b,float t){
+    float a2=a.x.w*a.x.w, b2=b.x.w*b.x.w;
+    float s=(1.f-t)*a2+t*b2;
+    float alpha=(1.f-t)*(a.n.w*a.n.w-a2);
+    float beta=t*(b.n.w*b.n.w-b2);
+    float h=alpha/(s+alpha);
+    float3 v=b.n.xyz-(h*dot(a.n.xyz,b.n.xyz))*a.n.xyz;
+    float k=beta/(s+beta*dot(v,b.n.xyz));
+    return {a.n.xyz,v,s,h,k};
+}
+struct Hit { float3 axis;float depth; };
+// Perram-Wertheim maximizer of t(1-t) d.C^-1 d. The derivative has the
+// sign of (1-t)^2 w.Aw-t^2 w.Bw and the curvature is -2 Aw.C^-1 Bw,
+// with w=C^-1 d. Newton steps stay inside a contracting bracket.
+inline Hit overlap(Grain a,Grain b,float3 d,float r2){
+    if(r2<=0.f)return {float3(1,0,0),a.x.w+b.x.w};
+    float3 n=d*rsqrt(r2);
+    if(a.x.w==a.n.w && b.x.w==b.n.w)
+        return {n,a.x.w+b.x.w-sqrt(r2)};
+    float aa=sqrt(dot(n,supportMatrix(a,n))),bb=sqrt(dot(n,supportMatrix(b,n)));
+    // One separating direction is sufficient for rejection.
+    if(aa+bb<sqrt(r2)*(1.f-2.e-6f))return {n,-1.f};
+    float t=aa/(aa+bb),lo=0.f,hi=1.f;
+    for(uint i=0;i<24;++i){
+        Inverse c=pencil(a,b,t);
+        float3 w=c.apply(d);
+        float3 u=supportMatrix(a,w),v=supportMatrix(b,w);
+        float f=(1.f-t)*(1.f-t)*dot(w,u)-t*t*dot(w,v);
+        float shift=.5f*c.s*f/dot(u,c.apply(v));
+        if(abs(shift)<2.e-6f)break;
+        if(f>0.f)lo=t;else hi=t;
+        t=(i<6 && t+shift>lo && t+shift<hi)?t+shift:.5f*(lo+hi);
+    }
+    n=normalize(pencil(a,b,t).apply(d));
+    float distance=sqrt(dot(n,supportMatrix(a,n)))+sqrt(dot(n,supportMatrix(b,n)));
+    return {n,distance-dot(d,n)};
+}
+inline float radius(Grain g){return max(g.x.w,g.n.w);}
+inline Hit classify(Grain a,Grain b){
+    float3 d=b.x.xyz-a.x.xyz;
+    float bound=radius(a)+radius(b), r2=dot(d,d);
+    if(r2>bound*bound*(1.f+2.e-6f))return {float3(0),-1.f};
+    return overlap(a,b,d,r2);
+}
+} // namespace ct
+
+// Null is zero and all valid links are one-based. Insertion is parallel.
+// Sorting each occupied list gives a fixed accumulation order for every row.
+kernel void ctInsert(device const Grain* bodies [[buffer(0)]],
+                     device atomic_uint* heads [[buffer(1)]],
+                     device uint* links [[buffer(2)]],
+                     constant ContactParams& p [[buffer(3)]],
+                     uint i [[thread_position_in_grid]]){
+    Grain a=bodies[i];
+    if(!ct::valid(a,p)){links[i]=ct::invalid;return;}
+    uint bin=ct::linear(ct::cell(a.x.xyz,p),p.bins.xyz);
+    links[i]=atomic_exchange_explicit(heads+bin,i+1u,memory_order_relaxed);
+}
+kernel void ctSort(device atomic_uint* heads [[buffer(0)]],
+                   device uint* links [[buffer(1)]],
+                   constant ContactParams& domain [[buffer(3)]],
+                   device atomic_uint* schedule [[buffer(5)]],
+                   uint cell [[thread_position_in_grid]]){
+    uint start=atomic_load_explicit(heads+cell,memory_order_relaxed);
+    uint size=start?1u:0u;
+    if(start && links[start-1]){
+        size=0u;
+        // Bottom-up linked merge. Storage does not depend on peak occupancy.
+        for(uint width=1u;;width*=2u){
+            uint tail=0,p=start,merges=0;
+            start=0;
+            while(p){
+                ++merges;
+                // On the first pass each merge takes two items, except at
+                // the tail. A pathological pile of over 512 in one bin fails
+                // the entire step rather than silently dropping neighbours.
+                if(merges>256){
+                    atomic_store_explicit(heads+domain.bins.x*domain.bins.y*domain.bins.z,16u,memory_order_relaxed);
+                    return;
+                }
+                uint q=p,a=0,b=width;
+                while(q&&a<width){q=links[q-1];++a;}
+                while(a || (q&&b)){
+                    uint e;
+                    if(a && (!q||!b||p<q)){e=p;p=links[p-1];--a;}
+                    else {e=q;q=links[q-1];--b;}
+                    if(width==1u)++size;
+                    if(tail)links[tail-1]=e;else start=e;
+                    tail=e;
+                }
+                p=q;
+            }
+            links[tail-1]=0;
+            if(merges==1)break;
+        }
+        atomic_store_explicit(heads+cell,start,memory_order_relaxed);
+    }
+    // A control build dispatches queries in input order. The normal path
+    // reserves one contiguous range per SIMD group of neighbouring bins.
+    // Only dispatch order changes. Sorted lists and storage IDs stay fixed.
+#ifndef KASUMI_CONTACT_BY_ID
+    uint first=simd_prefix_exclusive_sum(size);
+    uint total=simd_sum(size);
+    uint next=0;
+    if(simd_is_first() && total)next=atomic_fetch_add_explicit(schedule,total,memory_order_relaxed);
+    first+=simd_broadcast_first(next)+1u;
+    while(start){
+        atomic_store_explicit(schedule+first++,start-1,memory_order_relaxed);
+        start=links[start-1];
+    }
+#else
+    (void)schedule;(void)size;
+#endif
+}
+
+// Per-unit-mass velocity response at the point of application.
+namespace ct {
+inline float3 response(Grain g,float3 arm,float3 impulse){
+    return impulse+cross(inertiaInverse(g,cross(arm,impulse)),arm);
+}
+inline float3 velocity(Grain g,float3 arm){
+    return g.u.xyz+cross(inertiaInverse(g,g.ell.xyz),arm);
+}
+// y and z are the friction and restitution coefficients, w is Baumgarte
+// stabilization. The tangential solve follows the normal impulse so it
+// also sees a normal impact's change of tangential speed.
+inline float3 impulse(Grain a,Grain b,float3 ra,float3 rb,Hit hit,constant ContactParams& p){
+    float3 n=hit.axis;
+    float ia=1.f/mass(a),ib=1.f/mass(b);
+    float3 relative=velocity(b,rb)-velocity(a,ra);
+    float speed=dot(relative,n);
+    float jump=p.law.w*hit.depth/p.box.w-p.law.z*min(speed,0.f)-speed;
+    if(jump<=0.f)return float3(0);
+    float3 kn=ia*response(a,ra,n)+ib*response(b,rb,n);
+    float jn=jump/dot(kn,n);
+    float3 j=jn*n;
+    if(p.law.y>0.f){
+        float3 v=relative+jn*kn;
+        float3 tangent=v-dot(v,n)*n;
+        float t2=dot(tangent,tangent);
+        if(t2>1.e-22f){
+            float3 t=tangent*rsqrt(t2);
+            float3 kt=ia*response(a,ra,t)+ib*response(b,rb,t);
+            j-=min(p.law.y*jn,sqrt(t2)/dot(t,kt))*t;
+        }
+    }
+    return j;
+}
+struct Update {
+    float3 du,dl;
+    float depth;
+    uint count,bad;
+};
+// The lower id is always a. Both directions use the same contact point
+// and common denominator, so the two linear and angular impulses balance.
+inline void addPair(thread Update& sum, uint i,uint j, Grain a,Grain b, Hit hit,
+                    device const uint4* rows,constant ContactParams& p){
+    ++sum.count;sum.depth=max(sum.depth,hit.depth);
+    float3 d=b.x.xyz-a.x.xyz;
+    if(dot(d,d)==0.f)sum.bad|=2;
+    float3 ra=.5f*(d+support(a,hit.axis)-support(b,hit.axis)),rb=ra-d;
+    uint degree=max(rows[i].w,rows[j].w);
+    float3 jpair=impulse(a,b,ra,rb,hit,p)/float(max(1u,degree));
+    float3 delta=i<j?-jpair/mass(a):jpair/mass(b);
+    sum.du+=delta;
+    sum.dl+=cross(i<j?ra:rb,delta);
+}
+inline void applyWall(thread Grain& a,float3 n,float3 arm,constant ContactParams& p){
+    float3 v=velocity(a,arm);
+    float speed=dot(v,n);
+    if(speed<=0.f)return;
+    float3 kn=response(a,arm,n);
+    float jn=(1.f+p.law.z)*speed/dot(n,kn);
+    float3 j=-jn*n;
+    float3 after=v-jn*kn;
+    float3 slip=after-n*dot(after,n);
+    float t2=dot(slip,slip);
+    if(p.law.y>0.f && t2>1.e-22f){
+        float3 t=slip*rsqrt(t2);
+        j-=min(jn*p.law.y,sqrt(t2)/dot(t,response(a,arm,t)))*t;
+    }
+    a.u.xyz+=j;
+    a.ell.xyz+=cross(arm,j);
+}
+inline uint drift(thread Grain& a,constant ContactParams& p){
+    a.x.xyz+=p.box.w*a.u.xyz;
+    // A torque-free body of revolution: the material symmetry axis follows
+    // a rotation about fixed world angular momentum at |L|/I_perp.
+    float3 l=a.ell.xyz;
+    float m=dot(l,l);
+    float3 n=a.n.xyz;
+    if(m>0.f){
+        float theta=p.box.w*sqrt(m)*5.f/(a.x.w*a.x.w+a.n.w*a.n.w);
+        float3 axis=l*rsqrt(m);
+        float c=cos(theta);
+        n=c*n+sin(theta)*cross(axis,n)+(1.f-c)*dot(axis,n)*axis;
+    }
+    a.n.xyz=normalize(n);
+    uint hits=0;
+    for(int j=0;j<3;++j){
+        if(min(a.x[j],p.box[j]-a.x[j])>radius(a))continue;
+        float3 wall=float3(0);wall[j]=1.f;
+        float3 arm=support(a,wall);
+        if(a.x[j]<=arm[j]){
+            a.x[j]=arm[j];
+            applyWall(a,-wall,-arm,p);++hits;
+        }else if(a.x[j]>=p.box[j]-arm[j]){
+            a.x[j]=p.box[j]-arm[j];
+            applyWall(a,wall,arm,p);++hits;
+        }
+    }
+    return hits;
+}
+
+// Cache up to seven neighbours. The next dispatch consumes slots 4-7
+// from that body's own diagnostics lane before writing the final record.
+// Longer rows traverse the same complete cell lists in the second pass.
+inline void note(uint i,uint j,Grain me,device const Grain* bodies,thread uint4& row,thread uint4& extra){
+    Grain other=oriented(bodies[j]);
+    Hit hit=i<j?classify(me,other):classify(other,me);
+    if(hit.depth>0.f){
+        if(row.w<3u)row[row.w]=j;
+        else if(row.w<7u)extra[row.w-3u]=j;
+        ++row.w;
+    }
+}
+template<bool discover>
+inline void walk(uint i,Grain me,device const Grain* bodies,device const uint* heads,
+                 device const uint* links,device const uint4* rows,
+                 constant ContactParams& p,thread uint4& row,thread uint4& extra,thread Update& sum){
+    uint3 grid=p.bins.xyz,pos=cell(me.x.xyz,p);
+    uint3 lo=max(pos,1u)-1u,hi=min(grid,pos+2u);
+    float bound=.5f*p.law.x+radius(me);
+    float cutoff=bound*bound*(1.f+2.e-6f);
+    // Batch centre-distance candidates so that narrow tests line up
+    // across lanes. Drain a full batch and flush the tail before returning.
+    uint4 first=0,second=0;uint count=0;
+    for(uint z=lo.z;z<hi.z;++z)for(uint y=lo.y;y<hi.y;++y){
+        uint base=(z*grid.y+y)*grid.x;
+        for(uint x=lo.x;x<hi.x;++x){
+            uint current=heads[base+x];
+            while(current){
+                uint j=current-1;
+                current=links[j];
+                if(j==i)continue;
+                float3 d=bodies[j].x.xyz-me.x.xyz;
+                if(dot(d,d)>cutoff)continue;
+                if(discover){
+                    if(count<4u)first[count]=j;else second[count-4u]=j;
+                    if(++count==8u){
+                        for(uint k=0;k<8;++k)note(i,k<4?first[k]:second[k-4],me,bodies,row,extra);
+                        count=0;
+                    }
+                }else {
+                    Grain other=ct::oriented(bodies[j]);
+                    Grain a=i<j?me:other,b=i<j?other:me;
+                    Hit hit=classify(a,b);
+                    if(hit.depth>0.f)addPair(sum,i,j,a,b,hit,rows,p);
+                }
+            }
+        }
+    }
+    if(discover)for(uint k=0;k<count;++k)note(i,k<4?first[k]:second[k-4],me,bodies,row,extra);
+}
+} // namespace ct
+
+kernel void ctFind(device const Grain* bodies [[buffer(0)]],
+                   device const uint* heads [[buffer(1)]],
+                   device const uint* links [[buffer(2)]],
+                   constant ContactParams& p [[buffer(3)]],
+                   device uint4* rows [[buffer(4)]],
+                   device const uint* schedule [[buffer(5)]],
+                   device uint4* extras [[buffer(6)]],
+                   uint i [[thread_position_in_grid]]){
+    if(heads[p.bins.x*p.bins.y*p.bins.z])return;
+#ifndef KASUMI_CONTACT_BY_ID
+    if(i>=schedule[0])return;
+    i=schedule[1+i];
+#else
+    (void)schedule;
+#endif
+    uint4 row=0,extra=0;
+    ct::Update ignored={};
+    if(links[i]!=ct::invalid)ct::walk<true>(i,ct::oriented(bodies[i]),bodies,heads,links,rows,p,row,extra,ignored);
+    if(row.w>3u)extras[i]=extra;
+    rows[i]=row;
+}
+
+kernel void ctApply(device const Grain* bodies [[buffer(0)]],
+                    device const uint* heads [[buffer(1)]],
+                    device const uint* links [[buffer(2)]],
+                    constant ContactParams& p [[buffer(3)]],
+                    device const uint4* rows [[buffer(4)]],
+                    device Grain* output [[buffer(5)]],
+                    device uint4* diagnostics [[buffer(6)]],
+                    uint i [[thread_position_in_grid]]){
+    Grain me=bodies[i];
+    if(heads[p.bins.x*p.bins.y*p.bins.z]){
+        output[i]=me;diagnostics[i]=as_type<uint4>(float4(0,0,0,16));return;
+    }
+    if(links[i]==ct::invalid){
+        output[i]=me;diagnostics[i]=as_type<uint4>(float4(0,0,0,1));return;
+    }
+    me=ct::oriented(me);
+    uint4 row=rows[i];
+    ct::Update sum={};
+    uint4 extra=row.w>3u?diagnostics[i]:uint4(0);
+    if(row.w<=7u){
+        for(uint k=0;k<row.w;++k){
+            uint j=k<3u?row[k]:extra[k-3u];
+            Grain other=ct::oriented(bodies[j]);
+            Grain a=i<j?me:other,b=i<j?other:me;
+            ct::Hit hit=ct::classify(a,b);
+            if(hit.depth>0.f)ct::addPair(sum,i,j,a,b,hit,rows,p);
+        }
+    }else ct::walk<false>(i,me,bodies,heads,links,rows,p,row,extra,sum);
+    if(sum.count!=row.w)sum.bad|=4;
+    me.u.xyz+=sum.du;
+    me.ell.xyz+=sum.dl;
+    uint walls=ct::drift(me,p);
+    if(!ct::valid(me,p))sum.bad|=8;
+    output[i]=me;
+    diagnostics[i]=as_type<uint4>(float4(float(sum.count),sum.depth,float(walls),float(sum.bad)));
+}
