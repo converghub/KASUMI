@@ -1,0 +1,110 @@
+theorem	module	declaration
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.diff_rule
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.signed_ratio
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.diff_bound
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.coefficient_limits
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.coefficient_width
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.coefficient_inside
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.local_mono
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.local_width
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.local_nested
+Theorem 1	ReviewCage	Kasumi.InstrumentReview.local_inside
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.basic_product
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.enclosed
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.linear_width
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.upper_product
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.lower_product
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.width_subinterval
+Lemma 2	ReviewProduct	Kasumi.InstrumentReview.capped_width
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.pressure_clock
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.relative_width
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.late_bound
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.improved
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.physical_certificate
+Theorem 3	ReviewPhysical	Kasumi.InstrumentReview.fixed_cap
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.mesh_iff
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.kernel_eq
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.mesh_bound
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.sweep_eq
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.smaller_eq
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.bracketed
+Theorem 3 rational transfer	ReviewRational	Kasumi.InstrumentReview.reduced_cost
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.inside_energy
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.receipt_bound
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.receipt_offset
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.receipt_eq
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.certified_receipt
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.genuine_six
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.impact
+Proposition 5	ReviewReceipt	Kasumi.InstrumentReview.comparison
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.coeff_cast
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.mesh_nonneg
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.coeff_mono
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.gap_estimate
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.fee_cast
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.pilot_limits
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.power_decay
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.upper_decay
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.pilot_antitone
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.pilot_result
+Theorem 6	ReviewPilot	Kasumi.InstrumentReview.firstIndex_ok
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.difference_ne
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.allowance
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.sum_nonpos
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.positive_fee
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.zero_fee
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.selected_sound
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.selected_none
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.meets
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.same_failure
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.automatic_ok
+Corollary 7 positive orders	ReviewAuto	Kasumi.InstrumentReview.automatic_six
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.first_iff
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.no_larger
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.choices
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.same_none
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.earliest
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.never_later
+Corollary 7	ReviewHybrid	Kasumi.InstrumentReview.hybrid_six
+Section 2	BuriedFVComplete	Kasumi.BuriedFV.complete
+Section 2	BoxPhysical	Kasumi.PressureBox.measured_terms
+Section 2	BoxPhysical	Kasumi.PressureBox.model
+Section 2	BoxSigned	Kasumi.PressureBox.signed_iff
+Section 3 original intervals	BuriedFVSeries	Kasumi.BuriedFV.c_recur
+Section 3 original intervals	BuriedFVSeries	Kasumi.BuriedFV.c_bounds
+Section 3 original intervals	BuriedFVRational	Kasumi.BuriedFV.rational_bounds
+Section 3 original intervals	BuriedFVRational	Kasumi.BuriedFV.rational_width
+Section 3 original intervals	BuriedFVRational	Kasumi.BuriedFV.cage
+Section 3 rational recurrence	BuriedFVRatKernel	Kasumi.BuriedFV.series_cast
+Lemma 2	BoxPowerTails	Kasumi.PressureBox.mixed
+Lemma 2	BoxPowerTails	Kasumi.PressureBox.decay_cap
+Lemma 2	BoxPowerTails	Kasumi.PressureBox.width_sharp
+Proposition 5	BoxEstimator	Kasumi.PressureBox.realizable
+Proposition 5	BoxEstimator	Kasumi.PressureBox.actual_optimum
+Proposition 5	BoxSix	Kasumi.PressureBox.six_attain
+Proposition 5	BoxSix	Kasumi.PressureBox.physical_iff
+Proposition 5	BoxAdaptive	Kasumi.PressureBox.adjusted_possible
+Proposition 5	BoxAdaptive	Kasumi.PressureBox.adjusted_bound
+Proposition 5	BoxAdaptive	Kasumi.PressureBox.robust_iff
+Proposition 5	BoxAdaptive	Kasumi.PressureBox.stop_exactly
+Proposition 5	BoxTube	Kasumi.PressureBox.width_lower
+Proposition 5	BoxTube	Kasumi.PressureBox.tube_lower
+Proposition 5	BoxGuard	Kasumi.PressureBox.scalar_guard
+Proposition 5	BoxGuard	Kasumi.PressureBox.interval_guard
+Proposition 5 order zero	BoxGuarantee	Kasumi.PressureBox.optimal_receipt
+Proposition 5 order zero	BoxGuarantee	Kasumi.PressureBox.six_device
+Section 6.2	BoxRational	Kasumi.PressureBox.run_eq
+Section 6.2	BoxRational	Kasumi.PressureBox.run_realizes
+Theorem 6	BoxPowerExact	Kasumi.PressureBox.envelope_bounds
+Theorem 6	BoxPowerExact	Kasumi.PressureBox.clock_exact
+Theorem 6	BoxPowerSearch	Kasumi.PressureBox.search_ok
+Theorem 6	BoxOrder	Kasumi.PressureBox.cost_enough
+Theorem 6	BoxOrder	Kasumi.PressureBox.goal_iff
+Corollary 7	BoxAuto	Kasumi.PressureBox.minimal
+Corollary 7	BoxPowerPilot	Kasumi.PressureBox.short_eq
+Corollary 7	BoxPowerPilot	Kasumi.PressureBox.no_zero_budget
+Section 9	BoxCenterQ	Kasumi.PressureBox.prepared
+Section 9	BoxDevice	Kasumi.PressureBox.permit
+Section 9	BuriedFVRatInput	Kasumi.BuriedFV.qSchedule
+Section 9	NumericInput	Kasumi.NumericInput.sign_only
+Section 9	NumericInput	Kasumi.NumericInput.no_zero_divisor

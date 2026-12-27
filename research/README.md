@@ -9,6 +9,7 @@
 | 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) · [数値例を実行](records/ledger/README.md) |
 | 02 | 追加の圧力測定を何本まで減らせるか。5次と6次の境界を決め、六項の誤差目標を等号まで判定する | [英語論文](output/pdf/condition.pdf) · [編集用原稿](papers/condition.typ) · [日本語要旨と実行例](records/condition/README.md) · [Lean の対応表](records/condition/claims.tsv) |
 | 03 | 圧力計に許す誤差幅をどこまで広げられるか。任意次数のモニック多項式で最良となる範囲と境界を求める | [英語論文](output/pdf/finite-width.pdf) · [編集用原稿](papers/finite-width.typ) · [日本語要旨と実行例](records/finite-width/README.md) · [Lean の対応表](records/finite-width/claims.tsv) |
+| 06 | 同じ観測・同じ正次数で、空間離散後のエネルギー増分の計算区間をどれだけ狭められるか | [英語論文](output/pdf/hybrid.pdf) · [編集用原稿](papers/hybrid.typ) · [日本語要旨と実行例](records/hybrid/README.md) · [Lean の対応表](records/hybrid/claims.tsv) |
 
 ## 証明を調べる
 
