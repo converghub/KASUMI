@@ -1,6 +1,7 @@
 """Recompile an article's Lean import closure, audit and replay it from scratch."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -56,6 +57,7 @@ def main():
     parser.add_argument('target', choices=choices + ['all'])
     parser.add_argument('--list', action='store_true', help='print the source closure and SHA-256')
     parser.add_argument('--record', action='store_true', help='save a summary after successful replay')
+    parser.add_argument('--keep', action='store_true', help='retain compiled modules for examples')
     opt = parser.parse_args()
     record = HERE/'records'/opt.target
     if opt.target == 'all':
@@ -104,12 +106,19 @@ def main():
              'proof', str(lib), python, str(logs))
         if digest(local) != fingerprint:
             raise RuntimeError('Proof sources changed during replay')
+        if opt.keep:
+            out.rename(logs/'olean')
     result = (logs/'audit.log').read_text().strip().splitlines()
     replay = (logs/'replay.log').read_text().strip().splitlines()[-1]
     if not result[-1].startswith('AUDIT ') or result[-1][6:] != replay[7:]:
         raise RuntimeError('Replay differs from audit')
     summary = '\n'.join(['source-sha256 '+fingerprint, *result[:3], *result[-2:], replay])+'\n'
     print(summary)
+    if opt.keep:
+        compiled = {n: hashlib.sha256((logs/'olean'/(n+'.olean')).read_bytes()).hexdigest()
+                    for n in local}
+        (logs/'compiled.json').write_text(json.dumps(dict(sources=fingerprint, modules=compiled),
+                                                      indent=2, sort_keys=True)+'\n')
     if opt.record:
         record.mkdir(parents=True, exist_ok=True)
         (record/'audit.txt').write_text(summary)

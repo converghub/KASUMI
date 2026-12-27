@@ -389,3 +389,32 @@ An AI coding assistant helped develop the mathematical arguments, Lean proofs an
 #ref(4)[J. Alonso, P. Martín and P. L. Papini (2026). Wheeling around Chebyshev centers and Jung constant in normed planes. #emph[Rendiconti del Circolo Matematico di Palermo] 75, 131. #link("https://doi.org/10.1007/s12215-026-01436-4")[doi.org/10.1007/s12215-026-01436-4]]
 #ref(5)[K. Schaal and V. Springel (2015). Shock finding on a moving mesh. I. Shock statistics in non-radiative cosmological simulations. #emph[Monthly Notices of the Royal Astronomical Society] 446, 3992–4007. #link("https://doi.org/10.1093/mnras/stu2386")[doi.org/10.1093/mnras/stu2386]]
 ]
+
+#linebreak-section([A], [An executable error certificate])
+
+For the sum $X+Y+J$, both intermediate energy levels cancel. In particular, the exact marginal interval for the signed numerical contribution is
+$ [N F-4T(b+3N), N F-4T(a+3N)]. $
+Both endpoints are attained. Its optimal scalar radius is $A$, independent of the approximation order. The midpoint need not coincide with the sum of the three entries of a jointly optimal report. The reader returns this interval alongside the six entries.
+
+== A.1#h(.45em)First order that certifies a target
+
+For $x=x_j$ in Section 5, use $c_0=1$, $c_1=c_2=0$ and
+$ (k+3)c_(k+3)=(k+1)c_(k+1)+2c_k, quad p_n(x)=sum_(k=0)^n c_k x^k. $
+These coefficients are those of $(1+x)exp(-2x)/(1-x)$ and lie between zero and one by induction. The geometric tail gives
+$ L_n(x)=(1-x)/(1+x) p_n(x) <= exp(-2x) <= L_n(x)+x^(n+1)/(1+x) = U_n(x). $
+All endpoints lie in $[0,1]$. Multiply over the steps and subtract the resulting bounds from one in reverse order. The total half-width is
+$ h_n=N/(2rho) (product_j U_n(x_j) - product_j L_n(x_j)). $
+
+#lead([Proposition A.1.])[
+For $eta=R-A+epsilon>0$ the reader returns the least order $n>=0$ with $h_n<=eta$. Its six estimates sum to $N F$ and each is within $R+epsilon$ of the physical comparison, for every admissible pressure vector. Here $epsilon>=0$.
+]
+
+#proof[Telescoping the product and using $sum_j x_j <= 1/14$ gives $h_n<=N/(2rho) dot 14^(-(n+1))$. Thus a finite search suffices. Theorem 4 makes $h_n<=eta$ necessary and sufficient for the independent interval problem. Test orders in sequence and use the clipped shift at the first success. For $eta=0$ the reader also accepts a zero initial width. Otherwise it may return the symbolic pressure result alone.]
+
+== A.2#h(.45em)Exact checks
+
+For Section 8 use one step of length $1/128$ and $epsilon=0$. The allowed half-width is $107/535040$. At order zero $h_0=4/10675$ and the certified bound is $34073/5465600$. At order one $h_1=8/4536875$ and the shifted estimate attains $R=1621/267520$. The order counts terms retained through degree $n$, including possible zero coefficients.
+
+The companion program checked 313 input lines. Of 288 valid lines, 68 requested the pressure result alone, 60 achieved $R$, 127 returned a larger bound and 33 returned a symbolic result. Another 25 were rejected. A separate rational calculation enumerated slice vertices for at most eight gauges and used symmetry for larger equal boxes, up to 1,024. It also checked the exponential against alternating Taylor bounds.
+
+#tight[#slot([Formal anchors.])[`BoxSigned.signed_iff`, `BoxClip.combinedQ`, `BoxGuarantee.optimal_receipt` and `BoxAuto.minimal`, `returns`, `honest`. Here prefixes denote files. See `records/ledger` for inputs and checks.]]

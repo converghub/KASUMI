@@ -6,7 +6,7 @@
 
 | 番号 | 研究上の問い | 原稿と証明 |
 |---|---|---|
-| 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) |
+| 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) · [数値例を実行](records/ledger/README.md) |
 
 ## 証明を調べる
 
@@ -19,10 +19,12 @@ cd research
 (cd proofs && lake update && lake exe cache get)
 python3 verify.py pressure --list
 python3 verify.py pressure
-python3 verify.py ledger
+python3 verify.py ledger --keep
+python3 -B check_records.py
+python3 examples/check_ledger.py build/ledger-cases
 ```
 
-`python3 verify.py all` でこのディレクトリに収めた全形式化をまとめて再検査します。各回の詳細なログは `build/` 内の新しいディレクトリに保存されます。`--list` は検査対象とソース指紋の確認用です。`--record` はカーネル再検査との一致を確認した後に検査結果の要約を保存します。既存の検査記録と照合する際は、対象ファイルと監査プログラムから再計算した指紋を確認してください。
+`--keep` は再検査済みのコンパイル結果を数値例用に保持します。`check_records.py` は保存した証明ファイルの指紋と定理名を照合します。`python3 verify.py all` でこのディレクトリに収めた全形式化をまとめて再検査します。各回の詳細なログは `build/` 内の新しいディレクトリに保存されます。`--list` は検査対象とソース指紋の確認用です。`--record` はカーネル再検査との一致を確認した後に検査結果の要約を保存します。既存の検査記録と照合する際は、対象ファイルと監査プログラムから再計算した指紋を確認してください。
 
 検査ではローカルのコンパイル結果を用いず、`--trust=0 -DwarningAsError=true` で作り直します。定理の依存公理には `propext`、`Classical.choice`、`Quot.sound` だけを認めます。明示的に命名した定理・補題の数と、コンパイラが生成したものを含むカーネル内の定理数は異なります。実行専用の宣言は再検査の対象外です。定理の省略、再検査と監査の件数不一致、ローカルで追加した公理があれば検査は失敗します。
 

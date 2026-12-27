@@ -3,3 +3,12 @@ example	BoxExample	Kasumi.PressureBox.sample_values
 example	BoxExample	Kasumi.PressureBox.sharp_sample
 ordering guard	BoxExample	Kasumi.PressureBox.crossing_intervals
 rational transfer	BoxDeviceCast	Kasumi.PressureBox.report_cast
+interval optimum	BoxGuarantee	Kasumi.PressureBox.optimal_receipt
+all orders	BoxGuarantee	Kasumi.PressureBox.six_device
+first admissible order	BoxAuto	Kasumi.PressureBox.minimal
+positive tolerance	BoxAuto	Kasumi.PressureBox.returns
+automatic report	BoxAuto	Kasumi.PressureBox.honest
+signed total	BoxSigned	Kasumi.PressureBox.signed_iff
+sharp rational endpoints	BoxClip	Kasumi.PressureBox.combinedQ
+clipping	BoxClip	Kasumi.PressureBox.clipped_sumQ
+strict parser	NumericInput	Kasumi.NumericInput.sign_only

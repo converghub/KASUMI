@@ -1,2 +1,2 @@
-BoxExample
+BoxClip
 NumericInput
