@@ -9,6 +9,8 @@
 #include <vector>
 #include "Render.hpp"
 #include "Still.hpp"
+#include "Chamber.hpp"
+#include "SolidImport.hpp"
 
 namespace {
 NSString *local(NSString *key) {
@@ -108,7 +110,7 @@ void reportFailure(NSString *details) {
         for (auto x : {_leftRule,_rightRule}) rounded(NSMakeRect(x,26,1,18),.5,ink(.2));
         if (_hint.length) {
             // Center the hint in the gap between the transport and the heater.
-            label(_hint, NSMakePoint(w*.5-20,35),[NSFont systemFontOfSize:12 weight:NSFontWeightRegular],ink(.69),.12);
+            label(_hint, NSMakePoint(w*.5+38,35),[NSFont systemFontOfSize:12 weight:NSFontWeightRegular],ink(.69),.12);
         }
     }
 }
@@ -144,7 +146,7 @@ void reportFailure(NSString *details) {
 - (void)drawRect:(NSRect)dirty {
     const CGFloat x=NSMidX(self.bounds),y=NSMidY(self.bounds);
     const bool down=self.isHighlighted;
-    NSColor *color=_primary?night():(_accented?copper():ink(down?.68:(_hover?1:.90)));
+    NSColor *color=!self.enabled?ink(.28):_primary?night():(_accented?copper():ink(down?.68:(_hover?1:.90)));
     if (_primary) {
         const CGFloat r=down?15:16;
         rounded(NSMakeRect(x-r,y-r,2*r,2*r),r,_hover?copper():ink(.96));
@@ -188,7 +190,12 @@ void reportFailure(NSString *details) {
 - (void)mouseDragged:(NSEvent *)event { [self moveThumb:event]; }
 @end
 
-@interface KAPlayer : NSView <MTKViewDelegate, NSMenuItemValidation>
+#include "ObjectPanel.inc"
+
+@interface KAPlayer : NSView <MTKViewDelegate, NSMenuItemValidation, NSDraggingDestination>
+- (void)startObjects;
+- (void)openURL:(NSURL *)url;
+- (void)checkObjects;
 - (void)installMenus;
 - (void)selfCheck;
 - (void)shutdown;
@@ -200,6 +207,9 @@ void reportFailure(NSString *details) {
     KABand *_top, *_bottom;
     KAButton *_play, *_replay, *_burst, *_mode, *_hide, *_full, *_tour, *_quality, *_save;
     KAHeat *_heat;
+    KAButton *_objects;
+    KAControls *_editor;
+    EditSession _ed;
     NSTextField *_clock,*_performance;
     double _startTime,_lastTime,_firstSubmitted;
     bool _started;
@@ -272,6 +282,8 @@ void reportFailure(NSString *details) {
     _quality=[self button:@"sparkles" text:@"" help:@"Fine optics  ·  Q" action:@selector(fine:)];
     _save=[self button:@"camera" text:@"" help:@"Save an 8K still  ·  ⌘S" action:@selector(photograph:)];
     _mode=[self button:@"wand.and.stars" text:@"Auto" help:@"Switch to manual control  ·  A" action:@selector(mode:)];
+    _objects=[self button:@"cube" text:@"Objects" help:@"Object inspector  ·  O" action:@selector(objects:)];
+    [self registerForDraggedTypes:@[NSPasteboardTypeFileURL]];
     _heat=[[KAHeat alloc] initWithFrame:NSMakeRect(0,0,160,36)];
     _heat.minValue=0;
     _heat.maxValue=1.5;
@@ -293,7 +305,7 @@ void reportFailure(NSString *details) {
 
 - (BOOL)acceptsFirstResponder { return YES; }
 - (void)resizeSurface {
-    NSSize span=[self convertRectToBacking:self.bounds].size;
+    NSSize span=[self convertRectToBacking:_film.frame].size;
     if (span.width<1 || span.height<1) return;
     CGFloat scale=std::min({1.,3840./span.width,2160./span.height});
     CGSize size=CGSizeMake(round(span.width*scale),round(span.height*scale));
@@ -313,7 +325,12 @@ void reportFailure(NSString *details) {
 - (void)layout {
     [super layout];
     CGFloat w=NSWidth(self.bounds),h=NSHeight(self.bounds);
-    _film.frame=self.bounds;
+    CGFloat panel=_ed.open?dockWidth+16:0;
+    _film.frame=NSMakeRect(0,0,w-panel,h);
+    if(_ed.open){
+        _editor->dock.frame=NSMakeRect(w-dockWidth-12,67,dockWidth,h-109);
+        _editor->scroll.frame=NSMakeRect(0,41,dockWidth,h-150);
+    }
     [self resizeSurface];
     _top.frame=NSMakeRect(0,h-93,w,93);
     _bottom.frame=NSMakeRect(0,0,w,106);
@@ -326,14 +343,23 @@ void reportFailure(NSString *details) {
     _burst.frame=NSMakeRect(184,15,90,40);
     _quality.frame=NSMakeRect(278,15,40,40);
     _save.frame=NSMakeRect(326,15,40,40);
-    _save.hidden=w<798;
+    bool compact=w<920;
+    _save.hidden=w<855;
+    _objects.frame=NSMakeRect(_save.hidden?325:373,15,compact?40:111,40);
+    [_objects configure:@"cube" text:compact?@"":@"Objects" help:@"Object inspector  ·  O"];
+    if(w<808){
+        _burst.frame=NSMakeRect(184,15,40,40);
+        _quality.frame=NSMakeRect(231,15,40,40);
+        _objects.frame=NSMakeRect(278,15,40,40);
+    }
+    [_burst configure:@"wind" text:w<808?@"":@"Burst" help:@"Release a puff of smoke  ·  B"];
     _mode.frame=NSMakeRect(w-406,15,104,40);
     _heat.frame=NSMakeRect(w-293,17,154,36);
     _bottom.rightRule=w-126;
     _hide.frame=NSMakeRect(w-114,15,40,40);
     _full.frame=NSMakeRect(w-68,15,40,40);
-    _bottom.hint=local(w>=1250?@"Drag to move heat     ·     ⌥ Drag to orbit     ·     Scroll to zoom":
-                  w>=1090?@"Drag to move heat     ·     ⌥ Drag to orbit":@"");
+    _bottom.hint=_ed.open?(w>=1180?local(@"Shift-drag for depth     ·     ⌥ Drag to orbit"):@""):local(w>=1440?@"Drag to move heat     ·     ⌥ Drag to orbit     ·     Scroll to zoom":
+                  w>=1320?@"Drag to move heat     ·     ⌥ Drag to orbit":@"");
     _top.needsDisplay=_bottom.needsDisplay=YES;
 }
 
@@ -360,6 +386,8 @@ void reportFailure(NSString *details) {
 - (float)animationDelta:(double)elapsed at:(double)time {
     if(!_firstSubmitted)_firstSubmitted=time;
     if(!_started && time-_firstSubmitted<.5)return 0.f;
+    // Avoid accumulating pressure work faster than the drawable can be shown.
+    if(solid::active(_scene->bodies()))elapsed=std::min(elapsed,1./60.);
     return float(elapsed);
 }
 - (void)displayed:(double)t {
@@ -424,7 +452,7 @@ void reportFailure(NSString *details) {
             self.needsLayout=YES;
             [self updateButtons];
         }
-        if (_visible && t-_lastInput>4.3 && !NSWorkspace.sharedWorkspace.isVoiceOverEnabled &&
+        if (!_ed.open && _visible && t-_lastInput>4.3 && !NSWorkspace.sharedWorkspace.isVoiceOverEnabled &&
             !NSEvent.pressedMouseButtons) {
             NSPoint p=[self convertPoint:self.window.mouseLocationOutsideOfEventStream fromView:nil];
             if ([_bottom hitTest:p]==nil) _visible=false;
@@ -547,7 +575,10 @@ void reportFailure(NSString *details) {
         [self updateButtons]; [self wake];
     }];
 }
+#include "ObjectEdit.inc"
+
 - (void)hud:(id)sender {
+    if(_ed.open)[self inspect:NO];
     _visible=!_visible;
     _lastInput=now();
 }
@@ -573,6 +604,13 @@ void reportFailure(NSString *details) {
     _orbit=event.type==NSEventTypeRightMouseDown || (event.modifierFlags & NSEventModifierFlagOption);
     _moved=false;
     _down=event.locationInWindow;
+    try{
+        if([self pickAt:[self convertPoint:_down fromView:nil] flags:event.modifierFlags])return;
+    }catch(const std::exception& failure){
+        _moved=true;
+        [self fileError:[NSString stringWithUTF8String:failure.what()]];
+        return;
+    }
     _startX=_scene->x; _startZ=_scene->z;
     _startYaw=_scene->yaw; _startPitch=_scene->pitch;
 }
@@ -581,7 +619,8 @@ void reportFailure(NSString *details) {
     if (!_moved && std::hypot(dx,dy)<2.5f) return;
     _moved=true;
     [self wake];
-    float width=NSWidth(self.bounds), height=NSHeight(self.bounds);
+    if(_ed.drag){[self moveFocus:dx y:dy];return;}
+    float width=NSWidth(_film.bounds), height=NSHeight(_film.bounds);
     if (_orbit) {
         _pausedImage=false;
         _scene->stopCamera();
@@ -596,6 +635,7 @@ void reportFailure(NSString *details) {
     }
 }
 - (void)mouseUp:(NSEvent *)event {
+    if(_ed.drag){_ed.drag=false;return;}
     if (!_orbit && !_moved) [self burst:nil];
 }
 - (void)rightMouseDown:(NSEvent *)event { [self mouseDown:event]; }
@@ -632,6 +672,12 @@ void reportFailure(NSString *details) {
             case 'c': [self camera:nil]; return;
             case 'd': [self tour:nil]; return;
             case 'q': [self fine:nil]; return;
+            case 'o': [self objects:nil]; return;
+            case '.': [self stepOnce:nil];return;
+            case NSDeleteCharacter: case NSDeleteFunctionKey: case NSBackspaceCharacter:
+                if(_ed.open)[self removeObject:nil];
+                return;
+            case 27: if(_ed.open){[self inspect:NO];return;}break;
             case 'f': [self fullscreen:nil]; return;
         }
     }
@@ -639,6 +685,12 @@ void reportFailure(NSString *details) {
 }
 - (BOOL)validateMenuItem:(NSMenuItem *)item {
     if (!_scene) return NO;
+    if(item.action==@selector(objects:))item.state=_ed.open?NSControlStateValueOn:NSControlStateValueOff;
+    if(item.action==@selector(undoObjects:))return !_ed.undo.empty();
+    if(item.action==@selector(redoObjects:))return !_ed.redo.empty();
+    if(item.action==@selector(copyObject:))return _ed.open && [self hasFocus] && _scene->bodies().size()<solid::capacity;
+    if(item.action==@selector(openObjectFile:))return !_ed.importing;
+    if(item.action==@selector(importObject:))return !_ed.importing && _scene->bodies().size()<solid::capacity;
     if (item.action==@selector(play:)) item.title=local(_scene->paused ? @"Resume" : @"Pause");
     if (item.action==@selector(mode:)) item.state=_scene->automatic ? NSControlStateValueOn : NSControlStateValueOff;
     if (item.action==@selector(fine:)) item.state=_scene->quality==4 ? NSControlStateValueOn : NSControlStateValueOff;
@@ -654,16 +706,30 @@ void reportFailure(NSString *details) {
         item.submenu=[[NSMenu alloc] initWithTitle:local(name)];
         return item.submenu;
     };
-    auto app=submenu(@"Kasumi"), sim=submenu(@"Chamber"), view=submenu(@"View");
+    auto app=submenu(@"Kasumi"), sim=submenu(@"Chamber"), objects=submenu(@"Objects"), view=submenu(@"View");
     command(app,@"About Kasumi",NSApp,@selector(orderFrontStandardAboutPanel:),@"");
     [app addItem:NSMenuItem.separatorItem];
     command(app,@"Hide Kasumi",NSApp,@selector(hide:),@"h",NSEventModifierFlagCommand);
     command(app,@"Quit Kasumi",NSApp,@selector(terminate:),@"q",NSEventModifierFlagCommand);
     command(sim,@"Pause",self,@selector(play:),@" ");
+    command(sim,@"Advance One Tick",self,@selector(stepOnce:),@".");
     command(sim,@"Restart",self,@selector(restart:),@"r");
     command(sim,@"Burst",self,@selector(burst:),@"b");
     [sim addItem:NSMenuItem.separatorItem];
     command(sim,@"Automatic Heater",self,@selector(mode:),@"a");
+    command(objects,@"Object Inspector",self,@selector(objects:),@"o");
+    command(objects,@"Open Layout or Model…",self,@selector(openObjectFile:),@"o",NSEventModifierFlagCommand);
+    command(objects,@"Import Model…",self,@selector(importObject:),@"i",NSEventModifierFlagCommand);
+    command(objects,@"Save Layout…",self,@selector(saveObjects:),@"s",NSEventModifierFlagShift|NSEventModifierFlagCommand);
+    [objects addItem:NSMenuItem.separatorItem];
+    command(objects,@"Undo Edit",self,@selector(undoObjects:),@"z",NSEventModifierFlagCommand);
+    command(objects,@"Redo Edit",self,@selector(redoObjects:),@"z",NSEventModifierFlagCommand|NSEventModifierFlagShift);
+    command(objects,@"Duplicate",self,@selector(copyObject:),@"d",NSEventModifierFlagCommand);
+    [objects addItem:NSMenuItem.separatorItem];
+    command(objects,@"Cut",nil,@selector(cut:),@"x",NSEventModifierFlagCommand);
+    command(objects,@"Copy",nil,@selector(copy:),@"c",NSEventModifierFlagCommand);
+    command(objects,@"Paste",nil,@selector(paste:),@"v",NSEventModifierFlagCommand);
+    command(objects,@"Select All",nil,@selector(selectAll:),@"a",NSEventModifierFlagCommand);
     command(view,@"20-Second Camera Move",self,@selector(tour:),@"d");
     command(view,@"Reset Camera",self,@selector(camera:),@"c");
     command(view,@"Fine Optics",self,@selector(fine:),@"q");
@@ -676,6 +742,7 @@ void reportFailure(NSString *details) {
     NSApp.mainMenu=bar;
 }
 #include "AppCheck.inc"
+#include "ObjectCheck.inc"
 @end
 
 @interface KAApp : NSObject <NSApplicationDelegate>
@@ -709,7 +776,8 @@ void reportFailure(NSString *details) {
     }
     _window.contentView=_player;
     [_player installMenus];
-    if(!NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion)[_player tour:nil];
+    if([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"local.kasumi.objects"]) [_player startObjects];
+    else if(!NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion)[_player tour:nil];
     [_window center];
     [_window makeKeyAndOrderFront:nil];
     [_window makeFirstResponder:_player];
@@ -723,11 +791,12 @@ void reportFailure(NSString *details) {
 int main() {
     @autoreleasepool {
         NSApplication *application=[NSApplication sharedApplication];
-        if ([NSProcessInfo.processInfo.arguments containsObject:@"--check"]) {
+        bool objects=[NSProcessInfo.processInfo.arguments containsObject:@"--check-objects"];
+        if (objects || [NSProcessInfo.processInfo.arguments containsObject:@"--check"]) {
             [application setActivationPolicy:NSApplicationActivationPolicyProhibited];
             try {
                 KAPlayer *player=[[KAPlayer alloc] initWithFrame:NSMakeRect(0,0,1360,765)];
-                [player selfCheck];
+                if(objects)[player checkObjects];else [player selfCheck];
                 [player shutdown];
                 return 0;
             } catch (const std::exception &error) {

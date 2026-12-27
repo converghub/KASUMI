@@ -8,12 +8,20 @@
 
 *煙の画質比較の基準に使った Prism の描画例です。*
 
+## 物体を置いて試す
+
+このブランチを取得したら `make objects`、続いて `open output/Kasumi-Objects.app` を実行します。熱源の上にV字の整流板と球が現れます。**O** で物体パネルを開閉し、ドラッグで物体を移動できます。OBJ・STLをウィンドウに落とすと、その形を煙の計算に取り込みます。
+
+![固定物体の配置画面。中央の隙間を抜けた煙が球を回り込む](docs/objects.jpg)
+
+「実験を選ぶ」から球を27,648個並べた配置も選べます。物体は固定壁で、配置を編集したときに格子を作り直します。[動かし方・ファイルの仕様・検証と制限](kasumi-vector/OBJECTS.md) も参照してください。
+
 ## 煙を動かす
 
 Apple Silicon 搭載の Mac、macOS 14 以降、Metal コンパイラを含む Xcode を使います。`xcrun -sdk macosx -find metal` でコンパイラを確認できます。Dual は uv と Python 3.12 を使い、初回に必要なパッケージを取得して約 85 MB の随伴表を生成します。アプリはローカルで署名します。
 
 ```sh
-git clone https://github.com/converghub/KASUMI.git
+git clone --branch research/heat-recovery https://github.com/converghub/KASUMI.git
 cd KASUMI
 make dual
 open output/Kasumi-Dual.app
@@ -46,6 +54,7 @@ open kasumi-crown-air/build/Kasumi-Crown-Air.app
 | `make prism` | [高精度の光学計算と静止画](kasumi-prism/README.md) | `output/Kasumi-Prism.app` |
 | `make live` | [実時間描画と画面への提示間隔](kasumi-live/README.md) | `output/Kasumi-Live.app` |
 | `make vector` | [1方向の圧力補正](kasumi-vector/pressure-audit.md) | `output/Kasumi-Vector.app` |
+| `make objects` | [固定物体と煙](kasumi-vector/OBJECTS.md) | `output/Kasumi-Objects.app` |
 | `make dual` | [2方向の圧力補正](kasumi-vector/README.md) | `output/Kasumi-Dual.app` |
 | `make crown` | [水滴と水膜の衝突](kasumi-crown/README.md) | `kasumi-crown/build/Kasumi-Crown.app` |
 | `make crown-air` | [圧縮性空気と液面の応答](kasumi-crown-air/README.md) | `kasumi-crown-air/build/Kasumi-Crown-Air.app` |

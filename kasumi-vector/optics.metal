@@ -1,7 +1,7 @@
 #include <metal_stdlib>
 using namespace metal;
 
-struct Uniform { float4 frame, camera, config, extent; };
+struct Uniform { float4 frame, camera, config, extent, objects; };
 using Volume=texture3d<half,access::sample>;
 using Surface=texture2d<half,access::sample>;
 using Out=texture2d<half,access::write>;
@@ -113,6 +113,7 @@ inline float through(Volume m,float3 p,float3 v,int n){
     }
     return exp(-1.34f*dist*optical/n);
 }
+#include "solid-optics.metalh"
 inline float hg(float g,float cosTheta){
     float d=1.f+g*g-2.f*g*cosTheta;
     return (1.f-g*g)*rsqrt(d)/d;
@@ -124,7 +125,7 @@ inline float3 observer(constant Uniform& u){
 // Precompute scattering into the camera direction. Cool softbox, split amber
 // edge light and a finite heated disk use separate shadow integrations.
 kernel void illuminate(FieldOut dst [[texture(0)]],Volume m [[texture(1)]],Volume fluid [[texture(2)]],
-        constant Uniform& u [[buffer(0)]],uint3 id [[thread_position_in_grid]]){
+        Volume objects [[texture(3)]], constant Uniform& u [[buffer(0)]],uint3 id [[thread_position_in_grid]]){
     float4 b=float4(m.read(id));
     float sigma=b.x;
     if(sigma<=0){dst.write(half4(0),id);return;}
@@ -142,6 +143,11 @@ kernel void illuminate(FieldOut dst [[texture(0)]],Volume m [[texture(1)]],Volum
         sf=sf*.34f+.33f*(through(m,p,(toBurner+shift)*.95f,n/2)+through(m,p,(toBurner-shift)*.95f,n/2));
         float3 side=float3(.023f,.026f,-.004f);
         sk=.50f*sk+.25f*(through(m,p,(key+side)*path,n)+through(m,p,(key-side)*path,n));
+    }
+    if(u.objects.x>.5f){
+        sk*=.12f+.88f*solidShadow(objects,x,key,path);
+        sr*=.18f+.82f*solidShadow(objects,x,rimDir,.49f);
+        sf*=.15f+.85f*solidShadow(objects,x,toBurner/max(dist,.0001f),dist);
     }
     float shade=float(m.sample(black,p+.014f*key*scale3).x);
     float bevel=clamp(.66f+.229f*(sigma-shade),.05f,1.90f);
@@ -573,6 +579,27 @@ inline Cloud march(Volume field,Volume medium,Volume flags,float3 o,float3 rd,fl
     return v;
 }
 
+inline float firstSolid(Volume objects,float3 o,float3 rd,float t0,float t1) {
+    float h=1.f/float(objects.get_height());
+    float t=t0;
+    for(int i=0;i<360 && t<t1;++i){
+        float d=solidRange(objects,o+rd*t);
+        if(d<.055f*h)return t;
+        t+=max(.18f*h,.84f*d);
+    }
+    return t1;
+}
+inline Cloud marchChamber(Volume field,Volume medium,Volume flags,Volume objects,float3 o,float3 rd,
+        float t0,float t1,float jitter,float ds,constant Uniform& u) {
+    float t=(u.objects.x>.5f && t0<t1)?firstSolid(objects,o,rd,t0,t1):t1;
+    Cloud v=march(field,medium,flags,o,rd,t0,t,jitter,ds,true);
+    if(t<t1){
+        v.glow+=v.tr*solidLighting(objects,medium,o+rd*t,rd,1.f/float(objects.get_height()),u);
+        v.tr=0.f;
+    }
+    return v;
+}
+
 inline float3 shiftInGlass(float3 rd,float3 n){
     float3 insideRD=refract(rd,n,1.f/1.50f);
     return .0078f*(insideRD/max(.25f,abs(dot(insideRD,n)))-rd/max(.12f,abs(dot(rd,n))));
@@ -669,6 +696,21 @@ inline CameraSample cameraRay(float2 pixel,float2 wh,float2 hashPixel,constant U
     return {cx,cy,cw,ro,aim,rd,height,close,hash21(hashPixel+7.136f)};
 }
 
+// Run a single optical ray for picking, including the glass displacement.
+kernel void pickBody(Volume objects [[texture(0)]],constant Uniform& u [[buffer(0)]],
+        constant float4& cursor [[buffer(1)]],device int& picked [[buffer(2)]]){
+    constexpr sampler nearestId(coord::normalized,address::clamp_to_edge,filter::nearest);
+    CameraSample eye=cameraRay(cursor.xy,cursor.zw,cursor.xy,u);
+    float3 ro=eye.ro,rd=eye.rd;
+    Hit shell=box(ro,rd,float3(0,.50f,0),float3(.758,.508,.383));
+    picked=-1;
+    if(shell.a>=shell.b || shell.a<=0.f)return;
+    float3 o=ro+shiftInGlass(rd,shell.n);
+    Hit cell=box(o,rd,float3(0,.5f,0),float3(.75,.5,.375));
+    float stop=min(cell.b,shell.b);
+    float t=firstSolid(objects,o,rd,max(cell.a,shell.a),stop);
+    if(t<stop)picked=int(objects.sample(nearestId,(o+rd*t+origin)*scale3).y)/8-1;
+}
 inline float3 optics(CameraSample eye,float2 wh,Cloud v,float3 refl,constant Uniform& u,int samples){
     float3 cx=eye.cx,cy=eye.cy,cw=eye.cw,ro=eye.ro,aim=eye.aim;
     float close=eye.close,seed=eye.seed,height=eye.height,quality=u.config.y;
@@ -696,7 +738,7 @@ inline float3 optics(CameraSample eye,float2 wh,Cloud v,float3 refl,constant Uni
 
 kernel void photograph(Out image [[texture(0)]],Volume field [[texture(1)]],
         Volume medium [[texture(2)]],Volume flags [[texture(3)]],Volume noise [[texture(4)]],
-        constant Uniform& u [[buffer(0)]],uint2 gid [[thread_position_in_grid]]){
+        Volume objects [[texture(5)]], constant Uniform& u [[buffer(0)]],uint2 gid [[thread_position_in_grid]]){
     float2 wh=float2(image.get_width(),image.get_height());
     CameraSample eye=cameraRay(float2(gid)+.5f,wh,float2(gid),u);
     float3 ro=eye.ro,rd=eye.rd;
@@ -709,7 +751,7 @@ kernel void photograph(Out image [[texture(0)]],Volume field [[texture(1)]],
         float3 o=ro+shiftInGlass(rd,shell.n);
         Hit cell=box(o,rd,float3(0,.5f,0),float3(.75,.5,.375));
         float ds=quality>3.5f?.158f:(quality>2.5f?.252f:(quality>1.5f?.48f:.68f));
-        v=march(field,medium,flags,o,rd,max(cell.a,shell.a),min(cell.b,shell.b),jitter,ds,true);
+        v=marchChamber(field,medium,flags,objects,o,rd,max(cell.a,shell.a),min(cell.b,shell.b),jitter,ds,u);
         if(quality>1.5f)refl=secondary(field,medium,flags,o,rd,jitter,u);
     }
     int samples=quality>3.5f?40:(quality>2.5f?16:(quality>1.5f?4:2));
@@ -720,7 +762,7 @@ kernel void photograph(Out image [[texture(0)]],Volume field [[texture(1)]],
 // Neither surface silhouettes nor the heater texture go through this filter.
 kernel void liveVolume(Out radiance [[texture(0)]],Out specular [[texture(1)]],Out slope [[texture(2)]],
         Volume field [[texture(3)]],Volume medium [[texture(4)]],Volume flags [[texture(5)]],
-        constant Uniform& u [[buffer(0)]],uint2 gid [[thread_position_in_grid]]){
+        Volume objects [[texture(6)]], constant Uniform& u [[buffer(0)]],uint2 gid [[thread_position_in_grid]]){
     float2 wh=u.extent.zw;
     CameraSample eye=cameraRay((float2(gid)+.5f)*(wh/u.extent.xy),wh,float2(gid),u);
     float3 ro=eye.ro,rd=eye.rd;
@@ -733,7 +775,7 @@ kernel void liveVolume(Out radiance [[texture(0)]],Out specular [[texture(1)]],O
         float3 o=ro+shiftInGlass(rd,shell.n);
         Hit cell=box(o,rd,float3(0,.5f,0),float3(.75,.5,.375));
         float ds=(u.config.y>5.5f&&u.config.y<6.5f)?.190f:.229f;
-        v=march(field,medium,flags,o,rd,max(cell.a,shell.a),min(cell.b,shell.b),jitter,ds,true);
+        v=marchChamber(field,medium,flags,objects,o,rd,max(cell.a,shell.a),min(cell.b,shell.b),jitter,ds,u);
         refl=secondary(field,medium,flags,o,rd,jitter,u);
     }
     radiance.write(half4(half3(v.glow),half(v.tr)),gid);

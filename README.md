@@ -10,12 +10,18 @@ KASUMI is a collection of interactive fluid simulations and rendering experiment
 
 *Prism, the optical reference for the smoke experiments.*
 
+## Place a solid in the flow
+
+Run `make objects` and `open output/Kasumi-Objects.app`. Press **O** to inspect the objects. Drag an object to move it or hold **Shift** to change its depth. Drop an OBJ or STL file on the window to place a mesh. There are seven experiments, including 27,648 fixed spheres. The same geometry controls the pressure faces and the optical surface. A placement edit changes the fixed obstacles and clears newly covered cells.
+
+See the [guide and checks](kasumi-vector/OBJECTS.md) and [WP 15](research/records/folded-wall/README.md) for the limitations of the voxel model.
+
 ## Run the smoke demo
 
 Use a Mac with Apple silicon, macOS 14 or later and Xcode with the Metal toolchain. Check the compiler with `xcrun -sdk macosx -find metal`. Dual needs `uv` and Python 3.12. The first build may fetch Python packages and generates about 85 MB of lookup tables. The apps are signed locally.
 
 ```sh
-git clone https://github.com/converghub/KASUMI.git
+git clone --branch research/heat-recovery https://github.com/converghub/KASUMI.git
 cd KASUMI
 make dual
 open output/Kasumi-Dual.app
@@ -48,6 +54,7 @@ Press **Space** to pause, **→** to step one frame and **G** to cycle between c
 | `make prism` | [Reference optics and still capture](kasumi-prism/README.md) | `output/Kasumi-Prism.app` |
 | `make live` | [Real-time rendering and frame pacing](kasumi-live/README.md) | `output/Kasumi-Live.app` |
 | `make vector` | [One-direction pressure correction](kasumi-vector/pressure-audit.md) | `output/Kasumi-Vector.app` |
+| `make objects` | [Fixed objects and smoke](kasumi-vector/OBJECTS.md) | `output/Kasumi-Objects.app` |
 | `make dual` | [Two-direction pressure correction](kasumi-vector/README.md) | `output/Kasumi-Dual.app` |
 | `make crown` | [Drop impact on a thin film](kasumi-crown/README.md) | `kasumi-crown/build/Kasumi-Crown.app` |
 | `make crown-air` | [Air cushioning and surface response](kasumi-crown-air/README.md) | `kasumi-crown-air/build/Kasumi-Crown-Air.app` |

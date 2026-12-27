@@ -1,0 +1,12 @@
+theorem	module	declaration
+Theorem 1	FoldedWall	Kasumi.FoldedWall.range
+Theorem 1	FoldedWall	Kasumi.FoldedWall.nearest
+Theorem 1	FoldedWall	Kasumi.FoldedWall.guarded
+Theorem 1	FoldedWall	Kasumi.FoldedWall.sharp
+Theorem 1	FoldedWall	Kasumi.FoldedWall.forced
+Theorem 1	FoldedWall	Kasumi.FoldedWall.fold
+Theorem 2	FoldedWall	Kasumi.FoldedWall.clearance
+Theorem 3	FoldedWall	Kasumi.FoldedWall.low
+Theorem 3	FoldedWall	Kasumi.FoldedWall.one
+Theorem 3	FoldedWall	Kasumi.FoldedWall.exact_core
+Theorem 3	FoldedWall	Kasumi.FoldedWall.separated
