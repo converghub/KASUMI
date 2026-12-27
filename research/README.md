@@ -1,0 +1,36 @@
+# KASUMI 研究論文と形式証明
+
+三次元の固気液混相流を扱うための研究資料です。各稿は英語の未公表原稿です。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** シミュレーションアプリの検証や性能評価とは独立した研究です。
+
+## 論文
+
+| 番号 | 研究上の問い | 原稿と証明 |
+|---|---|---|
+| 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) |
+
+## 証明を調べる
+
+各原稿の末尾に主要定理とファイルの対応を記載しています。[形式化のソース](proofs/formal)を共通に使い、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
+
+初回の依存取得にはネットワークが必要です。取得済みの同じリビジョンのプロジェクトを環境変数 `MATHLIB_PROJECT` に指定すれば、取得を省けます。
+
+```sh
+cd research
+(cd proofs && lake update && lake exe cache get)
+python3 verify.py pressure --list
+python3 verify.py pressure
+python3 verify.py ledger
+```
+
+`python3 verify.py all` でこのディレクトリに収めた全形式化をまとめて再検査します。各回の詳細なログは `build/` 内の新しいディレクトリに保存されます。`--list` は検査対象とソース指紋の確認用です。`--record` はカーネル再検査との一致を確認した後に検査結果の要約を保存します。既存の検査記録と照合する際は、対象ファイルと監査プログラムから再計算した指紋を確認してください。
+
+検査ではローカルのコンパイル結果を用いず、`--trust=0 -DwarningAsError=true` で作り直します。定理の依存公理には `propext`、`Classical.choice`、`Quot.sound` だけを認めます。明示的に命名した定理・補題の数と、コンパイラが生成したものを含むカーネル内の定理数は異なります。実行専用の宣言は再検査の対象外です。定理の省略、再検査と監査の件数不一致、ローカルで追加した公理があれば検査は失敗します。
+
+## 原稿を組み直す
+
+```sh
+cd research
+uv run --no-project --with typst==0.15.2 python typeset.py
+```
+
+出力は `output/pdf/` です。引数で `pressure` のように原稿の名前を指定できます。版面・数式・グラフはテキスト原稿に含めており、コンパイラの内蔵フォントだけを使います。原稿、図、実行時間、入力の解釈や先行研究の判断まで Lean の証明が検証するわけではありません。

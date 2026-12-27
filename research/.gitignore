@@ -1,0 +1,8 @@
+tmp/
+**/.lake/
+**/lake-manifest.json
+**/*.olean
+**/*.ilean
+**/build/
+*.timings
+.venv/
