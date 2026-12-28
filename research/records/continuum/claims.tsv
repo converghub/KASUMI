@@ -1,0 +1,245 @@
+theorem	module	declaration
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.trace_eq
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.mass_pos
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.side_sq
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.thermal_pos
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.keep_pos
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.keep_rate
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.norm_sq
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.temperatures
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.speed
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.read_law
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.traction
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.thermal_flux
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.distance
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.heating
+2 Conservative system and entropy	ContinuumModel	Kasumi.Continuum.friction_power
+2 Conservative system and entropy	ContinuumFlux	Kasumi.Continuum.energy_eq
+2 Conservative system and entropy	ContinuumFlux	Kasumi.Continuum.time_line
+2 Conservative system and entropy	ContinuumFlux	Kasumi.Continuum.space_line
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.trace
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.temporal
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.temperature_pos
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.gibbs
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.current_deriv
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.split
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.conduction_nonneg
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.nonneg
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.strict
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.weighted_zero
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.zero_iff
+2 Conservative system and entropy	ContinuumEntropy	Kasumi.ContinuumEntropy.balance
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.d_pos
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.d_le
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.d_zero
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.d_rate
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.gain_ge
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.slip_pos
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.slip_le
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.slip_zero
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.ramp_rate
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.gain_slip
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.slip_rate
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.delayed
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.split
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.heat_gap
+3 Waiting shear solutions	SlipClock	Kasumi.SlipClock.integral
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.slip_solution
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.solution_of_rate
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.ratio_rate
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.ratio_mono
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.ratio_ge
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.clock_const
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.clock_anti
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.classification
+3 Waiting shear solutions	SlipClockBounds	Kasumi.SlipClock.bounds
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.clock_mode
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.transport_zero
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.algebra
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.temperature_rate
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.pointwise
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.solves
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.rate_eq
+3 Waiting shear solutions	ContinuumPDE	Kasumi.Continuum.strict_second_law
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.last3
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.direction_unit
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.vortex_cont
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.gradient_cont
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.shear
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.derivative_v
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.spin
+3 Waiting shear solutions	ContinuumVortex	Kasumi.Continuum.all_mach
+3 Waiting shear solutions	ContinuumReduction	Kasumi.Continuum.necessary
+3 Waiting shear solutions	ContinuumReduction	Kasumi.Continuum.criterion
+3 Waiting shear solutions	ContinuumReduction	Kasumi.Continuum.measured
+3 Waiting shear solutions	ContinuumReduction	Kasumi.Continuum.gain_cont
+3 Waiting shear solutions	ContinuumReduction	Kasumi.Continuum.classified
+3 Waiting shear solutions	ContinuumTest	Kasumi.Continuum.diff_support
+3 Waiting shear solutions	ContinuumTest	Kasumi.Continuum.weighted
+3 Waiting shear solutions	ContinuumTest	Kasumi.Continuum.integrate_slot
+3 Waiting shear solutions	ContinuumTest	Kasumi.Continuum.integrate
+3 Waiting shear solutions	ContinuumWeak	Kasumi.Continuum.shifted
+3 Waiting shear solutions	ContinuumWeak	Kasumi.Continuum.component_deriv
+3 Waiting shear solutions	ContinuumWeak	Kasumi.Continuum.directional
+3 Waiting shear solutions	ContinuumWeak	Kasumi.Continuum.divergence
+3 Waiting shear solutions	ContinuumWeak	Kasumi.Continuum.weak_of_balance
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.current_cont
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.change_cont
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.temporal_cont
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.regular
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.rates_cont
+3 Waiting shear solutions	ContinuumRegular	Kasumi.Continuum.distributional
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.momentum_eq
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.energy_sum
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.internal_sum
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.increment
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.hidden
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.same_past
+4 Hidden heat and regularization	ContinuumObservation	Kasumi.Continuum.separate
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.when_pos
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.half
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.input_eq
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.endpoints
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.envelope
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.minimax
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.slow_mode
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.fast_mode
+4 Hidden heat and regularization	ContinuumEstimate	Kasumi.Continuum.selection
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.root_floor
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.slow_ge
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.fast_ge
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.sandwich
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.gain_errors
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.slow_diag
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.slow_rate
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_zero
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.denominator
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_pos
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_le
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.fast_branch
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_rate
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_le_slip
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_error
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.branch_limit
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.gains_limit
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.heat_bounds
+4 Hidden heat and regularization	ContinuumSelect	Kasumi.ContinuumSelect.heat_separation
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.radicand_difference
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.root_difference
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.fast_weighted
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.weighted
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.gain_lipschitz
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.one_sided
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.solution_bound
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.unique
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.slow_unique
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.fast_unique
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.heat_integral
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.slow_integral
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.fast_integral
+4 Hidden heat and regularization	ContinuumSelectUnique	Kasumi.ContinuumSelect.integral_separation
+4 Hidden heat and regularization	ContinuumMain	Kasumi.Continuum.evolution
+4 Hidden heat and regularization	ContinuumMain	Kasumi.Continuum.nonunique
+4 Hidden heat and regularization	ContinuumMain	Kasumi.Continuum.all_mach_gap
+4 Hidden heat and regularization	ContinuumMain	Kasumi.Continuum.regularizations
+4 Hidden heat and regularization	ContinuumMain	Kasumi.Continuum.no_local_lipschitz
+5 Shock and shear wave	BridgeModel	Kasumi.Bridge.tangent_unit
+5 Shock and shear wave	BridgeAir	Kasumi.Bridge.wave_line
+5 Shock and shear wave	BridgeAir	Kasumi.Bridge.wave_transport
+5 Shock and shear wave	BridgeAir	Kasumi.Bridge.air_line
+5 Shock and shear wave	BridgeAir	Kasumi.Bridge.air_solves
+5 Shock and shear wave	BridgeAir	Kasumi.Bridge.spin_air
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.downstream_bounds
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.speed_drop
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.temp_rise
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.temp_order
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.temp_upper
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.air_rh
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.jump
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.incoming
+5 Shock and shear wave	BridgeShock	Kasumi.Bridge.mach_two
+5 Shock and shear wave	BridgePair	Kasumi.Bridge.duration_pos
+5 Shock and shear wave	BridgePair	Kasumi.Bridge.window
+5 Shock and shear wave	BridgePair	Kasumi.Bridge.pair_rate
+5 Shock and shear wave	BridgePair	Kasumi.Bridge.member_solves
+5 Shock and shear wave	BridgeExchange	Kasumi.Bridge.theta_eq
+5 Shock and shear wave	BridgeExchange	Kasumi.Bridge.conduct_edge
+5 Shock and shear wave	BridgeExchange	Kasumi.Bridge.conduct_balance
+5 Shock and shear wave	BridgeExchange	Kasumi.Bridge.exchange
+5 Shock and shear wave	BridgeAssembly	Kasumi.Bridge.join
+5 Shock and shear wave	BridgeAssembly	Kasumi.Bridge.sources
+5 Shock and shear wave	BridgeAssembly	Kasumi.Bridge.assemble
+5 Shock and shear wave	BridgeBulk	Kasumi.Bridge.solves_layer
+5 Shock and shear wave	BridgeBulk	Kasumi.Bridge.dissipation
+5 Shock and shear wave	BridgeBulk	Kasumi.Bridge.gas_source
+5 Shock and shear wave	BridgeBulk	Kasumi.Bridge.interval_pos
+5 Shock and shear wave	BridgeBulk	Kasumi.Bridge.both
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.chart_flux
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.contact
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.moving_jump
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.jump_sign
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.amplification
+5 Shock and shear wave	BridgeFront	Kasumi.Bridge.observed_amplification
+6 Weak balance and moving budget	BridgeChart	Kasumi.Bridge.vary_self
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.ae_rect
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.box_integrable
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.face_integrable
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.line_zero
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.rect_gauss
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.gauss_normal
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.gauss_tangent
+6 Weak balance and moving budget	BridgeGauss	Kasumi.Bridge.gauss
+6 Weak balance and moving budget	BridgeAirChart	Kasumi.Bridge.air_content_rate
+6 Weak balance and moving budget	BridgeAirChart	Kasumi.Bridge.air_chart_flux
+6 Weak balance and moving budget	BridgeAirChart	Kasumi.Bridge.air_chart_derives
+6 Weak balance and moving budget	BridgeAirChart	Kasumi.Bridge.air_chart
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_state
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_positive
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_flat
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_time
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_change
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_regular
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_regular_rate
+6 Weak balance and moving budget	BridgePairChart	Kasumi.Bridge.pair_chart
+6 Weak balance and moving budget	BridgeTest	Kasumi.Bridge.weighted_column
+6 Weak balance and moving budget	BridgeTest	Kasumi.Bridge.ae_box
+6 Weak balance and moving budget	BridgeTest	Kasumi.Bridge.chart
+6 Weak balance and moving budget	BridgeTest	Kasumi.Bridge.slab_balance
+6 Weak balance and moving budget	BridgeTest	Kasumi.Bridge.face_sub
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.slab_integrable
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.split_box
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.ae_open
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.face_zero
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.on_side
+6 Weak balance and moving budget	BridgeWindow	Kasumi.Bridge.weak
+6 Weak balance and moving budget	BridgeSolution	Kasumi.Bridge.cell_read
+6 Weak balance and moving budget	BridgeSolution	Kasumi.Bridge.same_data
+6 Weak balance and moving budget	BridgeSolution	Kasumi.Bridge.active
+6 Weak balance and moving budget	BridgeSolution	Kasumi.Bridge.measured
+6 Weak balance and moving budget	BridgeSolution	Kasumi.Bridge.separation
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.normal_air
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.store_cell
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.separate_flux
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.incompressible_layer
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.constant_front
+6 Weak balance and moving budget	BridgeLedger	Kasumi.Bridge.through
+6 Weak balance and moving budget	BridgeBook	Kasumi.Bridge.value
+6 Weak balance and moving budget	BridgeBook	Kasumi.Bridge.bulk_eq
+6 Weak balance and moving budget	BridgeBook	Kasumi.Bridge.rates
+6 Weak balance and moving budget	BridgeBook	Kasumi.Bridge.balanced
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.sensor_eq
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.diameter
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.certificate
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.attainable
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.sharp
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.unassisted
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.exact_reading
+7 Slip measurement and sharp radii	BridgeSensor	Kasumi.Bridge.instrument
+7 Slip measurement and sharp radii	BridgeMain	Kasumi.Bridge.interaction
+7 Slip measurement and sharp radii	BridgeMain	Kasumi.Bridge.all_mach
+7 Slip measurement and sharp radii	BridgeMain	Kasumi.Bridge.example_two
+8 Discrete allocation and estimates	BridgeFive	Kasumi.Bridge.five
+8 Discrete allocation and estimates	BridgeFive	Kasumi.Bridge.bulk_channels
+8 Discrete allocation and estimates	BridgeFive	Kasumi.Bridge.reallocate
+8 Discrete allocation and estimates	BridgeFive	Kasumi.Bridge.ambiguity
+8 Discrete allocation and estimates	BridgeFive	Kasumi.Bridge.error_bound
