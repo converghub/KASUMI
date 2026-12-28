@@ -1,0 +1,3 @@
+'Kasumi.Grid.Deep.Tide.Profile.Control.uniform_scale' does not depend on any axioms
+'Kasumi.Grid.Deep.Tide.Profile.Control.uniform_fails' does not depend on any axioms
+'Kasumi.Grid.Deep.Tide.Profile.Control.without_spread_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

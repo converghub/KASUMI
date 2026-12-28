@@ -1,0 +1,909 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+Clean compilation with warnings as errors and --trust=0.
+The upstream Lean and package binaries are trusted. Local proofs are replayed.
+Source theorems/lemmas=1103 private=188 public=915
+
+[Base]
+
+[Calibration]
+'Kasumi.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CappedThreshold]
+'Kasumi.Grid.capped_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.capped_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.capped_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CoinBase]
+'Kasumi.Coin.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Coin.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Coin.mean_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ConeBase]
+'Kasumi.Grid.mirror_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ConeFlux]
+
+[ConeRoute]
+
+[DeepFloorAdvantage]
+'Kasumi.Grid.Deep.Tide.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorBands]
+'Kasumi.Grid.Deep.Tide.weights_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.weights_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorBarrier]
+'Kasumi.Grid.Deep.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorBias]
+'Kasumi.Grid.Deep.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Transit.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Transit.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorBranch]
+'Kasumi.Grid.Deep.Spread.weighted_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorBudget]
+'Kasumi.Grid.Deep.Tide.Chart.modest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorChannel]
+'Kasumi.Grid.Deep.Tide.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Plan.local_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorChunks]
+'Kasumi.Grid.Deep.Tide.join_tests' depends on axioms: [propext]
+
+[DeepFloorCompass]
+'Kasumi.Grid.Deep.Tide.Gale.heading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Gale.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorConclusion]
+'Kasumi.Grid.Deep.Tide.risk_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.lower_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorCycle]
+'Kasumi.Grid.Deep.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorData]
+'Kasumi.Grid.Deep.Tide.Chart.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Chart.lower_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Chart.slope_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Chart.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorDeviation]
+'Kasumi.Grid.Deep.one_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorDrift]
+'Kasumi.Grid.Deep.Spread.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.power_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorEligible]
+'Kasumi.Grid.Deep.Tide.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorExchange]
+'Kasumi.Grid.Deep.Spread.revert_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.count_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorExperiment]
+'Kasumi.Grid.Deep.Tide.Card.comparison' does not depend on any axioms
+'Kasumi.Grid.Deep.Tide.Card.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorFluctuation]
+'Kasumi.Grid.Deep.Spread.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorGoal]
+'Kasumi.Grid.Deep.Tide.target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorHarbor]
+'Kasumi.Grid.Deep.Tide.over_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.over_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorHistogram]
+'Kasumi.Grid.Deep.Spread.refund_cap' depends on axioms: [propext]
+'Kasumi.Grid.Deep.Spread.refund_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInlet]
+'Kasumi.Grid.Deep.Tide.Inlet.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Inlet.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace0]
+'Kasumi.Grid.Deep.Tide.Inlet.line0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace1]
+'Kasumi.Grid.Deep.Tide.Inlet.line1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace2]
+'Kasumi.Grid.Deep.Tide.Inlet.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace3]
+'Kasumi.Grid.Deep.Tide.Inlet.line3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace4]
+'Kasumi.Grid.Deep.Tide.Inlet.line4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletFace5]
+'Kasumi.Grid.Deep.Tide.Inlet.line5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide]
+'Kasumi.Grid.Deep.Tide.Inlet.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide0]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide1]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide2]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide3]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide4]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor20' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletGuide5]
+'Kasumi.Grid.Deep.Tide.Inlet.anchor25' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorInletTable]
+'Kasumi.Grid.Deep.Tide.Inlet.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Inlet.routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorKurtosis]
+'Kasumi.Grid.Deep.Spread.work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorLimits]
+'Kasumi.Grid.Deep.Tide.Slate.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorMargin]
+'Kasumi.Grid.Deep.Tide.capH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.capV' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorMarine]
+'Kasumi.Grid.Deep.Tide.flow_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorMarkers]
+'Kasumi.Grid.Deep.Tide.Markers.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Markers.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOcean]
+'Kasumi.Grid.Deep.Tide.Ocean.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Ocean.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace0]
+'Kasumi.Grid.Deep.Tide.Ocean.line0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace1]
+'Kasumi.Grid.Deep.Tide.Ocean.line1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace2]
+'Kasumi.Grid.Deep.Tide.Ocean.line2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace3]
+'Kasumi.Grid.Deep.Tide.Ocean.line3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace4]
+'Kasumi.Grid.Deep.Tide.Ocean.line4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanFace5]
+'Kasumi.Grid.Deep.Tide.Ocean.line5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide]
+'Kasumi.Grid.Deep.Tide.Ocean.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide0]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide1]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide2]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide3]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide4]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor20' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanGuide5]
+'Kasumi.Grid.Deep.Tide.Ocean.anchor25' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorOceanTable]
+'Kasumi.Grid.Deep.Tide.Ocean.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Ocean.routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorPaid]
+'Kasumi.Grid.Deep.Spread.paid_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.credit_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorPermitWind]
+'Kasumi.Grid.Deep.Tide.Pass.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Pass.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorPremium]
+'Kasumi.Grid.Deep.Spread.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorPulse]
+'Kasumi.Grid.Deep.Tide.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.fringe_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorQuote]
+'Kasumi.Grid.Deep.Tide.Gale.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Gale.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorRanks]
+'Kasumi.Grid.Deep.weights_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.weights_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorReject]
+'Kasumi.Grid.Deep.Tide.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorReservoir]
+'Kasumi.Grid.Deep.Spread.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorResidual]
+'Kasumi.Grid.Deep.Spread.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorResult]
+'Kasumi.Grid.Deep.Tide.Chart.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Chart.risk_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Chart.lower_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorRoll]
+'Kasumi.Grid.Deep.Spread.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.bill_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSafe]
+'Kasumi.Grid.Deep.Tide.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSlab]
+'Kasumi.Grid.Deep.slab_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSlabSum]
+'Kasumi.Grid.Deep.target_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSlate]
+
+[DeepFloorSmallBall]
+'Kasumi.Grid.Deep.Spread.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorStream]
+'Kasumi.Grid.Deep.Tide.curl_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.currentV_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSurface]
+'Kasumi.Grid.Deep.Tide.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorSurplus]
+'Kasumi.Grid.Deep.Spread.add_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Spread.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorTail]
+'Kasumi.Grid.Deep.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorTally]
+'Kasumi.Grid.Deep.Tide.Slate.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Slate.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorToll]
+'Kasumi.Grid.Deep.Tide.Gale.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorTrains]
+'Kasumi.Grid.Deep.Tide.Train.current_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Train.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Train.offset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorTransit]
+'Kasumi.Grid.Deep.Transit.mount' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorTrial]
+'Kasumi.Grid.Deep.Tide.Chart.comparison' does not depend on any axioms
+'Kasumi.Grid.Deep.Tide.Chart.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorVariance]
+'Kasumi.Grid.Deep.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorWaves]
+'Kasumi.Grid.Deep.Tide.chop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorWeightedTree]
+'Kasumi.Grid.Deep.weighted_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorWeights]
+'Kasumi.Grid.Deep.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DeepFloorWind]
+'Kasumi.Grid.Deep.Tide.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftConclusion]
+'Kasumi.Grid.Deep.Tide.Profile.risk_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Profile.lower_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftCost]
+
+[DriftDiscount]
+'Kasumi.Grid.Deep.Tide.Profile.discount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftInlet]
+'Kasumi.Grid.Deep.Tide.Inlet.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftOcean]
+'Kasumi.Grid.Deep.Tide.Ocean.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftRay]
+'Kasumi.Grid.Deep.Tide.Profile.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Profile.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftRisk]
+'Kasumi.Grid.Deep.Tide.Profile.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Profile.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Deep.Tide.Profile.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftSupply]
+'Kasumi.Grid.Deep.Tide.Profile.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DriftWitness]
+'Kasumi.Grid.Deep.Tide.Profile.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerAccount]
+'Kasumi.Grid.Extra.Track.no_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerAggregate]
+'Kasumi.Grid.Extra.Multi.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerArea]
+'Kasumi.Grid.Extra.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerBand]
+'Kasumi.Grid.Extra.loop_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerBands]
+'Kasumi.Grid.Extra.Ledger.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerBarrier]
+'Kasumi.Grid.Extra.Multi.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerBill]
+'Kasumi.Grid.Extra.Cup.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerBridge]
+'Kasumi.Grid.Extra.Bridge.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Bridge.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCaps]
+'Kasumi.Grid.Extra.Design.capH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.capV' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCases]
+'Kasumi.Grid.Extra.Multi.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerClip]
+'Kasumi.Grid.Extra.Slow.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Slow.amount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCorner]
+'Kasumi.Grid.Extra.chord_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCornerFee]
+'Kasumi.Grid.Extra.Bill.fee_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Bill.fee_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCup]
+'Kasumi.Grid.Extra.Cup.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCurl]
+'Kasumi.Grid.Extra.Adjust.hor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Adjust.ver' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerCurrent]
+'Kasumi.Grid.Extra.Design.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.flow_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.west' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerData]
+'Kasumi.Grid.Extra.Example.path' depends on axioms: [propext]
+'Kasumi.Grid.Extra.Example.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerDesign]
+'Kasumi.Grid.Extra.Design.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerElbows]
+'Kasumi.Grid.Extra.Seal.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Seal.exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Seal.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerGauge]
+'Kasumi.Grid.Extra.center_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.center_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerLedger]
+'Kasumi.Grid.Extra.Ledger.H_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Ledger.U_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Ledger.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerLine]
+'Kasumi.Grid.Extra.Line.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Line.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Line.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerMedian]
+'Kasumi.Grid.Extra.Multi.credit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerMirrored]
+'Kasumi.Grid.Extra.Design.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerMonotone]
+'Kasumi.Grid.Extra.quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerOvertone]
+'Kasumi.Grid.Extra.Slow.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Slow.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerPitch]
+'Kasumi.Grid.Extra.Slow.damp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerPlate]
+'Kasumi.Grid.Extra.Design.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Design.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerPrice]
+'Kasumi.Grid.Extra.Bill.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Bill.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerQuota]
+'Kasumi.Grid.Extra.Quota.small_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Quota.short_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerRadial]
+'Kasumi.Grid.Extra.Seal.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Seal.face_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerReverse]
+Try this: ring_nf
+'Kasumi.Grid.Extra.offset_twice' depends on axioms: [propext, Quot.sound]
+'Kasumi.Grid.Extra.Mirror.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerRim]
+'Kasumi.Grid.Extra.Rim.link_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Rim.slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Rim.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerRimStep]
+'Kasumi.Grid.Extra.Rim.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Rim.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerRoute]
+'Kasumi.Grid.Extra.Routing.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Routing.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerScalePulse]
+Try this: ring_nf
+'Kasumi.Grid.Extra.Slow.pulse_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerScales]
+'Kasumi.Grid.Extra.Track.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.loss_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerScan]
+'Kasumi.Grid.Extra.Track.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.good_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerShorten]
+'Kasumi.Grid.Extra.Track.Best.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.least_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerSignal]
+'Kasumi.Grid.Extra.chord_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.face_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerSlow]
+'Kasumi.Grid.Extra.Slow.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerStride]
+'Kasumi.Grid.Extra.no_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.fee_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerSwap]
+'Kasumi.Grid.Extra.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerSweep]
+'Kasumi.Grid.Extra.Multi.posterior_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Multi.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerSymmetry]
+'Kasumi.Grid.Extra.Mirror.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerTangent]
+'Kasumi.Grid.Extra.Cup.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Cup.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerTicket]
+'Kasumi.Grid.Extra.Ticket.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Ticket.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerTrack]
+'Kasumi.Grid.Extra.Track.visit' depends on axioms: [propext, Quot.sound]
+'Kasumi.Grid.Extra.Track.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Extra.Track.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerValid]
+'Kasumi.Grid.Extra.Ledger.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ExtraLowerWindow]
+'Kasumi.Grid.Extra.Multi.bill_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Flow]
+'Kasumi.blind_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FourLower]
+'Kasumi.Grid.four_risk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FourLowerFlow]
+'Kasumi.Grid.Four.lift_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Four.lift_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FourLowerPrior]
+'Kasumi.Grid.Four.peak_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Four.triple_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Four.triple_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Goals]
+'Kasumi.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.goal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Tight.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Grid]
+
+[GridLower]
+'Kasumi.Grid.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[GridSample]
+'Kasumi.Grid.four_risk_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[GridUpper]
+'Kasumi.Grid.rect_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.slab_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.rect_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.rect_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.slab_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.slab_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HalfSample]
+'Kasumi.Band.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.half_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HardFlows]
+'Kasumi.Grid.spike_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.spike_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.balanced_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Hybrid]
+'Kasumi.toll_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.capped_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HyperMath]
+'Kasumi.Band.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Band.half_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerAdaptive]
+'Kasumi.Grid.Large.slice_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerAnchor]
+'Kasumi.Grid.Large.Survey.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerArc]
+'Kasumi.Grid.Large.Cert.Coupon.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerArithmetic]
+'Kasumi.Grid.Large.Cert.totalCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerAtlas]
+'Kasumi.Grid.Large.Cert.Atlas.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Cert.Atlas.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerBarrier]
+'Kasumi.Grid.Large.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerCharge]
+'Kasumi.Grid.Large.Bound.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerChecks]
+'Kasumi.Grid.Large.Cert.test' depends on axioms: [propext, Quot.sound]
+
+[LargeLowerCompare]
+'Kasumi.Grid.Large.Phase.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerCover]
+'Kasumi.Grid.Large.Phase.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.certificate' depends on axioms: [propext]
+
+[LargeLowerEnvelope]
+'Kasumi.Grid.Large.Potential.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerField]
+'Kasumi.Grid.Large.Layout.H_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Layout.V_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerHarmonic]
+'Kasumi.Grid.Large.Phase.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerIncrement]
+'Kasumi.Grid.Large.Potential.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Potential.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerLayout]
+'Kasumi.Grid.Large.Layout.field_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Layout.bill_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerMajorant]
+Try this: ring_nf
+'Kasumi.Grid.Large.Phase.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerMeter]
+'Kasumi.Grid.Large.Odds.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerMoment]
+'Kasumi.Grid.Large.Potential.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerOdds]
+'Kasumi.Grid.Large.Odds.corner_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Odds.count_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPade]
+'Kasumi.Grid.Large.Tilt.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Tilt.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPaid]
+'Kasumi.Grid.Large.Layout.paid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPartition]
+'Kasumi.Grid.Large.Tilt.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPhase]
+'Kasumi.Grid.Large.Phase.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.insert_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPotential]
+'Kasumi.Grid.Large.Potential.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerProbe]
+'Kasumi.Grid.Large.Probe.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Probe.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerPulse]
+Try this: ring_nf
+'Kasumi.Grid.Large.Phase.pulse_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerReach]
+'Kasumi.Grid.Large.Cert.fee_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerReceipt]
+'Kasumi.Grid.Large.Cert.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerReflect]
+'Kasumi.Grid.Large.Layout.plate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Layout.reports_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerRisk]
+'Kasumi.Grid.Large.slice_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerSegment]
+'Kasumi.Grid.Large.Survey.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Survey.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Wave.arc_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerShape]
+'Kasumi.Grid.Large.Cert.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Cert.oddH' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerSlice]
+'Kasumi.Grid.Large.mass_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.overlap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerTicks]
+'Kasumi.Grid.Large.Cert.area_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Cert.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Cert.point_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerTorus]
+'Kasumi.Grid.Large.Wave.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Kernel.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerTrig]
+'Kasumi.Grid.Large.Phase.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.first_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Phase.first_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerTrim]
+'Kasumi.Grid.Large.Phase.damp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerValid]
+'Kasumi.Grid.Large.Cert.Atlas.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Cert.Atlas.goal_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LargeLowerWindow]
+'Kasumi.Grid.Large.Window.primitive_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Window.lift_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Large.Window.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Levels]
+'Kasumi.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LinearRule]
+'Kasumi.LinearRule.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.LinearCan.random' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Lottery]
+'Kasumi.random_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Minimax]
+'Kasumi.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.can_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.sign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.common_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Miss]
+'Kasumi.disjoint_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.miss_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Multiscale]
+'Kasumi.Grid.multiscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.levels_120' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Objective]
+
+[Oracle]
+'OrderLaw.Oracle.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderLaw.Oracle.reads_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Periodic]
+'Kasumi.Grid.periodic_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[PeriodicGrid]
+'Kasumi.Grid.Periodic.stencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Periodic.site_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[PeriodicSeam]
+'Kasumi.Grid.Periodic.cropped_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Periodic.seam_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.Periodic.seam_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.periodic_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Pressure]
+'Kasumi.green_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.pressure_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.pressure_flux_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RandomLower]
+'Kasumi.Grid.random_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.random_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Recovery]
+
+[RectLaw]
+'Kasumi.Grid.rectangle_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.section_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.all_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Risk]
+'Kasumi.deterministic_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.zero_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.exact_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.example_1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Sampling]
+'Kasumi.Band.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Section]
+'Kasumi.Grid.capped_section_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.pressure_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.pressure_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.pressure_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.square_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.square_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Separation]
+'Kasumi.Grid.matched_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SignedBand]
+'Kasumi.Band.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmallHalf]
+'Kasumi.Grid.two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.four_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Smooth]
+'Kasumi.Smooth.dyadic_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothBase]
+'Kasumi.Smooth.tent_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.tent_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothCouple]
+'Kasumi.Smooth.directional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothDiv]
+'Kasumi.Smooth.div_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.smooth_div_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothEnergy]
+'Kasumi.Smooth.energy_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothSharper]
+'Kasumi.Smooth.dyadic_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.dyadic_seam_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.dyadic_seam_taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.dyadic_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SmoothWeighted]
+'Kasumi.Smooth.dyadic_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Smooth.scales_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TailMGF]
+'Kasumi.Coin.bit_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Coin.mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Threshold]
+'Kasumi.Grid.corner_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.tolerance_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Transfer]
+
+[TreeOps]
+'OrderLaw.Oracle.Reads.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.RandomCan.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[UpperRate]
+'Kasumi.Grid.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.upper_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Grid.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Variance]
+'Kasumi.Unbiased.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasumi.Unbiased.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]

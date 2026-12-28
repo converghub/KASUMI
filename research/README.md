@@ -27,6 +27,14 @@
 | 19 | 流量誤差も残差の偏りも改善したのに、なぜ抗力の一項の最終丸めを失うか | [英語論文](output/pdf/force-write.pdf) · [編集用原稿](papers/force-write.typ) · [日本語要旨と実行例](records/force-write/README.md) · [Lean の対応表](records/force-write/claims.tsv) · [先行研究](records/force-write/prior-art.md) |
 | 20 | 曲面格子の輸送速度を補正すると、反力と出口逆流量はどこまで変わるか | [英語論文](output/pdf/simplex.pdf) · [編集用原稿](papers/simplex.typ) · [日本語要旨と実行例](records/simplex/README.md) · [Lean の対応表](records/simplex/claims.tsv) · [逆流量の検算](../kasumi-cae/solvers/outlet_projection.py) |
 
+## 乱択で流量を推定するための読み取り回数
+
+1024 × 1024 の閉格子で、左半分の正味流量の最悪期待絶対誤差を半減するには、少なくとも **3,726 セル** の読み取りが必要です。次のセルを過去の観測に応じて選べる場合も含みます。正確な最小回数は未確定です。
+
+[研究ノート](random-half/scratch/lift1024/Proof.md) · [Lean の主定理](random-half/formal/DriftConclusion.lean) · [検証手順と記録](random-half/README.md)
+
+この証明は個別に検証し、上記 20 稿の集計とは区別しています。
+
 ## 証明を調べる
 
 各原稿の末尾に主要定理とファイルの対応を記載しています。[形式化のソース](proofs/formal)を共通に使い、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
