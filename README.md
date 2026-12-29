@@ -14,6 +14,10 @@ KASUMI is a collection of interactive fluid simulations and rendering experiment
 
 Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the Metal toolchain and uv. [KASUMI CAE](kasumi-cae/README.md) imports a section or a single solid, runs a mesh study, and saves fields, checks and replayable projection data. Its five workspaces cover steady loads, duct losses, heat transport, free surfaces and shocks with different models. [WP 19](research/output/pdf/force-write.pdf) shows why a smaller flux error can still spoil the last bit of a frozen force contribution. [WP 20](research/output/pdf/simplex.pdf) bounds inward flow through curved outlets after an exact discrete pressure correction. Model and mesh errors remain open.
 
+## Predict drag heat from sparse measurements
+
+Open the [offline experiment](research/examples/thermal.html) in a browser. Move the sample times, then add one more reading to distinguish two flows with the same initial speeds and energy histories. [WP 22](research/output/pdf/thermal.pdf) proves the exact measurement threshold for a family of Euler shear flows with known relaxation rates. The [Lean theorems](research/proofs/formal/ThermalMain.lean) and [replay instructions](research/records/thermal/README.md) cover the observation error in this model. The calculation runs independently of the CAE app.
+
 ## Place a solid in the flow
 
 Run `make objects` and `open output/Kasumi-Objects.app`. Press **O** to inspect the objects. Drag an object to move it or hold **Shift** to change its depth. Drop an OBJ or STL file on the window to place a mesh. There are seven experiments, including 27,648 fixed spheres. The same geometry controls the pressure faces and the optical surface. A placement edit changes the fixed obstacles and clears newly covered cells.

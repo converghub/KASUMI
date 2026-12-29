@@ -27,6 +27,7 @@
 | 19 | 流量誤差も残差の偏りも改善したのに、なぜ抗力の一項の最終丸めを失うか | [英語論文](output/pdf/force-write.pdf) · [編集用原稿](papers/force-write.typ) · [日本語要旨と実行例](records/force-write/README.md) · [Lean の対応表](records/force-write/claims.tsv) · [先行研究](records/force-write/prior-art.md) |
 | 20 | 曲面格子の輸送速度を補正すると、反力と出口逆流量はどこまで変わるか | [英語論文](output/pdf/simplex.pdf) · [編集用原稿](papers/simplex.typ) · [日本語要旨と実行例](records/simplex/README.md) · [Lean の対応表](records/simplex/claims.tsv) · [逆流量の検算](../kasumi-cae/solvers/outlet_projection.py) |
 | 21 | 三相の初期状態と全エネルギーを知っても摩擦熱が決まらないとき、速度差の測定でどこまで誤差を縮められるか | [英語論文](output/pdf/continuum.pdf) · [編集用原稿](papers/continuum.typ) · [日本語要旨と計算例](records/continuum/README.md) · [衝撃波を含む主定理](proofs/formal/BridgeMain.lean#L40) · [Lean の対応表](records/continuum/claims.tsv) |
+| 22 | 摩擦熱の予測に必要な測定は何回か。観測が1回足りないとき、全予測時刻に共通する最悪の2解を構成する | [英語論文](output/pdf/thermal.pdf) · [編集用原稿](papers/thermal.typ) · [日本語要旨と検証手順](records/thermal/README.md) · [日英デモ](examples/thermal.html) · [Lean の対応表](records/thermal/claims.tsv) |
 
 ## 証明を調べる
 
@@ -52,9 +53,9 @@ python3 examples/check_ledger.py build/ledger-cases
 
 ### 全体を照合する
 
-[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 1,909 モジュールを一度ずつ集計しました。ソースで命名した定理・補題は 10,665 件、コンパイラ生成分を含めてカーネルで再検査した定理は 19,712 件です。同じ定理が複数のモジュールで生成された場合は、型と証明項などの一致を確かめて重複する 104 件を除いています。今回の全体検査は、検査済みのローカルビルドを再利用して全件をカーネルで再検査しました。第21稿の60モジュールは別途クリーンビルドで検査しています。各稿で共有するファイルもあるため、論文別の定理数の単純な合計とは異なります。
+[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 1,925 モジュールをクリーンビルドしました。ソースで命名した定理・補題は 10,799 件、コンパイラ生成分を含めてカーネルで再検査した定理は 19,978 件です。同じ定理が複数のモジュールで生成された場合は、型と証明項などの一致を確かめて重複する 110 件を除いています。第22稿の42モジュールは単独でもクリーンビルドで検査しています。各稿で共有するファイルもあるため、論文別の定理数の単純な合計とは異なります。
 
-`check_records.py` は論文別の監査記録 25 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
+`check_records.py` は論文別の監査記録 26 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 
 ```sh
 cd research
