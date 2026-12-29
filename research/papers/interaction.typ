@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 In an explicit family of three compressible continua, all phases cross moving shocks with nonzero slip, drag heating and amplified vorticity. Two integrated observations suffice to calculate the smallest worst error for jointly estimating compression work, two heat sources and three signed numerical errors. The same observations give the largest possible error of a specified moving finite-volume cell. The estimate requires no reference flow. With exposure known, at most $8N$ candidates suffice for $N$ pressure ratios. An interval of exposures requires at most $12N$. In a noiseless two-tile example the optimal radius jumps from zero to $1/616$ at an exposure ratio of $45/44$. We classify this jump for all endpoint pairs. Lean proofs cover the weak balances, observation law, finite scans, radius and calibration transition. We also derive separate analytic bounds when the report must itself come from a compatible flow.
 ]
 #mini[Keywords #h(4pt) Shock waves · Vorticity · Slip · Optimal recovery · Calibration · Lean]
@@ -702,8 +701,6 @@ Even a small error budget can matter just below $g_*$. For the endpoint data of 
 == 18.2#h(.45em)References
 
 #tight[
-#set text(size:10.1pt)
-#set par(leading:4.8pt,spacing:6pt)
 #ref(1)[M. Bianchi, A. Cornaro and A. Torriero (2013). Majorization under constraints and bounds on the second Zagreb index. _Mathematical Inequalities & Applications_ 16, 329–347. #link("https://doi.org/10.7153/mia-16-25")[doi:10.7153/mia-16-25].]
 #ref(2)[D. Ryu, H. Kang, E. Hallman and T. W. Jones (2003). Cosmological shock waves and their role in the large scale structure of the universe. _The Astrophysical Journal_ 593, 599–610. #link("https://doi.org/10.1086/376723")[doi:10.1086/376723]. #link("https://arxiv.org/pdf/astro-ph/0305164")[Preprint, Eq. (3)].]
 #ref(3)[K. Schaal and V. Springel (2015). Shock finding on a moving-mesh: I. Shock statistics in non-radiative cosmological simulations. _Monthly Notices of the Royal Astronomical Society_ 446, 3992–4007. #link("https://doi.org/10.1093/mnras/stu2386")[doi:10.1093/mnras/stu2386]. #link("https://arxiv.org/pdf/1407.4117")[Preprint, §2.4].]

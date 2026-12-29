@@ -6,10 +6,10 @@
   short:"Optimal recovery in Euler mixtures",
   date:"29 December 2026",
 )
-#set par(leading:7.15pt,spacing:9.25pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:5pt),..body))
-#label[Abstract] \
+#abstract[
 For each catalogue of $n$ distinct positive rates, we construct a fixed network of linear drag and heat exchange. Affine filters of its calorimeter readings realize every finite linear estimation problem on the $n$-point probability simplex. Each state solves five coupled Euler balances per constituent in three-dimensional space. Exactly $n-1$ noiseless readings at arbitrary distinct positive times suffice to predict the heat at every other time. With one fewer reading, a single pair of solutions attains the largest possible target separation simultaneously for every linear target. We derive an exact formula on a rate grid and optimal affine rules under bounded errors. Lean checks the field equations, the indistinguishable pairs, the guarantees and their sharpness.
+]
 
 = 1#h(.65em)Two matches and a missed forecast
 

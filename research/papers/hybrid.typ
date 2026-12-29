@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 Separating spatial and temporal errors in a three-continuum shock model requires a certified value of an exponential. We reuse two coefficients of a rational enclosure while keeping its denominator and numerator degree limit. Using the largest time step gives a sharp upper bound on the ratio of new to original widths at each positive order. The ratio is below $1/103$ at all such orders and below $1/60948$ from order eight onward. One positive step is worst at fixed total time. The same sharp constants govern the excess of a six-component error bound over its pressure floor, even with one rational gauge of positive width. A finite selector retains the original order zero and never requires a higher order for the same tolerance. We prove these results in Lean and check 610 rational input lines independently.
 ]
 
@@ -121,7 +120,7 @@ The new intervals nest as $n$ increases. Their width is exactly
 $ (z abs(d_n) x^(n+1))/(1+x). $
 ]
 
-#emph[Proof.] The recurrence gives $d_1=2/3$ and
+#proof-mark The recurrence gives $d_1=2/3$ and
 $ n(n+3) d_(n+1) = -2(n+1)d_n, quad
  theta_n = (2(n+1))/(n(n+3)) in (0,1] quad (n>=1). $
 For the identity, the case $n=0$ is immediate, and the sum of the two equations at $n$ and $n+1$ reduces to $(n+1)$ times the recurrence at $j=n+1$. Hence $d_(n+1)=-theta_n d_n$. As $u_n (t)$ interpolates between two valid coefficients for $t in [0,1]$, both endpoints lie in $[0,1]$. Subtraction proves the width formula.
@@ -151,7 +150,7 @@ $ (w-u)e^(-2s) P_(n+1) <= Delta_L (u,w) <= (w-u) P_(n+1)/(1+s). $
 For $n>=1$ and $m<=z<1$, the product pair with $u=a_n$, $w=b_n$ brackets $e^(-2s)$.
 ]
 
-#emph[Proof.] Every factor lies between $t(x)=(1-x)/(1+x)$ and $1/(1+x)$, by $0<=c_j<=1$. Nonnegativity and Theorem 1 give the enclosure. Replace the factors one by one. Each local difference is $(w-u)x_i^(n+1)/(1+x_i)$. The upper bound follows by using $product_i (1+x_i)>=1+s$. Using the lower factors on all remaining steps gives
+#proof-mark Every factor lies between $t(x)=(1-x)/(1+x)$ and $1/(1+x)$, by $0<=c_j<=1$. Nonnegativity and Theorem 1 give the enclosure. Replace the factors one by one. Each local difference is $(w-u)x_i^(n+1)/(1+x_i)$. The upper bound follows by using $product_i (1+x_i)>=1+s$. Using the lower factors on all remaining steps gives
 $ Delta_L (u,w)>= (w-u) Z sum_i x_i^(n+1)/(1-x_i)
  >= (w-u)Z (P_(n+1)+P_(n+2)), quad Z=product_i t(x_i). $
 The estimate $e^(-2s)<=Z(1+P_3)$ follows from the bound in [1, Appendix B]. To see it directly, expand the logarithm
@@ -190,7 +189,7 @@ Equality holds precisely for one positive step, allowing any number of zero step
 $ s_* = 16/(17(33+12 sqrt(7))) approx 0.014535765 . $
 ]
 
-#emph[Proof.] We first compare two product differences on the *same* list, with $0<=u<=w<=1$ and $q=w-u$. Let $g(L)=Delta_L (0,1)$ and $E(L)=Delta_L (u,w)-q g(L)$. The excess $E$ vanishes for a single step. For the list $L'$ obtained by prepending $x$ to $L$, put $h=x^(n+1)/(1+x)$. Direct subtraction gives
+#proof-mark We first compare two product differences on the *same* list, with $0<=u<=w<=1$ and $q=w-u$. Let $g(L)=Delta_L (0,1)$ and $E(L)=Delta_L (u,w)-q g(L)$. The excess $E$ vanishes for a single step. For the list $L'$ obtained by prepending $x$ to $L$, put $h=x^(n+1)/(1+x)$. Direct subtraction gives
 $ E(L')=r_n^u (x) E(L)+q u h g(L) - q h(M_L (1)-M_L (w)). $
 Here $0<=r_n^u (x)<=1$, $h<=x$ and $0<=g(L)<=P_(n+1) (L)$ by Lemma 2. Place a largest entry last. If $E(L)<=b$ for a nonnegative $b$, then $E(L')<=b+q x P_(n+1)$ using the power sum on the full list. This avoids any assumption on the sign of $E(L)$. Induction gives $E<=q(s-m)P_(n+1)$. In fact the argument allows any one distinguished entry in place of $m$.
 
@@ -230,7 +229,7 @@ At equal order $n>=1$ and $T>0$, writing $B_n=cal(B)(h_n)$ and $hat(B)_n=cal(B)(
 $ hat(B)_n<=B_n, quad 201(hat(B)_n-R)<=2(B_n-R). $
 ]
 
-#emph[Proof.] Compare a report with truths having the reported scalar energy to obtain the lower bound $R$. Independently, the spatial component has endpoints $V-h-lambda(b+3N)$ and $V+h-lambda(a+3N)$, giving $A+h$. Put $w=lambda(g-(a+b)/2)$. Then $abs(w)<=A$. The clipped choice costs at most $h+abs(e)<=A+h$ in time. In space the worst error is
+#proof-mark Compare a report with truths having the reported scalar energy to obtain the lower bound $R$. Independently, the spatial component has endpoints $V-h-lambda(b+3N)$ and $V+h-lambda(a+3N)$, giving $A+h$. Put $w=lambda(g-(a+b)/2)$. Then $abs(w)<=A$. The clipped choice costs at most $h+abs(e)<=A+h$ in time. In space the worst error is
 $ A+h+abs(w-e)=max(A+h,A+abs(w))<=max(A+h,R), $
 since $A+abs(w)=lambda max(g-a,b-g)<=R$. The other components cost at most $R$.
 

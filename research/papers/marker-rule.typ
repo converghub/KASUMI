@@ -5,10 +5,10 @@
   short:"Impulse exchange with fixed masses and geometry",
   date:"27 December 2026",
 )
-#set par(leading:6.4pt,spacing:8pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:4pt),..body))
-#label[Abstract] \
+#abstract[
 A simultaneous impulse exchange can increase kinetic energy after rounding even when every proposed impulse satisfies a strict dissipation test. A closed three-cell example reverses the sign without a single rounding tie. We derive an independent test for retaining all destinations of one marker or dropping them together. A variance identity gives the exact excess over the retained lower bound. For unrounded exchange we bound the common Krylov grade for exact slip removal and finite resistance, and obtain a sharp velocity-error estimate from the residual. The analysis fixes the geometry, cell masses and body inertias for one exchange. It allows any finite number of overlapping interpolation stencils. We give Lean proofs and separate rational tests, including a three-dimensional reversal with 48 positive weights.
+]
 
 #mini[Keywords #h(4pt) Staggered grid · Energy balance · Rounding · Conjugate gradients · Lean]
 
@@ -24,14 +24,13 @@ We study a finite, inertial exchange law. Velocities and masses may vary between
 
 Constrained collections of points and iterative mobility solves are familiar from rigid multiblob methods \[1\]. Adjoint interpolation and spreading play a central role in immersed-boundary energy balance \[2\]. We use these ideas on a finite staggered graph. Our question concerns a lower bound that survives independent rounding of marker-to-cell contributions, together with a test of the part that a finite-resistance solver leaves unresolved. We make no priority claim for cubature, adjoint transfer or shifted Krylov spaces.
 
-#v(4pt)
-#grid(columns:(1fr,15pt,1fr,15pt,1fr),align:horizon,
-  block(inset:7pt,fill:tint)[#head[1. Sample] \ #mini[Interpolate the old fluid velocity at six points per spheroid.]],
+#drawing[#grid(columns:(1fr,24pt,1fr,24pt,1fr),align:horizon,
+  block(inset:8pt,radius:4pt,width:100%,height:64pt,fill:tint)[#head[1\. Sample] \ #mini[Interpolate the old fluid velocity at six points per spheroid.]],
   align(center)[$arrow.r$],
-  block(inset:7pt,fill:tint)[#head[2. Round] \ #mini[Split each impulse over up to eight cells. Round each scalar.]],
+  block(inset:8pt,radius:4pt,width:100%,height:64pt,fill:tint)[#head[2\. Round] \ #mini[Split each impulse over up to eight cells. Round each scalar.]],
   align(center)[$arrow.r$],
-  block(inset:7pt,fill:tint)[#head[3. Test] \ #mini[Accept or drop all cells of that marker on both sides.]],
-)
+  block(inset:8pt,radius:4pt,width:100%,height:64pt,fill:tint)[#head[3\. Test] \ #mini[Accept or drop all cells of that marker on both sides.]],
+)]
 #caption[Figure 1.][An acceptance decision precedes every velocity update. The load used by the test still includes the rejected markers.]
 
 #linebreak-section(2)[The cost of an arbitrary impulse]
@@ -56,7 +55,7 @@ where $X_q$ and $x_i$ are the marker and cell positions. The expression diagnose
 
 == The identity behind the test
 
-Write $V(a,y)= (sum a_k) sum a_k abs(y_k)^2-abs(sum a_k y_k)^2$. This equals $sum_(k<l) a_k a_l abs(y_k-y_l)^2$. No division by total load is needed. The same identity handles vector and scalar responses, including an empty stencil. On the next page it is applied twice, once at the cell and once at the face.
+Write $V(a,y)= (sum a_k) sum a_k abs(y_k)^2-abs(sum a_k y_k)^2$. This equals $sum_(k<l) a_k a_l abs(y_k-y_l)^2$. No division by total load is needed. The same identity handles vector and scalar responses, including an empty stencil. In Section 3 it is applied twice, once at the cell and once at the face.
 
 #linebreak-section(3)[Shared loads and independent decisions]
 
@@ -101,7 +100,7 @@ Take a $3 times 1 times 1$ grid with masses $(3/16,3/16,9/16)$ and the body at $
 
 Place the stationary body at $(7/4,257/128,257/128)$ in a $4^3$ grid of unit masses. All 48 interpolation weights are positive. Each of the 144 scalar entries is more than $1/17$ of a tick from a rounding boundary. Each marker receives $(1/L,0,0)$ from the same cell $(2,2,2)$. Two free faces contribute 18 units of cost, and the body adds 48. The angular impulse defect is $(0,3/64,-3/64)/L$. No position was clamped.
 
-#block(width:100%,height:92pt,above:12pt,below:0pt)[
+#drawing(height:92pt)[
   #place(dx:122pt,dy:0pt,mini[Energy gain])
   #place(dx:276pt,dy:0pt,mini[Energy loss])
   #place(dx:227pt,dy:15pt,line(end:(0pt,71pt),stroke:.65pt+grey))

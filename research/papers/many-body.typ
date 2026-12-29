@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:4pt),..body))
-#block(inset:(x:0pt,y:3pt))[
-#label[Abstract] \
+#abstract[
 Two computations on a single Apple M4 Max transport 1,000,000 and 2,097,152 moving spheroids for twelve model seconds under a collapsing water column. The nominal sum of the body volumes is held fixed. Loop times including sampled field inspections are 332.883 and 975.253 seconds. The solver couples a staggered variable-density flow to six material points per spheroid, with subcycled simultaneous contact. The fluid occupies the entire grid, so the model counts inertia in volumes also occupied by bodies. Its water inventory cannot be interpreted as pore water. We give a sharp bound on one consequence of a nonzero divergence residual. Under two phase-stock constraints, half the sum of absolute local volume imbalances is the largest possible global water loss caused by clipping, for every fixed directed flow. A separate identity isolates the contribution of finite-precision writes. Lean verifies both results. The large runs probe scale, checks and failure modes. Matched physical accuracy and speed relative to a resolved method remain open.
 ]
 #mini[Keywords #h(5pt) Rigid body · Water column · Phase conservation · Volume fraction · Lean]
@@ -124,7 +123,7 @@ Both runs use $beta=0.62$, restitution 0.05, friction 0.20 and six contact updat
 )]
 #caption[Table 2.][One execution of each case. The timing clock starts after setup. The loop includes 161 inspections and waiting for commands. The GPU statistics cover the last 3,990 intervals and omit CPU inspections. Detections count the same pair again at each observed overlap, before drift. The divergence ratio divides the Euclidean norm of the corrected face differences by the norm before correction.]
 
-#block(width:100%,height:104pt)[
+#drawing(height:104pt)[
   #let x(t)=29pt+32pt*t
   #let y(a)=73pt-14pt*a
   #for i in range(0,6) {
@@ -180,9 +179,9 @@ Run `python3 verify.py many-body` from the accompanying research directory with 
 
 == References
 
-#mini[
-\[1\] K. Maruyama, K. Aoki and S. Ushijima. #link("https://doi.org/10.2208/jscejam.70.I_185")[Dynamic load-balancing parallel computation method for multiple solid objects transported in fluids]. JSCE 70(2), I\_185–I\_194 (2014), in Japanese. #v(5pt)
-\[2\] S. Lao et al. #link("https://arxiv.org/abs/2108.08821")[Performance comparison of CFD-DEM solver MFiX-Exa, on GPUs and CPUs] (2021). #v(5pt)
-\[3\] T. Arrufat et al. #link("https://doi.org/10.1016/j.compfluid.2020.104785")[A mass-momentum consistent, Volume-of-Fluid method for incompressible flow on staggered grids]. Computers & Fluids 215, 104785 (2021). #v(5pt)
-\[4\] J. W. Perram and M. S. Wertheim. #link("https://doi.org/10.1016/0021-9991(85)90171-8")[Statistical mechanics of hard ellipsoids. I. Overlap algorithm and the contact function]. J. Comput. Phys. 58, 409–416 (1985).
+#tight[
+#ref(1)[K. Maruyama, K. Aoki and S. Ushijima. #link("https://doi.org/10.2208/jscejam.70.I_185")[Dynamic load-balancing parallel computation method for multiple solid objects transported in fluids]. JSCE 70(2), I\_185–I\_194 (2014), in Japanese.]
+#ref(2)[S. Lao et al. #link("https://arxiv.org/abs/2108.08821")[Performance comparison of CFD-DEM solver MFiX-Exa, on GPUs and CPUs] (2021).]
+#ref(3)[T. Arrufat et al. #link("https://doi.org/10.1016/j.compfluid.2020.104785")[A mass-momentum consistent, Volume-of-Fluid method for incompressible flow on staggered grids]. Computers & Fluids 215, 104785 (2021).]
+#ref(4)[J. W. Perram and M. S. Wertheim. #link("https://doi.org/10.1016/0021-9991(85)90171-8")[Statistical mechanics of hard ellipsoids. I. Overlap algorithm and the contact function]. J. Comput. Phys. 58, 409–416 (1985).]
 ]

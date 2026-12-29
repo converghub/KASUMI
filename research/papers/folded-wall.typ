@@ -5,8 +5,7 @@
   short:"Repeated walls on a staggered grid",
   date:"27 December 2026",
 )
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 A row of slotted vanes or a packed bed can be expensive to voxelize when every cell queries every body. A hole in the selected body also makes its surface distance an unreliable estimate of the distance to the union. We separate occupancy from distance. An axiswise guard certifies when a single integer address suffices for occupancy, even when the address is evaluated with error. A second bound gives the clearance of every excluded image. We prove the guard, a sharp example and an exact voxel oracle in Lean. At 27,648 fixed spheres, the Metal mask agrees with both explicit enumeration and the integer oracle at all 2,359,296 pressure cells. The paired median time ratio of enumeration to addressing is 1,150 for a geometry kernel. The comparison excludes time integration. We trace the resulting mask through a pressure projection and two dye grids, including a sealed partition and a handedness reversal.
 ]
 #mini[Keywords #h(5pt) Finite repetition · Voxelization · Clearance · MAC grid · Lean]
@@ -91,7 +90,7 @@ One thread per pressure cell writes a single RG16Float texture. The enumeration 
 ))]
 #caption[Table 1.][Median GPU time per dispatch and median of the seven within-pair ratios on one Apple M4 Max. The last column is computed from paired samples. Each row uses 2,359,296 cells. There were zero sign disagreements for both rows.]
 
-#align(center)[#block(width:400pt)[
+#drawing[#block(width:400pt)[
 #for (j,v) in (889.03,1149.92,1190.07,782.47,1171.26,813.97,1171.02).enumerate(){
   grid(columns:(36pt, 291pt, 52pt),gutter:7pt,align:horizon,
     mini("Pair "+str(j+1)), rect(width:286pt*v/1200,height:6pt,fill:if j==3 {rust} else {teal}),align(right,mini(str(v))))

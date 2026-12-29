@@ -15,8 +15,7 @@
 #let dimop = math.op("dim")
 #let note = text.with(size:9.7pt, fill:grey)
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 A pressure correction can fail at two positive reference Mach numbers for the same materials, even though every physical matrix is positive definite. We locate these failures in a three-layer model and give the least nonnegative change to an auxiliary response that enforces a prescribed pivot margin. Every regular choice admits the same projected interface solve. When the original pivot is nonpositive, a known direction removes one dimension from the physical Krylov bound. One step then suffices on the constant transverse mode of the model. Lean verifies these results in exact arithmetic. In separate three-dimensional tests, five alternative corrections each passed all 84 conditions near two poles. The original passed 45. Preparation became faster, with little change in total pressure time.
 ]
 #mini[Keywords #h(4pt) Pressure correction · Schur complement · Deflation · Mach number · Lean]
@@ -762,10 +761,8 @@ The rational path check used 102 systems, including 24 with singular reference a
 The proofs do not verify the C++ implementation, FFT arithmetic or the complete coupled flow equations. Local Mach limits, turbulent transport, shock heating and motion of solid interfaces remain separate problems. This manuscript, code and Lean proofs were developed with AI assistance. Independent review and replication are needed. No claim of priority is made.
 ]
 
-#pagebreak()
 = References
-#let bib(n,b) = block(above:9pt,below:9pt,width:100%,
- grid(columns:(24pt,1fr),[#head("["+str(n)+"]")],[#b]))
+#let bib = ref
 
 == Pressure algorithms and flow models
 

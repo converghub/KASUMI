@@ -6,9 +6,7 @@
   date:"27 December 2026",
 )
 
-#set par(leading:7.25pt)
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 For $N>=3$ entries in the unit interval, suppose the first $N-1$ power sums are known and each measurement has absolute error at most $d$. We show that the $N-2$ interior ranks of the readings preserve feasibility for every permutation-invariant decision problem. They form the unique smallest fixed subset of ranks with this property over all tolerances, and separately at each sufficiently small positive tolerance. The key estimate compares each endpoint displacement strictly with that of its neighbor. Its constant one is optimal even for simple roots and arbitrarily small perturbations. We also characterize interval-valued decisions, show why pairwise tests can fail for other goals, and give the exact minimax value as a compact maximization for six energy terms in a prescribed shock train. The main results are proved in Lean.
 ]
 #mini[Keywords #h(5pt) Optimal recovery · Equal power sums · Order statistics · Shock heating]
@@ -46,7 +44,6 @@ The issue is uniform feasibility. The discarded values may refine a specific obs
 
 Working Paper 10 [2] used the median for three pressures and an explicit shock-heat objective. Here the number of entries and the decision can both vary. For the heat application we characterize the exact error by a maximum over pairs and give a rational certificate for lower bounds without evaluating algebraic roots.
 #linebreak-section(2, [What it means to retain a decision])
-#set par(leading:7.55pt)
 
 Let $X=(x_1,...,x_N) in [0,1]^N$ and let $X^arrow.t$ denote the same entries in nondecreasing order, with multiplicities. Index ranks from one. In both observation schemes the following vector is known exactly,
 $ M(X)= (sum_(j=1)^N x_j^k)_(1<=k<N). $
@@ -70,7 +67,6 @@ The quantifiers in the second part are uniform over the choice of retained posit
 
 First compare two ordered tuples with equal power sums. Section 3 shows why the two outer differences cannot dominate the others. Section 4 turns that pairwise observation into a common full report for an entire family of tuples. Sections 5–7 construct examples where the loss of even one interior rank changes a decision.
 #linebreak-section(3, [Strict control of the two endpoints])
-#set par(leading:7.35pt)
 For this section the tuples may have arbitrary real coordinates. Put
 $ P_X (z)=product_(j=1)^N (z-x_j), quad B_X (z)=product_(j=1)^N (x_j-z). $
 Newton’s identities give $M(X)=M(Y)$ exactly when $P_X-P_Y$ is constant. Indeed, for $k<N$ the elementary symmetric coefficient of order $k$ is determined by the first $k$ sums, and conversely. This is the usual algebra of ideal Prouhet–Tarry–Escott pairs [1, Section 2.1]. If two such tuples share even one value, the constant vanishes. Ordered tuples then coincide.
@@ -99,7 +95,6 @@ For $N=2$, equality of the first sum makes the two displacements equal. For $N>=
 
 Take $X=(0,1/2,1)$ and $Y=(1/4,1/2,3/4)$. Their first sums and medians agree, but the endpoints differ. If only the first sum is known, even an exact median cannot recover the endpoints. The distinct second sums $5/4$ and $7/8$ exclude this example under our hypotheses.
 #linebreak-section(4, [Simulating the full observations])
-#set par(leading:7.4pt)
 
 For ordered $X,Y$ in the unit box, write $X ∼_(S,d) Y$ when $M(X)=M(Y)$ and $D_i<=2d$ on $S$. This denotes compatibility with a common rank report. It need not be transitive. The midpoints $(x_i+y_i)/2$ witness compatibility, and the triangle inequality proves the converse.
 
@@ -127,7 +122,6 @@ Theorem 2 now proves $R(S,d)$ whenever $I subset.eq S$. Notice where the common 
 
 Let $X=(0,3/4,3/4)$, $Y=(1/4,1/4,1)$ and $d=1/4$. Their first two sums agree. The full report $(0,1/2,1/2)$ fits $X$ and excludes $Y$. Its median $1/2$ fits both. A common full report such as $(1/8,1/2,7/8)$ can still be constructed. Thus equivalence in Theorem 3 does not identify the sets of possible truths at a particular full observation.
 #linebreak-section(5, [Moving distinct roots with one scalar])
-#set par(leading:7.7pt)
 
 To show that every interior position is needed, we construct pairs that are separated at one prescribed rank and very close at all the others. All their lower moments agree exactly. We use two parameters. A spacing $h$ selects a fixed initial tuple. Only afterward does a scalar $t$ vary the size of the perturbation.
 
@@ -155,7 +149,6 @@ The construction avoids choosing a continuous inverse at a multiple root. The pe
 
 #slot([Choice of scale.])[One may fix $A$ after choosing $X$. For a single desired noise tolerance $d$ one can equivalently shift by $d A$. In the next section the same $X$ and $A$ work on a whole interval of positive tolerances.]
 #linebreak-section(6, [Three nearby entries and the sharp constant])
-#set par(leading:7.4pt)
 
 Fix $2<=k<=N-1$, $0<s<1$, and $m>0$. Let $W$ vanish except at $k-1$, $k$ and $k+1$. Set
 $ (W_(k-1),W_k,W_(k+1))=m(s,1,1-s). $
@@ -198,7 +191,6 @@ Let $0<=a<1$. To make the first displacement almost maximal, take $k=2$ and choo
 $ a t<D_1<=max_i D_i<t . $
 Consequently $D_1>a max_i D_i$ and hence $D_1>a D_2$. For the last endpoint take $k=N-1$ and choose $m$ and $s$ with $m(1-s)>a$. Taking $t$ arbitrarily small proves optimality even at small scales. The strict inequality of Theorem 2 precludes attainment of ratio one by distinct tuples.
 #linebreak-section(7, [Why each interior position is necessary])
-#set par(leading:7.2pt)
 
 Take $s=1/2$ in Theorem 5. The center can move almost four times a prescribed noise radius $d$ while the displacements at all other ranks stay below $2d$.
 
@@ -237,7 +229,6 @@ have equal first and second sums by expansion. Their displacements are $(q/2,q,q
 ]
 #caption([Table 1.])[The minimum is over fixed subsets of ranks for all symmetric goals. We can choose $delta_N<1/4$ in the proof above.]
 #linebreak-section(8, [When a pair determines the optimal error])
-#set par(leading:7.6pt)
 
 Theorem 3 compares observation schemes. It remains to solve specific decision problems given those observations. A useful class permits a separate interval of acceptable outputs in every coordinate.
 
@@ -268,7 +259,6 @@ The continuity assumption yields attainment of the adverse maximum. Existence of
 
 #lead([A scope distinction.])[The conclusion applies unchanged to a product of independent intervals, including a maximum norm bound on a vector. Imposing additional relations among the reported coordinates can change the intersection problem. In Section 10 the desired relation among energy terms is enforced by assembling all entries from one scalar estimate.]
 #linebreak-section(9, [Pairwise agreement need not give a rule])
-#set par(leading:7.5pt)
 
 For a general symmetric decision a common answer must work on a whole set of compatible inputs. A three-way obstruction already occurs with the same exact power sums as in Theorem 1.
 
@@ -302,7 +292,6 @@ Theorem 3 remains valid for this loss. A common #emph[report] can be supplied to
 
 #slot([Why the lower bound on the number of ranks uses a different goal.])[The three-color example rules out both observation schemes at once. To distinguish two schemes one needs a goal solvable with full reports. Reproducing the ordered tuple within $d$ has this property, and for that goal one pair of separated values suffices. This is the witness used in Sections 4 and 7.]
 #linebreak-section(10, [The simultaneous error in six energy terms])
-#set par(leading:7.3pt)
 
 Use the prescribed train of [2, Section 2] with $N>=3$ unresolved tiles, opposed shocks, interphase slip, a fluidized solid phase and shifted pressure laws with adiabatic exponent two. The projection and all other model parameters are fixed. Let
 $ 1<ell<H, quad Delta=H-ell, quad p_i=ell+Delta x_i . $
@@ -327,7 +316,6 @@ For a maximizing pair, affine rescaling produces two valid trains with the same 
 
 This exact variational formula precedes any reading. It does not require a reference flow solution. Evaluating the maximum in general dimensions is a separate problem.
 #linebreak-section(11, [Certifying a lower bound with rational data])
-#set par(leading:7.4pt)
 
 One pair suffices to disprove a proposed accuracy. Its second tuple may contain irrational coordinates. The following certificate avoids rounding any such coordinate. Give an ordered rational $X in [0,1]^N$, a rational $lambda$, and rational brackets $0<=l_i<u_i<=1$ with $u_i<=l_(i+1)$. Require
 $ (P_X (l_i)-lambda)(P_X (u_i)-lambda)<0 quad "at every rank." $
@@ -355,7 +343,6 @@ Let $a_i=max(l_i-x_i,x_i-u_i)$ and $b_i=max(x_i-l_i,u_i-x_i)$. Then $a_i<D_i<b_i
 
 #lead([How to interpret an unresolved comparison.])[An open bracket crossing the threshold may be sharpened by subdivision. At exact equality a test requiring strict separation may stay unresolved. The program returns #mono[?] in that case. The exact equality $D_i=2d$ remains compatible in the mathematical criterion of Theorem 3.]
 #linebreak-section(12, [A four-pressure example])
-#set par(leading:7.35pt)
 
 Take $[ell,H]=[2,10]$, one step of length $T=1/128$, and
 $ X=(1/8,1/4,3/8,7/8), quad lambda=1/6144. $
@@ -394,7 +381,6 @@ After building the archived proofs, run #mono[python3 run.py interior-rank] and 
 ]
 The reply starts with #mono[ok 4 CCCC 29/1354528 raw]. The remaining eight numbers give the open displacement bounds from Table 3 in the original normalized units. The exact acceptance, marks, lower bound and loss of rank information are also instantiated in Lean.
 #linebreak-section(13, [Using and checking the implementation])
-#set par(leading:7.4pt)
 
 From the research directory after setting up the pinned toolchain, run
 
@@ -428,7 +414,6 @@ The Python check enumerated 168,832 ordered tuples on grids $j/m$, $0<=j<=m$, fo
 
 The rational tests included 109 instances where only a prescribed interior rank was separated and 26 instances where an endpoint exceeded $499/500$ of the maximum displacement. These tests reached $N=24$. The check matched 6,890 exact Lean replies, including defensive cases.
 #linebreak-section(14, [Reproducibility and proof boundaries])
-#set par(leading:7.25pt)
 
 #slot([Independent calculation.])[The verifier expands the polynomial of the physical pressures and changes its constant coefficient by $-Delta^N lambda$. For the resulting polynomial $Q$ of the second pressure tuple, the reciprocal sum in physical units is $-Q'(-3)/Q(-3)$. Combining this with its coefficient of degree $N-1$ gives the second shock value. The first is computed from the physical rate formula term by term. This checks the rational half-difference by a path separate from the normalized formula of Section 11.]
 
@@ -461,7 +446,6 @@ The new modules have prefix `InteriorRank`. The corresponding namespace is `Kasu
 
 The 36 new modules contain 226 explicitly named theorems. Verification uses Lean 4.19.0, pinned mathlib, trust level zero, warnings as errors, axiom inspection and kernel replay. The proof scope includes the pure rational tests. It excludes text handling, the Python checks, figures and expository examples without a mapped declaration.
 #linebreak-section(15, [Related work and limits])
-#set par(leading:7.25pt)
 
 #slot([Root geometry.])[The constant shift of monic polynomials is classical [1]. Lien [3, Section 2] studies ordered real roots with prescribed leading coefficients via Vandermonde varieties. Shamis and Sodin [4, Theorem 1.2 and Section 4] bound individual spectral band lengths by cosine differences scaled by a leading-coefficient parameter. Their polynomial analysis is particularly close. A pair of levels $0,lambda$ becomes the two levels $-2,2$ after centering and scaling a polynomial by $4/abs(lambda)$ for $lambda!=0$. Our endpoint comparison is relative to the neighboring displacement of the same pair. Comparing two separate upper bounds does not establish it.]
 

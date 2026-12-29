@@ -5,10 +5,10 @@
   short:"Heat recovery across a moving shock",
   date:"29 December 2026",
 )
-#set par(leading:6.55pt,spacing:9pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:5pt),..body))
-#label[Abstract] \
+#abstract[
 We construct two families of exact solutions of fifteen coupled balance laws in three space dimensions. A continuous resistance law allows a phase slip to depart from a common history at an arbitrary time. Entropy production stays strictly positive. In one family all velocity gradients and the mixture conserved densities agree, yet the cumulative frictional heat at $t=ln 2$ ranges from $1.50$ to $1.68$. In the other, a moving gas shock amplifies a component of vorticity. Even the gas state and the three separate total energies fail to identify frictional heating. We compute the exact improvement afforded by one noisy velocity measurement and transfer the estimate to a signed spatial error in a five-term energy comparison. Lean checks the differential and integral identities, the examples and the optimal bounds.
+]
 
 = 1#h(.65em)The observation problem
 

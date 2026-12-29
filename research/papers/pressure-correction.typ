@@ -11,8 +11,7 @@
 #let im = math.op("im")
 #let rank = math.op("rank")
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 A pressure solve can satisfy continuity exactly while the work computed from its saved fluxes errs in either direction. We characterize this ambiguity on a finite weighted graph, bound the signed error without a reference pressure, and allow storage to vary along a real interval. For rational data, we prove that a rational maximum always has a rational maximizer, even when the pressure matrix loses rank at the endpoints. This gives a terminating comparison with any rational threshold and a certificate of $2|V|+1$ rational numbers. Lean checks the algebra, the exact search and the certificate criterion. Separate three-dimensional grid experiments measure the cost of solving and checking one pressure step. Changing the Fourier implementation changed 31 of 111 certified signs. Direct integer differences of the stored energies let us infer all 111 new signs from the original enclosures.
 ]
 #mini[Keywords #h(5pt) Pressure correction · A posteriori bounds · Krylov spaces · Rational search · Lean]
@@ -197,7 +196,7 @@ In particular $d=0$ forces $F<=0$. A positive lower bound certifies an overestim
 
 Let $a$ be the $R$-orthogonal projection of $u$ on $ker B$, and $H=norm(a)_R$. Decompose $d=d_0+z$, with $d_0 in im C$ and $B z=0$. The decomposition is orthogonal because $R C=G$, and the two subspaces together span the face space. Put $f_0=u-C p+d_0$. For fixed $p$, every flux with the same divergence as $f$ and squared defect at most $norm(d_0)_R^2+h^2$ has the form $f_0+z'$ with $B z'=0$ and $norm(z')_R<=h$, where $h>=0$.
 
-#slot([Theorem 5.])[
+#lead([Theorem 5.])[
 If the cycle space is nontrivial, the attainable changes in $hat(Phi)$ from $f_0$ form exactly
 $ [-H h-h^2/2, H c-c^2/2], quad c=min(H,h). $
 Otherwise the change is always zero. For $p=q$ and $B f=S p$, errors of both signs within every positive defect radius are possible exactly when $u in.not im C$.
@@ -721,7 +720,7 @@ $
 $
 Here $a$ divides $c s$ and all entries of $c X+j D$, and $b'$ divides every direction numerator. Both are positive. The implementation takes greatest common divisors and omits the direction update on termination.
 
-#slot([Theorem 10.])[
+#lead([Theorem 10.])[
 These integer states decode to exact ordinary CG, with
 $ p=p_0+M X/(L s), quad r=R_c/(L s), quad d=(R_c^T R_c)D/(L s j) $
 before termination. The finite grade criterion is unchanged.
@@ -775,12 +774,9 @@ Lean 4.19.0 and the pinned mathlib revision in the records were used. The main c
 
 The companion directory #mono[examples/pressure-correction] contains the raw comparisons, scripts and input specifications. Run #mono[check.py] for the archived tables. The documented Lean runner emits or checks the rational certificates. The native grid replay requires the recorded software and hardware paths for bitwise matching. The sensitivity test and timing repeats have separate drivers. The manuscript and proof development used AI assistance and await independent review.
 
-
-#pagebreak()
 = References
 
-#let bibitem(no, body) = block(above: 5pt, below: 5pt, width: 100%,
-  grid(columns:(25pt,1fr), [#head("[" + str(no) + "]")], [#body]))
+#let bibitem = ref
 
 == Collocated prediction and pressure updates
 
@@ -821,10 +817,6 @@ References [4, 5] investigate two iteration counts. A preconditioner can change 
 #bibitem(13,[W. Xu and L. T. Zikatanov. #link("https://arxiv.org/abs/1705.00123")[Adaptive aggregation on graphs]. arXiv 1705.00123 (2017).])
 
 #bibitem(14,[X. Hu, K. Wu and L. T. Zikatanov. #link("https://arxiv.org/abs/2007.00189")[A posteriori error estimates for solving graph Laplacians]. arXiv 2007.00189, revised 2021.])
-
-
-#pagebreak()
-= References continued
 
 == Minimax, matrix pencils and rational search
 

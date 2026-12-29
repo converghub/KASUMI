@@ -6,9 +6,7 @@
   date:"27 December 2026",
 )
 
-#set par(leading:7.25pt)
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 For a prescribed three-continuum shock train we find the least uniform error in six energy components, over arbitrary estimators of the full history and three noisy pressures. The exact history supplies two pressure sums. A median alone retains the optimal guarantee. Its proof applies to every symmetric decision problem with those sums. For heat we reduce the extremal pair of pressure triples to a single strictly decreasing equation. A quartic test decides equality even when subdivision cannot reach the optimizer. The resulting rational algorithm finds the coarsest admissible dyadic tolerance. Compared with a sufficient third-moment requirement, the allowable tolerance increases by a factor of 64 in an example and by unbounded factors along an explicit family. The main results are formalized in Lean.
 ]
 #mini[Keywords #h(5pt) Optimal recovery · Moment constraints · Shock heating · Exact arithmetic]
@@ -61,7 +59,6 @@ A flow model keeps integrated histories for three unresolved regions. It also re
 
 The least feasible exponent in $d=2^(-j)$ is $j=9$ in this example. The earlier cubic requirement needs $j=15$. These exponents specify error tolerances on the same normalized scale. The comparison assumes the same physical observations and gives no hardware bit count.
 #linebreak-section(2, [Model and main result])
-#set par(leading:7.5pt)
 
 We use the train of [1, Sections 7–8]. Three unresolved tiles have opposed shock fronts, interphase slip, a fluidized solid phase and the prescribed shifted pressure laws with adiabatic exponent two. For effective pressure ratios $p_j in [ell,H]$, $1<ell<H$, write
 $ Delta=H-ell, quad x_j=(p_j-ell)/Delta, quad S_i=sum_(j=1)^3 x_j^i, quad c=(ell+3)/Delta. $
@@ -89,7 +86,6 @@ The maximizing split $b_star$ is determined by a single equation in $[q,1/2]$ gi
 
 Thus a bound $E$ is achievable if and only if $R(d)<=E$. Sections 7–9 turn this statement into an inverse rule and an exact rational decision procedure.
 #linebreak-section(3, [What a median preserves])
-#set par(leading:7.5pt)
 
 Fix a symmetric decision problem. A true triple $X$ and a proposed answer $r$ determine a predicate $A(X,r)$ unchanged by permuting $X$. For instance, one may ask that each of six absolute errors be below its own tolerance. No structure on the possible answers is needed. A successful rule must satisfy the predicate on every allowed input.
 
@@ -120,7 +116,6 @@ A pairwise bound on outputs would generally be insufficient to prove this theore
 
 For a particular observation, discarding the two outer readings can still lose information. With $d=1/4$ and $v=1/2$, both $(0,3/4,3/4)$ and $(1/4,1/4,1)$ have $S_1=3/2$, $S_2=9/8$. Yet the full report $(0,1/2,1/2)$ forces each entry to be at most $3/4$. Since $sum_j x_j (3/4-x_j)=0$, only the first sorted triple remains.
 #linebreak-section(4, [From six entries to one reciprocal gap])
-#set par(leading:7.5pt)
 
 For a normalized triple $X$ put
 $ F_c (X)=sum_j 1/(c+x_j), quad f(a)=1/a, quad L(a,h)=f(a)-f(a+h). $
@@ -154,7 +149,6 @@ $ 0<=D(c+x,a,b,s)<=D(c,a,b,1-a)=G_c (a,b). $
 ]
 Section 5 proves the two expansions. No assumption on distinct entries is needed there. Although the parametrization came from sorted triples, the inequality holds for all $b in [0,1]$. This enlargement is useful only if the final maximizing pair can actually occur in sorted order. Section 6 verifies that it can.
 #linebreak-section(5, [Filling the band and choosing the split])
-#set par(leading:7.5pt)
 
 #proof[
 For an increase of $s$ to $s'$ with $C$ fixed, put $m=C+b s$, $n=C+(1-b)a+s$, and use primes for their updated values. The increase of $D$ is
@@ -188,7 +182,6 @@ This finite-difference argument also controls numerical approximation. If $l<=b_
 $ G_c (q,l)<=G_c (q,b_star (q))<=G_c (q,l)+q(1-q)(r-l)K(q,l). $
 The right endpoint is computed without evaluating any algebraic root.
 #linebreak-section(6, [The largest admissible separation])
-#set par(leading:7.5pt)
 
 Let $M(q)=G_c (q,b_star (q))$. We still need to rule out a smaller separation giving a larger gap. In the reciprocal expansion
 $ G_c (q,b) = f(c)+f(c+q+b-q b)+f(c+1-q b) \
@@ -220,7 +213,6 @@ The order within both lists follows from $q<=b<=1/2$. The sums and sums of squar
 
 Consequently any scalar rule using all reports and both sums incurs error at least $M(q)/2$ on one of these inputs. In the physical model the two trains obtained by $p_j=ell+Delta x_j$ share the complete history. The shock heat differs by $64T M(q)/Delta$.
 #linebreak-section(7, [A rule and the greatest admissible width])
-#set par(leading:7.5pt)
 
 Given exact sums $a,e$ and a median report $v$, let $cal(F)$ be the set of all $F_c (X)$ with these data. Put
 $ hat(F)=sup cal(F)-M(q)/2. $
@@ -248,7 +240,6 @@ Apply the intermediate value theorem on $[0,1/4]$ and use strict increase and sa
 
 The estimator in this section is a mathematical existence construction. The program determines attainable accuracy before data collection. It does not evaluate $sup cal(F)$ or simulate the projected evolution.
 #linebreak-section(8, [An equality test using a quartic])
-#set par(leading:7.5pt)
 
 Suppose $c,q,B$ are rational. We want to compare $M(q)$ with $B$. For $q=0$ return the comparison with zero. Otherwise $0<q<=1/2$. Use the quadratics $U(b)=u_b (u_b+q)$, $V(b)=w_b (w_b+1-q)$ of Section 5, both strictly positive on $[0,1]$. Define
 $ P(b)&=(B-G_c (q,b))U(b)V(b) \
@@ -278,7 +269,6 @@ This proves the formula. Conversely a candidate passing the three tests equals t
 
 The algebra is a special case of polynomial remainder elimination [3]. The sign of $L$ avoids an ambiguous multiple-root branch. We evaluate the original score and gap after elimination.
 #linebreak-section(9, [Finite decisions with rational data])
-#set par(leading:7.5pt)
 
 A physical band and time are given by rational numbers, with $T>0$. For a trial $d$ and an allowance $E>=0$, use $B=E Delta/(32T)$ and $q=min(2d,1/2)$.
 
@@ -307,7 +297,6 @@ Take $ell=2$, $H=23057/121$, $T=1/128$ and $d=1/234$. Direct substitution gives
 $ c=121/4563, quad q=1/117, quad b_star (q)=4/39, quad R(d)=2317651/219211200. $
 The optimizer cannot equal $m/2^j$ for any natural numbers $m,j$, because $3$ does not divide $4 dot 2^j$. A loop waiting for equality at a dyadic split would miss it forever. Algorithm 1 recognizes this example immediately. The formal proof checks the root, the value and the returned equality sign.
 #linebreak-section(10, [How much does direct heat design save?])
-#set par(leading:7.5pt)
 
 The earlier transfer [1, Corollary 6] used a fraction $0<xi<1$ and required uniform accuracy $xi^3/32$ for the normalized third moment. With $s=Delta xi/4$ and $B_0=ell+3$, its simultaneous energy target was
 $ E_0 (xi)=frac(384 T s^3,B_0 (B_0+4s)(B_0+s)(B_0+3s)). $
@@ -338,7 +327,6 @@ By [1, Theorem 1] the moment requirement forces $d_3<1/4$ and $d_3 (1-2d_3)/4<=x
 
 The comparison is with a sufficient transfer based on an intermediate moment. It does not describe a change in the optimal error for that moment itself.
 #linebreak-section(11, [A factor of 64 in tolerance])
-#set par(leading:7.5pt)
 
 Return to the calibration problem of Figure 1. Choose $ell=2$, $H=130$, $T=1/128$ and $xi=1/16$. The span is $Delta=128$, the shift is $c=5/128$ and $R(d)=M(q)/512$. The two targets are
 $ E_0=24/5005, quad xi^3/32=1/131072. $
@@ -376,7 +364,6 @@ By monotonicity the least passing exponent is nine. Substituting $d=2^(-15)$ and
 ]
 #caption([Table 2.])[Multiply the normalized tolerance by $Delta=128$ to recover pressure-ratio units. Both comparisons use an exact first and second power sum. Neither assumes a reference solution.]
 #linebreak-section(12, [Reproducing the decisions])
-#set par(leading:7.5pt)
 
 After setup, run `python3 verify.py median-heat --keep` and start `python3 run.py median-heat`. The next queries request the fractional design, two decisions around its least exponent, an interval for the exact largest width after fifteen subdivisions, and the interior equality of Section 9.
 
@@ -408,7 +395,6 @@ For the interval outputs, the independent code differentiates the physical formu
 
 The scripts use exact rational arithmetic for these checks. The plotted curve in Figure 1 uses floating point only for illustration.
 #linebreak-section(13, [Independent checks and formal coverage])
-#set par(leading:7.5pt)
 
 == 13.1#h(.45em)Testing the data compression
 
@@ -440,7 +426,6 @@ The modules below have prefix `MedianHeat`. The record for this paper lists all 
 
 Lean 4.19.0 and pinned mathlib are used at trust level zero with warnings as errors, axiom checks and kernel replay. The proofs cover the statements and pure rational calculations in the declarations. In Lemma 4 the archive proves uniqueness of the score root and optimality there. Uniqueness of the maximizer for positive separation is a paper corollary via the strict score and secant bounds. It does not verify the prose, input parser, plots or independent Python program.
 #linebreak-section(14, [Prior work and scope])
-#set par(leading:7.5pt)
 
 Working Paper 09 [1] solved the third-moment problem for the same observations. The present target depends on a shifted reciprocal sum. Sharma [5, Corollary 1] gives inequalities connecting arithmetic and harmonic means and variance on a positive interval. Our extremal problem also specifies three equally weighted entries and a common noisy report. Kraus, Vassilevski and Zikatanov [6, Section 2] study the best polynomial approximation of a reciprocal. Our decision class includes arbitrary nonlinear rules using the two exact power sums.
 
