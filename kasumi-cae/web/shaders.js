@@ -212,7 +212,7 @@ void main() {
   gl_Position = view * vec4(at, 1.);
 }`,
   cloud +
-    `uniform sampler2D lut; uniform float bands, alpha; uniform vec4 duct; in vec3 at; out vec4 color;
+    `uniform sampler2D lut; uniform float bands, alpha, shade; uniform vec4 duct; in vec3 at; out vec4 color;
 void main() {
   vec2 s = probe(at);
   if (s.g < .34) discard;
@@ -223,7 +223,7 @@ void main() {
     float q = t * bands, w = fwidth(q), d = abs(fract(q - .5) - .5) / max(w, 1e-6);
     c = mix(c, c * .5, .55 * (1. - smoothstep(.35, 1.25, d)));
   }
-  color = vec4(c, 1.) * alpha;
+  color = vec4(c * shade, 1.) * alpha;
 }`,
 ];
 

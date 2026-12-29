@@ -31,6 +31,7 @@ export function choice(k, v, options, unit) {
 export function visible(key, k, p) {
   const d = modelDim(key, p);
   const body = isBody(p);
+  if (key === 'arc') return true;
   if (key === 'impact') {
     if (k === 'jump') return p.drive === 'jump';
     if (k === 'shock_mach') return p.drive === 'mach';
@@ -214,8 +215,8 @@ export class Inspector {
       b.setAttribute('aria-pressed', String(active));
     });
     setText('modelTitle', m.title);
-    setText('inputUnits', id === 'impact' ? '無次元' : 'SI');
-    setText('studyLabel', id === 'impact' ? '時間刻みを3段階で比較' : '格子を3段階で比較');
+    setText('inputUnits', ['impact', 'arc'].includes(id) ? '無次元' : 'SI');
+    setText('studyLabel', { arc: '図の細かさを3段階で比較', impact: '時間刻みを3段階で比較' }[id] || '格子を3段階で比較');
     setText('description', kindTexts[id]);
     $('preset').replaceChildren();
     // A saved run of an unchanged example keeps the name of that example.
@@ -489,6 +490,26 @@ export class Inspector {
       ]);
       knob({ label: '渦の強さ', format: (v) => fmt(v, 2), step: 0.01 }, 'sigma', () => [0.02, 0.45]);
       knob({ label: '右側の圧力', format: (v) => '左の ' + fmt(v * 100, 3) + '%' }, 'ratio_p', () => [0.02, 0.9]);
+    } else if (id === 'arc') {
+      knob({ label: '衝撃波の速さ', log: true, format: (v) => '音速の ' + fmt(v, 3) + ' 倍' }, 'shock_mach', () => [1.05, 10]);
+      knob({ label: '気体の渦', step: 0.1, format: (v) => fmt(v, 3), tip: '回る強さです。負の値は逆回りです。' }, 'curl', () => [-6, 6]);
+      knob({ label: '境目の丸みの半径', log: true, format: (v) => fmt(v, 3), tip: '小さいほど強く曲がります。' }, 'radius', () => [0.3, 5]);
+      knob({ label: '表面張力', log: true, format: (v) => fmt(v, 3), tip: '強いほど、気体と液体の圧力の差が大きくなります。' }, 'tension', () => [0.01, 1]);
+      knob({ label: '二成分の速さのずれ', log: true, format: (v) => fmt(v, 3), tip: '液体と固体は二つの成分が混ざったものとして扱います。ずれが大きいほど、こすれて熱くなります。' }, 'drift', () => [0.05, 3]);
+      knob({ label: '見る時間', log: true, format: (v) => fmt(v, 3), tip: '固体の粘りがなくなる時刻までです。' }, 'duration', (q) => [
+        (0.01 * q.nu) / q.stiffness,
+        q.nu / q.stiffness,
+      ]);
+      knob(
+        {
+          label: '固体の発熱の仮定',
+          step: 0.01,
+          format: (v) => '上限の ' + fmt(v * 100, 3) + '%',
+          tip: '同じ測定結果を出す材料のうち、どれを使うかを決めます。圧力や温度には表れません。',
+        },
+        'fraction',
+        () => [0.01, 0.99],
+      );
     } else {
       knob({ label: 'ぶつかる圧力', log: true, format: (v) => fmt(v, 3) }, 'jump', () => [0.1, 40]);
       knob({ label: 'ぶつかる波の速さ', log: true, format: (v) => '音速の ' + fmt(v, 3) + ' 倍' }, 'shock_mach', () => [1.05, 10]);
@@ -640,6 +661,14 @@ export class Inspector {
           : kindTexts.impact,
       );
     }
+    if (this.id === 'arc') {
+      const limit = p.nu / p.stiffness;
+      const over = p.duration > limit * (1 + 1e-12);
+      setText(
+        'description',
+        over ? '見る時間が、固体の粘りがなくなる時刻 ' + fmt(limit) + ' を超えています。短くしてください。' : kindTexts.arc,
+      );
+    }
     if (this.id === 'thermal')
       setText(
         'description',
@@ -682,16 +711,63 @@ export class Inspector {
       p = this.p;
     if (!canvas) return;
     const body = isBody(p) && this.id !== 'pipe';
-    this.figure.hidden = !(body || this.id === 'water');
+    this.figure.hidden = !(body || ['water', 'arc'].includes(this.id));
     this.mapping = null;
     if (this.figure.hidden || !canvas.clientWidth) return;
     // Just tall enough for the channel or the tank at the full width.
-    const ratio = body ? p.height / p.length : 0.25;
+    const ratio = body ? p.height / p.length : this.id === 'arc' ? p.radius / (4 + p.radius) : 0.25;
     if (ratio > 0 && Number.isFinite(ratio))
       canvas.style.height = clamp((canvas.clientWidth - 34) * ratio + 28, 56, 150) + 'px';
     const env = ctx2d(canvas);
     if (body) this.sketchFlow(env);
+    else if (this.id === 'arc') this.sketchArc(env);
     else this.sketchTank(env);
+  }
+  // Gas between a curved liquid surface and a liquid layer on a solid.
+  sketchArc({ c, w, h: H0 }) {
+    const { radius: R } = this.p;
+    if (!(R > 0)) return;
+    const ink = getComputedStyle(document.documentElement);
+    const color = (k) => ink.getPropertyValue(k).trim();
+    const scale = Math.min((w - 4) / (4 + R), (H0 - 24) / R);
+    const W = (4 + R) * scale,
+      H = R * scale,
+      x = (w - W) / 2,
+      y = (H0 - 18 - H) / 2;
+    const X = (v) => x + (v + 2 + R) * scale;
+    c.save();
+    c.beginPath();
+    c.roundRect(x, y, W, H, 6);
+    c.fillStyle = color('--raise');
+    c.fill();
+    c.clip();
+    const liquid = '#3a9fc4',
+      solid = color('--faint');
+    c.fillStyle = liquid;
+    c.beginPath();
+    c.moveTo(X(-2 - R), y);
+    for (let i = 0; i <= 40; i++) {
+      const z = (i / 40 - 0.5) * R;
+      c.lineTo(X(-1 - Math.sqrt(R * R - z * z)), y + H / 2 + z * scale);
+    }
+    c.lineTo(X(-2 - R), y + H);
+    c.fill();
+    c.fillRect(X(0), y, scale, H);
+    c.fillStyle = solid;
+    c.fillRect(X(1), y, scale + 1, H);
+    c.restore();
+    c.fillStyle = color('--mute');
+    c.font = '11px ' + color('--sans');
+    c.textAlign = 'center';
+    const edge = -1 - R * Math.sqrt(0.75);
+    for (const [name, at] of [
+      ['液体', (-2 - R + edge) / 2],
+      ['気体', edge / 2],
+      ['液体', 0.5],
+      ['固体', 1.5],
+    ])
+      c.fillText(name, X(at), y + H + 15);
+    this.figure.lastChild.textContent = '衝撃波が進む向きに沿って見た断面';
   }
   sketchFlow({ c, w, h: H0 }) {
     const p = this.p;

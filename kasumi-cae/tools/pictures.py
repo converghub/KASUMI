@@ -41,6 +41,11 @@ SCENES = {
     "impact-1": dict(field="temperature", frame=1.0),
     "impact-2": dict(field="speed", frame=0.7, on=["lines"]),
     "impact-3": dict(field="pressure", frame=0.8, on=["lines"]),
+    "arc-0": dict(field="temperature", frame=1.0, zoom=1.12),
+    "arc-1": dict(field="solid", frame=1.0, zoom=1.12),
+    "arc-2": dict(field="vorticity", frame=1.0, on=["haze", "tracers"], off=["block"], zoom=1.12),
+    "arc-3": dict(field="temperature", frame=0.6, zoom=1.12),
+    "arc-4": dict(field="strain", frame=1.0, zoom=1.12),
 }
 FILES = {"aero-4": ("断面の読込み", "lens.csv"), "aero-5": ("立体の読込み", "bevel.obj")}
 

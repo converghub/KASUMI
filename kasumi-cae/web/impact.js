@@ -215,11 +215,11 @@ function line(label, value, emphasis = false) {
 
 function bars(q) {
   const entries = [
-    ['shock', '衝撃波', '#cb7026'],
-    ['drag', '成分間抵抗', '#276b9b'],
-    ['viscous', '液体の粘性', '#008578'],
-    ['solid', '固体の粘性', '#6a619e'],
-    ['slip', '界面の滑り', '#338eac'],
+    ['shock', '衝撃波', 'var(--c2)'],
+    ['drag', '成分間抵抗', 'var(--c1)'],
+    ['viscous', '液体の粘性', 'var(--c3)'],
+    ['solid', '固体の粘性', 'var(--c5)'],
+    ['slip', '界面の滑り', 'var(--c4)'],
   ];
   const strip = box('impactStrip');
   const table = box(

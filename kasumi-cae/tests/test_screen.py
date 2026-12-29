@@ -76,7 +76,7 @@ class Screen(unittest.TestCase):
             self.assertLessEqual(self.request("settings").items(), {"depth": "easy"}.items())
 
     def test_page_files(self):
-        for name in ("", "icon.svg", "kasumi.css", "lab.js", "pic-aero-0.jpg"):
+        for name in ("", "icon.svg", "kasumi.css", "lab.js", "thermo.js", "pic-arc-0.jpg"):
             self.assertGreater(len(self.request(name)), 100)
         page = self.request("").decode()
         self.assertNotIn("http://", page.replace("http://www.w3.org", ""))
@@ -97,6 +97,26 @@ class Screen(unittest.TestCase):
         )
         self.refused(name + "/volume?fields=secret")
         self.refused(name + "/tracks", status=404)
+
+    def test_curved_volume(self):
+        """The volume of a curved case only repeats saved values."""
+        name = self.calculate("arc", 0)
+        folder = self.root / name
+        report = json.loads((folder / "report.json").read_text())
+        for frame in (0, len(report["frames"]) - 1):
+            raw = self.request(f"{name}/volume?fields=temperature,material&frame={frame}")
+            line, _, body = raw.partition(b"\n")
+            meta = json.loads(line)
+            nx, ny, nz = meta["size"]
+            data = np.frombuffer(body, dtype="<f4")
+            self.assertEqual(len(data), nx + ny + nz + 2 * nx * ny * nz)
+            temperature, material = data[nx + ny + nz :].reshape(2, nz, ny, nx)
+            self.assertEqual(set(np.unique(material)), {1, 2, 3})
+            with np.load(folder / report["frames"][frame][0], allow_pickle=False) as f:
+                saved = f["temperature"].astype("<f4")
+            self.assertTrue(np.isin(temperature, saved).all())
+        self.refused(f"{name}/volume?fields=temperature&frame=99")
+        self.refused(f"{name}/volume?fields=temperature&frame=x")
 
     def test_film_and_history(self):
         name = self.calculate("water", 0, mesh=1, duration=0.04, frames=0)

@@ -16,6 +16,9 @@ export const angles = {
   top: [0, 1.5],
 };
 
+// Where the corner is cut out of a solid block, as a fraction of each side.
+const corner = { x: 0.42, y: 0.5, z: 0.5 };
+
 export class Stage {
   constructor(canvas, over, hooks = {}) {
     Object.assign(this, { canvas, over, hooks });
@@ -37,12 +40,13 @@ export class Stage {
       contour: false,
       mesh: false,
       slice: true,
+      block: false,
       haze: false,
       iso: false,
       surface: true,
       force: true,
     };
-    this.look = { density: 1, speed: 1, level: 0.6, haze: 0.5, slice: { axis: 'z', at: 0.5 } };
+    this.look = { density: 1, speed: 1, level: 0.6, haze: 0.5, slice: { axis: 'z', at: 0.5 }, cut: { ...corner } };
     this.color = { lo: 0, hi: 1, scale: 'mist' };
     this.mode = 'none';
     this.clock = 0;
@@ -62,6 +66,7 @@ export class Stage {
   clear() {
     for (const t of this.owned || []) t.free();
     this.owned = [];
+    for (const k of ['frame', 'marks']) this.space?.[k]?.free();
     this.mode = 'none';
     this.flat = this.space = this.tank = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
@@ -144,20 +149,34 @@ export class Stage {
   }
 
   // Whole fields of a three-dimensional case.
-  setSpace({ axes, velocity, body, duct, seeds, inside }) {
+  // turned lays y along the screen and x towards the viewer. marks are
+  // boundary lines and tags are names at points, both in saved units.
+  setSpace({ axes, velocity, body, duct, seeds, inside, turned, marks, tags }) {
     this.clear();
-    const s = (this.space = { axes, body, duct, inside });
-    s.lo = axes.map((a) => a[0]);
-    s.hi = axes.map((a) => a[a.length - 1]);
-    s.n = axes.map((a) => a.length);
-    s.grid = new Grid(axes, velocity);
+    const s = (this.space = { body, duct, inside, turned });
+    this.fillSpace({ axes, velocity, marks, tags });
     s.seeds = seeds;
     if (body) s.mesh = this.own(this.facets(body));
     if (duct) s.shell = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.outer));
     if (duct?.inner) s.core = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.inner));
-    s.frame = this.own(this.polylines(this.edges(s)));
+    this.look.cut = { ...corner };
     this.mode = 'space';
     this.home();
+    this.touch();
+  }
+  // The same scene at another time. The camera and the layers stay.
+  fillSpace({ axes, velocity, marks, tags }) {
+    const s = this.space;
+    s.axes = axes;
+    s.lo = axes.map((a) => a[0]);
+    s.hi = axes.map((a) => a[a.length - 1]);
+    s.n = axes.map((a) => a.length);
+    s.grid = new Grid(axes, velocity);
+    s.tags = tags;
+    for (const k of ['frame', 'marks']) s[k]?.free();
+    s.frame = this.polylines(this.edges(s));
+    s.marks = marks ? this.polylines(marks) : null;
+    this.tracers = this.lineList = null;
     this.touch();
   }
   // Half floats keep eleven bits, so store the position within [lo, hi].
@@ -386,6 +405,7 @@ export class Stage {
   home(name = 'tilt') {
     let [yaw, pitch] = this.mode === 'relief' && name === 'tilt' ? [-0.42, 0.62] : angles[name];
     if (this.mode === 'tank' && name === 'tilt') yaw = this.tank?.yaw ?? yaw;
+    if (this.mode === 'space' && this.space.turned && name === 'tilt') [yaw, pitch] = [0.42, 0.5];
     this.goal = { zoom: 1, dx: 0, dy: 0, yaw, pitch, px: 0, py: 0, lift: this.mode === 'relief' ? 1 : 0 };
     if (!this.cam || still.matches) this.cam = { ...this.goal };
     this.fitted = null;
@@ -432,6 +452,8 @@ export class Stage {
       ]);
     }
     const k = 2 / Math.hypot(...hi.map((v, i) => v - lo[i]));
+    if (this.space?.turned)
+      return new Float32Array([0, 0, k, 0, k, 0, 0, 0, 0, k, 0, 0, -c[1] * k, -c[2] * k, -c[0] * k, 1]);
     return new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, -c[0] * k, -c[1] * k, -c[2] * k, 1]);
   }
   camera() {
@@ -1105,8 +1127,6 @@ export class Stage {
       lut: pal,
     };
     gl.enable(gl.DEPTH_TEST);
-    this.programs.ribbon.use(outline);
-    s.frame.draw();
     const solids = () => {
       s.mesh?.draw();
       s.core?.draw();
@@ -1116,24 +1136,37 @@ export class Stage {
     this.programs.solid.use({ ...matte, tinted: 0 });
     s.core?.draw();
     if (layers.lines) this.drawLines(cam.view, cam.eye, size * (s.body ? 0.0052 : 0.0075), true);
-    if (layers.slice && s.cloud) {
-      const [corner, right, up] = this.sliceFrame();
-      this.programs.slice.use({
-        cloud: s.cloud,
-        lut: pal,
-        view: cam.view,
-        corner,
-        right,
-        up,
-        low: s.lo,
-        high: s.hi,
-        window,
-        duct,
-        bands: layers.contour ? 14 : 0,
-        alpha: 1,
-      });
-      gl.bindVertexArray(this.blank);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const sheets = this.sheets(cam);
+    if (sheets.length && s.cloud) {
+      // Pushed back a little so boundary lines on a face stay visible.
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(4, 64);
+      for (const [corner, right, up, shade] of sheets) {
+        this.programs.slice.use({
+          cloud: s.cloud,
+          lut: pal,
+          view: cam.view,
+          corner,
+          right,
+          up,
+          low: s.lo,
+          high: s.hi,
+          window,
+          duct,
+          bands: layers.contour ? 14 : 0,
+          alpha: 1,
+          shade,
+        });
+        gl.bindVertexArray(this.blank);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+    }
+    this.programs.ribbon.use(outline);
+    s.frame.draw();
+    if (s.marks) {
+      this.programs.ribbon.use({ ...outline, width: 1.6 * this.dpr, alpha: 0.85, paint: [1, 1, 1] });
+      s.marks.draw();
     }
     if ((layers.haze || layers.iso) && s.cloud) {
       const depth = this.depthPass(cam, solids);
@@ -1145,7 +1178,7 @@ export class Stage {
         back: cam.back,
         eye: cam.eye,
         light,
-        stretch: [cam.M[0], cam.M[5], cam.M[10]],
+        stretch: [0, 4, 8].map((k) => Math.hypot(cam.M[k], cam.M[k + 1], cam.M[k + 2])),
         low: s.lo,
         high: s.hi,
         window,
@@ -1170,7 +1203,47 @@ export class Stage {
     this.project = (p) => this.toScreen(cam.view, p);
     this.pick = (x, y) => this.pickSpace(cam, x, y);
     if (layers.force) this.forceArrow((p) => this.toScreen(cam.view, p), size);
+    for (const { text, at } of s.tags || []) {
+      const q = this.toScreen(cam.view, at);
+      if (q) this.chip(text, q[0], q[1] - 18, 'center');
+    }
     this.sizes(cam);
+  }
+  // Coloured rectangles in the scene: one section, or the outside of a block
+  // with the corner nearest to the viewer cut out. [corner, right, up, shade]
+  sheets(cam) {
+    const { layers, space: s } = this,
+      out = [];
+    if (layers.slice) out.push([...this.sliceFrame(), 1]);
+    if (!layers.block) return out;
+    const { cut } = this.look;
+    const at = [0, 1, 2].map((k) => s.lo[k] + cut['xyz'[k]] * (s.hi[k] - s.lo[k]));
+    const near = [0, 1, 2].map((k) => (cam.eye[k] > (s.lo[k] + s.hi[k]) / 2 ? s.hi[k] : s.lo[k]));
+    const far = [0, 1, 2].map((k) => (near[k] === s.hi[k] ? s.lo[k] : s.hi[k]));
+    const face = (k, level, i, a, b, j, c, d, shade) => {
+      if (a === b || c === d) return;
+      const p = [0, 0, 0],
+        right = [0, 0, 0],
+        up = [0, 0, 0];
+      p[k] = level;
+      p[i] = a;
+      p[j] = c;
+      right[i] = b - a;
+      up[j] = d - c;
+      out.push([p, right, up, shade]);
+    };
+    for (let k = 0; k < 3; k++) {
+      const [i, j] = [0, 1, 2].filter((q) => q !== k);
+      // Even light from the camera, slightly different on each direction.
+      const shade = [1, 0.86, 0.93][k];
+      const seen = near[k] === s.hi[k] ? cam.eye[k] > near[k] : cam.eye[k] < near[k];
+      if (seen) {
+        face(k, near[k], i, far[i], at[i], j, far[j], near[j], shade);
+        face(k, near[k], i, at[i], near[i], j, far[j], at[j], shade);
+      }
+      face(k, at[k], i, at[i], near[i], j, at[j], near[j], shade * 0.94);
+    }
+    return out;
   }
   surfaceShade() {
     const signed = this.space.surfaceRange && this.space.surfaceRange[0] < 0 && this.space.surfaceRange[1] > 0;
@@ -1220,12 +1293,17 @@ export class Stage {
       d = sub(b, a);
     let best = null,
       near = Infinity;
-    const { axis, at } = this.look.slice,
-      k = 'xyz'.indexOf(axis);
-    if (this.layers.slice && s.values && Math.abs(d[k]) > 1e-12) {
-      const t = (s.lo[k] + at * (s.hi[k] - s.lo[k]) - a[k]) / d[k];
+    for (const [corner, right, up] of s.values ? this.sheets(cam) : []) {
+      const k = [0, 1, 2].find((q) => !right[q] && !up[q]);
+      if (Math.abs(d[k]) < 1e-12) continue;
+      const t = (corner[k] - a[k]) / d[k];
       const p = a.map((v, i) => v + t * d[i]);
-      const v = t > 0 && t < 1 ? s.values.at(...p) : null;
+      const span = [0, 1, 2].every((q) => {
+        const w = right[q] + up[q],
+          u = w ? (p[q] - corner[q]) / w : 0;
+        return u >= 0 && u <= 1;
+      });
+      const v = t > 0 && t < 1 && t < near && span ? s.values.at(...p) : null;
       const r = s.duct ? Math.hypot(p[1] - s.duct.y, p[2] - s.duct.z) : 0;
       if (v && (!s.duct || (r < s.duct.outer && r > (s.duct.inner || 0)))) {
         near = t;

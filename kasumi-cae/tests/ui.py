@@ -5,6 +5,7 @@ The parts are independent and may run at the same time:
 """
 
 import argparse
+import json
 import os
 import subprocess
 from fractions import Fraction
@@ -207,7 +208,7 @@ def start(w):
     """First screen, a plane result, exports, history and search."""
     page, one = w.page, w.one
     cards = one(".card").count()
-    assert cards == 26, cards
+    assert cards == 31, cards
     page.wait_for_function("() => document.querySelector('.card img').naturalWidth > 0")
     assert not page.evaluate("() => document.querySelectorAll('.card .face > svg').length")
     w.snap("home")
@@ -449,7 +450,139 @@ def impact(w):
     w.snap("impact-empty")
 
 
-PARTS = {f.__name__: f for f in (start, flow, files, heat, impact)}
+def arc(w):
+    """Curved interface: whole volume, sections, and the open amount of heat."""
+    page, one = w.page, w.one
+    page.set_viewport_size({"width": 1400, "height": 1016})
+    w.card("arc-0")
+    assert "0.8879 〜 0.8988" in w.text("#headline")
+    assert w.text("#easy .knobs").count("音速の 2 倍") == 1
+    w.snap("arc")
+    # The cut block, moved in time and turned on another side.
+    assert one("[data-layer=block]").get_attribute("aria-pressed") == "true"
+    one("#frame").fill("0")
+    page.wait_for_function("() => document.getElementById('time').innerText === 't = 0'")
+    one("#play").click()
+    page.wait_for_function(
+        "() => document.getElementById('frame').value === document.getElementById('frame').max"
+    )
+    w.layer("haze")
+    assert one("[data-layer=block]").get_attribute("aria-pressed") == "false"
+    w.snap("arc-haze")
+
+    table = w.tab("arc")
+    assert "0.8906488" in table and "0.8933419770075197" in table
+    selector, saved = one("#arcFraction"), w.text("#summary")
+    selector.fill("750000")
+    table = w.text(".arcGrid")
+    assert "0.896035" in table and "1.55095999" in table
+    assert w.text("#summary") == saved
+    one(".arcTrial button").click()
+    assert selector.input_value() == "250000"
+    cut = one(".arcCuts button")
+    cut.nth(0).click()
+    page.wait_for_function("""() => document.getElementById("at").innerText.includes("上流")
+        && document.getElementById("unit").innerText.includes("気体")""")
+    w.snap("arc-cross")
+    cut.nth(1).click()
+    page.wait_for_function("""() => document.getElementById("at").innerText.includes("下流")
+        && document.getElementById("unit").innerText.includes("圧力")""")
+    one("#frame").fill("0")
+    page.wait_for_function("() => document.getElementById('time').innerText === 't = 0'")
+    cut.nth(2).click()
+    w.until("#unit", "渦度")
+    one("#last").click()
+    page.wait_for_function(
+        "() => document.getElementById('time').innerText.includes('全解像度')"
+    )
+    w.snap("arc-curl")
+    bound = w.tab("bound")
+    assert one(".arcBounds > div").count() == 3 and "0.8933419770075197" in bound
+    one("#verify").click()
+    page.wait_for_function("() => !document.getElementById('verify').disabled")
+    assert "全時刻" in w.text("#verified"), w.text("#verified")
+    w.snap("arc-bounds")
+    # Every example can be computed and opened as a volume.
+    for i in range(1, 5):
+        w.card(f"arc-{i}")
+        assert one("[data-layer=block]").is_visible()
+    page.set_viewport_size({"width": 390, "height": 844})
+    w.tab("arc")
+    selector.scroll_into_view_if_needed()
+    assert page.evaluate("() => document.documentElement.scrollWidth <= innerWidth")
+    w.snap("arc-phone")
+
+
+def thermo(w):
+    """Bounds on the heat from a table of measurements."""
+    page, one = w.page, w.one
+    one("#openThermo").click()
+    save = one("#ctSave")
+    save.wait_for()
+    answer = w.text("#ctAnswer")
+    assert "36.25735931288" in answer and "44.74264068712" in answer
+    w.snap("thermo")
+    for key, expected in [
+        ("lens", "31.5 ± 0.5"),
+        ("known", "32 ± 0"),
+        ("planes", "13.4 ± 0.4"),
+        ("conflict", None),
+        ("double", "39.353863470032 ± 3.096504157152"),
+    ]:
+        one("#ctPreset").select_option(key)
+        save.wait_for()
+        if expected is None:
+            assert "両立しません" in w.text("#ctAnswer")
+            assert one("#ctRounding").is_hidden() and one("#ctBand").is_hidden()
+            w.snap("thermo-conflict")
+        else:
+            one("#ctRounding").evaluate("e => e.open = true")
+            assert expected in w.text("#ctOptimal"), w.text("#ctOptimal")
+            assert one("#ctChart svg").is_visible()
+    assert "24.099221227184" in w.text("#ctOptimal")
+    with page.expect_download() as d:
+        save.click()
+    with ZipFile(d.value.path()) as z:
+        assert not z.testzip()
+        assert set(z.namelist()) == {
+            "input.csv",
+            "certificate.json",
+            "result.json",
+            "options.json",
+            "bounds.csv",
+            "Proof.lean",
+        }
+        r = json.loads(z.read("result.json"))
+        assert r["options"]["temperature"] == "3" and r["rows"] == 3
+        assert "√185" in r["heat"]["high"]["exact"]
+        assert r["rate"]["quantized"]["radius"] == "1.896213792858"
+        assert b"import ImpactReceiptQuantize" in z.read("Proof.lean")
+    # An edited input must not keep an old answer or its download.
+    one("#ctT").fill("1")
+    assert save.is_hidden() and save.get_attribute("href") is None
+    assert one("#ctResults").is_hidden()
+    one("#ctT").fill("0")
+    with page.expect_file_chooser() as chooser:
+        one("#ctFile").click()
+    chooser.value.set_files(ROOT / "examples/thermo-lens.csv")
+    page.wait_for_function(
+        "() => document.getElementById('ctCSV').value.includes('549.72')"
+    )
+    assert save.is_hidden()
+    one("#ctCSV").press("Meta+Enter")
+    save.wait_for()
+    assert "8点" in w.text("#ctStatus")
+    assert "31" in w.text("#ctAnswer") and "32" in w.text("#ctAnswer")
+    page.set_viewport_size({"width": 390, "height": 830})
+    one("#ctRun").click()
+    save.wait_for()
+    assert one("#thermo").evaluate("e => e.scrollWidth <= e.clientWidth")
+    w.snap("thermo-phone")
+    one("#ctClose").click()
+    one("#thermo").wait_for(state="hidden")
+
+
+PARTS = {f.__name__: f for f in (start, flow, files, heat, impact, arc, thermo)}
 
 
 def run(out, part):

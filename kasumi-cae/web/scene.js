@@ -6,10 +6,23 @@ import { lut as table } from './colors.js';
 // tones(field, values) gives {lo, hi, scale}.
 export function plane(bytes, tones) {
   const [m, raw] = decode(bytes);
-  const [w, h] = m.size;
-  const x = raw.subarray(0, w),
-    y = raw.subarray(w, w + h);
-  const values = raw.subarray(w + h, w + h + w * h);
+  let [w, h] = m.size;
+  let x = raw.subarray(0, w),
+    y = raw.subarray(w, w + h),
+    layers = m.channels.map((_, i) => raw.subarray(w + h + i * w * h, w + h + (i + 1) * w * h));
+  if (m.arc && m.axes === 'xy') {
+    // Gas, liquid and solid side by side in every section.
+    const turn = (a) => {
+      const out = new a.constructor(w * h);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) out[i * h + j] = a[j * w + i];
+      return out;
+    };
+    layers = layers.map(turn);
+    if (layers.length === 3) layers = [layers[0], layers[2], layers[1]];
+    m.axes = 'yx';
+    [w, h, x, y] = [h, w, y, x];
+  }
+  const values = layers[0];
   const img = el('canvas');
   img.width = w;
   img.height = h;
@@ -27,12 +40,9 @@ export function plane(bytes, tones) {
         k = 4 * ((h - 1 - j) * w + i);
       for (let a = 0; a < 4; a++) image.data[k + a] = lut[b + a];
     }
-  const pixels = m.rectilinear && m.axes[0] === 'x' ? image.data : null;
+  const pixels = m.arc || (m.rectilinear && m.axes[0] === 'x') ? image.data : null;
   if (!pixels) c.putImageData(image, 0, 0);
-  const velocity =
-    m.channels.length === 3
-      ? [raw.subarray(w + h + w * h, w + h + 2 * w * h), raw.subarray(w + h + 2 * w * h)]
-      : null;
+  const velocity = layers.length === 3 ? [layers[1], layers[2]] : null;
   return { m, colors, img, pixels, velocity, w, h, x, y, values };
 }
 
@@ -45,19 +55,62 @@ function sample(a, x, y, w) {
   return (1 - v) * ((1 - u) * a[s] + u * a[s + 1]) + v * ((1 - u) * a[s + w] + u * a[s + w + 1]);
 }
 
-// The impact x axis follows the moving fronts. In xy and xz sections
-// physical x is horizontal. The other axes are uniformly spaced.
-function column(a, t) {
-  if (!a.m.rectilinear || a.m.axes[0] !== 'x' || t <= 0 || t >= 1) return t * (a.w - 1);
-  const p = (1 - t) * a.x[0] + t * a.x.at(-1);
+// Physical positions, not equally spaced array indices. The two samples
+// on opposite sides of a front can be one representable step apart.
+function fractional(axis, t, nonuniform) {
+  if (!nonuniform || t <= 0 || t >= 1) return t * (axis.length - 1);
+  const p = (1 - t) * axis[0] + t * axis.at(-1);
   let lo = 0,
-    hi = a.w - 1;
+    hi = axis.length - 1;
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
-    if (a.x[mid] <= p) lo = mid;
+    if (axis[mid] <= p) lo = mid;
     else hi = mid;
   }
-  return lo + (p - a.x[lo]) / (a.x[hi] - a.x[lo]);
+  return lo + (p - axis[lo]) / (axis[hi] - axis[lo]);
+}
+
+const column = (a, t) => fractional(a.x, t, a.m.arc || (a.m.rectilinear && a.m.axes[0] === 'x'));
+const rowIndex = (a, t) => fractional(a.y, t, a.m.arc);
+
+// Both in-plane axes of the arc experiment can be nonuniform. Pick the
+// closest node at each device-pixel centre, with no interpolation across
+// physical jumps. Bound the allocation by the visible part of the plane.
+// Within the gas and within the liquid the saved field does not change along
+// the curved boundary, so on the front view the boundary is drawn as the
+// exact circle: gas pixels read the middle row and liquid pixels an end row.
+function drawSection(c, a, x, y, W, H, w, h, radius) {
+  const d = c.getTransform().a;
+  const x0 = Math.floor(Math.max(0, x) * d);
+  const y0 = Math.floor(Math.max(0, y) * d);
+  const width = Math.ceil(Math.min(w, x + W) * d) - x0;
+  const height = Math.ceil(Math.min(h, y + H) * d) - y0;
+  if (width <= 0 || height <= 0) return;
+  if (a.img.width !== width) a.img.width = width;
+  if (a.img.height !== height) a.img.height = height;
+  const ctx = a.img.getContext('2d');
+  const image = ctx.createImageData(width, height);
+  const src = new Uint32Array(a.pixels.buffer);
+  const dst = new Uint32Array(image.data.buffer);
+  const index = Int32Array.from({ length: width }, (_, i) =>
+    Math.round(column(a, clamp(((x0 + i + 0.5) / d - x) / W, 0, 1))),
+  );
+  for (let j = 0; j < height; j++) {
+    const t = clamp(1 - ((y0 + j + 0.5) / d - y) / H, 0, 1);
+    const start = (a.h - 1 - Math.round(rowIndex(a, t))) * a.w;
+    for (let i = 0; i < width; i++) dst[j * width + i] = src[start + index[i]];
+    if (!(radius && a.m.axes === 'yz')) continue;
+    const z = a.y[0] + t * (a.y.at(-1) - a.y[0]);
+    const edge = -1 - Math.sqrt(Math.max(0, radius * radius - z * z));
+    const middle = ((a.h - 1) >> 1) * a.w;
+    for (let i = 0; i < width; i++) {
+      const at = a.x[0] + (((x0 + i + 0.5) / d - x) / W) * (a.x.at(-1) - a.x[0]);
+      if (at > -1) break;
+      dst[j * width + i] = src[(at <= edge ? 0 : middle) + index[i]];
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  c.drawImage(a.img, x0 / d, y0 / d, width / d, height / d);
 }
 
 // Each sample occupies the region between physical midpoints. Integrate
@@ -103,7 +156,6 @@ function drawColumns(c, a, mapX, start, end, top, height) {
 function streamlines(c, arr, box, w, h) {
   const [U, V] = arr.velocity;
   const { x, y, W, H } = box;
-  const sy = H / (arr.h - 1);
   const speed = Math.max(
     1e-12,
     ...[U, V].map((a) => a.reduce((v, m) => (Number.isFinite(m) ? Math.max(v, Math.abs(m)) : v), 0)),
@@ -115,7 +167,7 @@ function streamlines(c, arr, box, w, h) {
   let seed = 0;
   const dir = (X, Y) => {
     const i = column(arr, (X - x) / W),
-      j = (y + H - Y) / sy;
+      j = rowIndex(arr, (y + H - Y) / H);
     if (i < 0 || j < 0 || i >= arr.w - 1 || j >= arr.h - 1) return null;
     const u = sample(U, i, j, arr.w),
       v = sample(V, i, j, arr.w),
@@ -186,7 +238,9 @@ export function drawPlane({ c, w, h }, a, v) {
   c.rect(x, y, W, H);
   c.clip();
   const sy = H / (a.h - 1);
-  if (a.pixels) {
+  if (a.m.arc) {
+    drawSection(c, a, x, y, W, H, w, h, v.radius);
+  } else if (a.pixels) {
     drawColumns(c, a, mapX, Math.max(left - 2, x), Math.min(w - right + 2, x + W), y - sy / 2, H + sy);
   } else {
     const sx = W / (a.w - 1);
@@ -252,7 +306,7 @@ export function drawPlane({ c, w, h }, a, v) {
   return (px, py) => {
     if (a.m.rectilinear && (px < x || px > x + W || py < y || py > y + H)) return null;
     const i = Math.round(column(a, (px - x) / W)),
-      j = Math.round((1 - (py - y) / H) * (a.h - 1));
+      j = Math.round(rowIndex(a, 1 - (py - y) / H));
     if (
       i < 0 ||
       i >= a.w ||

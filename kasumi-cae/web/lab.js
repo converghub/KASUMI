@@ -22,6 +22,7 @@ import { cards, kindTexts } from './guide.js';
 import { Inspector, presetValues } from './input.js';
 import { Viewer, download } from './view.js';
 import { Results } from './results.js';
+import { openThermo } from './thermo.js';
 
 let specs,
   inspector,
@@ -341,7 +342,7 @@ function series(row) {
     bar = el('div', null, 'row');
   const key = specs[row.case.model].refine;
   const label = specs[row.case.model].parameters.find((r) => r[0] === key)[1];
-  const head = el('h3', (row.case.model === 'impact' ? '時間刻みの比較 · ' : '格子の比較 · ') + label);
+  const head = el('h3', ({ arc: '図の細かさの比較 · ', impact: '時間刻みの比較 · ' }[row.case.model] || '格子の比較 · ') + label);
   const values = [];
   for (const r of group) {
     const desc = r.primary ? r.primary[1] + ' ' + fmt(r.primary[3], 7) + units(r.primary[2]) : state(r);
@@ -620,6 +621,7 @@ function commands() {
   const acts = [
     { label: '新しい計算', icon: 'plus', act: () => view('home') },
     { label: '計算の履歴をすべて見る', icon: 'layers', words: 'りれき 過去', act: openHistory },
+    { label: '物性表から加熱を絞る', icon: 'table', words: '熱力学 エントロピー CSV 証明 範囲', act: openThermo },
     { label: '明るさを切り替える', icon: 'half', words: 'テーマ ダーク ライト', act: flip },
     { label: '使い方', icon: 'help', words: 'ヘルプ', act: help },
   ];
@@ -695,7 +697,7 @@ async function start() {
     return Boolean(r);
   };
   window.kasumi = { viewer, results, inspector, open };
-  for (const id of ['preset', 'field', 'rate', 'filter']) pretty($(id));
+  for (const id of ['preset', 'field', 'rate', 'filter', 'ctPreset']) pretty($(id));
   for (const b of $('models').children) b.onclick = () => openKind(b.dataset.type);
   home();
   history.replaceState({ view: 'home' }, '');
@@ -714,6 +716,8 @@ async function start() {
   $('openHistory').onclick = openHistory;
   $('closeHistory').onclick = () => $('history').close();
   dismissable($('history'));
+  dismissable($('thermo'));
+  $('openThermo').onclick = openThermo;
   $('search').oninput = $('filter').onchange = () => historyList();
   $('theme').onclick = flip;
   $('keys').onclick = help;

@@ -4,7 +4,7 @@ import { Stage, seedPoints, loops, cut, area } from './stage.js';
 import { scales, gradient, rangeOf, lut } from './colors.js';
 import { plane as planeForCanvas, drawPlane } from './scene.js';
 import { spark } from './charts.js';
-import { forceOf, si } from './guide.js';
+import { forceOf, si, arcFields } from './guide.js';
 import { syncImpact } from './impact.js';
 
 const modeNames = {
@@ -13,12 +13,14 @@ const modeNames = {
   flat: ['平面', null],
   slice: ['断面', 'layers'],
   relief: ['起伏', null],
+  section: ['断面', 'layers'],
 };
 const layerNames = {
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
   contour: ['等高線', '同じ値の所を結んだ線'],
   mesh: ['格子', '計算に使った分割'],
+  block: ['切り欠き', '塊の角を切り取って中を見る。断面の位置を動かすと切り口が動きます'],
   slice: ['断面', '立体の中を切って色で見る'],
   haze: ['もや', '値の大きい所を濃い霧で見る'],
   iso: ['等値面', '同じ値になる面'],
@@ -29,9 +31,10 @@ const layersFor = {
   flat: ['tracers', 'lines', 'contour', 'force', 'mesh'],
   slice: ['tracers', 'lines', 'contour'],
   relief: ['tracers', 'lines', 'contour'],
-  space: ['lines', 'tracers', 'slice', 'haze', 'iso', 'surface', 'force'],
+  space: ['lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
   custom: ['lines'],
+  section: ['lines'],
 };
 
 // Saved arrays of one run, each read once.
@@ -87,7 +90,8 @@ class Source {
       velocity: m.channels.length === 3 ? [take(w * h), take(w * h)] : null,
     };
   }
-  async volume(names) {
+  async volume(names, frame = -1) {
+    if (this.data.arc) return this.moment(names, frame);
     const need = names.filter((k) => !this.volumes.has(k));
     if (need.length) {
       const [m, raw] = await this.bin('/volume?fields=' + need.join());
@@ -98,6 +102,24 @@ class Source {
       for (const name of need) this.volumes.set(name, take(count));
     }
     return names.map((k) => this.volumes.get(k));
+  }
+  // A moving domain: axes, fields and boundaries belong to one saved time.
+  async moment(names, frame) {
+    const keep = (this.moments ||= new Map());
+    const key = frame + ':' + names.join();
+    if (!keep.has(key)) {
+      const [m, raw] = await this.bin('/volume?fields=' + names.join() + '&frame=' + frame);
+      let k = 0;
+      const take = (n) => raw.subarray(k, (k += n));
+      const axes = m.size.map((n) => take(n)),
+        count = m.size[0] * m.size[1] * m.size[2];
+      keep.set(key, { axes, arrays: names.map(() => take(count)), ...arcScene(axes, m) });
+      if (keep.size > 40) keep.delete(keep.keys().next().value);
+    }
+    const all = keep.get(key);
+    this.axes = all.axes;
+    this.scene = { turned: true, marks: all.marks, tags: all.tags, key: String(frame) };
+    return all.arrays;
   }
   // The recomputed water film. It is prepared on first use.
   async film(wait) {
@@ -164,6 +186,38 @@ class Source {
   }
 }
 
+// Boundaries between gas, liquid and solid, the shock front, and their names.
+function arcScene(axes, { arc, front }) {
+  const [x, y, z] = axes;
+  const ends = [x[0], x.at(-1)],
+    sides = [z[0], z.at(-1)],
+    lines = [];
+  const add = (points, closed) => {
+    const line = points.map((p) => [...p, 0, 0]);
+    if (closed) line.push(line[0]);
+    lines.push(line);
+  };
+  const bow = (at) => Array.from(z, (v, i) => [at, arc[i], v]);
+  for (const at of [...ends, front]) add(bow(at));
+  for (const k of [0, z.length - 1]) add(ends.map((at) => [at, arc[k], z[k]]));
+  const loop = (f) => add([f(0, 0), f(1, 0), f(1, 1), f(0, 1)], true);
+  for (const level of [0, 1]) loop((a, b) => [ends[a], level, sides[b]]);
+  loop((a, b) => [front, a ? y.at(-1) : y[0], sides[b]]);
+  const top = sides[1],
+    edge = arc.at(-1);
+  const name = (text, at) => ({ text, at: [ends[0], at, top] });
+  return {
+    marks: lines,
+    tags: [
+      name('液体', (y[0] + edge) / 2),
+      name('気体', edge / 2),
+      name('液体', 0.5),
+      name('固体', (1 + y.at(-1)) / 2),
+      { text: '衝撃波', at: [front, y.at(-1), top] },
+    ],
+  };
+}
+
 // Numerical schlieren: how sharply the density changes from cell to cell.
 function schlieren(arr) {
   const { w, h, x, y, values } = arr;
@@ -210,19 +264,7 @@ export class Viewer {
       this.pins = [];
       this.fetch();
     };
-    this.axisSeg = segmented(
-      $('axes'),
-      [
-        ['z', '横'],
-        ['y', '上'],
-        ['x', '正面'],
-      ],
-      'z',
-      (k) => {
-        $('axis').value = k;
-        this.axisChanged();
-      },
-    );
+    this.nameAxes();
     $('axis').onchange = () => this.axisChanged();
     $('followLiquid').onclick = () => {
       setPressed('followLiquid', !pressed('followLiquid'));
@@ -318,21 +360,25 @@ export class Viewer {
     const s = (this.source = new Source(row, data));
     this.row = row;
     this.data = data;
+    this.dimensionless = Boolean(data.impact || data.arc);
     this.index = -1;
     this.range = {};
     const model = row.case.model;
-    this.setAxis('z');
+    this.nameAxes(Boolean(data.arc));
+    this.setAxis(data.arc ? 'x' : 'z');
     setPressed('followLiquid', false);
-    $('slice').max = data.impact ? 1000000000 : 1000;
-    $('slice').value = $('slice').max / 2;
+    $('slice').max = this.dimensionless ? 1000000000 : 1000;
+    $('slice').value = $('slice').max * (data.arc ? 0.42 : 0.5);
     fillRange($('slice'));
     $('field').replaceChildren();
-    for (const [k, label] of data.fields) option($('field'), label, k);
+    for (const [k, label] of data.fields) option($('field'), data.arc ? arcFields[k] || label : label, k);
     if (model === 'shock' && data.dim === 2) option($('field'), '密度の縞（シュリーレン）', 'schlieren');
     $('field').value = data.fields.some((a) => a[0] === spec.default_field) ? spec.default_field : data.fields[0][0];
     const force = forceOf(row, data);
     this.stage.force = force;
-    const list = !this.stage.gl || data.impact || data.dim === 1
+    const list = data.arc
+      ? this.stage.gl ? ['space', 'section'] : ['section']
+      : !this.stage.gl || data.impact || data.dim === 1
       ? ['custom']
       : model === 'water'
         ? ['tank', 'slice']
@@ -344,17 +390,18 @@ export class Viewer {
     segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
     for (const b of $('modes').querySelectorAll('button')) b.dataset.mode = b.dataset.key;
     Object.assign(this.stage.layers, {
-      tracers: model !== 'shock' && !(model === 'aero' && data.dim === 3),
+      tracers: model !== 'shock' && !data.arc && !(model === 'aero' && data.dim === 3),
       lines: model === 'aero' && data.dim === 3,
       contour: false,
       mesh: false,
-      slice: model !== 'aero',
+      slice: model !== 'aero' && !data.arc,
+      block: Boolean(data.arc),
       haze: false,
       iso: false,
       surface: model === 'aero',
       force: model === 'aero',
     });
-    if (data.impact) this.stage.layers.lines = false;
+    if (this.dimensionless) this.stage.layers.lines = false;
     try {
       await s.skin();
       if (token !== this.token) return;
@@ -396,9 +443,9 @@ export class Viewer {
       const f = this.stage.flat;
       const [a, b] = f && f.angle ? [1, 0.9] : [this.arr.x.at(-1) - this.arr.x[0], this.arr.y.at(-1) - this.arr.y[0]];
       tall = clamp(((w - 72) * b) / a + 142, 300, limit);
-    } else if (this.view === 'custom') {
+    } else if (this.view === 'custom' || this.view === 'section') {
       const a = this.arr;
-      tall = !this.data.impact || !a ? 370 : clamp(((w - 72) * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + 160, 300, limit);
+      tall = !this.dimensionless || !a ? 370 : clamp(((w - 72) * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + 160, 300, limit);
     } else if (this.view === 'relief') tall = Math.min(limit, 560);
     const plane = ['flat', 'slice'].includes(this.view);
     if (this.other && !plane) tall = Math.max(280, tall * 0.8);
@@ -410,12 +457,13 @@ export class Viewer {
   controls() {
     const { view, data } = this;
     const deep = data.dim === 3;
-    const slicing = view === 'slice' || (view === 'space' && this.stage.layers.slice) || (view === 'custom' && deep);
+    const { slice, block } = this.stage.layers;
+    const slicing = ['slice', 'section'].includes(view) || (view === 'space' && (slice || block)) || (view === 'custom' && deep);
     show('planeBox', slicing);
     show('followLiquid', Boolean(data.impact));
     show('views', ['space', 'tank', 'relief'].includes(view));
     show('ruler', ['flat', 'slice'].includes(view));
-    show('compare', view !== 'custom');
+    show('compare', !['custom', 'section'].includes(view) && !data.arc);
     $('field').closest('.sel')?.toggleAttribute('hidden', view === 'tank');
     $('field').closest('.glass').hidden = view === 'tank';
     this.layerChips();
@@ -426,6 +474,7 @@ export class Viewer {
     const body = this.source.body;
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
+      if (k === 'block') return !body && !this.source.duct;
       if (k === 'force') return Boolean(this.stage.force);
       if (k === 'surface') return Boolean(body?.xyz) && this.source.model === 'aero';
       if (k === 'tracers' || k === 'lines') return this.view === 'space' || Boolean(this.arr?.velocity);
@@ -441,6 +490,10 @@ export class Viewer {
       b.onclick = () => {
         layers[k] = !layers[k];
         b.setAttribute('aria-pressed', String(layers[k]));
+        // A solid block would hide a section, haze or surface inside it.
+        if (layers[k] && k === 'block') layers.slice = layers.haze = layers.iso = false;
+        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.block = false;
+        if (this.view === 'space' && (layers.block || layers.slice)) this.moveSlice(true);
         if (this.other) this.other.stage.touch();
         this.controls();
         this.legends();
@@ -470,6 +523,15 @@ export class Viewer {
     }
     box.hidden = !list.length;
   }
+  // The three section directions in words. A turned scene has the shock
+  // running along the line of sight instead of from left to right.
+  nameAxes(turned = false) {
+    const names = turned ? { x: '正面', z: '上', y: '横' } : { z: '横', y: '上', x: '正面' };
+    this.axisSeg = segmented($('axes'), Object.entries(names), $('axis').value, (k) => {
+      $('axis').value = k;
+      this.axisChanged();
+    });
+  }
   setAxis(k) {
     $('axis').value = k;
     this.axisSeg.set(k);
@@ -478,18 +540,25 @@ export class Viewer {
     setPressed('followLiquid', false);
     this.axisSeg.set($('axis').value);
     this.pins = [];
-    if (this.view === 'space') return this.moveSlice();
+    if (this.view === 'space') return this.moveSlice(true);
     this.stage.home();
     this.fetch();
   }
-  moveSlice() {
-    const at = $('slice').value / $('slice').max,
-      axis = $('axis').value;
-    this.stage.look.slice = { axis, at };
+  // Read the slider, or with recall set it to the cut kept for this axis.
+  moveSlice(recall = false) {
+    const axis = $('axis').value,
+      { look, layers } = this.stage;
+    if (recall && layers.block) {
+      $('slice').value = look.cut[axis] * $('slice').max;
+      fillRange($('slice'));
+    }
+    const at = $('slice').value / $('slice').max;
+    look.slice = { axis, at };
+    if (layers.block) look.cut[axis] = at;
     const s = this.stage.space;
     if (s) {
       const k = 'xyz'.indexOf(axis);
-      setText('at', axis + ' ' + fmt(s.lo[k] + at * (s.hi[k] - s.lo[k]), 4) + ' m');
+      setText('at', axis + ' ' + fmt(s.lo[k] + at * (s.hi[k] - s.lo[k]), 4) + (this.dimensionless ? '' : ' m'));
     }
     this.stage.touch();
     if (this.other) {
@@ -536,7 +605,8 @@ export class Viewer {
   }
   meta(field = this.field) {
     if (field === 'schlieren') return ['schlieren', '密度の縞', ''];
-    return this.data.fields.find((a) => a[0] === field) || ['', '', ''];
+    const [k, name, unit] = this.data.fields.find((a) => a[0] === field) || ['', '', ''];
+    return [k, this.data.arc ? arcFields[k] || name : name, unit];
   }
   // Colours for a field: the user's fixed range, or the range of the data.
   tones(field, values) {
@@ -550,24 +620,31 @@ export class Viewer {
       main = stage === this.stage;
     if (view === 'tank') return this.loadTank(stage, source, alive);
     if (view === 'space') {
-      const [values, ux, uy, uz] = await source.volume([field, 'ux', 'uy', 'uz']);
+      const names = [...new Set([field, 'ux', 'uy', 'uz'])];
+      const got = await source.volume(names, this.index);
+      const [values, ux, uy, uz] = [field, 'ux', 'uy', 'uz'].map((k) => got[names.indexOf(k)]);
       const body = await source.skin();
       if (!alive()) return;
+      const { scene } = source;
+      if (stage.mode === 'space' && scene && stage.space.key !== scene.key)
+        stage.fillSpace({ axes: source.axes, velocity: [ux, uy, uz], ...scene });
       if (stage.mode !== 'space') {
         const { axes, duct } = source;
         const lo = axes.map((a) => a[0]),
           hi = axes.map((a) => a.at(-1));
-        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, seeds: seedPoints({ lo, hi, body, duct }) });
+        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
         if (body && source.model === 'aero') {
           const r = rangeOf('pressure', body.pressure);
           stage.space.surfaceRange = [r.lo, r.hi];
         }
       }
+      if (scene) stage.space.key = scene.key;
       stage.color = this.tones(field, values);
       stage.setVolume(values, this.auto);
       if (main) {
         this.arr = null;
-        this.moveSlice();
+        if (this.clock === 'frames') this.afterPlane({}, 'x');
+        this.moveSlice(Boolean(scene));
       }
       return;
     }
@@ -580,7 +657,7 @@ export class Viewer {
     };
     const track = this.data.impact && axis === 'x' && pressed('followLiquid');
     if (track) q.track = 'liquid';
-    if (view === 'custom') return this.loadCustom(stage, source, q, alive);
+    if (view === 'custom' || view === 'section') return this.loadCustom(stage, source, q, alive);
     let arr = await source.plane(q);
     if (!alive()) return;
     if (field === 'schlieren') arr = schlieren(arr);
@@ -603,7 +680,7 @@ export class Viewer {
     }
   }
   afterPlane(m, axis) {
-    setText('at', m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.data.impact ? '' : ' m'));
+    setText('at', m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.dimensionless ? '' : ' m') + (m.trace ? ' · ' + m.trace : ''));
     if (this.clock !== 'frames') return;
     const list = this.data.frames,
       i = this.index >= 0 ? this.index : list.length - 1;
@@ -611,9 +688,9 @@ export class Viewer {
     fillRange($('frame'));
     setText(
       'time',
-      (this.data.impact ? 't = ' : '') +
+      (this.dimensionless ? 't = ' : '') +
         fmt(list[i][1], 5) +
-        (this.data.impact ? '' : ' 秒') +
+        (this.dimensionless ? '' : ' 秒') +
         (this.index < 0 ? ' · 全解像度' : ''),
     );
     if (this.data.impact) syncImpact(i);
@@ -643,6 +720,7 @@ export class Viewer {
         lines: stage.layers.lines,
         pads: stage.pads,
         cover: stage.bare,
+        radius: this.data.arc && source.p.radius,
       });
       return (x, y) => {
         const r = pick(x, y);
@@ -795,7 +873,7 @@ export class Viewer {
       if (!this.playing) return;
       this.index = (this.index + 1) % this.data.frames.length;
       await this.fetch();
-      if (this.playing) this.ticket = setTimeout(next, this.data.impact ? 150 : 260);
+      if (this.playing) this.ticket = setTimeout(next, this.dimensionless ? 150 : 260);
     };
     await next();
   }
@@ -821,7 +899,7 @@ export class Viewer {
       el('small', r.text || this.place(r.at)),
     );
     if (r.vector?.every(Number.isFinite))
-      box.append(el('small', '流速 ' + (this.data.impact ? fmt(Math.hypot(...r.vector), 4) : si(Math.hypot(...r.vector), 'm/s'))));
+      box.append(el('small', '流速 ' + (this.dimensionless ? fmt(Math.hypot(...r.vector), 4) : si(Math.hypot(...r.vector), 'm/s'))));
     const w = $('viewport').clientWidth;
     box.style.left = clamp(x + 16, 4, w - box.offsetWidth - 6) + 'px';
     box.style.top = (y > box.offsetHeight + 24 ? y - box.offsetHeight - 14 : y + 18) + 'px';
@@ -830,7 +908,7 @@ export class Viewer {
   }
   place(at) {
     const names = at.length === 3 ? 'xyz' : this.arr?.m.axes || 'xy';
-    return at.map((v, i) => names[i] + ' ' + fmt(v, 4)).join('  ') + ' m';
+    return at.map((v, i) => names[i] + ' ' + fmt(v, 4)).join('  ') + (this.dimensionless ? '' : ' m');
   }
   leave() {
     show('probe', false);
@@ -947,13 +1025,13 @@ export class Viewer {
       const { layers } = stage;
       const [, name, unit] = this.meta();
       const own = { name, unit, ...stage.color };
-      const inside = view === 'space' && !(layers.slice || layers.haze || layers.iso);
+      const inside = view === 'space' && !(layers.slice || layers.block || layers.haze || layers.iso);
       if (!inside) list.push(own);
       if (view === 'space') {
         const r = stage.space?.surfaceRange;
         if (r && layers.surface) list.push({ name: '表面の圧力', unit: 'Pa', lo: r[0], hi: r[1], scale: r[0] < 0 && r[1] > 0 ? 'split' : 'mist' });
         if ((layers.lines || layers.tracers) && list.length < 2 && stage.space && !(list[0]?.name === '速さ'))
-          list.unshift({ name: '流れの速さ', unit: 'm/s', lo: 0, hi: stage.space.grid.top, scale: 'mist' });
+          list.unshift({ name: '流れの速さ', unit: this.dimensionless ? '' : 'm/s', lo: 0, hi: stage.space.grid.top, scale: 'mist' });
       }
     }
     ['', '2'].forEach((k, i) => {
@@ -1032,7 +1110,7 @@ export class Viewer {
     if (!(next.hi > next.lo)) return toast('上の端は下の端より大きくしてください。');
     this.stage.color = next;
     if (this.other) this.other.stage.color = next;
-    if (this.view === 'custom') return void this.fetch();
+    if (['custom', 'section'].includes(this.view)) return void this.fetch();
     this.stage.lineList = this.view === 'relief' ? null : this.stage.lineList;
     this.stage.touch();
     this.other?.stage.touch();
@@ -1048,10 +1126,10 @@ export class Viewer {
     };
     const rows = [
       { label: '斜めから', icon: 'cube', act: () => (s.stopTour(), s.home()) },
-      { label: '横から', act: turn('front') },
+      { label: this.data.arc ? '正面から' : '横から', act: turn('front') },
       { label: '上から', act: turn('top') },
     ];
-    if (this.view !== 'relief') rows.push({ label: '正面から', act: turn('side') });
+    if (this.view !== 'relief' && !this.data.arc) rows.push({ label: '正面から', act: turn('side') });
     rows.push({ label: 'ゆっくり回す', icon: 'turn', on: Boolean(s.touring), act: () => s.tour() });
     return menu(rows);
   }

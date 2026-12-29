@@ -8,6 +8,7 @@ trusted kernel. Every comparison deciding a branch is strict or exact.
 
 from dataclasses import dataclass, replace
 from fractions import Fraction as Q
+from math import isqrt
 
 from .impact_interval import I, precision
 
@@ -377,28 +378,68 @@ def compression_sign(gas, load, x, g):
     return None
 
 
-def exact_release(gas, load, x, g):
-    """Sufficient equality check at rational release data.
+def _perfect_root(n, k):
+    """Exact k-th root of a positive integer, or None. No trial factorization."""
+    if n == 1 or k == 1:
+        return n
+    bits = n.bit_length()
+    if k >= bits:
+        return None
+    if k == 2:
+        r = isqrt(n)
+        return r if r * r == n else None
+    low, high = 1, 1 << ((bits + k - 1) // k)
+    while high - low > 1:
+        mid = (low + high) // 2
+        m = mid**k
+        if m == n:
+            return mid
+        if m < n:
+            low = mid
+        else:
+            high = mid
+    return None
 
-    For exponent m/n we only take integer powers of positive rationals
-    and keep the test bounded. Failure to prove equality is inconclusive.
+
+def _release_equality(a, b, ratio, exponent):
+    """Decide 1 + √a − √b = ratio^(exponent/2) for positive rational
+    a, b and ratio, exponent strictly between 0 and 1.
+
+    See Degree.release_test. At equality either b=1 or both roots must be
+    rational. Squaring the positive side leaves a rational, so if exponent
+    is p/q in lowest terms the ratio has a rational q-th root. We test its
+    denominator first. Even a huge q takes at most one bit-length check
+    when it exceeds the size of the input.
     """
-    if g <= 1 or x.lo <= 0 or x.hi >= gas.d.lo:
+    p, q = exponent.numerator, exponent.denominator
+    den = _perfect_root(ratio.denominator, q)
+    if den is None:
         return False
-    e = (g - 1) / (2 * g)
-    if e.denominator > 128:
+    num = _perfect_root(ratio.numerator, q)
+    if num is None:
+        return False
+    target = Q(num, den) ** p
+    if b == 1:
+        return a == target
+    x, y = I(a).sqrt(), I(b).sqrt()
+    if x.width or y.width:
+        return False
+    z = 1 + x.lo - y.lo
+    return z > 0 and z**2 == target
+
+
+def exact_release(gas, load, x, g):
+    """Exact equality for rational release data. No witness for interval data."""
+    if g <= 1 or x.lo <= 0 or x.hi >= gas.d.lo:
         return False
     a, b = speed_squares(gas, load, x)
     ref = gas.a.K(gas.d) + (g - 1) * gas.d / 2
     c2 = 4 * ref / ((g - 1) ** 2 * gas.post.rho)
-    z = 1 + (a / c2).sqrt() - (b / c2).sqrt()
+    u, v = a / c2, b / c2
     ratio = 1 + g * (x - gas.d) / ref
-    if z.width or ratio.width or z.lo <= 0:
+    if u.width or v.width or ratio.width or not 0 < ratio.lo < 1:
         return False
-    try:
-        return z**e.denominator == ratio**e.numerator
-    except OverflowError:
-        return False
+    return _release_equality(u.lo, v.lo, ratio.lo, (g - 1) / Q(g))
 
 
 def fixed_match(gas, load, x, Z):

@@ -113,12 +113,12 @@ export function gradient(key, theme) {
   return 'linear-gradient(90deg,' + parts.join(',') + ')';
 }
 
-const signedFields = ['vorticity', 'pressure', 'nonhydrostatic', 'ux', 'uy', 'uz', 'excess', 'interaction', 'curl_x'];
+const signedFields = ['vorticity', 'pressure', 'nonhydrostatic', 'ux', 'uy', 'uz', 'excess', 'interaction', 'curl_x', 'normal', 'uz_minus'];
 export function pickScale(field, lo, hi) {
   // A slight undershoot does not make a field two-sided.
   if (lo < -0.04 * hi && hi > -0.04 * lo && signedFields.includes(field)) return 'split';
   if (field === 'liquid') return 'water';
-  if (/temperat|dissipat|heat|entropy|excess|energy/.test(field)) return 'heat';
+  if (/^temp|dissipat|heat|entropy|excess|energy|drag|viscous|solid|stored/.test(field)) return 'heat';
   return 'mist';
 }
 

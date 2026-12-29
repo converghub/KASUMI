@@ -394,27 +394,11 @@ def frames(run):
 
 
 def vtk(stream, fields):
-    """Legacy binary rectilinear output, shared by writer and replay."""
+    from .rectilinear import write_vtk
 
-    def line(s):
-        stream.write((s + "\n").encode("ascii"))
-
-    def numbers(x):
-        stream.write(np.asarray(x, dtype=">f8").tobytes(order="C"))
-        stream.write(b"\n")
-
-    line("# vtk DataFile Version 3.0")
-    line("KASUMI impact - nondimensional - plus stream with paired axial data")
-    line("BINARY")
-    line("DATASET RECTILINEAR_GRID")
-    line("DIMENSIONS " + " ".join(str(fields[k].size) for k in "xyz"))
-    for k in "xyz":
-        line(f"{k.upper()}_COORDINATES {fields[k].size} double")
-        numbers(fields[k])
-    line(f"POINT_DATA {fields['pressure'].size}")
-    for key, *_ in FIELDS:
-        line(f"SCALARS {key} double 1")
-        line("LOOKUP_TABLE default")
-        numbers(fields[key])
-    line("VECTORS velocity_plus double")
-    numbers(np.stack([fields["u" + k] for k in "xyz"], axis=-1))
+    write_vtk(
+        stream,
+        fields,
+        FIELDS,
+        "KASUMI impact - nondimensional - plus stream with paired axial data",
+    )

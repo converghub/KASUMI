@@ -19,6 +19,11 @@
   --warn: #f0a63a;
   --crit: #ff6b78;
   --series: #338ced;
+  --c1: #338ced;
+  --c2: #e76624;
+  --c3: #00a888;
+  --c4: #d28e05;
+  --c5: #e24d8b;
   --pop: #1f1f23;
   --shade: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 4px 14px -4px rgba(0, 0, 0, 0.5);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -45,6 +50,11 @@
   --warn: #a96500;
   --crit: #cf2f43;
   --series: #257de0;
+  --c1: #257de0;
+  --c2: #f47230;
+  --c3: #00b894;
+  --c4: #f2a600;
+  --c5: #ee7fac;
   --pop: #fff;
   --shade: 0 18px 50px -14px rgba(20, 20, 30, 0.28), 0 3px 12px -4px rgba(20, 20, 30, 0.14);
 }
@@ -992,6 +1002,12 @@ input[type='range']:active::-webkit-slider-thumb {
 .topbar {
   top: 10px;
   align-items: flex-start;
+}
+.topbar .sel {
+  max-width: 148px;
+}
+.topbar #slice {
+  width: 88px;
 }
 .lowbar {
   bottom: 10px;
@@ -2237,6 +2253,343 @@ dialog::backdrop {
 .impactEmpty {
   padding: 16px 0;
   color: var(--warn);
+}
+
+/* ---- curved interface: one unknown amount of heat ---- */
+.arcGrid input[type='range'] {
+  width: 100%;
+  margin: 0;
+}
+.arcGrid output {
+  font: 600 13.5px var(--mono);
+}
+.arcLimits,
+.arcTrial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.arcTrial {
+  min-height: 38px;
+}
+.arcTrial .soft {
+  height: 28px;
+  font-size: 12px;
+}
+.arcCuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.arcCuts .soft {
+  height: 30px;
+  font-size: 12.5px;
+}
+.arcGrid p {
+  margin-bottom: 8px;
+}
+.arcBounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 22px;
+  margin: 16px 0;
+}
+#panel .arcWarning {
+  color: var(--warn);
+}
+
+/* ---- heat from a table of measurements ---- */
+#thermo {
+  width: 1120px;
+  height: min(800px, calc(100dvh - 40px));
+}
+#thermo[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ctBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 336px minmax(0, 1fr);
+}
+#ctForm,
+#ctPane {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 20px;
+}
+#ctForm .over:first-child {
+  margin-top: 0;
+}
+#ctPane {
+  padding-left: 4px;
+}
+.ctHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--mute);
+  font-size: 12px;
+}
+#ctForm .ctHead {
+  margin: 14px 0 6px;
+}
+.ctHead .soft {
+  text-decoration: none;
+  height: 28px;
+  font-size: 12px;
+  color: var(--text);
+}
+#ctCSV {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--raise);
+  color: var(--text);
+  padding: 10px 12px;
+  font: 12px/1.7 var(--mono);
+  resize: vertical;
+  min-height: 90px;
+}
+#ctForm .fine {
+  margin: 7px 0;
+}
+#ctForm .param {
+  grid-template-columns: minmax(0, 1fr) 92px;
+}
+#ctForm .param:has(small) {
+  grid-template-columns: minmax(0, 1fr) 62px 26px;
+}
+.ctRun {
+  position: sticky;
+  bottom: -20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px -20px -20px;
+  padding: 10px 20px 20px;
+  background: linear-gradient(transparent, var(--pop) 22%);
+}
+.ctRun .primary {
+  flex: 1;
+}
+.ctRun .soft {
+  height: 42px;
+}
+#ctError {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--crit) 13%, transparent);
+  color: var(--crit);
+}
+#ctHero {
+  padding: 16px 20px 18px;
+  border-radius: 18px;
+  background: var(--raise);
+  margin: 6px 0 10px;
+}
+#ctHero h3,
+.ctGrid h3 {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+#ctAnswer {
+  font: 600 clamp(18px, 2.3vw, 27px) / 1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#ctHero.bad #ctAnswer {
+  color: var(--warn);
+}
+#ctExplanation {
+  color: var(--mute);
+}
+.ctBar {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  margin: 14px 0 8px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ctBar i {
+  min-width: 0;
+}
+.ctWork {
+  background: var(--c1);
+}
+.ctHeat {
+  background: var(--c2);
+}
+.ctOpen {
+  background: repeating-linear-gradient(-45deg, var(--c1) 0 3px, var(--c2) 3px 6px);
+}
+#ctBand > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--mute);
+}
+#ctBand span i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  margin-right: 7px;
+}
+#ctMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+#ctMetrics > div {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--raise);
+}
+#ctMetrics span {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+}
+#ctMetrics strong {
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ctGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 18px 0 8px;
+}
+#ctChart svg {
+  width: 100%;
+  height: auto;
+}
+#ctChart text {
+  fill: var(--mute);
+  font: 10px var(--sans);
+  paint-order: stroke;
+  stroke: var(--pop);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.ctLine {
+  stroke: var(--line);
+}
+.ctAxis {
+  fill: none;
+  stroke: var(--faint);
+}
+.ctPath {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.ctPath.ctCool {
+  stroke: var(--c1);
+}
+.ctPath.ctWarm {
+  stroke: var(--c2);
+}
+.ctDot {
+  fill: var(--faint);
+  stroke: var(--pop);
+  stroke-width: 2;
+}
+.ctDot.ctCool {
+  fill: var(--c1);
+}
+.ctDot.ctWarm {
+  fill: var(--c2);
+}
+.ctQuery {
+  fill: var(--pop);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.ctQuery.known {
+  fill: var(--text);
+}
+#ctSupport > div {
+  margin-top: 8px;
+}
+#ctSupport div div,
+#ctValues div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  padding: 5px 0;
+  box-shadow: 0 -1px 0 var(--line);
+}
+#ctSupport strong,
+#ctValues strong {
+  display: block;
+  margin-bottom: 4px;
+}
+#ctValues strong:not(:first-child) {
+  margin-top: 12px;
+}
+#ctSupport span,
+#ctValues span {
+  color: var(--mute);
+}
+#ctPane code {
+  font: 12px var(--mono);
+  overflow-wrap: anywhere;
+}
+#ctOptimal p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding: 5px 0;
+}
+#ctPane details {
+  margin-top: 6px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--raise);
+}
+#ctPane summary {
+  cursor: default;
+}
+#ctPane details[open] summary {
+  margin-bottom: 8px;
+}
+#ctScope p {
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+@media (max-width: 860px) {
+  .ctBody {
+    display: block;
+    overflow: auto;
+  }
+  #ctForm,
+  #ctPane {
+    overflow: visible;
+    padding: 0 16px 16px;
+  }
+  .ctRun {
+    position: static;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+  .ctGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---- narrower windows ---- */

@@ -30,6 +30,7 @@
       <button id="goHome" class="nav"><i data-icon="plus"></i><span>新しい計算</span></button>
       <h2 class="navTitle">調べる</h2>
       <div id="models"></div>
+      <button id="openThermo" class="nav" aria-haspopup="dialog"><i data-icon="table"></i><span>物性表から加熱を絞る</span></button>
       <h2 class="navTitle">
         最近の計算
         <button id="openHistory" class="ghost">すべて <b id="total">0</b></button>
@@ -169,6 +170,7 @@
             <div id="summary"></div>
             <div class="lower">
               <div class="seg tabs" id="tabs" role="tablist" aria-label="出力項目">
+                <button data-tab="arc" hidden>加熱の内訳</button>
                 <button data-tab="impact" hidden>波と収支</button>
                 <button data-tab="inference" hidden>物性識別</button>
                 <button data-tab="sensors" hidden>熱流束</button>
@@ -230,6 +232,90 @@
         <button id="closeHistory" class="soft icon" aria-label="閉じる"><i data-icon="close"></i></button>
       </div>
       <div id="past"></div>
+    </dialog>
+    <dialog id="thermo" aria-labelledby="thermoTitle">
+      <div class="dialogHead">
+        <h2 id="thermoTitle">物性表から加熱を絞る</h2>
+        <button id="ctClose" class="soft icon" aria-label="閉じる"><i data-icon="close"></i></button>
+      </div>
+      <div class="ctBody">
+        <form id="ctForm">
+          <label class="over">例題
+            <select id="ctPreset">
+              <option value="sensor">2点と温度の下限</option>
+              <option value="double">3点と温度の下限</option>
+              <option value="lens">8点となめらかさの上限</option>
+              <option value="planes">6点だけ</option>
+              <option value="known">答えの点も測ってある</option>
+              <option value="conflict">条件が食い違う例</option>
+              <option value="custom" disabled>編集中の条件</option>
+            </select>
+          </label>
+          <div class="ctHead">
+            <label for="ctCSV">測定した点</label>
+            <button class="soft" type="button" id="ctFile"><i data-icon="file"></i>CSV を読み込む</button>
+          </div>
+          <textarea id="ctCSV" required spellcheck="false" autocapitalize="off" rows="7" wrap="off"></textarea>
+          <p class="fine">左から、体積 τ・エントロピー s・エネルギー U・圧力 P・温度 T。どれも無次元で、小数と分数を使えます。</p>
+          <div class="group">
+            <label class="param"><span>衝撃を受ける前の点</span><input id="ctLeft" type="number" step="1" min="1" max="256" required value="1" /><small>番目</small></label>
+            <label class="param"><span>衝撃を受けた後の点</span><input id="ctRight" type="number" step="1" min="1" max="256" required value="2" /><small>番目</small></label>
+            <label class="param"><span>答えの点の温度は、これより上</span><input id="ctT" required value="3" maxlength="56" /></label>
+            <label class="param"><span>答えの点の圧力は、これより上</span><input id="ctP" required value="0" maxlength="56" /></label>
+            <label class="param"><span>なめらかさの上限の逆数 t</span><input id="ctTime" placeholder="指定なし" value="1" maxlength="56" /></label>
+            <label class="param"><span>小数の桁数</span><input id="ctDigits" type="number" min="0" max="24" step="1" required value="12" /></label>
+          </div>
+          <p class="fine">点の番号は見出しの行を除いて1から数えます。下限が分からなければ 0 にします。</p>
+          <p id="ctError" role="alert" hidden></p>
+          <div class="ctRun">
+            <button type="button" class="soft" id="ctClear">下限を 0 に戻す</button>
+            <button type="submit" id="ctRun" class="primary"><span>範囲を計算</span><kbd>⌘↵</kbd></button>
+          </div>
+        </form>
+        <div id="ctPane">
+          <div class="ctHead">
+            <p id="ctStatus" role="status">条件を読み込んでいます</p>
+            <a id="ctSave" class="soft" hidden download><i data-icon="save"></i>結果と証明を保存</a>
+          </div>
+          <div id="ctResults" hidden>
+            <section id="ctHero">
+              <h3 id="ctQuantity"></h3>
+              <div id="ctAnswer"></div>
+              <p id="ctExplanation"></p>
+              <div id="ctBand"></div>
+            </section>
+            <div id="ctMetrics"></div>
+            <div class="ctGrid">
+              <section>
+                <h3>測った点と、答えの点</h3>
+                <div id="ctChart"></div>
+                <p id="ctPoint" class="fine"></p>
+              </section>
+              <section>
+                <h3>範囲を決めた手がかり</h3>
+                <div id="ctSupport"></div>
+              </section>
+            </div>
+            <details id="ctRounding">
+              <summary>決めた桁数で書ける、いちばん狭い範囲</summary>
+              <p class="fine">推定値も誤差の上限も、指定した桁数の小数で書いたときの最小の保証誤差です。推定値が2つ出たときは、どちらを使っても保証は同じです。</p>
+              <div id="ctOptimal"></div>
+            </details>
+            <details id="ctDetails">
+              <summary>丸める前の正確な値</summary>
+              <div id="ctValues"></div>
+            </details>
+          </div>
+          <details id="ctScope">
+            <summary>計算の前提と読み方</summary>
+            <p>1種類の材料を衝撃で圧縮する場合が対象です。値はすべて無次元で、測定値に誤差はないものとして、保存則と熱力学に合うかを厳密に検査します。測定の誤差、実在の物質に合うか、流れの計算の誤差は含みません。</p>
+            <p>「答えの点」は、衝撃後の体積と衝撃前のエントロピーを組にした点です。そこまで熱を出さずに圧縮する仕事を W、残りを衝撃による加熱 Q とします。いつも W ＋ Q ＝ ΔU です。</p>
+            <p>内部エネルギーは滑らかで、ヘッセ行列は正定値、圧力と温度は正とします。t が空欄のときは体積が正の領域で仮定します。t を入れると、平面全体でこの条件に加えて、ヘッセ行列の固有値が 1/t 未満となる延長を要求します。</p>
+            <p>帯の縞の部分は、W と Q への分け方が決まらない幅です。上限と下限は指定した桁で外側に丸めます。範囲の両端そのものは実現しません。</p>
+            <p>計算と証明書の検算はこの Mac の中で行います。保存する ZIP には物性表・条件・結果・証明書・Lean のソースが入ります。Lean の実行は別に必要です。</p>
+          </details>
+        </div>
+      </div>
     </dialog>
     <dialog id="command" aria-label="検索と操作">
       <div class="commandBox"><i data-icon="search"></i><input id="query" placeholder="例題・履歴・操作を探す" autocomplete="off" aria-label="検索" /></div>

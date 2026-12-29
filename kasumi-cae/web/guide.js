@@ -82,6 +82,13 @@ export const cards = {
     [2, '波が扇のように広がる', '軟らかい側へ抜ける衝撃'],
     [3, '強い衝撃と跳ね返り', '硬い側で強まる衝撃'],
   ],
+  arc: [
+    [0, '曲がった境目を衝撃が通る', '気体・液体・固体を立体のまま追う'],
+    [1, '同じに見えて違う加熱', '圧力も温度も同じで、固体の発熱だけが違う'],
+    [3, '音速の6倍の衝撃', '強く押しつぶされて熱くなる様子'],
+    [2, 'ゆっくりした波と逆回りの渦', '音速をわずかに超える波が渦を通る'],
+    [4, '固体の粘りが消えるまで', '粘りがなくなる瞬間まで追い続ける'],
+  ],
 };
 export const kindTexts = {
   aero: '流れの中に置いた物が、どちらへどれだけ押されるかを調べます。',
@@ -90,6 +97,7 @@ export const kindTexts = {
   water: '水槽の水が崩れたり揺れたりするとき、壁にかかる力や浮いた物の動きを調べます。',
   shock: '音より速い流れや、管の中を走る圧力の波を調べます。',
   impact: '気体・液体・固体を続けて伝わる衝撃と、そのときの加熱を調べます。値はすべて無次元です。',
+  arc: '曲がった境目を通り抜ける衝撃と、そのときの加熱を調べます。圧力や温度の測定だけで、どこまで加熱を言い当てられるかが分かります。値はすべて無次元です。',
 };
 
 // ---- simple inputs --------------------------------------------------------
@@ -149,6 +157,7 @@ export const qualityLevels = {
   water: [2, 4, 5],
   shock: [96, 192, 384],
   impact: [16, 64, 256],
+  arc: [16, 32, 64],
 };
 
 // ---- readings in words ----------------------------------------------------
@@ -284,11 +293,26 @@ export function headline(row, data) {
   }
   const parts = [
     ['衝撃波', m.shock],
-    ['気体の中の抵抗', m.drag],
+    [model === 'arc' ? '混ざった二成分のこすれ' : '気体の中の抵抗', m.drag],
     ['液体の粘り', m.viscous],
     ['固体の粘り', m.solid],
     ['境目の滑り', m.slip],
   ].sort((a, b) => b[1] - a[1]);
+  if (model === 'arc')
+    return {
+      title:
+        '加熱の合計は ' + boundText(m.total_lower, false, 4) + ' 〜 ' + boundText(m.total_upper, true, 4) + ' のどこかです',
+      text:
+        '圧力・温度・流れを測っても、これ以上は絞れません。それらが同じまま、固体の中の発熱だけが違う材料があり得るためです。真ん中の ' +
+        fmt(m.total_center, 5) +
+        ' を答えにすれば、誤差は ' +
+        boundText(m.total_radius, true, 3) +
+        ' を超えません。最大の原因は' +
+        parts[0][0] +
+        'で、約 ' +
+        fmt((100 * parts[0][1]) / m.total, 3) +
+        '% を占めます。値は無次元です。',
+    };
   return {
     title: '加熱の合計は ' + fmt(m.total, 5) + '、最大の原因は' + parts[0][0] + 'です',
     text:
@@ -351,6 +375,10 @@ export const terms = {
   measured: '数値計算の手順を通して読み取った値です。誤差を含みます。',
   shock: '衝撃波そのものによる加熱です。',
   error: '読み取った値と、真の加熱との差です。',
+  total_center: '測定から決まる範囲の真ん中です。どちらの端が正しくても、誤差がいちばん小さくなります。',
+  total_radius: '真ん中の値を答えにしたとき、誤差がこれを超えないことを確かめてあります。',
+  work_center: '衝撃波が押し縮めるのに使った仕事です。加熱が増えた分だけ減ります。',
+  entropy: '元に戻せない変化の量です。0 なら完全に元に戻せます。',
   analytic_cap: '誤差がこの値を超えないことを確かめてあります。',
 };
 const heatTerm = '元に戻せる圧縮だけなら増えないはずの内部エネルギー。衝撃波がどれだけ余分に熱したかを表します。';
@@ -364,6 +392,10 @@ export const shortNames = {
   tap: '物体の前後の圧力差',
   qvisc: '摩擦で出る熱',
   shock_speed: '波の速さ',
+  total_center: '加熱の合計（範囲の真ん中）',
+  total_radius: '合計の誤差の上限',
+  work_center: '圧縮の仕事（範囲の真ん中）',
+  entropy: 'エントロピーの増加',
 };
 export const termOf = (model, id) => (model === 'shock' && id === 'heat' ? heatTerm : terms[id]);
 export const fieldTexts = {
@@ -373,6 +405,34 @@ export const fieldTexts = {
   dissipation: 'こすれで熱に変わる量',
   temperature: '温度の分布',
   liquid: '水のある割合。1 が水、0 が空気',
+  material: '1 が気体、2 が液体、3 が固体',
+};
+// Shorter names for the fields of the curved-interface model. The saved name
+// is shown as a hint, and is the one used in every exported file.
+export const arcFields = {
+  pressure: '圧力',
+  material: '気体・液体・固体',
+  temperature: '温度',
+  temp_minus: '温度（もう一方の成分）',
+  density: '密度',
+  energy: 'エネルギー',
+  vorticity: '渦度 z',
+  curl_x: '渦度 x',
+  ux: '速度 x',
+  uy: '速度 y',
+  uz: '速度 z',
+  uz_minus: '速度 z（もう一方の成分）',
+  speed: '速さ',
+  drag: '二成分のこすれの熱',
+  viscous: '液体の粘りの熱',
+  solid: '固体の粘りの熱',
+  flux: '熱の流れ y',
+  flux_minus: '熱の流れ y（もう一方の成分）',
+  strain: '固体のゆがみ',
+  compression: '押し縮められた割合',
+  stored: '固体にたまった弾性エネルギー',
+  shear: 'ずれの応力 yz',
+  normal: '垂直応力 zz',
 };
 // What to try when a check misses its limit.
 export function advice(model, missed) {

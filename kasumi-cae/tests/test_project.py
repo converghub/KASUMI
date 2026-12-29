@@ -53,7 +53,7 @@ class Project(unittest.TestCase):
     def test_models(self):
         models = self.cli(0, "models")
         self.assertEqual(
-            set(models), {"aero", "pipe", "thermal", "water", "shock", "impact"}
+            set(models), {"aero", "pipe", "thermal", "water", "shock", "impact", "arc"}
         )
         for key, spec in models.items():
             for i, preset in enumerate(spec["presets"]):
@@ -308,6 +308,46 @@ class Project(unittest.TestCase):
                 self.assertRaises(ValueError),
             ):
                 pr.verify(folder)
+
+    def test_arc_slices_on_either_side_of_jump(self):
+        from solvers.arc_fields import FIELDS, frames, samples
+
+        p = pr.select("arc")
+        meta = {"arc": {}, "fields": FIELDS, "dim": 3}
+        with np.errstate(all="raise"):
+            for t in (0, p["duration"]):
+                arrays = samples(p, t, True)
+                np.savez(self.root / "fields.npz", **arrays)
+                for axis, pos, i in [
+                    ("x", 0.5, 1),
+                    ("x", 0.51, 2),
+                    ("x", 0.21, 0),
+                    ("x", 0.7, 2),
+                    ("y", 0.61, int(np.flatnonzero(arrays["y"] == 0.0625)[0])),
+                    ("z", 0.5, len(arrays["z"]) // 2),
+                ]:
+                    req = {"field": "material", "axis": axis, "position": str(pos)}
+                    line, packet = local_server.picture(self.root, meta, req).split(
+                        b"\n", 1
+                    )
+                    info = json.loads(line)
+                    self.assertTrue(info["arc"])
+                    self.assertEqual(info["dtype"], "float64")
+                    self.assertEqual(info["index"], i)
+                    pair = "xyz".replace(axis, "")
+                    self.assertEqual(info["axes"], pair)
+                    expected = [arrays[b] for b in pair] + [
+                        np.take(arrays[name], i, axis="zyx".index(axis)).ravel()
+                        for name in ("material", "u" + pair[0], "u" + pair[1])
+                    ]
+                    np.testing.assert_array_equal(
+                        np.frombuffer(packet, dtype="<f8"), np.concatenate(expected)
+                    )
+            for i in range(4):
+                case = pr.select("arc", i)
+                for _, t in frames(case):
+                    for v in samples(case, t, False).values():
+                        self.assertTrue(np.isfinite(v).all())
 
     def test_movie_slice_axes(self):
         # All axes have different sizes and nonconstant values, so transposition
