@@ -12,6 +12,10 @@
 
 Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
 
+## 5種類の熱を測れば、渦の強さが分かるか
+
+[第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。
+
 ## 測定回数と摩擦熱の予測誤差を調べる
 
 [第23稿](research/records/free/README.md)では、緩和率の候補を事前に与えずに摩擦熱の予測誤差を評価します。[長期予測の必要十分条件](research/examples/accumulation.lean#L310)は、許される正の緩和率が飛び飛びでも成立します。[65相の例](research/examples/late_pair.lean#L94)では、2回の正確な熱測定と各相の全エネルギーの履歴が一致しても、その後の長い期間に熱量差が初期エネルギーの99.98%を超えます。[日英デモ](research/examples/free.html)で二つの流れを比較できます。[測定計画の評価](research/examples/free_heat.py)と、[不等間隔の実測値から予測区間を求めるツール](research/examples/heat_interval.py)を用意しました。

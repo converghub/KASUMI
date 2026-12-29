@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KASUMI 24 · 5つの発熱と渦度</title>
+<style>
+:root{--ink:#142e3b;--muted:#4a646d;--paper:#f5f5ee;--line:#c7d2cf;--a:#006858;--b:#a53d17;--wash:#e4f2ec}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,"Hiragino Sans","Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:20px 32px 40px}
+header,footer,.row,.nav,.key,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{font-size:13px;color:var(--muted);padding:5px 0 18px;border-bottom:1px solid var(--line)}
+header strong{color:var(--a);letter-spacing:.11em}
+button,a,input{font:inherit;accent-color:var(--a);cursor:pointer;color:var(--a)}
+button{border:1px solid var(--line);background:transparent;padding:5px 13px;border-radius:6px}
+button:hover{background:var(--wash)}
+:focus-visible{outline:3px solid #125ea2;outline-offset:4px}
+a{text-underline-offset:4px}
+h1{font-size:clamp(28px,3.6vw,43px);font-weight:720;line-height:1.35;letter-spacing:-.025em;margin:31px 0 8px;text-wrap:balance}
+p{margin:0 0 15px}
+.subtitle{max-width:925px;color:var(--muted)}
+section{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:24px 28px}
+h2{font-size:clamp(19px,2.4vw,26px);margin:0 0 15px;line-height:1.42;letter-spacing:-.02em}
+.no{font-family:Georgia,serif;color:var(--a);font-size:1.05em;margin-right:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(244px,1fr);align-items:start;gap:32px}
+figure{margin:0;min-width:0}
+svg{width:100%;display:block;overflow:visible;font-size:13px;fill:var(--muted)}
+.key{font-size:13px;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.key b:first-child,.a{color:var(--a)}
+.key b:nth-child(2),.b{color:var(--b)}
+.key b:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px;height:3px;width:20px;background:currentColor}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:11px;background:#f1f6f4;border-radius:7px}
+.facts div{padding:10px 12px}
+.facts span{display:block;font-size:12px;color:var(--muted)}
+.facts strong{font:600 clamp(18px,2vw,24px)/1.5 ui-monospace,monospace}
+aside{border-left:1px solid var(--line);padding-left:26px;min-width:0}
+.row{font-size:14px;font-weight:600;margin:0 0 2px}
+output{font-weight:700;color:var(--a)}
+input[type=range]{width:100%;margin:3px 0 9px;min-height:21px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 7px 0 0}
+figcaption,.note,details,footer{font-size:14px;line-height:1.7;color:var(--muted)}
+figcaption{margin-top:11px}
+.note{margin:5px 0 0}
+.form{font:16px/1.6 Georgia,serif;letter-spacing:.015em;margin:4px 0 5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid #dbe3e0;padding:7px 5px}
+th{text-align:left;font-weight:500}
+td{font-family:ui-monospace,monospace}
+thead th:not(:first-child){text-align:right;font-weight:700}
+tfoot td,tfoot th{font-weight:bold;border:none}
+.variable{background:var(--wash)}
+.net{display:grid;grid-template-columns:minmax(80px,1.1fr) 3.2em minmax(32px,2fr) 4.7em;align-items:center;gap:6px;line-height:1.4;font-size:14px}
+.net>div{display:contents}
+.net>div>span{align-self:stretch;padding:7px 0}
+.net .tick{text-align:right;font:14px/1.45 ui-monospace,monospace}
+.net .bar{position:relative;background:linear-gradient(to right,transparent calc(50% - .5px),#8ba69e calc(50% - .5px),#8ba69e calc(50% + .5px),transparent calc(50% + .5px))}
+.net i{display:block;position:absolute;height:12px;top:calc(50% - 6px);border-radius:2px}
+.net .scale{grid-column:3 / 5;text-align:right}
+.net .label{color:var(--muted);font-size:13px;font-weight:600}
+#balanced{font-size:14px}
+#network .row{gap:6px}
+@media(max-width:480px){
+  .net{font-size:12px;gap:4px;grid-template-columns:minmax(64px,1fr) 3.4em minmax(24px,2fr) 4.6em}
+  .net .tick,.net .label{font-size:12px}
+}
+.reading{padding:10px 14px;margin-top:8px;background:#f1f6f4}
+.reading .row:last-child{margin-top:8px}
+.callout{border-left:3px solid var(--a);padding:10px 14px;margin-top:14px;background:var(--wash);font-size:14px}
+summary{font-weight:650;cursor:pointer;color:var(--a)}
+details{border-top:1px solid var(--line);padding-top:13px;margin-top:18px}
+details p{margin-top:9px}
+footer{margin-top:22px;border-top:1px solid var(--line);border-bottom:0;padding:15px 0}
+[hidden],html[lang=ja] [lang=en],html[lang=en] [lang=ja]{display:none!important}
+@media(max-width:810px){
+  main{padding:17px 16px 28px}.grid{grid-template-columns:1fr;gap:20px}
+  aside{padding:15px 0 0;border:0;border-top:1px solid var(--line)}
+  section{padding:18px 17px}body{font-size:15px}
+  header,footer,.nav{flex-wrap:wrap;gap:9px}
+  .key{font-size:12px}.facts div{padding:8px}
+}
+@media(max-width:480px){
+  header{font-size:12px}h1{margin-top:18px}section{padding:16px 12px}
+  .facts{grid-template-columns:1fr 1fr}.facts div:last-child{grid-column:1/3}
+  .nav{gap:6px}button{padding:4px 8px}table{font-size:13px}
+  svg{font-size:18px}.axis{font-size:11px}
+}
+</style>
+<main>
+<header>
+  <strong>KASUMI　/　WP 24</strong>
+  <div class="nav">
+    <a href="../output/pdf/coupled.pdf">Paper ↗</a>
+    <button id="reset"><span lang="ja">初期値</span><span lang="en">Reset</span></button>
+    <button id="language">English</button>
+  </div>
+</header>
+<h1 lang="ja">発熱量が同じでも、渦度はどこまで変わるか</h1>
+<h1 lang="en">How much shear can five heat totals hide?</h1>
+<p class="subtitle" lang="ja">衝撃波を通るせん断流を例に、測った量から何が分かるかを調べます。下の三つの実験は、同じ厳密解の族で、未知とする量を変えています。</p>
+<p class="subtitle" lang="en">Explore which measurements distinguish sheared shocks. These experiments vary different unknowns in the same family of exact solutions.</p>
+
+<section>
+<h2><span class="no">01</span><span lang="ja">5地点の値を固定して、波数を変える</span><span lang="en">Hold five readings fixed and vary the frequency</span></h2>
+<div class="grid">
+<figure>
+  <div class="key">
+    <b><span lang="ja">一様な流れ</span><span lang="en">Uniform</span></b>
+    <b><span lang="ja">せん断流</span><span lang="en">Sheared</span></b>
+    <span lang="ja">● 観測点</span><span lang="en">● Stations</span>
+  </div>
+  <svg id="plot" viewBox="0 0 568 221" role="img" aria-labelledby="plotTitle">
+    <title id="plotTitle">H(y) / H₀</title>
+    <g stroke="#d5dfdd">
+      <path d="M54 22H550 M54 109H550 M54 196H550 M54 22V196 M178 22V196 M302 22V196 M426 22V196 M550 22V196"/>
+    </g>
+    <g text-anchor="end"><text x="46" y="28">1.4</text><text x="46" y="114">1.0</text><text x="46" y="201">0.6</text></g>
+    <g text-anchor="middle"><text x="54" y="217">0</text><text x="178" y="217">¼</text><text x="302" y="217">½</text><text x="426" y="217">¾</text><text x="550" y="217">1</text></g>
+    <path d="M54 109H550" stroke="#006858" stroke-width="3"/>
+    <path id="wave" stroke="#a53d17" fill="none" stroke-width="2.2"/>
+    <g fill="#142e3b" stroke="white" stroke-width="1.4">
+      <circle cx="54" cy="109" r="5"/><circle cx="178" cy="109" r="5"/><circle cx="302" cy="109" r="5"/>
+      <circle cx="426" cy="109" r="5"/><circle cx="550" cy="109" r="5"/>
+    </g>
+  </svg>
+  <div class="axis"><span>H(y) / H₀</span><span lang="ja">衝撃面に沿う位置 y →</span><span lang="en">Position along the front, y →</span></div>
+  <div class="facts" aria-live="polite">
+    <div><span lang="ja">各点の発熱率 H₀</span><span lang="en">Station rate H₀</span><strong id="heat"></strong></div>
+    <div><span lang="ja">中央の上流渦度</span><span lang="en">Upstream curl at ½</span><strong class="b" id="omega"></strong></div>
+    <div><span lang="ja">中央の下流渦度</span><span lang="en">Downstream curl at ½</span><strong id="omegaDown"></strong></div>
+  </div>
+  <figcaption lang="ja">一様な流れの渦度はゼロです。橙線が中央で急になるほど、せん断流の渦度の絶対値が増えます。横断分布の平均が同じなので、他の係数を固定すれば5種類の積分熱量も変わりません。</figcaption>
+  <figcaption lang="en">Uniform flow has zero curl. The steeper the orange curve at the midpoint, the larger the magnitude of its vorticity. Its mean is fixed, so all five integrated heats stay unchanged at fixed material parameters and Mach number.</figcaption>
+</figure>
+<aside>
+  <label class="row" for="freq"><span lang="ja">波の組数 n（4n周期）</span><span lang="en">Index n (4n cycles)</span><output id="freqText"></output></label>
+  <input id="freq" type="range" min="1" max="8" step="1" value="1">
+  <label class="row" for="amplitude"><span lang="ja">音速の振幅 α</span><span lang="en">Amplitude α</span><output id="amplitudeText"></output></label>
+  <input id="amplitude" type="range" min="-0.4" max="0.4" step="0.01" value="0.12">
+  <label class="row" for="mach"><span lang="ja">上流の相対法線マッハ数</span><span lang="en">Incident normal Mach</span><output id="machText"></output></label>
+  <input id="mach" type="range" min="1.05" max="5" step="0.05" value="2">
+  <div class="form">a(y) = 1 + α sin(8πny)<br>H(y) = H₀ a(y)<br>ω₃⁻(½) = −8πnMα</div>
+  <p class="note" lang="ja">比熱比は2、上流圧力は1/2、密度は 1/a²。H は単位面積あたりの発熱率で、衝撃面の伝導熱流束はゼロです。マッハ数を変えると両方の流れの H が変わります。証明は任意の有限個の観測点と任意の M &gt; 1 に対応します。</p>
+  <p class="note" lang="en">Here γ = 2, upstream pressure is 1/2 and density is 1/a². H is heating per area and time. Conductive flux vanishes at the shock. Changing Mach changes H in both flows. The proof covers any finite set of stations and any M &gt; 1.</p>
+</aside>
+</div>
+</section>
+
+<section>
+<h2><span class="no">02</span><span lang="ja">温度を1点測り、粘性発熱の内訳を絞る</span><span lang="en">Use one thermometer to resolve the viscosity split</span></h2>
+<p lang="ja">今度は音速分布を固定し、流体と固体の粘性係数の和を3、流体分を 1 ≤ u ≤ 2 とします。合算した保存流束が全時空で一致する二つの解を比べます。温度計を使うと、同じ読みを許す範囲の両端に解が移ります。</p>
+<p lang="en">Now fix the sound-speed profile. The viscosities sum to 3, with fluid share 1 ≤ u ≤ 2. These solutions have identical combined conservation currents everywhere. With a probe, the pair moves to the endpoints compatible with one reading.</p>
+<div class="grid">
+<figure>
+<table>
+<thead><tr><th><span lang="ja">積分熱量</span><span lang="en">Integrated heat</span></th><th class="a" id="lo"></th><th class="b" id="hi"></th></tr></thead>
+<tbody id="heatRows"></tbody>
+<tfoot><tr><th><span lang="ja">合計</span><span lang="en">Total</span></th><td id="sumL"></td><td id="sumR"></td></tr></tfoot>
+</table>
+<div class="callout" aria-live="polite">
+  <span lang="ja">5成分を同時に推定する最小の最悪誤差</span>
+  <span lang="en">Sharp worst-case error across all five heats</span>
+  <strong id="radius"></strong>
+</div>
+<figcaption lang="ja">色付きの2項は逆方向に動きます。各行の中点を選べば、最悪誤差を最小にできます。表示値は丸めており、可逆圧縮仕事は合計に含みません。</figcaption>
+<figcaption lang="en">The two highlighted rows move in opposite directions. Row midpoints give the minimax prediction. Values are rounded. Reversible compression is excluded.</figcaption>
+</figure>
+<aside>
+  <label><input id="probe" type="checkbox" checked><strong lang="ja">温度計を使う</strong><strong lang="en">Use thermometer</strong></label>
+  <div id="settings">
+    <label for="time" class="row" style="margin-top:13px"><span lang="ja">時刻 t</span><span lang="en">Time t</span><output id="timeText"></output></label>
+    <input id="time" type="range" min="0.05" max="1" step="0.05" value="1">
+    <label for="noise" class="row"><span lang="ja">測定誤差の上限 δ</span><span lang="en">Error bound δ</span><output id="noiseText"></output></label>
+    <input id="noise" type="range" min="0" max="0.5" step="0.01" value="0.1">
+    <div class="reading">
+      <div class="row"><span lang="ja">共通の読み Y</span><span lang="en">Shared reading Y</span><output id="value"></output></div>
+      <div class="row"><span lang="ja">許容する u</span><span lang="en">Feasible u</span><output id="interval"></output></div>
+    </div>
+  </div>
+  <div class="form" id="formula"></div>
+  <p class="note" lang="ja">流体温度は 1 + ut。ここでは最も区別しにくい読み Y = 1 + 1.5t を選びます。測定誤差をゼロにすると2つの配分が一致します。</p>
+  <p class="note" lang="en">Fluid temperature is 1 + ut. The example uses a worst-case reading Y = 1 + 1.5t. With the probe, zero error fixes both allocations.</p>
+</aside>
+</div>
+<details>
+<summary><span lang="ja">このデモで仮定したこと</span><span lang="en">Model assumptions</span></summary>
+<p lang="ja">時刻 0〜1、衝撃波の左右それぞれ単位体積を積分します。気体衝撃波、滑り界面のある伝熱層、相間抵抗で減速する二相、同じ速度でせん断する流体・弾性固体の4群6相を重ねた解です。まず群間の交換をゼロとします。実験03のように相ごとの境界熱流束も変えれば、群間に熱交換があっても実験01・02の結果は保たれます。実験02では各相の質量流束・速度・変形勾配、合算した熱・運動量・全エネルギーの流束、相間抵抗熱と界面の各寄与が既知です。任意形状の連成計算に対する精度保証は含みません。</p>
+<p lang="en">The domain spans two unit volumes and times 0–1. A shocked gas, a conducting layer with a slipping contact, two relaxing phases, and a sheared fluid and elastic solid form four groups of six labels in total. Start with zero exchange between groups. With prescribed phase fluxes as in experiment 03, both results survive nonzero heat exchange across groups. Experiment 02 fixes individual mass currents, velocities and deformation gradients, aggregate thermal, momentum and energy currents, the drag rate and all surface contributions. This is a family-specific result. General CAE accuracy remains open.</p>
+</details>
+</section>
+<section id="network">
+<h2><span class="no">03</span><span lang="ja">全相を熱交換で結んでも、何が見えないか</span><span lang="en">Connect all six phases and track the hidden transfers</span></h2>
+<p lang="ja">衝撃波の上流の1点で熱交換を強めると、各相の間で移る熱量が変わります。各相の境界熱流束も調整すると、合算した流束や5種類の積算熱、相ごとの温度は変わりません。</p>
+<p lang="en">At one point upstream, increase heat exchange while adjusting the boundary heat flux of each phase. The combined currents, all five heat integrals and every temperature profile stay fixed as the exchange strength changes.</p>
+<div class="grid">
+<figure>
+  <div class="key">
+    <b><span lang="ja">受け取る</span><span lang="en">Gain</span></b>
+    <b><span lang="ja">渡す</span><span lang="en">Loss</span></b>
+  </div>
+  <div class="net">
+    <div class="label">
+      <span><span lang="ja">相</span><span lang="en">Phase</span></span>
+      <span style="text-align:right"><span lang="ja">温度</span><span lang="en">Temp.</span></span>
+      <span class="scale"><span lang="ja">正味の受熱率</span><span lang="en">Net gain rate</span></span>
+    </div>
+    <div id="links"></div>
+  </div>
+  <div class="callout" aria-live="polite">
+    <div class="row"><span lang="ja">固体から緩和相Aへ</span><span lang="en">Solid to phase A</span><strong id="transfer"></strong></div>
+    <div class="row"><span lang="ja">固体の正味の受熱率</span><span lang="en">Net gain of solid</span><strong id="netSolid"></strong></div>
+    <div class="row"><span lang="ja">全相の正味の受熱率</span><span lang="en">Net gain of all phases</span><strong id="netAll"></strong></div>
+  </div>
+  <figcaption lang="ja">各棒は単位時間・単位体積あたりの正味の受熱量を −10 から 10 の範囲で示します。固体の正味がゼロでも、固体から相Aには熱が移り得ます。</figcaption>
+  <figcaption lang="en">Bars show net energy received per time and volume, on a fixed scale from −10 to 10. The solid can give heat to A even when its net gain is zero.</figcaption>
+</figure>
+<aside>
+  <label class="row" for="strength"><span lang="ja">熱交換の強さ K</span><span lang="en">Exchange strength K</span><output id="strengthText"></output></label>
+  <input id="strength" type="range" min="0" max="6" step="0.25" value="3">
+  <label class="row" for="contrast"><span lang="ja">音速の振幅 b</span><span lang="en">Amplitude b</span><output id="contrastText"></output></label>
+  <input id="contrast" type="range" min="0" max="0.6" step="0.01" value="0">
+  <button id="balanced"><span lang="ja">固体の正味がゼロになる例</span><span lang="en">Show a solid with zero net gain</span></button>
+  <div class="form">a(y) = 1 + b sin(2πy)<br>Δhᵢⱼ = K x₁²<br>Δqᵢ₃ = −x₃ Σⱼ Δhᵢⱼ (θᵢ − θⱼ)</div>
+  <p class="note" lang="ja">実験03では γ = M = 2、時刻0、位置 (−½, ¼, 1) で計算します。振幅を動かすと気体の温度が変わります。追加の熱流束は境界から与えます。フーリエの法則はこの補正には仮定しません。</p>
+  <p class="note" lang="en">Experiment 03 fixes γ = M = 2 at time zero and (−½, ¼, 1). Changing the amplitude changes the gas temperature. The extra heat flux is imposed at the boundary. No Fourier law is assumed for this correction.</p>
+</aside>
+</div>
+</section>
+<footer>
+  <span lang="ja">厳密解の式による数値表示 · 無次元量</span><span lang="en">Numerical illustration of exact formulas · Dimensionless</span>
+  <div class="nav"><a href="../proofs/formal/CoupledMirror.lean">Lean · Mirror</a><a href="../proofs/formal/CoupledProbe.lean">Lean · Probe</a><a href="../proofs/formal/CoupledExchange.lean">Lean · Exchange</a></div>
+</footer>
+</main>
+<script id="calculation">
+"use strict";
+function model(mach, n, alpha, probe, t, delta) {
+  // gamma = 2. Factor the cubic at the sonic limit to avoid cancellation.
+  const m2 = mach * mach, ratio = 3*m2/(m2+2);
+  const H = 2*(m2-1)**3/(9*mach*(m2+2));
+  const omega = -8*Math.PI*n*mach*alpha;
+  const radius = probe ? Math.min(1,2*delta/t) : 1;
+  const lo = (3-radius)/2, hi = (3+radius)/2;
+  const drag = -2*Math.expm1(-2);
+  const vector = u => [H,drag,2*(1+u),2*(3-u),1];
+  return {H,ratio,omega,omegaDown:omega/ratio,radius,lo,hi,
+    left:vector(lo),right:vector(hi),reading:1+1.5*t};
+}
+function network(K,b) {
+  const temp = [(1+b)**2/2,15/8,.5,.5,1,1];
+  const gains = temp.map(x=>K/4*temp.reduce((r,y)=>r+(y-x),0));
+  return {temp,gains,transfer:K/8};
+}
+function profile(y,n,alpha) {return 1+alpha*Math.sin(8*Math.PI*n*y);}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const put = (id,text) => {$(id).textContent = text;};
+const names = {
+  ja:["衝撃波","相間抵抗","流体の粘性","固体の粘性","界面滑り"],
+  en:["Shock","Drag","Fluid viscosity","Solid viscosity","Slip"]
+};
+function fmt(x) {
+  if (Math.abs(x)<1e-12) return "0.0000";
+  return Math.abs(x)<1e-3 ? x.toPrecision(4) : x.toFixed(4);
+}
+function render() {
+  const lang = document.documentElement.lang;
+  const keys = ["mach","freq","amplitude","time","noise","strength","contrast"];
+  const [m,n,a,t,d,K,b] = keys.map(key=>$(key).valueAsNumber);
+  const probe = $("probe").checked;
+  const v = model(m,n,a,probe,t,d);
+  keys.forEach(k => put(k+"Text", $(k).valueAsNumber.toFixed(k==="freq" ? 0 : 2)));
+  let path = "";
+  for (let i=0;i<=1024;i++) {
+    const f=i/1024;
+    path += (i===0?"M":"L")+(54+496*f).toFixed(3)+" "+(109-217.5*(profile(f,n,a)-1)).toFixed(3);
+  }
+  $("wave").setAttribute("d",path);
+  put("plotTitle",lang==="ja" ? "衝撃面に沿う発熱率の比。全5観測点で1。" : "Heating rate ratio along the shock, one at all five stations.");
+  ["omega","omegaDown","radius"].forEach(k=>put(k,fmt(v[k])));
+  put("heat",fmt(v.H));
+  put("lo","u = "+v.lo.toFixed(3)); put("hi","u = "+v.hi.toFixed(3));
+  const table=$("heatRows");
+  table.replaceChildren();
+  names[lang].forEach((name,i) => {
+    const row=table.insertRow();
+    if(i===2||i===3) row.className="variable";
+    const th=document.createElement("th");
+    th.scope="row"; th.textContent=name; row.appendChild(th);
+    row.insertCell().textContent=fmt(v.left[i]); row.insertCell().textContent=fmt(v.right[i]);
+  });
+  put("sumL",fmt(v.left.reduce((x,y)=>x+y))); put("sumR",fmt(v.right.reduce((x,y)=>x+y)));
+  $("settings").hidden=!probe;
+  put("value",v.reading.toFixed(3));
+  put("interval","["+v.lo.toFixed(3)+", "+v.hi.toFixed(3)+"]");
+  put("formula",probe ? "R = min(1, 2δ / t)" : "R = 2 − 1 = 1");
+  const e = network(K,b);
+  const phases=lang==="ja"?["気体","伝熱層","緩和相A","緩和相B","流体","固体"]:
+    ["Gas","Layer","Phase A","Phase B","Fluid","Solid"];
+  const links=$("links");
+  links.replaceChildren();
+  function cell(content,style) {
+    const span=document.createElement("span");
+    span.textContent=content;span.className=style;links.appendChild(span);
+    return span;
+  }
+  e.gains.forEach((g,i)=>{
+    cell(phases[i],"");
+    cell(e.temp[i].toFixed(3),"tick");
+    const bar=cell("","bar");
+    bar.setAttribute("aria-hidden","true");
+    const line=document.createElement("i");
+    line.style.background=g<0?"var(--b)":"var(--a)";
+    line.style.width=Math.abs(g)*5+"%";
+    line.style.left=50+Math.min(g,0)*5+"%";
+    bar.appendChild(line);
+    cell(fmt(g),"tick "+(g<0?"b":"a"));
+  });
+  put("transfer",fmt(e.transfer));
+  put("netSolid",fmt(e.gains[5]));
+  put("netAll",fmt(e.gains.reduce((x,y)=>x+y,0)));
+}
+$("language").onclick = () => {
+  const english=document.documentElement.lang==="ja";
+  document.documentElement.lang=english?"en":"ja";
+  document.title=english?"KASUMI 24 · Five heats and vorticity":"KASUMI 24 · 5つの発熱と渦度";
+  put("language",english?"日本語":"English");
+  render();
+};
+$("balanced").onclick = () => {
+  $("strength").value="1"; $("contrast").value="0.5"; render();
+};
+$("reset").onclick = () => {
+  document.querySelectorAll("input").forEach(e=>{
+    if(e.type==="checkbox") e.checked=e.defaultChecked;
+    else e.value=e.defaultValue;
+  });
+  render();
+};
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",render));
+render();
+</script>
+</html>
