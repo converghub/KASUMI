@@ -1,0 +1,135 @@
+theorem	module	declaration
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.base
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.positive
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.energy
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.stationary
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.mach
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.vorticity
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.clock
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.spatial
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.force_eq
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.source
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.classical
+2-3 Balance laws and rigidity	ThermalFlow	Kasumi.Thermal.entropy
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.transfer
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.inner_dot
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.symmetric
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.nonnegative_form
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.eigensystem
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.decay
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.mode
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.transformed
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.sum_weight
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.weight_drop
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.heating
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.mass_integrated
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.mass_spectral
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.unit_mass
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.unit_kinetic
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.integrated
+2-3 Balance laws and rigidity	ThermalOperator	Kasumi.Thermal.Operator.spectral
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.flat
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.layout
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.components
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.forced
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.unique
+2-3 Balance laws and rigidity	ThermalRigidity	Kasumi.Thermal.drops
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.shifted
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.component_deriv
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.directional
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.divergence
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.weak_of_local
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.regular
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.rates_cont
+2-3 Balance laws and rigidity	ThermalWeak	Kasumi.Thermal.Distribution.weak
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.wave_deriv
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.wave_sum
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.wave_sq
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.bond_symm
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.bond_nonneg
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.bond_lap
+4-5 Fixed graph and physical witnesses	ThermalGraph	Kasumi.Thermal.graph
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.initial
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.design
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.nonneg
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.superpose
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.atten_weights
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.remaining
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.mode_ode
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.propagation
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.bounded
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.strict_entropy
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.realize
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.signal_identity
+4-5 Fixed graph and physical witnesses	ThermalModes	Kasumi.Thermal.representation
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.total_momentum
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.visible
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.marginals
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.signs
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.realizes_signal
+4-5 Fixed graph and physical witnesses	ThermalTwins	Kasumi.Thermal.twins
+6 Certificates and attainment	ThermalData	Kasumi.Thermal.single
+6 Certificates and attainment	ThermalData	Kasumi.Thermal.response_zero
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.padded_pair
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.contrast_bound
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.box_size_smul
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.box_size_add
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.extend_contrasts
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.extract_dual
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.from_affine
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.overlap
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.two_points
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.certificate_bound
+6 Certificates and attainment	ThermalDual	Kasumi.Thermal.duality
+6 Certificates and attainment	ThermalRisk	Kasumi.Thermal.simplex_compact
+6 Certificates and attainment	ThermalRisk	Kasumi.Thermal.contrasts_compact
+6 Certificates and attainment	ThermalRisk	Kasumi.Thermal.attained
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.sample_reads
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.filter_reads
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.full_pair
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.necessary
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.sufficient
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.exact_risk
+6 Certificates and attainment	ThermalRecovery	Kasumi.Thermal.saddle
+7 Arbitrary schedules and linear targets	ThermalRolle	Kasumi.Thermal.interlacing
+7 Arbitrary schedules and linear targets	ThermalRolle	Kasumi.Thermal.exponential_independence
+7 Arbitrary schedules and linear targets	ThermalRolle	Kasumi.Thermal.synthesis
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.box_witness
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.box_bound
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.affine_signal
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.one_gap
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.frontier
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.shift_catalogue
+7 Arbitrary schedules and linear targets	ThermalThreshold	Kasumi.Thermal.undersampled
+7 Arbitrary schedules and linear targets	ThermalUniversal	Kasumi.Thermal.instrument
+7 Arbitrary schedules and linear targets	ThermalUniversal	Kasumi.Thermal.identify
+7 Arbitrary schedules and linear targets	ThermalUniversal	Kasumi.Thermal.universal
+6-8 Noisy direct readings	ThermalUniversal	Kasumi.Thermal.calendar
+8 Closed formula	ThermalUniversal	Kasumi.Thermal.closed_form
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.evaluate
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.degree_le
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.one
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.neg_one
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.step_eval
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.step_prob
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.endpoints
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.form_neg_one
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.form_root
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.distinct
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.interpolation
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.diameter
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.arg_pos
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.arg_lt
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.arg_injective
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.transfer
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.distance
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.width
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.radius_nonneg
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.radius_pos
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.witnesses
+8 Closed formula	ThermalGrid	Kasumi.Thermal.Grid.sharp
+6-8 Physical minimax theorems	ThermalMain	Kasumi.Thermal.broad
+6 Physical minimax transfer	ThermalMain	Kasumi.Thermal.physical
+6-8 Physical minimax theorems	ThermalMain	Kasumi.Thermal.ambiguity
+6-8 Physical minimax theorems	ThermalMain	Kasumi.Thermal.threshold
+6-8 Physical minimax theorems	ThermalMain	Kasumi.Thermal.simultaneous

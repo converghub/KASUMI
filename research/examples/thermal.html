@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KASUMI · WP 22 · 摩擦熱の予測限界</title>
+<style>
+:root{--ink:#172d3a;--sub:#475e69;--teal:#00685f;--rust:#ad461a;--line:#ccd8d7;--bg:#f4f6f4;--mint:#e4f2ed}
+*{box-sizing:border-box}
+.stack{display:inline-grid;text-align:center;vertical-align:middle;max-width:100%;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.stack span:first-child{border-bottom:1px solid currentColor}
+.stack span{min-width:0}
+@media(max-width:740px){.stack{font-size:10.5px}.metrics .stack{font-size:10px}}
+body{margin:0 auto;padding:22px clamp(18px,4vw,60px) 40px;max-width:1370px;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(23px,2.55vw,36px);font-weight:650;line-height:1.35;letter-spacing:-.02em}
+h2{font-size:17px;line-height:1.5;font-weight:650}
+header,.row,.rail{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:13px}
+.logo{font:bold 17px Georgia,serif;letter-spacing:.12em;color:var(--teal)}
+.logo span{font:12px -apple-system,sans-serif;letter-spacing:.08em;margin-left:12px;border-left:1px solid #a9bbba;padding-left:14px;color:var(--sub)}
+button,select{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid var(--line);padding:7px 13px;border-radius:6px;cursor:pointer}
+select{padding-right:28px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d67b48;outline-offset:4px}
+.primary{background:var(--teal);color:white;border:1px solid var(--teal);font-weight:550}
+.primary:hover{background:#004d46}
+.desc{color:var(--sub);margin:6px 0 22px}
+main{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;padding:20px}
+.chart{padding:0;overflow:hidden}
+.minor,small{font-size:13px;color:var(--sub)}
+.control{margin-top:18px;border-top:1px solid #dfE6e3;padding-top:16px}
+.slider{display:block;margin:12px 0 8px}
+.slider output,.num,.value,td{font-variant-numeric:tabular-nums}
+.slider output{color:var(--teal);font-weight:600}
+input[type="range"]{display:block;accent-color:var(--teal);width:100%;margin:5px 0 0;height:21px;cursor:ew-resize}
+#target input{accent-color:var(--rust)}
+#target output{color:var(--rust)}
+input[type="checkbox"]{accent-color:var(--teal);width:18px;height:18px;vertical-align:middle;margin:0 5px 1px 0}
+.check{font-weight:600;cursor:pointer}
+#extraText{margin-top:8px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;border-bottom:1px solid var(--line);background:linear-gradient(108deg,#f4faf8,#e5f1ed);padding:18px 24px}
+.value{font:600 clamp(18px,2.3vw,32px)/1.45 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.metrics>div:first-child{color:var(--teal)}
+.exact{font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35}
+.figure{padding:18px 22px}
+#plot{display:block;width:100%;cursor:crosshair;touch-action:pan-y;min-height:175px;max-height:335px}
+#plot text{font-size:12px;fill:var(--sub);font-variant-numeric:tabular-nums}
+#plot .red{fill:var(--rust);font-weight:600}
+.note{background:#f5f7f6;border-left:3px solid var(--teal);padding:10px 13px;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:23px;padding:0 22px 20px}
+table{border-collapse:collapse;width:100%;margin-top:10px;table-layout:fixed;font-size:14px}
+th,td{padding:6px 3px;border-bottom:1px solid #e0e6e3;text-align:right;overflow-wrap:anywhere}
+th{font-weight:500;color:var(--sub);font-size:12px}
+td:first-child,th:first-child{text-align:left}
+td.a{color:var(--teal)}
+td.b{color:var(--rust)}
+.details{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;padding:22px 2px}
+.details p{margin:6px 0;font-size:14px;color:var(--sub)}
+code{font:12.5px ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere}
+#summary{display:block;margin:6px 0 4px}
+@media(max-width:980px){
+main{grid-template-columns:255px minmax(0,1fr);gap:14px}.cols{grid-template-columns:1fr}.metrics{padding:14px}.figure{padding:14px}
+body{padding-inline:16px}.card:not(.chart){padding:16px}
+}
+@media(max-width:740px){
+main,.details{grid-template-columns:1fr}.details{gap:12px}.metrics{gap:8px}.metrics .minor{font-size:11px}.exact{font-size:10.5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.slider{margin:6px 0}.control{margin-top:9px;padding-top:9px}
+header{margin-bottom:13px}.logo{font-size:14px}.logo span{font-size:10px;margin-left:5px;padding-left:7px}
+button{font-size:12px;padding:6px 10px}.desc{font-size:13px;margin-bottom:12px}.cols{padding:0 14px 15px}.details p,.note{font-size:13px}
+}
+</style>
+<header>
+<div class="logo">KASUMI<span>WP 22</span></div>
+<div class="rail">
+<button id="lang" lang="en">English</button>
+<button id="reset" data-en="Reset">初期設定に戻す</button>
+<button id="save" class="primary" data-en="Save certificate">証明書を保存</button>
+</div>
+</header>
+<h1 data-en="What can matching heat readings hide?" id="title">同じ測定値から、摩擦熱をどこまで予測できるか</h1>
+<p class="desc" data-en="Move the sample times and the target. Both flows have the same initial speeds, temperatures and energy histories. Their hidden velocity signs differ.">測定時刻と予測時刻を動かせます。2つの流れで各相の初期の速さと温度、全エネルギーの履歴は同じです。横方向の初速度の符号が違います。</p>
+<main>
+<aside class="card">
+<div class="row"><h2><label for="modes" data-en="Decay modes">緩和モード数</label></h2><select id="modes"></select></div>
+<small id="summary"></small>
+<div class="control">
+<h2 data-en="Sample times">測定時刻</h2>
+<p class="minor" data-en="Time coordinate s = 1 − exp(−t). Each tick is 0.01.">時刻を s = 1 − exp(−t) で表示します。1目盛りは 0.01 です。</p>
+<div class="fields" id="sliders"></div>
+<div class="control" id="target"></div>
+</div>
+<div class="control">
+<label class="check"><input type="checkbox" id="extra"><span data-en="Take one more reading">測定を1回追加</span></label>
+<p id="extraText" class="minor"></p>
+</div>
+</aside>
+<section class="card chart">
+<div class="metrics" role="status" aria-live="polite">
+<div><div class="minor" data-en="Optimal radius">最小保証半径</div><div class="value" id="radius"></div><div class="exact" id="radiusQ"></div></div>
+<div><div class="minor" data-en="Prediction">予測値</div><div class="value" id="mid"></div><div class="exact" id="midQ"></div></div>
+<div><div class="minor" data-en="Endpoint gap">両端の差</div><div class="value" id="gap"></div><div class="exact" id="gapQ"></div></div>
+</div>
+<div class="figure">
+<div class="row"><h2 data-en="Signed heat difference A − B">摩擦熱の差 A − B</h2>
+<span class="minor" data-en="Click the graph to set the target">グラフをクリックして予測時刻を変更</span></div>
+<svg id="plot" role="img" aria-label="摩擦熱の差" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="explanation" class="note"></div>
+</div>
+<div class="cols">
+<div><h2 data-en="Heat at each time">各時刻の摩擦熱</h2><table>
+<thead><tr><th>s</th><th>A</th><th>B</th></tr></thead><tbody id="readings"></tbody>
+</table></div>
+<div><h2 data-en="Initial energy fractions">初期エネルギーの配分</h2><table>
+<thead><tr><th data-en="Rate λ">緩和率 λ</th><th>A</th><th>B</th></tr></thead><tbody id="weights"></tbody>
+</table></div>
+</div>
+</section>
+</main>
+<div class="details">
+<section><h2 data-en="What the bound covers">何を保証するのか</h2>
+<p data-en="The rates are fixed at λᵢ = (i+1)/2 starting with i = 0. Cumulative drag heat is normalized by initial transverse energy. Samples are noiseless. For n modes, n−2 readings leave one direction unresolved. One more distinct reading identifies every heat value.">緩和率は λᵢ = (i+1)/2 で i は0から始まります。摩擦熱は横方向の初期運動エネルギーで規格化します。観測誤差はゼロです。n モードで n−2 回の測定では自由度が1つ残ります。異なる時刻でもう1回測れば全時刻の値が決まります。</p>
+<p data-en="These are model solutions for unit-density shear with fixed drag and heat exchange. The bound concerns missing observations. It does not estimate CFD discretization or material error.">対象は密度1で抵抗と熱交換係数が一定のせん断解です。保証は未観測量による不確かさに限られ、格子誤差や物性の誤差は含みません。</p></section>
+<section><h2 data-en="Check the saved certificate">保存した証明書の検査</h2>
+<p data-en="The fractions and certificate use exact integer arithmetic. The plot and decimals are approximate. The JSON includes the two spectra, measurements and an optimal affine estimator. In research, after building WP 22 with --keep, run">分数と証明書は整数で厳密に計算し、図と小数は近似で表示します。JSONには両端の配分、測定値、最適な予測式を収録します。第22稿を --keep 付きで検証後、research 内で次を実行します。</p>
+<code>python3 examples/replay_thermal.py thermal.json</code></section>
+</div>
+<script id="calculation">
+"use strict";
+function gcd(a,b) {
+  a=a<0n?-a:a;
+  while(b) [a,b]=[b,a%b];
+  return a;
+}
+function frac(a,b=1n) {
+  if(b===0n) throw new Error("zero divisor");
+  if(b<0n) return frac(-a,-b);
+  const g=gcd(a,b);
+  return {n:a/g,d:b/g};
+}
+function add(a,b) {return frac(a.n*b.d+b.n*a.d,a.d*b.d)}
+function mul(a,b) {return frac(a.n*b.n,a.d*b.d)}
+function neg(a) {return frac(-a.n,a.d)}
+function exact(a) {return a.d===1n ? String(a.n) : a.n+"/"+a.d}
+function decimal(a) {return Number(a.n)/Number(a.d)}
+// All positions are integer hundredths of 1-exp(-t). Fix the order of A
+// and B independently of target time to show a single pair of histories.
+function experiment(points,target,extra=null) {
+  const n=points.length+2, one=frac(1n), zero=frac(0n);
+  const pos=s=>BigInt(100-s);
+  let diff=[-1n,1n], den=1n;
+  for(const s of points) {
+    const u=pos(s);
+    diff=Array.from({length:diff.length+1},(_,i)=>u*(diff[i]||0n)-100n*(diff[i-1]||0n));
+    den*=100n+u;
+  }
+  const A=diff.map(d=>frac(d>0n?d:0n,den)), B=diff.map(d=>frac(d<0n?-d:0n,den));
+  function heat(weights,s) {
+    const x=frac(pos(s),100n);
+    return add(one,neg(weights.reduceRight((q,a)=>mul(x,add(a,q)),zero)));
+  }
+  const active=extra===null ? points : [...points,extra];
+  const u=heat(A,target), v=extra===null?heat(B,target):u;
+  const [p,q,hi,lo]=u.n*v.d>=v.n*u.d ? [A,extra===null?B:A,u,v] : [B,A,v,u];
+  const gap=add(hi,neg(lo)), mid=mul(add(hi,lo),frac(1n,2n)), radius=mul(gap,frac(1n,2n));
+  // At n-2 observations omit the Lagrange term at -1. At n-1
+  // observations the polynomial is uniquely determined by actual nodes.
+  const nodes=[100n,...active.map(pos)];
+  if(extra===null) nodes.push(-100n);
+  function basis(x) {
+    return nodes.reduce((w,t)=>x===t?w:mul(w,frac(pos(target)-t,x-t)),one);
+  }
+  const b=active.map(s=>mul(frac(pos(target),pos(s)),basis(pos(s))));
+  const a=add(add(one,neg(mul(frac(pos(target),100n),basis(100n)))),neg(b.reduce(add,zero)));
+  const proof={modes:n,samples:active.map(s=>exact(frac(pos(s),100n))),noise:active.map(()=>"0"),
+    target:exact(frac(pos(target),100n)),p:p.map(exact),q:q.map(exact),
+    y:active.map(s=>exact(heat(A,s))),a:exact(a),b:b.map(exact),
+    interval:[exact(lo),exact(hi)],radius:exact(radius)};
+  return {A,B,heat,proof,gap,mid,radius};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let english=false, points=[25,50], target=75, currentProof;
+const tr=(ja,en)=>english?en:ja;
+const posLabel=s=>(s/100).toFixed(2);
+const choices=[63,70,40,80,15,35,56,27,49,89];
+const inputExtra=()=>$("extra").checked?choices.find(x=>!points.includes(x)):null;
+for(const e of document.querySelectorAll("[data-en]")) e.dataset.ja=e.textContent;
+for(let i=2;i<=8;i++) $("modes").add(new Option(String(i),String(i)));
+function slider(id,label,value,min,max,handler) {
+  const input=document.createElement("input");
+  Object.assign(input,{type:"range",id,min,max,value});
+  const box=document.createElement("div"), caption=document.createElement("label");
+  box.className="slider";caption.htmlFor=id;caption.className="row";
+  const name=document.createElement("span"), number=document.createElement("output");
+  name.textContent=label;number.textContent=posLabel(value);
+  number.setAttribute("for",id);
+  caption.append(name,number);
+  input.oninput=()=>{number.textContent=posLabel(+input.value);handler(+input.value);render()};
+  box.append(caption,input);return box;
+}
+function controls() {
+  $("modes").value=points.length+2;
+  $("sliders").replaceChildren();
+  if(!points.length) $("sliders").textContent=tr("測定なし","No samples");
+  points.forEach((s,i)=>{
+    $("sliders").append(slider("s"+i,tr("測定 ","Sample ")+(i+1),s,1,99,value=>{
+      points[i]=value;
+      bounds();
+    }));
+  });
+  function bounds(){
+    points.forEach((s,i)=>{
+      $("s"+i).min=(points[i-1]||0)+1;
+      $("s"+i).max=(points[i+1]||100)-1;
+    });
+  }
+  bounds();
+  $("target").replaceChildren(slider("T",tr("予測時刻","Target"),target,0,99,value=>{target=value}));
+  render();
+}
+function plot(extra) {
+  const svg=$("plot"), W=Math.max(svg.clientWidth,275), H=W<500?215:260;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("aria-label",tr("摩擦熱の差 A − B。白丸は共通の測定値、橙色は予測位置。",
+      "Heat difference A minus B. White dots are matching readings. Orange marks the target."));
+  const X=s=>60+(W-74)*s/100;
+  // Evaluate the factored polynomial to avoid cancellation in the plot.
+  const diff=s=>(1-s/100)*(s/100)*points.reduce((q,a)=>q*(s-a)/(200-a),1);
+  const vals=Array.from({length:501},(_,i)=>diff(i/5));
+  const max=Math.max(...vals),min=Math.min(...vals),span=max-min;
+  const Y=v=>23+(H-73)*(max-v)/span;
+  const number=v=>v===0?"0":Math.abs(v)<.001?v.toExponential(1):v.toFixed(4);
+  const line=(x,y,u,v,color="#d4dedd",dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+  const dot=(s,color,fill)=>'<circle cx="'+X(s)+'" cy="'+Y(diff(s))+'" r="4.5" stroke="'+color+'" fill="'+fill+'" stroke-width="2"/>';
+  const label=(a,b,t,cls="")=>'<text class="'+cls+'" x="'+a+'" y="'+b+'" text-anchor="middle">'+t+'</text>';
+  let html="";
+  for(const v of [max,min,0]) {
+    if(v!==0&&Math.abs(Y(v)-Y(0))<16)continue;
+    html+=line(X(0),Y(v),X(100),Y(v),v===0?"#8a9c9c":"#d4dedd");
+    html+=label(26,Y(v)+4,number(v));
+  }
+  for(const s of [0,25,50,75,100])html+=label(X(s),H-22,posLabel(s));
+  html+=label(X(50),H-3,"s = 1 − exp(−t)");
+  for(const s of points)html+=line(X(s),11,X(s),H-39,"#98b5af","4 3");
+  if(extra!==null)html+=line(X(extra),11,X(extra),H-39,"#36475c","2 2");
+  html+=line(X(target),13,X(target),H-39,"#ad461a");
+  html+='<polyline fill="none" stroke="#00685f" stroke-width="2.6" stroke-linejoin="round" points="'+
+    vals.map((v,i)=>X(i/5)+","+Y(v)).join(" ")+'"/>';
+  for(const s of points)html+=dot(s,"#00685f","white");
+  if(extra!==null)html+=dot(extra,"#36475c","#36475c");
+  const dx=Math.max(86,Math.min(W-30,X(target)));
+  const coincident=points.includes(target)||extra===target;
+  html+=(coincident?'<circle cx="'+X(target)+'" cy="'+Y(diff(target))+
+    '" r="7.6" stroke="#ad461a" fill="none" stroke-width="2"/>':dot(target,"#ad461a","#ad461a"));
+  html+=label(dx,11,"s="+posLabel(target),"red");
+  svg.innerHTML=html;
+}
+function formatted(v) {
+  if(exact(v).length<=10)return exact(v);
+  return '<span class="stack" aria-label="'+exact(v)+'"><span>'+v.n+'</span><span>'+v.d+'</span></span>';
+}
+function render() {
+  const n=points.length+2, extra=inputExtra(), chosen=extra!==null;
+  const d=experiment(points,target,extra);
+  currentProof=d.proof;
+  $("summary").textContent=tr("構成する相の数は "+(4*n*n+1)+"。","The construction uses "+(4*n*n+1)+" constituents.");
+  $("extraText").textContent=chosen?
+    tr("黒丸の s = "+posLabel(extra)+" で A の値を追加し、B を除外します。","The dark dot samples flow A at s = "+posLabel(extra)+", ruling out B."):
+    tr("追加の測定がなければ、A と B を区別できません。","An extra reading can distinguish A from B.");
+  for(const key of ["radius","mid","gap"]){
+    const v=decimal(d[key]);
+    $(key).textContent=v!==0&&v<.00001?v.toExponential(3):v.toFixed(6);
+    $(key+"Q").innerHTML=formatted(d[key]);
+  }
+  function cells(label,a,b) {
+    return "<tr><td>"+label+'</td><td class="a">'+formatted(a)+'</td><td class="b">'+formatted(b)+"</td></tr>";
+  }
+  let rows=points.map(s=>cells(posLabel(s),d.heat(d.A,s),d.heat(d.B,s))).join("");
+  if(chosen)rows+=cells("+ "+posLabel(extra),d.heat(d.A,extra),d.heat(d.B,extra));
+  rows+=cells(tr("予測 ","Target ")+posLabel(target),d.heat(d.A,target),d.heat(d.B,target));
+  $("readings").innerHTML=rows;
+  $("weights").innerHTML=d.A.map((v,i)=>cells(String((i+1)/2),v,d.B[i])).join("");
+  $("explanation").textContent=chosen?tr(
+    "追加測定で全時刻の累積摩擦熱が A の曲線に確定しました。グラフには比較のため、除外された B との差を残しています。",
+    "One more reading fixes the entire heat curve to A. The plot retains the difference from the excluded B for comparison."):
+    d.radius.n===0n?tr("この時刻では両方の値が一致し、予測誤差はゼロです。","Both flows agree at this target. The prediction is exact."):
+    tr("同じ測定値を返す 2 つの解です。予測値は A と B の中点で、差の半分より小さい誤差を一律には保証できません。",
+       "The two flows match all samples. The midpoint is optimal. No rule can guarantee less than half their gap.");
+  plot(extra);
+}
+$("modes").onchange=()=>{
+  const n=+$("modes").value;
+  points=Array.from({length:n-2},(_,i)=>Math.round(100*(i+1)/n));
+  $("extra").checked=false; controls();
+};
+$("plot").onclick=e=>{
+  const rect=$("plot").getBoundingClientRect();
+  target=Math.max(0,Math.min(99,Math.round(100*(e.clientX-rect.left-60)/(rect.width-74))));
+  $("T").value=target;$("T").dispatchEvent(new Event("input"));
+};
+$("extra").onchange=render;
+$("reset").onclick=()=>{points=[25,50];target=75;$("extra").checked=false;controls()};
+$("lang").onclick=()=>{
+  english=!english;
+  document.documentElement.lang=tr("ja","en");
+  $("lang").lang=tr("en","ja");
+  $("lang").textContent=tr("English","日本語");
+  for(const e of document.querySelectorAll("[data-en]"))e.textContent=tr(e.dataset.ja,e.dataset.en);
+  document.title="KASUMI · WP 22 · "+$("title").textContent;
+  controls();
+};
+$("save").onclick=()=>{
+  const blob=new Blob([JSON.stringify(currentProof,null,2)+"\n"],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="thermal.json";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+window.addEventListener("resize",render);
+controls();
+</script>
+</html>

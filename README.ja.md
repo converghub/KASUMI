@@ -12,6 +12,10 @@
 
 Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
 
+## 測定回数と摩擦熱の予測誤差を調べる
+
+[第22稿のデモ](research/examples/thermal.html)を保存してブラウザで開くと、初期の速さと全エネルギーの履歴が同じ2つの流れを比較できます。測定時刻を変えてから「測定を1回追加」を試してください。既知の緩和率をもつせん断流で予測に必要な測定回数を[Leanで証明](research/proofs/formal/ThermalMain.lean)しました。[日本語解説と検証手順](research/records/thermal/README.md)に適用条件を示します。CAEアプリから独立して動く研究用の計算例です。
+
 ## 物体を置いて試す
 
 リポジトリを取得したら `make objects`、続いて `open output/Kasumi-Objects.app` を実行します。熱源の上にV字の整流板と球が現れます。**O** で物体パネルを開閉し、ドラッグで物体を移動できます。OBJ・STLをウィンドウに落とすと、その形を煙の計算に取り込みます。

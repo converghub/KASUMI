@@ -1,0 +1,179 @@
+import ThermalMain
+
+/- Instantiated by replay_thermal.py. The conclusion mentions the actual
+cumulative heat, measurement bounds and PDE fields. Only the arithmetic
+premises involve powers of rational numbers. -/
+noncomputable section
+namespace ThermalExample
+open Kasumi Kasumi.Thermal Kasumi.PhaseAffine
+open Finset StiffPhase
+
+variable {n m : ℕ}
+def rate (n : ℕ) (i : Fin n) := (i.val + (1 : ℝ))/2
+def row (n : ℕ) (x : ℝ) (i : Fin n) := 1 - x^(i.val + 1)
+def stamp (x : ℝ) := -Real.log x
+
+theorem entry {x : ℝ} (hx : 0 < x) (i : Fin n) :
+    response (rate n i) (stamp x) = row n x i := by
+  unfold response row rate stamp
+  rw [show -2 * ((↑i.val + (1:ℝ))/2) * -Real.log x =
+    ↑(i.val+1) * Real.log x by push_cast; ring,Real.exp_nat_mul,Real.exp_log hx]
+
+def Optimal (n : ℕ) (xs ε y : Fin m → ℝ) (z lo hi r a : ℝ) (b : Fin m → ℝ) :=
+  let F := table (stamp ∘ xs)
+  let G := sample (stamp z)
+  ∃ k, Design (rate n) k ∧ (∀ j, 0 ≤ ε j) ∧ ∀ (g : Phase (Fin n) → EOS) (M : ℝ),
+    (∀ i, (g i).cv = 1) → 0 ≤ M →
+    Valid g M k F ε G r (fun _ w => a + dot b w) ∧
+    (∀ s, Guarantees g M k F ε G s ↔ r ≤ s) ∧
+    ∃ u v, Realized g M k u ∧ Realized g M k v ∧ read g u = read g v ∧
+      Record F ε y (history k u) ∧ Record F ε y (history k v) ∧
+      G (history k u) = hi ∧ G (history k v) = lo ∧ hi-lo = 2*r
+
+theorem row_reads (n : ℕ) {x : ℝ} (h : 0 < x ∧ x ≤ 1) :
+    Reads (rate n) (sample (stamp x)) (row n x) := by
+  simpa only [entry h.1] using sample_reads (rate n)
+    (show 0 ≤ stamp x from neg_nonneg.mpr (Real.log_nonpos h.1.le h.2))
+
+theorem certify [NeZero n] {xs ε y b : Fin m → ℝ} {z lo hi r a : ℝ} (p q : Fin n → ℝ)
+    (hx : ∀ j, 0 < xs j ∧ xs j ≤ 1) (hz : 0 < z ∧ z ≤ 1) (he : ∀ j, 0 ≤ ε j)
+    (hp : Prob p) (hq : Prob q)
+    (hy : ∀ j, |y j - dot p (row n (xs j))| ≤ ε j ∧ |y j - dot q (row n (xs j))| ≤ ε j)
+    (hu : ∀ i, |row n z i - (a + ∑ j, b j * row n (xs j) i)| +
+      (∑ j, |b j| * ε j) ≤ r)
+    (hf : dot p (row n z) = hi ∧ dot q (row n z) = lo ∧ hi-lo = 2*r) :
+    Optimal n xs ε y z lo hi r a b := by
+  let F := table (stamp ∘ xs)
+  let G := sample (stamp z)
+  let A := fun j => row n (xs j)
+  have hF (j) : Reads (rate n) (F j) (A j) := row_reads n (hx j)
+  have hG : Reads (rate n) G (row n z) := row_reads n hz
+  obtain ⟨k,hk⟩ := design (rate n) (fun i => by unfold rate; positivity)
+  refine ⟨k,hk,he,fun g M hc hM => ?_⟩
+  obtain ⟨u,v,h₁,h₂,h₃,h₄,h₅⟩ := full_pair hk hc hM hp hq
+  have ha : Record F ε y (history k u) := fun j => by rw [h₄,hF j p hp]; exact (hy j).1
+  have hb : Record F ε y (history k v) := fun j => by rw [h₅,hF j q hq]; exact (hy j).2
+  have hhi : G (history k u) = hi := by rw [h₄,hG p hp,hf.1]
+  have hlo : G (history k v) = lo := by rw [h₅,hG q hq,hf.2.1]
+  have good : Valid g M k F ε G r (fun _ w => a + dot b w) := by
+    intro w hw l hl
+    obtain ⟨d,hd,hc'⟩ := representation hk hw
+    have hd' : history k w = chart (rate n) d :=
+      funext fun x => funext fun _ => hc' x _ (le_max_right _ _)
+    rw [hd',hG d hd]
+    refine from_affine (A:=A) (f:=row n z) hu ⟨hd,fun j => ?_⟩
+    simpa only [hd',hF j d hd,see] using hl j
+  refine ⟨good,fun s => ?_,u,v,h₁,h₂,h₃,ha,hb,hhi,hlo,hf.2.2⟩
+  constructor
+  · rintro ⟨R,H⟩
+    have h := H u h₁ y ha
+    rw [h₃] at h
+    have ht := two_points h (H v h₂ y hb)
+    change |G (history k u) - G (history k v)| ≤ 2*s at ht
+    rw [hhi,hlo,hf.2.2] at ht
+    linarith only [(le_abs_self _).trans ht]
+  · intro h
+    exact ⟨fun _ w => a + dot b w,fun w hw l hl => (good w hw.1 l hl).trans h⟩
+
+def slack (A : Fin m → Fin n → ℝ) (ε y b : Fin m → ℝ) (i : Fin n) :=
+  (∑ j, b j * A j i) - (dot b y + ∑ j, |b j| * ε j)
+
+theorem bound {p : Fin n → ℝ} {A : Fin m → Fin n → ℝ} {ε y : Fin m → ℝ}
+    (hp : Fit A ε y p) (b : Fin m → ℝ) :
+    dot p (slack A ε y b) ≤ 0 := by
+  have ha : ∑ i, p i * (∑ j, b j * A j i) = dot b (see A p) := by
+    simp only [dot,see,mul_sum]
+    rw [sum_comm]
+    exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => mul_left_comm _ _ _
+  have he : dot b (see A p) - dot b y ≤ ∑ j, |b j| * ε j := by
+    unfold dot
+    rw [←sum_sub_distrib]
+    refine sum_le_sum fun j _ => ?_
+    rw [←mul_sub]
+    apply le_trans (le_abs_self _)
+    rw [abs_mul,abs_sub_comm]
+    exact mul_le_mul_of_nonneg_left (hp.2 j) (abs_nonneg _)
+  simp only [dot,slack,mul_sub,sum_sub_distrib,ha,←sum_mul,hp.1.2,one_mul]
+  unfold dot at he
+  linarith
+
+theorem average {p : Fin n → ℝ} {A : Fin m → Fin n → ℝ} {ε y : Fin m → ℝ}
+    (hp : Fit A ε y p) {w : Fin n → ℝ} {b : Fin m → ℝ}
+    (h : ∀ i, w i ≤ slack A ε y b i) : dot p w ≤ 0 :=
+  le_trans (sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h i) (hp.1.1 i)) (bound hp b)
+
+def Compatible (n : ℕ) (xs ε y : Fin m → ℝ) (z lo hi r mid : ℝ) :=
+  let F := table (stamp ∘ xs)
+  let G := sample (stamp z)
+  ∃ k, Design (rate n) k ∧ (∀ j, 0 ≤ ε j) ∧
+    mid = (hi+lo)/2 ∧ r = (hi-lo)/2 ∧
+    ∀ (g : Phase (Fin n) → EOS) (M : ℝ), (∀ i, (g i).cv = 1) → 0 ≤ M →
+    (∀ u, Trial g M k u → Record F ε y (history k u) →
+      lo ≤ G (history k u) ∧ G (history k u) ≤ hi) ∧
+    ∃ u v, Realized g M k u ∧ Realized g M k v ∧ read g u = read g v ∧
+      Record F ε y (history k u) ∧ Record F ε y (history k v) ∧
+      G (history k u) = hi ∧ G (history k v) = lo
+
+theorem compatible {xs ε y : Fin m → ℝ} {z lo hi r mid : ℝ}
+    (p q : Fin n → ℝ) (b c : Fin m → ℝ)
+    (hx : ∀ j, 0 < xs j ∧ xs j ≤ 1) (hz : 0 < z ∧ z ≤ 1) (he : ∀ j, 0 ≤ ε j)
+    (hp : Prob p) (hq : Prob q)
+    (hy : ∀ j, |y j - dot p (row n (xs j))| ≤ ε j ∧ |y j - dot q (row n (xs j))| ≤ ε j)
+    (hu : ∀ i, row n z i - hi ≤ slack (fun j => row n (xs j)) ε y b i)
+    (hl : ∀ i, lo - row n z i ≤ slack (fun j => row n (xs j)) ε y c i)
+    (hf : dot p (row n z) = hi ∧ dot q (row n z) = lo ∧
+      mid = (hi+lo)/2 ∧ r = (hi-lo)/2) : Compatible n xs ε y z lo hi r mid := by
+  let A := fun j => row n (xs j)
+  let F := table (stamp ∘ xs)
+  have hF (j) : Reads (rate n) (F j) (A j) := row_reads n (hx j)
+  have hG := row_reads n hz
+  obtain ⟨k,hk⟩ := design (rate n) (fun i => by unfold rate; positivity)
+  refine ⟨k,hk,he,hf.2.2.1,hf.2.2.2,fun g M hc hM => ⟨?_,?_⟩⟩
+  · intro u h hrec
+    obtain ⟨d,hd,hh⟩ := representation hk h
+    have h1 : history k u = chart (rate n) d :=
+      funext fun x => funext fun _ => hh x _ (le_max_right _ _)
+    change Record F ε y (history k u) at hrec
+    have h2 : Fit A ε y d := ⟨hd,fun j => by simpa only [h1,hF j d hd,see] using hrec j⟩
+    have e1 := average h2 hu
+    have e2 := average h2 hl
+    rw [h1,hG d hd]
+    simp only [dot,mul_sub,sum_sub_distrib,←sum_mul,hd.2,one_mul] at e1 e2 ⊢
+    exact ⟨by linarith,by linarith⟩
+  · obtain ⟨u,v,h₁,h₂,h₃,h₄,h₅⟩ := full_pair hk hc hM hp hq
+    refine ⟨u,v,h₁,h₂,h₃,?_,?_,?_,?_⟩
+    · intro j
+      change |y j - F j (history k u)| ≤ _
+      rw [h₄,hF j p hp]
+      exact (hy j).1
+    · intro j
+      change |y j - F j (history k v)| ≤ _
+      rw [h₅,hF j q hq]
+      exact (hy j).2
+    · rw [h₄,hG p hp,hf.1]
+    · rw [h₅,hG q hq,hf.2.1]
+
+def Incompatible (n : ℕ) (xs ε y : Fin m → ℝ) (gap : ℝ) :=
+  0 < gap ∧ (∀ j, 0 ≤ ε j) ∧
+    ∀ (k : Graph (Fin n)), Design (rate n) k →
+    ∀ (g : Phase (Fin n) → EOS) (M : ℝ) (u : Fluid (Phase (Fin n))), Trial g M k u →
+      ¬Record (table (stamp ∘ xs)) ε y (history k u)
+
+theorem incompatible {xs ε y : Fin m → ℝ} {gap : ℝ} (b : Fin m → ℝ)
+    (hx : ∀ j, 0 < xs j ∧ xs j ≤ 1) (he : ∀ j, 0 ≤ ε j)
+    (hg : 0 < gap) (hb : ∀ i, gap ≤ slack (fun j => row n (xs j)) ε y b i) :
+    Incompatible n xs ε y gap := by
+  refine ⟨hg,he,?_⟩
+  intro k hk g M u hu h
+  obtain ⟨p,hp,hh⟩ := representation hk hu
+  have h1 : history k u = chart (rate n) p :=
+    funext fun x => funext fun _ => hh x _ (le_max_right _ _)
+  have h2 : Fit (fun j => row n (xs j)) ε y p := by
+    refine ⟨hp,fun j => ?_⟩
+    have hj := h j
+    change |y j - sample (stamp (xs j)) (history k u)| ≤ ε j at hj
+    rw [h1,row_reads n (hx j) p hp] at hj
+    exact hj
+  have hm := average h2 (w:=fun _ => gap) hb
+  simp only [dot,←sum_mul,hp.2,one_mul] at hm
+  exact (not_le_of_gt hg) hm
