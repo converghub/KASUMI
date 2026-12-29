@@ -466,7 +466,7 @@ export class Stage {
       const eye = dir.map((v) => v * dist);
       const V = mat.look(eye, [0, 0, 0], [0, 1, 0]);
       V[12] += px * dist;
-      V[13] += py * dist;
+      V[13] += (py + (this.raise || 0)) * dist;
       const P = mat.perspective(FOV, w / h, Math.max(0.01, dist - 1.6), dist + 1.6);
       return { V, P, eye };
     };
@@ -477,6 +477,10 @@ export class Stage {
       const goal = this.goal,
         saved = this.cam;
       this.cam = { ...goal, px: 0, py: 0 };
+      // Part of the height that the controls leave free, and its middle.
+      const [top, low] = this.bare || this.slim ? [0, 0] : [66, this.mode === 'tank' ? 14 : 92],
+        free = top ? (0.97 * (h - top - low)) / h : 0.84;
+      this.raise = ((low - top) / h) * Math.tan(FOV / 2);
       const full = this.model();
       this.cam = saved;
       const d = [
@@ -494,7 +498,7 @@ export class Stage {
         let ok = true;
         for (let q = 0; q < 8; q++) {
           const c = mat.apply(T, [q & 1 ? hi[0] : lo[0], q & 2 ? hi[1] : lo[1], q & 4 ? hi[2] : lo[2]]);
-          if (c[3] <= 0 || Math.abs(c[0]) > 0.94 || Math.abs(c[1]) > 0.84) ok = false;
+          if (c[3] <= 0 || Math.abs(c[0]) > 0.94 || Math.abs(c[1]) > free) ok = false;
         }
         if (ok) b = m;
         else a = m;
@@ -567,8 +571,9 @@ export class Stage {
   get pads() {
     // Room for the axes and for the two rows of controls. The second of two
     // figures has only a title.
-    if (this.slim) return { l: 50, r: 22, t: 52, b: 30 };
-    return this.bare ? { l: 0, r: 0, t: 0, b: 0 } : { l: 50, r: 22, t: this.mode === 'custom' ? 76 : 58, b: 84 };
+    if (this.bare) return { l: 0, r: 0, t: 0, b: 0 };
+    // Room for the controls above, and the axis and colour scale below.
+    return this.slim ? { l: 66, r: 34, t: 64, b: 40 } : { l: 66, r: 34, t: this.mode === 'custom' ? 94 : 72, b: 116 };
   }
   // Move the flat view so the point under the cursor stays there.
   zoomBy(ratio, x = null, y = null) {
@@ -753,8 +758,8 @@ export class Stage {
     if (!flow || !flow.top || !this.layers.tracers) return;
     if (!this.tracers) {
       const area = this.mode === 'flat' ? this.coverage() : 0;
-      const count = Math.round((this.mode === 'space' ? 1500 : area ? clamp(area / 105, 260, 4200) : 1600) * this.look.density);
-      this.tracers = new Tracers(flow, count, this.mode === 'space' ? 22 : 18);
+      const count = Math.round((this.mode === 'space' ? 1500 : area ? clamp(area / 340, 140, 1700) : 1100) * this.look.density);
+      this.tracers = new Tracers(flow, count, this.mode === 'space' ? 22 : 27);
       this.fades = new Float32Array(count);
       this.warm(this.mode === 'relief' ? this.lifter() : null);
     }
@@ -1205,7 +1210,7 @@ export class Stage {
     if (layers.force) this.forceArrow((p) => this.toScreen(cam.view, p), size);
     for (const { text, at } of s.tags || []) {
       const q = this.toScreen(cam.view, at);
-      if (q) this.chip(text, q[0], q[1] - 18, 'center');
+      if (q) this.chip(text, q[0], q[1] - 21, 'center');
     }
     this.sizes(cam);
   }
@@ -1428,7 +1433,10 @@ export class Stage {
       c.stroke();
     }
     if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1]);
-    if (!this.bare) this.axes(s);
+    if (!this.bare) {
+      this.axes(s);
+      for (const [text, at, side] of this.notes || []) this.chip(text, ...s.to(...at), side);
+    }
     this.hooks.marks?.(c, s);
   }
   // An arrow whose direction is the computed force. Its length is fixed.
@@ -1469,34 +1477,35 @@ export class Stage {
     if (this.quiet) return; // small pictures carry no text
     const { c } = this;
     c.save();
-    c.font = '600 12px -apple-system, "Hiragino Sans", system-ui, sans-serif';
-    const w = c.measureText(text).width + 16;
+    c.font = '600 15px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    const w = c.measureText(text).width + 24;
     let l = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
     l = clamp(l, 6, this.width - w - 6);
-    const t = clamp(y - 12, 6, this.height - 30);
-    c.fillStyle = 'rgba(16,16,18,.78)';
+    const t = clamp(y - 15, 6, this.height - 36);
+    c.fillStyle = 'rgba(14,14,16,.84)';
     c.beginPath();
-    c.roundRect(l, t, w, 24, 12);
+    c.roundRect(l, t, w, 30, 15);
     c.fill();
     c.fillStyle = '#fff';
+    c.textAlign = 'left';
     c.textBaseline = 'middle';
-    c.fillText(text, l + 8, t + 12.5);
+    c.fillText(text, l + 12, t + 15.5);
     c.restore();
   }
   axes(s) {
     const { c, flat: f } = this;
     const unit = f.unit ?? 'm';
     c.save();
-    c.font = '11px ui-monospace, Menlo, monospace';
-    c.fillStyle = 'rgba(235,235,240,.52)';
-    c.strokeStyle = 'rgba(235,235,240,.3)';
+    c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.fillStyle = 'rgba(238,238,243,.82)';
+    c.strokeStyle = 'rgba(235,235,240,.4)';
     c.lineWidth = 1;
     const pad = this.pads;
     const run = (axis) => {
       const lo = f.lo[axis],
         hi = f.hi[axis],
         px = (hi - lo) * s.k;
-      const step = nice((hi - lo) / Math.max(1.2, px / (axis ? 46 : 92)));
+      const step = nice((hi - lo) / Math.max(1.2, px / (axis ? 54 : 112)));
       const digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
       c.beginPath();
       for (let k = Math.ceil(lo / step - 1e-6); k * step <= hi + step * 1e-6; k++) {
@@ -1528,11 +1537,11 @@ export class Stage {
     if (this.bare) return;
     const { c } = this,
       [lo, hi] = this.bounds();
-    const x = this.width - 46,
-      y = this.height - 92;
+    const x = this.width - 54,
+      y = this.height - 122;
     const o = mat.apply(cam.view, lo.map((v, i) => (v + hi[i]) / 2));
     c.save();
-    c.font = '600 11px -apple-system, system-ui, sans-serif';
+    c.font = '600 14px -apple-system, system-ui, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.lineWidth = 2;
@@ -1545,7 +1554,7 @@ export class Stage {
       const q = mat.apply(cam.view, p);
       const dx = ((q[0] - o[0]) * this.width) / 2,
         dy = (-(q[1] - o[1]) * this.height) / 2;
-      const k = 24 / Math.max(1e-6, Math.max(...names.map((_, j) => {
+      const k = 27 / Math.max(1e-6, Math.max(...names.map((_, j) => {
         const r = mat.apply(cam.view, lo.map((v, m) => (v + hi[m]) / 2 + (m === j ? size : 0)));
         return Math.hypot(((r[0] - o[0]) * this.width) / 2, ((r[1] - o[1]) * this.height) / 2);
       })));
@@ -1554,8 +1563,8 @@ export class Stage {
       c.moveTo(x, y);
       c.lineTo(x + dx * k, y + dy * k);
       c.stroke();
-      c.fillStyle = 'rgba(235,235,240,.85)';
-      c.fillText(name, x + dx * k * 1.42, y + dy * k * 1.42);
+      c.fillStyle = 'rgba(240,240,245,.95)';
+      c.fillText(name, x + dx * k * 1.44, y + dy * k * 1.44);
     });
     c.restore();
     this.hooks.marks?.(c, null);

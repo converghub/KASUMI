@@ -1,5 +1,5 @@
 // Line charts on a canvas, drawn with the colours of the current theme.
-import { ctx2d, fmt, clamp } from './util.js';
+import { ctx2d, fmt, powers, clamp } from './util.js';
 import { nice } from './stage.js';
 
 const token = (k) => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
@@ -71,17 +71,18 @@ export function chart(canvas, item, { cursor = null, time = null } = {}) {
     mute = token('--mute'),
     grid = token('--line'),
     ink = token('--series');
-  c.font = '11px ui-monospace, Menlo, monospace';
+  const sans = '-apple-system, "Hiragino Sans", system-ui, sans-serif';
+  c.font = '14px ' + sans;
   const ys = log
     ? Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i).filter(
         (_, i, a) => i % Math.max(1, Math.ceil(a.length / 6)) === 0,
       )
     : ticks(lo, hi, 4.5);
-  const label = (v) => (log ? '1e' + v : fmt(Number(v.toPrecision(6)), 5));
-  const left = Math.max(44, ...ys.map((v) => c.measureText(label(v)).width + 14)),
-    right = w - 16,
-    top = 30,
-    bottom = h - 38;
+  const label = (v) => (log ? powers('1e' + v).replace('1×', '') : fmt(Number(v.toPrecision(6)), 5));
+  const left = Math.max(56, ...ys.map((v) => c.measureText(label(v)).width + 18)),
+    right = w - 20,
+    top = 46,
+    bottom = h - 56;
   const X = (x) => left + ((x - min) / (max - min)) * (right - left),
     Y = (y) => bottom - ((y - lo) / (hi - lo)) * (bottom - top);
   c.lineWidth = 1;
@@ -94,21 +95,21 @@ export function chart(canvas, item, { cursor = null, time = null } = {}) {
     c.stroke();
     c.fillStyle = mute;
     c.textAlign = 'right';
-    c.fillText(label(v), left - 8, Y(v));
+    c.fillText(label(v), left - 11, Y(v));
   }
   c.textAlign = 'center';
-  for (const v of ticks(min, max, clamp((right - left) / 90, 2, 9)))
-    c.fillText(fmt(Number(v.toPrecision(6)), 5), X(v), bottom + 14);
-  c.font = '11px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+  for (const v of ticks(min, max, clamp((right - left) / 116, 2, 9)))
+    c.fillText(fmt(Number(v.toPrecision(6)), 5), X(v), bottom + 17);
+  c.fillStyle = token('--soft');
   c.textAlign = 'left';
-  c.fillText(item.y + (log ? '（対数目盛）' : ''), 2, 11);
+  c.fillText(item.y + (log ? '（対数目盛）' : ''), 2, 12);
   c.textAlign = 'right';
-  c.fillText(item.x, right, h - 7);
+  c.fillText(item.x, right, h - 11);
 
   c.beginPath();
   data.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))));
   c.strokeStyle = ink;
-  c.lineWidth = 2;
+  c.lineWidth = 2.5;
   c.lineJoin = 'round';
   c.stroke();
   const base = clamp(Y(log ? lo : 0), top, bottom);
@@ -121,7 +122,7 @@ export function chart(canvas, item, { cursor = null, time = null } = {}) {
   if (data.length < 24)
     for (const [x, y] of data) {
       c.beginPath();
-      c.arc(X(x), Y(y), 3, 0, 7);
+      c.arc(X(x), Y(y), 4, 0, 7);
       c.fillStyle = ink;
       c.fill();
     }
@@ -141,17 +142,17 @@ export function chart(canvas, item, { cursor = null, time = null } = {}) {
   c.lineTo(px, bottom);
   c.stroke();
   c.beginPath();
-  c.arc(px, py, 5, 0, 7);
+  c.arc(px, py, 7, 0, 7);
   c.fillStyle = token('--card');
   c.fill();
   c.beginPath();
-  c.arc(px, py, 3.6, 0, 7);
+  c.arc(px, py, 5, 0, 7);
   c.fillStyle = text;
   c.fill();
   const note = fmt(x, 5) + '   ' + fmt(y, 6);
-  c.font = '600 12px ui-monospace, Menlo, monospace';
+  c.font = '600 16px ' + sans;
   const half = c.measureText(note).width / 2;
   c.textAlign = 'center';
   c.fillStyle = text;
-  c.fillText(note, clamp(px, left + half, right - half), top - 15);
+  c.fillText(note, clamp(px, left + half, right - half), top - 18);
 }

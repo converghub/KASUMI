@@ -13,13 +13,16 @@ export function h(tag, ...children) {
 export function option(list, name, value) {
   list.add(new Option(name, String(value)));
 }
+// 5.07e-10 as people write it: 5.07×10⁻¹⁰. A bare power drops the 1×.
+export const powers = (text) =>
+  text.replace(/(\d)e(-?)(\d+)/g, (_, d, sign, n) => d + '×10' + (sign && '⁻') + [...n].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export function fmt(x, prec = 6) {
   if (!Number.isFinite(x)) return '—';
   if (x === 0) return '0';
   if (Number.isInteger(x) && Math.abs(x) >= 1e3 && Math.abs(x) < 1e9) return x.toLocaleString('ja-JP');
   return Math.abs(x) < 1e-3 || Math.abs(x) >= 1e6
-    ? Number(x.toPrecision(prec)).toExponential().replace('e+', 'e')
+    ? powers(Number(x.toPrecision(prec)).toExponential().replace('e+', 'e'))
     : Number(x.toPrecision(prec))
         .toString()
         .replace(/^-?\d{4,}/, (n) => n.replace(/\B(?=(\d{3})+$)/g, ','));
@@ -96,6 +99,9 @@ export function icon(name) {
     impact: 'M1 12 H8 M5 9 L8 12 L5 15 M10 3 L14 21 M16 4 V20 H22 V4 Z M16 11 L22 5 M16 17 L22 11',
     shock: 'M2 20 L20 13 V20 Z M2 20 L15 3 M2 9 H8 M5 6 L8 9 L5 12',
     water: 'M1 11 Q4 7 8 11 T15 11 T23 11 M1 17 Q4 13 8 17 T15 17 T23 17 M3 4 H17',
+    thermo: 'M4 4 V20 H20 M8 8 H13 M8 15 H13 M10.5 8 V15 M15.5 5 H20.5 M15.5 11 H20.5 M18 5 V11',
+    home: 'M4 11 L12 4 L20 11 V20 H14.5 V14.5 H9.5 V20 H4 Z',
+    sliders: 'M4 7 H13 M19 7 H20 M16 4.5 A2.5 2.5 0 1 0 16 9.5 A2.5 2.5 0 1 0 16 4.5 M4 17 H5 M11 17 H20 M8 14.5 A2.5 2.5 0 1 0 8 19.5 A2.5 2.5 0 1 0 8 14.5',
     time: 'M3 12 A9 9 0 1 0 6 5 L3 8 M3 2 V8 H9 M12 7 V12 L16 14',
     save: 'M12 2 V15 M7 10 L12 15 L17 10 M4 14 V20 H20 V14',
     reset: 'M3 10 Q6 4 12 4 A8 8 0 1 1 5 16 M3 4 V10 H9',
@@ -183,9 +189,9 @@ export const modelNames = {
   aero: '流体力',
   pipe: '配管',
   thermal: '伝熱',
-  water: '自由水面',
+  water: '水の波',
   shock: '衝撃波',
-  impact: '気液固',
+  impact: '気体から固体',
   arc: '曲面の衝撃',
 };
 export const modelDim = (key, p) =>

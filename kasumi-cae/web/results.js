@@ -1,23 +1,23 @@
-import { $, el, h, setText, show, units, fmt, boundText, option, request, icon } from './util.js';
-import { term, tabThumb, slide, pretty } from './ui.js';
+import { $, el, h, setText, show, units, fmt, powers, boundText, request, icon, clamp } from './util.js';
+import { term, tabThumb, slide } from './ui.js';
 import { visible, labelFor, choice } from './input.js';
 import { balanceView, inferenceView, errorView, sensorView } from './impact.js';
-import { si, headline, termOf, shortNames, advice, celsius } from './guide.js';
+import { si, headline, termOf, shortName, advice, celsius, checkGroups, checkName, graphName, axisName, firstGraph } from './guide.js';
 import { chart } from './charts.js';
 import { arcView, arcBounds } from './arc.js';
 
 const names = {
   arc: ['total_center', 'total_radius', 'work_center', 'entropy'],
   impact: ['total', 'shock', 'error', 'analytic_cap'],
-  aero: ['cd', 'cl', 'tap', 'fx', 'fy', 'fz', 'cells'],
+  aero: ['fx', 'tap', 'cd', 'cl', 'fy', 'fz', 'cells'],
   pipe: ['dp', 'flow', 'pump', 'dp_gap', 'darcy'],
-  thermal: ['heat', 'tout', 'max_P2', 'qvisc', 'dp', 'flow', 'cells'],
+  thermal: ['heat', 'tout', 'max_P2', 'dp', 'qvisc', 'flow', 'cells'],
   shock: ['heat', 'beta', 'p2', 'T2', 'shock_speed', 'p_peak', 'front', 'interaction', 'load', 'steps'],
   water: ['wall_peak', 'peak_time', 'level_peak', 'probe_peak', 'wall', 'steps'],
 };
 function reading(value, label, prec) {
-  if (label.includes('上限')) return boundText(value, true, prec);
-  if (label.includes('下限')) return boundText(value, false, prec);
+  if (label.includes('上限')) return powers(boundText(value, true, prec));
+  if (label.includes('下限')) return powers(boundText(value, false, prec));
   if (
     [
       '識別区間の中点',
@@ -30,20 +30,19 @@ function reading(value, label, prec) {
     return String(value);
   return fmt(value, prec);
 }
-// The boxes under the figure use prefixes (152.09 µN) in place of powers of
-// ten. The table of quantities keeps the plain SI numbers.
+// The boxes under the figure show four digits and use prefixes in place of
+// powers of ten (11.16 mN). The exact value is in the hint and in every file.
 const prefixed = /^(N|W|J|Pa|m|s)(\/m²?)?$/;
 function friendly(value, label, unit) {
-  // The full digits of a centre are in the table; the box has room for six.
-  const text = label.includes('識別区間の中点') ? fmt(value, 6) : reading(value, label, 5),
+  const text = label.includes('識別区間の中点') ? fmt(value, 4) : reading(value, label, 4),
     size = Math.abs(value);
   if (/[上下]限|補正|推定|分離/.test(label) || !size || !Number.isFinite(value)) return [text, unit];
   if (unit === 'm³/s' && size < 0.1) return friendly(value * 1000, label, 'L/s');
   if (unit === '%' && size < 1e-9) return ['≈0', unit];
-  if (prefixed.test(unit) && (size < 1e-3 || size >= 1e4)) {
-    const s = si(value, unit, 5),
+  if (prefixed.test(unit) && (size < 0.1 || size >= 1e4)) {
+    const s = si(value, unit, 4),
       i = s.lastIndexOf(' ');
-    if (!s.includes('e')) return [s.slice(0, i), s.slice(i + 1)];
+    if (!s.includes('×')) return [s.slice(0, i), s.slice(i + 1)];
   }
   return [text, unit];
 }
@@ -65,34 +64,68 @@ function table(headers, rows) {
   wrap.className = 'tableWrap';
   return wrap;
 }
-function measures(metrics) {
-  return table(
-    [['項目'], ['値', true]],
-    metrics.map((row) => h('tr', el('td', row[1], 'metricName'), numeric(row[3], row[2], 10, row[1]))),
-  );
+// Every saved quantity as one line. Hovering shows all digits.
+function measures(metrics, model) {
+  const list = el('div', null, 'values');
+  for (const [id, name, unit, value] of metrics) {
+    // The plain name first where there is one, then the name in the files.
+    const plain = model && shortName(model, id, name).split('|')[0],
+      label = el('span', plain || name);
+    if (plain && plain !== name) label.append(el('small', name));
+    const line = h('div', label, el('b', reading(value, name, 6) + units(unit)));
+    line.title = value + units(unit);
+    list.append(line);
+  }
+  return list;
 }
 
-function checks(data, model) {
-  const rows = data.checks.map(([label, value, op, limit, unit]) => {
-    const pass = op === '<=' ? value <= limit : value >= limit;
-    const tr = h(
-      'tr',
-      el('td', label),
-      numeric(value, unit, 8, label),
-      el('td', (op === '<=' ? '≤ ' : '≥ ') + fmt(limit) + units(unit), 'numeric'),
-      h('td', tag(pass ? '達成' : '未達', pass ? 'ok' : 'warn')),
+// One check: a mark, plain words, how much of the allowance is used, and the
+// limit. A yes-or-no check has no number worth reading.
+function check([label, value, op, limit, unit]) {
+  const [group, name] = checkName(label);
+  const pass = op === '<=' ? value <= limit : value >= limit;
+  const plain = op === '>=' && limit === 1 && (value === 0 || value === 1);
+  const line = h('div', icon(pass ? 'check' : 'info'), el('span', name));
+  line.className = 'check' + (pass ? '' : ' miss');
+  const digits = pass ? 2 : 3;
+  if (plain) line.append(el('b', pass ? '確認できた' : '確認できない'));
+  else {
+    line.append(
+      el('b', (value === 0 ? '0' : fmt(value, digits)) + units(unit)),
+      el('small', fmt(limit) + units(unit) + (op === '<=' ? ' 以下' : ' 以上')),
     );
-    if (!pass) tr.className = 'miss';
-    return tr;
-  });
-  const q = data.quality;
-  const intro = q.passed
-    ? 'この例に設定した全検査を通過しました。'
-    : '未達の検査があります。' + advice(model, q.missed);
-  $('panel').append(
-    el('p', intro + ' 設計への適用可否は、実験・格子依存性も含めて判断してください。'),
-    table([['検査項目'], ['計算値', true], ['基準', true], ['判定']], rows),
+    if (group === 'truth' && op === '<=') {
+      const used = el('i');
+      used.style.setProperty('--used', clamp((100 * value) / limit, 0, 100) + '%');
+      line.append(used);
+    }
+  }
+  line.dataset.tip = label + '　' + String(value) + units(unit);
+  return [group, line];
+}
+function checks(data, model) {
+  const q = data.quality,
+    out = $('panel');
+  const groups = Object.fromEntries(Object.entries(checkGroups).map(([k, [title, sub]]) => {
+    const box = h('section', h('h3', title, el('small', sub)));
+    return [k, box];
+  }));
+  for (const row of data.checks) {
+    const [group, line] = check(row);
+    groups[group].append(line);
+  }
+  out.append(
+    el(
+      'p',
+      q.passed
+        ? q.count + ' 件すべてが基準に収まりました。計算の手続きが正しいことを示すもので、設計に使うときは実験や細かさの違いも確かめてください。'
+        : q.missed.length + ' 件が基準に届いていません。' + advice(model, q.missed),
+      'lead',
+    ),
   );
+  const box = el('div', null, 'checks');
+  box.append(...Object.values(groups).filter((g) => g.children.length > 1));
+  out.append(box);
 }
 
 function bounds(data, model) {
@@ -105,7 +138,7 @@ function bounds(data, model) {
     out.append(
       el(
         'p',
-        '保存した時間刻みの圧力補正、壁面荷重と計測点の圧力についての検査です。未観測の時刻の最大値や連続解の不確かさは含みません。',
+        '保存した時刻での、壁を押す力と計測点の圧力について、計算の残りがどれだけあり得るかを示します。保存していない時刻の最大値や、計算の目の粗さによる誤差は含みません。',
         'scope',
       ),
       measures(
@@ -118,7 +151,7 @@ function bounds(data, model) {
     out.append(
       el(
         'p',
-        'この計算での過剰内部エネルギーと、混合・補正操作に帰属する量を分けています。連続解の熱や衝撃波位置の総誤差には上限を付けていません。',
+        '余分に熱くなった量を、衝撃波によるものと、計算の手続きによるものに分けています。衝撃波の位置など、全体の誤差に上限を付けるものではありません。',
         'scope',
       ),
       measures(
@@ -131,7 +164,7 @@ function bounds(data, model) {
     out.append(
       el(
         'p',
-        '参照解を使わず、保存した場に対する圧力補正を検査します。格子・物性・非線形反復を含む総誤差は対象外です。',
+        'ここで上限を保証しているのは、圧力を合わせる計算の残りだけです。計算の目の粗さや、物の性質の違いによる誤差は含みません。',
         'scope',
       ),
       measures(
@@ -165,7 +198,7 @@ function bounds(data, model) {
           const s = lo > 0 ? '正' : hi < 0 ? '負' : lo === 0 && hi === 0 ? '零' : '未定';
           const interval = el(
             'td',
-            boundText(lo, false, 6) + ' 〜 ' + boundText(hi, true, 6),
+            powers(boundText(lo, false, 6) + ' 〜 ' + boundText(hi, true, 6)),
             'numeric',
           );
           interval.title = String(lo) + ' 〜 ' + String(hi);
@@ -307,15 +340,14 @@ export class Results {
       if (!m || seen.has(id)) continue;
       const [, name, unit, value] = m,
         note = termOf(model, id);
-      const label = h('span', el('span', (model !== 'impact' && shortNames[id]) || name));
+      const [plain, aside] = shortName(model, id, name).split('|');
+      const label = h('span', el('span', plain));
+      if (aside) label.append(el('small', aside));
       if (note) label.append(term(note));
-      const also = unit === 'K' ? ' ・ ' + fmt(celsius(value), 4) + ' ℃' : '';
-      const [number, as] = friendly(value, name, unit);
-      const box = h(
-        'div',
-        label,
-        h('strong', number, el('small', (as === '1' ? '' : as) + also)),
-      );
+      const warm = unit === 'K';
+      const [number, as] = warm ? [fmt(celsius(value), 4), '℃'] : friendly(value, name, unit);
+      const tail = as === '1' || as === '°' ? '' : (as === 's' ? '秒' : as) + (warm ? '（' + fmt(value, 4) + ' K）' : '');
+      const box = h('div', label, h('strong', number + (as === '°' ? as : ''), el('small', tail)));
       box.className = 'measure';
       box.title = name + '　' + value + units(unit);
       $('summary').append(box);
@@ -324,7 +356,7 @@ export class Results {
     }
     const q = data.quality;
     this.verdict(q, model);
-    setText('badge', q.passed ? q.count + ' 件達成' : q.missed.length + ' 件未達');
+    setText('badge', q.passed ? q.count + ' 件に合格' : q.missed.length + ' 件が未達');
     $('badge').className = q.passed ? 'ok' : 'warn';
     setText('method', data.method);
     setText('verified', '');
@@ -337,7 +369,9 @@ export class Results {
       data.arc && data.quality.passed
         ? 'arc'
         : !data.impact
-          ? 'checks'
+          ? data.quality.passed && data.curves.length
+            ? 'graphs'
+            : 'checks'
           : data.quality.passed
             ? 'impact'
             : data.impact.recovery.feasibility !== 'confirmed'
@@ -354,10 +388,10 @@ export class Results {
     const box = h(
       'button',
       icon(q.passed ? 'check' : 'info'),
-      el('span', q.passed ? '検査 ' + q.count + ' 件をすべて達成' : '検査 ' + q.missed.length + ' 件が未達'),
+      el('span', q.passed ? '検査 ' + q.count + ' 件すべてに合格' : '検査 ' + q.missed.length + ' 件が未達'),
     );
     box.className = 'verdict ' + (q.passed ? 'ok' : 'warn');
-    box.dataset.tip = q.passed ? '検査の内訳を見る' : advice(model, q.missed);
+    box.dataset.tip = q.passed ? '何を確かめたかを見ます' : advice(model, q.missed);
     box.onclick = () => {
       this.select('checks');
       $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -374,7 +408,8 @@ export class Results {
   }
   chart(cursor = null) {
     if (!this.canvas?.isConnected) return;
-    const item = this.data.curves[this.pick.value];
+    const curve = this.data.curves[this.graph],
+      item = { ...curve, x: axisName(curve.x), y: axisName(curve.y) };
     chart(this.canvas, item, { cursor, time: /時刻|時間/.test(item.x) ? this.time : null });
   }
   select(key) {
@@ -392,7 +427,7 @@ export class Results {
     if (key === 'impact') balanceView(out, data);
     if (key === 'sensors') sensorView(out, data.impact);
     if (key === 'inference') inferenceView(out, data.impact, this.row.case.parameters);
-    if (key === 'metrics') out.append(measures(data.metrics));
+    if (key === 'metrics') out.append(measures(data.metrics, model));
     if (key === 'checks') checks(data, model);
     if (key === 'bound') bounds(data, model);
     if (key === 'scope') {
@@ -402,9 +437,9 @@ export class Results {
         el(
           'p',
           (data.arc || data.impact
-            ? '色とカーソル値は表示用に倍精度で標本化しています。'
-            : '色とカーソル値は表示用の単精度データです。') +
-            '各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',
+            ? '図の色と、指した所の値は、表示用に倍精度で標本化しています。'
+            : '図の色と、指した所の値は、表示用の単精度データです。') +
+            '色の範囲は断面や時刻ごとに変わります。元の場と条件は「結果一式」に入っています。',
         ),
       );
     }
@@ -437,15 +472,27 @@ export class Results {
         out.append(el('p', 'この解析にはグラフがありません。'));
         return;
       }
-      const pick = (this.pick = el('select'));
-      pick.setAttribute('aria-label', 'グラフを選択');
-      data.curves.forEach((r, i) => option(pick, r.title, i));
+      this.graph = firstGraph(data.curves);
+      const picks = el('div', null, 'picks');
+      picks.setAttribute('role', 'group');
+      picks.setAttribute('aria-label', 'グラフを選ぶ');
+      data.curves.forEach((r, i) => {
+        const b = el('button', graphName(r.title));
+        b.type = 'button';
+        b.dataset.tip = r.title;
+        b.setAttribute('aria-pressed', String(i === this.graph));
+        b.onclick = () => {
+          this.graph = i;
+          for (const o of picks.children) o.setAttribute('aria-pressed', String(o === b));
+          this.chart();
+        };
+        picks.append(b);
+      });
       const canvas = (this.canvas = el('canvas'));
       canvas.id = 'curve';
-      out.append(pick, canvas);
-      pretty(pick);
+      if (data.curves.length > 1) out.append(picks);
+      out.append(canvas);
       this.resize.observe(canvas);
-      pick.onchange = () => this.chart();
       canvas.onpointermove = (e) => this.chart(e.offsetX);
       canvas.onpointerleave = () => this.chart();
       this.chart();

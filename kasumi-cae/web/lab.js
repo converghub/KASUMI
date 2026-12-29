@@ -4,7 +4,7 @@ import {
   h,
   setText,
   setPressed,
-  pressed,
+  option,
   show,
   request,
   modelNames,
@@ -17,8 +17,8 @@ import {
   loadSettings,
   keep,
 } from './util.js';
-import { segmented, pretty, menu, togglePopover, toast, hints, commander, dismissable } from './ui.js';
-import { cards, kindTexts } from './guide.js';
+import { tabThumb, slide, pretty, menu, togglePopover, toast, hints, commander, dismissable } from './ui.js';
+import { topics, cards, kindTexts, titleOf, shortName, shown as inUnits, plainStep } from './guide.js';
 import { Inspector, presetValues } from './input.js';
 import { Viewer, download } from './view.js';
 import { Results } from './results.js';
@@ -35,7 +35,11 @@ let specs,
   poll,
   watched = new Set(),
   shown = {};
+// The example on the stage of the first screen, and the last one of each topic.
+let topic = 'aero';
+const chosen = {};
 const compact = matchMedia('(max-width: 1040px)');
+const roomy = matchMedia('(min-width: 1560px)');
 const stamp = (r) =>
   new Date(r.case.created).toLocaleString('ja-JP', {
     month: '2-digit',
@@ -45,8 +49,8 @@ const stamp = (r) =>
   });
 const state = (r) =>
   ({
-    done: r.quality?.passed ? '基準達成' : r.quality?.missed.length + ' 件未達',
-    error: '計算エラー',
+    done: r.quality?.passed ? '検査に合格' : '検査 ' + r.quality?.missed.length + ' 件が未達',
+    error: '計算できませんでした',
     running: Math.floor(r.fraction * 100) + '% 計算中',
     queued: '待機中',
     cancelled: '中止',
@@ -68,12 +72,9 @@ function view(name, push = true) {
   if (name === 'home') {
     current = finished = null;
     viewer.clear();
-    document.querySelectorAll('#models button').forEach((b) => {
-      b.classList.remove('on');
-      b.setAttribute('aria-pressed', 'false');
-    });
     document.title = 'KASUMI CAE';
     if (push) remember({ view: 'home' });
+    stage();
   }
   $('goHome').classList.toggle('on', name === 'home');
   recent();
@@ -85,67 +86,178 @@ function remember(to) {
 addEventListener('popstate', (e) => {
   const to = e.state || { view: 'home' };
   if (to.run && find(to.run)) focusRun(to.run, true, false);
-  else if (to.kind) openKind(to.kind, false);
+  else if (to.kind) plan(to.kind, to.index, false);
   else view('home', false);
 });
 function openSetup(on) {
   document.body.classList.toggle('noSetup', !on);
   setPressed('toggleSetup', on);
+  $('toggleSetup').lastElementChild.textContent = on ? '条件を閉じる' : '条件を変える';
 }
-// The examples of one kind, with its conditions ready on the right.
-function openKind(kind, push = true) {
+// The figure keeps the whole width unless the window is wide, or the person
+// left the conditions open the last time.
+const asLeft = () => !compact.matches && (settings.panel ? settings.panel === 'open' : roomy.matches);
+function pressSetup(on) {
+  openSetup(on);
+  if (!compact.matches) keep('panel', on ? 'open' : 'closed');
+}
+// An example with its conditions open and nothing computed yet.
+function plan(kind, index, push = true) {
   current = finished = null;
   viewer.clear();
   view('work');
-  inspector.select(kind);
+  inspector.select(kind, index);
   for (const id of ['readings', 'opening', 'progressArea', 'series', 'edited', 'reuse', 'share']) show(id, false);
-  setText('title', specs[kind].title);
-  setText('stamp', '');
-  setText('blankTitle', '例から始める');
-  setText('blankText', 'カードを押すと、その条件で計算します。右の欄で条件を決めてから計算することもできます。');
-  $('blankCards').replaceChildren(...cards[kind].map((c) => card(kind, c)));
+  const [, title, text, , file] = cards[kind].find((c) => c[0] === index);
+  setText('title', topics[kind][0]);
+  setText('blankTitle', file ? '形のファイルを選んでください' : title);
+  setText(
+    'blankText',
+    file
+      ? text + '右の欄でファイルを選んで「この条件で計算」を押すと、ここに結果が出ます。'
+      : '右の欄で条件を決めて「この条件で計算」を押すと、ここに結果が出ます。',
+  );
+  $('blankPicture').src = picture(kind, index);
   show('blank');
-  openSetup(!compact.matches);
+  openSetup(true);
   $('result').scrollTop = 0;
   document.title = modelNames[kind] + ' · KASUMI CAE';
-  if (push) remember({ kind });
+  if (push) remember({ kind, index });
 }
 
-// ---- example cards --------------------------------------------------------
+// ---- first screen ----------------------------------------------------------
+const picture = (kind, index) => 'pic-' + kind + '-' + index + '.jpg';
 const matches = (r, model, p) =>
   r.case.model === model &&
   !r.case.geometry &&
   !r.case.study &&
   Object.keys(p).every((k) => r.case.parameters[k] === p[k]);
 const saved = (model, p) => rows.find((r) => r.state === 'done' && matches(r, model, p));
-function card(kind, [index, title, text, file], withKind = false) {
-  const picture = el('img');
-  Object.assign(picture, { src: 'pic-' + kind + '-' + index + '.jpg', alt: '', loading: 'lazy', draggable: false });
-  picture.onerror = () => picture.replaceWith(icon(kind));
-  const face = h('span', picture);
-  face.className = 'face';
-  const words = h('span', el('b', title), el('small', text));
-  words.className = 'words';
-  const b = h('button', face, words);
-  b.className = 'card';
-  b.type = 'button';
-  b.dataset.card = kind + '-' + index;
-  if (withKind) face.append(el('i', modelNames[kind]));
-  b.onclick = () => begin(kind, index, file);
-  return b;
-}
-async function begin(kind, index, file) {
-  const twin = !file && saved(kind, presetValues(specs[kind], index));
-  if (twin) return focusRun(twin.id, true);
-  openKind(kind);
-  inspector.select(kind, index);
-  if (file) {
-    openSetup(true);
-    toast('右の欄で形のファイルを選んでください。');
-    return;
+const twin = (kind, [index, , , , file]) =>
+  specs[kind] && !file ? saved(kind, presetValues(specs[kind], index)) : null;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const arrive = (node, delay = 0) =>
+  still.matches ||
+  node.animate(
+    [{ opacity: 0, filter: 'blur(7px)', transform: 'translateY(7px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+    { duration: 420, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
+  );
+function home() {
+  for (const [kind, [question, inside]] of Object.entries(topics)) {
+    const words = h('span', el('b', question), el('small', inside));
+    words.className = 'words';
+    const b = h('button', icon(kind), words);
+    b.type = 'button';
+    b.className = 'topic';
+    b.dataset.type = kind;
+    b.onclick = () => pickTopic(kind);
+    $('models').append(b);
   }
+  tabThumb($('models'));
+  tabThumb($('cards'));
+  $('poster').onclick = $('begin').onclick = () => begin(topic, chosen[topic]);
+  $('plan').onclick = () => plan(topic, chosen[topic]);
+  // Up and down change the topic, left and right the example, Return starts.
+  document.addEventListener('keydown', (e) => {
+    if (document.body.dataset.view !== 'home' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.querySelector('dialog[open], .pop') || e.target.matches('input, select, textarea')) return;
+    const kinds = Object.keys(topics),
+      list = cards[topic].map((c) => c[0]);
+    const step = (all, at, by) => all[(all.indexOf(at) + by + all.length) % all.length];
+    const by = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!by) {
+      if (e.key === 'Enter' && e.target === document.body) $('begin').click();
+      return;
+    }
+    e.preventDefault();
+    const held = $('models').contains(e.target) || $('cards').contains(e.target);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') pickTopic(step(kinds, topic, by));
+    else pickSample(step(list, chosen[topic], by));
+    if (held) document.querySelector((e.key.endsWith('t') ? '#cards' : '#models') + ' .on')?.focus();
+  });
+  pickTopic(topic);
+}
+function pickTopic(kind) {
+  topic = kind;
+  chosen[kind] ??= cards[kind][0][0];
+  for (const b of $('models').querySelectorAll('button')) mark(b, b.dataset.type === kind);
+  slide($('models'));
+  const thumb = $('cards').querySelector('.thumb');
+  $('cards').replaceChildren(
+    thumb,
+    ...cards[kind].map((c, i) => {
+      const img = el('img');
+      Object.assign(img, { src: picture(kind, c[0]), alt: '', draggable: false });
+      const b = h('button', img, el('span', c[1]));
+      b.type = 'button';
+      b.className = 'card';
+      b.dataset.card = kind + '-' + c[0];
+      // A second press on the chosen example starts it.
+      b.onclick = () => (chosen[topic] === c[0] ? $('begin').click() : pickSample(c[0]));
+      arrive(b, 26 * i);
+      return b;
+    }),
+  );
+  pickSample(chosen[kind]);
+}
+const mark = (b, on) => {
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', String(on));
+  b.tabIndex = on ? 0 : -1;
+};
+function pickSample(index) {
+  chosen[topic] = index;
+  for (const b of $('cards').querySelectorAll('button')) mark(b, b.dataset.card === topic + '-' + index);
+  slide($('cards'));
+  stage(true);
+}
+// The large picture with its words. Called again when results come in.
+function stage(fresh = false) {
+  const card = cards[topic].find((c) => c[0] === chosen[topic]);
+  if (!card || !specs) return;
+  const [index, title, text, hue, file] = card;
+  const go = file ? 'ファイルを選ぶ' : topic === 'thermo' ? '範囲を見る' : twin(topic, card) ? '結果を見る' : '計算して見る';
+  $('begin').lastElementChild.textContent = go;
+  show('plan', topic !== 'thermo' && !file);
+  if (!fresh) return;
+  setText('sampleTitle', title);
+  setText('sampleText', text);
+  arrive($('sampleTitle'));
+  arrive($('sampleText'), 40);
+  const box = $('poster'),
+    img = el('img');
+  Object.assign(img, { src: picture(topic, index), alt: '', draggable: false });
+  const note = el('span', hue, 'hue'),
+    round = h('span', icon('play'));
+  round.className = 'start';
+  const face = h('span', img, note, round);
+  face.className = 'face';
+  face.dataset.of = topic + '-' + index;
+  // Swap the pictures only after the new one can be drawn.
+  img.decode().catch(() => {}).then(() => {
+    if (face.dataset.of !== topic + '-' + chosen[topic]) return;
+    const old = [...box.children];
+    box.append(face);
+    if (still.matches || !old.length) return old.forEach((n) => n.remove());
+    const ease = { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+    face.animate([{ opacity: 0, filter: 'blur(18px)', scale: 1.05 }, { opacity: 1, filter: 'blur(0)', scale: 1 }], ease);
+    for (const n of old) {
+      n.animate([{ opacity: 1 }, { opacity: 0 }], { ...ease, fill: 'forwards' }).onfinish = () => n.remove();
+      setTimeout(() => n.remove(), 700);
+    }
+  });
+}
+async function begin(kind, index) {
+  if (kind === 'thermo') return openThermo(index);
+  const card = cards[kind].find((c) => c[0] === index),
+    done = twin(kind, card);
+  if (done) return focusRun(done.id, true);
+  plan(kind, index, Boolean(card[4]));
+  if (card[4]) return;
   // Answer the click at once; the server confirms the job a moment later.
   show('blank', false);
+  openSetup(asLeft());
+  backdrop(picture(kind, index));
   progress('準備中', '計算を始めています', 0);
   show('stop', false);
   if (!(await submit()) && !current) {
@@ -153,11 +265,19 @@ async function begin(kind, index, file) {
     show('blank');
   }
 }
-function progress(words, step, fraction) {
+// The picture behind the progress ring: the example, or the last result.
+function backdrop(src) {
+  const img = $('progressPicture');
+  img.hidden = !src;
+  if (src && img.getAttribute('src') !== src) img.src = src;
+}
+function progress(words, step, fraction, going = true) {
+  const [doing, far] = going ? plainStep(step) : [step];
   setText('waiting', words);
-  setText('stage', step);
+  setText('stage', doing);
+  $('stage').title = step;
   setText('percent', Math.floor(fraction * 100) + '%');
-  setText('hint', '計算中も条件を編集できます。実行中の計算に変更は反映されません。');
+  setText('hint', (far ? far + '。' : '') + '終わると、ここに結果が出ます。待つ間にほかの結果も見られます。');
   $('progress').value = fraction;
   $('arc').style.strokeDashoffset = 100 - 100 * fraction;
   $('progressArea').classList.remove('stopped');
@@ -178,26 +298,6 @@ function opening(row) {
   }
   show('opening');
 }
-function home() {
-  const kinds = [['', 'すべて'], ...Object.entries(modelNames).map(([k, v]) => [k, v, k])];
-  const draw = (only) => {
-    const list = [];
-    if (only) for (const c of cards[only]) list.push([only, c]);
-    else
-      // One example of every kind first, then the second of each, and so on.
-      for (let i = 0; i < 6; i++) for (const k of Object.keys(modelNames)) if (cards[k][i]) list.push([k, cards[k][i]]);
-    $('cards').replaceChildren(
-      ...list.map(([k, c], i) => {
-        const b = card(k, c, !only);
-        b.style.setProperty('--i', Math.min(i, 14));
-        return b;
-      }),
-    );
-  };
-  segmented($('kinds'), kinds, '', draw);
-  draw('');
-}
-
 // ---- lists ----------------------------------------------------------------
 function face(r) {
   if (!r.preview) {
@@ -220,23 +320,27 @@ function fresh(name, value) {
   shown[name] = key;
   return true;
 }
-const brief = (r) => [r.id, r.state, r.preview, Math.floor(r.fraction * 100), r.case.label, r.quality?.passed];
+// The one value of a run that says most, with its plain name.
+function mainValue({ case: c, primary: [id, name, unit, value] }) {
+  const [v, u] = inUnits(value, unit);
+  return shortName(c.model, id, name).split('|')[0] + ' ' + fmt(v, 4) + units(u);
+}
+const brief = (r) => [r.id, r.state, r.preview, Math.floor(r.fraction * 100), r.name, r.quality?.passed];
 function recent() {
-  const list = rows.slice(0, 7);
-  if (!fresh('recent', [current, list.map(brief)])) return;
+  const list = rows.slice(0, 4);
+  if (!fresh('recent', list.map(brief))) return;
+  show('lately', list.length > 0);
   $('recent').replaceChildren(
     ...list.map((r) => {
-      const words = h('span', el('b', r.case.label), el('small', active(r) || r.state !== 'done' ? state(r) : stamp(r)));
+      const words = h('span', el('b', r.name), el('small', active(r) || r.state !== 'done' ? state(r) : stamp(r)));
       words.className = 'words';
       const b = h('button', face(r), words);
       b.className = 'recent ' + r.state;
-      b.classList.toggle('on', r.id === current);
       if (active(r)) b.style.setProperty('--p', r.fraction * 100 + '%');
       b.onclick = () => focusRun(r.id, true);
       return b;
     }),
   );
-  if (!list.length) $('recent').append(el('p', 'まだありません', 'fine'));
 }
 function historyList(force = false) {
   if (!$('history').open) return;
@@ -245,7 +349,7 @@ function historyList(force = false) {
   const list = rows.filter(
     (r) =>
       (!model || model === r.case.model) &&
-      words.every((w) => (r.case.label + ' ' + modelNames[r.case.model]).normalize('NFKC').toLowerCase().includes(w)),
+      words.every((w) => (r.name + ' ' + modelNames[r.case.model]).normalize('NFKC').toLowerCase().includes(w)),
   );
   if (!fresh('history', [current, list.map(brief)]) && !force) return;
   $('past').replaceChildren();
@@ -253,13 +357,13 @@ function historyList(force = false) {
     const status = el('span', state(r), 'tag ' + tone(r));
     const text = h(
       'span',
-      el('b', r.case.label),
+      el('b', r.name),
       el('small', modelNames[r.case.model] + ' · ' + stamp(r) + (r.case.study ? ' · 格子 ' + (r.case.study.index + 1) + '/3' : '')),
     );
     text.className = 'words';
     const value = el(
       'span',
-      r.primary ? r.primary[1] + ' ' + fmt(r.primary[3], 4) + units(r.primary[2]) : '',
+      r.primary ? mainValue(r) : '',
       'primaryValue',
     );
     const open = h('button', face(r), text, value, status);
@@ -275,7 +379,7 @@ function historyList(force = false) {
       const drop = h('button', icon('trash'));
       drop.className = 'ghost icon';
       drop.dataset.tip = '履歴から消す';
-      drop.setAttribute('aria-label', r.case.label + ' を履歴から消す');
+      drop.setAttribute('aria-label', r.name + ' を履歴から消す');
       drop.onclick = () => removeRun(r);
       line.append(drop);
     }
@@ -288,7 +392,7 @@ async function removeRun(r) {
     await request(r.id + '/remove', '');
     if (current === r.id) view('home');
     await refresh();
-    toast('「' + r.case.label + '」を履歴から消しました。', [
+    toast('「' + r.name + '」を履歴から消しました。', [
       '元に戻す',
       async () => {
         try {
@@ -307,13 +411,13 @@ async function removeRun(r) {
 // ---- one result -----------------------------------------------------------
 function modified() {
   if (!inspector?.p) return;
-  const twin = !inspector.file && !inspector.reuse && saved(inspector.id, inspector.p);
+  const same = !inspector.file && !inspector.reuse && saved(inspector.id, inspector.p);
   const box = $('promise');
-  if (twin && twin.id !== current && !$('study').checked) {
+  if (same && same.id !== current && !$('study').checked) {
     const open = el('button', '結果を開く', 'link');
-    open.onclick = () => focusRun(twin.id, true);
+    open.onclick = () => focusRun(same.id, true);
     box.replaceChildren('この条件は計算済みです。', open);
-  } else box.replaceChildren('端末内で計算・自動保存');
+  } else box.replaceChildren('この Mac の中だけで計算します');
   const r = find(current);
   if (!r) {
     show('edited', false);
@@ -323,7 +427,7 @@ function modified() {
   const cfg = r.case;
   const dirty =
     cfg.model !== inspector.id ||
-    cfg.label !== $('label').value.trim() ||
+    r.name !== $('label').value.trim() ||
     Object.keys(cfg.parameters).some((k) => inspector.p[k] !== cfg.parameters[k]) ||
     Boolean(inspector.file) ||
     cfg.geometry_sha256 !== inspector.reuse?.case.geometry_sha256;
@@ -380,8 +484,11 @@ function focusRun(id, restore, push = true) {
   show('readings', false);
   show('blank', false);
   show('opening', false);
-  if (restore) inspector.select(row.case.model, 0, row);
-  openSetup(!compact.matches && !document.body.classList.contains('noSetup'));
+  // A result opened from a list starts with its conditions as they were left.
+  if (restore) {
+    inspector.select(row.case.model, 0, row);
+    openSetup(asLeft());
+  }
   $('result').scrollTop = 0;
   if (push) remember({ run: id });
   recent();
@@ -391,22 +498,27 @@ async function display(row) {
   const cfg = row.case;
   const deep = modelDim(cfg.model, cfg.parameters);
   const meta = [modelNames[cfg.model], deep === 3 ? '立体' : deep === 2 ? '平面' : '一次元', stamp(row)];
-  if (row.elapsed != null) meta.push('計算 ' + fmt(row.elapsed, 3) + ' 秒');
+  if (row.elapsed != null) meta.push('計算時間 ' + fmt(row.elapsed, 3) + ' 秒');
   setText('stamp', meta.join(' · '));
-  setText('title', cfg.label);
+  setText('title', row.name);
   show('share', row.state === 'done');
   modified();
   series(row);
-  document.title = (active(row) ? Math.floor(row.fraction * 100) + '% · ' : '') + cfg.label + ' · KASUMI CAE';
+  document.title = (active(row) ? Math.floor(row.fraction * 100) + '% · ' : '') + row.name + ' · KASUMI CAE';
   if (finished === row.id) return;
   const done = row.state === 'done';
   show('progressArea', !done);
   if (!done) {
     const on = active(row);
-    progress(state(row), row.message, row.fraction);
+    if (row.case.parameters) {
+      const card = cards[cfg.model].find(([i, , , , file]) => !file && matches(row, cfg.model, presetValues(specs[cfg.model], i)));
+      const last = rows.find((r) => r.preview && r.case.model === cfg.model);
+      backdrop(card ? picture(cfg.model, card[0]) : last && last.id + '/preview');
+    }
+    progress(row.state === 'running' ? '計算中' : state(row), row.message, row.fraction, on);
     if (on) return;
     setText('percent', '');
-    setText('hint', '条件を変更して計算し直すと、別の記録が作成されます。');
+    setText('hint', '条件を見直して計算し直せます。この記録も残ります。');
     $('progressArea').classList.add('stopped');
     show('progress', false);
     show('stop', false);
@@ -498,6 +610,16 @@ function saveTable() {
 }
 
 // ---- polling --------------------------------------------------------------
+function status(text, bad = false) {
+  show('activity', Boolean(text));
+  $('activity').lastElementChild.textContent = text;
+  $('activity').classList.toggle('bad', bad);
+}
+// Older results of an unchanged example carry the formal name of that example.
+function nameOf(r) {
+  const at = specs[r.case.model]?.presets.findIndex((s) => s.name === r.case.label) ?? -1;
+  return (at >= 0 && titleOf(r.case.model, at)) || r.case.label;
+}
 async function refresh(open = null) {
   clearTimeout(poll);
   const ticket = ++version;
@@ -505,14 +627,14 @@ async function refresh(open = null) {
     const updates = await request('list');
     if (ticket !== version) return;
     rows = updates;
+    for (const r of rows) r.name = nameOf(r);
     const busy = rows.filter(active);
-    setText('total', rows.length);
-    show('activity', busy.length > 0);
-    setText('activity', busy.length + ' 件を計算中');
+    setText('total', rows.length || '');
+    status(busy.length ? '計算中 ' + busy.length : '');
     for (const r of rows) {
       if (active(r)) watched.add(r.id);
       else if (watched.delete(r.id) && r.id !== current && !r.case.study)
-        toast('「' + r.case.label + '」' + (r.state === 'done' ? 'の計算が終わりました。' : 'は計算できませんでした。'), [
+        toast('「' + r.name + '」' + (r.state === 'done' ? 'の計算が終わりました。' : 'は計算できませんでした。'), [
           '開く',
           () => focusRun(r.id, true),
         ]);
@@ -523,11 +645,11 @@ async function refresh(open = null) {
       if (row) display(row);
     } else modified();
     recent();
+    stage();
     historyList();
     poll = setTimeout(() => refresh(), busy.length ? 450 : 5000);
   } catch (e) {
-    show('activity');
-    setText('activity', '計算サービスにつながりません');
+    status('接続なし', true);
     poll = setTimeout(() => refresh(), 3500);
   }
 }
@@ -560,7 +682,7 @@ async function submit() {
 // The Mac app takes the colour of its title bar from the meta element.
 function dress(name) {
   document.documentElement.dataset.theme = name;
-  document.querySelector('meta[name=theme-color]').content = name === 'light' ? '#e9e9e7' : '#09090a';
+  document.querySelector('meta[name=theme-color]').content = name === 'light' ? '#e8e8e6' : '#0a0a0b';
 }
 function theme(name) {
   dress(name);
@@ -586,9 +708,9 @@ function help() {
       'div',
       h(
         'ol',
-        h('li', el('b', '例を選ぶ'), '近いものを選ぶと、すぐに計算して図と文章で見せます。'),
-        h('li', el('b', '条件を変える'), '右の欄で速さや大きさを動かし、「この条件で計算」を押します。元の結果は残ります。'),
-        h('li', el('b', '図を調べる'), '色は値、動く粒と線は流れです。下のボタンで重ねる表示を選べます。'),
+        h('li', el('b', '知りたいことを選ぶ'), '「はじめる」の左の並びから選び、下の小さな絵で例を決めて、大きなボタンを押します。'),
+        h('li', el('b', '答えを読む'), 'いちばん上の文が答えです。その下の図の色は値、動く線は流れを表します。'),
+        h('li', el('b', '条件を変える'), '右上の「条件を変える」で速さや大きさを動かし、「この条件で計算」を押します。元の結果は残ります。'),
       ),
       el('h3', '図の操作'),
       keys([
@@ -619,9 +741,9 @@ function help() {
 }
 function commands() {
   const acts = [
-    { label: '新しい計算', icon: 'plus', act: () => view('home') },
+    { label: 'はじめの画面', icon: 'home', words: '新しい計算 ホーム', act: () => view('home') },
     { label: '計算の履歴をすべて見る', icon: 'layers', words: 'りれき 過去', act: openHistory },
-    { label: '物性表から加熱を絞る', icon: 'table', words: '熱力学 エントロピー CSV 証明 範囲', act: openThermo },
+    { label: '測定値から加熱を絞る', icon: 'table', words: '物性表 熱力学 エントロピー CSV 証明 範囲', act: () => openThermo() },
     ...($('papers').hidden
       ? []
       : [{ label: '論文を読む', icon: 'book', words: '論文 解説 証明 研究 PDF', act: () => $('papers').click() }]),
@@ -636,22 +758,22 @@ function commands() {
     );
   }
   const examples = Object.entries(cards).flatMap(([kind, list]) =>
-    list.map(([index, title, text, file]) => ({
+    list.map(([index, title, text]) => ({
       label: title,
-      note: modelNames[kind],
+      note: modelNames[kind] || '測定値から',
       icon: kind,
-      words: text + ' ' + modelNames[kind] + ' ' + specs[kind].presets[index].name,
-      act: () => begin(kind, index, file),
+      words: [text, ...topics[kind], modelNames[kind], specs[kind]?.presets[index].name].join(' '),
+      act: () => begin(kind, index),
     })),
   );
   const kinds = Object.entries(modelNames).map(([k, name]) => ({
-    label: name + 'の条件を作る',
+    label: topics[k][0] + '：条件を決めて計算',
     icon: k,
-    words: kindTexts[k],
-    act: () => openKind(k),
+    words: kindTexts[k] + ' ' + name,
+    act: () => plan(k, cards[k][0][0]),
   }));
   const past = rows.map((r) => ({
-    label: r.case.label,
+    label: r.name,
     note: stamp(r),
     icon: r.case.model,
     words: modelNames[r.case.model],
@@ -695,13 +817,13 @@ async function start() {
   });
   // For tests and tools/pictures.py. Opens a finished case by its label.
   const open = (label) => {
-    const r = rows.find((r) => r.state === 'done' && r.case.label === label);
+    const r = rows.find((r) => r.state === 'done' && [r.case.label, r.name].includes(label));
     if (r) focusRun(r.id, true);
     return Boolean(r);
   };
   window.kasumi = { viewer, results, inspector, open };
   for (const id of ['preset', 'field', 'rate', 'filter', 'ctPreset']) pretty($(id));
-  for (const b of $('models').children) b.onclick = () => openKind(b.dataset.type);
+  for (const [id, name] of Object.entries(modelNames)) option($('filter'), name, id);
   home();
   history.replaceState({ view: 'home' }, '');
   $('goHome').onclick = () => view('home');
@@ -711,7 +833,12 @@ async function start() {
     if (row) inspector.select(row.case.model, 0, row);
   };
   $('share').onclick = () => togglePopover($('share'), shareMenu);
-  $('toggleSetup').onclick = () => openSetup(!pressed('toggleSetup'));
+  $('toggleSetup').onclick = () => pressSetup(document.body.classList.contains('noSetup'));
+  $('closeSetup').onclick = () => pressSetup(false);
+  $('activity').onclick = () => {
+    const busy = rows.find(active);
+    if (busy) focusRun(busy.id, true);
+  };
   $('retry').onclick = () => {
     openSetup(true);
     $('easy').querySelector('input, button')?.focus();
@@ -720,7 +847,6 @@ async function start() {
   $('closeHistory').onclick = () => $('history').close();
   dismissable($('history'));
   dismissable($('thermo'));
-  $('openThermo').onclick = openThermo;
   // The guide opens in a window of its own and starts with the same look.
   $('papers').hidden = !(await request('papers').catch(() => false));
   $('papers').addEventListener('click', () => {

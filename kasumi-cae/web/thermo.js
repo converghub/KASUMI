@@ -1,4 +1,4 @@
-import { $, el, h, request, setText, show } from './util.js';
+import { $, el, h, request, setText, show, clamp } from './util.js';
 
 const dialog = $('thermo');
 const form = $('ctForm');
@@ -12,10 +12,14 @@ const pairs = [
   ['ctT', 'temperature'],
 ];
 
+// Drawn at the size it is shown, so the letters keep their size.
 function buildMap(report) {
   const map = report.map;
+  const W = clamp($('ctChart').clientWidth || 400, 280, 560),
+    H = Math.round(W * 0.66),
+    [l0, t0, r0, b0] = [34, 26, W - 22, H - 40];
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 294 182');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.setAttribute('role', 'img');
   svg.setAttribute(
     'aria-label',
@@ -28,16 +32,14 @@ function buildMap(report) {
     svg.appendChild(e);
     return e;
   }
-  function coords([x, y]) {
-    return [28 + (248 * x) / scale, 151 - (134 * y) / scale];
-  }
+  const coords = ([x, y]) => [l0 + ((r0 - l0) * x) / scale, b0 - ((b0 - t0) * y) / scale];
   for (let k = 0; k <= 4; k++) {
     const [x, y] = coords([(k * scale) / 4, (k * scale) / 4]);
-    add('path', { d: 'M28 ' + y + 'H276 M' + x + ' 17V151', class: 'ctLine' });
+    add('path', { d: 'M' + l0 + ' ' + y + 'H' + r0 + ' M' + x + ' ' + t0 + 'V' + b0, class: 'ctLine' });
   }
-  add('path', { d: 'M28 17V151H276', class: 'ctAxis' });
-  add('text', { x: 6, y: 19 }, 's');
-  add('text', { x: 274, y: 176 }, 'τ');
+  add('path', { d: 'M' + l0 + ' ' + t0 + 'V' + b0 + 'H' + r0, class: 'ctAxis' });
+  add('text', { x: l0 - 24, y: t0 + 5 }, 's');
+  add('text', { x: r0 - 58, y: b0 + 30 }, '体積 τ');
   const { left, right } = report.options;
   const [xa, ya] = coords(map.points[left - 1]);
   const [xb, yb] = coords(map.points[right - 1]);
@@ -48,65 +50,55 @@ function buildMap(report) {
     const [cx, cy] = coords(pair);
     const point = add('circle', { cx, cy, r, class: 'ctDot ' + kind });
     point.appendChild(document.createElementNS(svg.namespaceURI, 'title')).textContent = label;
-    return [cx, cy];
   }
   map.points.forEach((pair, i) => {
     const id = i + 1;
     if (id === report.measured) return;
-    dot(
-      pair,
-      '点' + id,
-      id === left ? 'ctCool' : id === right ? 'ctWarm' : '',
-      id === left || id === right ? 6 : 4.6,
-    );
+    const end = id === left || id === right;
+    dot(pair, '点' + id, id === left ? 'ctCool' : id === right ? 'ctWarm' : '', end ? 8 : 6);
   });
   const [x, y] = coords(map.query);
   add('path', {
-    d: 'M' + x + ' ' + (y - 7) + 'l7 7-7 7-7-7Z',
+    d: 'M' + x + ' ' + (y - 10) + 'l10 10-10 10-10-10Z',
     class: 'ctQuery' + (report.measured ? ' known' : ''),
   });
   const occupied = [...map.points, map.query].map((p) => {
     const [a, b] = coords(p);
-    return [a - 7, b - 7, a + 7, b + 7];
+    return [a - 10, b - 10, a + 10, b + 10];
   });
-  occupied.push([0, 0, 16, 22], [266, 162, 294, 182]);
-  function label(pair, text, width) {
-    const [a, b] = coords(pair);
+  occupied.push([0, t0 - 12, 26, t0 + 12], [r0 - 60, b0 + 12, W, H]);
+  // The first free place around a point. A name that fits nowhere is left out.
+  function label(pair, text) {
+    const width = [...text].reduce((w, c) => w + (c > '\u2fff' ? 16 : 9.4), 0),
+      [a, b] = coords(pair);
     for (const [dx, dy] of [
-      [9, -4],
-      [-width - 9, -4],
-      [9, 8],
-      [-width - 9, 8],
-      [-width / 2, -15],
-      [-width / 2, 15],
-      [9, -15],
-      [9, 15],
-      [9, 19],
+      [14, -16],
+      [-width - 14, -16],
+      [14, 17],
+      [-width - 14, 17],
+      [-width / 2, -25],
+      [-width / 2, 25],
+      [14, 0],
+      [-width - 14, 0],
+      [14, 30],
     ]) {
       const l = a + dx,
-        t = b + dy - 7,
+        t = b + dy - 10,
         r = l + width,
-        u = t + 14;
-      if (
-        l < 1 ||
-        t < 1 ||
-        r > 293 ||
-        u > 181 ||
-        occupied.some(([x0, y0, x1, y1]) => x1 > l && x0 < r && y1 > t && y0 < u)
-      )
-        continue;
+        u = t + 20;
+      if (l < 1 || t < 1 || r > W - 1 || u > H - 1) continue;
+      if (occupied.some(([x0, y0, x1, y1]) => x1 > l && x0 < r && y1 > t && y0 < u)) continue;
       occupied.push([l, t, r, u]);
-      add('text', { x: l, y: t + 11 }, text);
+      add('text', { x: l, y: t + 15.5 }, text);
       break;
     }
   }
-  label(map.query, '答えの点', 46);
-  label(map.points[left - 1], '前 ' + left, 16 + 7 * String(left).length);
-  label(map.points[right - 1], '後 ' + right, 16 + 7 * String(right).length);
+  label(map.query, '答えの点');
+  label(map.points[left - 1], '前（' + left + '）');
+  label(map.points[right - 1], '後（' + right + '）');
   if (map.points.length <= 12)
     map.points.forEach((pair, i) => {
-      if (![report.measured, left, right].includes(i + 1))
-        label(pair, String(i + 1), 7 * String(i + 1).length);
+      if (![report.measured, left, right].includes(i + 1)) label(pair, String(i + 1));
     });
   $('ctChart').replaceChildren(svg);
   setText(
@@ -186,7 +178,7 @@ function render({ result: r, download }) {
   const known = r.status === 'measured',
     bad = r.status === 'inconsistent';
   show('ctResults');
-  setText('ctStatus', r.rows + '点 · 保存則と証明書を検算済み');
+  setText('ctStatus', r.rows + '点の測定。保存則と証明書を検算しました');
   const link = $('ctSave');
   link.href = download;
   show('ctSave');
@@ -287,12 +279,17 @@ function pick() {
   $('ctP').value = '0';
   $('ctT').value = ['sensor', 'double'].includes(id) ? '3' : id === 'conflict' ? '4' : '0';
   $('ctTime').value = id === 'planes' ? '' : '1';
-  $('ctDigits').value = 12;
+  $('ctDigits').value = 4;
   calculate(false);
 }
-export async function openThermo() {
+// Opens with one of the examples, or as it was left.
+export async function openThermo(id) {
   if (dialog.open) return;
   dialog.showModal();
+  if (id && $('ctPreset').value !== id) {
+    $('ctPreset').value = id;
+    if (tables) pick();
+  }
   if (!tables) {
     try {
       const n = version;

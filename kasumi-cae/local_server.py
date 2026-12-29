@@ -213,7 +213,7 @@ def keep_picture(folder, data):
 
 # Choices about the screen. The port changes at every start, so the browser
 # cannot remember them for this page.
-CHOICES = {"theme": ("dark", "light"), "depth": ("easy", "full")}
+CHOICES = {"theme": ("dark", "light"), "depth": ("easy", "full"), "panel": ("open", "closed")}
 
 
 def settings(root, change=None):

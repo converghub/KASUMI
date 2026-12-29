@@ -4,9 +4,13 @@ import { Stage, seedPoints, loops, cut, area } from './stage.js';
 import { scales, gradient, rangeOf, lut } from './colors.js';
 import { plane as planeForCanvas, drawPlane } from './scene.js';
 import { spark } from './charts.js';
-import { forceOf, si, arcFields } from './guide.js';
+import { forceOf, si, fieldName, shown } from './guide.js';
 import { syncImpact } from './impact.js';
 
+const say = (value, unit, digits) => {
+  const [v, u] = shown(value, unit);
+  return fmt(v, digits) + units(u);
+};
 const modeNames = {
   space: ['立体', 'cube'],
   tank: ['水面', 'water'],
@@ -371,7 +375,7 @@ export class Viewer {
     $('slice').value = $('slice').max * (data.arc ? 0.42 : 0.5);
     fillRange($('slice'));
     $('field').replaceChildren();
-    for (const [k, label] of data.fields) option($('field'), data.arc ? arcFields[k] || label : label, k);
+    for (const [k, label] of data.fields) option($('field'), fieldName(k, label, data.arc), k);
     if (model === 'shock' && data.dim === 2) option($('field'), '密度の縞（シュリーレン）', 'schlieren');
     $('field').value = data.fields.some((a) => a[0] === spec.default_field) ? spec.default_field : data.fields[0][0];
     const force = forceOf(row, data);
@@ -437,21 +441,25 @@ export class Viewer {
     const box = $('viewport');
     if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
     const w = box.clientWidth,
-      limit = clamp(innerHeight * 0.62, 320, 780);
+      limit = clamp(innerHeight * (['space', 'tank'].includes(this.view) ? 0.68 : 0.64), 360, 900);
     let tall = limit;
+    const pad = this.stage.pads,
+      wide = w - pad.l - pad.r,
+      rest = pad.t + pad.b;
     if (['flat', 'slice'].includes(this.view) && this.arr) {
       const f = this.stage.flat;
       const [a, b] = f && f.angle ? [1, 0.9] : [this.arr.x.at(-1) - this.arr.x[0], this.arr.y.at(-1) - this.arr.y[0]];
-      tall = clamp(((w - 72) * b) / a + 142, 300, limit);
+      tall = clamp((wide * b) / a + rest, 360, limit);
     } else if (this.view === 'custom' || this.view === 'section') {
       const a = this.arr;
-      tall = !this.dimensionless || !a ? 370 : clamp(((w - 72) * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + 160, 300, limit);
-    } else if (this.view === 'relief') tall = Math.min(limit, 560);
+      tall = !this.dimensionless || !a ? 460 : clamp((wide * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + rest, 380, limit);
+    } else if (this.view === 'relief') tall = Math.min(limit, 620);
     const plane = ['flat', 'slice'].includes(this.view);
-    if (this.other && !plane) tall = Math.max(280, tall * 0.8);
+    if (this.other && !plane) tall = Math.max(320, tall * 0.8);
     box.style.height = Math.round(tall) + 'px';
     // Same drawn size in both figures.
-    $('second').style.height = Math.round(tall - (plane ? 60 : 0)) + 'px';
+    const thin = this.other && plane ? this.other.stage.pads : pad;
+    $('second').style.height = Math.round(tall - rest + thin.t + thin.b) + 'px';
     if (this.clock) this.drawSpark();
   }
   controls() {
@@ -606,7 +614,19 @@ export class Viewer {
   meta(field = this.field) {
     if (field === 'schlieren') return ['schlieren', '密度の縞', ''];
     const [k, name, unit] = this.data.fields.find((a) => a[0] === field) || ['', '', ''];
-    return [k, this.data.arc ? arcFields[k] || name : name, unit];
+    return [k, fieldName(k, name, this.data.arc), unit];
+  }
+  // Words on the flat figure, where a shape alone does not say what it is.
+  notes({ row, model }) {
+    const p = row.case.parameters;
+    if (model !== 'shock' || p.case !== 'wedge') return [];
+    const beta = this.data.metrics.find((m) => m[0] === 'beta')?.[3],
+      L = p.length ?? 1;
+    const slope = Math.tan(((beta - p.angle) * Math.PI) / 180);
+    return [
+      ['くさび', [0.78 * L, -0.085 * L], 'center'],
+      ...(slope > 0 ? [['衝撃波 ' + fmt(beta, 3) + '°', [0.55 * L, 0.55 * L * slope + 0.075 * L], 'right']] : []),
+    ];
   }
   // Colours for a field: the user's fixed range, or the range of the data.
   tones(field, values) {
@@ -669,6 +689,7 @@ export class Viewer {
     const fresh = stage.flat?.key !== key;
     const camera = stage.mode === mode && { goal: { ...stage.goal }, cam: { ...stage.cam } };
     const was = stage.mode;
+    stage.notes = this.notes(source);
     stage.setPlane(arr, { key, mode: was === 'relief' || was === 'flat' ? was : 'flat', ...around });
     if (fresh && camera && view === 'slice') Object.assign(stage, { goal: camera.goal, cam: camera.cam });
     stage.setMode(mode);
@@ -690,9 +711,10 @@ export class Viewer {
       'time',
       (this.dimensionless ? 't = ' : '') +
         fmt(list[i][1], 5) +
-        (this.dimensionless ? '' : ' 秒') +
-        (this.index < 0 ? ' · 全解像度' : ''),
+        (this.dimensionless ? '' : ' 秒'),
     );
+    // The last moment is drawn from every saved point.
+    $('time').dataset.full = String(this.index < 0);
     if (this.data.impact) syncImpact(i);
     else this.hooks.time?.(list[i][1]);
   }
@@ -732,12 +754,12 @@ export class Viewer {
   drawTube({ c, w, h }, a, { lo, hi, scale }, bare = false) {
     const table = lut(scale),
       n = a.w;
-    const left = bare ? 0 : 78,
-      right = bare ? w : w - 26,
-      top = bare ? 0 : 78,
-      bar = bare ? h * 0.42 : 46,
-      base = bare ? h : h - 92,
-      peak = top + bar + (bare ? h * 0.1 : 26);
+    const left = bare ? 0 : 92,
+      right = bare ? w : w - 34,
+      top = bare ? 0 : 102,
+      bar = bare ? h * 0.42 : 54,
+      base = bare ? h : h - 122,
+      peak = top + bar + (bare ? h * 0.1 : 30);
     const span = a.x[n - 1] - a.x[0];
     const X = (x) => left + ((x - a.x[0]) / span) * (right - left);
     const low = Math.min(lo, lo > 0 && lo < 0.5 * hi ? 0 : lo),
@@ -757,7 +779,7 @@ export class Viewer {
     c.beginPath();
     for (let i = 0; i < n; i++) c.lineTo(X(a.x[i]), Y(a.values[i]));
     c.strokeStyle = '#fff';
-    c.lineWidth = 2;
+    c.lineWidth = 2.5;
     c.lineJoin = 'round';
     c.stroke();
     c.lineTo(right, base);
@@ -767,20 +789,20 @@ export class Viewer {
     c.fill();
     c.globalAlpha = 1;
     if (bare) return null;
-    c.font = '11px ui-monospace, Menlo, monospace';
-    c.fillStyle = 'rgba(235,235,240,.6)';
+    c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.fillStyle = 'rgba(238,238,243,.82)';
     c.textBaseline = 'middle';
     c.textAlign = 'right';
     for (let k = 0; k <= 3; k++) {
       const v = low + ((hi - low) * k) / 3;
-      c.fillText(fmt(v, 4), left - 10, Y(v));
+      c.fillText(fmt(v, 4), left - 12, Y(v));
     }
     c.textAlign = 'center';
     c.textBaseline = 'top';
     const L = this.source.p.length;
     for (let k = 0; k <= 4; k++) {
       const x = (L * k) / 4;
-      c.fillText(fmt(x, 4) + (k === 4 ? ' m' : ''), clamp(X(x), left, right), base + 9);
+      c.fillText(fmt(x, 4) + (k === 4 ? ' m' : ''), clamp(X(x), left, right), base + 11);
     }
     // The diaphragm separating the two gases before the start.
     const mid = X(L / 2);
@@ -793,7 +815,7 @@ export class Viewer {
     c.stroke();
     c.setLineDash([]);
     c.textBaseline = 'alphabetic';
-    c.fillText('仕切りがあった所', mid, top - 11);
+    c.fillText('仕切りがあった所', mid, top - 14);
     this.stage.project = ([x]) => [X(x), top + bar / 2];
     return (x) => {
       if (x < left || x > right) return null;
@@ -894,7 +916,7 @@ export class Viewer {
     const [, name, unit] = r.surface ? ['', '表面の圧力', 'Pa'] : this.meta();
     const box = $('probe');
     box.replaceChildren(
-      el('b', Number.isFinite(r.value) ? fmt(r.value, 5) + units(unit) : '領域の外'),
+      el('b', Number.isFinite(r.value) ? say(r.value, unit, 5) : '領域の外'),
       el('span', name),
       el('small', r.text || this.place(r.at)),
     );
@@ -951,7 +973,7 @@ export class Viewer {
       c.arc(q[0], q[1], 3.2, 0, 7);
       c.fillStyle = '#fff';
       c.fill();
-      stage.chip(fmt(p.value, 4) + units(p.unit), q[0] + 9, q[1] - 12);
+      stage.chip(say(p.value, p.unit, 4), q[0] + 11, q[1] - 16);
     }
     if (this.measure?.length && stage.mode === 'flat') {
       const pts = this.measure.map((p) => stage.project(p));
@@ -1038,9 +1060,10 @@ export class Viewer {
       const r = list[i];
       show('legend' + k, Boolean(r));
       if (!r) return;
-      setText('unit' + k, r.name + units(r.unit));
+      setText('unit' + k, r.name + units(shown(0, r.unit)[1]));
       // Rounding residue at an end of the scale reads as about zero.
-      const end = (v) => (v && Math.abs(v) < 1e-9 * Math.max(Math.abs(r.lo), Math.abs(r.hi)) ? '≈0' : fmt(v, 3));
+      const wide = Math.max(Math.abs(r.lo), Math.abs(r.hi));
+      const end = (v) => (v && Math.abs(v) < 2e-3 * wide ? (Math.abs(v) < 1e-9 * wide ? '≈0' : '0') : fmt(shown(v, r.unit)[0], 3));
       setText('min' + k, end(r.lo));
       setText('max' + k, end(r.hi));
       $('scale' + k).style.background = gradient(r.scale);
@@ -1077,13 +1100,14 @@ export class Viewer {
       };
       row.append(b);
     }
-    box.append(row, el('p', '色の範囲 · ' + name + units(unit), 'optionTitle'));
+    const zero = shown(0, unit)[0];
+    box.append(row, el('p', '色の範囲 · ' + name + units(shown(0, unit)[1]), 'optionTitle'));
     const edit = (key) => {
       const i = el('input');
-      Object.assign(i, { type: 'number', step: 'any', value: Number(now()[key].toPrecision(5)) });
+      Object.assign(i, { type: 'number', step: 'any', value: Number((now()[key] + zero).toPrecision(5)) });
       i.setAttribute('aria-label', key === 'lo' ? '下の端' : '上の端');
       i.onchange = () => {
-        const v = i.valueAsNumber;
+        const v = i.valueAsNumber - zero;
         if (!Number.isFinite(v)) return;
         (this.range[field] ||= {})[key] = v;
         if (now().lo >= now().hi) return;
@@ -1154,22 +1178,22 @@ export class Viewer {
   caption(c, w, hgt) {
     const font = '-apple-system, "Hiragino Sans", system-ui, sans-serif';
     c.fillStyle = 'rgba(255,255,255,.92)';
-    c.font = '600 14px ' + font;
+    c.font = '600 18px ' + font;
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
-    c.fillText($('title').textContent, 18, 28);
-    c.font = '11px ' + font;
-    c.fillStyle = 'rgba(255,255,255,.5)';
+    c.fillText($('title').textContent, 20, 34);
+    c.font = '14px ' + font;
+    c.fillStyle = 'rgba(255,255,255,.72)';
     c.textAlign = 'right';
-    c.fillText('KASUMI CAE', w - 18, 28);
+    c.fillText('KASUMI CAE', w - 20, 34);
     if (this.view === 'tank') {
-      c.fillText($('time').textContent + ' · ' + $('rate').selectedOptions[0].textContent, w - 18, hgt - 16);
+      c.fillText($('time').textContent + ' · ' + $('rate').selectedOptions[0].textContent, w - 20, hgt - 20);
       return;
     }
-    let x = 18;
+    let x = 20;
     for (const k of ['', '2']) {
       if ($('legend' + k).hidden) continue;
-      const g = c.createLinearGradient(x, 0, x + 180, 0),
+      const g = c.createLinearGradient(x, 0, x + 220, 0),
         r = k ? null : this.stage.color;
       const table = lut(r ? r.scale : $('unit2').textContent.startsWith('表面') ? 'split' : 'mist');
       for (let i = 0; i <= 16; i++) {
@@ -1177,11 +1201,11 @@ export class Viewer {
         g.addColorStop(i / 16, 'rgb(' + table[q] + ',' + table[q + 1] + ',' + table[q + 2] + ')');
       }
       c.fillStyle = g;
-      c.fillRect(x, hgt - 22, 180, 7);
-      c.fillStyle = 'rgba(255,255,255,.75)';
+      c.fillRect(x, hgt - 26, 220, 9);
+      c.fillStyle = 'rgba(255,255,255,.88)';
       c.textAlign = 'left';
-      c.fillText($('unit' + k).textContent + '   ' + $('min' + k).textContent + ' 〜 ' + $('max' + k).textContent, x, hgt - 28);
-      x += 230;
+      c.fillText($('unit' + k).textContent + '   ' + $('min' + k).textContent + ' 〜 ' + $('max' + k).textContent, x, hgt - 36);
+      x += 280;
     }
   }
   savePicture() {
@@ -1295,7 +1319,7 @@ export class Viewer {
     }
     return menu([
       '並べる結果',
-      ...rows.slice(0, 12).map((r) => ({ label: r.case.label, note: this.hooks.stamp?.(r), act: () => this.compare(r) })),
+      ...rows.slice(0, 12).map((r) => ({ label: r.name, note: this.hooks.stamp?.(r), act: () => this.compare(r) })),
     ]);
   }
   async compare(row) {
@@ -1316,7 +1340,7 @@ export class Viewer {
     if (data.dim !== this.data.dim) return toast('平面と立体の結果は並べられません。');
     const gl = el('canvas'),
       over = el('canvas'),
-      title = h('div', el('b', row.case.label), el('button', '並べるのをやめる', 'soft'));
+      title = h('div', el('b', row.name), el('button', '並べるのをやめる', 'soft'));
     title.className = 'secondTitle';
     title.lastChild.onclick = () => this.compare(null);
     box.replaceChildren(gl, over, title);

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#09090a" />
+    <meta name="theme-color" content="#0a0a0b" />
     <title>KASUMI CAE</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="kasumi.css" />
@@ -12,73 +12,73 @@
   </head>
   <body data-view="home">
     <nav id="side" aria-label="メニュー">
-      <div class="brand">
-        <svg width="30" height="26" viewBox="0 0 40 34" fill="none" aria-hidden="true">
-          <path
-            d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22"
-            stroke="currentColor"
-            stroke-width="2.7"
-            stroke-linecap="round"
-          />
-          <circle cx="29" cy="18" r="4.7" fill="currentColor" />
-        </svg>
-        <span>KASUMI</span>
-      </div>
-      <button id="find" class="find">
-        <i data-icon="search"></i><span>検索・操作</span><kbd>⌘K</kbd>
+      <svg class="brand" viewBox="0 0 40 34" fill="none" role="img" aria-label="KASUMI">
+        <path
+          d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22"
+          stroke="currentColor"
+          stroke-width="2.7"
+          stroke-linecap="round"
+        />
+        <circle cx="29" cy="18" r="4.7" fill="currentColor" />
+      </svg>
+      <button id="goHome" class="nav on"><i data-icon="home"></i><span>はじめる</span></button>
+      <button id="find" class="nav"><i data-icon="search"></i><span>探す</span></button>
+      <button id="openHistory" class="nav" aria-haspopup="dialog">
+        <i data-icon="time"></i><span>履歴 <b id="total"></b></span>
       </button>
-      <button id="goHome" class="nav"><i data-icon="plus"></i><span>新しい計算</span></button>
-      <h2 class="navTitle">調べる</h2>
-      <div id="models"></div>
-      <button id="openThermo" class="nav" aria-haspopup="dialog"><i data-icon="table"></i><span>物性表から加熱を絞る</span></button>
-      <a id="papers" class="nav" href="papers/output/guide/index.html" target="_blank" rel="noopener" hidden><i data-icon="book"></i><span>論文を読む</span></a>
-      <h2 class="navTitle">
-        最近の計算
-        <button id="openHistory" class="ghost">すべて <b id="total">0</b></button>
-      </h2>
-      <div id="recent"></div>
-      <div class="sideFoot">
-        <button id="theme" class="ghost icon" data-tip="明るさを切り替える" aria-label="明るさを切り替える">
-          <i data-icon="half"></i>
-        </button>
-        <button id="keys" class="ghost icon" data-tip="使い方" aria-label="使い方"><i data-icon="help"></i></button>
-        <span id="activity" hidden></span>
-      </div>
+      <a id="papers" class="nav" href="papers/output/guide/index.html" target="_blank" rel="noopener" hidden>
+        <i data-icon="book"></i><span>論文</span>
+      </a>
+      <button id="activity" class="nav" hidden><i class="turning"></i><span></span></button>
+      <span class="fill"></span>
+      <button id="theme" class="nav"><i data-icon="half"></i><span>明るさ</span></button>
+      <button id="keys" class="nav" aria-haspopup="dialog"><i data-icon="help"></i><span>使い方</span></button>
     </nav>
 
     <div id="shell">
-      <section id="home" aria-label="例から始める">
-        <div class="homeHead">
+      <section id="home" aria-label="はじめる">
+        <div class="choose">
           <h1>何を調べますか</h1>
-          <div id="kinds" class="seg" role="group" aria-label="種類で絞り込む"></div>
+          <div id="models" role="group" aria-label="調べること"></div>
+          <div id="lately" hidden>
+            <h2>最近の計算</h2>
+            <div id="recent"></div>
+          </div>
         </div>
-        <div id="cards"></div>
+        <div class="sample">
+          <button id="poster" aria-labelledby="begin sampleTitle"></button>
+          <div class="about">
+            <div class="aboutWords">
+              <h2 id="sampleTitle"></h2>
+              <p id="sampleText"></p>
+            </div>
+            <button id="plan" class="soft big"><i data-icon="sliders"></i>条件を決めてから</button>
+            <button id="begin" class="primary big"><i data-icon="play"></i><span>計算して見る</span></button>
+          </div>
+          <div id="cards" role="group" aria-label="例題"></div>
+        </div>
       </section>
 
       <section id="work" hidden>
         <main id="result">
           <header id="top">
-            <div class="clip">
-              <h1 id="title">計算の準備</h1>
-              <p id="stamp"></p>
-            </div>
+            <h1 id="title">計算の準備</h1>
             <span id="edited" class="tag note" hidden>条件を編集中</span>
-            <button id="reuse" class="soft" data-tip="この結果を計算したときの条件に戻す" hidden>
+            <button id="reuse" class="soft" data-tip="この結果を計算したときの条件に戻します" hidden>
               <i data-icon="reset"></i>条件を戻す
             </button>
-            <button id="share" class="soft" hidden><i data-icon="save"></i>書き出す</button>
-            <button id="toggleSetup" class="soft icon" aria-pressed="true" data-tip="条件の欄を開閉" aria-label="条件の欄を開閉">
-              <i data-icon="panel"></i>
-            </button>
+            <button id="share" class="soft" hidden><i data-icon="save"></i>保存する</button>
+            <button id="toggleSetup" class="soft" aria-pressed="false"><i data-icon="sliders"></i><span>条件を変える</span></button>
           </header>
 
           <div id="blank" hidden>
             <h2 id="blankTitle"></h2>
             <p id="blankText"></p>
-            <div id="blankCards"></div>
+            <div class="mock"><img id="blankPicture" alt="" /><span>例題の結果</span></div>
           </div>
 
           <div id="progressArea" hidden>
+            <img id="progressPicture" alt="" hidden />
             <div class="ring">
               <svg viewBox="0 0 120 120" aria-hidden="true">
                 <circle cx="60" cy="60" r="52" />
@@ -114,34 +114,34 @@
                 <canvas id="overlay" tabindex="0" aria-label="計算結果の図。ドラッグで動かし、⌘ とスクロールで拡大"></canvas>
                 <div class="bar topbar">
                   <div class="glass">
-                    <select id="field" aria-label="表示する物理量"></select>
+                    <select id="field" aria-label="色で表すもの"></select>
                     <label id="planeBox" hidden>
-                      <span id="axes" class="seg small" role="group" aria-label="断面の向き"></span>
+                      <span id="axes" class="seg" role="group" aria-label="断面の向き"></span>
                       <select id="axis" aria-label="断面" class="quiet">
                         <option value="z">XY</option>
                         <option value="y">XZ</option>
                         <option value="x">YZ</option>
                       </select>
-                      <input aria-label="断面位置" type="range" id="slice" min="0" max="1000" value="500" />
+                      <input aria-label="断面の位置" type="range" id="slice" min="0" max="1000" value="500" />
                       <output id="at"></output>
                     </label>
-                    <button id="followLiquid" aria-pressed="false" data-tip="各時刻で液層の中央に最も近い断面を選びます" hidden>
-                      液層を追跡
+                    <button id="followLiquid" aria-pressed="false" data-tip="時刻が変わっても、液体の層の真ん中に近い断面を選び続けます" hidden>
+                      液体を追う
                     </button>
                   </div>
                   <span class="fill"></span>
-                  <div class="glass" id="modeBox"><div id="modes" class="seg small" role="group" aria-label="見せ方"></div></div>
+                  <div class="glass" id="modeBox"><div id="modes" class="seg" role="group" aria-label="見せ方"></div></div>
                   <div class="glass tools">
-                    <button id="views" class="icon" data-tip="見る向き" aria-label="見る向き"><i data-icon="cube"></i></button>
-                    <button id="ruler" class="icon" aria-pressed="false" data-tip="距離を測る" aria-label="距離を測る"><i data-icon="ruler"></i></button>
-                    <button id="compare" class="icon" data-tip="別の結果と並べる" aria-label="別の結果と並べる"><i data-icon="compare"></i></button>
-                    <button id="camera" class="icon" data-tip="画像・動画にする" aria-label="画像・動画にする"><i data-icon="camera"></i></button>
-                    <button id="fit" class="icon" data-tip="全体を表示" aria-label="表示をリセット"><i data-icon="fit"></i></button>
-                    <button id="expand" class="icon" aria-pressed="false" data-tip="大きく表示" aria-label="大きく表示"><i data-icon="expand"></i></button>
+                    <button id="views" data-tip="見る向きを選びます"><i data-icon="cube"></i><span>向き</span></button>
+                    <button id="ruler" aria-pressed="false" data-tip="図の中の2か所の距離を測ります"><i data-icon="ruler"></i><span>測る</span></button>
+                    <button id="compare" data-tip="前の結果と上下に並べます"><i data-icon="compare"></i><span>比べる</span></button>
+                    <button id="camera" data-tip="図を画像や動画にします"><i data-icon="camera"></i><span>写す</span></button>
+                    <button id="fit" data-tip="動かした図を元の位置に戻します"><i data-icon="fit"></i><span>戻す</span></button>
+                    <button id="expand" aria-pressed="false" data-tip="図を画面いっぱいに広げます"><i data-icon="expand"></i><span>広げる</span></button>
                   </div>
                 </div>
                 <div class="bar lowbar">
-                  <button class="glass legend" id="legend" data-tip="色の範囲と配色を変える">
+                  <button class="glass legend" id="legend" data-tip="色の範囲と配色を変えます">
                     <span id="unit"></span>
                     <span class="scaleRow"><span id="min"></span><span id="scale"><i id="needle" hidden></i></span><span id="max"></span></span>
                   </button>
@@ -158,36 +158,37 @@
               </div>
               <div id="second" hidden></div>
               <div id="player" hidden>
-                <button id="play" class="icon round" aria-label="再生"><i data-icon="play"></i></button>
+                <button id="play" class="round" aria-label="再生"><i data-icon="play"></i></button>
                 <div class="track">
                   <canvas id="spark" aria-hidden="true"></canvas>
                   <input id="frame" aria-label="時刻" type="range" min="0" />
                 </div>
                 <output id="time"></output>
                 <select id="rate" aria-label="再生の速さ"></select>
-                <button id="last" class="ghost">最終場</button>
+                <button id="last" class="soft">最後へ</button>
               </div>
             </section>
             <div id="summary"></div>
             <div class="lower">
-              <div class="seg tabs" id="tabs" role="tablist" aria-label="出力項目">
+              <div class="seg tabs" id="tabs" role="tablist" aria-label="くわしい結果">
                 <button data-tab="arc" hidden>加熱の内訳</button>
-                <button data-tab="impact" hidden>波と収支</button>
-                <button data-tab="inference" hidden>物性識別</button>
-                <button data-tab="sensors" hidden>熱流束</button>
-                <button data-tab="checks">検査<span id="badge"></span></button>
+                <button data-tab="impact" hidden>波と加熱</button>
+                <button data-tab="inference" hidden>物性を言い当てる</button>
+                <button data-tab="sensors" hidden>熱の流れ</button>
                 <button data-tab="graphs">グラフ</button>
-                <button data-tab="metrics">物理量</button>
-                <button data-tab="bound">誤差保証</button>
-                <button data-tab="scope">適用範囲</button>
-                <button data-tab="config">計算条件</button>
+                <button data-tab="checks">検査<span id="badge"></span></button>
+                <button data-tab="metrics">すべての数値</button>
+                <button data-tab="bound">誤差の上限</button>
+                <button data-tab="scope">あてはまる範囲</button>
+                <button data-tab="config">使った条件</button>
               </div>
               <div id="panel"></div>
             </div>
             <footer id="bottom">
+              <span id="stamp"></span>
               <span id="method"></span>
               <span id="verified" role="status"></span>
-              <button id="verify" class="soft">記録を再検査</button>
+              <button id="verify" class="soft">記録を確かめ直す</button>
             </footer>
           </article>
         </main>
@@ -195,6 +196,7 @@
         <aside id="setupPane" aria-label="計算の条件">
           <div class="setupHead">
             <div id="depth" class="seg" role="group" aria-label="条件の詳しさ"></div>
+            <button id="closeSetup" class="icon" aria-label="条件の欄を閉じる"><i data-icon="close"></i></button>
           </div>
           <div class="scroller" id="setup">
             <div class="setupTitle">
@@ -205,7 +207,7 @@
             <label class="over">例題<select id="preset"></select></label>
             <div id="easy"></div>
             <div id="form"></div>
-            <label class="over">保存名<input id="label" maxlength="80" autocomplete="off" /></label>
+            <label class="over">保存する名前<input id="label" maxlength="80" autocomplete="off" /></label>
             <div id="batchFields">
               <label class="batch"><span id="studyLabel">格子を3段階で比較</span><input type="checkbox" id="study" class="switch" /></label>
               <div hidden id="sizes">
@@ -216,8 +218,8 @@
           </div>
           <div id="footer">
             <p id="error" role="alert" hidden></p>
-            <button class="primary" id="solve"><span>この条件で計算</span><kbd>⌘↵</kbd></button>
-            <p id="promise">端末内で計算・自動保存</p>
+            <button class="primary big" id="solve"><span>この条件で計算</span><kbd>⌘↵</kbd></button>
+            <p id="promise">この Mac の中だけで計算します</p>
           </div>
         </aside>
       </section>
@@ -236,7 +238,7 @@
     </dialog>
     <dialog id="thermo" aria-labelledby="thermoTitle">
       <div class="dialogHead">
-        <h2 id="thermoTitle">物性表から加熱を絞る</h2>
+        <h2 id="thermoTitle">測定値から加熱を絞る</h2>
         <button id="ctClose" class="soft icon" aria-label="閉じる"><i data-icon="close"></i></button>
       </div>
       <div class="ctBody">
@@ -264,7 +266,7 @@
             <label class="param"><span>答えの点の温度は、これより上</span><input id="ctT" required value="3" maxlength="56" /></label>
             <label class="param"><span>答えの点の圧力は、これより上</span><input id="ctP" required value="0" maxlength="56" /></label>
             <label class="param"><span>なめらかさの上限の逆数 t</span><input id="ctTime" placeholder="指定なし" value="1" maxlength="56" /></label>
-            <label class="param"><span>小数の桁数</span><input id="ctDigits" type="number" min="0" max="24" step="1" required value="12" /></label>
+            <label class="param"><span>小数の桁数</span><input id="ctDigits" type="number" min="0" max="24" step="1" required value="4" /></label>
           </div>
           <p class="fine">点の番号は見出しの行を除いて1から数えます。下限が分からなければ 0 にします。</p>
           <p id="ctError" role="alert" hidden></p>

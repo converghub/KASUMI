@@ -300,11 +300,21 @@ function hint(node) {
   tip.style.top = (a.bottom + t + 12 < innerHeight ? a.bottom + 7 : a.top - t - 7) + 'px';
 }
 export function hints() {
-  addEventListener('pointerover', (e) => {
+  // A press can bring something new under a resting pointer. That is not a
+  // question, so wait until the pointer moves.
+  let resting = false;
+  const over = (e) => {
     clearTimeout(waiting);
     const node = e.target.closest?.('[data-tip]');
-    if (!node || e.pointerType === 'touch') return void ($('tip').hidden = true);
+    if (!node || resting || e.pointerType === 'touch') return void ($('tip').hidden = true);
     waiting = setTimeout(() => node.isConnected && hint(node), $('tip').hidden ? 420 : 60);
+  };
+  addEventListener('pointerover', over);
+  addEventListener('pointerdown', () => (resting = true), true);
+  addEventListener('pointermove', (e) => {
+    if (!resting || (!e.movementX && !e.movementY)) return;
+    resting = false;
+    over(e);
   });
   addEventListener('focusin', (e) => {
     const node = e.target.closest?.('[data-tip]');

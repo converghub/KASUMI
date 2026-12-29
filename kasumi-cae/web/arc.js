@@ -1,11 +1,17 @@
 // A counterfactual allocation changes the work and heat together. It never
 // edits the saved row. Error guarantees apply only to the exported readings.
 import { $, el, h, fmt, boundText } from './util.js';
+import { fillRange } from './ui.js';
 
 const mid = ([a, b]) => a + (b - a) / 2;
-const number = (v) => fmt(v, 9);
-const upper = (x) => boundText(x[1], true, 10);
-const lower = (x) => boundText(x[0], false, 10);
+const number = (v) => fmt(v, 5);
+const upper = (x, n = 10) => boundText(x[1], true, n);
+const lower = (x, n = 10) => boundText(x[0], false, n);
+// A value cut to a few digits, with the bound widened by what was cut off.
+export const brief = ({ value, radius }) => {
+  const short = Number(value.toPrecision(5));
+  return [fmt(value, 5), boundText(radius[1] + Math.abs(value - short), true, 3)];
+};
 const block = (cls, ...nodes) => {
   const node = h('div', ...nodes);
   node.className = cls;
@@ -67,7 +73,7 @@ function forceBalance(q) {
     for (const { key, bar, amount, percent } of rows) {
       const v = key === 'shock' ? mid(q.shock_lower) + fraction * width : mid(q[key]);
       amount.textContent = number(v);
-      percent.textContent = fmt((100 * v) / heat, 4) + '%';
+      percent.textContent = fmt((100 * v) / heat, 3) + '%';
       bar.style.width = (100 * v) / heat + '%';
     }
     total.lastChild.textContent = number(heat);
@@ -105,21 +111,18 @@ export function arcView(out, arc, parameters) {
     note,
     el(
       'p',
-      '動かすと加熱と仕事の分け方だけが変わり、上の図の圧力・温度・流れは変わりません。だから測定だけでは、どちらの材料かを見分けられません。試した値は保存されません。',
+      '動かしても、上の図の圧力・温度・流れは変わりません。変わるのは、加熱と仕事の分け方だけです。だから測定だけでは、どの材料かを見分けられません。',
     ),
-    line(
-      '加熱の合計がとり得る範囲（両端を除く）',
-      '(' + lower(q.total_lower) + ', ' + upper(q.total_upper) + ')',
-      true,
-    ),
-    line('範囲の真ん中（保存した値）', String(arc.printed.total.value)),
-    line('真ん中の値の誤差の上限', upper(arc.printed.total.radius)),
+    line('加熱の合計がとり得る範囲', lower(q.total_lower, 5) + ' 〜 ' + upper(q.total_upper, 5), true),
+    line('範囲の真ん中', brief(arc.printed.total)[0]),
+    line('真ん中を答えにしたときの誤差の上限', brief(arc.printed.total)[1]),
     scene,
   );
   const draw = (x, preview) => {
     reset.disabled = !preview;
-    status.textContent = preview ? '試している値（近似で表示）' : '計算したときの値（近似で表示）';
-    frac.textContent = fmt(100 * x, 8) + '%';
+    status.textContent = preview ? '試している値' : '計算したときの値';
+    frac.textContent = fmt(100 * x, 4) + '%';
+    fillRange(slider);
     ledger.update(x);
   };
   slider.oninput = () => draw(+slider.value / 1e6, true);

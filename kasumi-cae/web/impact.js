@@ -45,7 +45,7 @@ function diagram(data) {
   const X = (x) => 18 + (424 * (x - left)) / (right - left);
   const Y = (t) => 184 - (162 * (t - start)) / (F - start);
   const s = svgNode('svg', {
-    viewBox: '0 0 460 211',
+    viewBox: '0 0 460 214',
     role: 'img',
     'aria-label': '横は位置 x、縦は時刻 t。気液と液固の界面と波の進行を表します。',
   });
@@ -175,36 +175,36 @@ function diagram(data) {
     [(D + right) / 2, '固体'],
   ]) {
     if (label === '液体' && X(D) - X(0) < 28) continue;
-    add('text', { x: X(x), y: 201, fill: '#c1d8db', 'text-anchor': 'middle', 'font-size': 11 }, label);
+    add('text', { x: X(x), y: 204, fill: '#dcebed', 'text-anchor': 'middle', 'font-size': 13.6 }, label);
   }
-  add('text', { x: 13, y: 14, fill: '#d4ebeb', 'font-size': 11 }, 't ↑');
-  add('text', { x: 447, y: 14, fill: '#d4ebeb', 'text-anchor': 'end', 'font-size': 11 }, 'x →');
+  add('text', { x: 13, y: 15, fill: '#e2f1f1', 'font-size': 13.6 }, 't ↑');
+  add('text', { x: 447, y: 15, fill: '#e2f1f1', 'text-anchor': 'end', 'font-size': 13.6 }, 'x →');
   s.onclick = (e) => {
     const r = s.getBoundingClientRect();
-    const y = clamp((211 * (e.clientY - r.top)) / r.height, 22, 184);
+    const y = clamp((214 * (e.clientY - r.top)) / r.height, 22, 184);
     seek(rows.reduce((j, v, i) => (Math.abs(v - y) < Math.abs(rows[j] - y) ? i : j), 0));
   };
   const buttons = box('impactSteps');
-  for (const [i, name] of ['入射', '気液面', '液固面', '最終'].entries()) {
+  for (const [i, name] of ['当たる前', '液体に入る', '固体に入る', '最後'].entries()) {
     const b = el('button', name);
     const step = [0, 8, 16, rows.length - 1][i];
     b.dataset.impactStep = step;
     b.onclick = () => seek(step);
     buttons.append(b);
   }
-  const wave = (m) => ['膨張扇', '無反射', '衝撃波'][m + 1];
+  const wave = (m) => ['広がる波が返る', '跳ね返りなし', '衝撃波が返る'][m + 1];
   return box(
     'impactDiagram',
     box(
       'impactTitle',
-      h('strong', '波の進行'),
-      el('span', '気体 ' + wave(reflection[0]) + '　液体 ' + wave(reflection[1])),
+      h('strong', '波の進み方'),
+      el('span', '気体へ' + wave(reflection[0]) + '・液体へ' + wave(reflection[1])),
     ),
     s,
     buttons,
     el(
       'p',
-      '図か時点を選ぶと、上の断面が切り替わります。橙は衝撃波、水色は膨張扇、破線は移動する界面です。',
+      '図か下のボタンを押すと、上の図の時刻が変わります。橙は衝撃波、水色は広がる波、破線は動く境目です。',
     ),
   );
 }
@@ -216,15 +216,15 @@ function line(label, value, emphasis = false) {
 function bars(q) {
   const entries = [
     ['shock', '衝撃波', 'var(--c2)'],
-    ['drag', '成分間抵抗', 'var(--c1)'],
-    ['viscous', '液体の粘性', 'var(--c3)'],
-    ['solid', '固体の粘性', 'var(--c5)'],
-    ['slip', '界面の滑り', 'var(--c4)'],
+    ['drag', '混ざった二成分のこすれ', 'var(--c1)'],
+    ['viscous', '液体の粘り', 'var(--c3)'],
+    ['solid', '固体の粘り', 'var(--c5)'],
+    ['slip', '液体と固体の境目の滑り', 'var(--c4)'],
   ];
   const strip = box('impactStrip');
   const table = box(
     'impactBudget',
-    box('impactTitle', h('strong', '物理加熱の内訳'), el('span', '全観測期間・無次元')),
+    box('impactTitle', h('strong', '加熱の内訳'), el('span', '見ている時間の全体')),
     strip,
   );
   for (const [k, name, color] of entries) {
@@ -238,17 +238,17 @@ function bars(q) {
     const row = box(
       'impactLine',
       h('span', dot, name),
-      el('small', fmt(percent, 4) + '%'),
-      el('b', text(q[k])),
+      el('small', fmt(percent, 3) + '%'),
+      el('b', text(q[k], 5)),
     );
     row.title = bounds(q[k], 12);
     table.append(row);
   }
   table.append(
-    line('合計', text(q.total), true),
-    line('可逆仕事', text(q.work)),
-    line('境界からの正味流出', text(q.exterior)),
-    line('内部エネルギー変化', text(q.storage), true),
+    line('加熱の合計', text(q.total, 5), true),
+    line('＋ 圧縮の仕事', text(q.work, 5)),
+    line('− 境目の外へ出た量', text(q.exterior, 5)),
+    line('＝ 内部エネルギーの変化', text(q.storage, 5), true),
   );
   return table;
 }
@@ -261,14 +261,14 @@ export function balanceView(out, data) {
   );
   const inference = el(
     'button',
-    rec.pair ? '同じ圧力の二物性を比べる →' : '観測から入射加熱を絞る →',
+    rec.pair ? '同じ圧力になる2つの材料を比べる' : '測定から、当たる波の加熱を絞る',
     'soft',
   );
   inference.onclick = () => document.querySelector('[data-tab="inference"]').click();
   out.append(
     box(
       'impactFoot',
-      el('p', '内部エネルギー変化 ＝ 可逆仕事 ＋ 物理加熱 − 境界からの正味流出'),
+      el('p', '入った量と出た量を足し引きすると、内部エネルギーの変化と一致します。'),
       inference,
     ),
   );

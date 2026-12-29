@@ -8,7 +8,6 @@ import {
   fmt,
   clamp,
   ctx2d,
-  modelNames,
   modelDim,
   isBody,
   icon,
@@ -16,7 +15,7 @@ import {
   keep,
 } from './util.js';
 import { segmented, pretty, slider, term, toast } from './ui.js';
-import { fluids, fluidOf, reynolds, regime, length, pace, kindTexts, celsius } from './guide.js';
+import { fluids, fluidOf, reynolds, regime, length, pace, kindTexts, celsius, titleOf, topics } from './guide.js';
 
 const gridLevels = [32, 48, 64, 96, 128, 192];
 
@@ -88,8 +87,8 @@ export function presetValues(model, j) {
 
 function selectFile(shape) {
   const ext = shape === 'solid' ? '.step,.stp,.stl,.obj' : '.csv,.txt,.dat';
-  const help = shape === 'solid' ? '単一の閉じた立体 · 24 MiB 以下' : '外周順に x,y の2列 · 3〜500点';
-  return { ext, help: help + '。中心を外接箱の中央に移し、最大幅に合わせます。' };
+  const help = shape === 'solid' ? 'すき間なく閉じた1つの立体（24 MiB 以下）' : '輪郭をたどる順に x,y を並べた2列（3〜500点）';
+  return { ext, help: help + '。大きさと位置は、下の「大きさ」と図で決めます。' };
 }
 
 // ---- pictures for the shape buttons ---------------------------------------
@@ -116,8 +115,8 @@ const glyphs = {
 function glyph(path) {
   const svg = icon('aero');
   svg.firstChild.setAttribute('d', path);
-  svg.setAttribute('width', 24);
-  svg.setAttribute('height', 24);
+  svg.setAttribute('width', 30);
+  svg.setAttribute('height', 30);
   svg.setAttribute('stroke-width', 1.5);
   return svg;
 }
@@ -162,13 +161,6 @@ export class Inspector {
   constructor(models, onchange) {
     this.models = models;
     this.changed = onchange;
-    for (const [id, title] of Object.entries(modelNames)) {
-      const b = h('button', icon(id), h('span', title));
-      b.className = 'nav';
-      b.dataset.type = id;
-      $('models').append(b);
-      option($('filter'), title, id);
-    }
     this.level = settings.depth === 'full' ? 'full' : 'easy';
     this.depth = segmented(
       $('depth'),
@@ -209,13 +201,10 @@ export class Inspector {
     this.points = null;
     this.file = null;
     this.reuse = saved?.case.geometry ? saved : null;
-    document.querySelectorAll('#models button').forEach((b) => {
-      const active = b.dataset.type === id;
-      b.classList.toggle('on', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    setText('modelTitle', m.title);
-    setText('inputUnits', ['impact', 'arc'].includes(id) ? '無次元' : 'SI');
+    setText('modelTitle', topics[id][0]);
+    const bare = ['impact', 'arc'].includes(id);
+    setText('inputUnits', bare ? '無次元' : 'SI');
+    show('inputUnits', bare);
     setText('studyLabel', { arc: '図の細かさを3段階で比較', impact: '時間刻みを3段階で比較' }[id] || '格子を3段階で比較');
     setText('description', kindTexts[id]);
     $('preset').replaceChildren();
@@ -226,10 +215,10 @@ export class Inspector {
       );
     else if (saved) index = -1;
     if (index < 0) option($('preset'), '履歴の条件', -1);
-    m.presets.forEach((s, j) => option($('preset'), s.name, j));
+    m.presets.forEach((s, j) => option($('preset'), titleOf(id, j) || s.name, j));
     $('preset').value = String(index);
     if (index < 0) $('preset').options[0].disabled = true;
-    $('label').value = saved ? saved.case.label : m.presets[index].name;
+    $('label').value = saved ? saved.name : titleOf(id, index) || m.presets[index].name;
     this.buildForm();
     this.buildEasy();
     $('study').checked = false;
@@ -678,7 +667,7 @@ export class Inspector {
       );
     if (!this.custom && Object.keys(this.start).some((k) => p[k] !== this.start[k])) {
       const base = this.fields.get('shape') || this.fields.get('case') || this.fields.get('mode');
-      $('label').value = (base?.ctrl.selectedOptions[0]?.text || this.m.title) + ' · 変更条件';
+      $('label').value = (base?.ctrl.selectedOptions[0]?.text || this.m.title) + ' · 条件を変更';
     }
     this.sync();
     this.sketch();
@@ -717,7 +706,7 @@ export class Inspector {
     // Just tall enough for the channel or the tank at the full width.
     const ratio = body ? p.height / p.length : this.id === 'arc' ? p.radius / (4 + p.radius) : 0.25;
     if (ratio > 0 && Number.isFinite(ratio))
-      canvas.style.height = clamp((canvas.clientWidth - 34) * ratio + 28, 56, 150) + 'px';
+      canvas.style.height = clamp((canvas.clientWidth - 40) * ratio + 34, 70, 176) + 'px';
     const env = ctx2d(canvas);
     if (body) this.sketchFlow(env);
     else if (this.id === 'arc') this.sketchArc(env);
@@ -729,11 +718,11 @@ export class Inspector {
     if (!(R > 0)) return;
     const ink = getComputedStyle(document.documentElement);
     const color = (k) => ink.getPropertyValue(k).trim();
-    const scale = Math.min((w - 4) / (4 + R), (H0 - 24) / R);
+    const scale = Math.min((w - 4) / (4 + R), (H0 - 28) / R);
     const W = (4 + R) * scale,
       H = R * scale,
       x = (w - W) / 2,
-      y = (H0 - 18 - H) / 2;
+      y = (H0 - 22 - H) / 2;
     const X = (v) => x + (v + 2 + R) * scale;
     c.save();
     c.beginPath();
@@ -757,7 +746,7 @@ export class Inspector {
     c.fillRect(X(1), y, scale + 1, H);
     c.restore();
     c.fillStyle = color('--mute');
-    c.font = '11px ' + color('--sans');
+    c.font = '14px ' + color('--sans');
     c.textAlign = 'center';
     const edge = -1 - R * Math.sqrt(0.75);
     for (const [name, at] of [
@@ -766,19 +755,19 @@ export class Inspector {
       ['液体', 0.5],
       ['固体', 1.5],
     ])
-      c.fillText(name, X(at), y + H + 15);
+      c.fillText(name, X(at), y + H + 18);
     this.figure.lastChild.textContent = '衝撃波が進む向きに沿って見た断面';
   }
   sketchFlow({ c, w, h: H0 }) {
     const p = this.p;
-    const scale = Math.min((w - 34) / p.length, (H0 - 26) / p.height);
+    const scale = Math.min((w - 40) / p.length, (H0 - 34) / p.height);
     if (!(scale > 0) || !Number.isFinite(scale)) return;
     const ink = getComputedStyle(document.documentElement);
     const color = (k) => ink.getPropertyValue(k).trim();
     const W = p.length * scale,
       H = p.height * scale,
-      x = (w - W) / 2 + 8,
-      y = (H0 + H) / 2;
+      x = (w - W) / 2 + 10,
+      y = (H0 - 20 + H) / 2;
     this.mapping = { x, y, scale };
     const d = modelDim(this.id, p);
     const proxy = p.shape === 'solid' || (p.shape === 'profile' && !this.points);
@@ -788,16 +777,16 @@ export class Inspector {
     c.roundRect(x, y - H, W, H, 3);
     c.fill();
     c.strokeStyle = color('--faint');
-    c.lineWidth = 1.3;
+    c.lineWidth = 1.7;
     c.lineCap = 'round';
     for (let i = 1; i <= 3; i++) {
       const cy = y - (i * H) / 4;
       c.beginPath();
-      c.moveTo(x - 15, cy);
-      c.lineTo(x - 4, cy);
-      c.moveTo(x - 7, cy - 3);
-      c.lineTo(x - 4, cy);
-      c.lineTo(x - 7, cy + 3);
+      c.moveTo(x - 19, cy);
+      c.lineTo(x - 5, cy);
+      c.moveTo(x - 9, cy - 4);
+      c.lineTo(x - 5, cy);
+      c.lineTo(x - 9, cy + 4);
       c.stroke();
     }
     if (!Number.isFinite(p.size) || p.size <= 0) return;
@@ -825,20 +814,20 @@ export class Inspector {
     c.fill();
     c.restore();
     c.fillStyle = color('--mute');
-    c.font = '10px ui-monospace, Menlo, monospace';
+    c.font = '14px ' + color('--sans');
     c.textAlign = 'right';
-    c.fillText(length(p.length), x + W, Math.min(H0 - 1, y + 12));
+    c.fillText(length(p.length), x + W, Math.min(H0 - 3, y + 17));
   }
   sketchTank({ c, w, h: H0 }) {
     const p = this.p,
       L = p.length,
       T = L / 4;
-    const scale = Math.min((w - 24) / L, (H0 - 26) / T);
+    const scale = Math.min((w - 4) / L, (H0 - 26) / T);
     if (!(scale > 0) || !Number.isFinite(scale)) return;
     const ink = getComputedStyle(document.documentElement);
     const color = (k) => ink.getPropertyValue(k).trim();
     const x = (w - L * scale) / 2,
-      y = (H0 + T * scale) / 2;
+      y = (H0 - 20 + T * scale) / 2;
     const X = (v) => x + v * scale,
       Y = (v) => y - v * scale;
     c.save();
@@ -867,9 +856,9 @@ export class Inspector {
     }
     c.restore();
     c.fillStyle = color('--mute');
-    c.font = '10px ui-monospace, Menlo, monospace';
+    c.font = '14px ' + color('--sans');
     c.textAlign = 'right';
-    c.fillText(length(L), X(L), Math.min(H0 - 1, y + 12));
+    c.fillText(length(L), X(L), Math.min(H0 - 3, y + 17));
     this.figure.lastChild.textContent = '始まりの形を横から見た図';
   }
   drag(canvas) {

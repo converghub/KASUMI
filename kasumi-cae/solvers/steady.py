@@ -303,7 +303,7 @@ SPECS["pipe"]["presets"] = [
     {"name": "同心二重管", "values": {"shape": "annular", "resolution": 4}},
 ]
 SPECS["thermal"]["presets"] = [
-    {"name": "加熱円柱", "values": {"resolution": 10}},
+    {"name": "加熱円柱", "values": {"resolution": 5, "levels": 1}},
     {
         "name": "加熱平板",
         "values": {"shape": "channel", "heating": "wall", "speed": 0.03},

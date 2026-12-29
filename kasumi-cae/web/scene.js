@@ -257,29 +257,29 @@ export function drawPlane({ c, w, h }, a, v) {
       // Label outside the field so the marker never replaces data.
       c.save();
       c.fillStyle = '#ededf0';
-      c.font = '600 11px system-ui, sans-serif';
+      c.font = '600 14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
       c.textAlign = 'center';
       const label = '液層幅 ' + fmt(r - l, 4);
       const pad = c.measureText(label).width / 2 + 4;
-      c.fillText(label, clamp(p, pad, w - pad), top - 6);
+      c.fillText(label, clamp(p, pad, w - pad), top - 9);
       c.beginPath();
-      c.moveTo(p - 3, top - 4);
-      c.lineTo(p + 3, top - 4);
+      c.moveTo(p - 4, top - 5);
+      c.lineTo(p + 4, top - 5);
       c.lineTo(p, top);
       c.fill();
       c.restore();
     }
   }
   if (v.cover) return null;
-  c.fillStyle = 'rgba(235,235,240,.58)';
-  c.strokeStyle = 'rgba(235,235,240,.3)';
-  c.font = '10.5px ui-monospace, Menlo, monospace';
+  c.fillStyle = 'rgba(238,238,243,.82)';
+  c.strokeStyle = 'rgba(235,235,240,.4)';
+  c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
   function ticks(axis, size, A, B, screenLen) {
     c.textAlign = axis ? 'right' : 'center';
     const low = axis ? up : left,
       high = axis ? h - down : w - right;
     const baseline = axis ? clamp(x, left, w - right) : clamp(y + H, up, h - down);
-    const max = Math.floor(Math.max(2, Math.min(high - low, size) / (axis ? 52 : 93)));
+    const max = Math.floor(Math.max(2, Math.min(high - low, size) / (axis ? 56 : 112)));
     const start = axis ? clamp((y + H - high) / size, 0, 1) : clamp((low - x) / size, 0, 1);
     const end = axis ? clamp((y + H - low) / size, 0, 1) : clamp((high - x) / size, 0, 1);
     // Labels name the exact coordinate of their mark.
@@ -291,18 +291,14 @@ export function drawPlane({ c, w, h }, a, v) {
       c.moveTo(px, py);
       c.lineTo(px - (axis ? 4 : 0), py + (axis ? 0 : 4));
       c.stroke();
-      c.fillText(fmt(value, 8), px - (axis ? 8 : 0), py + (axis ? 3 : 17));
+      c.fillText(fmt(value, 8), px - (axis ? 9 : 0), py + (axis ? 5 : 22));
     }
   }
   ticks(false, W, a.x[0], a.x.at(-1));
   ticks(true, H, a.y[0], a.y.at(-1));
-  c.fillStyle = 'rgba(235,235,240,.42)';
+  c.fillStyle = 'rgba(238,238,243,.72)';
   c.textAlign = 'right';
-  c.fillText(
-    a.m.axes.split('').join(' · ') + '  無次元',
-    w - right,
-    up - 8,
-  );
+  c.fillText('横 ' + a.m.axes[0] + ' ・ 縦 ' + a.m.axes[1] + '（無次元）', w - right, up - 9);
   return (px, py) => {
     if (a.m.rectilinear && (px < x || px > x + W || py < y || py > y + H)) return null;
     const i = Math.round(column(a, (px - x) / W)),
