@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KASUMI · WP 23 · 65相の摩擦熱</title>
+<style>
+:root{--ink:#132e3a;--dim:#526570;--rule:#cfdbd8;--a:#00685f;--b:#a64621;--tint:#e0f2eb}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:990px;padding:20px 28px 36px;margin:auto}
+header,.row,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--rule);padding-bottom:13px;color:var(--a);font-size:13px;letter-spacing:.13em;font-weight:700}
+h1{font-size:clamp(23px,3.5vw,36px);letter-spacing:-.02em;line-height:1.3;margin:26px 0 10px;text-wrap:balance}
+p{margin:0 0 15px}
+section{background:white;border:1px solid var(--rule);border-radius:16px;box-shadow:0 4px 12px #193b3610;padding:20px 25px}
+button{font:inherit;cursor:pointer;border:1px solid var(--rule);color:var(--ink);padding:6px 13px;border-radius:9px;background:white;font-size:13px;line-height:1.5;min-height:35px}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--a)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #cc8b2d;outline-offset:2px}
+sup{font-size:.74em;line-height:0}
+button sup{font-weight:600}
+@media(max-width:370px){.steps.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))}.steps button{grid-column:span 2}.steps button:nth-child(-n+2){grid-column:span 5}}
+.nav{flex-wrap:wrap}
+#time{font:600 21px/1.3 ui-monospace,monospace;white-space:nowrap}
+#plot{display:block;width:100%;height:260px;cursor:crosshair;touch-action:pan-y;user-select:none;margin:10px 0 0;overflow:visible}
+#axis{text-align:center;font-size:12px;color:var(--dim)}
+input[type=range]{width:100%;height:25px;accent-color:var(--a);cursor:ew-resize;margin:10px 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.steps button{min-width:45px;flex:auto;font-variant-numeric:tabular-nums}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0;border-block:1px solid var(--rule);padding:13px 0;text-align:center;font-variant-numeric:tabular-nums}
+.values>div+div{border-left:1px solid var(--rule)}
+.values b{display:block;font-size:clamp(18px,2.4vw,26px);line-height:1.45}
+.values span{font-size:13px;font-weight:600}
+.A{color:var(--a)}.B{color:var(--b)}
+#note{background:var(--tint);padding:11px 14px;border-radius:10px;font-size:14px;line-height:1.6}
+details{margin:18px 1px 0;line-height:1.7;font-size:14px}
+summary{cursor:pointer;color:var(--a);font-weight:600;margin-bottom:8px}
+a{color:var(--a);text-underline-offset:3px}
+footer{font-size:12px;color:var(--dim);margin:15px 1px}
+@media(max-width:580px){
+main{padding:12px 12px 22px}section{padding:12px}body{font-size:14px}
+h1{margin-top:20px}header{font-size:11px;letter-spacing:.09em}
+button{padding:6px 9px;font-size:12px}.values span{font-size:11px}.values b{font-size:clamp(13px,3.9vw,18px)}
+#plot{height:211px}#time{font-size:18px}.nav{gap:8px}.steps{gap:4px}.steps button{min-width:40px}
+#note{font-size:13px}.row{gap:5px}.values{margin:12px 0;padding:10px 0}
+}
+</style>
+<main>
+<header>KASUMI &nbsp; / &nbsp; WP 23 <button id="lang" type="button">English</button></header>
+<h1 data-en="Two identical readings, two very different heat histories">測定値が同じでも、熱の行方はここまで変わる</h1>
+<p data-en="These 65-phase flows agree at times 1 and 2. Each has two active rates. Move through time to compare the fractions of initial transverse energy released by drag.">65相の二つの流れで、時刻1と2の累積摩擦熱は完全に一致します。働く緩和率は各2個です。時刻を動かして、初期の横方向運動エネルギーの何％が熱に変わったかを比べてください。</p>
+<section>
+<div class="nav">
+<div class="row"><button id="early" data-en="First readings">測定時刻を拡大</button><button id="late" data-en="Long horizon">長期予測</button></div>
+<output id="time" for="seek"></output></div>
+<svg id="plot" role="img" aria-labelledby="description"></svg>
+<div id="axis"></div>
+<input id="seek" type="range" min="0" value="40">
+<div class="steps">
+<button data-set="1">T = 1</button><button data-set="2">T = 2</button>
+<button data-set="32">2<sup>32</sup></button><button data-set="40">2<sup>40</sup></button>
+<button data-set="48">2<sup>48</sup></button><button data-set="64">2<sup>64</sup></button>
+<button data-set="72">2<sup>72</sup></button>
+</div>
+<div class="values">
+<div class="A"><span data-en="A · solid">流れ A・実線</span><b id="a"></b></div>
+<div class="B"><span data-en="B · dashed">流れ B・破線</span><b id="b"></b></div>
+<div><span data-en="Abs. gap">熱量差の絶対値</span><b id="gap"></b></div>
+</div>
+<div id="note" role="status"></div>
+</section>
+<details>
+<summary data-en="Why can these flows agree?">初期の速さも全エネルギーの記録も同じなのに、なぜ差がつくのか</summary>
+<p data-en="The hidden signs of the transverse velocities assign energy to different relaxation modes. A releases most of its energy early. B stores almost all of it in a very slow mode. Both eventually approach 100%.">各相の横速度の符号が異なり、エネルギーが別の緩和モードに配分されます。流れ A は比較的早く熱を放出し、流れ B は非常に遅いモードがほとんどのエネルギーを蓄えます。最後は両方とも100％に近づきます。</p>
+<p data-en="The graph and all initial speeds agree. Every phase has the same total energy history in both solutions. Measuring at a third distinct positive time distinguishes these two-mode histories exactly in the absence of noise.">同じ相間抵抗のグラフを使い、各相の初期の速さと全時刻の全エネルギーが一致します。働く緩和率が高々2個なら、ほかの正の時刻で3回目の測定を誤差なく行うと熱の履歴は一意に決まります。</p>
+</details>
+<footer><span data-en="Time is dimensionless. Curves are numerical illustrations. Lean checks both exact matches and the entire shaded window. The example uses Euler shear flows.">時刻は無次元です。曲線と小数は近似表示です。三次元Eulerせん断流での2回の一致と、色付き区間の全時刻の差をLeanで証明しました。</span>
+<a href="https://github.com/converghub/KASUMI/blob/main/research/examples/late_pair.lean" data-en="Proof">証明</a> ·
+<a href="https://github.com/converghub/KASUMI/blob/main/research/records/free/README.md" data-en="Japanese notes">解説</a></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let en = false, early = false;
+const tr = (jp,english) => en ? english : jp;
+const items = Array.from(document.querySelectorAll("[data-en]"), el => [el, el.textContent]);
+</script>
+<script id="calculation">
+const A = 9223090561878032385 / 226682814268304848273409;
+const B = 556317520557300983722620284005815 / 6076841716220939333271535949553823159;
+// Forming 1 - 2^(-64) first would round the slowest rate to zero.
+const rates = [Math.log(1/4),Math.log(1/2),Math.log1p(-(2**-16)),Math.log1p(-(2**-64))];
+function values(t) {
+  const [p,q,r,s] = rates.map(l => -Math.expm1(t*l));
+  return [A*p+(1-A)*r,B*q+(1-B)*s];
+}
+// Use remaining energy at very late times to avoid subtracting two rounded ones.
+function distance(t,a,b){
+  if(t===1 || t===2) return 0;
+  if(a<0.5 || b<0.5) return Math.abs(a-b);
+  const [p,q,r,s]=rates.map(l=>Math.exp(t*l));
+  return Math.abs(A*p+(1-A)*r-B*q-(1-B)*s);
+}
+function format(v) {
+  if (v===0) return "0%";
+  if (v<1e-8) return "<0.000001%";
+  return (100*v).toFixed(v<.001 ? 6 : 3)+"%";
+}
+</script>
+<script>
+let scale;
+function draw() {
+  const plot = $("plot"), w = plot.clientWidth, h = plot.clientHeight;
+  const left = early ? 54 : 44, right = w-13, top = 14, base = h-28;
+  const span = early ? 4 : 72, ceiling = early ? .00012 : 1;
+  const time = q => early ? q : 2**q;
+  const X = q => left+(right-left)*q/span, Y = v => base-(base-top)*v/ceiling;
+  scale = {X,Y,time,base,top,left,right,span};
+  const label = tr("累積摩擦熱。流れAは実線、流れBは破線。","Cumulative drag heat. A is solid and B is dashed.");
+  let out = '<title id="description">'+label+'</title>';
+  const text = (x,y,s,c="#506974",anchor="middle") =>
+    '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="11.5" fill="'+c+'">'+s+'</text>';
+  if(!early) out+='<rect x="'+X(32)+'" y="'+top+'" width="'+(X(48)-X(32))+'" height="'+(base-top)+'" fill="#e0f2eb"/>';
+  const rows = early ? [0,.00004,.00008,.00012] : [0,.25,.5,.75,1];
+  for(const v of rows){
+    out+='<path stroke="#d9e1df" d="M'+left+' '+Y(v)+'H'+right+'"/>';
+    out+=text(left-6,Y(v)+4,(v*100).toFixed(early&&v ? 3 : 0)+'%',undefined,"end");
+  }
+  for(const q of early ? [0,1,2,3,4] : [0,16,32,48,64,72]) out+=text(X(q),base+19,q);
+  for(let i=0;i<2;i++){
+    const line = Array.from({length:721},(_,k)=>{
+      const q = span*k/720;
+      return (k ? "L" : "M")+X(q).toFixed(2)+" "+Y(values(time(q))[i]).toFixed(2);
+    }).join("");
+    out+='<path d="'+line+'" fill="none" stroke="'+(i ? "#a64621" : "#00685f")+
+      '" stroke-width="2.7" stroke-linejoin="round"'+(i ? ' stroke-dasharray="6 4"' : '')+'/>';
+  }
+  if(early){
+    for(const t of [1,2]) out+='<circle cx="'+X(t)+'" cy="'+Y(values(t)[0])+'" r="6" fill="white" stroke="#132e3a" stroke-width="2"/>';
+    out+=text(X(3.7),Y(values(3.7)[0])-10,"A","#00685f")+text(X(3.7),Y(values(3.7)[1])+18,"B","#a64621");
+  }else{
+    out+=text(X(24),top+20,"A","#00685f")+text(X(55),base-13,"B","#a64621");
+  }
+  plot.innerHTML = out+'<g id="cursor"></g>';
+  $("axis").textContent = early ? tr("時刻 T（線形目盛）","Time T · linear scale") :
+    tr("時刻の対数 log₂ T  ／  緑の帯は証明区間","Log₂ T · shaded region is the proved interval");
+  update();
+}
+function update(){
+  const q=+$("seek").value, {X,Y,time,base,top}=scale, t=time(q);
+  const [a,b]=values(t), matched=t===1 || t===2;
+  const x=X(q), y=Y(a), z=Y(b), gap=distance(t,a,b);
+  $("cursor").innerHTML = '<path d="M'+x+' '+top+'V'+base+'" stroke="#132e3a" stroke-dasharray="3 3"/>'+
+    '<circle cx="'+x+'" cy="'+z+'" r="6" stroke="white" stroke-width="1.5" fill="#a64621"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="'+(Math.abs(y-z)<9 ? 3 : 6)+'" stroke="white" stroke-width="1.5" fill="#00685f"/>';
+  $("time").innerHTML = early ? "T = "+q : "T = 2<sup>"+q+"</sup>";
+  $("seek").setAttribute("aria-valuetext",$("time").innerHTML.replace("<sup>","^").replace("</sup>",""));
+  $("a").textContent=format(a);$("b").textContent=format(b);$("gap").textContent=format(gap);
+  for(const btn of document.querySelectorAll("[data-set]")){
+    const v=+btn.dataset.set;
+    btn.setAttribute("aria-pressed",String((v<=2)===early && v===q));
+  }
+  let note;
+  if(matched) note=tr("測定値は厳密に一致します。もう一方の測定時刻でも同じ値を示します。","The two flows agree exactly here and at the other measurement time.");
+  else if(!early && q>=32 && q<=48) note=tr("証明区間では常に差が99.98％を超えます。どちらの流れか分からず同じ値を予測すると、少なくとも一方の誤差が49.99％を超えます。","Throughout this interval the gap exceeds 99.98%. Any common prediction misses at least one flow by more than 49.99% of the initial energy.");
+  else if(!early && q>48) note=tr("流れ B の遅いモードもやがて熱を放出します。両者は100％に近づき、差はゼロに向かいます。","B eventually releases its energy as well. Both curves tend to 100% and the gap tends to zero.");
+  else note=tr("時刻1と2の測定を手掛かりに、長期予測と比べてください。","Compare the two exact readings with the long-horizon gap.");
+  if(!early && q>1 && q<32) note=tr("流れ A が先に熱を放出します。緑の帯に進むと、二つの値はほぼ全幅まで離れます。","A releases heat earlier. In the shaded interval the gap spans almost the entire range.");
+  $("note").textContent=note;
+}
+function mode(first,q){
+  early=first;
+  $("early").setAttribute("aria-pressed",String(first));
+  $("late").setAttribute("aria-pressed",String(!first));
+  const seek=$("seek");
+  seek.max=first?4:72;seek.step=first ? 0.01 : 0.05;seek.value=q;
+  seek.setAttribute("aria-label",first?tr("時刻","Time"):tr("時刻の対数","Log time"));
+  draw();
+}
+$("early").onclick=()=>mode(true,1);
+$("late").onclick=()=>mode(false,40);
+$("seek").oninput=update;
+for(const btn of document.querySelectorAll("[data-set]")) btn.onclick=()=>mode(+btn.dataset.set<=2,+btn.dataset.set);
+function move(event){
+  const {left,right,span}=scale;
+  const x=event.clientX-$("plot").getBoundingClientRect().left;
+  $("seek").value=span*Math.max(0,Math.min(1,(x-left)/(right-left)));
+  update();
+}
+$("plot").onpointerdown=e=>{$("plot").setPointerCapture(e.pointerId);move(e)};
+$("plot").onpointermove=e=>{if($("plot").hasPointerCapture(e.pointerId)) move(e)};
+$("lang").onclick=()=>{
+  en=!en;document.documentElement.lang=en?"en":"ja";
+  $("lang").textContent=en?"日本語":"English";
+  document.title=tr("KASUMI · WP 23 · 65相の摩擦熱","KASUMI · WP 23 · Drag heat in 65 phases");
+  items.forEach(([el,jp])=>el.textContent=tr(jp,el.dataset.en));
+  mode(early,+$("seek").value);
+};
+window.addEventListener("resize",draw);
+mode(false,40);
+</script>
+</html>

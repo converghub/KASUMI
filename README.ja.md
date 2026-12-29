@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 測定回数と摩擦熱の予測誤差を調べる
 
+[第23稿](research/records/free/README.md)では、緩和率の候補を事前に与えずに摩擦熱の予測誤差を評価します。[長期予測の必要十分条件](research/examples/accumulation.lean#L310)は、許される正の緩和率が飛び飛びでも成立します。[65相の例](research/examples/late_pair.lean#L94)では、2回の正確な熱測定と各相の全エネルギーの履歴が一致しても、その後の長い期間に熱量差が初期エネルギーの99.98%を超えます。[日英デモ](research/examples/free.html)で二つの流れを比較できます。[測定計画の評価](research/examples/free_heat.py)と、[不等間隔の実測値から予測区間を求めるツール](research/examples/heat_interval.py)を用意しました。
+
 [第22稿のデモ](research/examples/thermal.html)を保存してブラウザで開くと、初期の速さと全エネルギーの履歴が同じ2つの流れを比較できます。測定時刻を変えてから「測定を1回追加」を試してください。既知の緩和率をもつせん断流で予測に必要な測定回数を[Leanで証明](research/proofs/formal/ThermalMain.lean)しました。[日本語解説と検証手順](research/records/thermal/README.md)に適用条件を示します。CAEアプリから独立して動く研究用の計算例です。
 
 ## 物体を置いて試す

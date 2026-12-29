@@ -16,6 +16,8 @@ Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the
 
 ## Predict drag heat from sparse measurements
 
+[WP 23](research/output/pdf/free.pdf) removes the prescribed rate catalogue. The [long-range criterion](research/examples/accumulation.lean#L310) applies even to discrete rates approaching zero. Two [65-phase shear flows](research/examples/late_pair.lean#L94) agree on two exact heat readings and every phase energy history, yet their heat gap exceeds 99.98% of the initial modal energy throughout a later time window. Explore the [interactive plot](research/examples/free.html) or [predict from irregular readings](research/examples/heat_interval.py). The [rational solver](research/examples/free_heat.py) brackets the best worst-case forecast error for a given schedule and measurement tolerances. [Reproduction notes in Japanese](research/records/free/README.md) include the assumptions.
+
 Open the [offline experiment](research/examples/thermal.html) in a browser. Move the sample times, then add one more reading to distinguish two flows with the same initial speeds and energy histories. [WP 22](research/output/pdf/thermal.pdf) proves the exact measurement threshold for a family of Euler shear flows with known relaxation rates. The [Lean theorems](research/proofs/formal/ThermalMain.lean) and [replay instructions](research/records/thermal/README.md) cover the observation error in this model. The calculation runs independently of the CAE app.
 
 ## Place a solid in the flow
