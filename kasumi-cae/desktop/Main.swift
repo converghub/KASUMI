@@ -16,6 +16,7 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
   private var stopped = false
   private var attempts = 0
   private var observer: NSObjectProtocol?
+  private var tint: NSKeyValueObservation?
   private var downloads: [ObjectIdentifier: (download: WKDownload, destination: URL)] = [:]
   private var runs: URL!
   private var smoke: URL? {
@@ -64,13 +65,30 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     window.title = "KASUMI CAE"
     window.isReleasedWhenClosed = false
     window.contentView = web
+    window.titlebarAppearsTransparent = true
+    window.titleVisibility = .hidden
+    window.backgroundColor = NSColor(white: 0.035, alpha: 1)
+    // The bar follows the page between its dark and light looks.
+    tint = web.observe(\.themeColor) { [weak self] view, _ in
+      MainActor.assumeIsolated {
+        guard let self, let color = view.themeColor?.usingColorSpace(.sRGB) else { return }
+        self.window.backgroundColor = color
+        self.window.appearance = NSAppearance(
+          named: color.brightnessComponent > 0.5 ? .aqua : .darkAqua)
+      }
+    }
     window.center()
     if smoke == nil {
       window.setFrameAutosaveName("KASUMI CAE")
       window.makeKeyAndOrderFront(nil)
       NSApp.activate(ignoringOtherApps: true)
     } else {
-      window.orderBack(nil)
+      // WebKit stops drawing in a covered window. Leave a two-point strip
+      // at the edge of the screen in view, without taking the focus.
+      window.level = .floating
+      let screen = NSScreen.main?.frame ?? frame
+      window.setFrameOrigin(NSPoint(x: screen.maxX - 2, y: screen.minY + 40))
+      window.orderFrontRegardless()
     }
     process.executableURL = root.appendingPathComponent("build/runtime/bin/python")
     process.arguments = [
@@ -150,9 +168,19 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
   ) {
-    guard let url = action.request.url, let session,
-      url.absoluteString.hasPrefix(session.absoluteString)
-    else {
+    guard let url = action.request.url, let session else {
+      decisionHandler(.cancel)
+      return
+    }
+    // Pictures, films and tables are made inside the page and saved from
+    // memory. They belong to the origin of the local service.
+    if url.scheme == "blob", let port = session.port,
+      url.absoluteString.hasPrefix("blob:http://127.0.0.1:\(port)/")
+    {
+      decisionHandler(action.shouldPerformDownload ? .download : .cancel)
+      return
+    }
+    guard url.absoluteString.hasPrefix(session.absoluteString) else {
       decisionHandler(.cancel)
       return
     }
@@ -183,8 +211,14 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     _ download: WKDownload, decideDestinationUsing response: URLResponse,
     suggestedFilename: String, completionHandler: @escaping (URL?) -> Void
   ) {
+    let ending = (suggestedFilename as NSString).pathExtension
+    if let smoke {
+      // The check has nobody to answer a panel.
+      completionHandler(smoke.appendingPathComponent("saved." + ending))
+      return
+    }
     let save = NSSavePanel()
-    save.allowedContentTypes = [.zip]
+    save.allowedContentTypes = [UTType(filenameExtension: ending) ?? .data]
     save.nameFieldStringValue = suggestedFilename
     save.beginSheetModal(for: window) { [weak self] result in
       guard let self, result == .OK, let target = save.url else {
@@ -195,13 +229,18 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
       // only after a complete download and the native save confirmation.
       self.downloads[ObjectIdentifier(download)] = (download, target)
       let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(
-        UUID().uuidString + ".zip")
+        UUID().uuidString + "." + ending)
       self.downloadsPending[ObjectIdentifier(download)] = tmp
       completionHandler(tmp)
     }
   }
   private var downloadsPending: [ObjectIdentifier: URL] = [:]
   func downloadDidFinish(_ download: WKDownload) {
+    if smoke != nil {
+      print("KASUMI CAE native view ready")
+      NSApp.terminate(nil)
+      return
+    }
     let i = ObjectIdentifier(download)
     guard let target = downloads.removeValue(forKey: i)?.destination,
       let tmp = downloadsPending.removeValue(forKey: i)
@@ -220,6 +259,10 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     }
   }
   func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+    if smoke != nil {
+      fail(error.localizedDescription)
+      return
+    }
     downloads.removeValue(forKey: ObjectIdentifier(download))
     if let tmp = downloadsPending.removeValue(forKey: ObjectIdentifier(download)) {
       try? FileManager.default.removeItem(at: tmp)
@@ -234,9 +277,17 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
       fail("標準の円柱計算を表示できません。")
       return
     }
+    // Start the first example, then wait for its result.
     let ready = """
-      !!(document.querySelector('#badge.ok') && document.querySelectorAll('#summary strong').length===4
-          && document.querySelector('#unit')?.textContent.includes('速さ') && document.querySelector('#notice').hidden)
+      (() => {
+        if (document.body.dataset.view === 'home') {
+          if (document.body.classList.contains('ready')) document.querySelector('[data-card="aero-0"]').click();
+          return false;
+        }
+        return !!(document.querySelector('#badge.ok') && document.querySelectorAll('#summary strong').length===4
+          && document.querySelector('#unit')?.textContent.includes('速さ') && document.querySelector('#notice').hidden
+          && document.querySelector('#recent img')?.naturalWidth > 0);
+      })()
       """
     web.evaluateJavaScript(ready) { [weak self] value, _ in
       guard let self else { return }
@@ -254,9 +305,17 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
         }
         do {
           try png.write(to: folder.appendingPathComponent("result.png"))
-          print("KASUMI CAE native view ready")
-          NSApp.terminate(nil)
-        } catch { self.fail(error.localizedDescription) }
+        } catch {
+          self.fail(error.localizedDescription)
+          return
+        }
+        // Saving a picture ends the check in downloadDidFinish.
+        self.web.evaluateJavaScript("kasumi.viewer.savePicture()") { _, error in
+          if let error { self.fail(error.localizedDescription) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+          self.fail("図を画像として保存できません。")
+        }
       }
     }
   }

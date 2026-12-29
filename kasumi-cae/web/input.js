@@ -12,7 +12,11 @@ import {
   modelDim,
   isBody,
   icon,
+  settings,
+  keep,
 } from './util.js';
+import { segmented, pretty, slider, term, toast } from './ui.js';
+import { fluids, fluidOf, reynolds, regime, length, pace, kindTexts, celsius } from './guide.js';
 
 const gridLevels = [32, 48, 64, 96, 128, 192];
 
@@ -76,7 +80,7 @@ export function labelFor(k, defaultLabel, p) {
   return defaultLabel;
 }
 
-function presetValues(model, j) {
+export function presetValues(model, j) {
   const obj = Object.fromEntries(model.parameters.map(([k, , , v]) => [k, v]));
   return Object.assign(obj, model.presets[j].values);
 }
@@ -87,17 +91,94 @@ function selectFile(shape) {
   return { ext, help: help + '。中心を外接箱の中央に移し、最大幅に合わせます。' };
 }
 
+// ---- pictures for the shape buttons ---------------------------------------
+const glyphs = {
+  circle: ['棒', 'M12 5 A7 7 0 1 0 12 19 A7 7 0 1 0 12 5'],
+  plate: ['板', 'M4 15.5 L19 7 L20 9 L5 17.5 Z'],
+  sphere: ['球', 'M12 4.5 A7.5 7.5 0 1 0 12 19.5 A7.5 7.5 0 1 0 12 4.5 M4.6 12 C7 15 17 15 19.4 12'],
+  cuboid: ['箱', 'M4 9 L13 6 L20 9 V16 L11 19 L4 16 Z M4 9 L11 12 L20 9 M11 12 V19'],
+  profile: ['輪郭', 'M3 13 C7 6 14 7 21 13 C14 15 8 17 3 13'],
+  solid: ['立体', 'M12 3 L20 8 V16 L12 21 L4 16 V8 Z M12 3 V12 M4 16 L12 12 L20 16'],
+  round: ['丸い管', 'M6 6 A3 6 0 1 0 6 18 A3 6 0 1 0 6 6 M6 6 H18 A3 6 0 0 1 18 18 H6'],
+  duct: ['四角', 'M3 8 L6 5 H21 V16 L18 19 H3 Z M3 8 H18 V19 M18 8 L21 5'],
+  annular: ['二重管', 'M12 4 A8 8 0 1 0 12 20 A8 8 0 1 0 12 4 M12 9 A3 3 0 1 0 12 15 A3 3 0 1 0 12 9'],
+  channel: ['2枚の板', 'M3 7 H21 M3 17 H21 M6 12 H16 M13 9.5 L16 12 L13 14.5'],
+  column: ['水の柱', 'M3 5 V19 H21 V5 M3 16 H21 M8 16 V8 H13 V16'],
+  gate: ['ダム', 'M3 5 V19 H21 V5 M3 9 H9 V19'],
+  cylinder: ['丸い柱', 'M3 5 V19 H21 V5 M3 10 C8 10 9 14 9 19'],
+  still: ['静かな水', 'M3 5 V19 H21 V5 M3 11 H21'],
+  wave: ['ゆれる水', 'M3 5 V19 H21 V5 M3 9 C8 9 12 14 21 14'],
+  wedge: ['くさび', 'M3 18 L20 11 V18 Z M3 18 L14 4'],
+  tube: ['管と仕切り', 'M3 8 H21 V16 H3 Z M11 8 V16 M14 12 H18 M16.4 10.3 L18 12 L16.4 13.7'],
+  vortex: ['渦', 'M17 4 V20 M9 12 A1.4 1.4 0 1 0 7 13.2 C9 16 13 13.4 12 10 C11 6.4 5.6 6.4 4 10.6'],
+};
+function glyph(path) {
+  const svg = icon('aero');
+  svg.firstChild.setAttribute('d', path);
+  svg.setAttribute('width', 24);
+  svg.setAttribute('height', 24);
+  svg.setAttribute('stroke-width', 1.5);
+  return svg;
+}
+// Settings known to work for each shape, used when a shape button is pressed.
+const shapeStart = {
+  circle: {},
+  plate: { angle: 15, size: 0.16, cx: 0.52, cy: 0.205, speed: 0.09 },
+  sphere: { length: 1, speed: 0.04, cx: 0.35, cy: 0.205, resolution: 4, surface_refine: 2 },
+  cuboid: {
+    length: 1,
+    speed: 0.04,
+    cx: 0.33,
+    cy: 0.205,
+    angle: 20,
+    thickness: 0.055,
+    resolution: 4,
+    surface_refine: 1.5,
+    edge_refine: 2,
+  },
+  profile: { cx: 0.4, speed: 0.1 },
+  solid: { cx: 0.35, cy: 0.205, length: 1, speed: 0.03, resolution: 4 },
+};
+const ductStart = {
+  round: { height: 0.1, length: 0.2, speed: 0.02, nu: 1e-4, rho: 1000, cp: 200, conductivity: 25, resolution: 5 },
+};
+ductStart.annular = { ...ductStart.round, resolution: 4 };
+ductStart.duct = { ...ductStart.round, width: 0.1 };
+ductStart.channel = { speed: 0.03 };
+
+// Largest wedge half angle with an attached shock at this Mach number.
+function attached(M, g) {
+  let best = 0;
+  for (let b = Math.asin(1 / M); b < Math.PI / 2; b += 0.002) {
+    const s = (M * Math.sin(b)) ** 2;
+    const t = Math.atan((2 * (s - 1)) / Math.tan(b) / (M * M * (g + Math.cos(2 * b)) + 2));
+    if (t > best) best = t;
+  }
+  return (best * 180) / Math.PI;
+}
+
 export class Inspector {
   constructor(models, onchange) {
     this.models = models;
     this.changed = onchange;
     for (const [id, title] of Object.entries(modelNames)) {
-      const b = h('button', h('span', icon(id)), title);
+      const b = h('button', icon(id), h('span', title));
+      b.className = 'nav';
       b.dataset.type = id;
-      b.onclick = () => this.select(id);
       $('models').append(b);
       option($('filter'), title, id);
     }
+    this.level = settings.depth === 'full' ? 'full' : 'easy';
+    this.depth = segmented(
+      $('depth'),
+      [
+        ['easy', 'かんたん'],
+        ['full', 'くわしい'],
+      ],
+      this.level,
+      (key) => this.setDepth(key),
+    );
+    this.setDepth(this.level);
     $('preset').onchange = () => this.select(this.id, Number($('preset').value));
     $('label').oninput = () => {
       this.custom = true;
@@ -109,6 +190,13 @@ export class Inspector {
     };
     $('suite').oninput = () => this.changed();
     this.observe = new ResizeObserver(() => this.sketch());
+  }
+  setDepth(key) {
+    if (key !== this.level) keep('depth', key);
+    this.level = key;
+    this.depth.set(key);
+    $('setup').dataset.depth = key;
+    if (this.p) this.sync();
   }
   select(id, index = 0, saved = null) {
     this.observe.disconnect();
@@ -128,34 +216,39 @@ export class Inspector {
     setText('modelTitle', m.title);
     setText('inputUnits', id === 'impact' ? '無次元' : 'SI');
     setText('studyLabel', id === 'impact' ? '時間刻みを3段階で比較' : '格子を3段階で比較');
-    setText('description', m.description);
+    setText('description', kindTexts[id]);
     $('preset').replaceChildren();
-    if (saved) option($('preset'), '履歴の条件', -1);
+    // A saved run of an unchanged example keeps the name of that example.
+    if (saved && !saved.case.geometry)
+      index = m.presets.findIndex((_, j) =>
+        Object.entries(presetValues(m, j)).every(([k, v]) => p[k] === v),
+      );
+    else if (saved) index = -1;
+    if (index < 0) option($('preset'), '履歴の条件', -1);
     m.presets.forEach((s, j) => option($('preset'), s.name, j));
-    $('preset').value = String(saved ? -1 : index);
-    if (saved) $('preset').options[0].disabled = true;
+    $('preset').value = String(index);
+    if (index < 0) $('preset').options[0].disabled = true;
     $('label').value = saved ? saved.case.label : m.presets[index].name;
+    this.buildForm();
+    this.buildEasy();
+    $('study').checked = false;
+    $('setup').scrollTop = 0;
+    show('error', false);
+    this.update();
+    this.steps();
+    this.changed();
+  }
+
+  // ---- every parameter ---------------------------------------------------
+  buildForm() {
+    const { m, p } = this;
     $('form').replaceChildren();
     this.groups = new Map();
     this.fields = new Map();
     for (const [k, label, unit, , lo, hi, , group] of m.parameters) {
       if (!this.groups.has(group)) {
         const detail = el('details');
-        detail.open = [
-          '形状',
-          '配置',
-          '流体',
-          '熱条件',
-          '計算',
-          '水槽',
-          '解析対象',
-          'くさび・渦',
-          '衝撃波管',
-          '衝撃波管・渦',
-          '数値計算',
-          '入射と渦',
-          '物性の識別',
-        ].includes(group);
+        detail.open = !['気液', '気体', '計測点', '漂流体', 'せん断と散逸', '観測範囲', '数値誤差'].includes(group);
         const list = el('div', null, 'group');
         detail.append(h('summary', group, el('span')), list);
         this.groups.set(group, { detail, list });
@@ -182,42 +275,283 @@ export class Inspector {
       ctrl.value = p[k];
       ctrl.oninput = () => {
         p[k] = sel && k !== 'mesh' ? ctrl.value : ctrl.value === '' ? NaN : Number(ctrl.value);
-        if (k === 'heating' && p[k] === 'developed') {
-          p.generation = 0;
-          p.viscous = 'on';
-          this.fields.get('generation').ctrl.value = 0;
-          this.fields.get('viscous').ctrl.value = 'on';
-        }
+        if (k === 'heating' && p[k] === 'developed') this.put({ generation: 0, viscous: 'on' }, true);
         if (k === 'shape') {
           this.file = this.points = this.reuse = null;
           this.fileSection();
+          this.buildKnobs();
         }
+        if (['mode', 'case', 'heating', 'drive'].includes(k)) this.buildKnobs();
         if (k === m.refine || k === 'case') this.steps();
         this.update();
         this.changed();
       };
       lab.append(el('span', label), ctrl);
-      if (!sel) lab.append(el('small', unit));
+      if (!sel) lab.append(el('small', unit === '1' ? '' : unit));
       this.fields.set(k, { lab, ctrl, label, group });
       this.groups.get(group).list.append(lab);
+      if (sel) pretty(ctrl);
     }
-    if (this.groups.has('形状')) {
-      const sketch = el('canvas');
-      sketch.id = 'sketch';
-      this.figure = h('div', sketch, el('p', null, 'fine'));
-      const geometry = this.groups.get('形状').list;
-      this.fileBox = el('div');
-      geometry.append(this.fileBox, this.figure);
-      this.observe.observe(sketch);
-      this.drag(sketch);
-      this.fileSection();
+  }
+  // Write values and show them in the full form.
+  put(values, quiet = false) {
+    for (const [k, v] of Object.entries(values)) {
+      this.p[k] = v;
+      const f = this.fields.get(k);
+      if (f) f.ctrl.value = v;
     }
-    $('study').checked = false;
-    $('setup').scrollTop = 0;
-    show('error', false);
+    if (quiet) return;
     this.update();
-    this.steps();
     this.changed();
+  }
+
+  // ---- the short form ----------------------------------------------------
+  buildEasy() {
+    const box = $('easy');
+    const sketch = el('canvas');
+    sketch.id = 'sketch';
+    this.figure = h('div', sketch, el('p', null, 'fine'));
+    this.figure.className = 'figure';
+    this.tiles = el('div', null, 'tiles');
+    this.fileBox = el('div', null, 'fileBox');
+    this.knobs = el('div', null, 'knobs');
+    box.replaceChildren(this.figure, this.tiles, this.fileBox, this.knobs);
+    this.observe.observe(sketch);
+    this.drag(sketch);
+    const key = { aero: 'shape', pipe: 'shape', thermal: 'shape', water: 'mode', shock: 'case' }[this.id];
+    if (key) {
+      const row = this.m.parameters.find((r) => r[0] === key);
+      for (const value of Object.keys(row[4])) {
+        const b = h('button', glyph(glyphs[value][1]), h('span', glyphs[value][0]));
+        b.type = 'button';
+        b.dataset.value = value;
+        b.title = row[4][value];
+        b.onclick = () => this.pick(key, value);
+        this.tiles.append(b);
+      }
+      this.tiles.dataset.key = key;
+      this.tiles.style.setProperty('--n', this.tiles.children.length);
+    }
+    this.fileSection();
+    this.buildKnobs();
+  }
+  pick(key, value) {
+    if (this.p[key] === value) return;
+    const m = this.models[this.id];
+    if (key !== 'shape') {
+      const j = m.presets.findIndex((s) => (s.values[key] ?? m.parameters.find((r) => r[0] === key)[3]) === value);
+      return this.select(this.id, Math.max(0, j));
+    }
+    const base = presetValues(m, 0);
+    const duct = !isBody({ shape: value });
+    Object.assign(base, { shape: value }, shapeStart[value]);
+    if (duct && this.id === 'pipe') Object.assign(base, presetValues(m, m.presets.findIndex((s) => (s.values.shape || 'round') === value)));
+    if (duct && this.id === 'thermal') Object.assign(base, ductStart[value], { heating: 'wall', Tin: this.p.Tin, Tw: this.p.Tw });
+    if (this.id === 'thermal' && !duct) Object.assign(base, { heating: 'body', Tin: this.p.Tin, Tw: this.p.Tw });
+    this.file = this.points = this.reuse = null;
+    this.start = { ...base };
+    this.put(base, true);
+    this.fileSection();
+    this.buildKnobs();
+    this.steps();
+    this.update();
+    this.changed();
+  }
+  buildKnobs() {
+    const { id, p, knobs } = this;
+    knobs.replaceChildren();
+    this.syncs = [];
+    const knob = (opts, k, range) => {
+      const s = slider({
+        ...opts,
+        min: 1,
+        max: 2,
+        value: 1,
+        name: k,
+        onchange: (v) => this.put({ [k]: opts.store ? opts.store(v) : v }),
+      });
+      knobs.append(s.box);
+      this.syncs.push(() => {
+        s.box.hidden = !visible(id, k, this.p);
+        if (s.box.hidden) return;
+        const v = opts.read ? opts.read(this.p[k]) : this.p[k];
+        if (!Number.isFinite(v)) return;
+        let [a, b] = range(this.p);
+        // A typed value outside the usual span widens the track.
+        a = Math.min(a, v);
+        b = Math.max(b, v, a * 1.001 + 1e-12);
+        if (document.activeElement !== s.range) s.set(v, a, b);
+      });
+    };
+    const seg = (label, options, value, onpick, tip) => {
+      const bar = el('div', null, 'seg');
+      const head = h('div', h('span', label));
+      head.className = 'knobHead';
+      if (tip) head.firstChild.append(term(tip));
+      const box = h('div', head, bar);
+      box.className = 'knob';
+      knobs.append(box);
+      const s = segmented(bar, options, value(this.p), onpick);
+      this.syncs.push(() => s.set(value(this.p)));
+      return box;
+    };
+    const flowing = ['aero', 'pipe', 'thermal'].includes(id);
+    if (flowing) {
+      const list = id === 'thermal' ? fluids.slice(0, 2) : fluids;
+      const own = { rho: this.start.rho, nu: this.start.nu, cp: this.start.cp, conductivity: this.start.conductivity };
+      const same = !fluidOf(own, id);
+      seg(
+        '流れるもの',
+        [...(same ? [['own', '例の値']] : []), ...list.map((f) => [f.id, f.name])],
+        (q) => fluidOf(q, id)?.id ?? (q.rho === own.rho && q.nu === own.nu ? 'own' : ''),
+        (key) => {
+          const f = key === 'own' ? own : fluids.find((x) => x.id === key);
+          const next = { rho: f.rho, nu: f.nu };
+          if (id === 'thermal') Object.assign(next, { cp: f.cp, conductivity: f.conductivity });
+          Object.assign(this.p, next);
+          if (key === 'own') next.speed = this.start.speed;
+          else {
+            const r = regime(id, this.p);
+            if (!r.inside || r.re < 1) {
+              next.speed = Number(r.speed.toPrecision(2));
+              toast(f.name + 'でなめらかに流れる速さ ' + pace(next.speed) + ' に合わせました。');
+            }
+          }
+          this.put(next);
+        },
+        '「例の値」は、答え合わせによく使われる仮の流体です。密度や粘りは「くわしい」で自由に変えられます。',
+      );
+      knob({ label: '速さ', log: true, format: pace, tip: '流路の断面で平均した速さです。' }, 'speed', (q) => {
+        const { d } = reynolds(q),
+          r = regime(id, q);
+        return [(0.2 * q.nu) / d, (r.limit * q.nu) / d];
+      });
+      const meter = (this.meter = h('div', h('div', el('i'), el('b')), el('p')));
+      meter.className = 'meter';
+      knobs.append(meter);
+      if (isBody(p))
+        knob({ label: '大きさ', format: length }, 'size', (q) => [q.height * 0.05, q.height * 0.55]);
+      else {
+        knob(
+          { label: p.shape === 'channel' ? 'すき間' : p.shape === 'duct' ? '高さ' : '太さ', log: true, format: length },
+          'height',
+          (q) => [Math.max((q.bore || 0) * (q.shape === 'annular' ? 1.4 : 0), this.start.height / 5), this.start.height * 5],
+        );
+        knob({ label: '内側の管', format: length }, 'bore', (q) => [q.height * 0.1, q.height * 0.7]);
+        knob({ label: '長さ', log: true, format: length }, 'length', (q) => [q.height, q.height * 12]);
+      }
+      knob({ label: '傾き', format: (v) => v + '°', step: 1 }, 'angle', () => [-90, 90]);
+      if (id === 'thermal') {
+        const warm = { read: celsius, store: (v) => Number((v + 273.15).toFixed(2)), format: (v) => fmt(v, 4) + ' ℃', step: 0.5 };
+        if (!isBody(p))
+          seg(
+            '温め方',
+            [
+              ['wall', '壁の温度'],
+              ['flux', '熱を加える'],
+            ],
+            (q) => q.heating,
+            (key) => {
+              this.put({ heating: key }, true);
+              this.update();
+              this.changed();
+            },
+          );
+        knob({ ...warm, label: p.heating === 'developed' ? '壁の温度' : '入ってくる温度' }, 'Tin', () => [0, 100]);
+        knob({ ...warm, label: isBody(p) ? '物体の温度' : '壁の温度' }, 'Tw', () => [0, 100]);
+        knob({ label: '加える熱', format: (v) => fmt(v, 3) + ' W/m²', step: 10 }, 'heat_flux', () => [-2000, 2000]);
+      }
+    } else if (id === 'water') {
+      const room = (q) => q.length / 4;
+      knob({ label: '水槽の一辺', log: true, format: length, tip: '高さは一辺の 1/4 です。' }, 'length', () => [0.2, 20]);
+      knob({ label: p.mode === 'wave' ? '平均の深さ' : '床の水の深さ', format: length }, 'depth', (q) => [0, room(q) * 0.8]);
+      knob(
+        { label: p.mode === 'wave' ? '波の高さ' : '水の柱の高さ', format: length, tip: '床の水面からの高さです。' },
+        'rise',
+        (q) => [0, Math.max(0, p.mode === 'wave' ? q.depth * 0.3 : room(q) * 0.95 - q.depth)],
+      );
+      knob({ label: '水の柱の幅', format: length }, 'width', (q) => [q.length * 0.06, q.length * 0.5]);
+      seg(
+        '浮かべる物',
+        [0, 1, 2, 4].map((n) => [n, n ? n + '個' : 'なし']),
+        (q) => q.count,
+        (n) => this.floats(+n),
+      );
+      knob({ label: '見る時間', log: true, format: (v) => fmt(v, 3) + ' 秒' }, 'duration', (q) => {
+        const t = Math.sqrt(q.length / 9.80665);
+        return [t * 0.5, t * 8];
+      });
+    } else if (id === 'shock') {
+      knob({ label: '速さ', format: (v) => '音速の ' + v + ' 倍', step: 0.05 }, 'mach', () => [1.2, 5]);
+      knob({ label: 'くさびの角度', format: (v) => v + '°', step: 0.5, tip: '大きすぎると衝撃波が先端から離れ、この計算の対象から外れます。' }, 'angle', (q) => [
+        1,
+        Math.max(2, Math.floor(attached(q.mach, q.gamma) * 0.94)),
+      ]);
+      knob({ label: '渦の強さ', format: (v) => fmt(v, 2), step: 0.01 }, 'sigma', () => [0.02, 0.45]);
+      knob({ label: '右側の圧力', format: (v) => '左の ' + fmt(v * 100, 3) + '%' }, 'ratio_p', () => [0.02, 0.9]);
+    } else {
+      knob({ label: 'ぶつかる圧力', log: true, format: (v) => fmt(v, 3) }, 'jump', () => [0.1, 40]);
+      knob({ label: 'ぶつかる波の速さ', log: true, format: (v) => '音速の ' + fmt(v, 3) + ' 倍' }, 'shock_mach', () => [1.05, 10]);
+      knob({ label: '液の層の厚さ', log: true, format: (v) => fmt(v, 3) }, 'depth', () => [0.2, 5]);
+      knob({ label: '液体の硬さ', log: true, format: (v) => '気体の ' + fmt(v, 3) + ' 倍', tip: '波動抵抗の比です。1 で跳ね返りません。' }, 'ratio', () => [0.1, 10]);
+      knob({ label: '固体の硬さ', log: true, format: (v) => '液体の ' + fmt(v, 3) + ' 倍', tip: '波動抵抗の比です。1 で跳ね返りません。' }, 'solid_ratio', () => [0.1, 10]);
+    }
+    const key = this.m.refine,
+      base = this.start[key],
+      [, , , , lo, hi] = this.m.parameters.find((r) => r[0] === key);
+    const top = key === 'mesh' ? 6 : hi,
+      low = key === 'mesh' ? 1 : lo;
+    const steps = (key === 'mesh' ? [base - 1, base, base + 1] : [base * 0.65, base, base * 1.45]).map((v) =>
+      clamp(Math.round(v), low, top),
+    );
+    seg(
+      '細かさ',
+      [
+        ['0', '速い'],
+        ['1', '標準'],
+        ['2', '精密'],
+      ],
+      (q) => String(steps.indexOf(q[key])),
+      (i) => this.put({ [key]: steps[+i] }),
+      '細かいほど正確ですが、時間がかかります。',
+    );
+  }
+  // Place floats in a row that stays inside the tank.
+  floats(n) {
+    const p = this.p,
+      next = { count: n };
+    if (n) {
+      const a = p.length * 0.012;
+      if (!(p.a > 0 && p.a < p.length * 0.05)) Object.assign(next, { a, b: a * 0.83 });
+      const gap = Math.min(p.gap || Infinity, (p.length * 0.6) / Math.max(1, n));
+      next.gap = Number(gap.toPrecision(3));
+      next.bz = Number((p.length / 2 - (gap * (n - 1)) / 2).toPrecision(4));
+      const inside = p.bx > p.a * 2 && p.bx < p.length - p.a * 2;
+      if (!inside) next.bx = Number((p.length * 0.34).toPrecision(3));
+      if (!(p.by > (next.b || p.b) && p.by < p.length / 4 - (next.b || p.b)))
+        next.by = Number(Math.max(p.depth, (next.b || p.b) * 1.2).toPrecision(3));
+    }
+    this.put(next);
+  }
+  sync() {
+    for (const f of this.syncs || []) f();
+    for (const b of this.tiles?.children || [])
+      b.setAttribute('aria-pressed', String(b.dataset.value === this.p[this.tiles.dataset.key]));
+    if (this.meter?.isConnected) {
+      const r = regime(this.id, this.p);
+      this.meter.classList.toggle('over', !r.inside);
+      const x = clamp((Math.log10(Math.max(r.re, 1e-9)) + 1) / (Math.log10(r.limit) + 1.8), 0, 1);
+      const [bar, text] = this.meter.children;
+      bar.firstChild.style.width = (100 * (Math.log10(r.limit) + 1)) / (Math.log10(r.limit) + 1.8) + '%';
+      bar.lastChild.style.left = x * 100 + '%';
+      text.replaceChildren('レイノルズ数 ' + fmt(r.re, 3) + '。' + r.text);
+      if (!r.inside && Number.isFinite(r.speed)) {
+        const fix = el('button', '速さを合わせる', 'soft');
+        fix.type = 'button';
+        fix.onclick = () => this.put({ speed: Number(r.speed.toPrecision(2)) });
+        text.append(fix);
+      }
+    }
   }
 
   fileSection() {
@@ -228,13 +562,16 @@ export class Inspector {
     const text = el('span', this.reuse ? '保存した ' + this.reuse.case.geometry + ' を再使用' : help);
     ctrl.type = 'file';
     ctrl.accept = ext;
-    const label = h('label', ext.replaceAll(',', ' · '), ctrl, text);
+    const title = el('b', 'ファイルを選ぶか、ここへ置く');
+    const label = h('label', icon('file'), h('div', title, el('small', ext.replaceAll(',', ' '))), ctrl, text);
     label.className = 'file';
     const choose = async (f) => {
       if (!f) return;
       this.file = f;
       this.reuse = this.points = null;
-      text.textContent = f.name + '　' + help;
+      title.textContent = f.name;
+      text.textContent = help;
+      label.classList.add('has');
       this.changed();
       this.sketch();
       if (this.p.shape === 'profile' && f.size <= 131072) {
@@ -247,19 +584,15 @@ export class Inspector {
           .map((s) => s.toLowerCase().split(/[,\s]+/));
         if (xy[0]?.join() === 'x,y') xy.shift();
         const a = xy.map((r) => r.map(Number));
-        if (
-          a.length > 2 &&
-          a.length <= 501 &&
-          a.every((r) => r.length === 2 && r.every(Number.isFinite))
-        ) {
+        if (a.length > 2 && a.length <= 501 && a.every((r) => r.length === 2 && r.every(Number.isFinite))) {
           const xs = a.map((r) => r[0]),
             ys = a.map((r) => r[1]);
           const w = Math.max(...xs) - Math.min(...xs),
-            h = Math.max(...ys) - Math.min(...ys);
-          if (w > 0 && h > 0)
+            t = Math.max(...ys) - Math.min(...ys);
+          if (w > 0 && t > 0)
             this.points = a.map(([x, y]) => [
-              (x - Math.min(...xs) - w / 2) / Math.max(w, h),
-              (y - Math.min(...ys) - h / 2) / Math.max(w, h),
+              (x - Math.min(...xs) - w / 2) / Math.max(w, t),
+              (y - Math.min(...ys) - t / 2) / Math.max(w, t),
             ]);
           this.sketch();
         }
@@ -297,28 +630,28 @@ export class Inspector {
     if (this.id === 'impact') {
       const a = p.gamma * (p.pressure + p.offset);
       const dp = p.drive === 'jump' ? p.jump : (2 * a * (p.shock_mach ** 2 - 1)) / (p.gamma + 1);
-      const G = (a + (p.gamma * dp) / 2) / (p.pressure + dp / 2);
-      const hint =
-        p.receiver === 'blind'
-          ? '同じ圧力になる二物性を比較します。比熱比の上限は約 ' +
-            fmt(G, 6) +
-            (p.pressure === 0 ? '（端点を除く）。' : '。')
-          : this.m.description;
-      setText('description', hint);
-    }
-    if (this.id === 'thermal') {
-      const inlet = p.heating === 'developed';
+      const top = (a + (p.gamma * dp) / 2) / (p.pressure + dp / 2);
       setText(
         'description',
-        inlet
-          ? '解析解の条件は平行平板・体積発熱ゼロ・粘性発熱ありです。両壁を同温とし、入口に発達した温度分布を与えます。'
-          : this.m.description,
+        p.receiver === 'blind'
+          ? '同じ圧力になる二物性を比較します。比熱比の上限は約 ' +
+              fmt(top, 6) +
+              (p.pressure === 0 ? '（端点を除く）。' : '。')
+          : kindTexts.impact,
       );
     }
+    if (this.id === 'thermal')
+      setText(
+        'description',
+        p.heating === 'developed'
+          ? '解析解の条件は平行平板・体積発熱ゼロ・粘性発熱ありです。両壁を同温とし、入口に発達した温度分布を与えます。'
+          : kindTexts.thermal,
+      );
     if (!this.custom && Object.keys(this.start).some((k) => p[k] !== this.start[k])) {
       const base = this.fields.get('shape') || this.fields.get('case') || this.fields.get('mode');
       $('label').value = (base?.ctrl.selectedOptions[0]?.text || this.m.title) + ' · 変更条件';
     }
+    this.sync();
     this.sketch();
   }
   steps() {
@@ -331,7 +664,7 @@ export class Inspector {
     const step = Math.max(1, Math.round(base * 0.25));
     const mid = clamp(base, lo + 1, hi - 1);
     const values = [Math.max(lo, mid - step), mid, Math.min(hi, mid + step)];
-    $('sizes').firstChild.textContent =
+    $('sizes').firstChild.nextSibling.textContent =
       label + 'を小さい順に指定します。ほかの条件を固定し、各結果を保存します。';
     const suite = $('suite');
     suite.replaceChildren();
@@ -342,46 +675,60 @@ export class Inspector {
       suite.append(ctrl);
     }
   }
+
+  // ---- drawing of the arrangement ----------------------------------------
   sketch() {
     const canvas = $('sketch'),
       p = this.p;
     if (!canvas) return;
-    this.figure.hidden = !isBody(p);
+    const body = isBody(p) && this.id !== 'pipe';
+    this.figure.hidden = !(body || this.id === 'water');
+    this.mapping = null;
     if (this.figure.hidden || !canvas.clientWidth) return;
-    const { c, w, h } = ctx2d(canvas);
-    const scale = Math.min((w - 28) / p.length, (h - 20) / p.height);
+    // Just tall enough for the channel or the tank at the full width.
+    const ratio = body ? p.height / p.length : 0.25;
+    if (ratio > 0 && Number.isFinite(ratio))
+      canvas.style.height = clamp((canvas.clientWidth - 34) * ratio + 28, 56, 150) + 'px';
+    const env = ctx2d(canvas);
+    if (body) this.sketchFlow(env);
+    else this.sketchTank(env);
+  }
+  sketchFlow({ c, w, h: H0 }) {
+    const p = this.p;
+    const scale = Math.min((w - 34) / p.length, (H0 - 26) / p.height);
     if (!(scale > 0) || !Number.isFinite(scale)) return;
+    const ink = getComputedStyle(document.documentElement);
+    const color = (k) => ink.getPropertyValue(k).trim();
     const W = p.length * scale,
       H = p.height * scale,
-      x = (w - W) / 2,
-      y = (h + H) / 2;
+      x = (w - W) / 2 + 8,
+      y = (H0 + H) / 2;
     this.mapping = { x, y, scale };
     const d = modelDim(this.id, p);
     const proxy = p.shape === 'solid' || (p.shape === 'profile' && !this.points);
-    this.figure.lastChild.textContent =
-      (proxy ? '外接寸法の目安' : d === 3 ? 'XY 配置の目安' : 'XY 配置') + ' · ドラッグで移動';
-    c.fillStyle = '#e0f1f0';
-    c.fillRect(x, y - H, W, H);
-    c.strokeStyle = '#46908e';
-    c.strokeRect(x, y - H, W, H);
-    c.strokeStyle = '#589c9d';
-    c.lineWidth = 1;
+    this.figure.lastChild.textContent = (proxy ? '外側の寸法の目安。' : d === 3 ? '横から見た配置。' : '') + 'ドラッグで物体を動かせます';
+    c.fillStyle = color('--raise');
+    c.beginPath();
+    c.roundRect(x, y - H, W, H, 3);
+    c.fill();
+    c.strokeStyle = color('--faint');
+    c.lineWidth = 1.3;
+    c.lineCap = 'round';
     for (let i = 1; i <= 3; i++) {
       const cy = y - (i * H) / 4;
       c.beginPath();
-      c.moveTo(2, cy);
-      c.lineTo(x - 1, cy);
-      c.lineTo(x - 5, cy - 3);
-      c.moveTo(x - 1, cy);
-      c.lineTo(x - 5, cy + 3);
+      c.moveTo(x - 15, cy);
+      c.lineTo(x - 4, cy);
+      c.moveTo(x - 7, cy - 3);
+      c.lineTo(x - 4, cy);
+      c.lineTo(x - 7, cy + 3);
       c.stroke();
     }
     if (!Number.isFinite(p.size) || p.size <= 0) return;
     c.save();
     c.translate(x + p.cx * scale, y - p.cy * scale);
-    c.rotate((-p.angle * Math.PI) / 180);
-    c.fillStyle = '#de8042';
-    c.strokeStyle = '#bd5f2a';
+    c.rotate((-(['circle', 'sphere'].includes(p.shape) ? 0 : p.angle) * Math.PI) / 180);
+    c.fillStyle = color('--text');
     c.beginPath();
     const r = (p.size * scale) / 2;
     if (['circle', 'sphere'].includes(p.shape)) c.arc(0, 0, r, 0, 2 * Math.PI);
@@ -391,9 +738,8 @@ export class Inspector {
       );
       c.closePath();
     } else if (proxy) {
-      c.setLineDash([3, 2]);
-      c.fillStyle = '#e6884735';
-      c.rect(-r, -r, 2 * r, 2 * r);
+      c.globalAlpha = 0.35;
+      c.roundRect(-r, -r, 2 * r, 2 * r, 2);
     } else {
       const t = (p.thickness * scale) / 2;
       const a = (p.pitch * Math.PI) / 180;
@@ -401,26 +747,64 @@ export class Inspector {
       c.rect(-s, -t, 2 * s, 2 * t);
     }
     c.fill();
-    c.stroke();
     c.restore();
-    c.fillStyle = '#144451';
-    c.font = '10px system-ui';
-    c.fillText('x →   ' + fmt(p.length, 4) + ' m', x, Math.min(h - 2, y + 12));
+    c.fillStyle = color('--mute');
+    c.font = '10px ui-monospace, Menlo, monospace';
+    c.textAlign = 'right';
+    c.fillText(length(p.length), x + W, Math.min(H0 - 1, y + 12));
+  }
+  sketchTank({ c, w, h: H0 }) {
+    const p = this.p,
+      L = p.length,
+      T = L / 4;
+    const scale = Math.min((w - 24) / L, (H0 - 26) / T);
+    if (!(scale > 0) || !Number.isFinite(scale)) return;
+    const ink = getComputedStyle(document.documentElement);
+    const color = (k) => ink.getPropertyValue(k).trim();
+    const x = (w - L * scale) / 2,
+      y = (H0 + T * scale) / 2;
+    const X = (v) => x + v * scale,
+      Y = (v) => y - v * scale;
+    c.save();
+    c.beginPath();
+    c.roundRect(x, y - T * scale, L * scale, T * scale, 3);
+    c.fillStyle = color('--raise');
+    c.fill();
+    c.clip();
+    c.fillStyle = '#3a9fc4';
+    c.beginPath();
+    if (p.mode === 'wave') {
+      c.moveTo(X(0), Y(0));
+      for (let i = 0; i <= 40; i++) c.lineTo(X((i * L) / 40), Y(p.depth + p.rise * Math.cos((Math.PI * i) / 40)));
+      c.lineTo(X(L), Y(0));
+    } else c.rect(X(0), Y(p.depth), L * scale, p.depth * scale + 1);
+    c.fill();
+    if (['column', 'gate', 'cylinder'].includes(p.mode)) {
+      const from = p.mode === 'column' ? p.x0 : 0;
+      c.fillRect(X(from), Y(p.depth + p.rise), p.width * scale, (p.depth + p.rise) * scale + 1);
+    }
+    if (p.count > 0) {
+      c.fillStyle = '#ee6a35';
+      c.beginPath();
+      c.ellipse(X(p.bx), Y(p.by), Math.max(2.5, p.a * scale), Math.max(2, p.b * scale), 0, 0, 7);
+      c.fill();
+    }
+    c.restore();
+    c.fillStyle = color('--mute');
+    c.font = '10px ui-monospace, Menlo, monospace';
+    c.textAlign = 'right';
+    c.fillText(length(L), X(L), Math.min(H0 - 1, y + 12));
+    this.figure.lastChild.textContent = '始まりの形を横から見た図';
   }
   drag(canvas) {
     const move = (e) => {
       if (!canvas.hasPointerCapture(e.pointerId) || !this.mapping) return;
       const { x, y, scale } = this.mapping,
         p = this.p;
-      for (const [k, v] of [
-        ['cx', clamp((e.offsetX - x) / scale, 0, p.length)],
-        ['cy', clamp((y - e.offsetY) / scale, 0, p.height)],
-      ]) {
-        p[k] = Number(v.toPrecision(6));
-        this.fields.get(k).ctrl.value = p[k];
-      }
-      this.update();
-      this.changed();
+      this.put({
+        cx: Number(clamp((e.offsetX - x) / scale, 0, p.length).toPrecision(4)),
+        cy: Number(clamp((y - e.offsetY) / scale, 0, p.height).toPrecision(4)),
+      });
     };
     canvas.onpointerdown = (e) => {
       canvas.setPointerCapture(e.pointerId);
@@ -446,11 +830,14 @@ export class Inspector {
         ctrl.value = this.p[k];
       }
       if (!ctrl.checkValidity()) {
+        this.setDepth('full');
         lab.closest('details').open = true;
         ctrl.focus();
         throw Error(label + ' の範囲または数値形式を確認してください。');
       }
     }
+    if (['profile', 'solid'].includes(this.p.shape) && !this.file && !this.reuse)
+      throw Error('形のファイルを選んでください。');
     if (this.file && this.file.size > 24 * 1024 * 1024)
       throw Error('ファイルは24 MiB以下にしてください。');
     const suffix = this.file ? this.file.name.slice(this.file.name.lastIndexOf('.')) : '';

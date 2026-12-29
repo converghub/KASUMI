@@ -21,10 +21,13 @@ build/runtime/.ready: requirements.txt
 	uv pip sync --python $(PY) requirements.txt
 	uv pip check --python $(PY)
 	touch $@
-water: $(W)/solver $(W)/transport.metallib
+water: $(W)/solver $(W)/motion $(W)/transport.metallib
 $(W):
 	mkdir -p $@
 $(W)/solver: solvers/water.mm solvers/water.hpp $(wildcard $(T)/*.hpp) $(T)/Transport.h | $(W)
+	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=14.0 -I$(T) $< -framework Metal -framework Foundation -o $@
+# Playback of the liquid surface. It never writes a measurement.
+$(W)/motion: motion/motion.mm solvers/water.mm solvers/water.hpp $(wildcard $(T)/*.hpp) $(T)/Transport.h | $(W)
 	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=14.0 -I$(T) $< -framework Metal -framework Foundation -o $@
 $(W)/transport.air: $(T)/transport.metal $(T)/Transport.h $(wildcard $(T)/*.metalh) | $(W)
 	xcrun -sdk macosx metal -std=metal3.1 -mmacosx-version-min=14.0 -Wall -Wextra -fno-fast-math -c $< -o $@

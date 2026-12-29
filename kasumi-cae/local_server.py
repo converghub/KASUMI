@@ -16,6 +16,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import project as pr
 from jobs import Jobs
+from motion import film
 
 
 def packet(metadata, parts):
@@ -121,6 +122,74 @@ def skin(folder):
         return packet({k: int(a.size) for k, a in zip(keys, arrays)}, arrays)
 
 
+def volume(folder, report, q):
+    """Whole saved fields of a three-dimensional case for the 3D view."""
+    import numpy as np
+
+    if report["dim"] != 3 or "impact" in report:
+        raise ValueError("立体表示に対応していない結果です。")
+    names = q["fields"].split(",")
+    known = {k[0] for k in report["fields"]}
+    if not 1 <= len(names) <= 4 or not set(names) <= known:
+        raise ValueError("物理量を選択してください。")
+    with np.load(folder / "fields.npz", allow_pickle=False) as data:
+        axes = [data[c] for c in "xyz"]
+        info = {"size": [len(a) for a in axes], "channels": names}
+        return packet(info, axes + [data[k] for k in names])
+
+
+def tracks(folder):
+    """Centres and symmetry axes of the floating bodies at every saved step."""
+    import numpy as np
+
+    rows = np.genfromtxt(folder / "bodies.csv", names=True, delimiter=",", ndmin=1)
+    count = int(rows["body"].max())
+    keys = ("x_m", "y_m", "z_m", "nx", "ny", "nz")
+    values = np.column_stack([rows[k] for k in keys])
+    return packet(
+        {"count": count, "steps": len(rows) // count},
+        [rows["time_s"][::count], values],
+    )
+
+
+def keep_picture(folder, data):
+    """A small preview for the history list. The receipt does not cover it."""
+    if not 100 < len(data) <= 400_000 or data[:3] != b"\xff\xd8\xff":
+        raise ValueError("プレビュー画像の形式が違います。")
+    part = folder / ".preview.part"
+    part.write_bytes(data)
+    os.replace(part, folder / ".preview.jpg")
+
+
+# Choices about the screen. The port changes at every start, so the browser
+# cannot remember them for this page.
+CHOICES = {"theme": ("dark", "light"), "depth": ("easy", "full")}
+
+
+def settings(root, change=None):
+    file = root / ".settings.json"
+    try:
+        kept = pr.load(file) if file.is_file() and not file.is_symlink() else {}
+        kept = {k: v for k, v in kept.items() if v in CHOICES.get(k, ())}
+    except (ValueError, OSError, AttributeError, TypeError):
+        kept = {}
+    if change is not None:
+        if not isinstance(change, dict) or any(
+            v not in CHOICES.get(k, ()) for k, v in change.items()
+        ):
+            raise ValueError("画面の設定を確認してください。")
+        kept.update(change)
+        pr.store(file, kept)
+    return kept
+
+
+class Server(ThreadingHTTPServer):
+    # The page opens one connection per file, about forty at once. The
+    # default queue of five drops some of them.
+    request_queue_size = 128
+    daemon_threads = True
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "KASUMI"
     sys_version = ""
@@ -201,13 +270,35 @@ class Handler(BaseHTTPRequestHandler):
                 if len(line) > 16384 or len(body) != n:
                     raise ValueError("設定データを読み込めません。")
                 return self.send(jobs.add(json.loads(line), data or None))
+            if path == "settings":
+                if n > 256:
+                    raise ValueError("画面の設定を確認してください。")
+                change = json.loads(self.rfile.read(n))
+                with jobs.lock:
+                    return self.send(settings(jobs.root, change))
             if path.endswith("/cancel"):
                 jobs.cancel(path[:-7])
+                return self.send(True)
+            if path.endswith("/preview"):
+                folder = jobs.path(path[:-8], True)
+                keep_picture(folder, self.rfile.read(n))
+                jobs.history[folder.name]["preview"] = True
+                return self.send(True)
+            if path.endswith("/remove"):
+                jobs.remove(path[:-7])
+                return self.send(True)
+            if path.endswith("/restore"):
+                jobs.restore(path[:-8])
                 return self.send(True)
         elif path in srv.static:
             item = srv.static[path]
             kind = mimetypes.guess_type(str(item))[0] or "application/octet-stream"
-            return self.send(item.read_bytes(), kind + "; charset=utf-8")
+            text = item.suffix in (".js", ".css", ".html", ".svg")
+            return self.send(
+                item.read_bytes(), kind + ("; charset=utf-8" if text else "")
+            )
+        elif path == "settings":
+            return self.send(settings(jobs.root))
         elif path == "models":
             return self.send(pr.SPECS)
         elif path == "list":
@@ -223,6 +314,20 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(picture(folder, report, q), "application/octet-stream")
             if view == "skin" and (folder / "skin.npz").is_file():
                 return self.send(skin(folder), "application/octet-stream")
+            if view == "volume":
+                q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=2).items()}
+                return self.send(volume(folder, report, q), "application/octet-stream")
+            if view == "tracks" and (folder / "bodies.csv").is_file():
+                return self.send(tracks(folder), "application/octet-stream")
+            if view == "motion":
+                state = srv.films.request(folder)
+                if state["state"] != "ready":
+                    return self.send(state)
+                return self.send(film.read(folder), "application/octet-stream")
+            if view == "preview":
+                picture_file = folder / ".preview.jpg"
+                if picture_file.is_file():
+                    return self.send(picture_file.read_bytes(), "image/jpeg")
             if view == "bundle":
                 return self.archive(folder)
             if view == "verify":
@@ -261,9 +366,10 @@ class Handler(BaseHTTPRequestHandler):
 
 def application(root):
     static = pr.ROOT / "web"
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server = Server(("127.0.0.1", 0), Handler)
     try:
         server.jobs = Jobs(root)
+        server.films = film.Films()
     except Exception:
         server.server_close()
         raise
@@ -272,7 +378,7 @@ def application(root):
     server.static = {
         f.name: f
         for f in static.iterdir()
-        if f.suffix in (".js", ".css", ".html", ".svg")
+        if f.suffix in (".js", ".css", ".html", ".svg", ".jpg")
     }
     server.static[""] = static / "index.html"
     return server

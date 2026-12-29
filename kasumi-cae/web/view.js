@@ -1,313 +1,1274 @@
-import {
-  $,
-  show,
-  setText,
-  setPressed,
-  pressed,
-  ctx2d,
-  clamp,
-  fmt,
-  units,
-  request,
-  option,
-} from './util.js';
-import { plane, skin, drawPlane, drawOrbit, backdrop } from './scene.js';
-
+import { $, el, h, show, setText, setPressed, pressed, clamp, fmt, units, request, option, decode, setIcon, isBody } from './util.js';
+import { segmented, togglePopover, menu, fillRange, toast, slider, closePopover } from './ui.js';
+import { Stage, seedPoints, loops, cut, area } from './stage.js';
+import { scales, gradient, rangeOf, lut } from './colors.js';
+import { plane as planeForCanvas, drawPlane } from './scene.js';
+import { spark } from './charts.js';
+import { forceOf, si } from './guide.js';
 import { syncImpact } from './impact.js';
 
-const camera = () => ({ zoom: 1, dx: 0, dy: 0, yaw: -0.63, pitch: 0.36 });
+const modeNames = {
+  space: ['立体', 'cube'],
+  tank: ['水面', 'water'],
+  flat: ['平面', null],
+  slice: ['断面', 'layers'],
+  relief: ['起伏', null],
+};
+const layerNames = {
+  tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
+  lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
+  contour: ['等高線', '同じ値の所を結んだ線'],
+  mesh: ['格子', '計算に使った分割'],
+  slice: ['断面', '立体の中を切って色で見る'],
+  haze: ['もや', '値の大きい所を濃い霧で見る'],
+  iso: ['等値面', '同じ値になる面'],
+  surface: ['表面の圧力', '物体の表面にかかる圧力を色で見る'],
+  force: ['力', '計算した力の向き。長さは大きさに比例しません'],
+};
+const layersFor = {
+  flat: ['tracers', 'lines', 'contour', 'force', 'mesh'],
+  slice: ['tracers', 'lines', 'contour'],
+  relief: ['tracers', 'lines', 'contour'],
+  space: ['lines', 'tracers', 'slice', 'haze', 'iso', 'surface', 'force'],
+  tank: [],
+  custom: ['lines'],
+};
+
+// Saved arrays of one run, each read once.
+class Source {
+  constructor(row, data) {
+    Object.assign(this, { row, data, volumes: new Map() });
+    const p = row.case.parameters;
+    this.model = row.case.model;
+    this.p = p;
+    this.angle = p.case === 'wedge' && this.model === 'shock' ? (p.angle * Math.PI) / 180 : 0;
+    if (data.dim === 3 && ['round', 'annular'].includes(p.shape)) {
+      const r = p.height / 2;
+      this.duct = { y: r, z: r, outer: r, inner: p.shape === 'annular' ? p.bore / 2 : 0 };
+    }
+  }
+  bin(path) {
+    return request(this.row.id + path, undefined, true).then(decode);
+  }
+  async skin() {
+    if (!this.data.hasSkin) return null;
+    if (!this.body) {
+      const [meta, raw] = await this.bin('/skin');
+      let start = 0;
+      const out = {};
+      for (const [k, n] of Object.entries(meta)) {
+        out[k] = raw.subarray(start, start + n);
+        start += n;
+      }
+      if (out.border) {
+        // The largest loop is the duct itself; the others are bodies.
+        const all = loops(out.border).sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)));
+        out.solids = all.slice(1);
+      }
+      this.body = out;
+    }
+    return this.body;
+  }
+  async raw(q) {
+    return request(this.row.id + '/plane?' + new URLSearchParams(q), undefined, true);
+  }
+  async plane(q) {
+    const [m, raw] = decode(await this.raw(q));
+    const [w, h] = m.size;
+    let k = 0;
+    const take = (n) => raw.subarray(k, (k += n));
+    return {
+      m,
+      w,
+      h,
+      x: take(w),
+      y: take(h),
+      values: take(w * h),
+      velocity: m.channels.length === 3 ? [take(w * h), take(w * h)] : null,
+    };
+  }
+  async volume(names) {
+    const need = names.filter((k) => !this.volumes.has(k));
+    if (need.length) {
+      const [m, raw] = await this.bin('/volume?fields=' + need.join());
+      let k = 0;
+      const take = (n) => raw.subarray(k, (k += n));
+      this.axes = m.size.map((n) => take(n));
+      const count = m.size[0] * m.size[1] * m.size[2];
+      for (const name of need) this.volumes.set(name, take(count));
+    }
+    return names.map((k) => this.volumes.get(k));
+  }
+  // The recomputed water film. It is prepared on first use.
+  async film(wait) {
+    while (!this.movie) {
+      const bytes = await request(this.row.id + '/motion', undefined, true);
+      const head = new Uint8Array(bytes, 0, Math.min(16, bytes.byteLength));
+      if (new TextDecoder().decode(head).startsWith('{"state"')) {
+        const { state } = JSON.parse(new TextDecoder().decode(bytes));
+        if (state === 'failed') throw Error('水面の動きを用意できませんでした。断面の表示は使えます。');
+        if (!wait()) return null;
+        await new Promise((r) => setTimeout(r, 300));
+        continue;
+      }
+      const i = new Uint8Array(bytes).indexOf(10);
+      const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 0, i)));
+      this.movie = { ...meta, data: new Uint8Array(bytes, i + 1) };
+      if (this.p.count > 0) {
+        const [t, raw] = await this.bin('/tracks');
+        this.movie.tracks = { count: t.count, times: raw.subarray(0, t.steps), values: raw.subarray(t.steps) };
+      }
+    }
+    return this.movie;
+  }
+  // What bounds a plane: bodies cut by it and the wall of a round duct.
+  async surrounds(axis, height) {
+    const body = await this.skin(),
+      out = { solids: [], edges: body?.edges };
+    if (this.angle) {
+      const L = this.p.length,
+        c = Math.cos(this.angle),
+        s = Math.sin(this.angle);
+      out.angle = this.angle;
+      out.solids = [
+        [
+          [0, 0],
+          [L * c * c, -L * c * s],
+          [L, 0],
+        ],
+      ];
+    } else if (this.data.dim === 2) out.solids = body?.solids || [];
+    else if (body?.xyz) out.solids = loops(cut(body, 'xyz'.indexOf(axis), height));
+    if (this.duct) {
+      const { y, z, outer, inner } = this.duct;
+      if (axis === 'x') out.disc = { x: y, y: z, outer, inner };
+      else {
+        const d = height - (axis === 'y' ? y : z),
+          c = axis === 'y' ? z : y;
+        const span = (r) => Math.sqrt(Math.max(0, r * r - d * d));
+        out.crop = [c - span(outer), c + span(outer)];
+        const q = span(inner),
+          L = this.p.length;
+        if (q > 0)
+          out.solids = [
+            [
+              [0, c - q],
+              [L, c - q],
+              [L, c + q],
+              [0, c + q],
+            ],
+          ];
+      }
+    }
+    return out;
+  }
+}
+
+// Numerical schlieren: how sharply the density changes from cell to cell.
+function schlieren(arr) {
+  const { w, h, x, y, values } = arr;
+  const g = new Float32Array(w * h);
+  let top = 0;
+  const dx = x[1] - x[0],
+    dy = y[1] - y[0];
+  for (let j = 0; j < h; j++)
+    for (let i = 0; i < w; i++) {
+      const a = Math.max(0, i - 1),
+        b = Math.min(w - 1, i + 1),
+        c = Math.max(0, j - 1),
+        d = Math.min(h - 1, j + 1);
+      const u = (values[j * w + b] - values[j * w + a]) / ((b - a) * dx),
+        v = (values[d * w + i] - values[c * w + i]) / ((d - c) * dy);
+      g[j * w + i] = Math.hypot(u, v);
+      if (g[j * w + i] > top) top = g[j * w + i];
+    }
+  return { ...arr, values: g.map((v) => Math.exp((-6 * v) / (top || 1))) };
+}
 
 export class Viewer {
-  constructor() {
-    this.canvas = $('viewport');
-    this.camera = camera();
-    this.read = 0;
-    this.dim = new ResizeObserver(() => this.render());
-    this.dim.observe(this.canvas);
-    $('field').onchange = () => this.fetch();
-    $('followLiquid').onclick = () => {
-      clearTimeout(this.debounce);
-      setPressed('followLiquid', !pressed('followLiquid'));
-      if ($('axis').value !== 'x') this.camera = camera();
-      $('axis').value = 'x';
+  constructor(hooks = {}) {
+    this.hooks = hooks;
+    const page = {
+      hover: (x, y) => this.hover(x, y),
+      leave: () => this.leave(),
+      click: (x, y) => this.click(x, y),
+      drawn: () => this.drawn(),
+      marks: (c, s) => this.marks(c, s),
+      time: (t) => this.tick(t),
+      wheel: () => pressed('expand') || $('display').contains(document.activeElement),
+      hint: () => this.nudge('⌘ を押しながらスクロールすると拡大します'),
+      lost: () => this.error(Error('描画が止まりました。ページを開き直してください。')),
+    };
+    this.stage = new Stage($('field3d'), $('overlay'), page);
+    this.token = 0;
+    this.pins = [];
+    this.range = {};
+    this.wire();
+  }
+  wire() {
+    $('field').onchange = () => {
+      this.pins = [];
       this.fetch();
     };
-    $('axis').onchange = () => {
-      setPressed('followLiquid', false);
-      this.camera = camera();
+    this.axisSeg = segmented(
+      $('axes'),
+      [
+        ['z', '横'],
+        ['y', '上'],
+        ['x', '正面'],
+      ],
+      'z',
+      (k) => {
+        $('axis').value = k;
+        this.axisChanged();
+      },
+    );
+    $('axis').onchange = () => this.axisChanged();
+    $('followLiquid').onclick = () => {
+      setPressed('followLiquid', !pressed('followLiquid'));
+      if ($('axis').value !== 'x') this.stage.home();
+      this.setAxis('x');
       this.fetch();
     };
     $('slice').oninput = () => {
       setPressed('followLiquid', false);
+      fillRange($('slice'));
+      if (this.view === 'space') return this.moveSlice();
       clearTimeout(this.debounce);
-      this.debounce = setTimeout(() => this.fetch(), 65);
+      this.debounce = setTimeout(() => this.fetch(), 45);
     };
     $('frame').oninput = () => {
       this.pause();
-      this.index = +$('frame').value;
-      this.fetch();
+      fillRange($('frame'));
+      if (this.clock === 'film') {
+        const t = this.stage.tank;
+        t.now = t.time[0] + ($('frame').value / 1000) * (t.time.at(-1) - t.time[0]);
+        this.tick(t.now);
+        this.stage.touch();
+      } else {
+        this.index = +$('frame').value;
+        this.fetch();
+      }
     };
     $('last').onclick = () => {
       this.pause();
-      this.index = -1;
-      this.fetch();
+      if (this.clock === 'film') {
+        this.stage.tank.now = this.stage.tank.time.at(-1);
+        this.tick(this.stage.tank.now);
+        this.stage.touch();
+      } else {
+        this.index = -1;
+        this.fetch();
+      }
     };
     $('play').onclick = () => (this.playing ? this.pause() : this.play());
-    $('fit').onclick = () => this.reset();
-    for (const id of ['mesh', 'lines', 'expand']) {
-      $(id).onclick = () => {
-        setPressed(id, !pressed(id));
-        if (id === 'expand') $('display').classList.toggle('full', pressed(id));
-        this.render();
-      };
-    }
-    $('orbit').onclick = () => {
-      this.pause();
-      setPressed('orbit', !pressed('orbit'));
-      this.reset();
-      this.controls();
+    $('rate').onchange = () => {
+      if (this.stage.tank) this.stage.tank.rate = +$('rate').value;
     };
+    $('fit').onclick = () => {
+      this.stage.stopTour();
+      this.stage.home();
+    };
+    $('expand').onclick = () => {
+      const on = !pressed('expand');
+      setPressed('expand', on);
+      $('display').classList.toggle('full', on);
+      document.body.classList.toggle('stageFull', on);
+      this.fitHeight();
+    };
+    $('ruler').onclick = () => {
+      const on = !pressed('ruler');
+      setPressed('ruler', on);
+      this.measure = on ? [] : null;
+      $('overlay').classList.toggle('aim', on);
+      if (on) this.nudge('測りたい2か所を順に押してください');
+      this.stage.touch();
+    };
+    $('views').onclick = () => togglePopover($('views'), () => this.viewMenu());
+    $('legend').onclick = () => togglePopover($('legend'), () => this.colorMenu());
+    $('camera').onclick = () => togglePopover($('camera'), () => this.pictureMenu());
+    $('compare').onclick = () => (this.other ? this.compare(null) : togglePopover($('compare'), () => this.compareMenu()));
     document.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
       if (e.key === 'Escape' && pressed('expand')) $('expand').click();
+      if (e.key === ' ' && this.clock && (e.target === document.body || e.target === $('overlay'))) {
+        e.preventDefault();
+        $('play').click();
+      }
     });
-    this.pointers();
-  }
-  pointers() {
-    const c = this.canvas;
-    let prev;
-    c.ondblclick = () => this.reset();
-    c.onpointerdown = (e) => {
-      c.setPointerCapture(e.pointerId);
-      prev = [e.clientX, e.clientY];
-      show('probe', false);
-    };
-    c.onpointerleave = () => show('probe', false);
-    c.onpointermove = (e) => {
-      if (!this.arr) return;
-      if (c.hasPointerCapture(e.pointerId) && prev) {
-        const dx = e.clientX - prev[0],
-          dy = e.clientY - prev[1];
-        prev = [e.clientX, e.clientY];
-        const v = this.camera;
-        if (this.orbit) {
-          v.yaw += dx * 0.011;
-          v.pitch = clamp(v.pitch + dy * 0.01, -1.5, 1.5);
-        } else {
-          v.dx += dx;
-          v.dy += dy;
-        }
-        this.render();
-      } else this.probe(e.offsetX, e.offsetY);
-    };
-    c.onwheel = (e) => {
-      if (!this.arr) return;
-      e.preventDefault();
-      const v = this.camera,
-        zoom = clamp(v.zoom * Math.exp(-e.deltaY * 0.004), 0.65, this.orbit ? 4 : 12);
-      const ratio = zoom / v.zoom;
-      v.dx = (e.offsetX - c.clientWidth / 2 - 12.5) * (1 - ratio) + ratio * v.dx;
-      v.dy = (e.offsetY - c.clientHeight / 2 + 6.5) * (1 - ratio) + ratio * v.dy;
-      v.zoom = zoom;
-      this.render();
-    };
-  }
-  get orbit() {
-    return Boolean(this.body?.xyz) && pressed('orbit');
-  }
-  reset() {
-    this.camera = camera();
-    this.render();
+    new ResizeObserver(() => this.fitHeight()).observe($('display'));
   }
   clear() {
-    this.read++;
-    this.data = null;
-    this.row = null;
-    this.arr = null;
-    this.body = null;
-    this.pick = null;
+    this.token++;
     this.pause();
     clearTimeout(this.debounce);
-    setPressed('orbit', false);
+    this.source = this.arr = this.clock = null;
+    this.pins = [];
+    this.view = null;
+    this.compare(null);
+    this.stage.clear();
     if (pressed('expand')) $('expand').click();
+    if (pressed('ruler')) $('ruler').click();
     show('probe', false);
-    this.render();
+    show('player', false);
   }
   async show(row, data, spec) {
     this.clear();
+    const token = this.token;
+    const s = (this.source = new Source(row, data));
     this.row = row;
     this.data = data;
     this.index = -1;
-    this.camera = camera();
-    $('axis').value = 'z';
+    this.range = {};
+    const model = row.case.model;
+    this.setAxis('z');
     setPressed('followLiquid', false);
     $('slice').max = data.impact ? 1000000000 : 1000;
     $('slice').value = $('slice').max / 2;
+    fillRange($('slice'));
     $('field').replaceChildren();
     for (const [k, label] of data.fields) option($('field'), label, k);
-    $('field').value = data.fields.some((a) => a[0] === spec.default_field)
-      ? spec.default_field
-      : data.fields[0][0];
-    const m = data.frames?.length;
-    show('player', Boolean(m));
-    if (m) $('frame').max = m - 1;
-    setPressed('lines', !['water', 'impact'].includes(row.case.model));
-    setPressed('mesh', false);
-    this.controls();
-    if (data.hasSkin) {
-      try {
-        const bytes = await request(row.id + '/skin', undefined, true);
-        if (this.row !== row) return;
-        this.body = skin(bytes);
-      } catch (error) {
-        if (this.row === row) this.error(error);
-        return;
-      }
+    if (model === 'shock' && data.dim === 2) option($('field'), '密度の縞（シュリーレン）', 'schlieren');
+    $('field').value = data.fields.some((a) => a[0] === spec.default_field) ? spec.default_field : data.fields[0][0];
+    const force = forceOf(row, data);
+    this.stage.force = force;
+    const list = !this.stage.gl || data.impact || data.dim === 1
+      ? ['custom']
+      : model === 'water'
+        ? ['tank', 'slice']
+        : data.dim === 3
+          ? ['space', 'slice']
+          : ['flat', 'relief'];
+    this.modes = list;
+    show('modeBox', list.length > 1);
+    segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
+    for (const b of $('modes').querySelectorAll('button')) b.dataset.mode = b.dataset.key;
+    Object.assign(this.stage.layers, {
+      tracers: model !== 'shock' && !(model === 'aero' && data.dim === 3),
+      lines: model === 'aero' && data.dim === 3,
+      contour: false,
+      mesh: false,
+      slice: model !== 'aero',
+      haze: false,
+      iso: false,
+      surface: model === 'aero',
+      force: model === 'aero',
+    });
+    if (data.impact) this.stage.layers.lines = false;
+    try {
+      await s.skin();
+      if (token !== this.token) return;
+      await this.setView(list[0]);
+      if (!row.preview) setTimeout(() => this.source === s && this.savePreview(row), 900);
+    } catch (e) {
+      if (this.source === s) this.error(e);
     }
+  }
+  async setView(key) {
+    if (!this.source) return;
+    this.view = key;
+    this.pause();
+    this.pins = [];
+    if (pressed('ruler')) $('ruler').click();
+    const film = key === 'tank',
+      frames = this.data.frames?.length;
+    this.clock = film ? 'film' : frames ? 'frames' : null;
+    show('player', Boolean(this.clock));
+    show('rate', film);
+    $('rate').parentElement.hidden = !film;
+    if (this.clock === 'frames') {
+      $('frame').max = frames - 1;
+      this.index = -1;
+    }
+    this.fitHeight();
+    this.controls();
+    if (this.other) this.other.stage.clear();
     await this.fetch();
   }
+  // Give wide, flat scenes a shorter frame so no empty band is left.
+  fitHeight() {
+    const box = $('viewport');
+    if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
+    const w = box.clientWidth,
+      limit = clamp(innerHeight * 0.62, 320, 780);
+    let tall = limit;
+    if (['flat', 'slice'].includes(this.view) && this.arr) {
+      const f = this.stage.flat;
+      const [a, b] = f && f.angle ? [1, 0.9] : [this.arr.x.at(-1) - this.arr.x[0], this.arr.y.at(-1) - this.arr.y[0]];
+      tall = clamp(((w - 72) * b) / a + 142, 300, limit);
+    } else if (this.view === 'custom') {
+      const a = this.arr;
+      tall = !this.data.impact || !a ? 370 : clamp(((w - 72) * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + 160, 300, limit);
+    } else if (this.view === 'relief') tall = Math.min(limit, 560);
+    const plane = ['flat', 'slice'].includes(this.view);
+    if (this.other && !plane) tall = Math.max(280, tall * 0.8);
+    box.style.height = Math.round(tall) + 'px';
+    // Same drawn size in both figures.
+    $('second').style.height = Math.round(tall - (plane ? 60 : 0)) + 'px';
+    if (this.clock) this.drawSpark();
+  }
   controls() {
-    const orbit = this.orbit;
-    show('field', !orbit);
-    show('followLiquid', Boolean(this.data?.impact) && !orbit);
-    show('planeBox', this.data?.dim === 3 && !orbit);
-    show('lines', this.arr?.velocity != null && !orbit);
-    show('mesh', Boolean(this.body?.edges) || orbit);
-    show('orbit', Boolean(this.body?.xyz));
-    setText('orbit', orbit ? '断面へ戻る' : '物体表面');
-    $('display').classList.toggle(
-      'tall',
-      orbit ||
-        (this.arr?.m.dim !== 1 &&
-          this.arr &&
-          (this.arr.y.at(-1) - this.arr.y[0]) / (this.arr.x.at(-1) - this.arr.x[0]) > 0.53),
-    );
+    const { view, data } = this;
+    const deep = data.dim === 3;
+    const slicing = view === 'slice' || (view === 'space' && this.stage.layers.slice) || (view === 'custom' && deep);
+    show('planeBox', slicing);
+    show('followLiquid', Boolean(data.impact));
+    show('views', ['space', 'tank', 'relief'].includes(view));
+    show('ruler', ['flat', 'slice'].includes(view));
+    show('compare', view !== 'custom');
+    $('field').closest('.sel')?.toggleAttribute('hidden', view === 'tank');
+    $('field').closest('.glass').hidden = view === 'tank';
+    this.layerChips();
   }
-  pause() {
-    this.playing = false;
-    clearTimeout(this.ticket);
-    setText('play', '再生');
+  layerChips() {
+    const box = $('layers'),
+      { layers } = this.stage;
+    const body = this.source.body;
+    const list = (layersFor[this.view] || []).filter((k) => {
+      if (k === 'mesh') return Boolean(body?.edges);
+      if (k === 'force') return Boolean(this.stage.force);
+      if (k === 'surface') return Boolean(body?.xyz) && this.source.model === 'aero';
+      if (k === 'tracers' || k === 'lines') return this.view === 'space' || Boolean(this.arr?.velocity);
+      return true;
+    });
+    box.replaceChildren();
+    for (const k of list) {
+      const b = el('button', layerNames[k][0]);
+      if (k === 'lines' || k === 'mesh') b.id = k;
+      b.dataset.layer = k;
+      b.dataset.tip = layerNames[k][1];
+      b.setAttribute('aria-pressed', String(layers[k]));
+      b.onclick = () => {
+        layers[k] = !layers[k];
+        b.setAttribute('aria-pressed', String(layers[k]));
+        if (this.other) this.other.stage.touch();
+        this.controls();
+        this.legends();
+        this.stage.touch();
+      };
+      box.append(b);
+    }
+    // The two layers with an amount bring their slider along.
+    for (const [k, key, label] of [
+      ['haze', 'haze', '濃さ'],
+      ['iso', 'level', '面の値'],
+    ]) {
+      if (this.view !== 'space' || !layers[k]) continue;
+      const s = el('input', null, 'mini');
+      Object.assign(s, { type: 'range', min: 2, max: 98, value: this.stage.look[key] * 100 });
+      s.setAttribute('aria-label', label);
+      s.dataset.tip = label;
+      fillRange(s);
+      s.oninput = () => {
+        this.stage.look[key] = s.value / 100;
+        fillRange(s);
+        this.legends();
+        this.stage.touch();
+        this.other?.stage.touch();
+      };
+      box.querySelector('[data-layer=' + k + ']').after(s);
+    }
+    box.hidden = !list.length;
   }
-  async play() {
-    if (!this.data?.frames?.length) return;
-    this.playing = true;
-    setText('play', '停止');
-    const next = async () => {
-      if (!this.playing) return;
-      this.index = (this.index + 1) % this.data.frames.length;
-      await this.fetch();
-      if (this.playing) this.ticket = setTimeout(next, 150);
-    };
-    await next();
+  setAxis(k) {
+    $('axis').value = k;
+    this.axisSeg.set(k);
+  }
+  axisChanged() {
+    setPressed('followLiquid', false);
+    this.axisSeg.set($('axis').value);
+    this.pins = [];
+    if (this.view === 'space') return this.moveSlice();
+    this.stage.home();
+    this.fetch();
+  }
+  moveSlice() {
+    const at = $('slice').value / $('slice').max,
+      axis = $('axis').value;
+    this.stage.look.slice = { axis, at };
+    const s = this.stage.space;
+    if (s) {
+      const k = 'xyz'.indexOf(axis);
+      setText('at', axis + ' ' + fmt(s.lo[k] + at * (s.hi[k] - s.lo[k]), 4) + ' m');
+    }
+    this.stage.touch();
+    if (this.other) {
+      this.other.stage.look.slice = { axis, at };
+      this.other.stage.touch();
+    }
+  }
+
+  // ---- loading -----------------------------------------------------------
+  busy(text) {
+    setText('notice', text);
+    $('notice').className = 'busy';
+    show('notice');
   }
   error(err) {
     this.pause();
     setText('notice', err.message);
+    $('notice').className = 'bad';
     show('notice');
   }
   async fetch() {
-    const token = ++this.read;
-    if (!this.row) return;
-    if (!this.playing) {
-      setText('notice', '断面を読込み中');
-      show('notice');
+    const token = ++this.token;
+    if (!this.source) return;
+    const later = setTimeout(() => token === this.token && !this.playing && this.busy('読み込んでいます'), 160);
+    try {
+      await this.load(this.stage, this.source, () => token === this.token);
+      if (token !== this.token) return;
+      if (this.other) {
+        await this.load(this.other.stage, this.other.source, () => token === this.token);
+        if (token !== this.token) return;
+        this.shareColors();
+      }
+      show('notice', false);
+      this.legends();
+      this.controls();
+    } catch (e) {
+      if (token === this.token) this.error(e);
+    } finally {
+      clearTimeout(later);
     }
-    const field = $('field').value,
-      axis = $('axis').value;
-    const q = new URLSearchParams({
-      field,
+  }
+  get field() {
+    return $('field').value;
+  }
+  meta(field = this.field) {
+    if (field === 'schlieren') return ['schlieren', '密度の縞', ''];
+    return this.data.fields.find((a) => a[0] === field) || ['', '', ''];
+  }
+  // Colours for a field: the user's fixed range, or the range of the data.
+  tones(field, values) {
+    const own = this.range[field] || {};
+    const auto = field === 'schlieren' ? { lo: 0, hi: 1, scale: 'gray' } : rangeOf(field, values) || { lo: 0, hi: 1, scale: 'mist' };
+    this.auto = auto;
+    return { lo: own.lo ?? auto.lo, hi: own.hi ?? auto.hi, scale: own.scale ?? auto.scale };
+  }
+  async load(stage, source, alive) {
+    const { view, field } = this,
+      main = stage === this.stage;
+    if (view === 'tank') return this.loadTank(stage, source, alive);
+    if (view === 'space') {
+      const [values, ux, uy, uz] = await source.volume([field, 'ux', 'uy', 'uz']);
+      const body = await source.skin();
+      if (!alive()) return;
+      if (stage.mode !== 'space') {
+        const { axes, duct } = source;
+        const lo = axes.map((a) => a[0]),
+          hi = axes.map((a) => a.at(-1));
+        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, seeds: seedPoints({ lo, hi, body, duct }) });
+        if (body && source.model === 'aero') {
+          const r = rangeOf('pressure', body.pressure);
+          stage.space.surfaceRange = [r.lo, r.hi];
+        }
+      }
+      stage.color = this.tones(field, values);
+      stage.setVolume(values, this.auto);
+      if (main) {
+        this.arr = null;
+        this.moveSlice();
+      }
+      return;
+    }
+    const axis = $('axis').value;
+    const q = {
+      field: field === 'schlieren' ? 'density' : field,
       axis,
       position: $('slice').value / $('slice').max,
       frame: this.index,
-    });
+    };
     const track = this.data.impact && axis === 'x' && pressed('followLiquid');
-    if (track) q.set('track', 'liquid');
+    if (track) q.track = 'liquid';
+    if (view === 'custom') return this.loadCustom(stage, source, q, alive);
+    let arr = await source.plane(q);
+    if (!alive()) return;
+    if (field === 'schlieren') arr = schlieren(arr);
+    const around = await source.surrounds(axis, arr.m.height);
+    if (!alive()) return;
+    stage.color = this.tones(field, arr.values);
+    const mode = view === 'relief' ? 'relief' : 'flat';
+    const key = [source.row.id, axis, view === 'slice' ? arr.m.height : ''].join();
+    const fresh = stage.flat?.key !== key;
+    const camera = stage.mode === mode && { goal: { ...stage.goal }, cam: { ...stage.cam } };
+    const was = stage.mode;
+    stage.setPlane(arr, { key, mode: was === 'relief' || was === 'flat' ? was : 'flat', ...around });
+    if (fresh && camera && view === 'slice') Object.assign(stage, { goal: camera.goal, cam: camera.cam });
+    stage.setMode(mode);
+    if (stage.gl && fresh && view !== 'slice') stage.linesStale = true;
+    if (main) {
+      this.arr = arr;
+      this.afterPlane(arr.m, axis);
+      if (fresh) this.fitHeight();
+    }
+  }
+  afterPlane(m, axis) {
+    setText('at', m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.data.impact ? '' : ' m'));
+    if (this.clock !== 'frames') return;
+    const list = this.data.frames,
+      i = this.index >= 0 ? this.index : list.length - 1;
+    $('frame').value = i;
+    fillRange($('frame'));
+    setText(
+      'time',
+      (this.data.impact ? 't = ' : '') +
+        fmt(list[i][1], 5) +
+        (this.data.impact ? '' : ' 秒') +
+        (this.index < 0 ? ' · 全解像度' : ''),
+    );
+    if (this.data.impact) syncImpact(i);
+    else this.hooks.time?.(list[i][1]);
+  }
+  // Nondimensional impact sections and the one-dimensional shock tube.
+  async loadCustom(stage, source, q, alive) {
+    const bytes = await source.raw(q);
+    if (!alive()) return;
+    const a = planeForCanvas(bytes, (field, values) => this.tones(field, values)),
+      { colors } = a;
+    this.arr = a;
+    stage.color = colors;
+    if (this.data.impact && q.track) {
+      const [l, r] = a.m.normalRange;
+      $('slice').value = clamp((a.m.height - l) / (r - l), 0, 1) * $('slice').max;
+      fillRange($('slice'));
+    }
+    this.afterPlane(a.m, q.axis);
+    const tube = this.data.dim === 1;
+    this.fitHeight();
+    stage.setCustom((env, cam) => {
+      if (tube) return this.drawTube(env, a, colors, stage.bare);
+      const pick = drawPlane(env, a, {
+        ...cam,
+        dimensionless: true,
+        lines: stage.layers.lines,
+        pads: stage.pads,
+        cover: stage.bare,
+      });
+      return (x, y) => {
+        const r = pick(x, y);
+        return r && { text: r.position, value: r.value, vector: r.component };
+      };
+    });
+  }
+  // A shock tube: coloured bar on top, the same values as a curve below.
+  drawTube({ c, w, h }, a, { lo, hi, scale }, bare = false) {
+    const table = lut(scale),
+      n = a.w;
+    const left = bare ? 0 : 78,
+      right = bare ? w : w - 26,
+      top = bare ? 0 : 78,
+      bar = bare ? h * 0.42 : 46,
+      base = bare ? h : h - 92,
+      peak = top + bar + (bare ? h * 0.1 : 26);
+    const span = a.x[n - 1] - a.x[0];
+    const X = (x) => left + ((x - a.x[0]) / span) * (right - left);
+    const low = Math.min(lo, lo > 0 && lo < 0.5 * hi ? 0 : lo),
+      high = hi + 0.04 * (hi - low);
+    const Y = (v) => base - ((v - low) / (high - low || 1)) * (base - peak);
+    const tone = (v) => {
+      const k = 4 * Math.round(255 * clamp((v - lo) / (hi - lo || 1), 0, 1));
+      return 'rgb(' + table[k] + ',' + table[k + 1] + ',' + table[k + 2] + ')';
+    };
+    // One gradient with a stop at every sample serves the bar and the area.
+    const fill = c.createLinearGradient(left, 0, right, 0);
+    for (let i = 0; i < n; i++) fill.addColorStop(i / (n - 1), tone(a.values[i]));
+    c.fillStyle = fill;
+    c.beginPath();
+    c.roundRect(left, top, right - left, bar, bare ? 0 : 10);
+    c.fill();
+    c.beginPath();
+    for (let i = 0; i < n; i++) c.lineTo(X(a.x[i]), Y(a.values[i]));
+    c.strokeStyle = '#fff';
+    c.lineWidth = 2;
+    c.lineJoin = 'round';
+    c.stroke();
+    c.lineTo(right, base);
+    c.lineTo(left, base);
+    c.globalAlpha = 0.6;
+    c.fillStyle = fill;
+    c.fill();
+    c.globalAlpha = 1;
+    if (bare) return null;
+    c.font = '11px ui-monospace, Menlo, monospace';
+    c.fillStyle = 'rgba(235,235,240,.6)';
+    c.textBaseline = 'middle';
+    c.textAlign = 'right';
+    for (let k = 0; k <= 3; k++) {
+      const v = low + ((hi - low) * k) / 3;
+      c.fillText(fmt(v, 4), left - 10, Y(v));
+    }
+    c.textAlign = 'center';
+    c.textBaseline = 'top';
+    const L = this.source.p.length;
+    for (let k = 0; k <= 4; k++) {
+      const x = (L * k) / 4;
+      c.fillText(fmt(x, 4) + (k === 4 ? ' m' : ''), clamp(X(x), left, right), base + 9);
+    }
+    // The diaphragm separating the two gases before the start.
+    const mid = X(L / 2);
+    c.setLineDash([4, 4]);
+    c.strokeStyle = 'rgba(255,255,255,.5)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(mid, top - 6);
+    c.lineTo(mid, base);
+    c.stroke();
+    c.setLineDash([]);
+    c.textBaseline = 'alphabetic';
+    c.fillText('仕切りがあった所', mid, top - 11);
+    this.stage.project = ([x]) => [X(x), top + bar / 2];
+    return (x) => {
+      if (x < left || x > right) return null;
+      const i = clamp(Math.round(((x - left) / (right - left)) * (n - 1)), 0, n - 1);
+      return { text: 'x ' + fmt(a.x[i], 5) + ' m', value: a.values[i], mark: [X(a.x[i]), Y(a.values[i])] };
+    };
+  }
+  async loadTank(stage, source, alive) {
+    const main = stage === this.stage;
+    if (!source.movie && main) this.busy('水面の動きを用意しています');
+    const film = await source.film(alive);
+    if (!film || !alive()) return;
+    if (stage.mode !== 'tank') {
+      const L = source.p.length,
+        end = film.time.at(-1) - film.time[0];
+      stage.setTank({
+        size: film.size,
+        time: film.time,
+        data: film.data,
+        box: [L, L / 4, L],
+        radii: [source.p.a, source.p.b],
+        tracks: film.tracks,
+        loop: true,
+        rate: 1,
+        // A column in the corner is seen best from that corner.
+        yaw: source.p.mode === 'cylinder' ? -2.32 : undefined,
+        playing: false,
+      });
+      if (main) {
+        const options = [1 / 100, 1 / 50, 1 / 20, 1 / 10, 1 / 5, 1 / 2, 1, 2];
+        const best = options.reduce((a, b) => (Math.abs(Math.log(end / b / 6)) < Math.abs(Math.log(end / a / 6)) ? b : a));
+        $('rate').replaceChildren();
+        for (const r of options)
+          if (r >= best / 12 && r <= best * 12)
+            option($('rate'), r === 1 ? '実際の速さ' : r < 1 ? '1/' + Math.round(1 / r) + ' の速さ' : r + ' 倍の速さ', r);
+        $('rate').value = String(best);
+        stage.tank.rate = best;
+        $('frame').max = 1000;
+        stage.tank.now = film.time[0];
+        this.tick(film.time[0]);
+        this.play();
+      }
+    }
+  }
+  tick(t) {
+    if (this.clock !== 'film' || !this.stage.tank) return;
+    const { time } = this.stage.tank;
+    $('frame').value = (1000 * (t - time[0])) / (time.at(-1) - time[0] || 1);
+    fillRange($('frame'));
+    setText('time', t.toFixed(time.at(-1) < 1 ? 3 : 2) + ' 秒');
+    this.hooks.time?.(t);
+    if (this.other?.stage.tank) {
+      this.other.stage.tank.now = Math.min(t, this.other.stage.tank.time.at(-1));
+      this.other.stage.touch();
+    }
+  }
+  pause() {
+    this.playing = false;
+    clearTimeout(this.ticket);
+    if (this.stage?.tank) this.stage.tank.playing = false;
+    setIcon($('play').firstElementChild, 'play');
+    $('play').setAttribute('aria-label', '再生');
+  }
+  async play() {
+    if (!this.clock) return;
+    this.playing = true;
+    setIcon($('play').firstElementChild, 'pause');
+    $('play').setAttribute('aria-label', '停止');
+    if (this.clock === 'film') {
+      const t = this.stage.tank;
+      if (!t) return;
+      if (t.now >= t.time.at(-1) - 1e-9) t.now = t.time[0];
+      t.playing = true;
+      return this.stage.touch();
+    }
+    const next = async () => {
+      if (!this.playing) return;
+      this.index = (this.index + 1) % this.data.frames.length;
+      await this.fetch();
+      if (this.playing) this.ticket = setTimeout(next, this.data.impact ? 150 : 260);
+    };
+    await next();
+  }
+  // The load history drawn behind the time slider.
+  drawSpark() {
+    const c = $('spark');
+    const load = this.source?.model === 'water' && this.data.curves[0]?.data;
+    c.hidden = !load;
+    if (load) spark(c, load);
+  }
+
+  // ---- reading values ----------------------------------------------------
+  hover(x, y) {
+    const r = this.stage.pick?.(x, y);
+    show('probe', Boolean(r));
+    show('needle', Boolean(r) && !r?.surface);
+    if (!r) return;
+    const [, name, unit] = r.surface ? ['', '表面の圧力', 'Pa'] : this.meta();
+    const box = $('probe');
+    box.replaceChildren(
+      el('b', Number.isFinite(r.value) ? fmt(r.value, 5) + units(unit) : '領域の外'),
+      el('span', name),
+      el('small', r.text || this.place(r.at)),
+    );
+    if (r.vector?.every(Number.isFinite))
+      box.append(el('small', '流速 ' + (this.data.impact ? fmt(Math.hypot(...r.vector), 4) : si(Math.hypot(...r.vector), 'm/s'))));
+    const w = $('viewport').clientWidth;
+    box.style.left = clamp(x + 16, 4, w - box.offsetWidth - 6) + 'px';
+    box.style.top = (y > box.offsetHeight + 24 ? y - box.offsetHeight - 14 : y + 18) + 'px';
+    const { lo, hi } = this.stage.color;
+    $('needle').style.left = 100 * clamp((r.value - lo) / (hi - lo || 1), 0, 1) + '%';
+  }
+  place(at) {
+    const names = at.length === 3 ? 'xyz' : this.arr?.m.axes || 'xy';
+    return at.map((v, i) => names[i] + ' ' + fmt(v, 4)).join('  ') + ' m';
+  }
+  leave() {
+    show('probe', false);
+    show('needle', false);
+  }
+  click(x, y) {
+    const { stage } = this;
+    if (this.measure) {
+      const at = stage.mode === 'flat' && stage.sheet().from(x, y);
+      if (!at) return;
+      if (this.measure.length === 2) this.measure = [];
+      this.measure.push(at);
+      return stage.touch();
+    }
+    const near = this.pins.findIndex((p) => {
+      const q = stage.project?.(p.at);
+      return q && Math.hypot(q[0] - x, q[1] - y) < 14;
+    });
+    if (near >= 0) this.pins.splice(near, 1);
+    else {
+      const r = stage.pick?.(x, y);
+      if (!r?.at || !Number.isFinite(r.value)) return;
+      const at = [...r.at];
+      if (stage.mode === 'relief') at.push(stage.lifter()(at[0], at[1]));
+      this.pins.push({ at, value: r.value, unit: r.surface ? 'Pa' : this.meta()[2] });
+      if (this.pins.length > 6) this.pins.shift();
+    }
+    stage.touch();
+  }
+  marks(c) {
+    const { stage } = this;
+    for (const p of this.pins) {
+      const q = stage.project?.(p.at);
+      if (!q) continue;
+      c.beginPath();
+      c.arc(q[0], q[1], 5, 0, 7);
+      c.fillStyle = 'rgba(10,10,12,.7)';
+      c.fill();
+      c.beginPath();
+      c.arc(q[0], q[1], 3.2, 0, 7);
+      c.fillStyle = '#fff';
+      c.fill();
+      stage.chip(fmt(p.value, 4) + units(p.unit), q[0] + 9, q[1] - 12);
+    }
+    if (this.measure?.length && stage.mode === 'flat') {
+      const pts = this.measure.map((p) => stage.project(p));
+      c.strokeStyle = c.fillStyle = '#fff';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
+      c.stroke();
+      for (const p of pts) {
+        c.beginPath();
+        c.arc(p[0], p[1], 3.5, 0, 7);
+        c.fill();
+      }
+      if (pts.length === 2) {
+        const [a, b] = this.measure;
+        stage.chip(fmt(Math.hypot(a[0] - b[0], a[1] - b[1]), 4) + ' m', (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2 - 16, 'center');
+      }
+    }
+    if (stage.mode === 'tank' && !stage.bare) this.wallForce();
+  }
+  // Load on the right wall at the shown time, relative to its peak.
+  wallForce() {
+    const { stage, source } = this,
+      load = this.data.curves[0]?.data;
+    if (!load) return;
+    const t = stage.tank.now;
+    let k = 0;
+    while (k < load.length - 1 && load[k + 1][0] <= t) k++;
+    const peak = Math.max(...load.map((r) => r[1])),
+      value = load[k][1];
+    const L = source.p.length,
+      at = [L, L * 0.05, L / 2];
+    const a = stage.project(at),
+      b = stage.project([L * (1 + 0.24 * clamp(value / (peak || 1), 0, 1)), at[1], at[2]]);
+    if (!a || !b) return;
+    const c = stage.c,
+      n = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (n > 9) {
+      const u = (b[0] - a[0]) / n,
+        v = (b[1] - a[1]) / n;
+      c.save();
+      c.strokeStyle = c.fillStyle = '#fff';
+      c.lineWidth = 3.5;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(...a);
+      c.lineTo(b[0] - u * 8, b[1] - v * 8);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(...b);
+      c.lineTo(b[0] - u * 13 - v * 6, b[1] - v * 13 + u * 6);
+      c.lineTo(b[0] - u * 13 + v * 6, b[1] - v * 13 - u * 6);
+      c.fill();
+      c.restore();
+    }
+    stage.chip('壁を押す力 ' + si(value, 'N'), (a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 22, 'center');
+  }
+  nudge(text) {
+    const box = $('nudge');
+    box.textContent = text;
+    box.hidden = false;
+    clearTimeout(this.nudging);
+    this.nudging = setTimeout(() => (box.hidden = true), 1700);
+  }
+
+  // ---- colour scale ------------------------------------------------------
+  legends() {
+    const { stage, view } = this,
+      list = [];
+    if (view !== 'tank' && this.source) {
+      const { layers } = stage;
+      const [, name, unit] = this.meta();
+      const own = { name, unit, ...stage.color };
+      const inside = view === 'space' && !(layers.slice || layers.haze || layers.iso);
+      if (!inside) list.push(own);
+      if (view === 'space') {
+        const r = stage.space?.surfaceRange;
+        if (r && layers.surface) list.push({ name: '表面の圧力', unit: 'Pa', lo: r[0], hi: r[1], scale: r[0] < 0 && r[1] > 0 ? 'split' : 'mist' });
+        if ((layers.lines || layers.tracers) && list.length < 2 && stage.space && !(list[0]?.name === '速さ'))
+          list.unshift({ name: '流れの速さ', unit: 'm/s', lo: 0, hi: stage.space.grid.top, scale: 'mist' });
+      }
+    }
+    ['', '2'].forEach((k, i) => {
+      const r = list[i];
+      show('legend' + k, Boolean(r));
+      if (!r) return;
+      setText('unit' + k, r.name + units(r.unit));
+      // Rounding residue at an end of the scale reads as about zero.
+      const end = (v) => (v && Math.abs(v) < 1e-9 * Math.max(Math.abs(r.lo), Math.abs(r.hi)) ? '≈0' : fmt(v, 3));
+      setText('min' + k, end(r.lo));
+      setText('max' + k, end(r.hi));
+      $('scale' + k).style.background = gradient(r.scale);
+    });
+  }
+  drawn() {
+    this.recorder?.();
+    if (this.other && !this.other.busy && this.stage.mode !== 'tank') {
+      Object.assign(this.other.stage.goal, this.stage.goal);
+      Object.assign(this.other.stage.cam, this.stage.cam);
+      this.other.stage.touch();
+    } else if (this.other && this.stage.mode === 'tank' && this.other.stage.mode === 'tank') {
+      Object.assign(this.other.stage.goal, this.stage.goal);
+      Object.assign(this.other.stage.cam, this.stage.cam);
+      if (!this.stage.tank.playing) this.other.stage.touch();
+    }
+  }
+  colorMenu() {
+    const box = el('div', null, 'sheetMenu'),
+      field = this.field,
+      now = () => this.stage.color;
+    const [, name, unit] = this.meta();
+    box.append(el('p', '配色', 'optionTitle'));
+    const row = el('div', null, 'swatches');
+    for (const [key, s] of Object.entries(scales)) {
+      const b = h('button', el('i'), el('span', s.name));
+      b.firstChild.style.background = gradient(key);
+      b.dataset.tip = s.note;
+      b.setAttribute('aria-pressed', String(now().scale === key));
+      b.onclick = () => {
+        (this.range[field] ||= {}).scale = key;
+        for (const o of row.children) o.setAttribute('aria-pressed', String(o === b));
+        this.recolor();
+      };
+      row.append(b);
+    }
+    box.append(row, el('p', '色の範囲 · ' + name + units(unit), 'optionTitle'));
+    const edit = (key) => {
+      const i = el('input');
+      Object.assign(i, { type: 'number', step: 'any', value: Number(now()[key].toPrecision(5)) });
+      i.setAttribute('aria-label', key === 'lo' ? '下の端' : '上の端');
+      i.onchange = () => {
+        const v = i.valueAsNumber;
+        if (!Number.isFinite(v)) return;
+        (this.range[field] ||= {})[key] = v;
+        if (now().lo >= now().hi) return;
+        this.recolor();
+      };
+      return i;
+    };
+    const lo = edit('lo'),
+      hi = edit('hi');
+    const auto = el('button', 'データに合わせる', 'soft');
+    auto.onclick = () => {
+      delete this.range[field];
+      this.recolor();
+      closePopover();
+    };
+    const line = h('div', lo, el('span', '〜'), hi);
+    line.className = 'rangeRow';
+    box.append(line, auto);
+    return box;
+  }
+  recolor() {
+    const own = this.range[this.field] || {};
+    const next = { lo: own.lo ?? this.auto.lo, hi: own.hi ?? this.auto.hi, scale: own.scale ?? this.auto.scale };
+    if (!(next.hi > next.lo)) return toast('上の端は下の端より大きくしてください。');
+    this.stage.color = next;
+    if (this.other) this.other.stage.color = next;
+    if (this.view === 'custom') return void this.fetch();
+    this.stage.lineList = this.view === 'relief' ? null : this.stage.lineList;
+    this.stage.touch();
+    this.other?.stage.touch();
+    this.legends();
+  }
+
+  // ---- menus -------------------------------------------------------------
+  viewMenu() {
+    const s = this.stage;
+    const turn = (k) => () => {
+      s.stopTour();
+      s.turn(k);
+    };
+    const rows = [
+      { label: '斜めから', icon: 'cube', act: () => (s.stopTour(), s.home()) },
+      { label: '横から', act: turn('front') },
+      { label: '上から', act: turn('top') },
+    ];
+    if (this.view !== 'relief') rows.push({ label: '正面から', act: turn('side') });
+    rows.push({ label: 'ゆっくり回す', icon: 'turn', on: Boolean(s.touring), act: () => s.tour() });
+    return menu(rows);
+  }
+  pictureMenu() {
+    return menu([
+      { label: '画像で保存', note: 'PNG · 表示の2倍の細かさ', icon: 'camera', act: () => this.savePicture() },
+      { label: '動画で保存', note: this.clock === 'film' ? '最初から最後まで' : '8秒間', icon: 'film', act: () => this.saveFilm() },
+    ]);
+  }
+  fileName(ext) {
+    return ($('title').textContent + '-' + (this.view === 'tank' ? '水面' : this.meta()[1])).replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
+  }
+  // Compose the picture with its title and colour scale.
+  compose(w, hgt, d) {
+    const { stage } = this;
+    const picture = stage.paint(w, hgt, d, false);
+    const c = picture.getContext('2d');
+    c.setTransform(d, 0, 0, d, 0, 0);
+    this.caption(c, w, hgt);
+    return picture;
+  }
+  caption(c, w, hgt) {
+    const font = '-apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.fillStyle = 'rgba(255,255,255,.92)';
+    c.font = '600 14px ' + font;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillText($('title').textContent, 18, 28);
+    c.font = '11px ' + font;
+    c.fillStyle = 'rgba(255,255,255,.5)';
+    c.textAlign = 'right';
+    c.fillText('KASUMI CAE', w - 18, 28);
+    if (this.view === 'tank') {
+      c.fillText($('time').textContent + ' · ' + $('rate').selectedOptions[0].textContent, w - 18, hgt - 16);
+      return;
+    }
+    let x = 18;
+    for (const k of ['', '2']) {
+      if ($('legend' + k).hidden) continue;
+      const g = c.createLinearGradient(x, 0, x + 180, 0),
+        r = k ? null : this.stage.color;
+      const table = lut(r ? r.scale : $('unit2').textContent.startsWith('表面') ? 'split' : 'mist');
+      for (let i = 0; i <= 16; i++) {
+        const q = 4 * Math.round((i * 255) / 16);
+        g.addColorStop(i / 16, 'rgb(' + table[q] + ',' + table[q + 1] + ',' + table[q + 2] + ')');
+      }
+      c.fillStyle = g;
+      c.fillRect(x, hgt - 22, 180, 7);
+      c.fillStyle = 'rgba(255,255,255,.75)';
+      c.textAlign = 'left';
+      c.fillText($('unit' + k).textContent + '   ' + $('min' + k).textContent + ' 〜 ' + $('max' + k).textContent, x, hgt - 28);
+      x += 230;
+    }
+  }
+  savePicture() {
+    const box = $('viewport');
+    this.compose(box.clientWidth, box.clientHeight, 2 * Math.min(2, devicePixelRatio || 1)).toBlob((b) => {
+      download(b, this.fileName('png'));
+      toast('画像を保存しました。');
+    }, 'image/png');
+  }
+  async saveFilm() {
+    const kind = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((k) =>
+      window.MediaRecorder?.isTypeSupported(k),
+    );
+    if (!kind) return toast('この環境では動画を作れません。');
+    const { stage } = this,
+      film = this.clock === 'film';
+    const out = el('canvas');
+    out.width = 2 * Math.round($('viewport').clientWidth * 0.75);
+    out.height = 2 * Math.round($('viewport').clientHeight * 0.75);
+    const c = out.getContext('2d'),
+      d = out.width / $('viewport').clientWidth;
+    this.recorder = () => {
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = '#0b0b0d';
+      c.fillRect(0, 0, out.width, out.height);
+      c.drawImage(stage.canvas, 0, 0, out.width, out.height);
+      c.drawImage(stage.over, 0, 0, out.width, out.height);
+      c.setTransform(d, 0, 0, d, 0, 0);
+      this.caption(c, $('viewport').clientWidth, $('viewport').clientHeight);
+    };
+    const rec = new MediaRecorder(out.captureStream(60), { mimeType: kind, videoBitsPerSecond: 14e6 });
+    const parts = [];
+    rec.ondataavailable = (e) => parts.push(e.data);
+    rec.onstop = () => {
+      this.recorder = null;
+      if (stage.tank) stage.tank.loop = true;
+      setPressedState(false);
+      download(new Blob(parts, { type: kind.split(';')[0] }), this.fileName(kind.includes('mp4') ? 'mp4' : 'webm'));
+      toast('動画を保存しました。');
+    };
+    const setPressedState = (on) => $('viewport').classList.toggle('recording', on);
+    setPressedState(true);
+    let span = 8000;
+    if (film) {
+      const t = stage.tank;
+      t.now = t.time[0];
+      t.loop = false;
+      span = (1000 * (t.time.at(-1) - t.time[0])) / t.rate + 700;
+      this.play();
+    } else if (this.view === 'space' && !stage.touring) {
+      stage.tour();
+      setTimeout(() => stage.stopTour(), span);
+    } else if (this.clock === 'frames') this.play();
+    rec.start();
+    stage.touch();
+    toast(Math.round(span / 1000) + ' 秒間、動画を作っています。');
+    setTimeout(() => rec.stop(), Math.min(span, 60000));
+  }
+  // A small picture for the history list.
+  async savePreview(row) {
+    if (document.hidden || !this.stage.gl) return;
     try {
-      const bytes = await request(this.row.id + '/plane?' + q, undefined, true);
-      if (token !== this.read) return;
-      this.arr = plane(bytes);
-      this.meta = this.data.fields.find((a) => a[0] === field);
-      this.axis = axis;
-      const m = this.arr.m;
-      if (track) {
-        const [a, b] = m.normalRange;
-        $('slice').value = clamp((m.height - a) / (b - a), 0, 1) * $('slice').max;
+      const data = this.thumbnail(480, 300);
+      if (!data) return;
+      const blob = await new Promise((r) => data.toBlob(r, 'image/jpeg', 0.86));
+      if (blob && blob.size < 400000) {
+        await request(row.id + '/preview', blob);
+        this.hooks.preview?.(row.id);
       }
-      this.controls();
-      setText(
-        'at',
-        m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.data.impact ? '' : ' m'),
-      );
-      if (this.data.frames?.length) {
-        const i = this.index >= 0 ? this.index : this.data.frames.length - 1;
-        $('frame').value = i;
-        setText(
-          'time',
-          (this.data.impact ? 't = ' : '') +
-            fmt(this.data.frames[i][1], 5) +
-            (this.data.impact ? '' : ' s') +
-            (this.index < 0 ? ' · 全解像度' : ''),
-        );
-        if (this.data.impact) syncImpact(i);
-      }
-      show('notice', false);
-      this.render();
-    } catch (error) {
-      if (token === this.read) this.error(error);
+    } catch {
+      // The preview is only decoration; the result itself is unaffected.
+    }
+  }
+  // A picture without axes that fills its frame. The scene may ask for a
+  // zoom and, for a tank, a time between 0 and 1.
+  thumbnail(w, hgt, scene = {}) {
+    const { stage, source } = this,
+      p = source.p;
+    let cover = null;
+    if (stage.mode === 'flat') {
+      cover = { zoom: 1 };
+      if (isBody(p)) cover = { zoom: 1.12, at: [p.cx + p.size * 0.5, p.cy] };
+      if (source.angle) cover = { zoom: 1.3 };
+      if (scene.zoom) cover.zoom *= scene.zoom;
+    }
+    const keep = stage.cam.zoom,
+      tank = stage.mode === 'tank' && stage.tank,
+      now = tank && tank.now;
+    if (tank) tank.now = tank.time[0] + (scene.time ?? 0.34) * (tank.time.at(-1) - tank.time[0]);
+    if (tank || stage.mode === 'space') stage.cam.zoom = scene.zoom ?? (tank ? 1.16 : 1.25);
+    try {
+      return stage.paint(w, hgt, 2, true, { cover, quiet: true });
+    } finally {
+      stage.cam.zoom = keep;
+      if (tank) tank.now = now;
     }
   }
 
-  probe(x, y) {
-    const r = this.pick?.(x, y);
-    show('probe', Boolean(r));
-    if (!r) return;
-    const [, name, unit] = this.orbit ? ['', '表面静圧', 'Pa'] : this.meta;
-    let text =
-      r.position +
-      '\n' +
-      (Number.isFinite(r.value) ? name + '   ' + fmt(r.value) + units(unit) : '領域外・未補間');
-    if (r.component?.every(Number.isFinite))
-      text +=
-        '\n' +
-        r.component.map((a, i) => 'u' + this.arr.m.axes[i] + ' ' + fmt(a, 4)).join('   ') +
-        (this.data.impact ? '' : ' m/s');
-    setText('probe', text);
-    const pop = $('probe');
-    pop.style.left = clamp(x + 14, 4, this.canvas.clientWidth - pop.offsetWidth - 5) + 'px';
-    pop.style.top = (y > pop.offsetHeight + 20 ? y - pop.offsetHeight - 10 : y + 12) + 'px';
-  }
-  render() {
-    if (!this.canvas.clientWidth) return;
-    const env = ctx2d(this.canvas);
-    backdrop(env.c, env.w, env.h);
-    show('probe', false);
-    if (!this.arr) return;
-    const o = this.orbit;
-    const palette = o ? this.body.palette : this.arr.palette;
-    const v = {
-      ...this.camera,
-      dimensionless: Boolean(this.data.impact),
-      mesh: pressed('mesh'),
-      lines: pressed('lines'),
-    };
-    if (palette.empty) {
-      setText('notice', 'この断面には補間できる点がありません');
-      show('notice');
-      this.pick = null;
-    } else {
-      show('notice', false);
-      this.pick = o
-        ? drawOrbit(env, this.body, v)
-        : drawPlane(env, this.arr, v, this.body, this.row.case.parameters.case === 'wedge');
-    }
-    $('scale').style.background = palette.gradient;
-    setText('unit', o ? '表面静圧 Pa' : this.meta[1] + units(this.meta[2]));
-    setText('min', fmt(palette.lo, 4));
-    setText('max', fmt(palette.hi, 4));
-    setText(
-      'tip',
-      o
-        ? 'ドラッグで回転 · スクロールで拡大'
-        : (this.arr.m.dim === 3 && v.lines ? '面内流線  ·  ' : '') + '数値は表示点  ·  スクロールで拡大',
+  // ---- side by side ------------------------------------------------------
+  compareMenu() {
+    const rows = (this.hooks.rows?.() || []).filter(
+      (r) =>
+        r.state === 'done' &&
+        r.id !== this.row.id &&
+        r.case.model === this.row.case.model &&
+        Boolean(r.case.parameters.shape && isBody(r.case.parameters)) === Boolean(this.source.p.shape && isBody(this.source.p)),
     );
+    if (!rows.length) {
+      const p = el('p', '並べられる結果がまだありません。条件を変えて計算すると選べます。', 'emptyMenu');
+      return p;
+    }
+    return menu([
+      '並べる結果',
+      ...rows.slice(0, 12).map((r) => ({ label: r.case.label, note: this.hooks.stamp?.(r), act: () => this.compare(r) })),
+    ]);
   }
+  async compare(row) {
+    const box = $('second');
+    if (!row) {
+      if (!this.other) return;
+      this.other.stage.watch.disconnect();
+      this.other.stage.clear();
+      this.other.stage.gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      this.other = null;
+      box.replaceChildren();
+      show('second', false);
+      setPressed('compare', false);
+      this.fitHeight();
+      return this.legends();
+    }
+    const data = await request(row.id + '/result');
+    if (data.dim !== this.data.dim) return toast('平面と立体の結果は並べられません。');
+    const gl = el('canvas'),
+      over = el('canvas'),
+      title = h('div', el('b', row.case.label), el('button', '並べるのをやめる', 'soft'));
+    title.className = 'secondTitle';
+    title.lastChild.onclick = () => this.compare(null);
+    box.replaceChildren(gl, over, title);
+    show('second');
+    setPressed('compare', true);
+    const stage = new Stage(gl, over, {});
+    stage.slim = true;
+    stage.layers = this.stage.layers;
+    stage.look = this.stage.look;
+    stage.force = forceOf(row, data);
+    this.other = { stage, source: new Source(row, data) };
+    this.fitHeight();
+    await this.fetch();
+  }
+  shareColors() {
+    if (!this.other || this.view === 'tank') return;
+    const a = this.stage.color,
+      b = this.other.stage.color;
+    if (a === b) return;
+    const both = { scale: a.scale, lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi) };
+    this.stage.color = this.other.stage.color = both;
+  }
+}
+
+export function download(blob, name) {
+  const a = el('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 20000);
 }

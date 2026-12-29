@@ -1,8 +1,9 @@
-import { $, el, h, setText, show, units, fmt, boundText, option, ctx2d, request } from './util.js';
-
+import { $, el, h, setText, show, units, fmt, boundText, option, request, icon } from './util.js';
+import { term, tabThumb, slide, pretty } from './ui.js';
 import { visible, labelFor, choice } from './input.js';
-
 import { balanceView, inferenceView, errorView, sensorView } from './impact.js';
+import { si, headline, termOf, shortNames, advice, celsius } from './guide.js';
+import { chart } from './charts.js';
 
 const names = {
   impact: ['total', 'shock', 'error', 'analytic_cap'],
@@ -22,6 +23,22 @@ function reading(value, label, prec) {
   )
     return String(value);
   return fmt(value, prec);
+}
+// The boxes under the figure use prefixes (152.09 µN) in place of powers of
+// ten. The table of quantities keeps the plain SI numbers.
+const prefixed = /^(N|W|J|Pa|m|s)(\/m²?)?$/;
+function friendly(value, label, unit) {
+  const text = reading(value, label, 5),
+    size = Math.abs(value);
+  if (/[上下]限|補正|推定|分離/.test(label) || !size || !Number.isFinite(value)) return [text, unit];
+  if (unit === 'm³/s' && size < 0.1) return friendly(value * 1000, label, 'L/s');
+  if (unit === '%' && size < 1e-9) return ['≈0', unit];
+  if (prefixed.test(unit) && (size < 1e-3 || size >= 1e4)) {
+    const s = si(value, unit, 5),
+      i = s.lastIndexOf(' ');
+    if (!s.includes('e')) return [s.slice(0, i), s.slice(i + 1)];
+  }
+  return [text, unit];
 }
 
 const numeric = (value, unit = '', prec = 8, label = '') => {
@@ -48,7 +65,7 @@ function measures(metrics) {
   );
 }
 
-function checks(data) {
+function checks(data, model) {
   const rows = data.checks.map(([label, value, op, limit, unit]) => {
     const pass = op === '<=' ? value <= limit : value >= limit;
     const tr = h(
@@ -64,7 +81,7 @@ function checks(data) {
   const q = data.quality;
   const intro = q.passed
     ? 'この例に設定した全検査を通過しました。'
-    : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
+    : '未達の検査があります。' + advice(model, q.missed);
   $('panel').append(
     el('p', intro + ' 設計への適用可否は、実験・格子依存性も含めて判断してください。'),
     table([['検査項目'], ['計算値', true], ['基準', true], ['判定']], rows),
@@ -228,94 +245,13 @@ function threshold(decision, end) {
   return td;
 }
 
-function drawChart(canvas, item, cursor = null) {
-  const { c, w, h } = ctx2d(canvas);
-  if (w < 140 || !item?.data.length) return;
-  const curves = item.data;
-  let min = Infinity,
-    max = -Infinity,
-    lo = Infinity,
-    hi = -Infinity;
-  for (const [a, b] of curves) {
-    min = Math.min(min, a);
-    max = Math.max(max, a);
-    lo = Math.min(lo, b);
-    hi = Math.max(hi, b);
-  }
-  const equal = lo === hi;
-  if (equal) {
-    const pad = Math.abs(lo) * 0.1 || 1;
-    lo -= pad;
-    hi += pad;
-  }
-  if (min === max) {
-    min--;
-    max++;
-  }
-  const left = 88,
-    right = w - 26,
-    top = 33,
-    bottom = h - 43;
-  const X = (a) => left + ((a - min) / (max - min)) * (right - left),
-    Y = (b) => bottom - ((b - lo) / (hi - lo)) * (bottom - top);
-  c.font = '11px system-ui';
-  c.fillStyle = '#516971';
-  c.strokeStyle = '#dce5e5';
-  c.lineWidth = 1;
-  c.textAlign = 'left';
-  c.fillText(item.y, 3, 17);
-  c.textAlign = 'center';
-  c.fillText(item.x, (left + right) / 2, h - 3);
-  c.font = '11px Menlo,monospace';
-  for (let i = 0; i <= 4; i++) {
-    const a = min + ((max - min) * i) / 4,
-      b = lo + ((hi - lo) * i) / 4;
-    c.textAlign = 'right';
-    c.fillText(fmt(b, 4), left - 9, Y(b) + 3);
-    c.beginPath();
-    c.moveTo(left, Y(b));
-    c.lineTo(right, Y(b));
-    c.stroke();
-    if (w > 430 || i % 2 === 0) {
-      c.textAlign = 'center';
-      c.fillText(fmt(a, 4), X(a), bottom + 18);
-    }
-  }
-  c.beginPath();
-  c.lineWidth = 2;
-  c.strokeStyle = '#007d70';
-  for (const [a, b] of curves) c.lineTo(X(a), Y(b));
-  c.stroke();
-  let picked = curves[0],
-    distance = Infinity;
-  for (const [a, b] of curves) {
-    if (curves.length < 35) {
-      c.fillStyle = '#007d70';
-      c.beginPath();
-      c.arc(X(a), Y(b), 2.5, 0, Math.PI * 2);
-      c.fill();
-    }
-    if (cursor !== null && Math.abs(X(a) - cursor) < distance) {
-      distance = Math.abs(X(a) - cursor);
-      picked = [a, b];
-    }
-  }
-  if (cursor !== null) {
-    const [a, b] = picked;
-    c.fillStyle = '#c8622d';
-    c.beginPath();
-    c.arc(X(a), Y(b), 4.5, 0, Math.PI * 2);
-    c.fill();
-    c.textAlign = 'right';
-    c.fillText(fmt(a, 6) + '  •  ' + fmt(b, 7), right, 17);
-  }
-}
-
 export class Results {
-  constructor() {
+  constructor(hooks = {}) {
+    this.hooks = hooks;
     this.resize = new ResizeObserver(() => this.chart());
     this.buttons = document.querySelectorAll('#tabs button');
     for (const b of this.buttons) b.onclick = () => this.select(b.dataset.tab);
+    tabThumb($('tabs'));
     $('verify').onclick = async () => {
       const row = this.row;
       setText('verified', 'ファイルと計算記録を照合しています…');
@@ -343,13 +279,26 @@ export class Results {
     this.data = data;
     this.spec = spec;
     const model = row.case.model;
+    this.time = null;
+    const words = headline(row, data);
+    setText('headline', words.title);
+    setText('detail', words.text);
     $('summary').replaceChildren();
     const seen = new Set();
     for (const id of [...names[model], ...data.metrics.map((r) => r[0])]) {
       const m = data.metrics.find((r) => r[0] === id);
       if (!m || seen.has(id)) continue;
-      const [, name, unit, value] = m;
-      const box = h('div', el('span', name), h('strong', reading(value, name, 6), el('small', unit)));
+      const [, name, unit, value] = m,
+        note = termOf(model, id);
+      const label = h('span', el('span', (model !== 'impact' && shortNames[id]) || name));
+      if (note) label.append(term(note));
+      const also = unit === 'K' ? ' ・ ' + fmt(celsius(value), 4) + ' ℃' : '';
+      const [number, as] = friendly(value, name, unit);
+      const box = h(
+        'div',
+        label,
+        h('strong', number, el('small', (as === '1' ? '' : as) + also)),
+      );
       box.className = 'measure';
       box.title = name + '　' + value + units(unit);
       $('summary').append(box);
@@ -357,6 +306,7 @@ export class Results {
       if (seen.size === 4) break;
     }
     const q = data.quality;
+    this.verdict(q, model);
     setText('badge', q.passed ? q.count + ' 件達成' : q.missed.length + ' 件未達');
     $('badge').className = q.passed ? 'ok' : 'warn';
     setText('method', data.method);
@@ -376,21 +326,52 @@ export class Results {
             : 'checks';
     this.select(tab);
   }
-  chart(cursor) {
-    if (this.canvas?.isConnected) drawChart(this.canvas, this.data.curves[this.pick.value], cursor);
+  // Whether the result met its checks, next to the sentence about it.
+  verdict(q, model) {
+    const old = $('say').querySelector('.verdict');
+    old?.remove();
+    const box = h(
+      'button',
+      icon(q.passed ? 'check' : 'info'),
+      el('span', q.passed ? '検査 ' + q.count + ' 件をすべて達成' : '検査 ' + q.missed.length + ' 件が未達'),
+    );
+    box.className = 'verdict ' + (q.passed ? 'ok' : 'warn');
+    box.dataset.tip = q.passed ? '検査の内訳を見る' : advice(model, q.missed);
+    box.onclick = () => {
+      this.select('checks');
+      $('tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    $('say').append(box);
+    const finer = !q.passed && this.hooks.finer?.(this.row);
+    show('finer', Boolean(finer));
+    if (finer) $('finer').onclick = finer;
+  }
+  // Follow the time shown in the figure on curves plotted against time.
+  follow(t) {
+    this.time = t;
+    this.chart();
+  }
+  chart(cursor = null) {
+    if (!this.canvas?.isConnected) return;
+    const item = this.data.curves[this.pick.value];
+    chart(this.canvas, item, { cursor, time: /時刻|時間/.test(item.x) ? this.time : null });
   }
   select(key) {
     const data = this.data,
       model = this.row.case.model,
       out = $('panel');
     this.resize.disconnect();
-    for (const b of this.buttons) b.classList.toggle('on', b.dataset.tab === key);
+    for (const b of this.buttons) {
+      b.classList.toggle('on', b.dataset.tab === key);
+      b.setAttribute('aria-selected', String(b.dataset.tab === key));
+    }
+    slide($('tabs'));
     out.replaceChildren();
     if (key === 'impact') balanceView(out, data);
     if (key === 'sensors') sensorView(out, data.impact);
     if (key === 'inference') inferenceView(out, data.impact, this.row.case.parameters);
     if (key === 'metrics') out.append(measures(data.metrics));
-    if (key === 'checks') checks(data);
+    if (key === 'checks') checks(data, model);
     if (key === 'bound') bounds(data, model);
     if (key === 'scope') {
       out.append(el('p', data.scope, 'scope'), h('ul', ...data.notes.map((n) => el('li', n))));
@@ -437,6 +418,7 @@ export class Results {
       const canvas = (this.canvas = el('canvas'));
       canvas.id = 'curve';
       out.append(pick, canvas);
+      pretty(pick);
       this.resize.observe(canvas);
       pick.onchange = () => this.chart();
       canvas.onpointermove = (e) => this.chart(e.offsetX);

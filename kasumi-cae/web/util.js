@@ -20,7 +20,19 @@ export function fmt(x, prec = 6) {
   if (Number.isInteger(x) && Math.abs(x) >= 1e3 && Math.abs(x) < 1e9) return x.toLocaleString('ja-JP');
   return Math.abs(x) < 1e-3 || Math.abs(x) >= 1e6
     ? Number(x.toPrecision(prec)).toExponential().replace('e+', 'e')
-    : Number(x.toPrecision(prec)).toString();
+    : Number(x.toPrecision(prec))
+        .toString()
+        .replace(/^-?\d{4,}/, (n) => n.replace(/\B(?=(\d{3})+$)/g, ','));
+}
+// Round steps for an axis from A to B with about n intervals.
+export function steps(A, B, n) {
+  const raw = (B - A) / Math.max(1, n);
+  if (!(raw > 0)) return [A];
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].find((k) => k * p >= raw * 0.999) * p;
+  const out = [];
+  for (let k = Math.ceil(A / step - 1e-9); k * step <= B + 1e-9 * step; k++) out.push(+(k * step).toPrecision(12));
+  return out;
 }
 // Convert the exact binary rational to an outward decimal bound. Parsing
 // the result back as Number before display could undo the directed step.
@@ -89,6 +101,26 @@ export function icon(name) {
     play: 'M6 4 L20 12 L6 20 Z',
     fit: 'M3 9 V3 H9 M15 3 H21 V9 M3 15 V21 H9 M15 21 H21 V15 M7 9 H17 V15 H7 Z',
     expand: 'M14 4 H20 V10 M20 4 L14 10 M10 20 H4 V14 M4 20 L10 14',
+    pause: 'M8 5 V19 M16 5 V19',
+    plus: 'M12 5 V19 M5 12 H19',
+    search: 'M11 4 A7 7 0 1 0 11 18 A7 7 0 1 0 11 4 M16 16 L21 21',
+    half: 'M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M12 3 V21 M12 8 H20 M12 12 H21 M12 16 H20',
+    help: 'M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M9.3 9.5 A2.7 2.7 0 1 1 12 12.4 V14 M12 17 V17.01',
+    info: 'M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M12 11 V16.5 M12 7.7 V7.71',
+    panel: 'M5 4 H19 A2 2 0 0 1 21 6 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 V6 A2 2 0 0 1 5 4 M15 4 V20',
+    cube: 'M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21',
+    ruler: 'M3 16 L16 3 L21 8 L8 21 Z M7 12 L9 14 M10 9 L13 12 M13 6 L15 8',
+    compare: 'M4 5 H10 V19 H4 Z M14 5 H20 V19 H14 Z',
+    camera: 'M4 7 H8 L9.5 5 H14.5 L16 7 H20 V19 H4 Z M12 9.5 A3.5 3.5 0 1 0 12 16.5 A3.5 3.5 0 1 0 12 9.5',
+    film: 'M4 5 H20 V19 H4 Z M8 5 V19 M16 5 V19 M4 9.6 H8 M4 14.3 H8 M16 9.6 H20 M16 14.3 H20',
+    close: 'M6 6 L18 18 M18 6 L6 18',
+    check: 'M5 12.5 L10 17.5 L19 7',
+    chart: 'M4 4 V20 H20 M8 15 L12 10 L15 13 L20 6',
+    chevron: 'M8 10 L12 14 L16 10',
+    trash: 'M4 7 H20 M9 7 V4 H15 V7 M6 7 L7 20 H17 L18 7 M10 11 V16 M14 11 V16',
+    file: 'M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19',
+    turn: 'M4 12 A8 4 0 1 0 12 8 M12 5 L15.5 8 L12 11',
+    layers: 'M12 4 L21 9 L12 14 L3 9 Z M3 13.5 L12 18.5 L21 13.5',
   };
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg'),
@@ -105,12 +137,17 @@ export function icon(name) {
     'aria-hidden': 'true',
   }))
     svg.setAttribute(k, v);
-  path.setAttribute('d', d[name]);
+  path.setAttribute('d', d[name] || '');
   svg.append(path);
   return svg;
 }
 export function icons() {
-  for (const n of document.querySelectorAll('[data-icon]')) n.prepend(icon(n.dataset.icon));
+  for (const n of document.querySelectorAll('[data-icon]')) n.replaceChildren(icon(n.dataset.icon));
+}
+export function setIcon(node, name) {
+  if (node.dataset.icon === name) return;
+  node.dataset.icon = name;
+  node.replaceChildren(icon(name));
 }
 
 export async function request(path, body, raw = false) {
@@ -122,19 +159,22 @@ export async function request(path, body, raw = false) {
   return raw ? response.arrayBuffer() : response.json();
 }
 
+// Choices about the screen, kept beside the results.
+export const settings = {};
+export async function loadSettings() {
+  Object.assign(settings, await request('settings').catch(() => ({})));
+}
+export function keep(name, value) {
+  settings[name] = value;
+  request('settings', JSON.stringify({ [name]: value })).catch(() => {});
+}
+
 export function decode(bytes) {
   const i = new Uint8Array(bytes).indexOf(10);
   if (i < 0) throw Error('表示データの見出しを確認できません。');
   const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 0, i)));
   const Scalars = meta.dtype === 'float64' ? Float64Array : Float32Array;
   return [meta, new Scalars(bytes.slice(i + 1))];
-}
-let timer;
-export function toast(message) {
-  clearTimeout(timer);
-  setText('toast', message);
-  show('toast');
-  timer = setTimeout(() => show('toast', false), 3400);
 }
 export const modelNames = {
   aero: '流体力',

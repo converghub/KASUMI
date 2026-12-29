@@ -1,4 +1,8 @@
-"""Optional functional browser tests. Use a dev Python with Playwright."""
+"""Optional functional browser tests. Use a dev Python with Playwright.
+
+The parts are independent and may run at the same time:
+    python tests/ui.py OUTPUT --part start
+"""
 
 import argparse
 import os
@@ -47,157 +51,353 @@ def test_decimal_bounds(page):
             assert (b - a) * 10 ** (p - 1) <= abs(exact), (x, p, lo, hi)
 
 
-def walk(page, out, short):
-    failures = []
-    page.on("pageerror", lambda exc: failures.append(str(exc)))
-    page.on(
-        "console",
-        lambda m: failures.append(m.text[:200]) if m.type == "error" else None,
-    )
-    page.set_default_timeout(120000)
-    one = page.locator
+def test_plane_colours(page):
+    # The plane shader must agree with the interpolation rule stated in
+    # shaders.js. Blending once changed its sums on one GPU compiler, so
+    # draw with and without it and compare every pixel to a CPU reference.
+    worst = page.evaluate("""async () => {
+      const g = await import('./gl.js'), glsl = await import('./shaders.js');
+      const n = 9, W = 176; // no pixel centre lies on a sample line
+      const at = (i, j) => 4e5 + 3e4 * Math.sin(1.7 * i + 0.9 * j) + 2e4 * Math.cos(2.3 * j - i);
+      const hold = (v) => Math.min(n - 1, Math.max(0, v));
+      const weights = (t) => {
+        const s = t * t, c = s * t;
+        return [-c + 2 * s - t, 3 * c - 5 * s + 2, -3 * c + 4 * s + t, c - s].map((v) => v / 2);
+      };
+      const exact = (x, y) => {
+        const i = Math.floor(x), j = Math.floor(y), wx = weights(x - i), wy = weights(y - j);
+        let sum = 0, lo = Infinity, hi = -Infinity;
+        for (let q = 0; q < 4; q++) for (let p = 0; p < 4; p++) {
+          const v = at(hold(i + p - 1), hold(j + q - 1));
+          sum += wx[p] * wy[q] * v;
+          if (p % 3 && q % 3) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+        }
+        return Math.min(hi, Math.max(lo, sum));
+      };
+      const pack = new Float32Array(2 * n * n).fill(1);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) pack[2 * (j * n + i)] = at(i, j);
+      const ramp = new Uint8Array(1024).map((_, i) => (i % 4 === 3 ? 255 : i >> 2));
+      return [false, true].map((blend) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = W;
+        const gl = canvas.getContext('webgl2', { antialias: true });
+        const lo = 3.4e5, hi = 4.6e5, m = n - 1;
+        const field = g.texture(gl, { size: [n, n], format: 'rg32f', data: pack });
+        const table = g.texture(gl, { size: [256, 1], data: ramp, linear: true });
+        gl.viewport(0, 0, W, W);
+        if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+        g.program(gl, ...glsl.flat).use({
+          field, lut: table, frame: [0, 0, 1, 1], cells: [n, n], range: [lo, hi], bands: 0,
+          disc: [0, 0, 0, 0], box: [0, 0, m, m], dim: 1,
+          view: new Float32Array([2 / m, 0, 0, 0, 0, 2 / m, 0, 0, 0, 0, 1, 0, -1, -1, 0, 1]),
+        });
+        gl.bindVertexArray(gl.createVertexArray());
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        const px = new Uint8Array(4 * W * W);
+        gl.readPixels(0, 0, W, W, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        let worst = 0;
+        for (let b = 0; b < W; b++) for (let a = 0; a < W; a++) {
+          const t = (exact(((a + 0.5) / W) * m, ((b + 0.5) / W) * m) - lo) / (hi - lo);
+          worst = Math.max(worst, Math.abs(255 * Math.min(1, Math.max(0, t)) - px[4 * (b * W + a)]));
+        }
+        return worst;
+      });
+    }""")
+    assert max(worst) < 1.2, worst
 
-    def enable(where):
-        one(where).first.wait_for(state="visible")
 
-    def snap(name):
-        page.screenshot(path=out / (name + ".png"))
+class Walk:
+    """Drive the page as a person would. Every part has its own results."""
 
-    def ready():
-        enable("#summary strong")
-        enable("#unit:not(:empty)")
-        one("#notice").wait_for(state="hidden")
-        if failures:
-            raise RuntimeError(failures)
+    def __init__(self, page, out):
+        self.page, self.out, self.failures = page, out, []
+        self.one = page.locator
+        page.on("pageerror", lambda exc: self.failures.append(str(exc)))
+        page.on(
+            "console",
+            lambda m: self.failures.append(m.text[:200]) if m.type == "error" else None,
+        )
+        page.set_default_timeout(120000)
+
+    def enable(self, where):
+        self.one(where).first.wait_for(state="visible")
+
+    def snap(self, name):
+        self.page.wait_for_timeout(500)  # the frame height is animated
+        self.page.screenshot(path=self.out / (name + ".png"))
+
+    def text(self, where):
+        return self.one(where).inner_text()
+
+    def until(self, where, start):
+        """Wait until the text of an element starts with the given words."""
+        self.page.wait_for_function(
+            "([q, s]) => document.querySelector(q).innerText.startsWith(s)",
+            arg=[where, start],
+        )
+
+    def ready(self):
+        self.enable("#summary strong")
+        self.enable("#unit:not(:empty), #player output")
+        self.one("#notice").wait_for(state="hidden")
+        assert self.text("#headline") and self.text("#detail")
+        if self.failures:
+            raise RuntimeError(self.failures)
         print(
-            one("#title").inner_text(),
-            one("#summary").inner_text().replace("\n", " "),
-            one("#badge").inner_text(),
+            self.text("#title"),
+            self.text("#headline"),
+            self.text("#summary").replace("\n", " "),
+            self.text("#badge"),
+            sep=" | ",
             flush=True,
         )
 
-    def submit():
-        n = int(one("#total").inner_text().split()[0])
-        one("#solve").click()
-        page.wait_for_function(
-            "n=>parseInt(document.getElementById('total').innerText)>n || !document.getElementById('error').hidden || !document.getElementById('progressArea').hidden",
-            arg=n,
+    def card(self, name):
+        if not self.one("#home").is_visible():
+            self.one("#goHome").click()
+        self.one(f"#cards [data-card={name}]").click()
+        # The click is answered at once, without a detour over the examples.
+        assert not self.one("#blank").is_visible()
+        self.finish()
+
+    def kind(self, name, preset=0):
+        self.one(f"[data-type={name}]").click()
+        self.one("#depth [data-key=full]").click()
+        self.preset(preset)
+
+    def preset(self, i):
+        self.one("#preset").select_option(str(i))
+
+    def submit(self):
+        before = self.page.evaluate("history.state?.run ?? null")
+        self.one("#solve").click()
+        self.page.wait_for_function(
+            "id => !document.getElementById('error').hidden || (history.state?.run ?? null) !== id",
+            arg=before,
         )
-        if one("#error").is_visible():
-            raise RuntimeError(one("#error").inner_text())
-        page.wait_for_function(
+        if self.one("#error").is_visible():
+            raise RuntimeError(self.text("#error"))
+        self.finish()
+
+    def finish(self):
+        self.page.wait_for_function(
             "() => !document.getElementById('readings').hidden || (!document.getElementById('progressArea').hidden && document.getElementById('progress').hidden)"
         )
-        if one("#progressArea").is_visible():
-            raise RuntimeError(one("#stage").inner_text())
-        ready()
+        if self.one("#progressArea").is_visible():
+            raise RuntimeError(self.text("#stage"))
+        self.ready()
 
-    ready()
+    def tab(self, name):
+        self.one(f"[data-tab={name}]").click()
+        return self.text("#panel")
+
+    def layer(self, name):
+        self.one(f"[data-layer={name}]").click()
+
+    def saved(self, menu, item):
+        # A menu fades out after use; wait until the last one is gone.
+        self.page.wait_for_function("() => !document.querySelector('.options')")
+        self.one(menu).click()
+        with self.page.expect_download() as event:
+            self.one(item).click()
+        return Path(event.value.path()), event.value.suggested_filename
+
+
+def start(w):
+    """First screen, a plane result, exports, history and search."""
+    page, one = w.page, w.one
+    cards = one(".card").count()
+    assert cards == 26, cards
+    page.wait_for_function("() => document.querySelector('.card img').naturalWidth > 0")
+    assert not page.evaluate("() => document.querySelectorAll('.card .face > svg').length")
+    w.snap("home")
+    w.card("aero-0")
     test_decimal_bounds(page)
-    snap("cylinder")
-    one("#viewport").hover(position={"x": 230, "y": 145})
-    enable("#probe")
-    one("#mesh").click()
-    one("[data-tab=bound]").click()
-    enable("#panel h3")
+    test_plane_colours(page)
+    w.snap("cylinder")
+    one("#overlay").hover(position={"x": 230, "y": 145})
+    w.enable("#probe")
+    w.layer("mesh")
+    w.layer("contour")
+    w.layer("lines")
+    one("[data-mode=relief]").click()
+    one("#notice").wait_for(state="hidden")
+    page.wait_for_timeout(600)
+    w.snap("relief")
+    one("[data-mode=flat]").click()
+    assert "中点での丸め方に対する感度" in w.tab("bound")
     one("#panel").scroll_into_view_if_needed()
-    assert "中点での丸め方に対する感度" in one("#panel").inner_text()
-    snap("bounds")
+    w.snap("bounds")
     one("#verify").click()
     page.wait_for_function("() => !document.getElementById('verify').disabled")
-    if "2種類" not in one("#verified").inner_text():
-        raise RuntimeError(one("#verified").inner_text())
-    one("[data-tab=graphs]").click()
-    enable("#curve")
-    with page.expect_download() as event:
-        one("#save").click()
-    with ZipFile(event.value.path()) as z:
-        if (
-            "flow.vtu" not in z.namelist()
-            or "receipt.json" not in z.namelist()
-            or z.testzip()
-        ):
-            raise RuntimeError("Incomplete results ZIP")
+    assert "2種類" in w.text("#verified"), w.text("#verified")
+    w.tab("graphs")
+    w.enable("#curve")
+    path, _ = w.saved("#share", "#save")
+    with ZipFile(path) as z:
+        names = z.namelist()
+        assert "flow.vtu" in names and "receipt.json" in names and not z.testzip()
+    path, name = w.saved("#share", "button:has-text('数値の表')")
+    rows = path.read_text(encoding="utf-8-sig").splitlines()
+    assert name.endswith(".csv") and rows[0] == "項目,値,単位" and len(rows) > 6
+    path, name = w.saved("#camera", "button:has-text('画像で保存')")
+    assert name.endswith(".png") and path.read_bytes()[:4] == b"\x89PNG"
+    path, name = w.saved("#camera", "button:has-text('動画で保存')")
+    assert name.endswith((".mp4", ".webm")) and path.stat().st_size > 100000, name
+    # The list picture is written shortly after the first look at a result.
+    w.enable("#recent img")
+    page.wait_for_function("() => document.querySelector('#recent img').naturalWidth === 960")
+    # Easy inputs: a knob changes the case, and the result is marked stale.
+    one("#depth [data-key=easy]").click()
+    knob = one("#easy .knobs input[type=range]").first
+    before = page.evaluate("JSON.stringify(kasumi.inspector.p)")
+    knob.focus()
+    knob.press("ArrowRight")
+    assert page.evaluate("JSON.stringify(kasumi.inspector.p)") != before
+    w.enable("#edited")
+    w.submit()
+    # Two results side by side.
+    one("#compare").click()
+    one(".option, .menu button, [role=menuitem]").first.click()
+    w.enable("#second canvas")
+    page.wait_for_timeout(700)
+    w.snap("compare")
+    one("#compare").click()
+    one("#second").wait_for(state="hidden")
+    # History: remove and bring back.
     one("#openHistory").click()
-    enable("#past button")
+    w.enable("#past .entry")
+    assert one("#past .entry").count() == 2
+    one("#past [data-tip=履歴から消す]").first.click()
+    page.wait_for_function("() => document.getElementById('total').innerText === '1'")
     one("#closeHistory").click()
-    one("[data-type=pipe]").click()
+    one("#toast button").click()
+    page.wait_for_function("() => document.getElementById('total').innerText === '2'")
+    # Search from the keyboard, then go back with the browser.
+    page.keyboard.press("ControlOrMeta+k")
+    one("#query").fill("球")
+    w.enable("#hits button, #hits [role=option]")
+    w.snap("search")
+    page.keyboard.press("Escape")
+    one("#theme").click()
+    page.wait_for_timeout(400)
+    w.snap("light")
+
+
+def flow(w):
+    """Ducts and solids in space, and the three-grid comparison."""
+    page, one = w.page, w.one
+    w.kind("pipe")
     one("[name=shape]").select_option("duct")
     one("[name=resolution]").fill("3")
-    submit()
+    w.submit()
     one("#axis").select_option("y")
     one("#slice").press("ArrowRight")
-    page.wait_for_function(
-        "() => document.getElementById('at').innerText.startsWith('y ')"
-    )
-    snap("pipe")
+    w.until("#at", "y ")
+    w.layer("haze")
+    w.layer("iso")
+    page.wait_for_timeout(500)
+    w.snap("pipe")
+    one("[data-mode=slice]").click()
+    one("#notice").wait_for(state="hidden")
+    w.snap("section")
     page.set_viewport_size({"width": 1110, "height": 740})
-    one("[data-type=aero]").click()
-    one("#preset").select_option("2")
-    submit()
-    one("#orbit").click()
-    page.wait_for_function(
-        "() => document.getElementById('unit').innerText.includes('表面')"
-    )
-    one("#mesh").click()
-    one("#viewport").hover()
+    w.kind("aero", 2)
+    w.submit()
+    assert "表面" in w.text("#legend2")
+    yaw = page.evaluate("kasumi.viewer.stage.goal.yaw")
+    one("#overlay").hover()
     page.mouse.down()
     page.mouse.move(590, 400, steps=5)
     page.mouse.up()
-    snap("orbit")
-    one("#orbit").click()
-    if short:
-        return
-    one("[data-type=thermal]").click()
-    one("#preset").select_option("3")
-    submit()
-    snap("thermal")
-    one("[data-tab=config]").click()
-    conditions = one("#panel").inner_text()
+    assert page.evaluate("kasumi.viewer.stage.goal.yaw") != yaw
+    w.snap("sphere")
+    w.kind("pipe", 1)
+    one("#study").check()
+    one("#solve").click()
+    w.enable("#series")
+    page.wait_for_function(
+        "() => document.querySelectorAll('#series button').length===3 && document.querySelector('#series p')"
+    )
+    one("#series button").last.click()
+    w.ready()
+    w.snap("series")
+
+
+def files(w):
+    """Reading one's own outline and solid, then a narrow window."""
+    page, one = w.page, w.one
+    for i, asset in [(4, "lens.csv"), (5, "bevel.obj")]:
+        w.kind("aero", i)
+        one("input[type=file]").set_input_files(ROOT / "examples" / asset)
+        w.submit()
+        w.snap("import" + str(i))
+    page.set_viewport_size({"width": 412, "height": 860})
+    page.wait_for_timeout(500)
+    wide = page.evaluate("document.documentElement.scrollWidth")
+    assert wide <= 412, wide
+    w.snap("compact")
+    one("#goHome").click()
+    w.enable(".card")
+    w.snap("compact-home")
+
+
+def heat(w):
+    """Heat, liquid and gas examples."""
+    page, one = w.page, w.one
+    w.kind("thermal", 3)
+    w.submit()
+    w.snap("thermal")
+    conditions = w.tab("config")
     assert (
         "両壁温度" in conditions
         and "入口温度" not in conditions
         and "設定温度" not in conditions
     )
-    one("[data-type=water]").click()
-    one("#preset").select_option("1")
+    w.kind("water", 1)
     one("[name=mesh]").select_option("1")
     one("[name=duration]").fill("0.04")
     one("[name=frames]").fill("3")
-    submit()
+    w.submit()
+    # The film starts by itself; pause it, then drag to the end.
+    assert page.evaluate("kasumi.viewer.stage.mode") == "tank"
     one("#play").click()
-    page.wait_for_function(
-        "() => !document.getElementById('time').innerText.includes('全解像度')"
-    )
-    one("#play").click()
-    snap("water")
-    one("[data-type=shock]").click()
-    submit()
-    snap("shock")
+    now = w.text("#time")
+    page.wait_for_timeout(300)
+    assert w.text("#time") == now
+    one("#last").click()
+    w.until("#time", "0.040")
+    w.snap("water")
+    w.kind("shock")
+    w.submit()
+    w.snap("shock")
     # A dormant out-of-range wedge angle must not break the tube.
     one("[name=angle]").fill("50")
     one("[name=case]").select_option("tube")
-    submit()
+    w.submit()
     assert float(one("[name=angle]").input_value()) == 15
-    one("#preset").select_option("1")
-    submit()
-    one("#preset").select_option("2")
+    w.snap("tube")
+    w.preset(2)
     one("[name=nx]").fill("64")
-    submit()
-    snap("vortex")
-    one("[data-type=impact]").click()
-    one("#preset").select_option("1")
-    assert one("#inputUnits").inner_text() == "無次元"
+    w.submit()
+    w.snap("vortex")
+
+
+def impact(w):
+    """The nondimensional gas-liquid-solid studies."""
+    page, one = w.page, w.one
+    w.kind("impact", 1)
+    assert w.text("#inputUnits") == "無次元"
     assert not one("[name=density]").is_visible()
-    submit()
-    enable(".impactDiagram svg")
+    w.submit()
+    w.enable(".impactDiagram svg")
     page.wait_for_function("""() => {
         const mark = document.getElementById('impactTrace');
         return mark && +mark.getAttribute('y1') === 22 && +mark.getAttribute('y2') === 22;
     }""")
     page.set_viewport_size({"width": 1400, "height": 1016})
     one("#panel").scroll_into_view_if_needed()
-    snap("impact")
+    w.snap("impact")
     one("[data-impact-step='8']").click()
     page.wait_for_function(
         "() => document.getElementById('time').innerText === 't = 0'"
@@ -211,9 +411,7 @@ def walk(page, out, short):
         "() => document.querySelector('[data-impact-step=\"16\"]').getAttribute('aria-pressed') === 'true'"
     )
     one("#followLiquid").click()
-    page.wait_for_function(
-        "() => document.getElementById('at').innerText.startsWith('x ')"
-    )
+    w.until("#at", "x ")
     assert one("#followLiquid").get_attribute("aria-pressed") == "true"
     one("[data-impact-step='8']").click()
     page.wait_for_function(
@@ -221,65 +419,40 @@ def walk(page, out, short):
     )
     assert one("#followLiquid").get_attribute("aria-pressed") == "true"
     one("#axis").select_option("z")
-    page.wait_for_function(
-        "() => document.getElementById('at').innerText.startsWith('z ')"
-    )
+    w.until("#at", "z ")
     assert one("#followLiquid").get_attribute("aria-pressed") == "false"
-    one("[data-tab=sensors]").click()
-    assert "正値を確認" in one("#panel").inner_text()
-    assert "粘性と滑りの和" in one("#panel").inner_text()
+    sensors = w.tab("sensors")
+    assert "正値を確認" in sensors and "粘性と滑りの和" in sensors
     one("#panel").scroll_into_view_if_needed()
-    snap("impact-flux")
-    one("[data-tab=inference]").click()
-    enable(".impactPair")
-    assert "0.236404" in one(".impactPair").inner_text()
+    w.snap("impact-flux")
+    w.tab("inference")
+    w.enable(".impactPair")
+    assert "0.236404" in w.text(".impactPair")
     assert one(".impactDetails").first.locator("span").count() == 2
     assert one(".impactDetails").last.locator("span").count() == 1
     one("#panel").scroll_into_view_if_needed()
-    snap("impact-inverse")
-    one("[data-tab=bound]").click()
-    assert "反復" in one("#panel").inner_text()
-    assert "保存時の丸め誤差上限" in one("#panel").inner_text()
+    w.snap("impact-inverse")
+    bound = w.tab("bound")
+    assert "反復" in bound and "保存時の丸め誤差上限" in bound
     one("#panel").scroll_into_view_if_needed()
-    snap("impact-bounds")
+    w.snap("impact-bounds")
     one("#verify").click()
     page.wait_for_function("() => !document.getElementById('verify').disabled")
-    assert "全時刻" in one("#verified").inner_text(), one("#verified").inner_text()
-    one("#preset").select_option("2")
+    assert "全時刻" in w.text("#verified"), w.text("#verified")
+    w.preset(2)
     one("[name=observation]").select_option("manual")
     one("[name=gauge1]").fill("0")
     one("[name=noise]").fill("0")
-    submit()
-    enable(".impactEmpty")
+    w.submit()
+    w.enable(".impactEmpty")
     page.set_viewport_size({"width": 412, "height": 860})
-    snap("impact-empty")
-    page.set_viewport_size({"width": 1110, "height": 740})
-    for i, asset in [(4, "lens.csv"), (5, "bevel.obj")]:
-        one("[data-type=aero]").click()
-        one("#preset").select_option(str(i))
-        one("input[type=file]").set_input_files(ROOT / "examples" / asset)
-        submit()
-        if i == 5:
-            one("#orbit").click()
-        snap("import" + str(i))
-    one("[data-type=pipe]").click()
-    one("#preset").select_option("1")
-    one("#study").check()
-    one("#solve").click()
-    enable("#series")
-    page.wait_for_function(
-        "() => document.querySelectorAll('#series button').length===3 && document.querySelector('#series p')"
-    )
-    one("#series button").last.click()
-    ready()
-    snap("series")
-    page.set_viewport_size({"width": 412, "height": 860})
-    snap("compact")
-    if failures:
-        raise RuntimeError(failures)
+    w.snap("impact-empty")
 
 
-def run(out, short):
+PARTS = {f.__name__: f for f in (start, flow, files, heat, impact)}
+
+
+def run(out, part):
     out.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as temp, sync_playwright() as api:
         app = subprocess.Popen(
@@ -290,13 +463,22 @@ def run(out, short):
         )
         try:
             url = app.stdout.readline().strip()
-            browser = api.chromium.launch(executable_path=os.getenv("CAE_CHROME"))
-            page = browser.new_page(viewport={"width": 1370, "height": 912})
+            browser = api.chromium.launch(
+                executable_path=os.getenv("CAE_CHROME"),
+                args=["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"],
+            )
+            page = browser.new_page(
+                viewport={"width": 1370, "height": 912}, color_scheme="dark"
+            )
+            w = Walk(page, out)
             page.goto(url)
+            page.wait_for_selector("body.ready")
             try:
-                walk(page, out, short)
+                PARTS[part](w)
+                if w.failures:
+                    raise RuntimeError(w.failures)
             except Exception:
-                page.screenshot(path=out / "error.png")
+                page.screenshot(path=out / (part + "-error.png"))
                 raise
             finally:
                 browser.close()
@@ -309,6 +491,9 @@ def run(out, short):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
-    parser.add_argument("--short", action="store_true")
+    parser.add_argument("--short", action="store_true", help="only the first part")
+    parser.add_argument("--part", choices=PARTS, help="one part; default is all")
     args = parser.parse_args()
-    run(args.output, args.short)
+    for name in [args.part or "start"] if args.part or args.short else PARTS:
+        print("--", name, flush=True)
+        run(args.output, name)
