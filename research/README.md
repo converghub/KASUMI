@@ -29,6 +29,7 @@
 | 21 | 三相の初期状態と全エネルギーを知っても摩擦熱が決まらないとき、速度差の測定でどこまで誤差を縮められるか | [英語論文](output/pdf/continuum.pdf) · [編集用原稿](papers/continuum.typ) · [日本語要旨と計算例](records/continuum/README.md) · [衝撃波を含む主定理](proofs/formal/BridgeMain.lean#L40) · [Lean の対応表](records/continuum/claims.tsv) |
 | 22 | 摩擦熱の予測に必要な測定は何回か。観測が1回足りないとき、全予測時刻に共通する最悪の2解を構成する | [英語論文](output/pdf/thermal.pdf) · [編集用原稿](papers/thermal.typ) · [日本語要旨と検証手順](records/thermal/README.md) · [日英デモ](examples/thermal.html) · [Lean の対応表](records/thermal/claims.tsv) |
 | 23 | 緩和率もモード数も不明なとき、どこまで先の摩擦熱を予測できるか | [英語論文](output/pdf/free.pdf) · [編集用原稿](papers/free.typ) · [日本語解説と計算例](records/free/README.md) · [65相のデモ](examples/free.html) · [観測値からの予測](examples/heat_interval.py) · [65相の反例](examples/late_pair.lean#L94) · [Lean の対応表](records/free/claims.tsv) |
+| 24 | 5種類の積算熱と衝撃面の発熱率から渦度は決まるか。全相が熱交換する解と、温度計1点の最良誤差 | [英語論文](output/pdf/coupled.pdf) · [編集用原稿](papers/coupled.typ) · [日本語解説と実行例](records/coupled/README.md) · [日英デモ](examples/coupled.html) · [連成解の構成](proofs/formal/CoupledExchange.lean) · [8項の誤差保証](examples/coupled_certificate.lean) · [Lean の対応表](records/coupled/claims.tsv) |
 
 ## 証明を調べる
 
@@ -54,9 +55,9 @@ python3 examples/check_ledger.py build/ledger-cases
 
 ### 全体を照合する
 
-[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 1,942 モジュールを対象に検査しました。再検査済みの1,925モジュールのコンパイル結果を再利用し、新規17モジュールをビルドした上で、全体をカーネルで再検査しました。ソースで命名した定理・補題は 10,875 件、コンパイラ生成分を含めたカーネルの検査対象は 20,079 件です。同じ定理が複数のモジュールで生成された場合は、型と証明項などの一致を確かめ、重複する 110 件を除いています。第23稿では依存先を含む59モジュールを別途クリーンビルドで検査しました。各稿でファイルを共有するため、論文別の定理数の単純な合計とは異なります。
+[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 1,960 モジュールを対象に検査しました。検査済みの1,959モジュールのコンパイル結果を再利用し、残る1モジュールをビルドした上で、全体をカーネルで再検査しました。ソースで命名した定理・補題は 11,259 件、コンパイラ生成分を含めたカーネルの検査対象は 20,828 件です。同じ定理が複数のモジュールで生成された場合は、型と証明項などの一致を確かめ、重複する 130 件を除いています。第24稿では18モジュールに384件の命名済み定理・補題を追加し、依存先を含む42モジュールを別途クリーンビルドで検査しました。[8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)は別集計です。各稿でファイルを共有するため、論文別の定理数の単純な合計とは異なります。
 
-`check_records.py` は論文別の監査記録 27 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
+`check_records.py` は論文別の監査記録 28 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 
 ```sh
 cd research

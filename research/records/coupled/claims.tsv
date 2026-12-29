@@ -1,0 +1,385 @@
+theorem	module	declaration
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.ray_zero
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.along
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.dx_sum
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.symmetric_power
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.spin_free
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.stress_power
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.total_formula
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.kinetic_rate
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.total_rate
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.advect_power
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.power
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.transport
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.residual
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.exact_rate
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.cancellation
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.current_diff
+2 Local energy and residual	CoupledBulk	Kasumi.Coupled.mixture_rate
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.elastic_power
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.stored_rate
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.potential_zero
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_symm
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.gram_contraction
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_rate
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.potential_green
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_nonneg
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.jac_rate
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.mass_jac_rate
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.mass_jac_constant
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.jac_pos
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_initial
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_path
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_volume
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_energy
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_energy_pos
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.shear_power
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_rest
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.elastic_symm
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.matrix_eye
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.matrix_orthogonal
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.gram_frame
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_objective
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.norm_frame
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.norm_material
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_isotropic
+2 Elastic energy and Jacobian transport	CoupledElastic	Kasumi.Coupled.green_spin
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.dd
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.diff_dx
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.mixed
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.shift_diff
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.chain
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.product
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.weight_diff
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.weight_rate
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.corr_diff
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.pulled_diff
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.pull_rate
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.piola
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.face_rate
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.gauss
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.tile_rate
+3 Moving charts and flux integration	CoupledCharts	Kasumi.Coupled.Chart.tile_balance
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.impermeable
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.traction_jump
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.split_power
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.balance
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.vanishes
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.dot_add
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.boost_area
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.boost_mass
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.boost_energy
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.boost_law
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.invariant
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.level_speed
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.tangent_deriv
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.area_formula
+3 Material contact and surface power	CoupledContact	Kasumi.Coupled.Contact.last3
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.specimen_law
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.realize
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.same_observed
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.obstruction
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.correction_tangent
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.adjust_traction
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.adjust_work
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.adjust_energy
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.replace_observed
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.replace_law
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.speed_nonneg
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.same_speed
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.attainable
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.minimax
+8 Sharp range of surface heating	CoupledContact	Kasumi.Coupled.Contact.unrestricted
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.gas_flux
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.joint_rate
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.normal_rate
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.cap_rate
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.event_rate
+3 Matched traces and cap integrals	CoupledSeams	Kasumi.Coupled.Seam.seam_balance
+3 Five-term balance	CoupledBalance	Kasumi.Coupled.Balance.telescope
+3 Five-term balance	CoupledBalance	Kasumi.Coupled.Balance.five
+3 Five-term balance	CoupledBalance	Kasumi.Coupled.Balance.aggregate
+3 Five-term balance	CoupledBalance	Kasumi.Coupled.Balance.closes
+3 Five-term balance	CoupledBalance	Kasumi.Coupled.Balance.heat_sum
+9 Comparison and posterior heat intervals	CoupledBalance	Kasumi.Coupled.Balance.eight
+9 Comparison and posterior heat intervals	CoupledBalance	Kasumi.Coupled.Balance.certified
+9 Comparison and posterior heat intervals	CoupledBalance	Kasumi.Coupled.Balance.coarse
+9 Comparison and posterior heat intervals	CoupledBalance	Kasumi.Coupled.Balance.posterior
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.rho_pos
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.temp_pos
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.fluid_stress
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.speed_diff
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.slope_diff
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.gradient
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.divide
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.regular
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.unchanged
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.frozen
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.kinematics
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.components
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.equations
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.gas_branch
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.shift_rate
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.pressure_jump
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.normal_speed
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.normal_mass
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.mass_coeff
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.impulse_coeff
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.power_coeff
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.normal_energy
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.stationary
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.oriented
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.joint
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.heat_pos
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.work_formula
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.flux_formula
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.heat_formula
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.work_continuous
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.heat_continuous
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.factor_pos
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.recover_sound
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.curl_formula
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.compression
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.vorticity
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.strict_vorticity
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.heat_gradient
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.recover_vorticity
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.normal_mach
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.laboratory
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.sample
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.zero_work
+4 Sheared gas shock and vorticity	CoupledFront	Kasumi.Coupled.Crossing.zero_loss
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.roots_smooth
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.bump_smooth
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.bump_small
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.bump_zero
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.bump_slope
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.arbitrary_slope
+6 Finite station interpolation	CoupledFront	Kasumi.Coupled.Crossing.instability
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.law
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.left
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.right
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.system
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.independent
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.comp_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.drag_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.loss_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.current_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.total_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.momentum_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.mass_add
+5 Direct sums of phase systems	CoupledUnion	Kasumi.Coupled.Union.smooth
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.positive
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.stress_eq
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.smooth
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.spatial
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.homogeneous
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.gradient
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.continuity
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.resistance_eq
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.impulse
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.exp_square
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.stored
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.source
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.energy
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.solution
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.heat
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.heat_pos
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.work
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.visc
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.integrated
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.heat_gain
+5 Drag between two phases	CoupledRelax	Kasumi.Coupled.Relax.saturation
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.slot_spatial
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.perm_inverse
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.jac_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.contract_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.potential
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.stretch_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.elastic_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.trace_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.diss_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.old_diff
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.old_ray
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.derivative
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.gradient_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.stress_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.flow_div
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.mass_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.thermal_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.momentum_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.kinetic_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.total_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.regular
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.advect_eq
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.covariance
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.old_one
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.equations
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.work
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.rate
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.positive
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.fourier
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.volume
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.trace_boundary
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.law
+5 Permuting spatial coordinates	CoupledTurn	Kasumi.Coupled.Turn.junction
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.shift_rate
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.unit_weight
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.point_cont
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.face_cont
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.matching
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.regular
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.single_valid
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.cube_total
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.plane_total
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.bulk_const
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.plane_const
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.shear_smooth
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.one_integral
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.shear_column
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.pure_smooth
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.cap_integrable
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.together
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.positive_integral
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.relax_smooth
+5 Exact bulk and surface solutions	CoupledExamples	Kasumi.Coupled.Example.relaxation
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.horizontal
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.moving
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.smooth
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.event
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.valid
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.rates
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.volumes
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.surfaces
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.drag_pos
+5 Four groups and positive heating	CoupledCoexist	Kasumi.Coupled.Coexist.all_positive
+7 Indistinguishable records and sharp error	CoupledCoexist	Kasumi.Coupled.Coexist.identical
+7 Indistinguishable records and sharp error	CoupledCoexist	Kasumi.Coupled.Coexist.fixed_drag
+7 Indistinguishable records and sharp error	CoupledCoexist	Kasumi.Coupled.Coexist.gap
+7 Indistinguishable records and sharp error	CoupledCoexist	Kasumi.Coupled.Coexist.minimax
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.reflection
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.mirrored
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.transverse
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.antisymmetric
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.primitive_diff
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.primitive_rate
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.accumulated
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.bulk_drag
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.exact_five
+5–6 Reflected heat profiles	CoupledMirror	Kasumi.Coupled.Mirror.invisible
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.gradient
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.vorticity
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.dissipates
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.compression_zero
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.smooth
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.unchanged
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.continuity
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.impulse
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.thermal_rate
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.kinematics
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.equations
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.split_nonneg
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.solution
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.physical
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.stored
+5 Co-moving shear and deformation	CoupledShear	Kasumi.Coupled.Shear.rates
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.same_momentum
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.same_thermal
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.same_total
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.indistinguishable
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.measured_sum
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.same_data_different_rates
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.halves_error
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.minimax
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.one_sample
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.sample_interval
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.midpoint_ok
+7 Viscosity split in a deforming pair	CoupledShear	Kasumi.Coupled.Shear.noisy_minimax
+7 Temperature measurement and sharp error	CoupledProbe	Kasumi.Coupled.Probe.interval
+7 Temperature measurement and sharp error	CoupledProbe	Kasumi.Coupled.Probe.attainable
+7 Temperature measurement and sharp error	CoupledProbe	Kasumi.Coupled.Probe.minimax
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.velocity
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.gradient
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.stress_eq
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.viscous_rate
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.temp_diff
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.fourier
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.regular
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.layer_divergence
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.normal_total
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.advected
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.equations
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.conduction
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.trace_eq
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.law
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.slip_eq
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.observed
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.junction
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.unit_pair
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.positive_near
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.positive_slab
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.conductor
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.valid
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.same_profile
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.same
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.output
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.source_coefficient
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.attainable
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.minimax
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.no_finite_bound
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.unit_valid
+8 Conducting layers and interface ambiguity	CoupledSlip	Kasumi.Coupled.Sliding.fixed_conductivity
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.fill_ok
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.feasible_iff
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.tight
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.updated
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.coordinate
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.unique_iff
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.covers_iff
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.balance_iff
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.half_le
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.independent_optimal
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.optimal
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.center_ok
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.clipped_iff
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.clipped_lower
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.clipped_upper
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.capacity_nonneg
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.nonneg_error
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.capacity_test
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.positive_part
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.feasible_optimal
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.feasibleCenter_ok
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.prefix_test
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.prefix_exact
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.simplex_five
+10 Optimal recovery with a total constraint	CoupledRecovery	Kasumi.Coupled.Recovery.fixed_five
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.thermal_eq
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.energy_eq
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.diff
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.rate
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.corrected
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.across
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.source
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.system
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.cancels
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.current_eq
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.totals
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.smooth
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.at_seam
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.unchanged
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.gas
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.joint
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.preserved
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.temperature
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.event
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.valid
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.observed
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.identical
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.positive
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.transfer
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.complete
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.minimax
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.invisible
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.active
+5.1 Thermal exchange between all phases	CoupledExchange	Kasumi.Coupled.Exchange.hidden_transfer

@@ -1,0 +1,11 @@
+{
+  "normal_mach": 2,
+  "omega_mid": 1000000,
+  "heat_tolerance": "1/10000",
+  "stations": [0, "1/7", "1/3", "1/2", "4/5", 1],
+  "query": ["1/2", "5000000001/10000000000"],
+  "viscosity_sum": 3,
+  "fluid_range": [1, 2],
+  "exchange": {"x1": "-1/2", "x2": "1/2", "x3": 1, "solid_to_cold": "3/8"},
+  "probe": {"time": 1, "reading": "5/2", "error": "1/10"}
+}
