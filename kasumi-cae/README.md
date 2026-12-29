@@ -96,5 +96,5 @@ P=build/runtime/bin/python
 - `make check` で保存データ、Lean 入力の再生成、独立検算、回帰試験を実行する。
 - `make -k studies` で工学的な目標を調べる。未達の例を含むため、今回の一括実行は非ゼロ終了する。
 - `make check-shock-lean MATHLIB_PROJECT=/absolute/path/to/project` で [衝撃波の研究ノート](docs/shock.md)の Lean 部分を検査する。ほかの証明は [research](../research/README.md) から再生する。
-- ブラウザーの操作試験には別途 Playwright と Chromium が必要。`python3 tests/ui.py build/ui-check` を使う。`--part` を付けると、独立した七つの部分を別々に実行できる。
+- ブラウザーの操作試験には別途 Playwright と Chromium が必要。`python3 tests/ui.py build/ui-check` を使う。`--part` を付けると、独立した八つの部分を別々に実行できる。
 - `output/Kasumi-CAE.app/Contents/MacOS/KasumiCAE --smoke DIR` は、アプリの中で円柱を計算し、画面と保存した図を DIR に残す。

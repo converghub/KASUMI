@@ -34,6 +34,7 @@ esc = html.escape
 
 ICONS = {
     "back": '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
+    "down": '<path d="m6 9.5 6 6 6-6"/>',
     "next": '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
     "search": '<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/>',
     "half": '<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/>',
@@ -69,48 +70,34 @@ def phrased(text):
     return "<wbr>".join(esc(part) for part in PHRASES.parse(text))
 
 
-def coloured(text):
-    for word, name in (("青緑", "teal"), ("橙", "rust"), ("灰", "grey")):
-        text = text.replace("{" + word + "}", f'<b class="ink {name}">{word}</b>')
-    if "{" in text:
-        raise ValueError(f"unknown colour in: {text}")
-    return text
-
-
-def box(values):
-    return " ".join(f"{v:g}" for v in values)
+def linked(text, papers):
+    """Phrased text in which {name} becomes a link to that paper."""
+    parts = re.split(r"\{([a-z-]+)\}", text)
+    return "".join(f'<a href="#{p}">{phrased(papers[p]["title"])}</a>' if i % 2 else phrased(p)
+                   for i, p in enumerate(parts))
 
 
 # ---------------------------------------------------------------- index
-def card(paper, figure, theme, order):
-    x, y, w, h = figure["plot"]
-    return f"""<a class="card" href="#{paper['id']}" data-theme-id="{theme['id']}" data-id="{paper['id']}" style="--i:{order}">
-<span class="face"><svg viewBox="{box((x, y, w, h))}" aria-hidden="true"><g id="g-{paper['id']}">{figure['lines']}</g></svg></span>
-<span class="words"><b>{phrased(paper['title'])}</b><small><i>{paper['no']:02}</i>{esc(theme['name'])}</small></span></a>"""
+def plate(paper, drawn):
+    """The figure in both shapes. The page shows the one that fits."""
+    return f"""<figure>{drawn['desk']}{drawn['phone']}
+<figcaption>{phrased(paper['figure']['read'])}</figcaption></figure>"""
 
 
-def article(paper, figure, theme, facts, near):
+def article(paper, drawn, theme, facts, papers, after):
     name = paper["id"]
     points = "".join(f"<li>{phrased(p)}</li>" for p in paper["points"])
-    demo = (
-        f'<a class="ghost" href="../../{paper["demo"]}">{icon("play")}動かして見る</a>' if "demo" in paper else ""
-    )
-    _, _, w, h = figure["whole"]
+    demo = f'<a class="ghost" href="../../{paper["demo"]}">{icon("play")}動かして見る</a>' if "demo" in paper else ""
+    pdf = f'<a class="ghost" href="../pdf/{name}.pdf">{icon("pdf")}英語の論文</a>'
     return f"""<article id="{name}" class="paper" data-theme-id="{theme['id']}" hidden aria-labelledby="t-{name}">
-<div class="text">
-<p class="tag"><i>{paper['no']:02}</i>{esc(theme['name'])}</p>
+<header><a class="back" href="#">{icon('back')}一覧</a><p class="tag">{esc(theme['name'])}</p><div class="links">{demo}{pdf}<a class="primary" href="{name}.html">{icon('read')}くわしい解説</a></div></header>
 <h2 id="t-{name}" tabindex="-1">{phrased(paper['title'])}</h2>
-<p class="question">{phrased(paper['question'])}</p>
-<p class="answer">{phrased(paper['answer'])}</p>
-<ul class="points">{points}</ul>
-<p class="limit"><b>あてはまる範囲</b>{phrased(paper['limit'])}</p>
-<div class="links"><a class="primary" href="{name}.html">{icon('read')}日本語でくわしく読む</a>
-<a class="ghost" href="../pdf/{name}.pdf">{icon('pdf')}英語の論文<small>PDF {facts['pages']}ページ</small></a>{demo}</div>
-<p class="origin" lang="en">{esc(facts['title'])}</p>
-</div>
-<figure><div class="plate" style="--ratio:{w / h:.3f}"><svg viewBox="{box(figure['whole'])}" role="img" aria-label="{esc(re.sub('[{}]', '', paper['figure']['read']))}"><use href="#g-{name}"/>{figure['labels']}</svg></div>
-<figcaption>{coloured(esc(paper['figure']['read']))}<small>論文の図{paper['figure']['number']}より</small></figcaption></figure>
-<nav class="near" aria-label="同じテーマの論文">{near}</nav>
+<dl class="qa"><dt>問い</dt><dd>{phrased(paper['question'])}</dd><dt>答え</dt><dd class="answer">{phrased(paper['answer'])}</dd></dl>
+{plate(paper, drawn)}
+<div class="more"><section><h3>要点</h3><ul>{points}</ul></section>
+<section><h3>あてはまる範囲</h3><p>{linked(paper['limit'], papers)}</p></section></div>
+<nav class="onward"><a class="primary" href="{name}.html">{icon('read')}くわしい解説を読む</a><a class="next" href="#{after['id']}"><small>次の論文</small><b>{phrased(after['title'])}</b>{icon('next')}</a></nav>
+<p class="origin">論文 {paper['no']:02}<cite lang="en">{esc(facts['title'])}</cite>PDF {facts['pages']}ページ。査読前の研究原稿です。導出・証明・執筆に AI を使っています。世界初かどうかは確定していません。</p>
 </article>"""
 
 
@@ -133,45 +120,28 @@ def shell(title, body, kind, head=""):
 """
 
 
-def index(data, facts):
+def index(data, facts, drawn):
     themes = {t["id"]: t for t in data["themes"]}
     papers = sorted(data["papers"], key=lambda p: list(themes).index(p["theme"]))
-    drawn = {}
-    for paper in papers:
-        with pymupdf.open(ROOT / f"output/pdf/{paper['id']}.pdf") as document:
-            drawn[paper["id"]] = figures.draw(document, paper["figure"])
-    count = {t: sum(p["theme"] == t for p in papers) for t in themes}
-    tabs = f'<button type="button" aria-pressed="true" data-tab="">すべて<small>{len(papers)}</small></button>' + "".join(
-        f'<button type="button" aria-pressed="false" data-tab="{t}">{esc(v["name"])}<small>{count[t]}</small></button>'
-        for t, v in themes.items()
+    known = {p["id"]: p for p in papers}
+    rows = "".join(
+        f'<section><h2>{esc(t["name"])}</h2>'
+        + "".join(f'<a href="#{p["id"]}" data-id="{p["id"]}">{phrased(p["title"])}</a>' for p in papers if p["theme"] == t["id"])
+        + "</section>"
+        for t in themes.values()
     )
-    cards = "\n".join(card(p, drawn[p["id"]], themes[p["theme"]], i) for i, p in enumerate(papers))
-    small = {
-        p["id"]: f"""<a href="#{p['id']}"><span class="face"><svg viewBox="{box(drawn[p['id']]['plot'])}" aria-hidden="true"><use href="#g-{p['id']}"/></svg></span><b>{phrased(p['title'])}</b></a>"""
-        for p in papers
-    }
     articles = "\n".join(
-        article(p, drawn[p["id"]], themes[p["theme"]], facts[p["id"]],
-                "".join(small[q["id"]] for q in papers if q["theme"] == p["theme"] and q is not p))
-        for p in papers)
-    body = f"""<header class="bar">
-<a class="brand" href="#" aria-label="論文の一覧へ">{MARK}<h1>KASUMI の論文</h1></a>
-<div class="seg" id="tabs" role="group" aria-label="テーマで絞り込む">{tabs}</div>
-<div class="steps" hidden><button type="button" class="ghost" id="back">{icon('back')}一覧</button>
-<span><button type="button" class="ghost round" id="before" aria-label="前の論文">{icon('back')}</button><button type="button" class="ghost round" id="after" aria-label="次の論文">{icon('next')}</button></span></div>
-<label class="find">{icon('search')}<input id="find" type="search" placeholder="言葉で探す" aria-label="言葉で探す" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える">{icon('half')}</button>
-</header>
-<main>
-<div id="cards">
-{cards}
-<p id="none" hidden>見つかりませんでした。短い言葉で探すと、見つかりやすくなります。</p>
-</div>
-<div id="papers">
+        article(p, drawn[p["id"]], themes[p["theme"]], facts[p["id"]], known, papers[(i + 1) % len(papers)])
+        for i, p in enumerate(papers))
+    body = f"""<nav id="list" aria-label="論文の一覧">
+<header><a class="brand" href="#" aria-label="論文の一覧へ">{MARK}<h1>KASUMI の論文</h1></a>
+<label class="find">{icon('search')}<input id="find" type="search" placeholder="探す" aria-label="言葉で論文を探す" autocomplete="off" spellcheck="false"></label>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える">{icon('half')}</button></header>
+<div id="rows">{rows}<p id="none" hidden>見つかりませんでした。短い言葉で探すと、見つかりやすくなります。</p></div>
+</nav>
+<main id="papers">
 {articles}
-</div>
-</main>
-<p class="state">査読前の研究原稿です。導出・証明・執筆に AI を使っています。世界初かどうかは確定していません。</p>"""
+</main>"""
     return shell("KASUMI の論文", body, "index")
 
 
@@ -313,26 +283,24 @@ def turn(link, folder, known):
         link.attrSet("class", "outside")
 
 
-def note_page(folder, made, paper, theme, facts):
+def note_page(folder, made, paper, theme, facts, drawn):
     title, heads, body, shown = made
     contents = "".join(f'<a href="#{esc(k)}">{t}</a>' for k, t in heads)
     if paper:
         shown = phrased(paper["title"])
-        links = (
-            f'<a class="ghost" href="../pdf/{folder}.pdf">{icon("pdf")}英語の論文<small>PDF {facts["pages"]}ページ</small></a>'
-        )
-        lead = f'<p class="tag"><i>{paper["no"]:02}</i>{esc(theme["name"])}</p><h1>{shown}</h1><p class="answer">{phrased(paper["answer"])}</p>'
-        back = f"index.html#{folder}"
+        pdf = f'<a class="ghost" href="../pdf/{folder}.pdf">{icon("pdf")}英語の論文<small>{facts["pages"]}ページ</small></a>'
+        lead = (f'<header><p class="tag">{esc(theme["name"])}</p><div class="links">{pdf}</div></header><h1>{shown}</h1>'
+                f'<p class="answer">{phrased(paper["answer"])}</p>{plate(paper, drawn)}')
+        back = f'<a class="back" href="index.html#{folder}">{icon("back")}この論文の要点</a>'
     else:
-        links, lead, back = "", f'<p class="tag">補足の資料</p><h1>{shown}</h1>', "index.html"
+        lead, back = f'<header><p class="tag">補足の資料</p></header><h1>{shown}</h1>', f'<a class="back" href="index.html">{icon("back")}論文の一覧</a>'
     return shell(
         re.sub("\ue000\\d+\ue001", "", paper["title"] if paper else title) + " · KASUMI の論文",
-        f"""<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ">{MARK}<span>KASUMI の論文</span></a>
-<a class="ghost" href="{back}">{icon('back')}{'図と要点' if paper else '一覧'}</a><span class="gap"></span>{links}
-<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える">{icon('half')}</button></header>
-<div class="sheet"><nav class="contents" aria-label="この解説の目次">{contents}</nav>
+        f"""<nav id="list" aria-label="この解説の目次">
+<header>{back}<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える">{icon('half')}</button></header>
+<details id="contents" open><summary>目次{icon('down')}</summary>{contents}</details></nav>
 <main class="note">{lead}
-{body}</main></div>""",
+<div class="body">{body}</div></main>""",
         "reading",
     )
 
@@ -350,11 +318,17 @@ def main():
         raise ValueError("every paper needs one entry")
     facts = {name: fact(name) for name in papers}
     known = {p.parent.name for p in (ROOT / "records").glob("*/README.md")}
-    pages = {"index.html": index(data, facts)}
+    drawn = {}
+    for name, paper in papers.items():
+        with pymupdf.open(ROOT / f"output/pdf/{name}.pdf") as document:
+            plot = figures.Plot(document, paper["figure"])
+        drawn[name] = {kind: figures.draw(plot, paper["figure"], kind) for kind in figures.SHAPES}
+    pages = {"index.html": index(data, facts, drawn)}
     for folder in sorted(known):
         paper = papers.get(folder)
         made = note(folder, known)
-        pages[f"{folder}.html"] = note_page(folder, made, paper, paper and themes[paper["theme"]], facts.get(folder))
+        pages[f"{folder}.html"] = note_page(
+            folder, made, paper, paper and themes[paper["theme"]], facts.get(folder), drawn.get(folder))
     # The app serves exactly these files of the research folder.
     linked = set()
     for text in pages.values():

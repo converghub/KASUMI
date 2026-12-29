@@ -10,12 +10,11 @@
 <script src="guide.js"></script>
 </head>
 <body class="reading">
-<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
-<a class="ghost" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>一覧</a><span class="gap"></span>
-<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
-<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#最小例">最小例</a><a href="#入出力">入出力</a><a href="#再現試験">再現試験</a><a href="#付録bc次数を二候補に絞る">付録B・C　次数を二候補に絞る</a></nav>
-<main class="note"><p class="tag">補足の資料</p><h1>01 付録A　手元の圧力区間から計算する</h1>
-
+<nav id="list" aria-label="この解説の目次">
+<header><a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>論文の一覧</a><button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<details id="contents" open><summary>目次<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary><a href="#最小例">最小例</a><a href="#入出力">入出力</a><a href="#再現試験">再現試験</a><a href="#付録bc次数を二候補に絞る">付録B・C　次数を二候補に絞る</a></details></nav>
+<main class="note"><header><p class="tag">補足の資料</p></header><h1>01 付録A　手元の圧力区間から計算する</h1>
+<div class="body">
 <p><a href="../pdf/pressure.pdf">論文の第8節・付録A</a>の数値例を有理数のまま計算する。<a href="../../records/ledger/claims.tsv">対応する証明</a>と<a href="../../records/ledger/audit.txt">形式化の検査記録</a>を参照。一般の計算流体力学データをこの入力形式に変換するには、解族の仮定と区間の妥当性を別途確認する必要がある。</p>
 <h2 id="最小例">最小例</h2>
 <p><code>research</code> ディレクトリで、<a href="../../README.md">共通の依存関係</a>を準備後に実行する。</p>
@@ -90,6 +89,6 @@ diff records/ledger/power.json build/power-cases/summary.json
 diff records/ledger/orders.csv build/power-cases/orders.csv
 </code></pre>
 <p><a href="../../records/ledger/orders.csv">128条件の次数</a>と<a href="../../records/ledger/timings.csv">実測</a>を分けて保存した。時間は機種や負荷で変わる。Apple M4 Max 上で他の計算と並行し、各入力について各方式を交互に7回ずつ実行した。各方式の経過時間の中央値をとって <code>scan</code> を <code>auto</code> で割り、各候補次数で16件の比の中央値をとった。候補48では6.69倍、候補0では1.00倍だった。コマンド起動、入出力、入力解釈は計測外で、計算した分数の文字列化を含む。流体計算全体の速度を測った値ではない。</p>
-</main></div>
+</div></main>
 </body>
 </html>

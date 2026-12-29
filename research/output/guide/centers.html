@@ -10,12 +10,11 @@
 <script src="guide.js"></script>
 </head>
 <body class="reading">
-<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
-<a class="ghost" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>一覧</a><span class="gap"></span>
-<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
-<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#想定する報告">想定する報告</a><a href="#倍率を設計する">倍率を設計する</a><a href="#実行する">実行する</a><a href="#検査と限界">検査と限界</a></nav>
-<main class="note"><p class="tag">補足の資料</p><h1>02 付録　観測と両立する圧力列を報告に使うために必要な精度</h1>
-
+<nav id="list" aria-label="この解説の目次">
+<header><a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>論文の一覧</a><button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<details id="contents" open><summary>目次<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary><a href="#想定する報告">想定する報告</a><a href="#倍率を設計する">倍率を設計する</a><a href="#実行する">実行する</a><a href="#検査と限界">検査と限界</a></details></nav>
+<main class="note"><header><p class="tag">補足の資料</p></header><h1>02 付録　観測と両立する圧力列を報告に使うために必要な精度</h1>
+<div class="body">
 <p><strong>収支が閉じていても、その報告を生む圧力列が一つも存在しない場合がある。</strong> <a href="../pdf/condition.pdf">第2稿の付録A–C</a>で、この制約により最良の誤差上限がどこまで変わるかを証明した。三つの圧力に対して、測定時刻・次数・基準圧・誤差の許容幅・低次履歴を固定し、計器の表示値一つだけを変えると、必要な上限の比を <strong>1から2までの任意の有理数</strong> にできる。</p>
 <h2 id="想定する報告">想定する報告</h2>
 <p>指定した三相衝撃波列と有限体積の時間刻みについて、圧縮仕事・衝撃波加熱・相間摩擦熱・空間誤差・時間誤差・反復誤差を報告する。後半の三つは符号付き。六つの絶対誤差の最大値を損失とする。整合する全圧力列に対して必要な最小上限を次のように区別する。</p>
@@ -53,6 +52,6 @@ zero centers GT/GT EQ/EQ LT/LT
 </code></pre>
 <p><a href="../../examples/check_centers.py">独立検査</a>は21入力・67組の比較判定を含む。無理数を含む場合は、同じ根号を持つ熱量の候補を有理数係数の多項式で指定し、正の範囲で共役解を排除する。等号を小さな丸め幅で近似する処理は使わない。<a href="../../records/centers/claims.tsv">定理と宣言の対応</a>、<a href="../../records/centers/audit.txt">503モジュールの監査とカーネル再検査</a>に検証範囲を記した。</p>
 <p>判定の対象は実数の報告が存在するかどうかである。整合する圧力列や六成分が無理数になる場合があり、<code>@</code> は圧力場を出力しない。圧力計の位置決定、一般の三次元解の復元、測定誤差の現場校正は扱わない。<a href="https://doi.org/10.1016/0885-064X(88)90009-X" rel="noreferrer">制約付きの最適推定</a>と直径による2倍上界には既往研究がある。今回の固定計器による全倍率の実現、等号判定、三相の収支との接続は先取性を調査中。</p>
-</main></div>
+</div></main>
 </body>
 </html>

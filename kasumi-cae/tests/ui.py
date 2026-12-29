@@ -592,51 +592,73 @@ def papers(w):
     page.wait_for_load_state()
     assert "tone" not in page.url and page.evaluate("document.documentElement.dataset.theme") == "dark"
     level = "() => document.documentElement.scrollWidth <= innerWidth"
-    # Every paper is on the first screen.
-    assert one(".card:visible").count() == 24
-    assert page.evaluate("() => document.documentElement.scrollHeight <= innerHeight")
+    # All titles are on the first screen, next to the newest paper.
+    assert one("#rows a:visible").count() == 24 and one(".paper:visible").count() == 1
+    assert page.evaluate("() => { const n = document.querySelector('#list'); return n.scrollHeight <= n.clientHeight }")
     g.snap("papers")
-    names = page.evaluate("() => [...document.querySelectorAll('.card')].map((c) => c.dataset.id)")
-    one("#tabs button").nth(1).click()
-    assert one(".card:visible").count() == 4
-    one("#tabs button").first.click()
+    names = page.evaluate("() => [...document.querySelectorAll('#rows a')].map((a) => a.dataset.id)")
     page.keyboard.press("/")
     page.keyboard.type("逆流")
-    assert one(".card:visible").count() == 1
+    assert one("#rows a:visible").count() == 1
     page.keyboard.press("Enter")
     one("#simplex").wait_for()
     page.keyboard.press("Escape")
-    one("#cards").wait_for()
+    assert one("#rows a:visible").count() == 24
     one("#find").fill("ない言葉")
     one("#none").wait_for()
     one("#find").fill("")
+    # Every word in a drawing is large enough, inside the page and clear of the others.
+    check = """(n) => {
+      const frame = document.querySelector('main').getBoundingClientRect();
+      const svg = [...document.querySelectorAll(`#${n} figure svg`)].find((s) => s.getBoundingClientRect().width);
+      const zoom = svg.getScreenCTM().a;
+      const words = [...svg.querySelectorAll('text')].map((t) => [t, t.getBoundingClientRect()]);
+      const bad = [];
+      words.forEach(([t, a], i) => {
+        if (a.left < frame.left || a.right > frame.right) bad.push('outside: ' + t.textContent);
+        if (parseFloat(getComputedStyle(t).fontSize) * zoom < 12) bad.push('small: ' + t.textContent);
+        for (const [u, b] of words.slice(i + 1))
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4)
+            bad.push('overlap: ' + t.textContent + ' / ' + u.textContent);
+      });
+      return bad;
+    }"""
     for name in names:
         page.evaluate("(n) => { location.hash = n }", name)
         one(f"#{name}").wait_for()
         assert one(".paper:visible").count() == 1
-        # The drawing and its labels stay inside the plate.
-        out = page.evaluate("""(n) => {
-          const plate = document.querySelector(`#${n} .plate`).getBoundingClientRect();
-          return [...document.querySelectorAll(`#${n} .plate text`)].filter((t) => {
-            const b = t.getBoundingClientRect();
-            return b.left < plate.left || b.right > plate.right || b.top < plate.top || b.bottom > plate.bottom;
-          }).map((t) => t.textContent);
-        }""", name)
+        assert one("#rows a[aria-current]").get_attribute("data-id") == name
+        out = page.evaluate(check, name)
         assert not out, (name, out)
         assert page.evaluate(level), name
     g.snap("paper")
+    page.locator("body").click(position={"x": 1400, "y": 880})
     page.keyboard.press("ArrowRight")
     one(f"#{names[0]}").wait_for()
-    one(".paper:visible .primary").click()
+    one(".paper:visible .onward .primary").click()
     page.wait_for_url("**/thermal.html")
-    assert one("math").count() > 20 and one(".contents a").count() > 3
+    assert one("math").count() > 20 and one("#contents a").count() > 3
     one("#tone").click()
     g.snap("paper-note")
     base = page.url.rsplit("/", 1)[0]
+    # A phone shows the list first, then one paper.
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(base + "/index.html")
     assert page.evaluate("document.documentElement.dataset.theme") == "light"
-    assert page.evaluate(level)
+    assert page.evaluate(level) and not one(".paper:visible").count()
+    g.snap("papers-phone")
+    one("#rows a").nth(1).click()
+    one(f"#{names[1]}").wait_for()
+    assert not one("#rows a:visible").count()
+    for name in names:
+        page.evaluate("(n) => { location.hash = n }", name)
+        one(f"#{name}").wait_for()
+        out = page.evaluate(check, name)
+        assert not out, (name, out)
+        assert page.evaluate(level), name
+    g.snap("paper-phone")
+    one(".paper:visible .back").click()
+    one("#rows a").first.wait_for()
     notes = sorted(f.name for f in (ROOT.parent / "research/output/guide").glob("*.html"))
     assert len(notes) >= 25
     for note in notes:
@@ -644,8 +666,6 @@ def papers(w):
         assert page.evaluate(level), note
         broken = page.evaluate("() => document.querySelectorAll('merror').length")
         assert not broken, note
-    page.goto(base + "/index.html#coupled")
-    g.snap("paper-phone")
     if g.failures:
         raise RuntimeError(g.failures)
 

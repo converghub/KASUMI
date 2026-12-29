@@ -10,12 +10,11 @@
 <script src="guide.js"></script>
 </head>
 <body class="reading">
-<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
-<a class="ghost" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>一覧</a><span class="gap"></span>
-<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
-<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#逐次補正の変数を消去する">逐次補正の変数を消去する</a><a href="#二つの誤差を一緒に囲む">二つの誤差を一緒に囲む</a><a href="#二セルで試す">二セルで試す</a><a href="#確認範囲">確認範囲</a></nav>
-<main class="note"><p class="tag">補足の資料</p><h1>11 補足　速度予測と圧力補正を同時に検査する</h1>
-
+<nav id="list" aria-label="この解説の目次">
+<header><a class="back" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>論文の一覧</a><button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<details id="contents" open><summary>目次<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary><a href="#逐次補正の変数を消去する">逐次補正の変数を消去する</a><a href="#二つの誤差を一緒に囲む">二つの誤差を一緒に囲む</a><a href="#二セルで試す">二セルで試す</a><a href="#確認範囲">確認範囲</a></details></nav>
+<main class="note"><header><p class="tag">補足の資料</p></header><h1>11 補足　速度予測と圧力補正を同時に検査する</h1>
+<div class="body">
 <p><a href="../pdf/pressure-correction.pdf">論文第 2 節</a> · <a href="pressure-correction.html">本稿の日本語要旨</a> · <a href="../../records/face-fusion/claims.tsv">対応表</a> · <a href="../../proofs/formal/FaceFusion.lean">Lean の証明</a> · <a href="../../records/face-fusion/audit.txt">監査記録</a> · <a href="../../examples/pressure-correction/check_predictor.py">有理数の検査例</a></p>
 <p><strong>速度予測と圧力補正を途中で止めても、予測段の行ごとの誤差上限と圧力段の収支を検査すれば、二段を通した面流束の誤差を上から抑えられます。</strong> ここでは保存圧力から再構成した流束を扱います。流束を別途丸めて保存した場合の誤差は、本稿の定理 3・4 で扱います。</p>
 <h2 id="逐次補正の変数を消去する">逐次補正の変数を消去する</h2>
@@ -47,6 +46,6 @@ python3 -B &quot;$x&quot;/check_predictor.py &quot;$x&quot;/predictor.json --thr
 <h2 id="確認範囲">確認範囲</h2>
 <p><a href="../../records/face-fusion/roots.txt">監査対象</a> は <code>FaceFusion</code> を根とするローカル 6 モジュールで、96 件の名前付き宣言と生成分を含むカーネル内の 184 定理を確認しました。本文との<a href="../../records/face-fusion/claims.tsv">対応表</a>はそのうち 21 宣言です。<code>python3 -B verify.py face-fusion</code> で再検査できます。</p>
 <p><a href="https://doi.org/10.2208/journalam.5.133" rel="noreferrer">牛島らの C-ISMAC</a> と <a href="https://doi.org/10.2208/journalam.6.185" rel="noreferrer">C-HSMAC を使う三次元法</a> は問題設定の出発点です。ここでは係数を固定した一段を抽象化しています。非線形な移流項の組立てや境界条件、著者らのコード全体の同値性と速度は検証対象外です。予測段の Python 検査も、論文の圧力段の計測時間には含めていません。</p>
-</main></div>
+</div></main>
 </body>
 </html>
