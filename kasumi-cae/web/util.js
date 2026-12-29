@@ -80,6 +80,7 @@ export function icon(name) {
     aero: 'M2 8 H5 C10 8 9 3 15 3 L22 3 M2 16 H5 C10 16 9 21 15 21 H22 M2 12 H7 M11 12 A4 4 0 1 0 19 12 A4 4 0 1 0 11 12',
     pipe: 'M2 6 H13 A6 6 0 0 1 19 12 V21 M2 12 H11 A2 2 0 0 1 13 14 V21 M11 19 H21 M5 4 V14',
     thermal: 'M9 3 A2.5 2.5 0 0 1 14 3 V12 A5 5 0 1 1 9 12 Z M11.5 7 V17 M17 5 H21 M17 9 H20',
+    arc: 'M2 7 H22 M2 12 H22 M2 15 Q12 25 22 15 M12 2 V22 M9 4 L12 2 L15 4',
     impact: 'M1 12 H8 M5 9 L8 12 L5 15 M10 3 L14 21 M16 4 V20 H22 V4 Z M16 11 L22 5 M16 17 L22 11',
     shock: 'M2 20 L20 13 V20 Z M2 20 L15 3 M2 9 H8 M5 6 L8 9 L5 12',
     water: 'M1 11 Q4 7 8 11 T15 11 T23 11 M1 17 Q4 13 8 17 T15 17 T23 17 M3 4 H17',
@@ -143,9 +144,10 @@ export const modelNames = {
   water: '自由水面',
   shock: '衝撃波',
   impact: '気液固',
+  arc: '曲面連成',
 };
 export const modelDim = (key, p) =>
-  key === 'water' || key === 'impact'
+  ['water', 'impact', 'arc'].includes(key)
     ? 3
     : key === 'shock'
       ? p.case === 'tube'

@@ -104,6 +104,27 @@ def main():
         "worker", help="internal child process for the local application"
     )
     a.add_argument("folder", type=Path)
+    a = sub.add_parser(
+        "thermo",
+        help="certify shock heating from an exact caloric CSV, exit 1 on a proved contradiction",
+    )
+    a.add_argument("--table", type=Path, required=True)
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--left", type=int, default=1, help="upstream row, starting at 1")
+    a.add_argument("--right", type=int, default=2, help="downstream row, starting at 1")
+    a.add_argument(
+        "--t", default="", help="reciprocal of a global Hessian bound, e.g. 1/3"
+    )
+    a.add_argument("--pressure", default="0", help="strict pressure floor at the query")
+    a.add_argument(
+        "--temperature", default="0", help="strict temperature floor at the query"
+    )
+    a.add_argument("--digits", type=int, default=12)
+    a = sub.add_parser(
+        "verify-thermo",
+        help="check a saved certificate without invoking Lean or the search",
+    )
+    a.add_argument("directory", type=Path)
     a = sub.add_parser("serve", help="start loopback application")
     a.add_argument("--root", type=Path, default=pr.ROOT / "build" / "runs")
     a.add_argument("--open", action="store_true")
@@ -119,6 +140,38 @@ def main():
             return int(not status["passed"])
         if args.action == "worker":
             return calculate(args.folder, True)
+        if args.action in ("thermo", "verify-thermo"):
+            from solvers import thermo_archive as ta
+
+            if args.action == "thermo":
+                raw = ta.read(args.table, ta.CASE_BYTES).decode("utf-8-sig")
+                result, files = ta.analyze(
+                    {
+                        "table": raw,
+                        "left": args.left,
+                        "right": args.right,
+                        "t": args.t,
+                        "pressure": args.pressure,
+                        "temperature": args.temperature,
+                        "digits": args.digits,
+                    }
+                )
+                ta.save(args.out, files)
+            else:
+                result = ta.verify(args.directory)
+            print(
+                json.dumps(
+                    {
+                        "status": result["status"],
+                        "rows": result["rows"],
+                        "heat": result.get("heat"),
+                        "certificate": "checked",
+                        "lean": "source only",
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return int(args.action == "thermo" and result["status"] == "inconsistent")
         if args.action == "models":
             print(json.dumps(pr.SPECS, ensure_ascii=False, indent=2))
         if args.action == "serve":

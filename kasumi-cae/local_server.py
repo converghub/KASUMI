@@ -56,7 +56,7 @@ def picture(folder, report, q):
             "dim": report["dim"],
             "height": None,
         }
-        if "impact" in report:
+        if "impact" in report or "arc" in report:
             # A material interface and its right trace can be one binary64
             # step apart. A Float32 cast can also erase a finite field.
             info.update(dtype="float64", rectilinear=True)
@@ -68,7 +68,21 @@ def picture(folder, report, q):
             pos = float(q.get("position", ".5"))
             if not 0 <= pos <= 1:
                 raise ValueError("位置が範囲外です。")
-            if "impact" in report:
+            if "arc" in report:
+                # Both transverse and axial coordinates are nonuniform.
+                # Pick the left trace at a split. Use the stored shock
+                # location for the exact midpoint even at large offsets.
+                target = (1 - pos) * normal[0] + pos * normal[-1]
+                if plane == "x" and pos == 0.5:
+                    target = normal[1]
+                j = int(np.searchsorted(normal, target, side="left"))
+                if 0 < j < len(normal) and target - normal[j - 1] <= normal[j] - target:
+                    j -= 1
+                idx = min(j, len(normal) - 1)
+                if plane == "x":
+                    info["trace"] = "上流" if idx <= 1 else "下流"
+                info.update(arc=True, normalRange=[float(normal[0]), float(normal[-1])])
+            elif "impact" in report:
                 target = (1 - pos) * normal[0] + pos * normal[-1]
                 info["normalRange"] = [float(normal[0]), float(normal[-1])]
                 # Material is independent of y and z. Both contacts
@@ -171,6 +185,42 @@ class Handler(BaseHTTPRequestHandler):
             f.seek(0)
             shutil.copyfileobj(f, self.wfile)
 
+    def thermo(self, size):
+        from solvers import thermo_archive as ta
+        from solvers.thermo_case import strict_json
+
+        if size > 2 * ta.CASE_BYTES:
+            raise ValueError("物性表のリクエストは192 KiB以下にしてください。")
+        raw = self.rfile.read(size)
+        if len(raw) != size:
+            raise ValueError("受け取った物性表が途中で切れています。")
+        if not self.server.thermo_slots.acquire(blocking=False):
+            raise ValueError("物性表を計算中です。しばらく待って再実行してください。")
+        try:
+            result, files = ta.analyze(strict_json(raw))
+            payload = ta.archive(files)
+            key = secrets.token_hex(12)
+            with self.server.thermo_lock:
+                cache = self.server.thermo_cache
+                if len(cache) >= 8:
+                    del cache[next(iter(cache))]
+                cache[key] = payload
+            self.send({"result": result, "download": f"thermo/{key}/bundle"})
+        finally:
+            self.server.thermo_slots.release()
+
+    def thermo_bundle(self, key):
+        with self.server.thermo_lock:
+            payload = self.server.thermo_cache.get(key)
+        if payload is None:
+            return self.send({"error": "再計算してから保存してください。"}, status=404)
+        self.headers_for(len(payload), "application/zip")
+        self.send_header(
+            "Content-Disposition", 'attachment; filename="KASUMI-thermo.zip"'
+        )
+        self.end_headers()
+        self.wfile.write(payload)
+
     def dispatch(self, post):
         srv = self.server
         jobs = srv.jobs
@@ -195,6 +245,8 @@ class Handler(BaseHTTPRequestHandler):
                 "Transfer-Encoding"
             ):
                 raise ValueError("ファイルは24 MiB以下にしてください。")
+            if path == "thermo":
+                return self.thermo(n)
             if path == "run":
                 body = self.rfile.read(n)
                 line, _, data = body.partition(b"\n")
@@ -208,6 +260,17 @@ class Handler(BaseHTTPRequestHandler):
             item = srv.static[path]
             kind = mimetypes.guess_type(str(item))[0] or "application/octet-stream"
             return self.send(item.read_bytes(), kind + "; charset=utf-8")
+        elif path == "thermo/examples":
+            return self.send(
+                {
+                    name: (pr.ROOT / "examples" / f"thermo-{name}.csv").read_text(
+                        encoding="utf-8"
+                    )
+                    for name in ("planes", "lens", "sensor", "known", "double")
+                }
+            )
+        elif re.fullmatch("thermo/[0-9a-f]{24}/bundle", path):
+            return self.thermo_bundle(path.split("/")[1])
         elif path == "models":
             return self.send(pr.SPECS)
         elif path == "list":
@@ -269,6 +332,9 @@ def application(root):
         raise
     server.address = "127.0.0.1:" + str(server.server_port)
     server.prefix = "/" + secrets.token_urlsafe(24) + "/"
+    server.thermo_cache = {}
+    server.thermo_slots = threading.BoundedSemaphore(2)
+    server.thermo_lock = threading.Lock()
     server.static = {
         f.name: f
         for f in static.iterdir()

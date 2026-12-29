@@ -47,6 +47,7 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error tests/encode_thermo.py
 	$(PY) tests/encode_case.py $(ARCHIVE)/cylinder | cmp - $(FORMAL)/CaseForceCylinder.lean
 	$(PY) tests/encode_case.py --drag $(ARCHIVE)/drag | cmp - $(FORMAL)/CaseForceDrag.lean
 	$(PY) tests/encode_patch.py $(ARCHIVE)/drag | cmp - $(FORMAL)/CaseForcePatch.lean

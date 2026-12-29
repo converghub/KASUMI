@@ -179,6 +179,7 @@ nav {
   overflow-x: auto;
 }
 nav button {
+  flex: none;
   padding: 10px 15px;
   font-size: 13px;
   color: #587079;
@@ -715,6 +716,7 @@ main > * {
   overflow: auto;
 }
 .tabs button {
+  flex: none;
   position: relative;
   padding: 13px 3px 12px;
   border-radius: 0;
@@ -1098,7 +1100,16 @@ dialog .row {
     flex-basis: 100%;
   }
   .tabs {
-    padding: 0 10px;
+    padding: 4px 10px;
+    gap: 2px 12px;
+    flex-wrap: wrap;
+  }
+  .tabs button {
+    padding: 6px 2px;
+  }
+  nav button {
+    padding: 8px 5px;
+    font-size: 12px;
   }
   #panel {
     overflow-x: auto;
@@ -1303,4 +1314,63 @@ dialog .row {
     padding: 9px 7px;
     gap: 6px;
   }
+}
+
+/* Inverse calorimetry along a moving control volume */
+.arcGrid output {
+  color: var(--primary);
+  font: 600 16px var(--mono);
+}
+.arcGrid input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--primary);
+}
+.arcLimits,
+.arcTrial,
+.arcCuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.arcTrial,
+.arcLimits {
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--mute);
+}
+.arcLimits {
+  margin: -1px 4px 6px;
+}
+.arcTrial button,
+.arcCuts button {
+  padding: 5px 9px;
+  background: #edf6f4;
+  color: #066655;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.arcTrial button:disabled {
+  opacity: 0.6;
+}
+.arcCuts button:hover,
+.arcTrial button:enabled:hover {
+  background: #d5eae5;
+}
+.arcCuts {
+  margin-top: 10px;
+}
+.arcGrid .impactLine b,
+.arcBounds b {
+  max-width: 100%;
+}
+.arcBounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  margin: 16px 0;
+}
+#panel .arcWarning {
+  color: #993e15;
 }

@@ -4,7 +4,10 @@ import { visible, labelFor, choice } from './input.js';
 
 import { balanceView, inferenceView, errorView, sensorView } from './impact.js';
 
+import { arcView, arcBounds } from './arc.js';
+
 const names = {
+  arc: ['total', 'work', 'total_radius', 'entropy'],
   impact: ['total', 'shock', 'error', 'analytic_cap'],
   aero: ['cd', 'cl', 'tap', 'fx', 'fy', 'fz', 'cells'],
   pipe: ['dp', 'flow', 'pump', 'dp_gap', 'darcy'],
@@ -16,9 +19,13 @@ function reading(value, label, prec) {
   if (label.includes('上限')) return boundText(value, true, prec);
   if (label.includes('下限')) return boundText(value, false, prec);
   if (
-    ['補正後の読み', '数値処理後の読み', '入射加熱の推定値', '二物性を分離できる誤差'].some((k) =>
-      label.includes(k),
-    )
+    [
+      '識別区間の中点',
+      '補正後の読み',
+      '数値処理後の読み',
+      '入射加熱の推定値',
+      '二物性を分離できる誤差',
+    ].some((k) => label.includes(k))
   )
     return String(value);
   return fmt(value, prec);
@@ -64,7 +71,9 @@ function checks(data) {
   const q = data.quality;
   const intro = q.passed
     ? 'この例に設定した全検査を通過しました。'
-    : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
+    : data.arc
+      ? '未達の検査があります。固体の材料安定性を保証する時間と観測時間を確認してください。'
+      : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
   $('panel').append(
     el('p', intro + ' 設計への適用可否は、実験・格子依存性も含めて判断してください。'),
     table([['検査項目'], ['計算値', true], ['基準', true], ['判定']], rows),
@@ -73,7 +82,9 @@ function checks(data) {
 
 function bounds(data, model) {
   const out = $('panel');
-  if (model === 'impact') {
+  if (model === 'arc') {
+    arcBounds(out, data.arc);
+  } else if (model === 'impact') {
     errorView(out, data.impact);
   } else if (model === 'water') {
     out.append(
@@ -137,7 +148,11 @@ function bounds(data, model) {
           const [lo, hi] = data.certificate[key],
             m = data.metrics.find((r) => r[0] === key);
           const s = lo > 0 ? '正' : hi < 0 ? '負' : lo === 0 && hi === 0 ? '零' : '未定';
-          const interval = el('td', boundText(lo, false, 6) + ' 〜 ' + boundText(hi, true, 6), 'numeric');
+          const interval = el(
+            'td',
+            boundText(lo, false, 6) + ' 〜 ' + boundText(hi, true, 6),
+            'numeric',
+          );
           interval.title = String(lo) + ' 〜 ' + String(hi);
           rows.push(
             h(
@@ -168,7 +183,11 @@ function bounds(data, model) {
           axes.map((k) => {
             const r = data.recovered[k],
               unit = data.dim === 3 ? 'N' : 'N/m';
-            const td = el('td', r.ideal_hex ? String(r.value) + ' ' + unit : '丸め先が未確定', 'numeric');
+            const td = el(
+              'td',
+              r.ideal_hex ? String(r.value) + ' ' + unit : '丸め先が未確定',
+              'numeric',
+            );
             if (r.ideal_hex) td.append(el('small', r.ideal_hex));
             return h('tr', el('td', k), el('td', r.written_hex || '未確定', 'numeric'), td);
           }),
@@ -328,7 +347,7 @@ export class Results {
           result.files +
             ' ファイルが記録と一致' +
             (result.graph ? ' · 2種類の圧力補正を再検査済み' : '') +
-            (result.impact ? ' · 区間と全時刻の場を再計算済み' : '') +
+            (result.impact || result.arc ? ' · 区間と全時刻の場を再計算済み' : '') +
             (result.same_sources ? '' : ' · 計算時からソースに変更あり'),
         );
       } catch (err) {
@@ -363,17 +382,21 @@ export class Results {
     setText('verified', '');
     $('verify').disabled = false;
     for (const b of this.buttons) {
+      if (b.dataset.tab === 'arc') b.hidden = !data.arc;
       if (['impact', 'inference', 'sensors'].includes(b.dataset.tab)) b.hidden = !data.impact;
     }
-    const tab = !data.impact
-      ? 'checks'
-      : data.quality.passed
-        ? 'impact'
-        : data.impact.recovery.feasibility !== 'confirmed'
-          ? 'inference'
-          : data.impact.sensors.status !== 'positive'
-            ? 'sensors'
-            : 'checks';
+    const tab =
+      data.arc && data.quality.passed
+        ? 'arc'
+        : !data.impact
+          ? 'checks'
+          : data.quality.passed
+            ? 'impact'
+            : data.impact.recovery.feasibility !== 'confirmed'
+              ? 'inference'
+              : data.impact.sensors.status !== 'positive'
+                ? 'sensors'
+                : 'checks';
     this.select(tab);
   }
   chart(cursor) {
@@ -386,6 +409,7 @@ export class Results {
     this.resize.disconnect();
     for (const b of this.buttons) b.classList.toggle('on', b.dataset.tab === key);
     out.replaceChildren();
+    if (key === 'arc') arcView(out, data.arc, this.row.case.parameters);
     if (key === 'impact') balanceView(out, data);
     if (key === 'sensors') sensorView(out, data.impact);
     if (key === 'inference') inferenceView(out, data.impact, this.row.case.parameters);
@@ -398,7 +422,10 @@ export class Results {
       out.append(
         el(
           'p',
-          '色とカーソル値は表示用の単精度データです。各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',
+          (data.arc || data.impact
+            ? '色とカーソル値は表示用に倍精度で標本化しています。'
+            : '色とカーソル値は表示用の単精度データです。') +
+            '各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',
         ),
       );
     }

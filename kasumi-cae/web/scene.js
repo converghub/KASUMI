@@ -26,7 +26,9 @@ function colors(field, values, limits) {
       if (s > hi) hi = s;
     }
   const diverge =
-    lo < 0 && hi > 0 && ['vorticity', 'pressure', 'nonhydrostatic', 'ux', 'uy', 'uz'].includes(field);
+    lo < 0 &&
+    hi > 0 &&
+    ['vorticity', 'curl_x', 'pressure', 'normal', 'nonhydrostatic', 'ux', 'uy', 'uz'].includes(field);
   if (diverge) {
     hi = Math.max(-lo, hi);
     lo = -hi;
@@ -85,7 +87,7 @@ export function plane(bytes, limits) {
         k = 4 * ((h - 1 - j) * w + i);
       for (let a = 0; a < 4; a++) image.data[k + a] = lut[b + a];
     }
-  const pixels = m.rectilinear && m.axes[0] === 'x' ? image.data : null;
+  const pixels = m.arc || (m.rectilinear && m.axes[0] === 'x') ? image.data : null;
   if (!pixels) c.putImageData(image, 0, 0);
   const velocity =
     m.channels.length === 3
@@ -142,19 +144,50 @@ function sample(a, x, y, w) {
   return (1 - v) * ((1 - u) * a[s] + u * a[s + 1]) + v * ((1 - u) * a[s + w] + u * a[s + w + 1]);
 }
 
-// The impact x axis follows the moving fronts. In xy and xz sections
-// physical x is horizontal. The other axes are uniformly spaced.
-function column(a, t) {
-  if (!a.m.rectilinear || a.m.axes[0] !== 'x' || t <= 0 || t >= 1) return t * (a.w - 1);
-  const p = (1 - t) * a.x[0] + t * a.x.at(-1);
+// Physical positions, not equally spaced array indices. The two samples
+// on opposite sides of a front can be one representable step apart.
+function fractional(axis, t, nonuniform) {
+  if (!nonuniform || t <= 0 || t >= 1) return t * (axis.length - 1);
+  const p = (1 - t) * axis[0] + t * axis.at(-1);
   let lo = 0,
-    hi = a.w - 1;
+    hi = axis.length - 1;
   while (hi - lo > 1) {
     const mid = (lo + hi) >> 1;
-    if (a.x[mid] <= p) lo = mid;
+    if (axis[mid] <= p) lo = mid;
     else hi = mid;
   }
-  return lo + (p - a.x[lo]) / (a.x[hi] - a.x[lo]);
+  return lo + (p - axis[lo]) / (axis[hi] - axis[lo]);
+}
+
+const column = (a, t) => fractional(a.x, t, a.m.arc || (a.m.rectilinear && a.m.axes[0] === 'x'));
+const rowIndex = (a, t) => fractional(a.y, t, a.m.arc);
+
+// Both in-plane axes of the arc experiment can be nonuniform. Pick the
+// closest node at each device-pixel centre, with no interpolation across
+// physical jumps. Bound the allocation by the visible part of the plane.
+function drawSection(c, a, x, y, W, H, w, h) {
+  const d = c.getTransform().a;
+  const x0 = Math.floor(Math.max(0, x) * d);
+  const y0 = Math.floor(Math.max(0, y) * d);
+  const width = Math.ceil(Math.min(w, x + W) * d) - x0;
+  const height = Math.ceil(Math.min(h, y + H) * d) - y0;
+  if (width <= 0 || height <= 0) return;
+  if (a.img.width !== width) a.img.width = width;
+  if (a.img.height !== height) a.img.height = height;
+  const ctx = a.img.getContext('2d');
+  const image = ctx.createImageData(width, height);
+  const src = new Uint32Array(a.pixels.buffer);
+  const dst = new Uint32Array(image.data.buffer);
+  const index = Int32Array.from({ length: width }, (_, i) =>
+    Math.round(column(a, clamp(((x0 + i + 0.5) / d - x) / W, 0, 1))),
+  );
+  for (let j = 0; j < height; j++) {
+    const t = clamp(1 - ((y0 + j + 0.5) / d - y) / H, 0, 1);
+    const start = (a.h - 1 - Math.round(rowIndex(a, t))) * a.w;
+    for (let i = 0; i < width; i++) dst[j * width + i] = src[start + index[i]];
+  }
+  ctx.putImageData(image, 0, 0);
+  c.drawImage(a.img, x0 / d, y0 / d, width / d, height / d);
 }
 
 // Each sample occupies the region between physical midpoints. Integrate
@@ -200,7 +233,6 @@ function drawColumns(c, a, mapX, start, end, top, height) {
 function streamlines(c, arr, box, w, h) {
   const [U, V] = arr.velocity;
   const { x, y, W, H } = box;
-  const sy = H / (arr.h - 1);
   const speed = Math.max(
     1e-12,
     ...[U, V].map((a) => a.reduce((v, m) => (Number.isFinite(m) ? Math.max(v, Math.abs(m)) : v), 0)),
@@ -212,7 +244,7 @@ function streamlines(c, arr, box, w, h) {
   let seed = 0;
   const dir = (X, Y) => {
     const i = column(arr, (X - x) / W),
-      j = (y + H - Y) / sy;
+      j = rowIndex(arr, (y + H - Y) / H);
     if (i < 0 || j < 0 || i >= arr.w - 1 || j >= arr.h - 1) return null;
     const u = sample(U, i, j, arr.w),
       v = sample(V, i, j, arr.w),
@@ -287,7 +319,9 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   c.rect(x, y, W, H);
   c.clip();
   const sy = H / (a.h - 1);
-  if (a.pixels) {
+  if (a.m.arc) {
+    drawSection(c, a, x, y, W, H, w, h);
+  } else if (a.pixels) {
     drawColumns(c, a, mapX, Math.max(left - 2, x), Math.min(w - right + 2, x + W), y - sy / 2, H + sy);
   } else {
     const sx = W / (a.w - 1);
@@ -375,7 +409,7 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   return (px, py) => {
     if (a.m.rectilinear && (px < x || px > x + W || py < y || py > y + H)) return null;
     const i = Math.round(column(a, (px - x) / W)),
-      j = Math.round((1 - (py - y) / H) * (a.h - 1));
+      j = Math.round(rowIndex(a, 1 - (py - y) / H));
     if (
       i < 0 ||
       i >= a.w ||

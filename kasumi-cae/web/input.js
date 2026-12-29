@@ -27,6 +27,7 @@ export function choice(k, v, options, unit) {
 export function visible(key, k, p) {
   const d = modelDim(key, p);
   const body = isBody(p);
+  if (key === 'arc') return true;
   if (key === 'impact') {
     if (k === 'jump') return p.drive === 'jump';
     if (k === 'shock_mach') return p.drive === 'mach';
@@ -126,8 +127,15 @@ export class Inspector {
       b.setAttribute('aria-pressed', String(active));
     });
     setText('modelTitle', m.title);
-    setText('inputUnits', id === 'impact' ? '無次元' : 'SI');
-    setText('studyLabel', id === 'impact' ? '時間刻みを3段階で比較' : '格子を3段階で比較');
+    setText('inputUnits', ['impact', 'arc'].includes(id) ? '無次元' : 'SI');
+    setText(
+      'studyLabel',
+      id === 'arc'
+        ? '表示の分割数を3段階で比較'
+        : id === 'impact'
+          ? '時間刻みを3段階で比較'
+          : '格子を3段階で比較',
+    );
     setText('description', m.description);
     $('preset').replaceChildren();
     if (saved) option($('preset'), '履歴の条件', -1);
@@ -305,6 +313,17 @@ export class Inspector {
             (p.pressure === 0 ? '（端点を除く）。' : '。')
           : this.m.description;
       setText('description', hint);
+    }
+    if (this.id === 'arc') {
+      const { nu, stiffness, duration } = p;
+      const T = nu / stiffness;
+      setText(
+        'description',
+        this.m.description +
+          (duration > T * (1 + 1e-12)
+            ? ' 観測時間が粘性の限界 ν/k ≈ ' + fmt(T) + ' を超えています。'
+            : ''),
+      );
     }
     if (this.id === 'thermal') {
       const inlet = p.heating === 'developed';

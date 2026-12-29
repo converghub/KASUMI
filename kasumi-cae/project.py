@@ -14,9 +14,9 @@ from math import isfinite
 from pathlib import Path
 from time import perf_counter
 
-from solvers import impact, shock, steady, water
+from solvers import arc, impact, shock, steady, water
 
-UNSTEADY = {"water": water, "shock": shock, "impact": impact}
+UNSTEADY = {"water": water, "shock": shock, "impact": impact, "arc": arc}
 
 ROOT = Path(__file__).resolve().parent
 SPECS = {
@@ -249,8 +249,11 @@ def datafiles(folder):
         for f in folder.iterdir()
         if f.is_file()
         and not f.is_symlink()
-        and f.suffix
-        in {".csv", ".json", ".vtk", ".vtu", ".npz", *sum(EXTENSIONS.values(), ())}
+        and (
+            f.suffix
+            in {".csv", ".json", ".vtk", ".vtu", ".npz", *sum(EXTENSIONS.values(), ())}
+            or f.name == "arc-material.lean"
+        )
         and f.name not in ("progress.json", "receipt.json")
         and not f.name.startswith(".")
     )
@@ -277,6 +280,15 @@ def verify(folder):
         replay_impact(checked("impact", case["parameters"]), folder, report)
     elif "impact" in report or "impact-intervals.json" in receipt["files"]:
         raise ValueError("連成衝撃の記録と解析の種類が一致しません。")
+    if case["model"] == "arc":
+        from solvers.arc_report import replay as replay_arc
+
+        replay_arc(checked("arc", case["parameters"]), folder, report)
+    elif (
+        "arc" in report
+        or {"arc-intervals.json", "arc-material.lean"} & receipt["files"].keys()
+    ):
+        raise ValueError("円弧界面の記録と解析の種類が一致しません。")
     if steady_case:
         from solvers.certify import displayed, replay
         from solvers.recovery import axes
@@ -331,6 +343,7 @@ def verify(folder):
         files=len(receipt["files"]),
         graph=steady_case,
         **({"impact": True} if case["model"] == "impact" else {}),
+        **({"arc": True} if case["model"] == "arc" else {}),
         same_sources=receipt.get("sources") == source_info(),
         **summary(report),
     )

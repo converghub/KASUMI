@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>KASUMI CAE</title>
     <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="thermo.css" />
     <script type="module" src="lab.js"></script>
+    <script type="module" src="thermo.js"></script>
   </head>
   <body>
     <header>
@@ -27,6 +29,7 @@
         <span>KASUMI<em>CAE</em></span>
       </div>
       <nav aria-label="解析対象" id="models"></nav>
+      <button id="openThermo" class="soft" aria-haspopup="dialog" title="物性表から衝撃加熱を推定">加熱範囲</button>
       <button id="openHistory" class="soft">
         <span data-icon="time"></span>履歴<b id="total">0</b>
       </button>
@@ -130,6 +133,7 @@
           <div id="summary"></div>
           <div class="lower">
             <div class="tabs" id="tabs" aria-label="出力項目">
+              <button data-tab="arc" hidden>五項の収支</button>
               <button data-tab="impact" hidden>波と収支</button>
               <button data-tab="inference" hidden>物性識別</button>
               <button data-tab="sensors" hidden>熱流束</button>
@@ -147,6 +151,94 @@
         </article>
       </main>
     </div>
+    <dialog id="thermo" aria-labelledby="thermoTitle">
+      <div class="ct-head">
+        <div>
+          <small class="kicker">KASUMI <i></i> THERMODYNAMICS</small>
+          <h2 id="thermoTitle">衝撃加熱を物性表から絞り込む</h2>
+        </div>
+        <button class="soft" id="ctClose">閉じる</button>
+      </div>
+      <div class="ct-body">
+        <form id="ctForm">
+          <div class="ct-line">
+            <label for="ctPreset">例題</label>
+            <select id="ctPreset">
+              <option value="sensor">2点 ＋ 温度の下限</option>
+              <option value="double">3点・異なる平方根の境界</option>
+              <option value="lens">8点 ＋ 曲率の上限</option>
+              <option value="planes">6点・曲率指定なし</option>
+              <option value="known">評価点を測定済み</option>
+              <option value="conflict">両立しない温度条件</option>
+              <option value="custom" disabled>編集中の条件</option>
+            </select>
+          </div>
+          <div class="ct-line">
+            <label for="ctCSV">物性表　無次元値</label>
+            <button class="soft" type="button" id="ctFile">CSV 読込</button>
+          </div>
+          <textarea id="ctCSV" required spellcheck="false" autocapitalize="off" rows="7" wrap="off"></textarea>
+          <p class="ct-note">左から比体積 τ、エントロピー s、内部エネルギー U、圧力 P、温度 T。小数と分数を使えます。</p>
+          <div class="ct-settings">
+            <label>衝撃前の点番号<input id="ctLeft" type="number" step="1" min="1" max="256" required value="1" /></label>
+            <label>衝撃後の点番号<input id="ctRight" type="number" step="1" min="1" max="256" required value="2" /></label>
+            <label>曲率上限の逆数 t<input id="ctTime" placeholder="指定なし" value="1" maxlength="56" /></label>
+            <label>小数の桁数<input id="ctDigits" type="number" min="0" max="24" step="1" required value="12" /></label>
+            <label>評価点で P ＞<input id="ctP" required value="0" maxlength="56" /></label>
+            <label>評価点で T ＞<input id="ctT" required value="3" maxlength="56" /></label>
+          </div>
+          <p class="ct-note">点番号は見出しを除いて1から。追加の下限がなければ0にします。等号は含みません。</p>
+          <div class="ct-buttons">
+            <button type="submit" id="ctRun" class="primary">加熱範囲を計算</button>
+            <button type="button" class="soft" id="ctClear">下限を0に戻す</button>
+          </div>
+          <p id="ctError" role="alert" hidden></p>
+        </form>
+        <div id="ctPane">
+          <div class="ct-line">
+            <p id="ctStatus" role="status">条件を読み込んでいます</p>
+            <a id="ctSave" class="soft" hidden download><span data-icon="save"></span>結果と証明を保存</a>
+          </div>
+          <div id="ctResults" hidden>
+            <section id="ctHero">
+              <h3 id="ctQuantity">衝撃加熱 Q　単位質量あたり</h3>
+              <div id="ctAnswer"></div>
+              <p id="ctExplanation"></p>
+              <div id="ctBand"></div>
+            </section>
+            <div id="ctMetrics"></div>
+            <div class="ct-grid">
+              <section>
+                <h3>測定点と評価点</h3>
+                <div id="ctChart"></div>
+                <p id="ctPoint" class="ct-note"></p>
+              </section>
+              <section>
+                <h3>範囲を決めた測定値と制約</h3>
+                <div id="ctSupport"></div>
+              </section>
+            </div>
+            <details id="ctRounding">
+              <summary>指定桁での最適な読み取り</summary>
+              <p class="ct-note">推定値と誤差上限の両方を同じ桁数の小数で表したときの、最小の保証誤差です。推定値が2つならどちらでも保証は同じです。</p>
+              <div id="ctOptimal"></div>
+            </details>
+            <details id="ctDetails">
+              <summary>正確な値と丸めの向き</summary>
+              <div id="ctValues"></div>
+            </details>
+            <p class="ct-note">計算と証明書の検算は端末内で行います。ZIPには物性表・計算条件・結果・証明書・Leanソースを収録します。Leanの実行は別途必要です。</p>
+          </div>
+          <details id="ctScope">
+            <summary>計算の前提と読み方</summary>
+            <p>無次元化した単一材料の圧縮衝撃を対象にします。全測定値を正確と仮定し、保存式と熱力学的な整合性を厳密に検査します。測定誤差、実在物質への適合性、流れ場の離散化誤差は含みません。</p>
+            <p>評価点は衝撃後の比体積と衝撃前のエントロピーの組です。この点までの等エントロピー圧縮による内部エネルギー増加を可逆仕事 W、そこから衝撃後までの差を Q とします。常に W ＋ Q ＝ ΔU です。</p>
+            <p>内部エネルギーは滑らかで、ヘッセ行列は正定値、圧力と温度は正とします。t が空欄のときは比体積が正の領域で仮定します。t を指定すると、平面全体でこの条件に加えてヘッセ行列の固有値が 1/t 未満となる延長を要求します。</p>
+            <p>図の縞は W と Q の配分が決まらない範囲です。表の上下限は指定桁で外側に丸めます。実現範囲が開区間なら真の端点自体は実現しません。</p>
+          </details>
+        </div>
+      </div>
+    </dialog>
     <dialog id="history">
       <div class="row">
         <h2>解析履歴</h2>

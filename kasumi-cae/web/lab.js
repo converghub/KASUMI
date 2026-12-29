@@ -111,7 +111,14 @@ function series(row) {
     bar = el('div', null, 'row');
   const key = specs[row.case.model].refine;
   const label = specs[row.case.model].parameters.find((r) => r[0] === key)[1];
-  const head = el('h3', (row.case.model === 'impact' ? '時間刻みの比較 · ' : '格子の比較 · ') + label);
+  const head = el(
+    'h3',
+    (row.case.model === 'arc'
+      ? '表示密度の比較 · '
+      : row.case.model === 'impact'
+        ? '時間刻みの比較 · '
+        : '格子の比較 · ') + label,
+  );
   const values = [];
   for (const r of group) {
     const desc = r.primary ? r.primary[1] + ' ' + fmt(r.primary[3], 7) + units(r.primary[2]) : state(r);
@@ -264,7 +271,7 @@ async function start() {
     }
   };
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !$('history').open) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !document.querySelector('dialog[open]')) {
       e.preventDefault();
       submit();
     }

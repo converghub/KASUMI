@@ -7,14 +7,98 @@ from fractions import Fraction as F
 from itertools import product
 
 import project as pr
-from solvers.impact_core import I, working_bits
+from solvers.impact_core import (
+    Fluid,
+    I,
+    Incident,
+    Load,
+    _perfect_root,
+    _release_equality,
+    exact_release,
+    working_bits,
+)
 from solvers.impact_interval import precision
-from solvers.impact_inverse import Cut, compress_cut
+from solvers.impact_inverse import (
+    Cut,
+    compress_cut,
+    constraints,
+    feasible_point,
+    supported,
+)
 from solvers.impact_report import directed, results
 from tests.test_impact import case, observed, params
 
 
 class Readings(unittest.TestCase):
+    def test_release_endpoint(self):
+        run, _, data = observed(
+            receiver="density",
+            gas_density=3.0,
+            pressure=1.0,
+            gamma=3.0,
+            offset=0.0,
+            jump=5.0,
+            liquid_gamma=2.0,
+            liquid_offset=19 / 128,
+            density=637 / 2048,
+            gauge1=49 / 32,
+            noise=0.0,
+        )
+        gas, load = run.gas.source, run.liquid.source.a.load
+        y = 49 / 32
+        self.assertEqual(gas.G, I(3))
+        with precision(192):
+            for v, expected in (
+                (math.nextafter(y, 0), [True, False]),
+                (y, [True, True]),
+                (math.nextafter(y, math.inf), [False, True]),
+            ):
+                x = I(F(str(v)))
+                tests = constraints(load, x, I(0))
+                self.assertEqual(
+                    [feasible_point(gas, z, F(3)) for z in tests], expected
+                )
+                self.assertEqual(exact_release(gas, load, x, F(3)), v == y)
+                self.assertEqual(supported(gas, tests, [I(3)]), v == y)
+            self.assertTrue(
+                supported(
+                    gas, constraints(load, I(F(49, 32)), I(0)), data["single"]["gamma"]
+                )
+            )
+
+    def test_cancellation_at_irrational_speed(self):
+        # γ=2, d=1, p=1/40, K=31/20.  In units of 2c, the piston
+        # speed is √(100/451), the receiver speed is exactly one.
+        gas = Incident(Fluid(I(1), I(F(1, 40)), I(2), I(0), I(1), I(0)), I(1))
+        a = F(100, 451)
+        x = I((41 * a * a - 1) / 40)
+        c2 = 4 * gas.post.c**2
+        self.assertGreater(c2.width, 0)
+        speed = 4 * gas.post.A / gas.post.rho
+        # Positive slope load with squared speed equal to 4c² at x.
+        k = x**2 / (2 * speed)
+        load = Load(k, k / x)
+        self.assertTrue(exact_release(gas, load, x, F(2)))
+        for dx in (-1, 1):
+            self.assertFalse(exact_release(gas, load, x + I(F(dx, 2**270)), F(2)))
+
+    def test_unbounded_release_denominators(self):
+        for k in range(1, 31):
+            for n in (1, 2, 3, 10, 23, 129, 100000000019):
+                u = n**k
+                self.assertEqual(_perfect_root(u, k), n)
+                if n > 1 and k > 1:
+                    self.assertIsNone(_perfect_root(u - 1, k))
+                    self.assertIsNone(_perfect_root(u + 1, k))
+        for p, q in ((128, 257), (133, 997), (101, 127)):
+            u = F(1, 2)
+            a = u**p
+            self.assertTrue(_release_equality(a, F(1), u**q, F(p, q)))
+            self.assertFalse(_release_equality(a, F(1), u**q + u ** (q + 1), F(p, q)))
+        self.assertFalse(_release_equality(F(1), F(1), F(1, 2), F(1, 2**1000)))
+        # z=-1/2 has the correct square but the wrong sign.
+        self.assertFalse(_release_equality(F(1, 4), F(4), F(1, 16), F(1, 2)))
+
     def test_compression_equality_is_not_a_tolerance(self):
         # For the same calibrated shot, γ=3/2 gives 22/35 and 47/124
         # as contact speeds. Both exact pressure rises are rational.

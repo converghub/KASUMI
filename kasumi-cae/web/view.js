@@ -136,11 +136,12 @@ export class Viewer {
     this.clear();
     this.row = row;
     this.data = data;
+    this.dimensionless = Boolean(data.impact || data.arc);
     this.index = -1;
     this.camera = camera();
     $('axis').value = 'z';
     setPressed('followLiquid', false);
-    $('slice').max = data.impact ? 1000000000 : 1000;
+    $('slice').max = this.dimensionless ? 1000000000 : 1000;
     $('slice').value = $('slice').max / 2;
     $('field').replaceChildren();
     for (const [k, label] of data.fields) option($('field'), label, k);
@@ -150,7 +151,7 @@ export class Viewer {
     const m = data.frames?.length;
     show('player', Boolean(m));
     if (m) $('frame').max = m - 1;
-    setPressed('lines', !['water', 'impact'].includes(row.case.model));
+    setPressed('lines', !['water', 'impact', 'arc'].includes(row.case.model));
     setPressed('mesh', false);
     this.controls();
     if (data.hasSkin) {
@@ -235,16 +236,22 @@ export class Viewer {
       this.controls();
       setText(
         'at',
-        m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.data.impact ? '' : ' m'),
+        m.height == null
+          ? ''
+          : axis +
+              ' ' +
+              fmt(m.height, 4) +
+              (this.dimensionless ? '' : ' m') +
+              (m.trace ? ' · ' + m.trace : ''),
       );
       if (this.data.frames?.length) {
         const i = this.index >= 0 ? this.index : this.data.frames.length - 1;
         $('frame').value = i;
         setText(
           'time',
-          (this.data.impact ? 't = ' : '') +
+          (this.dimensionless ? 't = ' : '') +
             fmt(this.data.frames[i][1], 5) +
-            (this.data.impact ? '' : ' s') +
+            (this.dimensionless ? '' : ' s') +
             (this.index < 0 ? ' · 全解像度' : ''),
         );
         if (this.data.impact) syncImpact(i);
@@ -269,7 +276,7 @@ export class Viewer {
       text +=
         '\n' +
         r.component.map((a, i) => 'u' + this.arr.m.axes[i] + ' ' + fmt(a, 4)).join('   ') +
-        (this.data.impact ? '' : ' m/s');
+        (this.dimensionless ? '' : ' m/s');
     setText('probe', text);
     const pop = $('probe');
     pop.style.left = clamp(x + 14, 4, this.canvas.clientWidth - pop.offsetWidth - 5) + 'px';
@@ -285,7 +292,7 @@ export class Viewer {
     const palette = o ? this.body.palette : this.arr.palette;
     const v = {
       ...this.camera,
-      dimensionless: Boolean(this.data.impact),
+      dimensionless: this.dimensionless,
       mesh: pressed('mesh'),
       lines: pressed('lines'),
     };

@@ -1,6 +1,7 @@
 """Optional functional browser tests. Use a dev Python with Playwright."""
 
 import argparse
+import json
 import os
 import subprocess
 from fractions import Fraction
@@ -45,6 +46,134 @@ def test_decimal_bounds(page):
             a, b, exact = Fraction(lo), Fraction(hi), Fraction(x)
             assert a <= exact <= b, (x, lo, hi)
             assert (b - a) * 10 ** (p - 1) <= abs(exact), (x, p, lo, hi)
+
+
+def test_thermo(page, out):
+    """Exercise the independent caloric calculator inside a live CAE project."""
+    one = page.locator
+    original = one("#total").inner_text()
+    one("#openThermo").click()
+    save = one("#ctSave")
+    save.wait_for()
+    assert "36.25735931288" in one("#ctAnswer").inner_text()
+    assert "44.74264068712" in one("#ctAnswer").inner_text()
+    page.screenshot(path=out / "thermo.png")
+    for key, expected in [
+        ("lens", "31.5 ± 0.5"),
+        ("known", "32 ± 0"),
+        ("planes", "13.4 ± 0.4"),
+        ("conflict", None),
+        ("double", "39.353863470032 ± 3.096504157152"),
+    ]:
+        one("#ctPreset").select_option(key)
+        save.wait_for()
+        if expected is None:
+            assert "両立しません" in one("#ctAnswer").inner_text()
+            assert one("#ctRounding").is_hidden()
+            assert one("#ctBand").is_hidden()
+        else:
+            one("#ctRounding").evaluate("e => e.open = true")
+            assert expected in one("#ctOptimal").inner_text()
+            assert one("#ctChart svg").is_visible()
+
+    assert "24.099221227184" in one("#ctOptimal").inner_text()
+    with page.expect_download() as d:
+        save.click()
+    with ZipFile(d.value.path()) as z:
+        assert not z.testzip()
+        assert set(z.namelist()) == {
+            "input.csv",
+            "certificate.json",
+            "result.json",
+            "options.json",
+            "bounds.csv",
+            "Proof.lean",
+        }
+        r = json.loads(z.read("result.json"))
+        assert r["options"]["temperature"] == "3" and r["rows"] == 3
+        assert "√185" in r["heat"]["high"]["exact"]
+        assert r["rate"]["quantized"]["radius"] == "1.896213792858"
+        assert b"import ImpactReceiptQuantize" in z.read("Proof.lean")
+    one("#ctT").fill("1")
+    assert save.is_hidden() and save.get_attribute("href") is None
+    assert one("#ctResults").is_hidden()
+    one("#ctT").fill("0")
+    with page.expect_file_chooser() as chooser:
+        one("#ctFile").click()
+    chooser.value.set_files(ROOT / "examples/thermo-lens.csv")
+    page.wait_for_function(
+        "() => document.getElementById('ctCSV').value.includes('549.72')"
+    )
+    assert save.is_hidden()
+    one("#ctCSV").press("Meta+Enter")
+    save.wait_for()
+    assert "8点" in one("#ctStatus").inner_text()
+    assert "31" in one("#ctAnswer").inner_text()
+    assert "32" in one("#ctAnswer").inner_text()
+    original_size = page.viewport_size
+    page.set_viewport_size({"width": 390, "height": 830})
+    one("#ctRun").click()
+    save.wait_for()
+    assert one("#thermo").evaluate("e => e.scrollWidth <= e.clientWidth")
+    page.screenshot(path=out / "thermo-phone.png")
+    one("#ctClose").click()
+    page.set_viewport_size(original_size)
+    assert one("#total").inner_text() == original
+
+
+def test_arc(page, out, submit):
+    one = page.locator
+    page.set_viewport_size({"width": 1400, "height": 1016})
+    one("[data-type=arc]").click()
+    assert one("#inputUnits").inner_text() == "無次元"
+    submit()
+    selector = one("#arcFraction")
+    selector.wait_for()
+    assert "0.8906488" in one(".arcGrid").inner_text()
+    assert "0.8933419770075197" in one(".arcGrid").inner_text()
+    saved = one("#summary").inner_text()
+    selector.fill("750000")
+    assert "0.896035" in one(".arcGrid").inner_text()
+    assert "1.55095999" in one(".arcGrid").inner_text()
+    assert one("#summary").inner_text() == saved
+    one(".arcTrial button").click()
+    assert selector.input_value() == "250000"
+    one(".arcCuts button").first.click()
+    page.wait_for_function("""()=>document.getElementById("at").innerText.includes("上流")
+        && document.getElementById("unit").innerText.includes("気体")""")
+    one("#panel").scroll_into_view_if_needed()
+    page.screenshot(path=out / "arc-cross.png")
+    one(".arcCuts button").nth(1).click()
+    page.wait_for_function("""()=>document.getElementById("at").innerText.includes("下流")
+        && document.getElementById("unit").innerText.includes("圧力")""")
+    one("#frame").fill("0")
+    page.wait_for_function("()=>document.getElementById('time').innerText==='t = 0'")
+    one(".arcCuts button").nth(2).click()
+    page.wait_for_function(
+        "()=>document.getElementById('unit').innerText.includes('渦度')"
+    )
+    one("#last").click()
+    page.wait_for_function(
+        "()=>document.getElementById('time').innerText.includes('全解像度')"
+    )
+    page.screenshot(path=out / "arc-curl.png")
+    one("[data-tab=bound]").click()
+    assert one(".arcBounds>div").count() == 3
+    assert "0.8933419770075197" in one(".arcBounds").inner_text()
+    one("#verify").click()
+    page.wait_for_function("() => !document.getElementById('verify').disabled")
+    assert "全時刻" in one("#verified").inner_text(), one("#verified").inner_text()
+    page.screenshot(path=out / "arc-bounds.png")
+    page.set_viewport_size({"width": 390, "height": 844})
+    one("[data-tab=arc]").click()
+    selector.scroll_into_view_if_needed()
+    assert page.evaluate("()=>document.documentElement.scrollWidth<=innerWidth")
+    assert page.evaluate("""() => {
+        const buttons = document.querySelectorAll('#tabs button:not([hidden]), nav button');
+        return [...buttons].every((e) => e.scrollWidth <= e.clientWidth + 1);
+    }""")
+    page.screenshot(path=out / "arc-phone.png")
+    page.set_viewport_size({"width": 1110, "height": 740})
 
 
 def walk(page, out, short):
@@ -103,6 +232,7 @@ def walk(page, out, short):
     one("#panel").scroll_into_view_if_needed()
     assert "中点での丸め方に対する感度" in one("#panel").inner_text()
     snap("bounds")
+    test_thermo(page, out)
     one("#verify").click()
     page.wait_for_function("() => !document.getElementById('verify').disabled")
     if "2種類" not in one("#verified").inner_text():
@@ -253,6 +383,7 @@ def walk(page, out, short):
     enable(".impactEmpty")
     page.set_viewport_size({"width": 412, "height": 860})
     snap("impact-empty")
+    test_arc(page, out, submit)
     page.set_viewport_size({"width": 1110, "height": 740})
     for i, asset in [(4, "lens.csv"), (5, "bevel.obj")]:
         one("[data-type=aero]").click()
