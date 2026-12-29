@@ -22,6 +22,8 @@ open output/Kasumi-CAE.app
 
 計算は端末内で実行する。通常の保存先は `~/Library/Application Support/KASUMI CAE/Runs`。`make -C kasumi-cae run` ではローカルサーバーをブラウザーで開き、`kasumi-cae/build/runs` に保存する。アプリを閉じた後も保存データが残る。履歴から消した記録は、保存先の `Removed` に移るだけで、ファイルは消えない。
 
+左のメニューの「論文を読む」で、[研究論文の日本語の案内](../research/README.md)が別のウインドウに開く。24本の要点と図、日本語の解説、英語の PDF を読める。前のページへは ⌘[ で戻る。
+
 ## 図の読み方
 
 図は保存した場から描く。描画のための補間や再生は、力や検査の値に使わない。

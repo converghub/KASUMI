@@ -522,6 +522,7 @@ input[type='range']:active::-webkit-slider-thumb {
   padding: 0 11px;
   border-radius: 10px;
   color: var(--mute);
+  text-decoration: none;
   transition:
     background 0.18s,
     color 0.18s;

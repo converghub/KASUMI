@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>最小と最大の読みは、捨ててもよい · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#interior-rank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/interior-rank.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 15ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#何が最小か">何が最小か</a><a href="#六成分の同時保証">六成分の同時保証</a><a href="#有理数の検証例">有理数の検証例</a><a href="#検証と限界">検証と限界</a></nav>
+<main class="note"><p class="tag"><i>13</i>少ない測定で当てる</p><h1>最小と<wbr>最大の<wbr>読みは、<wbr>捨てても<wbr>よい</h1><p class="answer">最小と<wbr>最大は<wbr>捨てられます。<wbr>あいだの<wbr> N−2 個は、<wbr>読みの<wbr>誤差が<wbr>十分に<wbr>小さい<wbr>とき、<wbr>どれも<wbr>捨てられません。</p>
+
+<p><strong>測定値を小さい順に並べ、最小と最大を除く <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>2</mn></mrow></math> 個を残せば、全測定値を使う場合と同じ一様な精度を保証できる。</strong> 真の圧力に関する <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math> 次から <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 次までのべき和が正確に分かり、各測定の誤差に共通の上限がある場合の結論である。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> とし、目的は圧力の並べ替えで変わらないものに限る。六成分の収支推定も含む。<a href="../pdf/interior-rank.pdf">論文</a>では、どのような対称な判断にも対応できるように測定前に残す順位を指定する場合の最小性を証明した。</p>
+<p>たとえば四区画の読値が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> のとき、昇順の第2位 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> と第3位 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn></mrow></math> を残す。三つの正確なべき和は別に必要である。順位を求めるために全区画の計測を要することがある。計器を物理的に二台減らせることや、任意の符号化を許したときの最小ビット数までは示していない。</p>
+<h2 id="何が最小か">何が最小か</h2>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02264;</mo><mn>1</mn></mrow></math> を真値、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><msub><mi>v</mi><mi>i</mi></msub><mo>&#x02264;</mo><mn>1</mn></mrow></math> を読値、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x02264;</mo><mi>d</mi></mrow></math> とする。残す順位は測定前に固定する。昇順の読値をそのまま使っても、選択した各順位の真値から <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> 以内の任意の実数を受け取っても以下が成り立つ。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>あらゆる対称な判断で必要十分な順位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> で、どの <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math> にも同じ順位で対応</td>
+<td>第2位から第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 位をすべて含む</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> で、十分小さい各 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></td>
+<td>第2位から第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 位をすべて含む</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></td>
+<td>任意の一つ以上</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math></td>
+<td>空集合でもよい</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>d</mi><mo>&#x0003C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math></td>
+<td>中央値を含む</td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>3</mn><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math></td>
+<td>空集合でもよい</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../proofs/formal/InteriorRankMinimal.lean">共通の正幅の存在</a>と<a href="../../proofs/formal/InteriorRankCount.lean">最小個数・一意性</a>を示した。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>4</mn></mrow></math> で中間の各幅における最小集合の分類は未完である。一つの特定の熱量だけを目標とすれば、必要な順位がさらに減る可能性がある。</p>
+<h3 id="証明の要点">証明の要点</h3>
+<p>同じべき和をもつ異なる二組 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi></mrow></math> をそれぞれ昇順に並べ、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo></mrow></math> とする。対応するモニック多項式 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x02212;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>Y</mi></msub></mrow></math> の差は定数になる。その積の差商に対する恒等式から</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>&#x0003C;</mo><msub><mi>D</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>D</mi><mi>N</mi></msub><mo>&#x0003C;</mo><msub><mi>D</mi><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math></div>
+<p>を得る。<a href="../../proofs/formal/InteriorRankEndpoint.lean">各組の内部に重複があっても成立</a>し、<a href="../../proofs/formal/InteriorRankSharp.lean">係数 1 は最適</a>である。一致する組なら両側ともゼロになる。三つの隣り合う根を近づけてから多項式の値を小さくずらすと、<a href="../../proofs/formal/InteriorRankMissing.lean">指定した内部順位だけに <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>d</mi></mrow></math> を超える変化を起こす</a>こともできる。</p>
+<p>同じ測定結果に適合する全真値の集合を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">𝒞</mi></mrow></math> とする。残した各順位での差は最大 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>d</mi></mrow></math> で、上の不等式により両端も同じ範囲に収まる。各順位で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0">max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mo lspace="0.17em" rspace="0.17em">sup</mo><mrow><mi>X</mi><mo>&#x02208;</mo><mi mathvariant="normal">𝒞</mi></mrow></msub><msub><mi>x</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> と置けば、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="normal">𝒞</mi></mrow></math> 内のすべての組に共通する全読値が得られる。この読値を全測定用の判断規則へ渡せばよい。<a href="../../proofs/formal/InteriorRankDecision.lean">一様な成否が一致する</a>根拠はこの共通読値である。特定の読値が既に得られたとき、端点を捨てるとその読値に適合する真値は増え得る。<a href="raw-rank.html">第08稿</a>は測定後に選んだ二つの片側条件で適合する真値をすべて保存する別の問題を扱う。</p>
+<p><a href="../../proofs/formal/InteriorRankRectangle.lean">許容出力が区間の直積なら</a>、適合する全組のうち任意の二組で出力区間が交わることが必要十分である。一般の対称な損失では、二組ごとに正解があっても三組で共通の正解がない<a href="../../proofs/formal/InteriorRankCounter.lean">反例</a>がある。</p>
+<h2 id="六成分の同時保証">六成分の同時保証</h2>
+<p><a href="median-heat.html">第10稿</a>と同じ対向衝撃波、流動化した固相、相間すべり、圧力則、投影を用い、未解像区画の数を任意の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>3</mn></mrow></math> にした。圧力比は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mo>&#x0003D;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x02113;</mi><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>&#x02113;</mi><mo>&#x0003C;</mo><mi>H</mi></mrow></math> とする。時間刻みは非負で合計は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>T</mi><mo>&#x02264;</mo><mo stretchy="false">[</mo><mn>32</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> とする。履歴には <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 次までの圧力の情報を含める。</p>
+<p>衝撃波加熱を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>4</mn><mi>T</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> とする。正確な履歴と順位集合 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> の測定値を使う任意の推定器にわたる、圧縮仕事・衝撃波加熱・相間摩擦熱・空間誤差・時間誤差・反復誤差の同時絶対誤差の最小値は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>F</mi></msub><mo stretchy="false">&#x00028;</mo><mi>S</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0.17em">max</mo><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></div>
+<p>となる。最大化は、昇順、単位区間内、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 次までのべき和が等しく、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02208;</mo><mi>S</mi></mrow></math> で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x02264;</mo><mn>2</mn><mi>d</mi></mrow></math> となる二組について行う。<a href="../../proofs/formal/InteriorRankMinimax.lean">最大値と最小値の双方が達成される</a>。推定した衝撃波加熱を圧縮仕事から同量引けば、<a href="../../proofs/formal/InteriorRankSix.lean">推定後も収支は閉じる</a>。内部順位をすべて選べば、全読値を使う場合と最小値が一致する。</p>
+<h2 id="有理数の検証例">有理数の検証例</h2>
+<p>昇順の有理数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math>、定数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math> と順位ごとの開区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>l</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math> を指定する。各区間の端点で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003BB;</mi></mrow></math> の符号が変わり、区間が単位区間内で順序を保ち重ならなければ、<a href="../../proofs/formal/InteriorRankBands.lean">その内部に実数解 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></math> が一つずつある</a>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mi>&#x00394;</mi></mrow></math> とすると、この組で生じる衝撃波加熱の半差は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>b</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>32</mn><mi>T</mi></mrow><mrow><mi>&#x00394;</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mfrac><mrow><mi>&#x003BB;</mi><msub><mo>&#x02211;</mo><mi>i</mi></msub><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x0002B;</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><msub><mi>P</mi><mi>X</mi></msub><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x003BB;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
+<p>であり、無理数の根を数値に丸める必要がない。<a href="../../proofs/formal/InteriorRankExample.lean">四区画の証明例</a>では、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>10</mn><mo stretchy="false">]</mo></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>7</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo stretchy="false">&#x00029;</mo></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>6144</mn></mrow></math> とする。</p>
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math> では第2位を省くと、他の三つの順位があっても判断できない対称な問題が生じる。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>64</mn></mrow></math> では、全読値を使っても六成分の同時絶対誤差を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>29</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>1354528</mn></mrow></math> 未満に保証できない。これは一組から得る下限である。</li>
+</ul>
+<p>研究用ディレクトリで環境を設定後、次のコマンドを実行する。</p>
+<pre><code class="language-sh">python3 verify.py interior-rank --keep
+python3 run.py interior-rank &lt;&lt;'END'
+read 1/128 7/8 1/8 3/8 1/4
+read 0 7/8 1/8 3/8 1/4
+read 1/4 1 1/4 1/4
+triple 1/8
+pair 2 10 1/128 1/128 1/6144 1/8 7/64 1/8 1/4 17/64 9/32 3/8 23/64 3/8 7/8 7/8 57/64
+pair 2 10 1/128 1/64 1/6144 1/8 7/64 1/8 1/4 17/64 9/32 3/8 23/64 3/8 7/8 7/8 57/64
+pair 2 10 1/128 3/256 1/6144 1/8 7/64 1/8 1/4 17/64 9/32 3/8 23/64 3/8 7/8 7/8 57/64
+pair 2 10 1/128 1/128 0 1/8 7/64 1/8 1/4 17/64 9/32 3/8 23/64 3/8 7/8 7/8 57/64
+read -1 0 1 1
+triple 1/0
+END
+</code></pre>
+<pre><code class="language-text">ok 4 2 2=1/4 3=3/8
+ok 4 1 1=1/8
+ok 3 0
+ok 1/2 0/1 3/4 3/4 1/4 1/4 1/1
+ok 4 CSCC 29/1354528 subset 0/1 1/64 1/64 1/32 0/1 1/64 0/1 1/64
+ok 4 CCCC 29/1354528 raw 0/1 1/64 1/64 1/32 0/1 1/64 0/1 1/64
+ok 4 C?CC 29/1354528 subset 0/1 1/64 1/64 1/32 0/1 1/64 0/1 1/64
+invalid
+domain
+malformed
+</code></pre>
+<p>入力は整数または分母が正の分数を空白で区切る。</p>
+<ul>
+<li><code>read d v1 ... vN</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>、残す個数、1 始まりの順位と値を返す。<a href="../../proofs/formal/InteriorRankRead.lean">順位選択</a>は上表で十分性が証明された規則に従う。</li>
+<li><code>triple d</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0">min</mo><mo stretchy="false">&#x00028;</mo><mn>4</mn><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo></mrow></math> と、第2順位の必要性を示す二組の三つ組を返す。反例になるのは <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>d</mi><mo>&#x0003C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> のときである。</li>
+<li><code>pair ℓ H T d λ</code> の後に <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>l</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>u</mi><mi>i</mi></msub></mrow></math> を各順位について順に続ける。応答は個数、判定記号列、半差、保証対象、順位ごとの変化量の開区間である。開区間の下端は負になる場合もある。</li>
+<li><code>C</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003C;</mo><mn>2</mn><mi>d</mi></mrow></math>、<code>S</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003E;</mo><mn>2</mn><mi>d</mi></mrow></math> が確定した順位、<code>?</code> はこの証明書では未確定の順位を表す。数学上の条件は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mi>d</mi></mrow></math> も許す。<code>raw</code> なら全読値に対する下限が保証される。<code>subset</code> なら <code>C</code> の順位の任意の部分集合について下限が保証される。<code>S</code> があれば、<code>C</code> のみではすべての対称な問題に対応できない。</li>
+<li><code>invalid</code> は証明書の符号や区間条件の違反、<code>domain</code> は定義域違反、<code>malformed</code> は形式違反を表す。</li>
+</ul>
+<h2 id="検証と限界">検証と限界</h2>
+<p>新規の Lean 形式証明は 36 モジュール、明示定理 226 件。<a href="../../records/interior-rank/claims.tsv">主張と証明の対応表</a>には既存の基礎定理も含めた。<a href="../../examples/check_interior_rank.py">独立検算</a>では格子上の昇順の組 168,832 件から等べき和の対 2,113 件を抽出し、別に並べ替えの安定性を 411,648 件確認した。有理数の入出力 6,890 件が一致した。圧力比の多項式を直接展開して半差を照合し、一部は区間二分による 94 個の根の囲い込みからも検算した。</p>
+<pre><code class="language-sh">python3 -B examples/check_interior_rank.py --lean python3 run.py interior-rank
+</code></pre>
+<p>実装は順位選択、反例、誤差下限の証明書の検査を行う。一般の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> に対する最大化の実行と六成分を返す推定器の構成は別の課題である。文字列入出力と Python 検算は形式証明の対象外。一般の三次元渦と衝撃波の干渉、別の固体構成則、低次べき和に誤差のある場合への拡張は未確認である。</p>
+<p><a href="https://www.daemonology.net/papers/pte.pdf" rel="noreferrer">等べき和</a>、<a href="https://doi.org/10.1515/advgeom-2025-0017" rel="noreferrer">実根多項式の係数制約</a>、<a href="https://arxiv.org/pdf/1007.5033" rel="noreferrer">個別の帯域幅の上限</a>、<a href="https://arxiv.org/pdf/2004.00192" rel="noreferrer">最適復元</a>、<a href="https://foucart.github.io/publi/OR_NonlinearQ_v3.pdf" rel="noreferrer">順序統計量の推定</a>との関係は論文第15節で説明している。AI 支援による査読前の研究であり、歴史的な優先権は未確認。</p>
+<p>依存部分を含む再構築では 697 モジュール、明示定理 3,665 件を検査した。標準公理は <code>propext</code>、<code>Quot.sound</code>、<code>Classical.choice</code> である。カーネルで照合した定理定数は 6,880 件で、<a href="../../records/interior-rank/audit.txt">検証記録</a>と対応表の 237 件を照合できる。</p>
+</main></div>
+</body>
+</html>

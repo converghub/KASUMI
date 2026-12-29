@@ -4,6 +4,8 @@ None of it may change a saved record, and a film must end on the saved field.
 """
 
 import json
+import posixpath
+import re
 import time
 import unittest
 from pathlib import Path
@@ -82,7 +84,53 @@ class Screen(unittest.TestCase):
         self.assertNotIn("http://", page.replace("http://www.w3.org", ""))
         self.assertNotIn("https://", page)
         self.refused("project.py", status=404)
-        self.refused("../project.py")
+
+    def test_papers(self):
+        """The guide, its papers and its sources open. Nothing else does."""
+        self.assertIs(self.request("papers"), True)
+        guide = "papers/output/guide/"
+        front = self.request(guide + "index.html").decode()
+        self.assertEqual(front.count('<article id="'), 24)
+        seen = set()
+        for name in re.findall(r'href="(?!data:)([^"#]+)', front):
+            seen.add(name)
+            path = posixpath.normpath(guide + name)
+            self.assertGreater(len(self.request(path)), 100, name)
+        self.assertEqual(sum(name.endswith(".pdf") for name in seen), 24)
+        url = f"http://{self.server.address}{self.server.prefix}"
+        for path, kind, words in (
+            (guide + "index.html", "text/html", "script-src 'self'"),
+            ("papers/examples/free.html", "text/html", "default-src 'none'"),
+            ("papers/output/pdf/free.pdf", "application/pdf", "default-src 'self'"),
+            ("papers/proofs/formal/CoupledProbe.lean", "text/plain", "default-src 'self'"),
+        ):
+            with self.open(url + path, timeout=60) as response:
+                self.assertEqual(response.headers.get_content_type(), kind)
+                self.assertIn(words, response.headers["Content-Security-Policy"])
+        for path in (
+            guide + "files.json",
+            guide + "../pdf/free.pdf",
+            "papers/guide/build.py",
+            "papers/kasumi-cae/project.py",
+        ):
+            with self.assertRaises(HTTPError) as err:
+                self.request(path)
+            with err.exception as response:
+                self.assertIn(response.code, (400, 404), path)
+
+    def test_missing_papers(self):
+        root = self.root / "research"
+        guide = root / "output/guide"
+        guide.mkdir(parents=True)
+        self.assertEqual(local_server.library(root), {})
+        (guide / "index.html").write_text("x")
+        for text in ("{", "3", "[4]"):
+            (guide / "files.json").write_text(text)
+            self.assertEqual(local_server.library(root), {})
+        # A listed path cannot leave the folder.
+        (self.root / "outside.txt").write_text("x")
+        (guide / "files.json").write_text('["../outside.txt", "missing.txt"]')
+        self.assertEqual(list(local_server.library(root)), ["papers/output/guide/index.html"])
 
     def test_volume(self):
         name = self.calculate("pipe", 2, resolution=3)

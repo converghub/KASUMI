@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>01 付録A　手元の圧力区間から計算する · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>一覧</a><span class="gap"></span>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#最小例">最小例</a><a href="#入出力">入出力</a><a href="#再現試験">再現試験</a><a href="#付録bc次数を二候補に絞る">付録B・C　次数を二候補に絞る</a></nav>
+<main class="note"><p class="tag">補足の資料</p><h1>01 付録A　手元の圧力区間から計算する</h1>
+
+<p><a href="../pdf/pressure.pdf">論文の第8節・付録A</a>の数値例を有理数のまま計算する。<a href="../../records/ledger/claims.tsv">対応する証明</a>と<a href="../../records/ledger/audit.txt">形式化の検査記録</a>を参照。一般の計算流体力学データをこの入力形式に変換するには、解族の仮定と区間の妥当性を別途確認する必要がある。</p>
+<h2 id="最小例">最小例</h2>
+<p><code>research</code> ディレクトリで、<a href="../../README.md">共通の依存関係</a>を準備後に実行する。</p>
+<pre><code class="language-sh">python3 verify.py ledger --keep
+python3 run.py ledger &lt;&lt;'EOF'
+press box 69/8 9 2 5/2 13/2 7
+zero order 2 7 69/8 9 0 1 1/128 2 5/2 13/2 7
+best auto 2 7 69/8 9 0 1 1/128 2 5/2 13/2 7
+EOF
+</code></pre>
+<p>区画1の圧力比は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>5</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math>、区画2は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>13</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">]</mo></mrow></math>、和は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>69</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>9</mn><mo stretchy="false">]</mo></mrow></math>。後の2行は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">]</mo></mrow></math> の圧力帯で長さ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math> の時間刻みを1回用いる。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>入力</th>
+<th>結果</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>press</code></td>
+<td><code>exact</code></td>
+<td>独立半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn></mrow></math>、同時半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1621</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8360</mn></mrow></math>。いずれも <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>T</mi></mrow></math> を掛ける前の値</td>
+</tr>
+<tr>
+<td><code>zero</code></td>
+<td><code>bounded</code></td>
+<td>次数0の区間半幅は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>10675</mn></mrow></math>。保証上限は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>34073</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>5465600</mn></mrow></math></td>
+</tr>
+<tr>
+<td><code>best</code></td>
+<td><code>optimal</code></td>
+<td>次数1の区間半幅は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4536875</mn></mrow></math>。上限が理論上の最小値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1621</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>267520</mn></mrow></math> に達した</td>
+</tr>
+</tbody>
+</table></div>
+<p>和だけの符号付き数値誤差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi><mo>&#x0002B;</mo><mi>J</mi></mrow></math> の区間は次数に依存しない。空間・時間・反復を個別に分ける際には、連続時間の空間離散解を挟む区間の幅が効く。<code>optimal</code> はこの解族での最悪誤差が最小であることを表す。真の各項が一意に特定できたという意味ではない。</p>
+<h2 id="入出力">入出力</h2>
+<p>1行に1件を半角スペースで区切る。先頭の任意の識別子を結果に返す。数値は整数か分数で、符号は分子の先頭の <code>-</code> だけを許す。分母は正とする。区画は1個以上、各区間について <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><msub><mi>l</mi><mi>i</mi></msub><mo>&#x02264;</mo><msub><mi>u</mi><mi>i</mi></msub></mrow></math> とし、下端列と上端列をともに非減少順に並べる。</p>
+<pre><code class="language-text">id box   a b                         l1 u1 ... lN uN
+id order ell v a b n   m dt1 ... dtm l1 u1 ... lN uN
+id auto  ell v a b eps m dt1 ... dtm l1 u1 ... lN uN
+</code></pre>
+<ul>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">]</mo></mrow></math> は圧力比の和に対する測定区間。取り得る和の範囲と交差させて使う。</li>
+<li><code>order</code> は非負整数の次数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> を指定する。<code>auto</code> と <code>scan</code> は理論半径に許す上乗せ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math> を指定し、この級数で保証できる最初の次数を返す。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>&#x02113;</mi><mo>&#x02264;</mo><mi>v</mi></mrow></math> は全区間を含む帯域。非負の時間刻み <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> 個の和を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> とし、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x02264;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>32</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math> を満たすこと。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>。</li>
+<li><code>domain</code> は範囲違反、<code>empty</code> は和と両立する圧力がない、<code>unordered</code> は指定の極値計算に必要な順序を満たさない、<code>malformed</code> は入力形式の誤り。<code>symbolic</code> は上乗せゼロで級数による有限の次数では目標を達成できず、圧力の結果のみを出した場合。</li>
+</ul>
+<p>有効な行は以下の順で出力する。全行の末尾に処理時間の参考値をナノ秒で付ける。</p>
+<ol>
+<li>識別子と判定。次に <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi><mo>&#x0002C;</mo><mi>S</mi><mo>&#x0002C;</mo><mi>W</mi></mrow></math> の下端・上端の3組、独立半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mn>0</mn></msub></mrow></math>、同時半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mo>&#x0002A;</mo></msub></mrow></math>、実現可能な推定値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。<code>exact</code> と <code>symbolic</code> ではここまで。</li>
+<li><code>optimal</code> と <code>bounded</code> では、次数、理論半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math>、圧力比の和だけで決まる半径 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>E</mi></mrow></math> の半幅、中央値からの調整量、保証上限を続ける。</li>
+<li>圧縮仕事、衝撃波加熱、摩擦熱、空間誤差、時間誤差、反復誤差の推定値。和が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>F</mi></mrow></math> に一致する。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002B;</mo><mi>Y</mi><mo>&#x0002B;</mo><mi>J</mi></mrow></math> の両端、1区画あたりの <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi></mrow></math> の両端、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0002C;</mo><mi>F</mi></mrow></math>。</li>
+</ol>
+<h2 id="再現試験">再現試験</h2>
+<pre><code class="language-sh">python3 examples/check_ledger.py build/ledger-cases
+diff records/ledger/summary.json build/ledger-cases/summary.json
+diff records/ledger/reports.csv build/ledger-cases/reports.csv
+</code></pre>
+<p><a href="../../examples/check_ledger.py">Pythonによる独立計算</a>は標準ライブラリだけを使う。8区画までは和を固定した断面の頂点を全列挙し、それを超える同形区間では置換対称性を使う。指数関数は交代級数で別途挟み、全成分の端点と保証の達成を分数のまま照合する。<a href="../../records/ledger/summary.json">集計</a>は313入力、<a href="../../records/ledger/reports.csv">表</a>は有効288件。時間列は比較から外し、実行時の生の入出力を <code>build/ledger-cases</code> に残す。検査は <code>-O</code> なしで実行する。</p>
+<p><code>--keep</code> が残すコンパイル結果の出所は自分の検査環境を前提とする。配布されたバイナリを信用する仕組みではない。Leanで証明した数学的な判定、<a href="../../examples/ledger.lean">入力と表示</a>、独立試験の境界を区別する。</p>
+<h2 id="付録bc次数を二候補に絞る">付録B・C　次数を二候補に絞る</h2>
+<p><code>auto</code> は時間刻みのべき和を二分探索し、隣り合う二つの次数だけを候補にする。比較用の <code>scan</code> は次数0から順に検査する。同じ入力なら計算結果の全成分が一致することを <a href="../../proofs/formal/BoxPowerPilot.lean">Leanで証明</a>した。正の時間窓で、上乗せがゼロ、かつ理論半径と圧力比の和だけで決まる半径が等しいときに限り、この級数区間では有限次数による達成が不可能になる。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mn>128</mn><mspace width="0.167em" /><mi>&#x00394;</mi><msub><mi>t</mi><mi>j</mi></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>17</mn><mi>&#x003C1;</mi><mo stretchy="false">&#x00029;</mo></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>x</mi><mi>j</mi></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mo>&#x02211;</mo><msubsup><mi>x</mi><mi>j</mi><mi>k</mi></msubsup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>s</mi><mo>&#x02264;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>14</mn></mrow></math> とする。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>n</mi></msub></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>E</mi></mrow></math> に対する次数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> の区間半幅。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>B</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>N</mi><msub><mi>P</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C1;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> で割ると、任意の時間分割について</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mfrac><mrow><msub><mi>h</mi><mi>n</mi></msub></mrow><mrow><msub><mi>B</mi><mi>n</mi></msub></mrow></mfrac><mo>&#x02264;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>s</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>s</mi></mrow></msup><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>2</mn><mi>s</mi></mrow></msup></mrow><mrow><mi>s</mi></mrow></mfrac><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>2</mn><mi>s</mi></mrow></msup><mtext>&#x000A0;</mtext><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02265;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p><a href="../../proofs/formal/BoxPowerOptimal.lean">両側の係数は最良</a>。上端は一刻みで達し、下端は等分割でいくらでも近づく。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>n</mi></msub><mo>&#x02265;</mo><mn>6</mn><msub><mi>B</mi><mi>n</mi></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mn>7</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>14</mn><msub><mi>B</mi><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02264;</mo><msub><mi>B</mi><mi>n</mi></msub></mrow></math> だけを使えば、指数関数を評価せずに有理数のまま次数を絞れる。許される半幅を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> とし、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><msub><mi>B</mi><mi>j</mi></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mn>7</mn><mo>&#x02264;</mo><mi>&#x003B7;</mi></mrow></math> となる最小の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> を探す。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> 未満は失敗し、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>12</mn><msub><mi>h</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x02264;</mo><mi>&#x003B7;</mi></mrow></math> を満たすため、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> の検査一度で次数が確定する。どちらの場合も決まった次数の六成分を実際に計算する。</p>
+<pre><code class="language-sh">python3 examples/check_power.py build/power-cases 7
+diff records/ledger/power.json build/power-cases/summary.json
+diff records/ledger/orders.csv build/power-cases/orders.csv
+</code></pre>
+<p><a href="../../records/ledger/orders.csv">128条件の次数</a>と<a href="../../records/ledger/timings.csv">実測</a>を分けて保存した。時間は機種や負荷で変わる。Apple M4 Max 上で他の計算と並行し、各入力について各方式を交互に7回ずつ実行した。各方式の経過時間の中央値をとって <code>scan</code> を <code>auto</code> で割り、各候補次数で16件の比の中央値をとった。候補48では6.69倍、候補0では1.00倍だった。コマンド起動、入出力、入力解釈は計測外で、計算した分数の文字列化を含む。流体計算全体の速度を測った値ではない。</p>
+</main></div>
+</body>
+</html>

@@ -582,7 +582,75 @@ def thermo(w):
     one("#thermo").wait_for(state="hidden")
 
 
-PARTS = {f.__name__: f for f in (start, flow, files, heat, impact, arc, thermo)}
+def papers(w):
+    """The guide to the papers, from the menu to the last long note."""
+    with w.page.expect_popup() as event:
+        w.one("#papers").click()
+    g = Walk(event.value, w.out)
+    page, one = g.page, g.one
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.wait_for_load_state()
+    assert "tone" not in page.url and page.evaluate("document.documentElement.dataset.theme") == "dark"
+    level = "() => document.documentElement.scrollWidth <= innerWidth"
+    # Every paper is on the first screen.
+    assert one(".card:visible").count() == 24
+    assert page.evaluate("() => document.documentElement.scrollHeight <= innerHeight")
+    g.snap("papers")
+    names = page.evaluate("() => [...document.querySelectorAll('.card')].map((c) => c.dataset.id)")
+    one("#tabs button").nth(1).click()
+    assert one(".card:visible").count() == 4
+    one("#tabs button").first.click()
+    page.keyboard.press("/")
+    page.keyboard.type("逆流")
+    assert one(".card:visible").count() == 1
+    page.keyboard.press("Enter")
+    one("#simplex").wait_for()
+    page.keyboard.press("Escape")
+    one("#cards").wait_for()
+    one("#find").fill("ない言葉")
+    one("#none").wait_for()
+    one("#find").fill("")
+    for name in names:
+        page.evaluate("(n) => { location.hash = n }", name)
+        one(f"#{name}").wait_for()
+        assert one(".paper:visible").count() == 1
+        # The drawing and its labels stay inside the plate.
+        out = page.evaluate("""(n) => {
+          const plate = document.querySelector(`#${n} .plate`).getBoundingClientRect();
+          return [...document.querySelectorAll(`#${n} .plate text`)].filter((t) => {
+            const b = t.getBoundingClientRect();
+            return b.left < plate.left || b.right > plate.right || b.top < plate.top || b.bottom > plate.bottom;
+          }).map((t) => t.textContent);
+        }""", name)
+        assert not out, (name, out)
+        assert page.evaluate(level), name
+    g.snap("paper")
+    page.keyboard.press("ArrowRight")
+    one(f"#{names[0]}").wait_for()
+    one(".paper:visible .primary").click()
+    page.wait_for_url("**/thermal.html")
+    assert one("math").count() > 20 and one(".contents a").count() > 3
+    one("#tone").click()
+    g.snap("paper-note")
+    base = page.url.rsplit("/", 1)[0]
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base + "/index.html")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+    assert page.evaluate(level)
+    notes = sorted(f.name for f in (ROOT.parent / "research/output/guide").glob("*.html"))
+    assert len(notes) >= 25
+    for note in notes:
+        page.goto(f"{base}/{note}")
+        assert page.evaluate(level), note
+        broken = page.evaluate("() => document.querySelectorAll('merror').length")
+        assert not broken, note
+    page.goto(base + "/index.html#coupled")
+    g.snap("paper-phone")
+    if g.failures:
+        raise RuntimeError(g.failures)
+
+
+PARTS = {f.__name__: f for f in (start, flow, files, heat, impact, arc, thermo, papers)}
 
 
 def run(out, part):

@@ -122,6 +122,7 @@ export function icon(name) {
     file: 'M6 3 H14 L19 8 V21 H6 Z M14 3 V8 H19',
     turn: 'M4 12 A8 4 0 1 0 12 8 M12 5 L15.5 8 L12 11',
     table: 'M4 5 H20 V19 H4 Z M4 10 H20 M10 5 V19 M4 14.5 H20',
+    book: 'M12 6.5 C10 5 7.5 4.6 4.5 5 V18 C7.5 17.7 10 18 12 19.5 C14 18 16.5 17.7 19.5 18 V5 C16.5 4.6 14 5 12 6.5 Z M12 6.5 V19.5',
     layers: 'M12 4 L21 9 L12 14 L3 9 Z M3 13.5 L12 18.5 L21 13.5',
   };
   const ns = 'http://www.w3.org/2000/svg';

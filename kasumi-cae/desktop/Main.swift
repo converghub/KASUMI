@@ -5,8 +5,8 @@ import WebKit
 // The application stays beside the checkout. The build pins the interpreter,
 // solver libraries and Metal executable under kasumi-cae/build.
 @MainActor
-final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate,
-  WKDownloadDelegate
+final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate,
+  WKUIDelegate, WKDownloadDelegate
 {
   private let process = Process()
   private let pipe = Pipe()
@@ -17,6 +17,7 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
   private var attempts = 0
   private var observer: NSObjectProtocol?
   private var tint: NSKeyValueObservation?
+  private var reader: (window: NSWindow, web: WKWebView, tint: NSKeyValueObservation)?
   private var downloads: [ObjectIdentifier: (download: WKDownload, destination: URL)] = [:]
   private var runs: URL!
   private var smoke: URL? {
@@ -77,6 +78,7 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
           named: color.brightnessComponent > 0.5 ? .aqua : .darkAqua)
       }
     }
+    window.delegate = self
     window.center()
     if smoke == nil {
       window.setFrameAutosaveName("KASUMI CAE")
@@ -150,7 +152,59 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     ] {
       edit.addItem(withTitle: title, action: Selector(selector), keyEquivalent: key)
     }
+    let show = NSMenu(title: "表示")
+    main.addItem(withTitle: "表示", action: nil, keyEquivalent: "").submenu = show
+    for (title, selector, key) in [
+      ("戻る", "goBack:", "["), ("進む", "goForward:", "]"), ("ウインドウを閉じる", "performClose:", "w"),
+    ] {
+      show.addItem(withTitle: title, action: Selector(selector), keyEquivalent: key)
+    }
     NSApp.mainMenu = main
+  }
+
+  // The papers open in a second window, so a calculation stays on screen.
+  func webView(
+    _ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+    for action: WKNavigationAction, windowFeatures: WKWindowFeatures
+  ) -> WKWebView? {
+    guard let url = action.request.url, let session,
+      url.absoluteString.hasPrefix(session.absoluteString + "papers/")
+    else { return nil }
+    if reader == nil {
+      let settings = WKWebViewConfiguration()
+      settings.websiteDataStore = .nonPersistent()
+      let page = WKWebView(frame: .zero, configuration: settings)
+      page.navigationDelegate = self
+      page.uiDelegate = self
+      page.allowsBackForwardNavigationGestures = true
+      page.allowsMagnification = true
+      let sheet = NSWindow(
+        contentRect: window.frame.insetBy(dx: 24, dy: 24),
+        styleMask: [.titled, .resizable, .closable, .miniaturizable],
+        backing: .buffered, defer: false)
+      sheet.contentMinSize = NSSize(width: 480, height: 480)
+      sheet.title = "KASUMI の論文"
+      sheet.isReleasedWhenClosed = false
+      sheet.titlebarAppearsTransparent = true
+      sheet.titleVisibility = .hidden
+      sheet.contentView = page
+      let tint = page.observe(\.underPageBackgroundColor, options: [.initial, .new]) {
+        [weak sheet] view, _ in
+        MainActor.assumeIsolated {
+          guard let color = view.underPageBackgroundColor?.usingColorSpace(.sRGB) else { return }
+          sheet?.backgroundColor = color
+          sheet?.appearance = NSAppearance(
+            named: color.brightnessComponent > 0.5 ? .aqua : .darkAqua)
+        }
+      }
+      reader = (sheet, page, tint)
+    }
+    reader?.web.load(URLRequest(url: url))
+    if smoke == nil { reader?.window.makeKeyAndOrderFront(nil) }
+    return nil
+  }
+  func windowWillClose(_ notification: Notification) {
+    if notification.object as? NSWindow === window { reader?.window.close() }
   }
   @objc func reveal() { NSWorkspace.shared.open(runs) }
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
@@ -181,6 +235,10 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
       return
     }
     guard url.absoluteString.hasPrefix(session.absoluteString) else {
+      // References in the papers lead to publishers. They open in the browser.
+      if webView === reader?.web, action.navigationType == .linkActivated, url.scheme == "https" {
+        NSWorkspace.shared.open(url)
+      }
       decisionHandler(.cancel)
       return
     }
@@ -270,6 +328,34 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     NSAlert(error: error).beginSheetModal(for: window)
   }
 
+  private func checkPapers(in folder: URL, tries: Int) {
+    guard tries > 0 else { return fail("論文の案内を開けません。") }
+    guard let reader, reader.web.title == "KASUMI の論文", !reader.web.isLoading else {
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+        self.checkPapers(in: folder, tries: tries - 1)
+      }
+      return
+    }
+    reader.window.setFrameOrigin(window.frame.origin)
+    reader.window.orderFrontRegardless()
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+      reader.web.takeSnapshot(with: nil) { image, error in
+        guard let data = image?.tiffRepresentation,
+          let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:]),
+          (try? png.write(to: folder.appendingPathComponent("papers.png"))) != nil
+        else { return self.fail(error?.localizedDescription ?? "論文の画面を保存できません。") }
+        reader.window.orderOut(nil)
+        // Saving a picture ends the check in downloadDidFinish.
+        self.web.evaluateJavaScript("kasumi.viewer.savePicture()") { _, error in
+          if let error { self.fail(error.localizedDescription) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+          self.fail("図を画像として保存できません。")
+        }
+      }
+    }
+  }
+
   private func captureWhenReady() {
     guard let folder = smoke else { return }
     attempts += 1
@@ -309,13 +395,8 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
           self.fail(error.localizedDescription)
           return
         }
-        // Saving a picture ends the check in downloadDidFinish.
-        self.web.evaluateJavaScript("kasumi.viewer.savePicture()") { _, error in
-          if let error { self.fail(error.localizedDescription) }
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
-          self.fail("図を画像として保存できません。")
-        }
+        self.web.evaluateJavaScript("document.querySelector('#papers').click()")
+        self.checkPapers(in: folder, tries: 40)
       }
     }
   }

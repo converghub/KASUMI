@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>流量が合っていても、仕事の誤差は分からない · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#pressure-correction"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/pressure-correction.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 27ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#証明した範囲">証明した範囲</a><a href="#速度と上限をどう読めばよいか">速度と上限をどう読めばよいか</a><a href="#検証の境界">検証の境界</a></nav>
+<main class="note"><p class="tag"><i>11</i>計算した値を確かめる</p><h1>流量が<wbr>合っていても、<wbr>仕事の<wbr>誤差は<wbr>分からない</h1><p class="answer">正しいとは<wbr>限りません。<wbr>誤差は、<wbr>プラスにも<wbr>マイナスにも<wbr>なります。</p>
+
+<p><a href="../pdf/pressure-correction.pdf">英語論文</a> · <a href="../../papers/pressure-correction.typ">原稿</a> · <a href="../../records/pressure-correction/claims.tsv">定理との対応</a> · <a href="../../records/pressure-correction/audit.txt">Lean 監査</a> · <a href="face-fusion.html">予測段の補足</a> · <a href="../../examples/pressure-correction/README.md">再現手順と入力例</a></p>
+<p><strong>連続の式が正確に成立し、圧力方程式の残差がゼロでも、保存面流束を使って求めた仕事は過大にも過小にもなります。</strong> この論文では、面ごとの更新誤差を独立に検査して符号付きの区間を求めます。貯留係数を二つの端点の間で連続に変えたときの最大誤差についても、有理数の入力なら任意の有理数しきい値との大小と等号を有限回で判定できます。</p>
+<h2 id="証明した範囲">証明した範囲</h2>
+<p>離散化後の一回の圧力補正が対象です。有限個のセルと向き付き面を使います。多重辺、ループ、孤立点、非連結な系を許します。面差を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math>、その転置を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>、正の対角面係数を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>、非負の対角貯留を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> とします。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> はこの向きで流入から流出を引く作用です。予測面流束を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math>、保存圧力・保存面流束を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></math> とし、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0003D;</mo><mi>B</mi><mi>W</mi><mi>G</mi><mo>&#x0002B;</mo><mi>S</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><msup><mi>W</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math> と置きます。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>検査する量</th>
+<th>定義</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面更新のずれ</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mi>f</mi><mo>&#x02212;</mo><mi>u</mi><mo>&#x0002B;</mo><mi>W</mi><mi>G</mi><mi>p</mi></mrow></math></td>
+<td>保存された面流束が、保存圧力からの再構成とどれだけずれるか</td>
+</tr>
+<tr>
+<td>連続の式のずれ</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>B</mi><mi>f</mi><mo>&#x02212;</mo><mi>S</mi><mi>p</mi></mrow></math></td>
+<td>貯留を含めたセル収支がどれだけずれるか</td>
+</tr>
+<tr>
+<td>元の圧力残差</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mi>B</mi><mi>u</mi><mo>&#x02212;</mo><mi>A</mi><mi>p</mi><mo>&#x0003D;</mo><mi>r</mi><mo>&#x02212;</mo><mi>B</mi><mi>d</mi></mrow></math></td>
+<td>保存圧力が元の離散方程式をどこまで満たすか</td>
+</tr>
+</tbody>
+</table></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mi>q</mi><mo>&#x0003D;</mo><mi>B</mi><mi>u</mi></mrow></math> を満たす任意の厳密解を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> とします。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> の基準値が定まらないときも、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mi>G</mi><mi>q</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mi>q</mi></mrow></math> は一意です。圧力補正に伴う二次エネルギーの減少量について、保存値から求めた量と厳密な量の差は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo>&#x0003D;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>u</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>R</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>f</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>R</mi><mn>2</mn></msubsup><mo>&#x02212;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>p</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>S</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>B</mi><mi>u</mi><msup><mo stretchy="false">&#x00029;</mo><mi>&#x1D5B3;</mi></msup><mi>q</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><msup><mi>f</mi><mi>&#x1D5B3;</mi></msup><mi>R</mi><mi>d</mi><mo>&#x0002B;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>d</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>R</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> は過大評価、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math> は過小評価です。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mi>B</mi><mi>h</mi><mo>&#x0002B;</mo><mi>S</mi><mi>a</mi></mrow></math> を検査できる補助場 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002C;</mo><mi>a</mi></mrow></math> があれば、<strong>参照圧力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> を入力せず</strong>に</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><msup><mi>v</mi><mi>&#x1D5B3;</mi></msup><mi>e</mi><mo>&#x02212;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>v</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><mn>2</mn></msubsup><mtext>&#x000A0;</mtext><mo>&#x02264;</mo><mtext>&#x000A0;</mtext><mo fence="false" stretchy="false">&#x02016;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><mn>2</mn></msubsup><mtext>&#x000A0;</mtext><mo>&#x02264;</mo><mtext>&#x000A0;</mtext><mo fence="false" stretchy="false">&#x02016;</mo><mi>d</mi><mo>&#x02212;</mo><mi>h</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>R</mi><mn>2</mn></msubsup><mo>&#x0002B;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>a</mi><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mi>S</mi><mn>2</mn></msubsup></mrow></math></div>
+<p>が任意の試験圧力 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> について成立します。したがって <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math> を上下から囲めます。区間がゼロをまたぐ場合は符号を保留します。整数集計に関する <a href="../../proofs/formal/PressureWorkMain.lean"><code>no_reference</code></a> は、各行の恒等式、重み・積・集計の上下限、支持条件などを仮定します。特に面補正を貯留へ全て移すには、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> のセルで <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>B</mi><mi>h</mi><msub><mo stretchy="false">&#x00029;</mo><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> が必要です。計時した実装は全セルで貯留が正のときだけこの移行を使います。</p>
+<h3 id="二つの有限回保証">二つの有限回保証</h3>
+<ol>
+<li><a href="../../proofs/formal/PressureWorkSolver.lean">定理 2</a> は厳密演算の通常の共役勾配法を扱います。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0002C;</mo><mi>A</mi><mi>e</mi><mo>&#x0002C;</mo><msup><mi>A</mi><mn>2</mn></msup><mi>e</mi><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math> が張る空間の次元を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> とすれば、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 回後に厳密解を得ることと <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02264;</mo><mi>n</mi></mrow></math> が同値です。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02264;</mo><mo lspace="0.17em" rspace="0.17em">rank</mo><mi>A</mi><mo>&#x02264;</mo><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mi>V</mi><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo></mrow></math> で、非空かつ全貯留ゼロならさらに <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02264;</mo><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mi>V</mi><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></math> です。真のゼロ残差だけが最小値 0 を取る損失について、クリロフ空間上の最小解の存在と全最小解の厳密性の組にも同じ判定が使えます。再始動 GMRES、任意の前処理、浮動小数点演算へこの回数を移すことはできません。</li>
+<li><a href="../../proofs/formal/PressureExactIrrational.lean">定理 7</a> から <a href="../../proofs/formal/PressureExactCertificate.lean">定理 9</a> は、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msub><mi>S</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>t</mi><msub><mi>S</mi><mn>1</mn></msub></mrow></math> として <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> を実区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> 全体で動かします。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>W</mi><mo>&#x0002C;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>f</mi></mrow></math> は固定です。端点で階数が下がる場合にも有理最大値と有理最大点の存在が同値です。最大値自体は無理数でもよく、有理数しきい値との三択は必ず決まります。証拠はパラメータ一個と圧力二本の計 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mi>V</mi><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x0002B;</mo><mn>1</mn></mrow></math> 個の有理数です。検査では線形方程式を解き直す必要がありません。分子・分母のビット長や全体の実行時間を一様に抑える主張はありません。</li>
+</ol>
+<p>入力 323 問で独立な有理消去と行列式の補間・Sturm 列による判定を照合し、下回る 60、等しい 91、上回る 172 で一致しました。追加の有理候補を毎回調べる方法が 2,624 評価、深さに 1 を足すと平方数になる段だけで調べる方法が 1,838 評価です。証拠生成に使う追加の 1〜2 評価は別です。三次元の解析例も 5 系 × 3 しきい値で確認しました。最大 216 セルの単一固有モードを含む小規模な課題です。</p>
+<h2 id="速度と上限をどう読めばよいか">速度と上限をどう読めばよいか</h2>
+<p><a href="https://doi.org/10.2208/journalam.5.133" rel="noreferrer">牛島・竹村・禰津の C-ISMAC</a> は予測段、<a href="https://doi.org/10.2208/journalam.6.185" rel="noreferrer">牛島・奥山・禰津の C-HSMAC を含む三次元法</a> は速度・圧力の反復補正を扱います。<a href="https://doi.org/10.2208/jscejj.23-15020" rel="noreferrer">本西・牛島の 2024 年の研究</a> は多重格子前処理付き BiCGSTAB も調べています。今回の比較対象は同じ凍結圧力方程式を解く同梱の実装です。著者らのプログラムと同条件の速度比較は未実施です。</p>
+<p>帯の外は軸方向の層ごとに係数が一定という構造を使い、横断面の FFT と軸方向の消去で外部を縮約します。密度が変わる面、貯留と密度の積が変わるセル、帯幅などから反復法を一度だけ選びます。格子全体を復元し、全セルの残差を C++、整数検査、NumPy で確認します。元の反復上限は 3,000、許容値は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>9</mn></mrow></msup></mrow></math> のままです。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>測定群</th>
+<th style="text-align:right">入力数</th>
+<th style="text-align:right">選択法の反復合計</th>
+<th style="text-align:right">圧力エネルギーノルム誤差の上限の最大値</th>
+<th style="text-align:right">保存面流束誤差の上限の最大値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>選択則の開発に使った 17 条件</td>
+<td style="text-align:right">85</td>
+<td style="text-align:right">1,968</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.813</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math> 以下</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.813</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math> 以下</td>
+</tr>
+<tr>
+<td>閾値を固定してから試した別の 8 条件</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">469</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.385</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math> 以下</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.385</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math> 以下</td>
+</tr>
+</tbody>
+</table></div>
+<p>Apple M4 Max、macOS 27.2.1、Apple clang 21、vDSP、Python 3.12.14、NumPy 2.5.5、SciPy 1.18.1 を使用しました。FFT・BLAS は 1 スレッド、整数の生成・検査は最大 8 ワーカーです。計測順を入れ替えた再測定 5 回で、比較法の総時間を選択法の総時間で割った値の中央値は、開発 85 件で全域多重格子 3.926、帯内多重格子 1.184、追加 26 件で帯内多重格子 1.037 でした。追加集合では帯内多重格子が 5 回中 2 回速く、整数を 1 ワーカーで処理する方が 5 回中 4 回速くなりました。ホストの他の作業と競合しており、別環境での再現速度を保証しません。</p>
+<p>以前の個別比較で上限に達した 32 件を含めて 694 件を保存しています。以前の自動選択も開発 85 件で全件合格していました。論文第 15 節の 32 件は比較用の個別手法の失敗です。</p>
+<h3 id="fft-の交換と仕事の符号">FFT の交換と仕事の符号</h3>
+<p>同じ 111 入力で FFT を交換すると、どちらも全件合格した一方、仕事誤差の符号が 31 件で逆転しました。予測値と係数がまったく同じ場合に限り、二組の保存状態の仕事差では未知の厳密仕事が打ち消し合います。</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>F</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>f</mi><mn>2</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mi>&#x1D5B3;</mi></msup><mi>R</mi><mo stretchy="false">&#x00028;</mo><msub><mi>f</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>p</mi><mn>2</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mi>&#x1D5B3;</mi></msup><mi>S</mi><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p><a href="../../examples/pressure-correction/crosscheck.py">独立の整数和</a> で 111 組、延べ 37,297,792 セルを再計算しました。片方の区間をこの差で平行移動するだけで、他方の 111 件全ての符号が直接検査と一致しました。両区間の共通部分を使うと vDSP 側 70 件、もう一方 75 件で区間幅が狭くなりました。一般には平行移動した区間がゼロをまたぐ可能性があります。逆転時の仕事差の絶対値を予測エネルギーで割った中央値は約 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5.64</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>19</mn></mrow></msup></mrow></math> です。物理的な加熱の変化を観測したわけではありません。</p>
+<h3 id="第-12-節の射影">第 12 節の射影</h3>
+<p>先頭断面の平均を引く正則な基準解法を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mn mathvariant="normal">𝟏</mn><msup><mi>&#x02113;</mi><mi>&#x1D5B3;</mi></msup><mo stretchy="false">&#x00029;</mo><msubsup><mi>P</mi><mn>0</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></msubsup></mrow></math> とします。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><msub><mi>P</mi><mn>0</mn></msub><mn mathvariant="normal">𝟏</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A0;</mi><mo>&#x0003D;</mo><mi>I</mi><mo>&#x02212;</mo><mi>z</mi><msup><mn mathvariant="normal">𝟏</mn><mi>&#x1D5B3;</mi></msup><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><msup><mn mathvariant="normal">𝟏</mn><mi>&#x1D5B3;</mi></msup><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math> とすれば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003A0;</mi><msub><mi>P</mi><mn>0</mn></msub><mi>H</mi><mo>&#x0003D;</mo><mi>&#x003A0;</mi></mrow></math> です。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>0</mn></msub><mi>H</mi><mo>&#x0003D;</mo><mi>&#x003A0;</mi></mrow></math> は一般には成立しません。<a href="../../examples/pressure-correction/check_projection.py">有理数での反例と三次元検算</a> では、5 格子の基底 320 列で修正式を確認しました。左の射影を落とすとそのうち 192 列で不一致になります。外部を戻した 35 試行の残差も直接消去と照合し、最終射影を省くと 21 試行で誤りました。</p>
+<h2 id="検証の境界">検証の境界</h2>
+<p><a href="../../records/pressure-correction/roots.txt">本体の 4 根</a> からたどった 168 モジュールと、<a href="../../records/face-fusion/roots.txt">予測段の 1 根</a> からたどった 6 モジュールを別々に監査しています。本文との対応は本体 136 宣言、補足 21 宣言です。個別の実験、入出力処理、FFT・多重格子のコード、整数幅や浮動小数点丸め全体を Lean が検証したわけではありません。第 16 節の平行移動は仕事の定義からの紙面での導出と独立した有理数検算です。</p>
+<p>任意の非負貯留を扱えることだけでは、任意マッハ数での保存則、状態方程式、固気液界面、渦・衝撃波干渉、熱交換、粘性、移流と時間離散化の誤差まで保証できません。対象は離散圧力段です。世界初の優先権も未確定です。</p>
+</main></div>
+</body>
+</html>

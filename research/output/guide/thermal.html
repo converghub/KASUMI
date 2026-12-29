@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>摩擦熱を当てるには、何回測ればよいか · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#thermal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/thermal.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 14ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#まず2回測る">まず2回測る</a><a href="#なぜ同じ測定から異なる熱が出るのか">なぜ同じ測定から異なる熱が出るのか</a><a href="#汎用性と限界">汎用性と限界</a><a href="#有理数で再現する">有理数で再現する</a><a href="#数値解法と比較するための場データ">数値解法と比較するための場データ</a><a href="#lean-による再検証">Lean による再検証</a><a href="#定理を読む順序">定理を読む順序</a></nav>
+<main class="note"><p class="tag"><i>22</i>測っても決まらない熱</p><h1>摩擦熱を<wbr>当てるには、<wbr>何回測れば<wbr>よいか</h1><p class="answer">流れの<wbr>遅れ方の<wbr>候補が<wbr> n 通りなら、<wbr>ちょうど<wbr> n−1 回です。</p>
+
+<p><strong>異なる既知の緩和率が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> 個なら、異なる正の時刻での正確な測定が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 回あれば、未測定の全時刻の累積摩擦熱が決まります。</strong> この回数は今回の三次元せん断流で必要かつ十分です。時刻の間隔は自由です。1回足りないときは、同じ一組の解が、予測時刻をどう変えてもその時刻の最大の開きを実現します。</p>
+<p><a href="../pdf/thermal.pdf">英語論文</a> · <a href="../../papers/thermal.typ">Typst 原稿</a> · <a href="../../examples/thermal.html">日英デモ</a> · <a href="../../proofs/formal/ThermalMain.lean">主定理</a> · <a href="../../records/thermal/claims.tsv">定理対応表</a> · <a href="../../records/thermal/audit.txt">監査結果</a></p>
+<h2 id="まず2回測る">まず2回測る</h2>
+<p><a href="../../examples/thermal.html">デモ</a>を保存し、ブラウザで開きます。ネット接続もサーバーも不要です。初期設定では4モード、緩和率は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>2</mn></mrow></math> です。横軸は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> で、累積摩擦熱は初期の横方向運動エネルギーで規格化しています。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>時刻</th>
+<th style="text-align:right">デモの位置 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></th>
+<th style="text-align:right">解 A</th>
+<th style="text-align:right">解 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math></td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>17</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mspace width="0.17em"/><mn>2</mn></mrow></math></td>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>23</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>28</mn></mrow></math></td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>23</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>28</mn></mrow></math></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mspace width="0.17em"/><mn>4</mn></mrow></math></td>
+<td style="text-align:right">0.75</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>215</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>224</mn></mrow></math></td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>213</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>224</mn></mrow></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>2回の測定がどちらも正しくても、予測時刻では差が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>112</mn></mrow></math> あります。中点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>107</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>112</mn></mrow></math> を使うと最悪の絶対誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>224</mn></mrow></math> です。この値はあらゆる予測器に対する下限と、実際に達成できる上限の両方です。初期の熱力学量、各相の速さ、後述の追加情報があっても、最悪の場合にはこれ以上縮まりません。</p>
+<ol>
+<li>予測時刻をスライダーかグラフ上で動かし、白丸の位置で差が消えることを確かめます。</li>
+<li>「測定を1回追加」を選びます。A の値を別の時刻で測った設定になり、B は候補から外れます。このとき全時刻の予測誤差はゼロです。比較用の曲線には引き続き A と B の差を表示します。</li>
+<li>「証明書を保存」で、測定条件、最悪の分布対、予測区間、アフィン推定式の係数を JSON に書き出せます。図と小数は近似表示です。分数と JSON は整数演算で計算します。</li>
+</ol>
+<p>デモでは2〜8モードを選べます。モード数を変えるとグラフと測定回数も変わります。下のコマンドでは座標 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mi>s</mi></mrow></math> を指定します。</p>
+<h2 id="なぜ同じ測定から異なる熱が出るのか">なぜ同じ測定から異なる熱が出るのか</h2>
+<p>線形の相間抵抗で生じる単位体積あたりの摩擦熱を扱います。速度を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>d</mi></msub></mrow></math>、固定した対称非負の係数を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mrow><mi>d</mi><mi>e</mi></mrow></msub></mrow></math> とします。</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>&#x02211;</mo><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>e</mi></mrow></munder><msub><mi>k</mi><mrow><mi>d</mi><mi>e</mi></mrow></msub><mo>&#x02016;</mo><msub><mi>v</mi><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>v</mi><mi>e</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><msup><mo>&#x02016;</mo><mn>2</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>u</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p><a href="continuum.html">第21稿</a>は非リプシッツの抵抗則で初期状態全体が一致する分岐を扱いました。今回の抵抗は定数です。符号を含む初期速度が決まれば、今回の速度差の時間発展は一意です。観測しないのは各相の初期横速度の符号です。二つの解では、次の情報がすべて一致します。</p>
+<ul>
+<li>全相の初期密度、有効圧力、温度、速さ</li>
+<li>各相の全エネルギー、混合物の運動量、基準相の状態の全時刻・全位置での値</li>
+<li>すべての時刻で各相の任意の二点間の速度差。空間微分も一致する</li>
+</ul>
+<p>モードの組 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo></mrow></math> ごとに符号の取り方が4種類あるブロックを置き、共通の基準相を加えます。相数は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>1</mn></mrow></math> です。4モードの例では <strong>65相</strong> を使います。全組を正の一定係数で結び、片方の符号だけを反転する辺に重みを足すと、同じブロックで二通りの減衰率を選べます。任意の確率分布 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></math> に対し、同じ振幅 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>j</mi></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></msqrt></mrow></math> から一方の符号を使った解と他方を使った解を作ります。行和と列和がそれぞれのモードエネルギー分布を与えます。グラフは分布、測定時刻、予測量に依存しません。</p>
+<p>座標を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math> と書くと、速度は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>sin</mi><mspace width="0.17em"/><msub><mi>x</mi><mn>3</mn></msub><mo>&#x0002C;</mo><msub><mi>z</mi><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>、密度は1です。全空間の運動量式から、有効圧力が正である限り、横方向に一定の圧力勾配を保てないことを使って <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>z</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><msub><mi mathvariant="normal">ℒ</mi><mi>k</mi></msub><mi>z</mi></mrow></math> を導きます。初期速度は論文第4節の部分空間に置き、横方向運動エネルギーを1とします。率 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub></mrow></math> に対応する初期エネルギー比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math> により、</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>2</mn><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02265;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="2em" /><munder><mo>&#x02211;</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p>下限を達成する解では、温度を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x02212;</mo><msubsup><mi>z</mi><mi>d</mi><mn>2</mn></msubsup><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math>、定積比熱を1、熱交換係数を抵抗係数と同一に取ります。各相の質量、運動量3成分、全エネルギーの方程式とエントロピー収支を点ごとに、さらに <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> にコンパクトな台をもつ試験関数に対して証明しました。全エントロピー生成率は有限時刻で正です。</p>
+<h2 id="汎用性と限界">汎用性と限界</h2>
+<p>任意の有限な実行列 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math>、ベクトル <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> に対し、測定値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>y</mi></mrow></math> が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mi>p</mi><msub><mo stretchy="false">&#x00029;</mo><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x02264;</mo><msub><mi>&#x003B5;</mi><mi>j</mi></msub></mrow></math> を満たすときの <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>f</mi><mi>&#x1D5B3;</mi></msup><mi>p</mi></mrow></math> の予測を考えます。既知の相異なる正の率を固定すれば、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 回の共通の熱測定のアフィン結合で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> の全行と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> を実現できます。誤差は各結合の<strong>出力</strong>に課します。生の読み値に先に雑音が入る場合には、変換後の誤差を別に評価する必要があります。</p>
+<p>任意の非線形な予測器も含めた最小の一様保証半径は次の値です。最小値を与える <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math> が得られれば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><msup><mi>b</mi><mi>&#x1D5B3;</mi></msup><mi>y</mi></mrow></math> を予測に使えます。</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><msub><mo lspace="0.17em" rspace="0.17em">min</mo><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><msub><mo lspace="0.17em" rspace="0.17em">max</mo><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msub><mi>f</mi><mi>i</mi></msub><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>A</mi><mi>&#x1D5B3;</mi></msup><mi>b</mi><msub><mo stretchy="false">&#x00029;</mo><mi>i</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x0002B;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msub><mi>&#x003B5;</mi><mi>j</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x0007D;</mo></mrow><mo>&#x0003D;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo lspace="0.17em" rspace="0.17em">max</mo><mrow><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><msup><mi>f</mi><mi>&#x1D5B3;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>右辺の最大化は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002C;</mo><mi>q</mi></mrow></math> が確率分布で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><msub><mo stretchy="false">&#x00029;</mo><mi>j</mi></msub><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x02264;</mo><mn>2</mn><msub><mi>&#x003B5;</mi><mi>j</mi></msub></mrow></math> を満たす範囲です。両側とも達成されます。雑音を含む場合の最悪対は予測量に依存し得ます。全線形目標に同じ一組で足りるという結果の条件は、無雑音、相異なる正の直接測定時刻、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>m</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></math> です。</p>
+<ul>
+<li>緩和だけの定理は、任意の正の定質量、非連結も含む任意の対称非負グラフ、任意の有限速度次元を許します。三次元偏微分方程式で上下限の一致を示したのは、上記のグラフ、初期部分空間とせん断形状のもとです。</li>
+<li>任意の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math> は、原点で基準相の実験室系マッハ数が全時刻で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>M</mi></mrow></math> になるという意味です。上界の証明では圧力の指定を外した広い解集合を扱います。下界の実現例ではマッハ数と渦度を指定し、その狭い集合に限っても同じ半径になることを証明しました。</li>
+<li>速度場は三次元空間上で一方向に変化するせん断です。固体相には等方圧力を用います。任意形状の弾性体、自由界面、衝撃波との干渉、未知の緩和率、格子誤差や5項すべての同時推定は今回の保証に含みません。</li>
+<li>測定時刻は事前に決めます。無雑音での一意性は、丸めや雑音への安定性を保証しません。既存の緩和理論、モーメント問題、最適回復理論との関係を論文第11節に示しました。世界初という優先権は未確認です。</li>
+</ul>
+<h2 id="有理数で再現する">有理数で再現する</h2>
+<p><code>research</code> から実行します。Python 標準ライブラリだけで、係数と上下の証明書を計算できます。率は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003BB;</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> です。</p>
+<pre><code class="language-sh">python3 -B examples/thermal.py --samples 3/4 1/2 --target 1/4 --modes 4
+python3 -B examples/thermal.py --samples 3/4 1/2 --target 1/4 --noise 1/100 1/100
+python3 -B examples/thermal_fit.py --samples 3/4 1/2 --target 1/4 --noise 1/100 1/100 --readings 17/32 23/28
+python3 -B examples/thermal_fit.py --samples 3/4 1/2 --target 1/4 --noise 1/100 1/100 --readings 1/2 9/16
+</code></pre>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align:right">最小保証半径</th>
+<th>証明書で確認する値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無雑音</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>224</mn></mrow></math></td>
+<td>予測式 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>69</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>224</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo><msub><mi>y</mi><mn>1</mn></msub><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>5</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><msub><mi>y</mi><mn>2</mn></msub></mrow></math></td>
+</tr>
+<tr>
+<td>各測定の誤差が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>100</mn></mrow></math> 以内</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>49</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2080</mn></mrow></math></td>
+<td>最悪の共通読値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>179</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>400</mn><mo>&#x0002C;</mo><mn>37</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>50</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+</tr>
+<tr>
+<td>上と同じ誤差で読値を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>17</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn><mo>&#x0002C;</mo><mn>23</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>28</mn><mo stretchy="false">&#x00029;</mo></mrow></math> に固定</td>
+<td style="text-align:right"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1219</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>72800</mn></mrow></math></td>
+<td>区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>13607</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>14560</mn><mo>&#x0002C;</mo><mn>5421</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>5600</mn><mo stretchy="false">]</mo></mrow></math></td>
+</tr>
+<tr>
+<td>上と同じ誤差で読値を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>9</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn><mo stretchy="false">&#x00029;</mo></mrow></math> に固定</td>
+<td style="text-align:right">不適合</td>
+<td>分離余裕 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>256</mn></mrow></math>。予測値は返さない</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>thermal.py</code> の <code>interval</code> は、表示された最悪の共通読値 <code>y</code> での区間です。すでに測定した値で区間を求めるには <code>thermal_fit.py</code> を使います。読み値以外の追加情報については最悪の場合を取ります。不適合は指定モデルと誤差幅では観測を説明できないという診断です。原因の切り分けには別の証拠が必要です。</p>
+<p>両ツールの上限は12モード、8測定、入力分数の分子と分母は各32ビット、線形計画1回あたり4096ピボットです。<code>--modes</code> の省略値は測定数に2を加えた値です。デモは無雑音の例に限定しています。</p>
+<h2 id="数値解法と比較するための場データ">数値解法と比較するための場データ</h2>
+<p><code>thermal_fields.py</code> は、予測区間の両端を達成する2解の解析値を倍精度で評価します。実行例では4時刻、2つの高さ、65相、2解で1,040行になります。</p>
+<pre><code class="language-sh">mkdir -p build
+python3 -B examples/thermal.py --samples 3/4 1/2 --target 1/4 &gt; build/exact.json
+python3 -B examples/thermal_fields.py build/exact.json --mach 2 --heights 0 1 &gt; build/fields.csv
+</code></pre>
+<ul>
+<li><code>endpoint</code> は予測時刻の上端が <code>high</code>、下端が <code>low</code> です。別の時刻では大小が入れ替わることがあります。基準相は <code>vertex=0</code> です。</li>
+<li><code>--mach</code> は基準相の原点マッハ数で、CSVツールの入力範囲は0〜100万です。<code>--heights</code> は空間座標 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>3</mn></msub></mrow></math> です。<code>--at 1 3/4 1/2 1/4</code> のように <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>t</mi></mrow></msup></mrow></math> の値を列挙して出力時刻も選べます。</li>
+<li><code>heat_rate</code> は各相の摩擦発熱率です。同じ解・時刻・高さで相について足すと混合物の発熱率になります。<code>cumulative_mixture_heat</code> は全相をすでに合計した積分値です。各行に同じ値が入るため、再度足さないでください。</li>
+<li><code>exchange_out</code> は相から流出する熱交換、<code>drag_y</code> は運動量源の符号を反転した抵抗です。<code>momentum_residual_y</code> と <code>energy_residual</code> は各式の左辺と右辺の差です。全相で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi><mo>&#x0003D;</mo><mn>7</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>5</mn></mrow></math>、基準圧力と基準エネルギーはゼロです。</li>
+<li>全結合部分を平均と二次モーメントで計算し、符号を反転する辺だけ個別に加えます。頂点数に比例する計算です。検査では最大577頂点で全組を直接足す計算とも比較します。</li>
+</ul>
+<p>81組のスナップショットで、全エネルギー式の絶対残差の最大値は約 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.94</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>16</mn></mrow></msup></mrow></math>、全相の発熱率の和と有理数で求めた時間微分の最大差は約 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4.44</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>16</mn></mrow></msup></mrow></math> でした。これは手元での実測です。移流の時間積分や実機の精度を保証する値ではありません。</p>
+<h2 id="lean-による再検証">Lean による再検証</h2>
+<p><a href="../../README.md">環境の準備</a>後、<code>research</code> で実行します。</p>
+<pre><code class="language-sh">python3 -B verify.py thermal --keep
+python3 -B examples/replay_thermal.py
+python3 -B examples/check_thermal.py
+python3 -B examples/check_thermal_fit.py
+python3 -B examples/check_thermal_fields.py
+python3 -B examples/check_thermal_demo.py
+</code></pre>
+<p>デモの検査だけ Node.js を使い、デモの演算と Python の有理数検査を突き合わせます。任意の出力も再検証できます。</p>
+<pre><code class="language-sh">python3 -B examples/thermal.py --samples 3/4 1/2 --target 1/4 --noise 1/100 1/100 &gt; build/noisy.json
+python3 -B examples/replay_thermal.py build/noisy.json
+</code></pre>
+<p><code>replay_thermal.py</code> は入力なしなら上の4例を扱います。計算の前提を含む個別の定理を <code>build/heat-replay-*/Instances.lean</code> に生成し、Lean で分数の不等式、上界、達成例または不適合を検査します。不適合の分離余裕は正の下界を Lean で検査し、指定した分離ベクトルでの最小値との一致は Python で検査します。生成された定理の入力を意図した測定値と照合してください。Python やブラウザの全実装を形式検証したわけではありません。大きな証明書では計算資源の制限で検証を完了できない場合があります。</p>
+<h2 id="定理を読む順序">定理を読む順序</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>確認する内容</th>
+<th>ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任意の定質量グラフと積分された物理熱</td>
+<td><a href="../../proofs/formal/ThermalOperator.lean">ThermalOperator.mass_spectral</a></td>
+</tr>
+<tr>
+<td>運動量式から横速度の時間発展を導く</td>
+<td><a href="../../proofs/formal/ThermalRigidity.lean">forced</a></td>
+</tr>
+<tr>
+<td>同じグラフ上で任意の二分布を実現</td>
+<td><a href="../../proofs/formal/ThermalTwins.lean">twins</a></td>
+</tr>
+<tr>
+<td>ノイズを含む最良推定と最悪対</td>
+<td><a href="../../proofs/formal/ThermalRecovery.lean">saddle</a></td>
+</tr>
+<tr>
+<td>任意の有限線形観測への移し替え</td>
+<td><a href="../../proofs/formal/ThermalUniversal.lean">universal</a></td>
+</tr>
+<tr>
+<td>測定回数の必要十分条件と全目標に共通する対</td>
+<td><a href="../../proofs/formal/ThermalMain.lean">threshold</a> · <a href="../../proofs/formal/ThermalMain.lean">simultaneous</a></td>
+</tr>
+<tr>
+<td>等間隔の率に対する閉形式</td>
+<td><a href="../../proofs/formal/ThermalUniversal.lean">closed_form</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>新規16モジュールの命名定理・補題は134件です。依存先を含む42モジュールで命名された373件、コンパイラ生成分を含めた792件を監査しました。個別の JSON から生成する定理はこの数に含めていません。</p>
+</main></div>
+</body>
+</html>

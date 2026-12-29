@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>三つの読みのうち、中央だけ残せばよい · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#median"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/median.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 12ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#保証とその限界を示す二組">保証と、その限界を示す二組</a><a href="#どう計算するか">どう計算するか</a><a href="#再現">再現</a><a href="#エネルギー収支への応用">エネルギー収支への応用</a><a href="#定理と実装を検査する">定理と実装を検査する</a></nav>
+<main class="note"><p class="tag"><i>09</i>少ない測定で当てる</p><h1>三つの<wbr>読みの<wbr>うち、<wbr>中央だけ<wbr>残せばよい</h1><p class="answer">中央の<wbr>値一つで<wbr>足ります。<wbr>三つ<wbr>全部を<wbr>使っても、<wbr>最悪の<wbr>誤差は<wbr>それより<wbr>小さくなりません。</p>
+
+<p><strong>圧力が三つで、和と二乗和を正確に得られるなら、三次モーメントを推定するために残す読値は中央値一つで足りる。</strong> 最悪の場合の誤差は、三つの読値をすべて残して任意の非線形推定を行う場合と同じになる。<a href="../pdf/median.pdf">論文</a>第8節の例では、所定のエネルギー目標に対する三次モーメントの許容誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1331</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>55296</mn></mrow></math> である。<a href="cubic-window.html">第07稿</a>の固定線形補正を最適化しても、読値の誤差上限を二進幅 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn></mrow></math> まで絞る必要があった。今回は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn></mrow></math> で足りる。</p>
+<h2 id="保証とその限界を示す二組">保証と、その限界を示す二組</h2>
+<p>各真値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> について、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mn>3</mn></msubsup><msubsup><mi>x</mi><mi>j</mi><mi>i</mi></msubsup></mrow></math> とする。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>S</mi><mn>2</mn></msub></mrow></math> を正確に知り、各読値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>j</mi></msub><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math> の誤差が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math> 以下であるとする。三つの読値の中央値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> は真値の中央値と高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> だけ異なる。最初からこの条件を満たす実数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math> 一つだけを得てもよい。</p>
+<p><a href="../../proofs/formal/MedianOptimum.lean">三次モーメント <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>3</mn></msub><mo>&#x0003D;</mo><msub><mi>S</mi><mn>3</mn></msub><mo lspace="0" rspace="0">&#x0002F;</mo><mn>3</mn></mrow></math> の最小最大誤差</a>は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>q</mi><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0">min</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>d</mi><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow><mn>8</mn></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>三次の和なら <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> となる。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn></mrow></math> では次の二組が同じ観測結果を与える。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>真値</th>
+<th>和</th>
+<th>二乗和</th>
+<th>三次モーメント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>5</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>7</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>37</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>39</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>8</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>37</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>45</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>どちらも <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn><mo>&#x0002C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>15</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn><mo stretchy="false">&#x00029;</mo></mrow></math> と読める。推定値を一つに決めれば、少なくとも片方では半差の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math> 以上の誤差が生じる。今回の推定値は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>21</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>64</mn></mrow></math> で、どちらにも誤差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math> で済む。一般の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> でも<a href="../../proofs/formal/MedianWitness.lean">下限を達成する組</a>を構成できる。</p>
+<h2 id="どう計算するか">どう計算するか</h2>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><msub><mi>S</mi><mn>1</mn></msub><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x0003D;</mo><msub><mi>S</mi><mn>2</mn></msub><mo>&#x0002C;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>a</mi><mn>2</mn></msup><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math> とし、</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>z</mi><mn>3</mn></msup><mo>&#x02212;</mo><mi>a</mi><msup><mi>z</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>e</mi><mi>z</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>a</mi><mn>3</mn></msup><mo lspace="0" rspace="0">&#x0002F;</mo><mn>3</mn><mo>&#x02212;</mo><mi>a</mi><mi>e</mi><mo>&#x0002B;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="1em" /><mi>u</mi><mo>&#x0003D;</mo><mi>v</mi><mo>&#x0002B;</mo><mi>d</mi><mo>&#x0002C;</mo><mspace width="1em" /><mi>w</mi><mo>&#x0003D;</mo><mi>v</mi><mo>&#x02212;</mo><mi>d</mi></mrow></math></div>
+<p>を用意する。真の中央値を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> とすると <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mn>3</mn></msub><mo>&#x0003D;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。次の表を上から調べ、最初に当たる式を返す。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>w</mi></mrow></math> はそのまま使う。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>返値</th>
+<th>出力ラベル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn><mo>&#x0002B;</mo><mi>b</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mn>3</mn><mi>a</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mn>16</mn></mrow></math></td>
+<td><code>plateau</code></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>0</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo lspace="0.17em" rspace="0">max</mo><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td><code>upper</code></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>P</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mn>0</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo lspace="0.17em" rspace="0">min</mo><mo stretchy="false">&#x00028;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td><code>lower</code></td>
+</tr>
+<tr>
+<td>その他</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td>
+<td><code>center</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../proofs/formal/MedianRule.lean">実数での誤差保証</a>と<a href="../../proofs/formal/MedianCast.lean">有理数での計算との一致</a>を Lean で証明した。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>d</mi><mo>&#x0003C;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> では、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>S</mi><mn>2</mn></msub></mrow></math> の係数を事前に固定するすべての線形補正より<a href="../../proofs/formal/MedianSeparation.lean">最悪誤差が厳密に小さい</a>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> では、読値がなくても同じ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math> を達成できる。この最適性は、取り得る観測全体に対してのものだ。特定の読値を得た後に限れば、より小さな誤差で推定できる場合がある。</p>
+<h2 id="再現">再現</h2>
+<p>研究ディレクトリで環境を用意した後に実行する。</p>
+<pre><code class="language-sh">python3 verify.py median --keep
+python3 run.py median &lt;&lt;'END'
+fraction 2 10 1/128 11/12
+budget 1331/55296
+probe 1/8 1331/55296
+probe 1/4 1331/55296
+single 1/8 3/2 37/32 1/2
+read 1/8 3/2 37/32 15/16 1/16 1/2
+witness 1/8
+read 1/8 3/2 3/4 1/2 1/2 1/2
+read 1/4 3/2 9/8 1/8 1/2 7/8
+single 0 3/2 5/4 1/2
+single 1/8 0 0 -1/8
+radius 0
+budget 1/32
+read 1/8 2 2 0 1 1
+END
+</code></pre>
+<pre><code class="language-text">ok 1331/318570 3 1/8 1331/55296 3/128 minimum
+ok 3 1/8 1331/55296 3/128 minimum
+ok true 3/128
+ok false 1/32
+ok 1/2 21/64 3/128 63/64 9/128 upper
+ok 1/2 21/64 3/128 63/64 9/128 upper
+ok 1/4 3/2 37/32 39/128 45/128 0/1 5/8 7/8 1/8 3/8 1/1 1/16 1/2 15/16
+ok 1/2 1/8 3/128 3/8 9/128 center
+ok 1/2 5/16 1/32 15/16 3/32 plateau
+ok 1/2 3/8 0/1 9/8 0/1 upper
+ok -1/8 3/128 3/128 9/128 9/128 upper
+ok 0/1 0/1
+ok 0 1/1 1/32 1/32 minimum
+ok 1/1 247/384 3/128 247/128 9/128 lower
+</code></pre>
+<ul>
+<li><code>fraction lo hi time xi</code> はエネルギー目標、最小の二進指数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math>、誤差上限 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>j</mi></mrow></msup></mrow></math>、三次モーメントの許容誤差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><msup><mi>&#x003BE;</mi><mn>3</mn></msup><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math>、最悪誤差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math>、判定を返す。<code>budget B</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> を直接指定し、エネルギー目標の欄を省く。<code>minimum</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>B</mi></mrow></math> を満たす<a href="../../proofs/formal/MedianPacket.lean">最小の非負整数指数</a>を表す。</li>
+<li><code>probe d B</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>B</mi></mrow></math> の真偽と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math>、<code>radius d</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mn>3</mn><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> を返す。</li>
+<li><code>single d a b v</code> は中央値の報告値、三次モーメントの推定値と誤差上限、三次の和の推定値と誤差上限、使用した式を返す。<code>read d a b v1 v2 v3</code> は三つの読値から中央値を求めて同じ処理を行う。</li>
+<li><code>witness d</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0002C;</mo><msub><mi>S</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>S</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>m</mi><mn>3</mn></msub><mo stretchy="false">&#x00028;</mo><mi>X</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>m</mi><mn>3</mn></msub><mo stretchy="false">&#x00028;</mo><mi>Y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> と、下限を与える二組の真値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo>&#x0002C;</mo><mi>Y</mi></mrow></math> と両方に共通の読値 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> を順に返す。</li>
+<li>数値は整数または分母が正の分数を空白で区切る。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math> で、<code>single</code> では <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>d</mi><mo>&#x02264;</mo><mi>v</mi><mo>&#x02264;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>d</mi></mrow></math>、<code>read</code> では読値はすべて <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>。和には <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>b</mi><mo>&#x02264;</mo><mi>a</mi><mo>&#x02264;</mo><mn>3</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>&#x02264;</mo><mn>3</mn><mi>b</mi></mrow></math> を課す。<code>malformed</code> は形式違反、<code>domain</code> は定義域違反。検査を通った数値でも、全条件を満たす真値が存在することや計器が誤差仕様を満たすことは別途確認が要る。</li>
+</ul>
+<h2 id="エネルギー収支への応用">エネルギー収支への応用</h2>
+<p>三つの未解像区画に対向する衝撃波を置き、流動化した固相、相間すべり、所定の圧力則、投影と履歴を用いる。圧力比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>&#x02208;</mo><mo stretchy="false">[</mo><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>H</mi><mo stretchy="false">]</mo></mrow></math> を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>j</mi></msub><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> に変換する。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>&#x02113;</mi><mo>&#x0003C;</mo><mi>H</mi></mrow></math> とし、時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>T</mi><mo>&#x02264;</mo><mo stretchy="false">[</mo><mn>32</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">]</mo><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></msup></mrow></math>、目標を指定する比率 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0003C;</mo><mi>&#x003BE;</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math> を与える。この<a href="../../proofs/formal/MedianHistory.lean">履歴をすべて利用しても三次モーメントの最小最大誤差は変わらない</a>。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo>&#x02212;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo><mi>&#x003BE;</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mn>4</mn></mrow></math> とし、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msup><mi>&#x003BE;</mi><mn>3</mn></msup><mo lspace="0" rspace="0">&#x0002F;</mo><mn>32</mn></mrow></math> が成立すれば、履歴と誤差のある中央値一つから圧縮仕事、衝撃波加熱、相間摩擦熱、空間誤差、時間誤差、反復誤差の六成分を推定し、<a href="../../proofs/formal/MedianJoint.lean">全成分の絶対誤差を同時に</a></p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>R</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003BE;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>384</mn><mi>T</mi><msup><mi>s</mi><mn>3</mn></msup></mrow><mrow><msub><mi>b</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mn>4</mn><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mn>3</mn><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>以下にできる。圧力帯域 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>10</mn><mo stretchy="false">]</mo></mrow></math>、時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>128</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BE;</mi><mo>&#x0003D;</mo><mn>11</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>12</mn></mrow></math> の例は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>1331</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>318570</mn></mrow></math> となる。ここでは三次モーメントに必要な精度を最適化し、六成分への十分条件を証明した。最終的な六成分の推定器は存在証明で、実装が返すのは三次の推定値と精度設計の結果までである。計器のビット数、低次の和に誤差がある場合、弾性固体や一般の三次元渦と衝撃波の相互作用の保証は対象外である。</p>
+<p><a href="https://www.researchtrend.net/ijtas/tas12/20%20R%20SHARMA.pdf" rel="noreferrer">有界分布の三次モーメント</a>、<a href="https://doi.org/10.1371/journal.pone.0297862" rel="noreferrer">歪度の限界</a>、<a href="https://www.daemonology.net/papers/pte.pdf" rel="noreferrer">等べき和の問題</a>、<a href="https://arxiv.org/pdf/2004.00192" rel="noreferrer">最適復元</a>との関係を論文第10節で整理した。誤差のある中央値への圧縮で最小最大誤差が保存されること、その厳密値と四則演算と比較だけで達成する方法を新規性の候補とする。AI 支援による査読前稿で、優先権は未確認。<a href="../../records/median/claims.tsv">主張と Lean の対応表</a>を付す。</p>
+<h2 id="定理と実装を検査する">定理と実装を検査する</h2>
+<pre><code class="language-sh">python3 -B examples/check_median.py
+</code></pre>
+<p><a href="../../examples/check_median.py">検算プログラム</a>で、刻み <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>64</mn></mrow></math> の昇順三つ組を重複込みで 47,905 通り列挙し、和と二乗和が一致する異なる二組の対を 13,726 通り抽出した。65 種類の幅で、同じ観測から区別できない二組の三次モーメント差の最大値を調べた。全読値を使う場合と中央値だけの場合の双方で、その半分が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> に一致した。別の格子では 34,606 件の誤差を検査し、半径が正で上限と一致する例が 1,519 件あった。Lean の実行例への 1,697 件の入力と、日本語で掲載した 14 行の出力も照合した。</p>
+<p><code>Median</code> 系列は 17 モジュール、明示定理・補題 97 件。<a href="../../records/median/audit.txt">監査</a>では依存を含む 675 モジュールを空の作業領域から構築し、3,514 件の明示定理・補題の依存公理を確認した。自動生成された定理を含む 6,583 件で監査とカーネル再検査の件数が一致した。列挙試験は実装の検査で、連続な真値に対する保証は Lean の定理による。</p>
+</main></div>
+</body>
+</html>

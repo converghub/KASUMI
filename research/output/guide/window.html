@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>対応が分からないと、答えに隙間ができる · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#window"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/window.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 17ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#同じ最大値最小値から違う答えが出る">同じ最大値・最小値から違う答えが出る</a><a href="#観測と物理の条件">観測と物理の条件</a><a href="#解法と二つの上限">解法と二つの上限</a><a href="#幅を逆算する">幅を逆算する</a><a href="#実行する">実行する</a><a href="#検算と再現">検算と再現</a></nav>
+<main class="note"><p class="tag"><i>12</i>衝撃波の加熱を見積もる</p><h1>対応が<wbr>分からないと、<wbr>答えに<wbr>隙間が<wbr>できる</h1><p class="answer">ひと続きとは<wbr>限りません。<wbr>圧力が<wbr> N 個なら、<wbr>途中に<wbr>最大で<wbr> (N−1)/2 個<wbr>（端数は<wbr>切り捨て）の<wbr>隙間が<wbr>できます。</p>
+
+<p><strong>計器の区間がどんな順で届いても、互いに入れ子になっても扱える。</strong> 正確な低次履歴が分かっているとき、各計器を一度ずつ使える圧力列があるか判定し、六項の推定値と同時誤差上限を返す。さらに、推定値を一つの実現可能な流れに限定すると誤差がどれだけ増えるかを判定する。</p>
+<p><a href="../pdf/window.pdf">英語論文</a> · <a href="../../papers/window.typ">組版ソース</a> · <a href="../../records/window/claims.tsv">Lean 定理との対応表</a> · <a href="../../records/window/audit.txt">監査記録</a> · <a href="../../examples/window.lean">実行プログラム</a> · <a href="../../examples/check_window.py">独立検算</a></p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>結果</th>
+<th>検証の範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入れ子を許す全割当を、積の外枠一つと高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 個の開区間の除外で表現できる</td>
+<td>Lean の補題1・定理2。実現可能性を決める行列条件は別途残す</td>
+</tr>
+<tr>
+<td>実現できる最小の積と最大の積の間には、穴が高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mi>&#x0230B;</mi></mrow></math> 個あり、この値は全ての <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math> で達成可能</td>
+<td><strong>論文5・6節の数学的証明。Lean 監査の対象外</strong></td>
+</tr>
+<tr>
+<td>本当に必要な穴だけを残せる</td>
+<td>6.3節の系と補助コマンド <code>reduce</code>。組み合わせ部分は数学的証明と検算で確認</td>
+</tr>
+<tr>
+<td>六項の収支、同時誤差上限、自由・実現可能それぞれの最小誤差と目標値の比較</td>
+<td>Lean の定理4。特定の対向衝撃波列と所定の有限体積更新が対象</td>
+</tr>
+<tr>
+<td>3区間の族で、実現可能性の代価は1倍から2倍まで任意精度で調整可能。ちょうど1.5倍は有理数幅では不可能</td>
+<td>Lean の定理5・6。この固定した族での結論</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="同じ最大値最小値から違う答えが出る">同じ最大値・最小値から違う答えが出る</h2>
+<p>3区画の圧力比は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">]</mo></mrow></math> にあり、和15、二乗和81が分かっている。計器の値は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">[</mo><mn>4</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">[</mo><mn>5</mn><mo>&#x02212;</mo><mi>w</mi><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002B;</mo><mi>w</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mn>1</mn><mo>&#x02264;</mo><mi>w</mi><mo>&#x02264;</mo><mn>2</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> のとき、区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>4</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">]</mo></mrow></math> に2区画が入る必要がある。可能な圧力は順列を除けば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>6</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">&#x00029;</mo></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo></mrow></math> の二通り。積 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> は486または490である。時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>112</mn></mrow></math> の衝撃波加熱は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>108</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mi>C</mi></mrow></math> となる。</p>
+<ul>
+<li>自由な実数報告なら、両端の熱の中点 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>488</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math> を答えると最悪誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math>。</li>
+<li>実在し得る一つの流れの六項をそのまま報告すると、どちらを選んでも最悪誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math>。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> に広げると、同じ両端の間が全て可能になる。積 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>488</mn><mo>&#x02212;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>122</mn></mrow></math> で熱の中点を実現でき、最悪誤差は両方とも <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math> になる。</li>
+</ul>
+<p>目標を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003D;</mo><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>735</mn></mrow></math> とすると次のように分かれる。ラベルは最小の最悪誤差が目標より小さいとき <code>LT</code>、等しいとき <code>EQ</code>、大きいとき <code>GT</code> である。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math></th>
+<th>自由な報告 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></th>
+<th>実現可能な報告 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></math></th>
+<th>自由 / 実現可能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math></td>
+<td><code>LT/GT</code></td>
+</tr>
+<tr>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>54</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>38171</mn></mrow></math></td>
+<td><code>LT/GT</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math></td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math></td>
+<td><code>LT/LT</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="観測と物理の条件">観測と物理の条件</h2>
+<p><a href="pressure.html">第1稿</a>の対向衝撃波列を使う。固相は等方圧をもつ流動化した連続体。気相・液相を含み、すべりと横方向のせん断がある。区画数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>、圧力比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>a</mi><mo>&#x02264;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>b</mi></mrow></math>、時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">]</mo></mrow></math>、時間刻みは非負で総和 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>。入力は整数と有理数、未知の圧力は実数でよい。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mi>j</mi></msubsup></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>N</mi></mrow></math> として</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mn>32</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>4</mn><mi>N</mi><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>M</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>M</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>T</mi><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mn>3</mn><msub><mi>P</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>M</mi><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math> は誤差なく必要である。追加測定は下端と上端を組にした閉区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 本。各計器は異なる区画を一度ずつ測る。同じ値をもつ別区画、同じ表示をした計器、幅ゼロ、圧力帯の外に延びる区間も許す。<a href="raw-rank.html">第8稿</a>のように両端を同時に昇順にできる必要はない。下端と上端を別々に並べ替えると、例えば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mo stretchy="false">[</mo><mn>4</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">]</mo></mrow></math> が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo></mrow></math> を許してしまう。</p>
+<p>六項は可逆圧縮仕事、衝撃波加熱、相間摩擦熱、空間誤差、時間誤差、反復誤差の順。後半三項は符号付きで、和をとると所定の数値予測子と物理的な内部エネルギー増分の差になる。流れの並進や横方向のせん断分布、参照解を入力する必要はない。一般の三次元渦・衝撃波干渉、自由に動く剛体や連成偏微分方程式全体の誤差保証はこの定理の範囲外である。</p>
+<h2 id="解法と二つの上限">解法と二つの上限</h2>
+<ol>
+<li>低次履歴から <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x0220F;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x0002B;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> の定数項 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> 以外を決める。実根性と圧力範囲は三つの半正定値条件で検査する。これらの行列は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> に関してアフィンなので、許される積 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> は閉区間、1点または空集合になる。</li>
+<li>任意の計器の下端 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math> と任意の計器の上端 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x02264;</mo><mi>u</mi></mrow></math> となる全組を調べる。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>l</mi><mo>&#x0002C;</mo><mi>u</mi><mo stretchy="false">]</mo></mrow></math> に丸ごと含まれる計器数が、その中にいる圧力の個数以下であることが必要十分である。<a href="https://doi.org/10.1112/jlms/s1-10.37.26" rel="noreferrer">Hall の定理</a>を区間に適用し、同じ圧力も区画ごとに数える。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math> を厳密に下回る個数、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi></mrow></math> を厳密に上回る個数は、平行移動した多項式の符号変化で計算できる。各個数は固定部分と、ある厳密な片側条件が成立したときに加わる1から成る。したがって各組は外枠を狭めるか、開区間を一つ除くか、不可能・無条件のいずれかになる。</li>
+<li>外枠を一つにまとめ、他の開区間に含まれる除外を削る。残る各除外には互いに異なる左端と右端の印が必要である。元の印は高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>N</mi></mrow></math> 個なので、除外は高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 個。除外 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x02212;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x02212;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02265;</mo><mn>0</mn></mrow></math> と書ける。ここまでが <code>record</code> の処理。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> の検査はまだ必要である。</li>
+<li><a href="condition.html">第2稿</a>の多項式条件付き探索で、積の実現可能性、両端の外包、六項の有理数報告と上限を計算する。真の最小誤差 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> と出力上限 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math> は任意の正の入力精度 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> に対して <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x02264;</mo><mi>J</mi><mo>&#x0003C;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>&#x003B7;</mi></mrow></math> を満たす。熱と半離散増分の半幅を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub></mrow></math> とすれば各項の誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> 以下で、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0">max</mo><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>。真の最小誤差と目標が等しい場合も有理数の上限の丸めによらず判定する。</li>
+</ol>
+<p><strong>穴の個数をさらに絞れる理由。</strong> 実現できる積の各連結成分から一つずつ値を選ぶ。二つの成分の間で破れる計器数の条件を一つ選ぶと、その計器群は穴の前後で、圧力を小さい順に並べた連続する順位の組をちょうど占有する。穴をまたぐと組は1順位だけずれる。穴ごとの計器群の指示ベクトルは、割当行列の前後差を作用させると対応する穴だけが残るので一次独立である。一方、最初の割当では符号の偶奇により、全ての組は0始まりの <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math> の組み合わせになる。この次元が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn><mi>&#x0230B;</mi></mrow></math> である。等間隔の圧力列と、隣り合う3順位のうち2順位を必要とする計器対を重ねてこの数を実現する。詳しい証明は論文5・6節を参照。この段落は <strong>Lean による形式証明の対象外</strong> である。</p>
+<p><code>reduce</code> は開区間が重なる場合だけ結合し、その両端で実現可能性を調べる。両方が可能なら穴、片方だけなら外枠を狭める。整合する積が存在すると確認した後で、両端が不可能な除外は取り除ける。根拠は物理的に可能な積と外枠の交わりが区間になること。開区間同士が一点で接する場合はその一点を残す。この補助計算は通常の数学的証明と独立検算に基づき、六項保証の実行経路から分けている。</p>
+<h2 id="幅を逆算する">幅を逆算する</h2>
+<p>冒頭の3区画に戻り、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0">max</mo><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3</mn><mi>w</mi><mo>&#x02212;</mo><msup><mi>w</mi><mn>3</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math> とおく。積は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>486</mn><mo>&#x02264;</mo><mi>C</mi><mo>&#x02264;</mo><mn>490</mn></mrow></math> のうち <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mi>C</mi><mo>&#x02212;</mo><mn>488</mn><mo stretchy="false" lspace="0" rspace="0">&#x0007C;</mo><mo>&#x02265;</mo><mi>v</mi></mrow></math> となるものに限られる。これは <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>5</mn></mrow></math> に対して <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>z</mi><mi>i</mi><mn>6</mn></msubsup><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>60</mn><mo>&#x0002B;</mo><mn>3</mn><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow><mo>&#x02264;</mo><mn>6</mn></mrow></math> と同じである。実現可能な報告の誤差を自由な報告の誤差で割った比は</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><mi>R</mi></mfrac><mo>&#x0003D;</mo><mo lspace="0.17em" rspace="0.17em">max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mfrac><mrow><mn>243</mn><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>v</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>488</mn><mo>&#x02212;</mo><mi>v</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002E;</mo></mrow></math></div>
+<ul>
+<li>希望する比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">]</mo></mrow></math> が有理数なら、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></math> 回の二分法で <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><mi>k</mi><mo>&#x02264;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>l</mi><mo stretchy="false">&#x00029;</mo></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>l</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02264;</mo><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>n</mi></mrow></msup></mrow></math> を満たす有理数の半幅 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></math> が手に入る。</li>
+<li>ぴったり実現できるかは別に判定する。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> を返す。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mi>w</mi><mo>&#x02212;</mo><msup><mi>w</mi><mn>3</mn></msup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>488</mn><mi>k</mi><mo>&#x02212;</mo><mn>486</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>243</mn><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math> が必要である。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> の既約分母を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> とすると左辺の既約分母は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>b</mi><mn>3</mn></msup></mrow></math> になる。右辺の分母を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> とし、二分法で幅 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mi>D</mi></mrow></math> 未満に絞れば、残った候補は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mi>D</mi><mi>u</mi><mi>&#x0230B;</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mi>D</mi></mrow></math> のみ。最後に <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02264;</mo><mi>w</mi><mo>&#x02264;</mo><mn>2</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>k</mi></mrow></math> を確かめる。</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math> では右辺が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>164</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>163</mn></mrow></math> で、分母は立方数ではない。この3区間の配置では有理数の半幅で厳密には実現できない。一方、<a href="condition.html">第2稿の六次計器</a>ならこの有理数をそのまま使える。ほかの区間配置については、この判定からは結論できない。</li>
+</ul>
+<h2 id="実行する">実行する</h2>
+<p><code>research</code> で<a href="../../README.md">共通の準備</a>を済ませてから実行する。</p>
+<pre><code class="language-sh">python3 verify.py window --keep
+python3 -B run.py window &lt;&lt;'END'
+row solve 3 2 8 0 1/112 1/100 1 1/112 12 87/7 411/28 4 6 4 6 2 8 ? 1/735
+one nested 1 1/100 ? 2/2205 1/735 4/2205
+two design 3/2 8
+three design 1215/779 6
+cols width 3/2
+raw record 3 2 8 0 1/112 1/100 1 1/112 12 87/7 411/28 4 6 4 6 2 8
+test test 3 2 8 0 1/112 1/100 1 1/112 12 87/7 411/28 4 6 4 6 2 8 ? 485 486 487 488 489 490 491
+lost solve 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 4 5
+tight refine 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 8 4 6 ? 1/500
+touch reduce 5 2 8 0 1/112 1/100 1 1/112 20 145/7 685/28 1275/28 681/4 3 319/64 3 319/64 321/64 7 321/64 7 2 8
+touch-test test 5 2 8 0 1/112 1/100 1 1/112 20 145/7 685/28 1275/28 681/4 3 319/64 3 319/64 321/64 7 321/64 7 2 8 ? 3023999/100 30240 3024001/100
+END
+</code></pre>
+<p>実行結果は次のとおり。</p>
+<pre><code class="language-text">row solve 10 1 124259/256 125465/256 27648/125465 27648/124259 16671744/15590155435 4/1626849 16671744/15590155435 22605174273/109131088045 3452184576/15590155435 3/7 -1391114/1626849 -3316/1361672613 11102096/1134273286629 LT/GT
+one nested 0 1 486/1 490/1 54/245 2/9 2/2205 4/1626849 2/2205 457/2205 488/2205 3/7 -1391114/1626849 -3316/1361672613 11102096/1134273286629 EQ/GT LT/GT LT/EQ
+two design none 1567/1024 3135/2048 6273242541747/4183252137151 29061793449/19366829837
+three design 3/2 767/512 3/2 1215/779 1261233411/806744143
+cols width 9/8 1215/779 4/1 6/1 7/2 13/2 2/1 8/1
+raw record 470/1 506/1 1 486/1 490/1
+test test NO YES NO NO NO YES NO
+lost absent
+tight refine 8 1 503/8 515/8 512/3605 512/3521 3072/1813315 8/4880547 3072/1813315 257482/1813315 260608/1813315 2/7 -2782228/4880547 -6632/4085017839 22204192/3402819859887 1/100
+touch reduce 30120/1 30360/1 2 32469885669375/1073741824 30240/1 30240/1 32470019846145/1073741824
+touch-test test NO YES NO
+</code></pre>
+<p><code>row</code> では上限 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><mn>16671744</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>15590155435</mn></mrow></math> を得る。末尾の <code>LT/GT</code> は、目標 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>735</mn></mrow></math> を自由な報告だけが下回れることを示す。<code>one</code> は同じ観測に特化して既知の両端を使い、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><mi>R</mi><mo>&#x0003D;</mo><mn>2</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn></mrow></math> を達成する。<code>two</code> では半幅 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1567</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>1024</mn></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3135</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2048</mn></mrow></math> の間に実数解があり、誤差比の挟み幅は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>256</mn></mrow></math> 以下である。<code>three</code> では有理数解 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math> が得られる。</p>
+<p><code>raw</code> の外枠は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>470</mn><mo>&#x0002C;</mo><mn>506</mn><mo stretchy="false">]</mo></mrow></math>、除く穴は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>486</mn><mo>&#x0002C;</mo><mn>490</mn><mo stretchy="false">&#x00029;</mo></mrow></math>。外枠と穴だけなら通る485と491が、<code>test</code> では行列条件により退けられる。<code>touch</code> では二つの穴が30240で接しており、<code>touch-test</code> がこの一点を残す。<code>lost</code> は入力の書式と範囲は正しいが、履歴と計器の両方に合う流れがない例である。<code>tight</code> では <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><mn>3072</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>1813315</mn></mrow></math> が目標 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>500</mn></mrow></math> を下回る。</p>
+<h3 id="入出力の読み方">入出力の読み方</h3>
+<p>入力は1行1件で半角スペース区切り。先頭に任意の空白なしの識別子を置く。数値は整数または正の分母をもつ分数で、<code>N</code>、<code>m</code>、<code>n</code> は非負の整数。<code>?</code> も独立した語として区切る。角括弧は省略可能な部分を表す。</p>
+<pre><code class="language-text">id solve  N a b s t eta m h... M0...M(N-1) l1 u1 ... lN uN [? K...]
+id refine N a b s t eta m h... M0...M(N-1) l1 u1 ... lN uN ? K
+id record N a b s t eta m h... M0...M(N-1) l1 u1 ... lN uN
+id reduce N a b s t eta m h... M0...M(N-1) l1 u1 ... lN uN
+id test   N a b s t eta m h... M0...M(N-1) l1 u1 ... lN uN ? C...
+id nested w eta [? K...]
+id design k n
+id width w
+</code></pre>
+<ul>
+<li><code>h...</code> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> 個の刻み、次の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 個は履歴、最後の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>N</mi></mrow></math> 個は下端・上端の組である。<code>eta</code> は正の精度。<code>solve</code> は積の実現可能性を全域で調べ、指定された全目標と比較する。<code>nested</code> は論文8節と同じ観測、時刻、刻みの専用計算である。</li>
+<li><code>solve</code> と <code>nested</code> の成功時の出力は、識別子、方式、積の二分探索の深さ、指数関数近似の次数パラメータ、積の下限・上限、衝撃波加熱の下限・上限、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo>&#x0002C;</mo><mi>J</mi></mrow></math>、六項、各目標の <code>自由/実現可能</code> の順。六項は自由な報告であり、特定の流れそのものを返す機能は含まれない。</li>
+<li><code>refine</code> は自由な最小誤差が目標を厳密に下回るとき、上限もそれを下回るまで精度を上げる。比較ラベルの代わりに使用した最終精度を返す。同値を含む未達は <code>unattainable</code>。</li>
+<li><code>record</code> と <code>reduce</code> は識別子、方式、外枠の両端、穴の数、各穴の両端を返す。<code>record</code> の逆転した外枠は空集合を表し、正順でも実現可能性は未確定。<code>test</code> は指定した各積が観測全体と整合するかを <code>YES</code>、<code>NO</code> で返す。</li>
+<li><code>design</code> は目標比と精度の指数を受け、厳密解または <code>none</code>、近似用の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0002C;</mo><mi>u</mi><mo>&#x0002C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>l</mi><mo stretchy="false">&#x00029;</mo></mrow></math> を返す。<code>width</code> は半幅を受け、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x0002C;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo stretchy="false">&#x00029;</mo></mrow></math> と3組の端点を返す。</li>
+<li>書式不正は <code>malformed</code>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x02260;</mo><mn>4</mn><mi>N</mi></mrow></math>、下端と上端の逆転、刻みの和の不一致などは <code>domain</code>。定義域内で整合する流れが一つもないと <code>solve</code>、<code>refine</code>、<code>reduce</code> は <code>absent</code> を返す。</li>
+</ul>
+<h2 id="検算と再現">検算と再現</h2>
+<pre><code class="language-sh">python3 -B examples/check_window.py build/window-cases
+diff records/window/summary.json build/window-cases/summary.json
+diff records/window/audit.csv build/window-cases/audit.csv
+diff records/window/grids.json build/window-cases/grids.json
+python3 -B examples/check_window.py build/window-time --timing
+</code></pre>
+<p><a href="../../records/window/summary.json">検算の集計</a>と<a href="../../records/window/audit.csv">各件の記録</a>を収録した。全401入力のうち31件は拒否条件を確認するための入力で、個別記録は残り370件が対象。独立な有理数計算で107件の <code>record</code> と619点の可否を確認した。<code>reduce</code> の80件は整合62件と空集合18件。誤差比較111組のうち46組で自由と実現可能のラベルが異なった。計222判定のうち43件は等号で、目標を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>71</mn></mrow></msup></mrow></math> だけずらす検査も含む。逆算48件は有理根の候補を別に列挙し、10件で厳密解あり、38件で厳密解なし。全ての近似区間も検査した。</p>
+<p>論文10節の<a href="../../records/window/grids.json">有限格子での反例探索</a>では、2〜6区画の所定の履歴と格子上で、区間の重複を許す630,652通りを調べた。圧力ごとの単調な枝から区間像を求め、未使用の順位へ割り当てる方法で全ての可能性を数えた。5区画のみ構成で用いた局所範囲を検査した。各区画数で上限を達成する例があり、反例は見つからなかった。別途、3〜16区画で上限を達成する構成も局所範囲の区間像と照合した。任意の区画数の結論は論文の数学的証明による。</p>
+<p>Lean 4.19.0 の同一プロセスを Apple M4 Max で動かし、3通りの半幅と目標数0件・3件を組み合わせた。各条件で予備1組の後に順序を交替して4組を測った。<a href="../../records/window/timings.csv">全24組の実測</a>と<a href="../../records/window/medians.csv">中央値</a>を収録した。例えば半幅1、目標3件では、一般法が16.763秒、専用計算が0.694ミリ秒だった。入出力を含み、プロセスの起動と Python での検算は除く。専用計算は観測を固定し、証明済みの両端と誤差比の式を使う。並列作業中の一台での測定であり、一般の計器配置や流体シミュレーション本体の高速化率は判断できない。</p>
+<p><a href="../../records/window/audit.txt">Lean 監査</a>は依存先を含む540モジュールを対象とし、ソースに明示した定理・補題は2,608件。<code>Window</code> で始まる24モジュールの102件と、既存の39件を<a href="../../records/window/claims.tsv">対応表</a>にまとめた。カーネル再検査では安全な宣言8,184件、自動生成分を含む定理5,350件を照合した。証明以外の除外は3,394件で、同じ名前・型・証明をもつ定理の重複13件は同一性を確認して一度だけ数えた。</p>
+<p>本稿は査読前である。Hall の代表元定理、<a href="https://ijcai.org/proceedings/2003/36" rel="noreferrer">区間と割当の先行研究</a>、<a href="https://arxiv.org/abs/2203.08727" rel="noreferrer">係数を固定した実根多項式の研究</a>、<a href="https://doi.org/10.1016/0885-064X(88)90009-X" rel="noreferrer">実現可能性を要求する推定法</a>などとの関係は論文12節に記した。優先性は未確定。数学的検討、Lean 証明、実装、検算、原稿作成に AI 支援を使用した。形式証明の範囲は<a href="../../records/window/claims.tsv">対応表</a>を参照。文字列の解釈、<code>reduce</code> の組み合わせ部分、実行時間、有限格子の探索、定理3とその系は形式証明の範囲外である。</p>
+</main></div>
+</body>
+</html>

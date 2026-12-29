@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>27,648個の球を、候補一つで見分ける · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#folded-wall"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/folded-wall.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 6ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#再現">再現</a></nav>
+<main class="note"><p class="tag"><i>15</i>計算した値を確かめる</p><h1>27,648個の<wbr>球を、<wbr>候補一つで<wbr>見分ける</h1><p class="answer">できます。<wbr>形の<wbr>幅と<wbr>計算の<wbr>誤差が<wbr>小さければ、<wbr>調べる<wbr>物体は<wbr>一つで<wbr>足ります。</p>
+
+<p>規則配置した物体の中に点が含まれるかを、一つの候補だけで決める条件を <a href="../pdf/folded-wall.pdf">論文</a> にまとめた。<a href="../../../kasumi-vector/OBJECTS.md" class="outside">実装と操作</a> には任意モデルの読込手順もある。</p>
+<p>軸ごとに、物体の半幅とアドレス計算の誤差上限の和が配置間隔の半分より小さければ、丸めて配列の範囲に制限した添字だけを調べてよい。等号で破れる例と、選ばなかった物体までの距離下限も証明した。複製のない軸にはこの制限を課さない。判定に使う形状や符号の丸め誤差まで含めるには別の証明が要る。</p>
+<h2 id="再現">再現</h2>
+<p>リポジトリのルートから実行する。Metal を含む Xcode と Apple Silicon の Mac を使う。Lean は <a href="../../README.md">研究索引</a> の手順で準備する。</p>
+<pre><code class="language-sh">cd research
+python3 -B verify.py folded-wall
+cd ../kasumi-vector
+make objects-check
+make array-benchmark
+for group in pack bed vanes mirror fork; do
+    build/check-walls &quot;$group&quot; 128 160 300
+done
+for group in sphere side partition zero; do
+    build/check-walls &quot;$group&quot; 128 160 240
+done
+</code></pre>
+<ul>
+<li><a href="../../records/folded-wall/audit.txt">機械検証記録</a> と <a href="../../records/folded-wall/claims.tsv">定理対応表</a> は実数・整数上の主張に対応する。形状の反復自体には先行例がある。優先権の主張はしない。</li>
+<li><a href="../../records/folded-wall/array.csv">構築時間</a> は M4 Max の GPU 上で計測した。中心を事前計算した全件走査と、実際のアプリの一括配置を比較する。順序を交替し、短い方だけ50回をまとめて割った。27,648個の生成で比の中央値は約1,150倍。空間索引や他研究室のコードとの比較、流体計算全体の高速化率には使えない。</li>
+<li><a href="../../records/folded-wall/pack.csv">密配置</a> は 192×128×96 の全セルで整数式と一致し、独立した連結成分を27,648個確認した。圧力格子の球体積は滑らかな球より約30.4%小さい。この粗さで実物の抗力精度を主張できない。<a href="../../records/folded-wall/bed.csv">疎配置</a> は288個。</li>
+<li><a href="../../records/folded-wall/sphere.csv">球</a> と <a href="../../records/folded-wall/side.csv">移動後</a> の煙の広がり、<a href="../../records/folded-wall/partition.csv">仕切り</a> 上の漏れ、<a href="../../records/folded-wall/zero.csv">無加熱</a>、<a href="../../records/folded-wall/fork.csv">分岐</a>、<a href="../../records/folded-wall/vanes.csv">羽根</a> と <a href="../../records/folded-wall/mirror.csv">反転</a> の回転指標を収録した。240ステップの先行記録には後で追加した <code>spin_y</code> と <code>band_dye</code> の列がない。<code>gpu_ms</code> は各記録時の更新1回の GPU 時間で、読戻しや描画を含まない。</li>
+<li>固定した壁を扱う。自由運動する多体と気液の双方向連成は別の実験である。</li>
+</ul>
+</main></div>
+</body>
+</html>

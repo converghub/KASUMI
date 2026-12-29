@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>100万個の粒を、崩れる水の中で動かす · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#many-body"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/many-body.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 7ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#結論">結論</a><a href="#実験と再現手順">実験と再現手順</a></nav>
+<main class="note"><p class="tag"><i>17</i>計算した値を確かめる</p><h1>100万個の<wbr>粒を、<wbr>崩れる<wbr>水の<wbr>中で<wbr>動かす</h1><p class="answer">100万個と<wbr> 209万7,152個を、<wbr>それぞれ12秒<wbr>分動かしました。<wbr>水の<wbr>量を<wbr>切り<wbr>そろえる<wbr>処理で<wbr>失われる<wbr>水の<wbr>上限も、<wbr>証明しました。</p>
+
+<p><a href="../pdf/many-body.pdf">論文</a> · <a href="../../papers/many-body.typ">原稿</a> · <a href="../../records/many-body/claims.tsv">定理と宣言の対応</a> · <a href="../../records/many-body/check.py">記録の検算</a></p>
+<h2 id="結論">結論</h2>
+<p>気液がそれぞれ流出可能量を守る閉じた等体積の格子では、体積率を区間 [0,1] に切る操作による全体の水の損失は、各セルでの正味流入量の絶対値を加えた値の半分以下になる。どの流束配置でも、全セルを液体で満たすとこの上限に達する。セルの水量を直接測る場合に、流出超過と保存時の差を加える式も示した。接触では、全ての二体衝突が弾性でも、次数で重み付けして同時に更新すると正四面体の配置で運動エネルギーの 8/9 が消える。</p>
+<p>Lean で証明したのは有限な体積移動と、接触の凸性・仕事・係数に関する実数の命題。二体の幾何、流体更新全体や GPU の各演算は証明の対象外。誤差上限を各区間で求めるには、時刻ごとの流束や書込み誤差も必要になる。保存した161時点の最大値からは全履歴を逆算できない。</p>
+<h2 id="実験と再現手順">実験と再現手順</h2>
+<p><a href="https://www.jstage.jst.go.jp/article/jscejam/70/2/70_I_185/_article/-char/ja/" rel="noreferrer">丸山・青木・牛島の第5節</a> を比較の起点にした。<a href="../../../kasumi-transport/README.md" class="outside">実装の説明</a> に対し、物体体積の合計をそろえた100万体と209万7152体の試験を行った。物体体積約278.82 m³ 分の流体を排除しない。格子・形状・接触・連成条件に相違があり、原研究との同精度での高速化や実験との一致は主張できない。</p>
+<p>以下はリポジトリ直下から実行する。実験用の版は作業中のブランチと分ける。再実行には macOS、Apple GPU、Metal コンパイラ、数 GiB のメモリが必要。<code>safe1</code> と <code>safe2</code> は実験時のファイル名であり安全性を表さない。</p>
+<pre><code class="language-sh">python3 research/records/many-body/check.py
+(cd research &amp;&amp; python3 verify.py many-body)
+git worktree add --detach ../kasumi-wp17 a3ebd27a2d8d8416e45fc7a86c4e12fdfdc0741e
+cd ../kasumi-wp17/kasumi-transport
+make
+build/transport --million --sub 6 --beta .62 --steps 4000 --every 25 --limit .88 &gt; build/one.csv
+build/transport --n 512 --grid 256 32 256 --a .03359375 --c .028125 --sub 6 --beta .62 --steps 4000 --every 25 --limit .88 &gt; build/two.csv
+</code></pre>
+<p>両実験とも出力間隔 0.003 秒、計4000区間。初回と25区間ごとに全場の検査を実施した。<code>safe1.csv</code> と <code>safe2.csv</code> は完走記録。経過秒 332.883 と 975.253 は初期化を除き読出しを含む。<code>.log</code> にある合計接触数は同じ組合せを複数回数える。重なりは移動前の検出値。<code>first-million</code> は以前の接触設定で、<code>long-million</code> は時間刻みを自動調整する前に852区間で停止した対照。いずれも当時の記録であり、この固定版の再実行対象は完走2例だけである。</p>
+<h3 id="旧版の注意点">旧版の注意点</h3>
+<p>固定版の <code>Run.mm</code> には、残り時間を倍精度で引くと微小な追加ステップを受け入れる場合がある。検算で再現した場合は 2⁻³³ 秒となり、貫入補正の速度が過大になる。実験中の全時間刻みは記録していないため発生の有無は不明。実験結果を設計に直接使わない。</p>
+</main></div>
+</body>
+</html>

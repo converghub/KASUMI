@@ -622,6 +622,9 @@ function commands() {
     { label: '新しい計算', icon: 'plus', act: () => view('home') },
     { label: '計算の履歴をすべて見る', icon: 'layers', words: 'りれき 過去', act: openHistory },
     { label: '物性表から加熱を絞る', icon: 'table', words: '熱力学 エントロピー CSV 証明 範囲', act: openThermo },
+    ...($('papers').hidden
+      ? []
+      : [{ label: '論文を読む', icon: 'book', words: '論文 解説 証明 研究 PDF', act: () => $('papers').click() }]),
     { label: '明るさを切り替える', icon: 'half', words: 'テーマ ダーク ライト', act: flip },
     { label: '使い方', icon: 'help', words: 'ヘルプ', act: help },
   ];
@@ -718,6 +721,11 @@ async function start() {
   dismissable($('history'));
   dismissable($('thermo'));
   $('openThermo').onclick = openThermo;
+  // The guide opens in a window of its own and starts with the same look.
+  $('papers').hidden = !(await request('papers').catch(() => false));
+  $('papers').addEventListener('click', () => {
+    $('papers').search = '?tone=' + document.documentElement.dataset.theme;
+  });
   $('search').oninput = $('filter').onchange = () => historyList();
   $('theme').onclick = flip;
   $('keys').onclick = help;

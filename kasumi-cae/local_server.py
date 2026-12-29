@@ -233,11 +233,46 @@ def settings(root, change=None):
     return kept
 
 
+def library(root):
+    """The guide to the papers and the files it links to, by served path."""
+    root = root.resolve()
+    guide = root / "output/guide"
+    try:
+        linked = json.loads((guide / "files.json").read_text(encoding="utf-8"))
+        own = [f for f in guide.iterdir() if f.suffix in (".html", ".css", ".js")]
+        items = own + [root / name for name in linked]
+    except (OSError, ValueError, TypeError):
+        return {}
+    found = {}
+    for item in items:
+        item = item.resolve()
+        if item.is_file() and item.is_relative_to(root):
+            found["papers/" + item.relative_to(root).as_posix()] = item
+    return found
+
+
+# The guide shows sources beside the papers. They open as text.
+PAGES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".pdf": "application/pdf",
+    ".svg": "image/svg+xml; charset=utf-8",
+    ".png": "image/png",
+}
+
+
 class Server(ThreadingHTTPServer):
     # The page opens one connection per file, about forty at once. The
     # default queue of five drops some of them.
     request_queue_size = 128
     daemon_threads = True
+
+
+RULES = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+# The demonstrations of the papers are single files. They can draw, but they
+# cannot call the service or load anything.
+SOLO = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -252,7 +287,7 @@ class Handler(BaseHTTPRequestHandler):
         # Keep the random session URL out of request logs.
         pass
 
-    def headers_for(self, length, kind, status=200):
+    def headers_for(self, length, kind, status=200, rules=RULES):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(length))
@@ -262,13 +297,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
+            rules,
         )
 
-    def send(self, data, kind="application/json; charset=utf-8", status=200):
+    def send(self, data, kind="application/json; charset=utf-8", status=200, rules=RULES):
         if not isinstance(data, bytes):
             data = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
-        self.headers_for(len(data), kind, status)
+        self.headers_for(len(data), kind, status, rules)
         self.end_headers()
         self.wfile.write(data)
 
@@ -385,6 +420,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(
                 item.read_bytes(), kind + ("; charset=utf-8" if text else "")
             )
+        elif path in srv.library:
+            item = srv.library[path]
+            solo = item.suffix == ".html" and "/output/guide/" not in path
+            return self.send(
+                item.read_bytes(),
+                PAGES.get(item.suffix, "text/plain; charset=utf-8"),
+                rules=SOLO if solo else RULES,
+            )
+        elif path == "papers":
+            return self.send("papers/output/guide/index.html" in srv.library)
         elif path == "settings":
             return self.send(settings(jobs.root))
         elif path == "thermo/examples":
@@ -483,6 +528,7 @@ def application(root):
         if f.suffix in (".js", ".css", ".html", ".svg", ".jpg")
     }
     server.static[""] = static / "index.html"
+    server.library = library(pr.ROOT.parent / "research")
     return server
 
 

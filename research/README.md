@@ -4,6 +4,8 @@
 
 ## 論文
 
+はじめて読む場合は、日本語の案内ページ [output/guide/index.html](output/guide/index.html) をブラウザーで開いてください。24本の問い、答え、図の読み方、あてはまる範囲を1画面から選べます。各稿の日本語の解説も、数式を組んだ形で読めます。KASUMI CAE では、左のメニューの「論文を読む」から同じページが開きます。
+
 | 番号 | 研究上の問い | 原稿と証明 |
 |---|---|---|
 | 01 | 衝撃波加熱と誤差を同時に推定するとき、収支と実現可能性を保つために精度をどれだけ譲る必要があるか | [英語論文](output/pdf/pressure.pdf) · [編集用原稿](papers/pressure.typ) · [日本語要旨](records/pressure/README.md) · [圧力帯ごとの最良定数](proofs/formal/BoxUniversal.lean) · [六成分の定理](proofs/formal/BoxSix.lean) · [数値例を実行](records/ledger/README.md) |
@@ -77,3 +79,13 @@ uv run --no-project --with typst==0.15.2 python typeset.py
 ```
 
 出力は `output/pdf/` です。引数で `pressure` のように原稿の名前を指定できます。版面・数式・グラフはテキスト原稿に含めており、コンパイラの内蔵フォントだけを使います。原稿、図、実行時間、入力の解釈や先行研究の判断まで Lean の証明が検証するわけではありません。
+
+### 日本語の案内ページを作り直す
+
+```sh
+cd research
+uv run --no-project --python 3.12 --with pymupdf==2.3 --with markdown-it-py==4.4.0 \
+  --with latex2mathml==3.81.1 --with budoux==0.11.0 python guide/build.py
+```
+
+要点の文章は [guide/papers.toml](guide/papers.toml)、図は `output/pdf/` の PDF、くわしい解説は `records/*/README.md` から取ります。どれかを直したら作り直してください。末尾に `--check` を付けると、書き込まずに、`output/guide/` が最新かどうかだけを調べます。読めない数式や切れたリンクがあると、エラーで止まります。

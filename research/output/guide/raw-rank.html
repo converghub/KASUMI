@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>計器の区別を失っても、条件は二つで足りる · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<header class="bar"><a class="brand" href="index.html" aria-label="論文の一覧へ"><svg width="27" height="23" viewBox="0 0 40 34" fill="none" aria-hidden="true"><path d="M2 11H10C19 11 18 3 28 3H37M2 17H9C20 17 18 9 28 9H37M2 23H10C19 23 18 31 28 31H37M16 17H22" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><circle cx="29" cy="18" r="4.7" fill="currentColor"/></svg><span>KASUMI の論文</span></a>
+<a class="ghost" href="index.html#raw-rank"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>図と要点</a><span class="gap"></span><a class="ghost" href="../pdf/raw-rank.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>PDF 15ページ</small></a>
+<button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<div class="sheet"><nav class="contents" aria-label="この解説の目次"><a href="#二つの区画で考える">二つの区画で考える</a><a href="#使える条件">使える条件</a><a href="#解法">解法</a><a href="#実行例">実行例</a><a href="#再計算と実行時間">再計算と実行時間</a></nav>
+<main class="note"><p class="tag"><i>08</i>衝撃波の加熱を見積もる</p><h1>計器の<wbr>区別を<wbr>失っても、<wbr>条件は<wbr>二つで<wbr>足りる</h1><p class="answer">圧力が<wbr> N 個なら<wbr>条件は<wbr> 2N 個ありますが、<wbr>そのうち<wbr>二つだけで<wbr>足ります。</p>
+
+<p><strong>計器がどの区画を測ったか分からなくても、各区間の下端と上端を同じ順序に並べられる場合、元の順位条件を高々二つ残せば、圧力列の全候補を保存できる。</strong> 条件を一つまで減らすことは一般にはできない。圧力列が存在しない場合も含めて証明した。<a href="../pdf/raw-rank.pdf">英語論文</a>・<a href="../../papers/raw-rank.typ">組版ソース</a>・<a href="../../records/raw-rank/claims.tsv">定理の対応表</a>・<a href="../../records/raw-rank/audit.txt">監査記録</a>を収録した。</p>
+<p>追加測定の前から持っている低次の履歴はすべて残す。二つという数は、区画ごとの誤差区間を読み終えた後で選ぶ<strong>側・しきい値・許す個数</strong>の組の数である。計器が2台あればよいという意味ではない。</p>
+<h2 id="二つの区画で考える">二つの区画で考える</h2>
+<p>圧力比がともに <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">]</mo></mrow></math> にあり、和が10だと分かっている。二つの計器は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">]</mo></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>5</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">]</mo></mrow></math> を返した。小さい順に <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x02212;</mo><mi>d</mi><mo>&#x0002C;</mo><mn>5</mn><mo>&#x0002B;</mo><mi>d</mi></mrow></math> と書くと、もともと <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x02264;</mo><mi>d</mi><mo>&#x02264;</mo><mn>3</mn></mrow></math>。次の二つを残せば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02264;</mo><mi>d</mi><mo>&#x02264;</mo><mn>2</mn></mrow></math> が得られる。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>保持する条件</th>
+<th>圧力比への制約</th>
+<th>積 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>64</mn><mo>&#x02212;</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></math> への制約</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 を超えるものは 0 個以下</td>
+<td>大きい方が 7 以下</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02265;</mo><mn>60</mn></mrow></math></td>
+</tr>
+<tr>
+<td>4 を超えるものは 1 個以下</td>
+<td>小さい方が 4 以下</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x02264;</mo><mn>63</mn></mrow></math></td>
+</tr>
+</tbody>
+</table></div>
+<p>個数を消して両方とも 4 以下と読めば、和 10 と矛盾する。しきい値は二つとも上端由来だが、積に対しては反対側の端を固定する。<a href="../../proofs/formal/RawRankSharp.lean">一つのしきい値を任意に選んでも足りない証明</a>は、履歴と両立する積 55, 63, 64 のうち真ん中だけを許す単一の片側条件はないことを使う。</p>
+<p>評価時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>112</mn></mrow></math> では衝撃波加熱は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>64</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>7</mn><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math>。区間情報を失えば最適誤差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>9</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>770</mn></mrow></math> となる。二つの条件があれば</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>H</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>64</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>441</mn><mo>&#x0002C;</mo><mn>16</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>105</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><mover accent="true"><mi>H</mi><mo stretchy="true">&#x00302;</mo></mover><mo>&#x0003D;</mo><mn>328</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mn>8</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2205</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p>調和平均 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>2520</mn><mo lspace="0" rspace="0">&#x0002F;</mo><mn>41</mn></mrow></math> で中心が実現する。圧力比自体を求める必要はない。</p>
+<h2 id="使える条件">使える条件</h2>
+<p>対象は<a href="pressure.html">第1稿の対向衝撃波列</a>と所定の有限体積更新。流動化した等方圧の固相、気相、液相にすべりとせん断があり、各区画の実効圧力比 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>a</mi><mo>&#x02264;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02264;</mo><mi>b</mi></mrow></math>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>、時刻 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mo>&#x0002C;</mo><mi>t</mi><mo>&#x02208;</mo><mo stretchy="false">[</mo><mn>0</mn><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">]</mo></mrow></math>、刻みは非負で合計 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> とする。履歴 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>M</mi><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></math> は誤差なしで必要である。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>i</mi></msub><msubsup><mi>p</mi><mi>i</mi><mi>j</mi></msubsup></mrow></math> として</p>
+<div class="formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mfrac><mn>1</mn><mrow><mn>32</mn><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>M</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>4</mn><mi>N</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>M</mi><mi>j</mi></msub><mo>&#x02212;</mo><msub><mi>M</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>T</mi><mo>&#x0002B;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>P</mi><mi>j</mi></msub><mo>&#x0002B;</mo><mn>3</mn><msub><mi>P</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>追加の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 組は閉区間で、各区画をちょうど一度ずつ測る。しきい値に一致するものは超過数に含めない。下端で昇順、同じ下端では上端で昇順に並べ、上端も昇順になることを確認する。重なり、重根、幅ゼロ、異なる幅を許す。例えば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mn>2</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mo stretchy="false">[</mo><mn>4</mn><mo>&#x0002C;</mo><mn>6</mn><mo stretchy="false">]</mo></mrow></math> のような入れ子は扱わない。下端と上端を別々に整列すると <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>7</mn><mo stretchy="false">&#x00029;</mo></mrow></math> を誤って受理するためである。</p>
+<h2 id="解法">解法</h2>
+<ol>
+<li><a href="condition.html">正確な低次履歴</a>から <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x0220F;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x0002B;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> の定数項 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><msub><mo>&#x0220F;</mo><mi>i</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mn>3</mn><mo stretchy="false">&#x00029;</mo></mrow></math> 以外の係数を決める。実根と圧力範囲は三つの半正定値条件に変換する。</li>
+<li><a href="../../proofs/formal/RawRankMatching.lean">並べ替えの証明</a>により、0 から数えた第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> 区間 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>L</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>U</mi><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math> について、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>i</mi></msub></mrow></math> を下回るものは高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> 個、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>U</mi><mi>i</mi></msub></mrow></math> を上回るものは高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x02212;</mo><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> 個と要求する。これで区間と圧力の全対応を試す必要がなくなる。</li>
+<li><a href="../../proofs/formal/RawRankRanks.lean">符号変化による個数計算</a>を使う。しきい値ごとに変数を平行移動すると、定数項だけが <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> で変わる。係数に含まれるゼロを除くと、各条件は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> の閉じた片側区間、全域、空集合のいずれかになる。<a href="../../proofs/formal/RawRankRecord.lean">下端が最大と上端が最小の条件</a>を選ぶ。</li>
+<li><a href="../../proofs/formal/RawRankCorners.lean">両端が半正定値検査に通れば</a>、その間のすべての積が実現する。実現可能な両端を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi><mo>&#x0002C;</mo><mi>u</mi></mrow></math> とすれば <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>A</mi><mo>&#x0002B;</mo><mi>B</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mi>C</mi></mrow></math> の形なので、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>l</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>H</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math> が六成分最大絶対誤差の最小値。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0003D;</mo><mn>2</mn><mi>l</mi><mi>u</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>l</mi><mo>&#x0002B;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo></mrow></math> で実現でき、<a href="../../proofs/formal/RawRankRealizable.lean">一つの流れと整合する実数報告を要求しても同じ最適値</a>になる。第2稿で見た割増しは生じない。</li>
+<li><a href="../../proofs/formal/RawRankOptimal.lean">直接計算</a>では <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x0003E;</mo><mn>0</mn></mrow></math> なら半離散解の精度を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo lspace="0.17em" rspace="0">min</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003B7;</mi><mo>&#x0002C;</mo><mn>2</mn><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo stretchy="false">&#x00029;</mo></mrow></math> に合わせることで有理数の報告でも上限 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><msub><mi>R</mi><mo>&#x0002A;</mo></msub></mrow></math> を達成する。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003C;</mo><mi>&#x003B7;</mi><mo lspace="0" rspace="0">&#x0002F;</mo><mn>2</mn></mrow></math>。端点が未確定の場合は<a href="../../proofs/formal/RawRankVerified.lean">一般法</a>で存在判定と探索を行い <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x02264;</mo><mi>J</mi><mo>&#x0003C;</mo><msub><mi>R</mi><mo>&#x0002A;</mo></msub><mo>&#x0002B;</mo><mi>&#x003B7;</mi></mrow></math> とする。どちらでも目標と真の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mo>&#x0002A;</mo></msub></mrow></math> の大小・等号を判定する。</li>
+</ol>
+<h2 id="実行例">実行例</h2>
+<p><code>research</code> で<a href="../../README.md">共通の準備</a>を済ませてから実行する。</p>
+<pre><code class="language-sh">python3 verify.py raw-rank --keep
+python3 -B run.py raw-rank &lt;&lt;'END'
+two solve 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 5 7 ? 0 8/2205 1
+all solve 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 8 2 8 ? 0 9/770 1
+take record 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 5 7
+gap span 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 5 7
+bad solve 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 8 3 7
+impossible solve 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 4 5
+three solve 3 2 8 0 1/112 1/100 1 1/112 12 87/7 411/28 3 4 9/2 11/2 6 7 ? 0 2/2205
+full full 2 2 8 0 1/112 1/100 1 1/112 8 58/7 2 4 5 7 ? 0 8/2205 1
+END
+</code></pre>
+<pre><code class="language-text">two direct 0 1 60/1 63/1 64/441 16/105 8/2205 8/4880547 8/2205 302/2205 328/2205 2/7 -2782228/4880547 -6632/4085017839 22204192/3402819859887 GT EQ LT
+all full 8 1 437/8 515/8 512/3605 512/3059 19968/1575385 8/4880547 19968/1575385 206398/1575385 34816/225055 2/7 -2782228/4880547 -6632/4085017839 22204192/3402819859887 GT EQ LT
+take record above 7/1 0 above 4/1 1
+gap span 60/1 63/1
+bad domain
+impossible absent
+three direct 0 2 3893/8 3915/8 32/145 864/3893 352/564485 16/1355165217 352/564485 818959/3951395 124928/564485 3/7 -386264882/451721739 -5537720/1134273286629 11102096/1134273286629 GT LT
+full full 8 1 479/8 253/4 256/1771 512/3353 3456/848309 8/4880547 3456/848309 116294/848309 126080/848309 2/7 -2782228/4880547 -6632/4085017839 22204192/3402819859887 GT EQ LT
+</code></pre>
+<p>入力は <code>id mode N a b s t eta m</code> の順。続けて <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> 個の刻み、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 個の履歴、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> 組の区間の下端・上端を順に空白区切りで与える。数値は整数または正の分母の分数。<code>solve</code> と <code>full</code> は末尾に <code>?</code> と比較目標を追加できる。<code>eta</code> は正。</p>
+<ul>
+<li><code>record</code> は保持する二つの組を返す。<code>below</code> は厳密に下回る個数、<code>above</code> は厳密に上回る個数の上限。同じ組が二度出る場合は一つでよい。</li>
+<li><code>span</code> は圧力範囲から来る積の区間と順位条件を合わせた両端を返す。半正定値検査の前の値であり、実在性の証明ではない。<code>record</code> も同様。</li>
+<li><code>solve</code> は両端を試し、通れば <code>direct</code>、通らなければ一般法に進む。<code>full</code> を指定すれば常に一般法を使う。<code>malformed</code> は入力形式、<code>domain</code> は適用条件の違反、<code>absent</code> は観測と両立する列が存在しないことを示す。</li>
+<li>解があれば、手法、積の二分探索の深さ、指数関数の近似次数、積の外包両端、衝撃波加熱の外包両端、熱の半幅、半離散増分の半幅、同時上限 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi></mrow></math>、六成分、比較結果を返す。<code>LT</code>、<code>EQ</code>、<code>GT</code> は順に最適値が目標より小さい、等しい、大きい。<code>full</code> の例は上限が目標より大きくても最適値については <code>EQ</code> と答える。</li>
+</ul>
+<p>六成分は順に可逆圧縮仕事、衝撃波加熱、相間摩擦熱、空間誤差、時間誤差、反復誤差。末尾の三つは符号付き。熱の半幅を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>H</mi></msub></mrow></math>、半離散増分の半幅を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>r</mi><mi>E</mi></msub></mrow></math> とすると、推定誤差は成分別に <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>H</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo>&#x0002C;</mo><msub><mi>r</mi><mi>E</mi></msub><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> 以下。和は指定した数値予測子による内部エネルギー増分に厳密に一致する。実数での実現可能性と有理数による近似報告は区別する。</p>
+<h2 id="再計算と実行時間">再計算と実行時間</h2>
+<pre><code class="language-sh">python3 -B examples/check_raw_rank.py build/raw-rank-cases
+diff records/raw-rank/audit.csv build/raw-rank-cases/audit.csv
+diff records/raw-rank/summary.json build/raw-rank-cases/summary.json
+python3 -B examples/compare_raw_rank.py build/raw-rank-time
+</code></pre>
+<p><a href="../../examples/check_raw_rank.py">独立検査</a>の<a href="../../records/raw-rank/summary.json">232入力</a>には、2〜16区画での直接計算64件、一般法23件、整合しない23件、保持条件と端点の確認各52件、適用外・形式不正18件を含む。<a href="../../records/raw-rank/audit.csv">個別の結果</a>と、有理数の等号を含む162回の比較を検査した。単純な逆関数、分離した区間ごとの多項式の符号、既知の重根を使い、半離散解を別の交代級数でも挟んだ。</p>
+<p><a href="../../examples/compare_raw_rank.py">計測コード</a>は 2・3・4 区画、<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mo>&#x0003D;</mo><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>8</mn></mrow></msup><mo>&#x0002C;</mo><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>16</mn></mrow></msup></mrow></math> で直接法が通る例を選び、同じ入力で一般法と比較する。Apple M4 Max 上で同じ Lean 4.19.0 プロセスを使い、各条件で1組の準備実行後に先後を交互に入れ替えて6組測定した。<a href="../../records/raw-rank/timings.csv">全72組</a>の<a href="../../records/raw-rank/compare.csv">条件ごとの中央値</a>を比較すると、報告だけで一般法の 9.49〜70.37 倍、3目標への等号を含む判定を付けると 302.60〜681.93 倍。起動時間を含まず、他のビルドと並行した。汎用の多項式制約判定を省いた効果が大きい。流体計算全体、専用の区間探索との比較、全入力での高速化は検証していない。</p>
+<p><a href="../../records/raw-rank/claims.tsv">Lean の31モジュール</a>に新しい明示定理・補題が119件ある。依存471モジュールの検査済みビルドを再利用し、全502モジュールの明示定理・補題2,456件と、自動生成分を含む4,928定理のカーネル再検査を照合した。</p>
+<p><a href="https://arxiv.org/abs/2307.03239" rel="noreferrer">実根多項式の係数を固定した集合</a>、<a href="https://doi.org/10.1145/3293880.3294092" rel="noreferrer">符号変化と実根計数の形式証明</a>、<a href="https://scholarworks.utep.edu/cs_techrep/197/" rel="noreferrer">区間情報からの統計量の計算</a>には先行研究がある。今回の定理の組合せについて査読・優先権の確定は済んでいない。一般の圧力場の同定、任意の初期値からの衝撃波衝突、弾性体、全マッハ数での誤差保証は対象外である。</p>
+</main></div>
+</body>
+</html>
