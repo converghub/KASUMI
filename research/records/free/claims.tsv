@@ -1,0 +1,77 @@
+theorem	module	declaration
+2 Sparse identification	FreeSparse	Kasumi.Thermal.Free.sparse_union
+2 Sparse identification	FreeSparse	Kasumi.Thermal.Free.sparse_unique_or
+2 Sparse identification	FreeSparse	Kasumi.Thermal.Free.sparse_unique
+2 Sparse identification	FreeSparse	Kasumi.Thermal.Free.sparse_separated
+2 Sparse identification	FreeSparse	Kasumi.Thermal.Free.sparse_parity
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.endpoint_parity
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.sparse_witness
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.band
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.canRead_iff
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.sparse_threshold
+2 Sparse identification	FreeSparseGrid	Kasumi.Thermal.Free.sparse_flows
+2 Sparse identification	FreeSparseSigns	Kasumi.Thermal.Free.neighbour
+2 Sparse identification	FreeSparseSigns	Kasumi.Thermal.Free.disjoint_box
+2 Sparse identification	FreeSparseSigns	Kasumi.Thermal.Free.sparse_slots
+2 Sparse identification	FreeSparseSigns	Kasumi.Thermal.Free.sparse_frontier
+2 Sparse identification	FreeSparseSchedule	Kasumi.Thermal.Free.positive_schedule
+2 Sparse identification	FreeSparseSchedule	Kasumi.Thermal.Free.catalogue
+2 Sparse identification	FreeSparseSchedule	Kasumi.Thermal.Free.sparse_schedule_pair
+2 Sparse identification	FreeSparseSchedule	Kasumi.Thermal.Free.sparse_schedule
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.sensor_cluster
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.cluster_mixture
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.auxiliary_threshold
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.sensor_bound
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.noisy_threshold
+2 Mixed observations	FreeSparseNoise	Kasumi.Thermal.Free.noisy_flows
+3 Small counterexamples	FreeStrips	Kasumi.Thermal.Free.fit_product
+3 Small counterexamples	FreeStrips	Kasumi.Thermal.Free.strips
+3 Small counterexamples	FreeTests	Kasumi.Thermal.Free.noise_box
+3 Small counterexamples	FreeTests	Kasumi.Thermal.Free.finite_test
+3 Small counterexamples	FreeTests	Kasumi.Thermal.Free.obstruction
+3 All probability laws	FreeMeasure	Kasumi.Thermal.Free.integral_bound
+3 All probability laws	FreeMeasure	Kasumi.Thermal.Free.integrable_response
+3 All probability laws	FreeMeasure	Kasumi.Thermal.Free.response_bound
+3 All probability laws	FreeMeasure	Kasumi.Thermal.Free.atomic
+3 All probability laws	FreeRecovery	Kasumi.Thermal.Free.atomic_test
+3 All probability laws	FreeRecovery	Kasumi.Thermal.Free.minimax
+3 All probability laws	FreeRecovery	Kasumi.Thermal.Free.best
+3 All probability laws	FreeRecovery	Kasumi.Thermal.Free.bounded
+3 All probability laws	FreeCompact	Kasumi.Thermal.Free.worst
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.include_zero
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.all_laws
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.optimal
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.subprobability
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.network
+4 Graphs and physical witnesses	FreeNetwork	Kasumi.Thermal.Free.shear
+4 Graphs and physical witnesses	FreeMain	Kasumi.Thermal.Free.counterexample
+4 Graphs and physical witnesses	FreeMain	Kasumi.Thermal.Free.informed
+4 Graphs and physical witnesses	FreeMain	Kasumi.Thermal.Free.universal_shear
+4 Graphs and physical witnesses	FreeMain	Kasumi.Thermal.Free.phase_count
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.active_sparse
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.sparse_active
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.sparse_history
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.sparse_twins
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.sparse_exact
+4 Graphs and physical witnesses	FreeSparseFlow	Kasumi.Thermal.Free.sparse_flow_threshold
+5 Long windows	FreeLate	Kasumi.Thermal.Free.late_mode
+5 Long windows	FreeLate	Kasumi.Thermal.Free.late_signal
+5 Long windows	FreeLate	Kasumi.Thermal.Free.slow_modes
+5 Long windows	FreeLate	Kasumi.Thermal.Free.shift_heat
+5 Long windows	FreeLate	Kasumi.Thermal.Free.window
+5 Long windows	FreeWindow	Kasumi.Thermal.Free.order_cover
+5 Long windows	FreeWindow	Kasumi.Thermal.Free.sparse_window
+5 Long windows	FreeWindow	Kasumi.Thermal.Free.late_flows
+5 Long windows	FreeWindow	Kasumi.Thermal.Free.half
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.small_band
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.band_data
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.late_noisy
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.widen
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.eventual_failure
+5 Long windows	FreeDichotomy	Kasumi.Thermal.Free.dichotomy
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.powers
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.polynomial
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.twice
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.thrice
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.twice_middle
+7 Fixed horizons	FreePolynomial	Kasumi.Thermal.Free.twice_large
