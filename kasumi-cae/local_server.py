@@ -464,10 +464,11 @@ class Handler(BaseHTTPRequestHandler):
             if view == "tracks" and (folder / "bodies.csv").is_file():
                 return self.send(tracks(folder), "application/octet-stream")
             if view == "motion":
-                state = srv.films.request(folder)
-                if state["state"] != "ready":
-                    return self.send(state)
-                return self.send(film.read(folder), "application/octet-stream")
+                q = parse_qs(url.query, max_num_fields=1)
+                if "frame" in q:
+                    data = film.frame(folder, int(q["frame"][-1]))
+                    return self.send(data, "application/octet-stream")
+                return self.send(srv.films.request(folder))
             if view == "preview":
                 picture_file = folder / ".preview.jpg"
                 if picture_file.is_file():

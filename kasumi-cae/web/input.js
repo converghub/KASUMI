@@ -80,9 +80,12 @@ export function labelFor(k, defaultLabel, p) {
   return defaultLabel;
 }
 
+// The examples of the water run one step finer than in the shared list, so
+// that waves and thin sheets show. Their checks pass on this mesh as well.
+const finer = { water: { 0: { mesh: 5 }, 2: { mesh: 5 }, 3: { mesh: 5 } } };
 export function presetValues(model, j) {
   const obj = Object.fromEntries(model.parameters.map(([k, , , v]) => [k, v]));
-  return Object.assign(obj, model.presets[j].values);
+  return Object.assign(obj, model.presets[j].values, finer[model.id]?.[j]);
 }
 
 function selectFile(shape) {

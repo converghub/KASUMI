@@ -1,73 +1,86 @@
 """A smooth liquid surface for playback, recomputed from the saved inputs.
 
 The saved record keeps at most sixteen coarse frames. This module replays the
-same tank and stores the liquid fraction only, as bytes, in a hidden file that
-the receipt and the exported bundle ignore. The last volume must match the
-saved field, otherwise the film is discarded.
+same tank and stores the liquid fraction, as bytes, and the velocity on a grid
+twice as coarse, in a hidden file that the receipt and the exported bundle
+ignore. The last volume must match the saved field, otherwise the film is
+discarded.
 """
 
 import json
 import os
 import subprocess
 import threading
+import zlib
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import project as pr
 from solvers import water
 
 BINARY = pr.ROOT / "build" / "water" / "motion"
-NAME = ".motion.npz"
-BUDGET = 44_000_000
+NAME = ".motion.bin"
+EARLIER = ".motion.npz"  # the same film without its velocity
+FRAMES = 150
 
 
 def plan(case):
     """Reuse the solver's own argument list up to the cycle count."""
     _, args, n, steps, *_ = water._controls(dict(case["parameters"]))
-    stride = 1
-    while n // stride > 128:
-        stride *= 2
-    cells = (n // stride) ** 3 // 4
-    count = max(2, min(150, BUDGET // cells))
-    every = max(1, -(-steps // count))
-    return args[:25] + [str(every), str(stride)], n // stride, steps, every, stride
+    every = max(1, -(-steps // FRAMES))
+    return args[:25] + [str(every)], n, steps, every
 
 
-def build(folder):
+def build(folder, progress=lambda share: None):
     import numpy as np
 
     folder = Path(folder)
     case = pr.load(folder / "case.json")
-    args, n, steps, every, stride = plan(case)
-    with TemporaryDirectory(dir=folder, prefix=".motion-") as tmp:
-        done = subprocess.run(
-            [str(BINARY), *args],
-            cwd=tmp,
-            capture_output=True,
-            text=True,
-            timeout=900,
-        )
-        if done.returncode:
-            raise RuntimeError(done.stderr.strip()[-200:] or "水面の再生データを作れません。")
-        data = np.fromfile(Path(tmp) / "motion.u8", dtype=np.uint8)
+    args, n, steps, every = plan(case)
     marks = [0, *range(every, steps + 1, every)]
     if marks[-1] != steps:
         marks.append(steps)
-    data = data.reshape(len(marks), n, n // 4, n)
+    cells, drift = n**3 // 4, 3 * 4 * n**3 // 32
+    parts, speed = [], []
+    with subprocess.Popen(
+        [str(BINARY), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE
+    ) as run:
+        try:
+            for k in range(len(marks)):
+                data = run.stdout.read(cells + drift)
+                if len(data) != cells + drift:
+                    break
+                liquid, u = data[:cells], np.frombuffer(data, "<f4", offset=cells)
+                top = max(float(np.abs(u).max()), 1e-9)
+                speed.append(top)
+                packed = np.rint(u * (127 / top)).astype(np.int8).tobytes()
+                parts.append(zlib.compress(liquid + packed, 1))
+                progress((k + 1) / len(marks))
+            extra = run.stdout.read(1)
+            words = run.stderr.read().decode(errors="replace").strip()
+        except BaseException:
+            run.kill()
+            raise
+    if run.returncode or extra or len(parts) != len(marks):
+        raise RuntimeError(words[-200:] or "水面の再生データを作れません。")
     with np.load(folder / "fields.npz", allow_pickle=False) as saved:
-        final = saved["liquid"]
-        if stride > 1:
-            k = stride
-            a, b, c = (m // k for m in final.shape)
-            final = final.reshape(a, k, b, k, c, k).mean(axis=(1, 3, 5))
-    gap = np.abs(data[-1] / 255.0 - np.clip(final, 0, 1)).max()
+        final = np.clip(saved["liquid"], 0, 1).ravel()
+    gap = float(np.abs(np.frombuffer(liquid, np.uint8) / 255.0 - final).max())
     if gap > 1.5 / 255:
         raise RuntimeError("再計算した水面が保存した結果と一致しません。")
-    times = np.array(marks) * (case["parameters"]["duration"] / steps)
+    offsets = np.cumsum([0, *map(len, parts)]).tolist()
+    head = {
+        "size": [len(marks), n, n // 4, n],
+        "time": (np.array(marks) * (case["parameters"]["duration"] / steps)).tolist(),
+        "speed": speed,  # m/s at the largest byte of each time
+        "gap": gap,
+        "parts": offsets,
+    }
     part = folder / (NAME + ".part")
     with part.open("wb") as f:
-        np.savez_compressed(f, liquid=data, time=times, gap=gap)
+        f.write(json.dumps(head).encode() + b"\n")
+        f.writelines(parts)
     os.replace(part, folder / NAME)
+    (folder / EARLIER).unlink(missing_ok=True)
 
 
 class Films:
@@ -76,25 +89,32 @@ class Films:
     def __init__(self):
         self.lock = threading.Lock()
         self.busy = None
+        self.share = 0
         self.failed = {}
 
     def request(self, folder):
         folder = Path(folder)
         if (folder / NAME).is_file():
-            return {"state": "ready"}
+            return {"state": "ready", **head(folder)}
         if not BINARY.is_file():
             return {"state": "failed", "message": "再生用のプログラムがありません。"}
         with self.lock:
             if folder.name in self.failed:
                 return {"state": "failed", "message": self.failed[folder.name]}
             if self.busy is None:
-                self.busy = folder.name
+                self.busy, self.share = folder.name, 0
                 threading.Thread(target=self._run, args=(folder,), daemon=True).start()
-        return {"state": "preparing"}
+            return {
+                "state": "preparing",
+                "share": self.share if self.busy == folder.name else 0,
+            }
 
     def _run(self, folder):
+        def progress(share):
+            self.share = share
+
         try:
-            build(folder)
+            build(folder, progress)
         except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as e:
             self.failed[folder.name] = str(e)[:200]
         finally:
@@ -102,10 +122,18 @@ class Films:
                 self.busy = None
 
 
-def read(folder):
-    import numpy as np
+def head(folder):
+    with (Path(folder) / NAME).open("rb") as f:
+        found = json.loads(f.readline())
+    found.pop("parts")
+    return found
 
-    with np.load(Path(folder) / NAME, allow_pickle=False) as data:
-        liquid, time = data["liquid"], data["time"]
-        head = {"size": list(liquid.shape), "time": time.tolist(), "gap": float(data["gap"])}
-        return json.dumps(head).encode() + b"\n" + liquid.tobytes()
+
+def frame(folder, k):
+    """One stored time: the liquid bytes, then the signed velocity bytes."""
+    with (Path(folder) / NAME).open("rb") as f:
+        parts = json.loads(f.readline())["parts"]
+        if not 0 <= k < len(parts) - 1:
+            raise ValueError("時刻の番号が範囲の外です。")
+        f.seek(parts[k], os.SEEK_CUR)
+        return zlib.decompress(f.read(parts[k + 1] - parts[k]))

@@ -54,6 +54,7 @@ export function texture(gl, { size, format = 'rgba8', data = null, linear = fals
     rgba8: [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE],
     rgba16f: [gl.RGBA16F, gl.RGBA, gl.FLOAT],
     r8: [gl.R8, gl.RED, gl.UNSIGNED_BYTE],
+    rgb8s: [gl.RGB8_SNORM, gl.RGB, gl.BYTE],
     rg8: [gl.RG8, gl.RG, gl.UNSIGNED_BYTE],
     r32f: [gl.R32F, gl.RED, gl.FLOAT],
     rg16f: [gl.RG16F, gl.RG, gl.FLOAT],

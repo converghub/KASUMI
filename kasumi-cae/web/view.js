@@ -1,6 +1,7 @@
 import { $, el, h, show, setText, setPressed, pressed, clamp, fmt, units, request, option, decode, setIcon, isBody } from './util.js';
 import { segmented, togglePopover, menu, fillRange, toast, slider, closePopover } from './ui.js';
-import { Stage, seedPoints, loops, cut, area } from './stage.js';
+import { Stage, seedPoints, loops, cut, area, nice } from './stage.js';
+import { Movie } from './movie.js';
 import { scales, gradient, rangeOf, lut } from './colors.js';
 import { plane as planeForCanvas, drawPlane } from './scene.js';
 import { spark } from './charts.js';
@@ -128,18 +129,14 @@ class Source {
   // The recomputed water film. It is prepared on first use.
   async film(wait) {
     while (!this.movie) {
-      const bytes = await request(this.row.id + '/motion', undefined, true);
-      const head = new Uint8Array(bytes, 0, Math.min(16, bytes.byteLength));
-      if (new TextDecoder().decode(head).startsWith('{"state"')) {
-        const { state } = JSON.parse(new TextDecoder().decode(bytes));
-        if (state === 'failed') throw Error('水面の動きを用意できませんでした。断面の表示は使えます。');
-        if (!wait()) return null;
-        await new Promise((r) => setTimeout(r, 300));
+      const head = await request(this.row.id + '/motion');
+      if (head.state === 'failed') throw Error('水面の動きを用意できませんでした。断面の表示は使えます。');
+      if (head.state !== 'ready') {
+        if (!wait(head.share)) return null;
+        await new Promise((r) => setTimeout(r, 200));
         continue;
       }
-      const i = new Uint8Array(bytes).indexOf(10);
-      const meta = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 0, i)));
-      this.movie = { ...meta, data: new Uint8Array(bytes, i + 1) };
+      this.movie = new Movie(this.row.id, head);
       if (this.p.count > 0) {
         const [t, raw] = await this.bin('/tracks');
         this.movie.tracks = { count: t.count, times: raw.subarray(0, t.steps), values: raw.subarray(t.steps) };
@@ -825,17 +822,29 @@ export class Viewer {
   }
   async loadTank(stage, source, alive) {
     const main = stage === this.stage;
-    if (!source.movie && main) this.busy('水面の動きを用意しています');
-    const film = await source.film(alive);
+    const words = '水面の動きを用意しています';
+    if (!source.movie && main) this.busy(words);
+    const film = await source.film((share) => {
+      if (!alive()) return false;
+      if (main && share) this.busy(words + ' ' + Math.floor(100 * share) + '%');
+      return true;
+    });
     if (!film || !alive()) return;
+    await Promise.all([film.want(film.time[0], 6), film.load(film.count - 1)]);
+    if (!alive()) return;
+    // The water carries more colour where it ends as a thin film.
+    const ink = clamp(0.055 / film.depth(film.count - 1), 1, 16);
     if (stage.mode !== 'tank') {
       const L = source.p.length,
         end = film.time.at(-1) - film.time[0];
       stage.setTank({
+        movie: film,
         size: film.size,
         time: film.time,
-        data: film.data,
         box: [L, L / 4, L],
+        // Lines on the floor every 1, 2 or 5 steps of a round length.
+        tiles: L / nice(L / 20),
+        ink,
         radii: [source.p.a, source.p.b],
         tracks: film.tracks,
         loop: true,

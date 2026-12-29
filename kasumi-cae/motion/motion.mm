@@ -1,7 +1,9 @@
 // Display-only companion of solvers/water.mm. It advances the same tank with
-// the same inputs and stores nothing but the liquid fraction, as bytes, so
-// the viewer can play a smooth surface. No measurement is taken here. The
-// caller compares the last volume with the saved field before using it.
+// the same inputs and stores the liquid fraction, as bytes, and the velocity
+// on a grid twice as coarse, so the viewer can move the surface along the
+// flow between two stored times. No measurement is taken here. The caller
+// compares the last volume with the saved field before using it. Each stored
+// time goes to the standard output: the bytes, then the velocity as floats.
 #define main kasumi_water_main
 #include "../solvers/water.mm"
 #undef main
@@ -23,8 +25,8 @@ int film(Arguments args){
     double duration=args.real(.0001,100);
     unsigned steps=args.whole(2,1600);
     s.cycles=args.whole(2,32);
-    unsigned every=args.whole(1,1600),stride=args.whole(1,8);
-    if(args.i!=args.count||(s.side/4)%stride)throw std::invalid_argument("Invalid film controls");
+    unsigned every=args.whole(1,1600);
+    if(args.i!=args.count)throw std::invalid_argument("Invalid film controls");
     s.layers=number ? uint4{number,1,1,0} : uint4{0,0,0,0};
     float L=float(length);
     s.box={L,.25f*L,L,float(duration/steps)};
@@ -53,20 +55,32 @@ int film(Arguments args){
     for(unsigned i=0;i<number;++i)grain[i].x={float(bx),float(by),float(bz+i*gap),float(a)};
 
     auto dim=tank.params().dim;
-    unsigned nx=dim.x/stride,ny=dim.y/stride,nz=dim.z/stride;
-    std::ofstream out("motion.u8",std::ios::binary);
-    out.exceptions(std::ios::failbit|std::ios::badbit);
-    std::vector<float> sum(nx*ny*nz);
-    std::vector<unsigned char> bytes(sum.size());
+    unsigned mx=dim.x/2,my=dim.y/2,mz=dim.z/2;
+    std::size_t up=dim.x,back=std::size_t(dim.x)*dim.y;
+    std::vector<unsigned char> bytes(back*dim.z);
+    std::vector<float> mean(4*mx*my*mz),drift(3*mx*my*mz);
+    auto send=[](const auto& data){
+        std::size_t size=data.size()*sizeof(data[0]);
+        if(fwrite(data.data(),1,size,stdout)!=size)throw std::runtime_error("The reader stopped");
+    };
     auto store=[&]{
         auto v=static_cast<const float4*>(tank.flow().contents);
-        std::fill(sum.begin(),sum.end(),0.f);
-        for(unsigned z=0;z<dim.z;++z)for(unsigned y=0;y<dim.y;++y)for(unsigned x=0;x<dim.x;++x)
-            sum[x/stride+nx*(y/stride+ny*(z/stride))]+=v[x+dim.x*(y+dim.y*z)].w;
-        float scale=255.f/(stride*stride*stride);
-        for(std::size_t i=0;i<sum.size();++i)
-            bytes[i]=static_cast<unsigned char>(std::clamp(sum[i]*scale+.5f,0.f,255.f));
-        out.write(reinterpret_cast<const char*>(bytes.data()),std::streamsize(bytes.size()));
+        // Mean velocity of 2 x 2 x 2 cells in m/s. The solver keeps u on the
+        // positive faces. Cells with liquid count more than those with air,
+        // so the surface moves with the water below it.
+        std::fill(mean.begin(),mean.end(),0.f);
+        for(unsigned z=0;z<dim.z;++z)for(unsigned y=0;y<dim.y;++y)for(unsigned x=0;x<dim.x;++x){
+            std::size_t i=x+up*y+back*z;
+            bytes[i]=static_cast<unsigned char>(std::clamp(v[i].w*255.f+.5f,0.f,255.f));
+            float w=v[i].w+.02f,*m=&mean[4*(x/2+mx*(y/2+my*(z/2)))];
+            m[0]+=w*.5f*(v[i].x+(x?v[i-1].x:0.f));
+            m[1]+=w*.5f*(v[i].y+(y?v[i-up].y:0.f));
+            m[2]+=w*.5f*(v[i].z+(z?v[i-back].z:0.f));
+            m[3]+=w;
+        }
+        for(std::size_t i=0;i<drift.size();++i)drift[i]=mean[4*(i/3)+i%3]/mean[4*(i/3)+3];
+        send(bytes);
+        send(drift);
     };
     store();
     Advance advance(s.box.w,.80);
@@ -74,7 +88,7 @@ int film(Arguments args){
         advance(tank,queue);
         if(i%every==0||i==steps)store();
     }
-    out.close();
+    fflush(stdout);
     return 0;
 }
 }

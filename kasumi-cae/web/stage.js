@@ -4,6 +4,7 @@ import { program, texture, mesh, mat, sub, cross, norm, dot } from './gl.js';
 import * as glsl from './shaders.js';
 import { Grid, Tracers, evenLines, spaceLines, dilate, loops, cut, area, halton } from './flow.js';
 import { lut } from './colors.js';
+import { Cinema } from './cinema.js';
 import { clamp, fmt } from './util.js';
 
 const FOV = 0.5;
@@ -33,6 +34,7 @@ export class Stage {
     if (gl) {
       for (const [k, v] of Object.entries(glsl)) this.programs[k] = program(gl, v[0], v[1], k);
       this.blank = gl.createVertexArray();
+      this.cinema = new Cinema(gl);
     }
     this.layers = {
       tracers: true,
@@ -71,6 +73,7 @@ export class Stage {
     this.flat = this.space = this.tank = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
     this.marks = [];
+    this.cinema?.restart();
     this.stopTour();
     this.touch();
   }
@@ -300,83 +303,30 @@ export class Stage {
     this.custom = paint;
     this.touch();
   }
-  // Water: film is {size:[T,nz,ny,nx], time, data}, tracks the floats.
+  // Water: movie holds the stored times and tracks the floats.
   setTank(tank) {
     if (!this.tank) {
       this.clear();
       this.mode = 'tank';
-      this.tank = { ...tank, soft: new Map(), shown: [-1, -1], now: tank.time?.at(-1) ?? 0 };
-      const { gl } = this,
-        [, nz, ny, nx] = tank.size;
-      this.tank.film = this.own(texture(gl, { size: [nx, ny, nz], format: 'rg8', linear: true }));
-      this.tank.level = this.own(texture(gl, { size: [nx, nz], format: 'rg16f', linear: true }));
-      const [L, H, W] = tank.box;
-      this.tank.frame = this.own(this.polylines(this.edges({ lo: [0, 0, 0], hi: [L, H, W] })));
+      this.tank = { ...tank, now: tank.time.at(-1), pair: null };
+      tank.movie.onload = () => this.touch();
       this.home();
     } else Object.assign(this.tank, tank);
     this.touch();
   }
-  // Light smoothing of the liquid fraction for the drawn surface only.
-  softened(k) {
-    const { size, data, soft } = this.tank;
-    if (soft.has(k)) return soft.get(k);
-    const [, nz, ny, nx] = size,
-      n = nx * ny * nz;
-    const raw = data.subarray(k * n, (k + 1) * n);
-    const a = new Uint8Array(n),
-      b = new Uint8Array(n);
-    const pass = (src, dst, stride, len) => {
-      for (let s = 0; s < n; s++) {
-        const i = Math.floor(s / stride) % len;
-        const p = i ? src[s - stride] : src[s],
-          q = i < len - 1 ? src[s + stride] : src[s];
-        dst[s] = (p + 2 * src[s] + q + 2) >> 2;
-      }
-    };
-    pass(raw, a, 1, nx);
-    pass(a, b, nx, ny);
-    pass(b, a, nx * ny, nz);
-    const level = new Float32Array(nx * nz);
-    let top = 0;
-    const dy = this.tank.box[1] / ny;
-    for (let z = 0; z < nz; z++)
-      for (let y = 0; y < ny; y++)
-        for (let x = 0; x < nx; x++) {
-          const s = x + nx * (y + ny * z);
-          level[x + nx * z] += (raw[s] / 255) * dy;
-          if (y > top && a[s] > 100) top = y;
-        }
-    const out = { body: a, level, top: Math.min(this.tank.box[1], (top + 2) * dy) };
-    soft.set(k, out);
-    if (soft.size > 24) soft.delete(soft.keys().next().value);
-    return out;
-  }
-  tankFrame() {
+  // What the tank holds now, or a moment ago while the next times load.
+  moment() {
     const t = this.tank,
-      { time, shown } = t;
-    let k = 0;
-    while (k < time.length - 2 && time[k + 1] <= t.now) k++;
-    const last = Math.min(k + 1, time.length - 1);
-    const blend = last > k ? clamp((t.now - time[k]) / (time[last] - time[k]), 0, 1) : 0;
-    if (shown[0] !== k || shown[1] !== last) {
-      const a = this.softened(k),
-        b = this.softened(last),
-        n = a.body.length;
-      const mix = new Uint8Array(2 * n),
-        flat = new Float32Array(2 * a.level.length);
-      for (let i = 0; i < n; i++) {
-        mix[2 * i] = a.body[i];
-        mix[2 * i + 1] = b.body[i];
-      }
-      for (let i = 0; i < a.level.length; i++) {
-        flat[2 * i] = a.level[i];
-        flat[2 * i + 1] = b.level[i];
-      }
-      t.film.write(mix);
-      t.level.write(flat);
-      t.top = Math.max(a.top, b.top);
-      t.shown = [k, last];
-    }
+      { time, movie, box } = t,
+      next = movie.around(t.now);
+    if (next.every((k) => movie.has(k))) t.pair = next;
+    else movie.want(t.now);
+    if (!t.pair) return null;
+    const [a, b] = t.pair,
+      now = clamp(t.now, time[a], time[b]),
+      blend = b > a ? (now - time[a]) / (time[b] - time[a]) : 0;
+    const high = Math.max(...t.pair.map((k) => movie.frames.get(k)?.top ?? t.high ?? 1));
+    t.high = high;
     const place = new Float32Array(24),
       pole = new Float32Array(24);
     if (t.tracks) {
@@ -385,10 +335,10 @@ export class Stage {
         e = times.length - 1;
       while (e - s > 1) {
         const m = (s + e) >> 1;
-        if (times[m] <= t.now) s = m;
+        if (times[m] <= now) s = m;
         else e = m;
       }
-      const w = clamp((t.now - times[s]) / (times[e] - times[s] || 1), 0, 1);
+      const w = clamp((now - times[s]) / (times[e] - times[s] || 1), 0, 1);
       for (let i = 0; i < count; i++) {
         const at = (k, c) => values[6 * (k * count + i) + c];
         const axis = norm([3, 4, 5].map((c) => (1 - w) * at(s, c) + w * at(e, c)));
@@ -398,7 +348,7 @@ export class Stage {
         }
       }
     }
-    return { blend, place, pole };
+    return { a, b, blend, place, pole, count: t.tracks?.count || 0, top: box[1] * Math.min(1, high + 3 / t.size[2]) };
   }
 
   // ---- camera ------------------------------------------------------------
@@ -480,7 +430,6 @@ export class Stage {
       // Part of the height that the controls leave free, and its middle.
       const [top, low] = this.bare || this.slim ? [0, 0] : [66, this.mode === 'tank' ? 14 : 92],
         free = top ? (0.97 * (h - top - low)) / h : 0.84;
-      this.raise = ((low - top) / h) * Math.tan(FOV / 2);
       const full = this.model();
       this.cam = saved;
       const d = [
@@ -495,13 +444,16 @@ export class Stage {
         const V = mat.look(d.map((v) => v * m), [0, 0, 0], [0, 1, 0]);
         const P = mat.perspective(FOV, w / h, 0.01, 80);
         const T = mat.mul(P, mat.mul(V, full));
-        let ok = true;
-        for (let q = 0; q < 8; q++) {
-          const c = mat.apply(T, [q & 1 ? hi[0] : lo[0], q & 2 ? hi[1] : lo[1], q & 4 ? hi[2] : lo[2]]);
-          if (c[3] <= 0 || Math.abs(c[0]) > 0.94 || Math.abs(c[1]) > free) ok = false;
-        }
-        if (ok) b = m;
-        else a = m;
+        // Half of the width and height that the corners take, and the middle.
+        const all = [];
+        for (let q = 0; q < 8; q++) all.push(mat.apply(T, [q & 1 ? hi[0] : lo[0], q & 2 ? hi[1] : lo[1], q & 4 ? hi[2] : lo[2]]));
+        const span = (i) => [Math.min(...all.map((c) => c[i])), Math.max(...all.map((c) => c[i]))];
+        const [x, y] = [span(0), span(1)],
+          ok = all.every((c) => c[3] > 0) && x[1] - x[0] < 1.88 && y[1] - y[0] < 2 * free;
+        if (ok) {
+          b = m;
+          this.raise = ((low - top) / h - (y[0] + y[1]) / 2) * Math.tan(FOV / 2);
+        } else a = m;
       }
       this.fitted = { w, h, dist: b };
     }
@@ -719,14 +671,22 @@ export class Stage {
     }
     if (this.touring) this.goal.yaw = this.cam.yaw = this.cam.yaw + dt * 0.35;
     const moving = this.moving || this.touring || eased;
-    if (moving || this.dirty) {
+    if (moving || this.dirty || this.refining) {
+      // While nothing changes, a lit picture gathers more samples.
+      const still = !moving && !this.dirty;
       this.dirty = false;
       this.advance(dt);
-      this.draw();
+      this.draw(null, still);
       this.pace(dt, moving);
     }
-    if (moving || this.dirty) this.ticket ||= requestAnimationFrame(this.loop);
+    if (moving || this.dirty || this.refining) this.ticket ||= requestAnimationFrame(this.loop);
     else this.last = 0;
+  }
+  get lit() {
+    return this.mode === 'tank';
+  }
+  get refining() {
+    return this.lit && this.cinema?.refining && !document.hidden;
   }
   // Lower the resolution of ray-traced views if the machine falls behind.
   pace(dt, moving) {
@@ -744,10 +704,13 @@ export class Stage {
     this.clock += dt * this.look.speed;
     if (this.mode === 'tank' && this.tank.playing) {
       const t = this.tank,
-        end = t.time.at(-1);
-      t.now += dt * t.rate;
+        end = t.time.at(-1),
+        next = Math.min(end, t.now + dt * t.rate);
+      t.movie.want(next, 8);
+      // Wait for a time that is still on its way.
+      if (t.movie.ready(next)) t.now = next;
       if (t.now >= end) {
-        if (t.loop && (t.rest = (t.rest || 0) + dt) > 0.9) {
+        if (t.loop && (t.rest = (t.rest || 0) + dt) > 1.4) {
           t.now = t.time[0];
           t.rest = 0;
         } else t.now = end;
@@ -815,20 +778,21 @@ export class Stage {
   }
 
   // ---- drawing -----------------------------------------------------------
-  draw(target = null) {
+  draw(target = null, still = false) {
     const { gl, canvas, over } = this;
     const box = target || { w: canvas.clientWidth, h: canvas.clientHeight, d: Math.min(devicePixelRatio || 1, 3) };
     if (!box.w || !box.h) return;
     this.width = box.w;
     this.height = box.h;
-    const heavy = this.mode === 'tank' || (this.mode === 'space' && (this.layers.haze || this.layers.iso));
-    const d = heavy && !target ? Math.min(box.d, 2) * this.quality : box.d;
+    const heavy = this.lit || (this.mode === 'space' && (this.layers.haze || this.layers.iso));
+    const d = heavy && !target ? Math.min(box.d, 2) * (still ? 1 : this.quality) : box.d;
     this.dpr = d;
     const W = Math.round(box.w * d),
       H = Math.round(box.h * d);
     if (canvas.width !== W || canvas.height !== H) {
       canvas.width = W;
       canvas.height = H;
+      this.cinema?.restart();
     }
     const OW = Math.round(box.w * box.d),
       OH = Math.round(box.h * box.d);
@@ -856,7 +820,7 @@ export class Stage {
     if (this.mode === 'flat') this.drawFlat();
     else if (this.mode === 'relief') this.drawRelief();
     else if (this.mode === 'space') this.drawSpace();
-    else if (this.mode === 'tank') this.drawTank();
+    else if (this.mode === 'tank') this.drawTank(still);
     else if (this.mode === 'custom') this.pick = this.custom({ c, w: box.w, h: box.h }, this.cam);
     this.hooks.drawn?.();
   }
@@ -1347,51 +1311,35 @@ export class Stage {
     return best;
   }
 
-  drawTank() {
-    const { gl } = this,
-      t = this.tank,
+  drawTank(still) {
+    const t = this.tank,
+      moment = this.moment(),
       cam = this.camera();
-    const { blend, place, pole } = this.tankFrame();
-    gl.enable(gl.DEPTH_TEST);
-    this.programs.tank.use({
-      film: t.film,
-      level: t.level,
-      blend,
-      top: t.top,
-      absorb: 5 / t.box[0],
-      clock: this.clock,
-      tiles: 16,
-      size: t.box,
-      eye: cam.eye,
-      light: norm([0.35, 0.85, 0.32]),
-      back: cam.back,
-      view: cam.view,
-      place,
-      pole,
+    if (!moment) return;
+    const { x, y } = this.lensAxes(cam);
+    this.cinema.tank([this.gl.drawingBufferWidth, this.gl.drawingBufferHeight], t, {
+      still,
+      light: this.quality < 0.8,
+      cam: { ...cam, right: x, over: y },
+      moment,
       radii: t.radii || [1, 1],
-      count: t.tracks?.count || 0,
-    });
-    gl.bindVertexArray(this.blank);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    this.programs.ribbon.use({
-      view: cam.view,
-      eye: cam.eye,
-      screen: [this.width * this.dpr, this.height * this.dpr],
-      width: 1.2 * this.dpr,
-      clock: 0,
-      period: 0,
-      rest: 1,
-      alpha: 0.42,
-      tube: 0,
-      tinted: 0,
-      paint: [0.82, 0.92, 1],
-      light,
+      tiles: t.tiles,
+      paint: this.layers.speed ? 0.82 : 0,
       lut: this.palette(),
+      range: [this.color.lo, this.color.hi],
     });
-    t.frame.draw();
     this.project = (p) => this.toScreen(cam.view, p);
     this.pick = null;
     this.sizes(cam);
+  }
+  // Directions across the lens, in the units of the data.
+  lensAxes(cam) {
+    const [o, a, b] = [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+    ].map(([u, v]) => mat.apply(cam.back, [u, v, 0.5]).slice(0, 3));
+    return { x: norm(sub(a, o)), y: norm(sub(b, o)) };
   }
 
   // ---- marks on the 2D canvas --------------------------------------------
@@ -1571,14 +1519,16 @@ export class Stage {
   }
 
   // ---- pictures ----------------------------------------------------------
-  paint(w, h, d, bare, { backdrop = '#0b0b0d', cover = null, quiet = false } = {}) {
+  paint(w, h, d, bare, { backdrop = '#0b0b0d', cover = null, quiet = false, samples = 32 } = {}) {
     const keep = [this.canvas.width, this.canvas.height];
     this.bare = bare;
     this.cover = cover;
     this.quiet = quiet;
     this.fitted = null;
     this.linesStale = true;
+    this.cinema?.restart();
     this.draw({ w, h, d });
+    for (let k = 1; this.lit && k < samples; k++) this.draw({ w, h, d }, true);
     const out = document.createElement('canvas');
     out.width = Math.round(w * d);
     out.height = Math.round(h * d);
@@ -1593,6 +1543,7 @@ export class Stage {
     this.fitted = null;
     this.linesStale = true;
     [this.canvas.width, this.canvas.height] = keep;
+    this.cinema?.restart();
     this.touch();
     return out;
   }
