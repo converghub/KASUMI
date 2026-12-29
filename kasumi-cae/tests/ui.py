@@ -51,7 +51,8 @@ def walk(page, out, short):
     failures = []
     page.on("pageerror", lambda exc: failures.append(str(exc)))
     page.on(
-        "console", lambda m: print("web", m.text[:160]) if m.type == "error" else None
+        "console",
+        lambda m: failures.append(m.text[:200]) if m.type == "error" else None,
     )
     page.set_default_timeout(120000)
     one = page.locator
@@ -184,6 +185,75 @@ def walk(page, out, short):
     one("[name=nx]").fill("64")
     submit()
     snap("vortex")
+    one("[data-type=impact]").click()
+    one("#preset").select_option("1")
+    assert one("#inputUnits").inner_text() == "無次元"
+    assert not one("[name=density]").is_visible()
+    submit()
+    enable(".impactDiagram svg")
+    page.wait_for_function("""() => {
+        const mark = document.getElementById('impactTrace');
+        return mark && +mark.getAttribute('y1') === 22 && +mark.getAttribute('y2') === 22;
+    }""")
+    page.set_viewport_size({"width": 1400, "height": 1016})
+    one("#panel").scroll_into_view_if_needed()
+    snap("impact")
+    one("[data-impact-step='8']").click()
+    page.wait_for_function(
+        "() => document.getElementById('time').innerText === 't = 0'"
+    )
+    one("#field").select_option("vorticity")
+    page.wait_for_function(
+        "() => document.getElementById('unit').innerText.includes('渦度')"
+    )
+    one("[data-impact-step='16']").click()
+    page.wait_for_function(
+        "() => document.querySelector('[data-impact-step=\"16\"]').getAttribute('aria-pressed') === 'true'"
+    )
+    one("#followLiquid").click()
+    page.wait_for_function(
+        "() => document.getElementById('at').innerText.startsWith('x ')"
+    )
+    assert one("#followLiquid").get_attribute("aria-pressed") == "true"
+    one("[data-impact-step='8']").click()
+    page.wait_for_function(
+        "() => document.getElementById('time').innerText === 't = 0'"
+    )
+    assert one("#followLiquid").get_attribute("aria-pressed") == "true"
+    one("#axis").select_option("z")
+    page.wait_for_function(
+        "() => document.getElementById('at').innerText.startsWith('z ')"
+    )
+    assert one("#followLiquid").get_attribute("aria-pressed") == "false"
+    one("[data-tab=sensors]").click()
+    assert "正値を確認" in one("#panel").inner_text()
+    assert "粘性と滑りの和" in one("#panel").inner_text()
+    one("#panel").scroll_into_view_if_needed()
+    snap("impact-flux")
+    one("[data-tab=inference]").click()
+    enable(".impactPair")
+    assert "0.236404" in one(".impactPair").inner_text()
+    assert one(".impactDetails").first.locator("span").count() == 2
+    assert one(".impactDetails").last.locator("span").count() == 1
+    one("#panel").scroll_into_view_if_needed()
+    snap("impact-inverse")
+    one("[data-tab=bound]").click()
+    assert "反復" in one("#panel").inner_text()
+    assert "保存時の丸め誤差上限" in one("#panel").inner_text()
+    one("#panel").scroll_into_view_if_needed()
+    snap("impact-bounds")
+    one("#verify").click()
+    page.wait_for_function("() => !document.getElementById('verify').disabled")
+    assert "全時刻" in one("#verified").inner_text(), one("#verified").inner_text()
+    one("#preset").select_option("2")
+    one("[name=observation]").select_option("manual")
+    one("[name=gauge1]").fill("0")
+    one("[name=noise]").fill("0")
+    submit()
+    enable(".impactEmpty")
+    page.set_viewport_size({"width": 412, "height": 860})
+    snap("impact-empty")
+    page.set_viewport_size({"width": 1110, "height": 740})
     for i, asset in [(4, "lens.csv"), (5, "bevel.obj")]:
         one("[data-type=aero]").click()
         one("#preset").select_option(str(i))

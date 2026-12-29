@@ -52,7 +52,9 @@ class Project(unittest.TestCase):
 
     def test_models(self):
         models = self.cli(0, "models")
-        self.assertEqual(set(models), {"aero", "pipe", "thermal", "water", "shock"})
+        self.assertEqual(
+            set(models), {"aero", "pipe", "thermal", "water", "shock", "impact"}
+        )
         for key, spec in models.items():
             for i, preset in enumerate(spec["presets"]):
                 with self.subTest(model=key, preset=i):

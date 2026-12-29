@@ -1,6 +1,6 @@
 import { clamp, fmt, el, decode } from './util.js';
 
-// All rendering uses saved simulation data. Geometry and labels are SI.
+// Geometry and labels use the saved units, including nondimensional impact.
 // The view mesh and colours cannot be used to recompute a force.
 const speed = [
   '#132e5a',
@@ -35,6 +35,12 @@ function colors(field, values, limits) {
     lo = Math.min(0, lo);
     hi = Math.max(1, hi);
   }
+  // A transverse cut can contain just one material. Keep its colour
+  // identical to the corresponding region of the longitudinal cut.
+  if (field === 'material') {
+    lo = 1;
+    hi = 3;
+  }
   if (limits) {
     [lo, hi] = limits;
   }
@@ -54,7 +60,7 @@ function colors(field, values, limits) {
     for (let b = 0; b < 3; b++) lut[i * 4 + b] = rgb[j][b] + (a - j) * (rgb[j + 1][b] - rgb[j][b]);
     lut[i * 4 + 3] = 255;
   }
-  const map = (value) => (hi === lo ? 128 : clamp(Math.round(((value - lo) * 255) / (hi - lo)), 0, 255));
+  const map = (value) => (hi === lo ? 128 : clamp(Math.round(((value - lo) / (hi - lo)) * 255), 0, 255));
   return { lo, hi, empty, lut, map, gradient: 'linear-gradient(90deg,' + palette.join(',') + ')' };
 }
 
@@ -79,12 +85,13 @@ export function plane(bytes, limits) {
         k = 4 * ((h - 1 - j) * w + i);
       for (let a = 0; a < 4; a++) image.data[k + a] = lut[b + a];
     }
-  c.putImageData(image, 0, 0);
+  const pixels = m.rectilinear && m.axes[0] === 'x' ? image.data : null;
+  if (!pixels) c.putImageData(image, 0, 0);
   const velocity =
     m.channels.length === 3
       ? [raw.subarray(w + h + w * h, w + h + 2 * w * h), raw.subarray(w + h + 2 * w * h)]
       : null;
-  return { m, palette, img, velocity, w, h, x, y, values };
+  return { m, palette, img, pixels, velocity, w, h, x, y, values };
 }
 
 export function skin(bytes) {
@@ -135,13 +142,65 @@ function sample(a, x, y, w) {
   return (1 - v) * ((1 - u) * a[s] + u * a[s + 1]) + v * ((1 - u) * a[s + w] + u * a[s + w + 1]);
 }
 
+// The impact x axis follows the moving fronts. In xy and xz sections
+// physical x is horizontal. The other axes are uniformly spaced.
+function column(a, t) {
+  if (!a.m.rectilinear || a.m.axes[0] !== 'x' || t <= 0 || t >= 1) return t * (a.w - 1);
+  const p = (1 - t) * a.x[0] + t * a.x.at(-1);
+  let lo = 0,
+    hi = a.w - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (a.x[mid] <= p) lo = mid;
+    else hi = mid;
+  }
+  return lo + (p - a.x[lo]) / (a.x[hi] - a.x[lo]);
+}
+
+// Each sample occupies the region between physical midpoints. Integrate
+// colours over device pixels so even a subpixel layer contributes without
+// changing its width. Probes and streamlines use the original values.
+function drawColumns(c, a, mapX, start, end, top, height) {
+  const d = c.getTransform().a;
+  const offset = Math.floor(start * d),
+    width = Math.ceil(end * d) - offset;
+  if (width <= 0) return;
+  if (a.img.width !== width) a.img.width = width;
+  const ctx = a.img.getContext('2d');
+  const image = ctx.createImageData(width, a.h);
+  const sum = new Float64Array(4 * a.h);
+  let edge = 0;
+  for (let i = 0; i < a.w; i++) {
+    const next = i === a.w - 1 ? width : Math.min(width, mapX((a.x[i] + a.x[i + 1]) / 2) * d - offset);
+    while (edge < next) {
+      const j = Math.floor(edge),
+        stop = Math.min(j + 1, next),
+        weight = stop - edge;
+      for (let k = 0; k < a.h; k++) {
+        const src = 4 * (k * a.w + i),
+          dst = 4 * (k * width + j);
+        for (let s = 0; s < 4; s++) {
+          const ch = 4 * k + s;
+          sum[ch] += weight * a.pixels[src + s];
+          if (stop === j + 1) {
+            image.data[dst + s] = sum[ch];
+            sum[ch] = 0;
+          }
+        }
+      }
+      edge = stop;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  c.drawImage(a.img, offset / d, top, width / d, height);
+}
+
 // Bidirectional midpoint integration of the *displayed* plane velocity.
 // These curves are not 3D pathlines, and never enter an error certificate.
 function streamlines(c, arr, box, w, h) {
   const [U, V] = arr.velocity;
   const { x, y, W, H } = box;
-  const sx = W / (arr.w - 1),
-    sy = H / (arr.h - 1);
+  const sy = H / (arr.h - 1);
   const speed = Math.max(
     1e-12,
     ...[U, V].map((a) => a.reduce((v, m) => (Number.isFinite(m) ? Math.max(v, Math.abs(m)) : v), 0)),
@@ -152,7 +211,7 @@ function streamlines(c, arr, box, w, h) {
   const taken = new Uint32Array(nx * ny);
   let seed = 0;
   const dir = (X, Y) => {
-    const i = (X - x) / sx,
+    const i = column(arr, (X - x) / W),
       j = (y + H - Y) / sy;
     if (i < 0 || j < 0 || i >= arr.w - 1 || j >= arr.h - 1) return null;
     const u = sample(U, i, j, arr.w),
@@ -221,15 +280,19 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   c.clip();
   c.fillStyle = '#071621';
   c.fillRect(x, y, W, H);
-  c.imageSmoothingEnabled = true;
+  c.imageSmoothingEnabled = !v.dimensionless;
   c.imageSmoothingQuality = 'high';
   c.save();
   c.beginPath();
   c.rect(x, y, W, H);
   c.clip();
-  const sx = W / (a.w - 1),
-    sy = H / (a.h - 1);
-  c.drawImage(a.img, x - sx / 2, y - sy / 2, W + sx, H + sy);
+  const sy = H / (a.h - 1);
+  if (a.pixels) {
+    drawColumns(c, a, mapX, Math.max(left - 2, x), Math.min(w - right + 2, x + W), y - sy / 2, H + sy);
+  } else {
+    const sx = W / (a.w - 1);
+    c.drawImage(a.img, x - sx / 2, y - sy / 2, W + sx, H + sy);
+  }
   if (a.velocity && v.lines) streamlines(c, a, { x, y, W, H }, w, h);
   if (surface?.edges) {
     for (const [key, color, lw] of [
@@ -253,6 +316,27 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   c.lineWidth = 0.9;
   c.strokeRect(x, y, W, H);
   c.restore();
+  if (a.pixels && a.m.liquidBounds) {
+    const [l, r] = a.m.liquidBounds;
+    const p = mapX((l + r) / 2),
+      top = Math.max(up, y);
+    if ((r - l) * scale < 6 && p >= left && p <= w - right && top < h - down && y + H > up) {
+      // Label outside the field so the marker never replaces data.
+      c.save();
+      c.fillStyle = '#9df1d6';
+      c.font = 'bold 10.5px system-ui, sans-serif';
+      c.textAlign = 'center';
+      const label = '液層幅 ' + fmt(r - l, 4);
+      const pad = c.measureText(label).width / 2 + 4;
+      c.fillText(label, clamp(p, pad, w - pad), top - 6);
+      c.beginPath();
+      c.moveTo(p - 3, top - 4);
+      c.lineTo(p + 3, top - 4);
+      c.lineTo(p, top);
+      c.fill();
+      c.restore();
+    }
+  }
   c.fillStyle = '#b7cbd3';
   c.strokeStyle = '#8baeba99';
   c.font = '10.5px Menlo, monospace';
@@ -282,12 +366,15 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   c.fillStyle = '#acc3ce';
   c.textAlign = 'right';
   c.fillText(
-    (isWedge ? '壁面座標  ' : '') + (a.m.dim === 1 ? 'x' : a.m.axes.split('').join(' · ')) + '  [m]',
+    (isWedge ? '壁面座標  ' : '') +
+      (a.m.dim === 1 ? 'x' : a.m.axes.split('').join(' · ')) +
+      (v.dimensionless ? '  無次元' : '  [m]'),
     w - 14,
     h - 7,
   );
   return (px, py) => {
-    const i = Math.round(((px - x) / W) * (a.w - 1)),
+    if (a.m.rectilinear && (px < x || px > x + W || py < y || py > y + H)) return null;
+    const i = Math.round(column(a, (px - x) / W)),
       j = Math.round((1 - (py - y) / H) * (a.h - 1));
     if (
       i < 0 ||
@@ -306,7 +393,11 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
       fmt(a.x[i], 5) +
       (a.m.dim === 1 ? '' : '   ' + a.m.axes[1] + ' ' + fmt(a.y[j], 5));
     const idx = j * a.w + i;
-    return { position: at + ' m', value: a.values[idx], component: a.velocity?.map((arr) => arr[idx]) };
+    return {
+      position: v.dimensionless ? at : at + ' m',
+      value: a.values[idx],
+      component: a.velocity?.map((arr) => arr[idx]),
+    };
   };
 }
 

@@ -34,14 +34,14 @@
     <div class="workspace">
       <aside>
         <div class="scroller" id="setup">
-          <div class="kicker">INPUT <i></i> SI</div>
+          <div class="kicker">INPUT <i></i> <span id="inputUnits">SI</span></div>
           <h1 id="modelTitle">解析条件</h1>
           <div id="description" class="help"></div>
           <label class="over">例題から設定<select id="preset"></select></label>
           <label class="over">保存名<input id="label" maxlength="80" autocomplete="off" /></label>
           <div id="form"></div>
           <div id="batchFields">
-            <label class="batch"><input type="checkbox" id="study" />格子を3段階で比較</label>
+            <label class="batch"><input type="checkbox" id="study" /><span id="studyLabel">格子を3段階で比較</span></label>
             <div hidden id="sizes">
               <p></p>
               <div id="suite"></div>
@@ -93,6 +93,7 @@
                   max="1000"
                   value="500" /><output id="at"></output
               ></label>
+              <button id="followLiquid" aria-pressed="false" title="各時刻で液層中央に最も近い YZ 断面を選びます" hidden>液層を追跡</button>
               <button id="orbit" aria-pressed="false" hidden>物体表面</button>
               <span class="fill"></span>
               <button id="lines" aria-pressed="true">流線</button>
@@ -129,6 +130,9 @@
           <div id="summary"></div>
           <div class="lower">
             <div class="tabs" id="tabs" aria-label="出力項目">
+              <button data-tab="impact" hidden>波と収支</button>
+              <button data-tab="inference" hidden>物性識別</button>
+              <button data-tab="sensors" hidden>熱流束</button>
               <button data-tab="checks">検査<span id="badge"></span></button>
               <button data-tab="metrics">物理量</button>
               <button data-tab="graphs">グラフ</button>

@@ -19,13 +19,14 @@ from jobs import Jobs
 
 
 def packet(metadata, parts):
-    """JSON line followed by little-endian Float32 arrays, only for display."""
+    """JSON header and little-endian arrays, defaulting to Float32."""
     import numpy as np
 
+    dtype = "<f8" if metadata.get("dtype") == "float64" else "<f4"
     return b"\n".join(
         (
             json.dumps(metadata, ensure_ascii=True, allow_nan=False).encode(),
-            b"".join(np.asarray(a, dtype="<f4").tobytes() for a in parts),
+            b"".join(np.asarray(a, dtype=dtype).tobytes() for a in parts),
         )
     )
 
@@ -55,6 +56,10 @@ def picture(folder, report, q):
             "dim": report["dim"],
             "height": None,
         }
+        if "impact" in report:
+            # A material interface and its right trace can be one binary64
+            # step apart. A Float32 cast can also erase a finite field.
+            info.update(dtype="float64", rectilinear=True)
         inputs = [field]
         if all("u" + c in data for c in pair) and report["dim"] > 1:
             inputs += ["u" + c for c in pair]
@@ -63,7 +68,41 @@ def picture(folder, report, q):
             pos = float(q.get("position", ".5"))
             if not 0 <= pos <= 1:
                 raise ValueError("位置が範囲外です。")
-            idx = round(pos * (len(normal) - 1))
+            if "impact" in report:
+                target = (1 - pos) * normal[0] + pos * normal[-1]
+                info["normalRange"] = [float(normal[0]), float(normal[-1])]
+                # Material is independent of y and z. Both contacts
+                # carry their left traces on the saved x axis.
+                liquid = (
+                    np.flatnonzero(data["material"][0, 0] == 2)
+                    if "material" in data
+                    else np.empty(0, dtype=int)
+                )
+                if liquid.size:
+                    x = normal if plane == "x" else axes[0]
+                    lo = float(x[max(0, liquid[0] - 1)])
+                    hi = float(x[liquid[-1]])
+                    info["liquidBounds"] = [lo, hi]
+                if plane == "x" and q.get("track") == "liquid":
+                    if not liquid.size:
+                        raise ValueError("この時刻の断面に液相の標本がありません。")
+                    # A rounded midpoint can coincide with a boundary.
+                    # Prefer strictly interior samples whenever possible.
+                    inside = liquid[(normal[liquid] > lo) & (normal[liquid] < hi)]
+                    candidates = inside if inside.size else liquid
+                    points = normal[candidates]
+                    offset = (points - lo) - (hi - points)
+                    idx = int(candidates[np.argmin(np.abs(offset))])
+                elif plane == "y":
+                    # At the slip plane resolve a tie towards positive y,
+                    # just like a probe on the centre row in the viewer.
+                    idx = (
+                        len(normal) - 1 - int(np.argmin(np.abs(normal[::-1] - target)))
+                    )
+                else:
+                    idx = int(np.argmin(np.abs(normal - target)))
+            else:
+                idx = round(pos * (len(normal) - 1))
             info.update(height=float(normal[idx]), index=idx, samples=len(normal))
             arrays = [
                 np.take(data[k], idx, axis=names[::-1].index(plane)) for k in inputs
