@@ -342,9 +342,11 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
     }
     reader.window.setFrameOrigin(window.frame.origin)
     reader.window.orderFrontRegardless()
+    reader.web.evaluateJavaScript(ended)
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
       reader.web.takeSnapshot(with: nil) { image, error in
-        guard self.keep(image, folder.appendingPathComponent("papers.png")) else {
+        // The list at the left alone does not make a page.
+        guard self.keep(image, folder.appendingPathComponent("papers.png"), from: 0.4) else {
           return self.fail(error?.localizedDescription ?? "論文の画面が無地です。")
         }
         reader.window.orderOut(nil)
@@ -359,6 +361,11 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
     }
   }
 
+  // A locked screen stops the clock of a page. End its movements.
+  private let ended = """
+    document.head.append(Object.assign(document.createElement('style'),
+      { textContent: '*,*::before,*::after{animation:none!important;transition:none!important}' }));
+    """
   private func captureWhenReady() {
     guard let folder = smoke else { return }
     attempts += 1
@@ -388,13 +395,10 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.captureWhenReady() }
         return
       }
-      // A locked screen stops the clock of a page. End its movements and draw
-      // the first seconds of the smoke by hand.
+      // Draw the first seconds of the smoke by hand, for the same reason.
       let still = """
         (() => {
-          const style = document.createElement('style');
-          style.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
-          document.head.append(style);
+          \(ended)
           const stage = kasumi.viewer.stage, start = performance.now();
           for (let i = 0; i < 150; i++) {
             cancelAnimationFrame(stage.ticket);
@@ -419,18 +423,19 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
       }
     }
   }
-  // Save a picture and tell whether there is something to see in it.
-  private func keep(_ image: NSImage?, _ url: URL) -> Bool {
+  // Save a picture and tell whether there is something to see in it, right of
+  // the given part of its width.
+  private func keep(_ image: NSImage?, _ url: URL, from left: Double = 0) -> Bool {
     guard let data = image?.tiffRepresentation, let map = NSBitmapImageRep(data: data),
       let png = map.representation(using: .png, properties: [:]),
       (try? png.write(to: url)) != nil
     else { return false }
-    return varied(map)
+    return varied(map, from: left)
   }
-  private func varied(_ map: NSBitmapImageRep) -> Bool {
+  private func varied(_ map: NSBitmapImageRep, from left: Double = 0) -> Bool {
     var tones = Set<Int>()
     for y in stride(from: 0, to: map.pixelsHigh, by: max(1, map.pixelsHigh / 60)) {
-      for x in stride(from: 0, to: map.pixelsWide, by: max(1, map.pixelsWide / 80)) {
+      for x in stride(from: Int(left * Double(map.pixelsWide)), to: map.pixelsWide, by: max(1, map.pixelsWide / 80)) {
         guard let color = map.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
         tones.insert(Int(color.brightnessComponent * 40))
       }
