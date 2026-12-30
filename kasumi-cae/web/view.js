@@ -9,6 +9,7 @@ import { spark } from './charts.js';
 import { forceOf, si, fieldName, shown } from './guide.js';
 import { syncImpact } from './impact.js';
 import { Lane } from './lane.js';
+import { Reel } from './reel.js';
 
 const say = (value, unit, digits) => {
   const [v, u] = shown(value, unit);
@@ -29,6 +30,7 @@ const layerNames = {
   dye: ['染料', '入口から等しい間隔で入れた染料。速い所ほど先へ進むので、流れの速さの違いが形で見えます'],
   back: ['背景の色', '奥の壁に、選んだ値を色で映します'],
   lid: ['上の面の色', '選んだ値を、上の面にも色で塗ります。奥行き方向の違いが分かります'],
+  silk: ['筋', '流れの向きに沿った細かい筋です。速い所ほど長く伸びます'],
   ties: ['目印の線', '初めに等しい間隔で引いた線。物と一緒に動くので、間が詰まった所ほど強く押し縮められています'],
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
@@ -42,9 +44,9 @@ const layerNames = {
   force: ['力', '計算した力の向き。長さは大きさに比例しません'],
 };
 const layersFor = {
-  flat: ['tracers', 'lines', 'contour', 'force', 'mesh'],
-  slice: ['tracers', 'lines', 'contour'],
-  relief: ['tracers', 'lines', 'contour'],
+  flat: ['ties', 'silk', 'tracers', 'lines', 'contour', 'force', 'mesh'],
+  slice: ['silk', 'tracers', 'lines', 'contour'],
+  relief: ['ties', 'tracers', 'lines', 'contour'],
   space: ['smoke', 'lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
   lane: ['ties', 'lid'],
@@ -290,6 +292,19 @@ class Source {
       );
     }
     return this.waves;
+  }
+  // The run in time for a plane, with the named fields.
+  async reel(names, arr, wait) {
+    this.head ||= await this.replay(wait);
+    if (!this.head) return null;
+    this.film2 ||= new Reel(Float64Array.from(this.head.time), arr.x, arr.y);
+    const need = names.filter((k) => !this.film2.has(k));
+    if (need.length) {
+      const [m, raw] = await this.bin('/motion?fields=' + need.join()),
+        one = m.size[1] * m.size[2] * m.size[3];
+      need.forEach((k, i) => this.film2.keep(k, raw.subarray(i * one, (i + 1) * one)));
+    }
+    return this.film2;
   }
   // Wait until the server has repeated the run.
   async replay(wait) {
@@ -552,7 +567,9 @@ export class Viewer {
     $('field').replaceChildren();
     for (const [k, label] of data.fields) option($('field'), fieldName(k, label, data.arc), k);
     if (model === 'shock' && data.dim === 2) option($('field'), '密度の縞（シュリーレン）', 'schlieren');
-    $('field').value = data.fields.some((a) => a[0] === spec.default_field) ? spec.default_field : data.fields[0][0];
+    // Pressure shows the sound that the vortex sends out.
+    const first = model === 'shock' && s.p.case === 'vortex' ? 'pressure' : spec.default_field;
+    $('field').value = data.fields.some((a) => a[0] === first) ? first : data.fields[0][0];
     const force = forceOf(row, data);
     this.stage.force = force;
     const list = data.arc
@@ -569,13 +586,15 @@ export class Viewer {
           ? ['space', 'slice']
           : this.stage.gl && (['aero', 'pipe', 'thermal'].includes(model) || s.angle)
             ? ['space', 'flat', 'relief']
-            : ['flat', 'relief'];
+            : ['relief', 'flat'];
     this.modes = list;
     show('modeBox', list.length > 1);
     segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
     for (const b of $('modes').querySelectorAll('button')) b.dataset.mode = b.dataset.key;
     Object.assign(this.stage.layers, {
-      tracers: model !== 'shock' && !data.arc && list[0] !== 'space',
+      tracers: false,
+      silk: true,
+      ties: true,
       // Heat shows as colour, so a heated pipe starts with its section.
       smoke: list[0] === 'space' && !data.arc && !(model === 'thermal' && data.dim === 3),
       lines: false,
@@ -601,32 +620,45 @@ export class Viewer {
   }
   async setView(key) {
     if (!this.source) return;
+    const going = this.playing && this.clock === 'film';
+    // Over a landscape of values, particles show where the flow goes.
+    if (key !== this.view) this.stage.layers.tracers = key === 'relief' && this.source.model !== 'shock';
     this.view = key;
     this.pause();
     this.pins = [];
     if (pressed('ruler')) $('ruler').click();
-    const film = key === 'tank' || key === 'lane',
-      frames = this.data.frames?.length;
-    this.clock = film ? 'film' : frames ? 'frames' : null;
-    show('player', Boolean(this.clock));
-    show('rate', film);
-    $('rate').replaceChildren();
-    $('rate').parentElement.hidden = !film;
-    if (this.clock === 'frames') {
-      $('frame').max = frames - 1;
-      this.index = -1;
-    }
+    this.setClock();
     this.fitHeight();
     this.controls();
     if (this.other) this.other.stage.clear();
     await this.fetch();
+    if (going && this.view === key && this.clock === 'film' && !this.playing) this.play();
+  }
+  // The vortex run can be played in every field that one state holds.
+  get plays() {
+    return this.source.model === 'shock' && this.source.p.case === 'vortex' && this.field !== 'interaction' && Boolean(this.stage.gl);
+  }
+  setClock() {
+    const film = ['tank', 'lane'].includes(this.view) || this.plays,
+      frames = this.data.frames?.length,
+      clock = film ? 'film' : frames ? 'frames' : null;
+    if (clock === this.clock && clock) return;
+    this.clock = clock;
+    show('player', Boolean(clock));
+    show('rate', film);
+    $('rate').replaceChildren();
+    $('rate').parentElement.hidden = !film;
+    if (clock === 'frames') {
+      $('frame').max = frames - 1;
+      this.index = -1;
+    }
   }
   // Give wide, flat scenes a shorter frame so no empty band is left.
   fitHeight() {
     const box = $('viewport');
     if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
     const w = box.clientWidth,
-      limit = clamp(innerHeight * (['space', 'tank', 'lane'].includes(this.view) ? 0.68 : 0.64), 360, 900);
+      limit = clamp(innerHeight * (['space', 'tank', 'lane', 'relief'].includes(this.view) ? 0.68 : 0.64), 360, 900);
     let tall = limit;
     const pad = this.stage.pads,
       wide = w - pad.l - pad.r,
@@ -638,7 +670,7 @@ export class Viewer {
     } else if (this.view === 'custom' || this.view === 'section') {
       const a = this.arr;
       tall = !this.dimensionless || !a ? 460 : clamp((wide * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + rest, 380, limit);
-    } else if (this.view === 'relief') tall = Math.min(limit, 620);
+    }
     const plane = ['flat', 'slice'].includes(this.view);
     if (this.other && !plane) tall = Math.max(320, tall * 0.8);
     box.style.height = Math.round(tall) + 'px';
@@ -669,6 +701,8 @@ export class Viewer {
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
       if (k === 'lid') return Boolean(data.impact);
+      if (k === 'ties' && this.view !== 'lane') return this.plays;
+      if (k === 'silk') return Boolean(this.arr?.velocity);
       if (k === 'iso') return data.dim === 3;
       if (k === 'smoke') return !data.arc;
       if (k === 'block') return !body && !this.source.duct && data.dim === 3;
@@ -893,29 +927,70 @@ export class Viewer {
     const track = this.data.impact && axis === 'x' && pressed('followLiquid');
     if (track) q.track = 'liquid';
     if (view === 'custom' || view === 'section') return this.loadCustom(stage, source, q, alive);
-    let arr = await source.plane(q);
+    this.setClock();
+    const film = this.plays && (await this.reelFor(stage, source, q, alive));
+    if (!alive()) return;
+    let arr = film ? film.arr : await source.plane(q);
     if (!alive()) return;
     if (field === 'schlieren') arr = schlieren(arr);
     const around = await source.surrounds(axis, arr.m.height);
     if (!alive()) return;
-    stage.color = this.tones(field, arr.values);
+    stage.color = this.tones(field, film ? film.reel.film.sample(film.reel.field) : arr.values);
     const mode = view === 'relief' ? 'relief' : 'flat';
     const key = [source.row.id, axis, view === 'slice' ? arr.m.height : ''].join();
     const fresh = stage.flat?.key !== key;
     const camera = stage.mode === mode && { goal: { ...stage.goal }, cam: { ...stage.cam } };
     const was = stage.mode;
     stage.notes = this.notes(source);
-    stage.setPlane(arr, { key, mode: was === 'relief' || was === 'flat' ? was : 'flat', ...around });
+    stage.setPlane(arr, { key, mode: was === 'relief' || was === 'flat' ? was : 'flat', reel: film?.reel, ...around });
     if (fresh && camera && view === 'slice') Object.assign(stage, { goal: camera.goal, cam: camera.cam });
     stage.setMode(mode);
+    this.unitOf(stage, this.meta()[2]);
     if (stage.gl && fresh && view !== 'slice') stage.linesStale = true;
     if (main) {
       this.arr = arr;
       this.afterPlane(arr.m, axis);
       if (fresh) this.fitHeight();
+      if (film && fresh) this.startReel(film.reel.time.at(-1) - film.reel.time[0], 9);
     }
   }
+  // How the numbers beside a figure are written: temperatures in ℃.
+  unitOf(stage, unit) {
+    stage.zero = unit === 'K' ? 273.15 : 0;
+    stage.say = (v) => fmt(shown(v, unit)[0], 3);
+  }
+  // The plane of a run with times: an array that is filled for every picture.
+  async reelFor(stage, source, q, alive) {
+    const first = await source.plane(q),
+      words = '波と渦の動きを用意しています';
+    if (!alive()) return null;
+    if (!source.film2) this.busy(words);
+    const film = await source.reel([...new Set([q.field, 'ux', 'uy'])], first, (share) => {
+      if (alive() && share) this.busy(words + ' ' + Math.floor(100 * share) + '%');
+      return alive();
+    });
+    if (!film || !alive()) return null;
+    const arr = { ...first, values: first.values.slice(), velocity: first.velocity.map((a) => a.slice()) },
+      L = source.p.length;
+    film.net();
+    return {
+      arr,
+      reel: {
+        film,
+        field: q.field,
+        time: film.time,
+        now: film.time[0],
+        loop: true,
+        tint: this.field === 'schlieren' ? schlieren : null,
+        names: (t) => [
+          ['衝撃波', [0.5 * L, 0.21 * L], 'center', [-74, -40]],
+          ['渦', film.core(t), 'center', [66, -58]],
+        ],
+      },
+    };
+  }
   afterPlane(m, axis) {
+    if (this.clock === 'film') return void setText('at', '');
     setText('at', m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + (this.dimensionless ? '' : ' m') + (m.trace ? ' · ' + m.trace : ''));
     if (this.clock !== 'frames') return;
     const list = this.data.frames,
@@ -1107,8 +1182,8 @@ export class Viewer {
       dense: film.dense(),
       loop: true,
       length: this.dimensionless ? '' : 'm',
-      say: (v) => fmt(shown(v, unit)[0], 3),
     });
+    this.unitOf(stage, unit);
     if (first && main) this.startReel(film.time.at(-1) - film.time[0], 8);
   }
   // Play from the start, at a pace that lasts about `seconds`.

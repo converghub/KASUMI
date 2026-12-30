@@ -36,7 +36,7 @@ export class Stage {
     }));
     this.programs = {};
     if (gl) {
-      for (const [k, v] of Object.entries(glsl)) this.programs[k] = program(gl, v[0], v[1], k);
+      for (const [k, v] of Object.entries(glsl)) if (Array.isArray(v)) this.programs[k] = program(gl, ...v, k);
       this.blank = gl.createVertexArray();
       this.cinema = new Cinema(gl);
     }
@@ -54,6 +54,7 @@ export class Stage {
       force: true,
       ties: true,
       lid: false,
+      silk: true,
     };
     this.look = { density: 1, speed: 1, level: 0.6, haze: 0.5, slice: { axis: 'z', at: 0.5 }, cut: { ...corner } };
     this.color = { lo: 0, hi: 1, scale: 'mist' };
@@ -81,7 +82,11 @@ export class Stage {
     this.flat = this.space = this.tank = this.lane = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
     this.marks = [];
+    this.zero = 0; // where the shown unit starts
+    this.say = (v) => fmt(v, 3);
     this.cinema?.free();
+    if (this.cinema) this.cinema.burst = 1;
+    this.most = undefined;
     this.stopTour();
     this.touch();
   }
@@ -103,6 +108,9 @@ export class Stage {
       pack[2 * s + 1] = good ? 1 : 0;
     }
     const f = keep || (this.flat = { key: extra.key });
+    // Another field of the same run goes on from the same moment.
+    if (extra.reel && keep?.reel) for (const k of ['now', 'playing', 'rate', 'loop', 'paths']) extra.reel[k] = keep.reel[k];
+    f.version = (f.version || 0) + 1;
     if (f.field && f.w === w && f.h === h) f.field.write(pack);
     else f.field = this.own(texture(gl, { size: [w, h], format: 'rg32f', data: pack }));
     const dx = (x[w - 1] - x[0]) / (w - 1),
@@ -111,52 +119,87 @@ export class Stage {
     f.lo = [x[0], y[0]];
     f.hi = [x[w - 1], y[h - 1]];
     f.values = new Grid([x, y], [filled]);
+    f.wind?.free();
+    f.wind = null;
+    if (f.reel) f.reel.drawn = null;
     if (velocity) {
       f.grid = new Grid([x, y], velocity);
       this.tracers = this.lineList = null;
     } else f.grid = this.tracers = this.lineList = null;
-    if (!keep && f.solids.length && this.gl) f.prism = this.own(this.extrude(f.solids));
     if (this.mode !== 'flat' && this.mode !== 'relief') {
       this.mode = extra.mode || 'flat';
       this.home();
     }
     this.touch();
   }
-  extrude(solids) {
-    const at = [],
-      normal = [];
-    const push = (p, n) => (at.push(...p), normal.push(...n));
-    for (const loop of solids) {
-      const line = area(loop) < 0 ? [...loop].reverse() : loop;
-      for (const [a, b, c] of triangulate(line))
-        for (const p of [a, b, c]) push([p[0], p[1], 1.02], [0, 0, 1]);
-      const sharp = line.map((p, i) => {
-        const q = line[(i + 1) % line.length];
-        return norm([q[1] - p[1], p[0] - q[0], 0]);
-      });
-      line.forEach((p, i) => {
-        const j = (i + 1) % line.length,
-          q = line[j];
-        const smooth = (a, b) => (dot(a, b) > 0.8 ? norm(a.map((v, k) => v + b[k])) : a);
-        const n = sharp[i],
-          na = smooth(n, sharp[(i + line.length - 1) % line.length]),
-          nb = smooth(n, sharp[j]);
-        for (const [r, z, m] of [
-          [p, 0, na],
-          [q, 0, nb],
-          [q, 1.02, nb],
-          [p, 0, na],
-          [q, 1.02, nb],
-          [p, 1.02, na],
-        ])
-          push([r[0], r[1], z], m);
-      });
+  // Values and velocity of the plane at the shown time.
+  roll() {
+    const f = this.flat,
+      r = f.reel;
+    if (!r || r.drawn === r.now) return;
+    const { film } = r,
+      { values, velocity } = f.arr,
+      n = f.w * f.h,
+      pack = (r.pack ||= new Float32Array(2 * n).fill(1));
+    film.mix(r.field, r.now, values);
+    if (r.tint) values.set(r.tint({ ...f.arr, values: values.slice() }).values);
+    ['ux', 'uy'].forEach((k, i) => film.mix(k, r.now, velocity[i]));
+    for (let i = 0; i < n; i++) pack[2 * i] = values[i];
+    f.field.write(pack);
+    f.values.channels[0] = values;
+    f.version++;
+    f.windy = false;
+    r.drawn = r.now;
+  }
+  // The velocity as a texture, for the streaks.
+  breeze() {
+    const f = this.flat;
+    if (!f.grid) return null;
+    if (f.wind && f.windy !== false) return f.wind;
+    const [u, v] = f.grid.channels,
+      top = f.grid.top || 1,
+      pack = (f.windPack ||= new Float32Array(2 * f.w * f.h));
+    for (let i = 0; i < u.length; i++) {
+      pack[2 * i] = u[i] === u[i] ? u[i] / top : 0;
+      pack[2 * i + 1] = v[i] === v[i] ? v[i] / top : 0;
     }
-    return mesh(this.gl, [
-      [new Float32Array(at), 3],
-      [new Float32Array(normal), 3],
-      [new Float32Array(at.length / 3), 1],
-    ]);
+    if (f.wind) f.wind.write(pack);
+    else f.wind = this.own(texture(this.gl, { size: [f.w, f.h], format: 'rg16f', data: pack, linear: true }));
+    f.windy = true;
+    return f.wind;
+  }
+  get dots() {
+    if (!this.dotMap) {
+      const n = 256,
+        data = new Uint8Array(4 * n * n);
+      for (let i = 0; i < n * n; i++) data.fill(255 * Math.random(), 4 * i, 4 * i + 4);
+      this.dotMap = texture(this.gl, { size: [n, n], data, linear: true, repeat: true });
+    }
+    return this.dotMap;
+  }
+  // Lines that the gas carries with it.
+  drawNet(view, raised) {
+    const { gl, flat: f } = this,
+      { film, now } = f.reel,
+      net = film.net(),
+      [a, b, blend] = film.around(now);
+    f.reel.paths ||= this.own(texture(gl, { size: [net.points, net.count * net.times], format: 'rg32f', data: net.place }));
+    this.programs.net.use({
+      paths: f.reel.paths,
+      bed: raised ? this.cinema.targets.bed.map : f.reel.paths,
+      raised,
+      view,
+      box: [...f.lo, f.hi[0] - f.lo[0], f.hi[1] - f.lo[1]],
+      screen: [this.width * this.dpr, this.height * this.dpr],
+      points: net.points,
+      rowA: a * net.count,
+      rowB: b * net.count,
+      blend,
+      width: 1.15 * this.dpr,
+      alpha: raised ? 0.46 : 0.42,
+    });
+    gl.bindVertexArray(this.blank);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * net.points, net.count);
   }
 
   // Whole fields of a three-dimensional case.
@@ -585,7 +628,7 @@ export class Stage {
     const at = (dist) => {
       const eye = dir.map((v) => v * dist);
       const V = mat.look(eye, [0, 0, 0], [0, 1, 0]);
-      V[12] += px * dist;
+      V[12] += (px + (this.slide || 0)) * dist;
       V[13] += (py + (this.raise || 0)) * dist;
       const P = mat.perspective(FOV, w / h, Math.max(0.01, dist - reach), dist + reach);
       return { V, P, eye };
@@ -599,7 +642,8 @@ export class Stage {
       this.cam = { ...goal, px: 0, py: 0 };
       // Part of the height that the controls leave free, and its middle.
       const [top, low] = this.bare || this.slim ? [0, 0] : [66, this.mode === 'tank' ? 14 : 92],
-        free = top ? (0.97 * (h - top - low)) / h : 0.84;
+        free = top ? (0.97 * (h - top - low)) / h : 0.84,
+        wide = this.mode === 'relief' && !this.bare ? 1.9 - 200 / w : 1.88;
       const full = this.model();
       this.cam = saved;
       const d = [
@@ -619,10 +663,11 @@ export class Stage {
         for (let q = 0; q < 8; q++) all.push(mat.apply(T, [q & 1 ? hi[0] : lo[0], q & 2 ? hi[1] : lo[1], q & 4 ? hi[2] : lo[2]]));
         const span = (i) => [Math.min(...all.map((c) => c[i])), Math.max(...all.map((c) => c[i]))];
         const [x, y] = [span(0), span(1)],
-          ok = all.every((c) => c[3] > 0) && x[1] - x[0] < 1.88 && y[1] - y[0] < 2 * free;
+          ok = all.every((c) => c[3] > 0) && x[1] - x[0] < wide && y[1] - y[0] < 2 * free;
         if (ok) {
           b = m;
           this.raise = ((low - top) / h - (y[0] + y[1]) / 2) * Math.tan(FOV / 2);
+          this.slide = (-(x[0] + x[1]) / 2) * Math.tan(FOV / 2) * (w / h);
         } else a = m;
       }
       this.fitted = { w, h, dist: b };
@@ -822,8 +867,9 @@ export class Stage {
   }
   get moving() {
     if (this.mode === 'none' || this.mode === 'custom' || this.paused) return false;
-    const { tracers, lines, smoke } = this.layers;
+    const { tracers, lines, smoke, silk } = this.layers;
     if (this.reel) return this.reel.playing;
+    if (silk && this.mode === 'flat' && this.flat.grid?.top > 0) return !still.matches;
     const flow = this.mode === 'space' ? this.space.grid : this.flat?.grid;
     return Boolean(flow) && flow.top > 0 && (tracers || lines || (smoke && this.mode === 'space' && !this.space.turned)) && !still.matches;
   }
@@ -844,7 +890,8 @@ export class Stage {
     if (moving || this.dirty || this.refining) {
       // While nothing changes, a lit picture gathers more samples. While only
       // the smoke moves, it keeps a short memory.
-      const how = this.dirty || eased || this.touring ? 'moving' : !moving ? 'still' : this.mode === 'space' ? 'calm' : 'moving';
+      const plain = this.mode === 'relief' && !this.reel?.playing;
+      const how = this.dirty || eased || this.touring ? 'moving' : !moving || plain ? 'still' : this.mode === 'space' ? 'calm' : 'moving';
       this.dirty = false;
       this.advance(dt);
       this.draw(null, how);
@@ -854,7 +901,7 @@ export class Stage {
     else this.last = 0;
   }
   get lit() {
-    return ['tank', 'space', 'lane'].includes(this.mode);
+    return ['tank', 'space', 'lane', 'relief'].includes(this.mode);
   }
   get refining() {
     return this.lit && this.cinema?.refining && !document.hidden;
@@ -862,13 +909,16 @@ export class Stage {
   // Lower the resolution of ray-traced views if the machine falls behind.
   pace(dt, moving) {
     if (!moving || dt <= 0 || document.hidden) return;
-    this.mean = 0.94 * (this.mean || dt) + 0.06 * dt;
+    this.mean = 0.9 * (this.mean || dt) + 0.1 * dt;
     this.count = (this.count || 0) + 1;
-    if (this.count < 45) return;
-    if (this.mean > 0.03 && this.quality > 0.5) {
-      this.quality = Math.max(0.5, this.quality - 0.15);
-      this.count = 0;
-    }
+    if (this.count < 30) return;
+    const { cinema } = this;
+    // A fast machine takes several samples per picture, for smooth edges.
+    if (this.mean < 0.019 && this.lit && cinema.burst < (this.most ?? 5)) cinema.burst++;
+    else if (this.mean > 0.024 && cinema?.burst > 1) this.most = --cinema.burst;
+    else if (this.mean > 0.03 && this.quality > 0.5) this.quality = Math.max(0.5, this.quality - 0.15);
+    else return;
+    this.count = 0;
   }
   advance(dt) {
     if (this.paused) dt = 0;
@@ -898,9 +948,10 @@ export class Stage {
       this.warm(this.mode === 'relief' ? this.lifter() : null);
     }
     if (this.mode === 'flat') this.tracers.box = this.visible();
-    const pace = this.timescale / (this.mode === 'flat' ? Math.sqrt(Math.max(1, this.cam.zoom)) : 1);
-    if (dt > 0 && !still.matches)
-      this.tracers.step(dt, pace * this.look.speed, this.mode === 'relief' ? this.lifter() : null);
+    // In a run with times the particles move with the gas of that moment.
+    const pace = t ? (t.playing ? t.rate : 0) : (this.look.speed * this.timescale) / (this.mode === 'flat' ? Math.sqrt(Math.max(1, this.cam.zoom)) : 1);
+    if (dt > 0 && !still.matches && pace)
+      this.tracers.step(dt, pace, this.mode === 'relief' ? this.lifter() : null);
   }
   // Part of the plane inside the frame, as [x0, y0, x1, y1].
   visible() {
@@ -988,7 +1039,7 @@ export class Stage {
     gl.disable(gl.CULL_FACE);
     this.palette();
     if (this.mode === 'flat') this.drawFlat();
-    else if (this.mode === 'relief') this.drawRelief();
+    else if (this.mode === 'relief') this.drawRelief(how);
     else if (this.mode === 'space') this.drawSpace(how);
     else if (this.mode === 'tank') this.drawTank(how);
     else if (this.mode === 'lane') this.drawLane(how);
@@ -1020,13 +1071,25 @@ export class Stage {
     };
   }
   drawFlat() {
+    this.roll();
     const { gl } = this,
-      s = this.sheet();
+      s = this.sheet(),
+      f = this.flat,
+      wind = this.layers.silk && !this.quiet && this.breeze();
     gl.disable(gl.DEPTH_TEST);
     this.programs.flat.use({
+      silk: Boolean(wind),
+      wind: wind || f.field,
+      dots: this.dots,
+      // One dot is about a point of the screen. In the time that the mean
+      // covers, the fastest gas moves 34 points.
+      dotSize: (256 * 1.5) / s.k,
+      reach: 34 / s.k / 20,
+      fine: this.quality > 0.7 ? 20 : 12,
+      phase: still.matches ? 0 : 0.55 * this.clock,
       ...this.sheetUniforms(),
       view: s.view,
-      dim: this.layers.tracers || this.layers.lines ? 0.86 : 1,
+      dim: this.layers.tracers || this.layers.lines ? 0.9 : 1,
     });
     gl.disable(gl.BLEND); // the first layer replaces the cleared frame
     gl.bindVertexArray(this.blank);
@@ -1034,6 +1097,7 @@ export class Stage {
     gl.enable(gl.BLEND);
     if (this.layers.lines) this.drawLines(s.view, null, 1.7);
     if (this.layers.tracers) this.drawTracers(s.view, 1.7);
+    if (f.reel && this.layers.ties) this.drawNet(s.view, false);
     this.pick = (x, y) => this.pickFlat(...s.from(x, y));
     this.project = ([x, y]) => s.to(x, y);
     this.annotate(s);
@@ -1052,42 +1116,47 @@ export class Stage {
       vector: arr.velocity?.map((a) => a[s]),
     };
   }
-  drawRelief() {
+  drawRelief(how) {
+    this.roll();
     const { gl } = this,
       cam = this.camera(),
-      f = this.flat;
-    gl.enable(gl.DEPTH_TEST);
-    const k = cam.M[0],
-      up = cam.M[9];
-    this.programs.relief.use({
-      ...this.sheetUniforms(),
-      view: cam.view,
-      grid: [Math.min(f.w - 1, 900), Math.min(f.h - 1, 500)],
-      lift: 1,
-      scale: [k, up],
-      eye: [cam.eye[0] * k, cam.eye[1] * k, cam.eye[2] * up],
-      // The relief is lit from above its own plane.
-      light: norm([0.35, 0.45, 0.8]),
+      f = this.flat,
+      k = cam.M[0],
+      up = Math.max(cam.M[9], 1e-4),
+      [x0, y0] = f.lo,
+      [x1, y1] = f.hi,
+      // From the plane to the block on the table, and back.
+      into = new Float32Array([k, 0, 0, 0, 0, 0, -k, 0, 0, up, 0, 0, -k * x0, 0, k * y1, 1]),
+      from = mat.invert(into),
+      sheet = this.sheetUniforms(),
+      { lo, hi } = this.color,
+      span = hi - lo || 1,
+      base = 0.035,
+      gap = nice(Math.max(x1 - x0, y1 - y0) / 8),
+      { step: tick, out } = ticks(lo, lo + span, 4, this.zero);
+    this.cinema.relief([gl.drawingBufferWidth, gl.drawingBufferHeight], f, {
+      how,
+      cam: { back: mat.mul(into, cam.back), view: mat.mul(cam.view, from), eye: mat.apply(into, cam.eye).slice(0, 3) },
+      key: [0.6, 0.64, -0.42],
+      sheet,
+      scale: k,
+      size: [k * (x1 - x0), up, k * (y1 - y0)],
+      more: {
+        base,
+        lid: up * 1.04 + 0.012,
+        step1: Math.max(0.0065, 1.2 * k * Math.min(f.dx, f.dy)),
+        pix: (2 * Math.tan(FOV / 2)) / gl.drawingBufferHeight,
+        tiles: [gap, gap],
+        origin: [0, 0, k, 0],
+        squared: !(f.reel && this.layers.ties),
+        rule: [((out[0] ?? lo) - lo) / span, tick / span],
+        ring: f.disc ? [k * (f.disc.x - x0), k * (y1 - f.disc.y), k * f.disc.outer, f.disc.inner ? k * f.disc.inner : -1] : [0, 0, 0, 0],
+      },
     });
-    gl.bindVertexArray(this.blank);
-    gl.drawArrays(gl.TRIANGLES, 0, 6 * Math.min(f.w - 1, 900) * Math.min(f.h - 1, 500));
-    if (f.prism) {
-      this.programs.solid.use({
-        view: cam.view,
-        eye: cam.eye,
-        stretch: [k, k, Math.max(up, 1e-4)],
-        light: norm([0.35, 0.45, 0.8]),
-        paint: [0.8, 0.81, 0.84],
-        tinted: 0,
-        glass: 0,
-        lut: this.palette(),
-        range: [0, 1],
-      });
-      f.prism.draw();
-    }
     gl.depthMask(false);
     if (this.layers.lines) this.drawLines(cam.view, cam.eye, 1.7);
     if (this.layers.tracers) this.drawTracers(cam.view, 1.8);
+    if (f.reel && this.layers.ties) this.drawNet(cam.view, true);
     gl.depthMask(true);
     this.project = (p) => this.toScreen(cam.view, p);
     this.pick = (x, y) => {
@@ -1103,7 +1172,8 @@ export class Stage {
       }
       return null;
     };
-    this.sizes(cam);
+    if (!this.bare) this.nameRelief(cam, base / up);
+    this.hooks.marks?.(this.c, null);
   }
   ray(back, x, y) {
     const u = (2 * x) / this.width - 1,
@@ -1697,10 +1767,9 @@ export class Stage {
     const p0 = to(end, board[0], board[2]),
       side = p0 && p0[0] < this.width / 2 ? -1 : 1;
     c.textAlign = side < 0 ? 'right' : 'left';
-    const step = nice((s.high - s.low) / 3.4);
-    for (let k = Math.ceil(s.low / step - 1e-6); k * step <= s.high + 1e-6 * step; k++) {
-      const p = to(end, height(k * step), board[2]);
-      if (p) c.fillText(s.say(k * step), p[0] + side * 10, p[1]);
+    for (const v of ticks(s.low, s.high, 3.4, this.zero).out) {
+      const p = to(end, height(v), board[2]);
+      if (p) c.fillText(this.say(v), p[0] + side * 10, p[1]);
     }
     // Places along the front edge of the table.
     const span = film.hi - film.lo,
@@ -1844,7 +1913,10 @@ export class Stage {
     if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1], f.solids.flat());
     if (!this.bare) {
       this.axes(s);
-      for (const [text, at, side] of this.notes || []) this.chip(text, ...s.to(...at), side);
+      for (const [text, at, side, shift] of f.reel?.names?.(f.reel.now) || this.notes || []) {
+        if (shift) this.pointer(text, s.to(...at), null, shift);
+        else this.chip(text, ...s.to(...at), side);
+      }
     }
     this.hooks.marks?.(c, s);
   }
@@ -1985,6 +2057,86 @@ export class Stage {
     run(1);
     c.restore();
   }
+  // Scales along the edges of the model that face the viewer, and names on it.
+  nameRelief(cam, foot) {
+    const { c, flat: f } = this,
+      { lo, hi } = f,
+      yaw = this.cam.yaw,
+      to = (x, y, v) => this.toScreen(cam.view, [x, y, v]),
+      front = Math.cos(yaw) >= 0 ? lo[1] : hi[1],
+      side = Math.sin(yaw) < 0 ? lo[0] : hi[0],
+      away = side === lo[0] ? hi[0] : lo[0],
+      mid = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2],
+      out = 0.03 / cam.M[0];
+    c.save();
+    c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.lineWidth = 1;
+    const run = (axis, place) => {
+      const size = hi[axis] - lo[axis],
+        ends = [place(lo[axis]), place(hi[axis])];
+      if (!ends[0] || !ends[1]) return;
+      const long = Math.hypot(ends[0][0] - ends[1][0], ends[0][1] - ends[1][1]),
+        step = nice(size / Math.max(1.2, long / (axis ? 62 : 96))),
+        digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)),
+        middle = to(...mid, -foot);
+      for (let k = Math.ceil(lo[axis] / step - 1e-6), last = Math.floor(hi[axis] / step + 1e-6); k <= last; k++) {
+        const a = place(k * step),
+          b = place(k * step, out);
+        if (!a || !b) continue;
+        c.strokeStyle = 'rgba(235,235,240,.42)';
+        c.beginPath();
+        c.moveTo(...a);
+        c.lineTo(...b);
+        c.stroke();
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]],
+          r = Math.hypot(dx, dy) || 1;
+        c.fillStyle = 'rgba(238,238,243,.82)';
+        c.textAlign = dx > 0.5 * r ? 'left' : dx < -0.5 * r ? 'right' : 'center';
+        c.textBaseline = Math.abs(dx) > 0.86 * r ? 'middle' : b[1] > (middle?.[1] ?? 0) ? 'top' : 'bottom';
+        const text = (k * step).toFixed(digits) + (k === last && (f.unit ?? 'm') ? ' ' + (f.unit ?? 'm') : '');
+        c.fillText(text, b[0] + (5 * dx) / r, b[1] + (5 * dy) / r);
+      }
+    };
+    const down = front === lo[1] ? -1 : 1,
+      left = side === lo[0] ? -1 : 1;
+    run(0, (x, o = 0) => to(x, front + down * o, -foot));
+    run(1, (y, o = 0) => to(side + left * o, y, -foot));
+    // Heights on a post at the far end of the front.
+    const range = this.color.hi - this.color.lo,
+      post = [away - left * 0.012 / cam.M[0], front],
+      a = to(...post, 0),
+      b = to(...post, 1);
+    if (a && b && range > 0 && a[1] - b[1] > 40) {
+      const { out: marks } = ticks(this.color.lo, this.color.hi, 4, this.zero),
+        dense = Math.ceil((24 * marks.length) / (a[1] - b[1]));
+      const right = a[0] > (to(...mid, 0)?.[0] ?? 0);
+      c.strokeStyle = 'rgba(235,235,240,.5)';
+      c.beginPath();
+      c.moveTo(...a);
+      c.lineTo(...b);
+      for (const v of marks.filter((_, k) => k % dense === 0)) {
+        const p = to(...post, (v - this.color.lo) / range);
+        c.moveTo(...p);
+        c.lineTo(p[0] + (right ? 6 : -6), p[1]);
+        c.fillStyle = 'rgba(238,238,243,.82)';
+        c.textAlign = right ? 'left' : 'right';
+        c.textBaseline = 'middle';
+        c.fillText(this.say(v), p[0] + (right ? 11 : -11), p[1]);
+      }
+      c.stroke();
+    }
+    c.restore();
+    const lift = this.lifter();
+    for (const [text, at, , shift] of f.reel?.names?.(f.reel.now) || this.notes || []) {
+      if (at[0] < lo[0] || at[0] > hi[0] || at[1] < lo[1] || at[1] > hi[1]) continue;
+      const p = [at[0], at[1], lift(...at)];
+      if (shift) this.pointer(text, to(...p), null, shift);
+      else {
+        const q = to(...p);
+        if (q) this.chip(text, q[0], q[1] - 20, 'center');
+      }
+    }
+  }
   // Direction mark and overall sizes for the perspective views.
   sizes(cam) {
     if (this.bare) return;
@@ -2108,6 +2260,13 @@ function extent(xyz) {
   return [a, b];
 }
 
+// Round values between two ends. `off` is the zero of the shown unit.
+function ticks(lo, hi, count, off = 0) {
+  const step = nice((hi - lo) / Math.max(1, count)),
+    out = [];
+  for (let k = Math.ceil((lo - off) / step - 1e-6); k * step + off <= hi + 1e-6 * step; k++) out.push(k * step + off);
+  return { step, out };
+}
 export function nice(x) {
   const p = 10 ** Math.floor(Math.log10(x)),
     f = x / p;

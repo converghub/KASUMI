@@ -17,6 +17,7 @@ export class Cinema {
     this.targets = {};
     this.volumes = {};
     this.count = 0;
+    this.burst = 1; // samples in one picture while something moves
     this.blank = gl.createVertexArray();
   }
   shader(name) {
@@ -144,14 +145,18 @@ export class Cinema {
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(false);
-    const fresh = this.target('fresh', size, 'rgba16f', { linear: false });
-    const from = paint(size, this.sample(size), fresh) || fresh;
-    const pair = [this.target('sumA', size), this.target('sumB', size)],
-      to = pair[this.count % 2],
-      kept = pair[1 - (this.count % 2)];
-    this.into(to);
-    this.fill('gather', { fresh: from.map, kept: kept.map, share: Math.max(1 / (this.count + 1), how === 'calm' ? 0.11 : 0) });
-    this.count++;
+    const fresh = this.target('fresh', size, 'rgba16f', { linear: false }),
+      pair = [this.target('sumA', size), this.target('sumB', size)],
+      // A finished picture stays while only marks on it move.
+      rounds = how === 'moving' ? this.burst : how === 'still' && this.count >= SAMPLES && this.last?.size === size.join() ? 0 : 1;
+    for (let k = 0; k < rounds; k++) {
+      const from = paint(size, this.sample(size), fresh) || fresh;
+      this.into(pair[this.count % 2]);
+      this.fill('gather', { fresh: from.map, kept: pair[1 - (this.count % 2)].map, share: Math.max(1 / (this.count + 1), how === 'calm' ? 0.11 : 0) });
+      this.last = { size: size.join(), from, to: pair[this.count % 2] };
+      this.count++;
+    }
+    const { from, to } = this.last;
     const glow = bloom ? this.glow(to) : to;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, ...size);
@@ -350,6 +355,82 @@ export class Cinema {
         });
       },
       { bloom: 0.42, corner: 0.2, knee: 0.92 },
+    );
+  }
+
+  // ---- values over a plane as a solid model --------------------------------
+  // `f` is the plane of the stage. Its heights are prepared when its values
+  // or the range of the colours change.
+  relief(size, f, view) {
+    const { gl } = this,
+      { how, cam, key, sheet, scale, size: block } = view;
+    this.show(
+      size,
+      how,
+      (_, sample, fresh) => {
+        const { lo, hi } = f,
+          wide = hi[0] - lo[0],
+          tall = hi[1] - lo[1],
+          fine = Math.min(4, Math.max(1, 1500 / Math.max(f.w, f.h))),
+          count = [f.w, f.h].map((n) => Math.max(8, Math.round(n * fine))),
+          rough = this.target('rough', count),
+          weft = this.target('weft', [f.w, f.h]),
+          bed = this.target('bed', count),
+          stamp = [f.version, ...sheet.range, scale].join();
+        if (bed.stamp !== stamp) {
+          this.into(rough);
+          this.fill('bed', { ...sheet, scale });
+          this.into(weft);
+          this.fill('weft', { bed: rough.map, cell: [1 / f.w, 1 / f.h] });
+          this.into(bed);
+          this.fill('comb', { bed: rough.map, weft: weft.map, plane: [wide * scale, tall * scale], cell: scale * Math.min(f.dx, f.dy) });
+          bed.stamp = stamp;
+        }
+        const edges = f.solids.flatMap((loop) => loop.flatMap((p, i) => [...p, ...loop[(i + 1) % loop.length]]));
+        let edge = bed;
+        if (edges.length) {
+          const across = 1400 / Math.max(wide, tall);
+          edge = this.target('edge', [wide, tall].map((v) => Math.max(8, Math.round(v * across))), 'rg16f');
+          if (edge.stamp !== f.key) {
+            const n = edges.length / 4,
+              rows = Math.ceil(n / 512),
+              data = new Float32Array(4 * 512 * rows);
+            data.set(edges);
+            const rim = texture(gl, { size: [512, rows], format: 'rgba32f', data });
+            this.into(edge);
+            this.fill('edge', { rim, edges: n, box: sheet.box, scale });
+            rim.free();
+            edge.stamp = f.key;
+          }
+        }
+        const solid = this.target('solid', size, 'rgba16f', { linear: false, deep: true }),
+          flat = Math.hypot(block[0] / 2 - cam.eye[0], block[2] / 2 - cam.eye[2]) || 1;
+        this.into(solid, true);
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.ALWAYS);
+        gl.depthMask(true);
+        this.fill('relief', {
+          ...sheet,
+          ...view.more,
+          back: cam.back,
+          view: cam.view,
+          eye: cam.eye,
+          size: block,
+          bed: bed.map,
+          edge: edge.map,
+          solids: edges.length > 0,
+          shift: sample.pixel.map((v) => 2 * v),
+          turn: this.count ? sample.turn : 0.5,
+          key: unit([key[0] + 0.05 * sample.disc[0], key[1], key[2] + 0.05 * sample.disc[1]]),
+          lamp: LAMP,
+          aim: [(block[0] / 2 - cam.eye[0]) / flat, (block[2] / 2 - cam.eye[2]) / flat],
+        });
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+        gl.depthMask(false);
+        return solid;
+      },
+      { bloom: 0.32, corner: 0.2, knee: 0.94 },
     );
   }
 

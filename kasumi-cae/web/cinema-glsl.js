@@ -1,3 +1,5 @@
+import { field } from './shaders.js';
+
 // GLSL of the lit pictures. Shapes, colours of values and motion come from
 // the solution only. Light, shadow, reflection and refraction are added here.
 // Every shader works in linear light and leaves values above 1 to `finish`.
@@ -1045,6 +1047,231 @@ void main() {
     }
   }
   color = vec4(sum, 1. - clear);
+}`,
+];
+
+// ---- values over a plane as a solid model ---------------------------------
+// Heights and slopes from a cubic spline over the saved points.
+export const bed = [
+  screen,
+  field +
+    `uniform vec4 box; uniform float scale; in vec2 uv; out vec4 color;
+vec3 row(ivec2 i, vec4 w, vec4 e) {
+  vec2 a = tap(i + ivec2(-1, 0)), b = tap(i), c = tap(i + ivec2(1, 0)), d = tap(i + ivec2(2, 0));
+  vec4 m = vec4(a.g, b.g, c.g, d.g), v = vec4(a.r, b.r, c.r, d.r) * m;
+  return vec3(dot(w, v), dot(w, m), dot(e, v)) + vec3(0);
+}
+float hold(ivec2 i, vec4 e) { return dot(e, vec4(tap(i + ivec2(-1, 0)).g, tap(i).g, tap(i + ivec2(1, 0)).g, tap(i + ivec2(2, 0)).g)); }
+vec4 weigh(float f) { float g = 1. - f; return vec4(g * g * g, 4. - 6. * f * f + 3. * f * f * f, 4. - 6. * g * g + 3. * g * g * g, f * f * f) / 6.; }
+vec4 lean(float f) { float g = 1. - f; return vec4(-g * g, 3. * f * f - 4. * f, 1. + 2. * f - 3. * f * f, f * f) / 2.; }
+void main() {
+  vec2 q = (box.xy + uv * box.zw - frame.xy) * frame.zw, b = floor(q), f = q - b; ivec2 i = ivec2(b);
+  vec4 wx = weigh(f.x), wy = weigh(f.y), ex = lean(f.x), ey = lean(f.y);
+  vec3 r0 = row(i + ivec2(0, -1), wx, ex), r1 = row(i, wx, ex), r2 = row(i + ivec2(0, 1), wx, ex), r3 = row(i + ivec2(0, 2), wx, ex);
+  vec4 values = vec4(r0.x, r1.x, r2.x, r3.x), masks = vec4(r0.y, r1.y, r2.y, r3.y);
+  float M = max(dot(wy, masks), 1e-4), v = dot(wy, values) / M;
+  float mx = dot(wy, vec4(hold(i + ivec2(0, -1), ex), hold(i, ex), hold(i + ivec2(0, 1), ex), hold(i + ivec2(0, 2), ex)));
+  vec2 g = vec2(dot(wy, vec4(r0.z, r1.z, r2.z, r3.z)) - v * mx, dot(ey, values) - v * dot(ey, masks)) / M * frame.zw;
+  float s = 1. / max(range.y - range.x, 1e-30), t = (v - range.x) * s;
+  color = vec4(clamp(t, 0., 1.), M, g * vec2(1., -1.) * s / scale * step(0., t) * step(t, 1.));
+}`,
+];
+// A front that crosses the grid at an angle comes with small steps, one per
+// cell. `weft` finds the direction of equal values around every point and
+// `comb` takes the mean along it. A value that is constant along that
+// direction stays what it is; only the steps go.
+export const weft = [
+  screen,
+  `uniform sampler2D bed; uniform vec2 cell; in vec2 uv; out vec4 color;
+void main() {
+  vec3 j = vec3(0);
+  for (int k = 0; k < 49; k++) {
+    vec2 o = (vec2(k % 7, k / 7) - 3.) * 1.9; vec4 b = textureLod(bed, uv + o * cell, 0.);
+    j += vec3(b.z * b.z, b.z * b.w, b.w * b.w) / (1. + length(b.zw)) * min(b.g, 1.) * exp(-.055 * dot(o, o));
+  }
+  color = vec4(j, 1.);
+}`,
+];
+export const comb = [
+  screen,
+  `uniform sampler2D bed, weft; uniform vec2 plane; uniform float cell; in vec2 uv; out vec4 color;
+vec3 along(vec2 q) {
+  vec3 j = textureLod(weft, q, 0.).xyz; float a = .5 * atan(2. * j.y, j.x - j.z), r = length(vec2(j.x - j.z, 2. * j.y));
+  return vec3(-sin(a), cos(a), smoothstep(.35, .8, r / max(j.x + j.z, 1e-6)));
+}
+void main() {
+  vec4 b = textureLod(bed, uv, 0.), sum = b; float all = 1.; vec3 first = along(uv);
+  for (int way = -1; way < 2; way += 2) {
+    vec2 q = uv, was = first.xy * float(way);
+    for (int k = 1; k < 13; k++) {
+      vec3 v = along(q); if (dot(v.xy, was) < 0.) v.xy = -v.xy;
+      was = v.xy; q += v.xy * vec2(1., -1.) * .8 * cell / plane;
+      if (min(q.x, q.y) < 0. || max(q.x, q.y) > 1.) break;
+      vec4 s = textureLod(bed, q, 0.); float w = first.z * exp(-.02 * float(k * k)) * step(.05, s.g);
+      sum += s * w; all += w;
+    }
+  }
+  color = sum / all;
+}`,
+];
+// Distance to the outline of the solids, negative inside them.
+export const edge = [
+  screen,
+  `uniform sampler2D rim; uniform int edges; uniform vec4 box; uniform float scale; in vec2 uv; out vec4 color;
+void main() {
+  vec2 p = box.xy + uv * box.zw; float d = 1e18; bool within = false;
+  for (int i = 0; i < edges; i++) {
+    vec4 e = texelFetch(rim, ivec2(i & 511, i >> 9), 0);
+    vec2 u = e.zw - e.xy, q = p - e.xy, m = q - u * clamp(dot(q, u) / dot(u, u), 0., 1.);
+    d = min(d, dot(m, m));
+    if ((e.y > p.y) != (e.w > p.y) && q.x < q.y * u.x / u.y) within = !within;
+  }
+  color = vec4(sqrt(d) * scale * (within ? -1. : 1.), 0, 0, 1);
+}`,
+];
+// The model stands on the table. Height is the value, and so is the colour of
+// the side walls at each height. A flat, open place has the colour of the
+// scale; slopes turn brighter or darker with the lamp.
+export const relief = [
+  screen,
+  field +
+    room +
+    `uniform mat4 back, view; uniform vec3 eye, size; uniform vec2 shift, tiles, rule; uniform vec4 box, ring, origin;
+uniform float base, lid, turn, step1, pix; uniform bool solids, squared; uniform sampler2D bed, edge; in vec2 uv; out vec4 color;
+vec2 plan(vec3 p) { return vec2(p.x / size.x, 1. - p.z / size.z); }
+float body(vec2 q) { return solids ? textureLod(edge, q, 0.).r : 1.; }
+float land(vec3 p) {
+  float r = ring.z > 0. ? length(p.xz - ring.xy) : 0.;
+  return ring.z > 0. ? min(ring.z - r, r - ring.w) : min(min(p.x, size.x - p.x), min(p.z, size.z - p.z));
+}
+float ground(vec3 p) {
+  if (land(p) <= 0.) return -base;
+  vec2 q = plan(p);
+  return body(q) < 0. ? lid : textureLod(bed, q, 0.).r * size.y;
+}
+bool full(vec3 p) { return p.y < ground(p); }
+// First point of the model along a ray, or -1.
+float march(vec3 o, vec3 d, float most) {
+  vec3 a = (vec3(0, -base, 0) - o) / d, b = (vec3(size.x, solids ? lid : size.y, size.z) + 1e-5 - o) / d, m = min(a, b), n = max(a, b);
+  float t0 = max(max(m.x, max(m.y, m.z)), 0.) + 1e-5, t1 = min(n.x, min(n.y, n.z));
+  if (t1 <= t0) return -1.;
+  if (full(o + d * t0)) return t0;
+  float count = clamp(ceil((t1 - t0) * max(length(d.xz), .1) / step1), 6., most), dt = (t1 - t0) / count, last = t0;
+  for (float k = 0.; k <= count; k++) {
+    float t = min(t0 + dt * (k + turn), t1);
+    if (full(o + d * t)) {
+      for (int j = 0; j < 9; j++) { float c = .5 * (last + t); if (full(o + d * c)) t = c; else last = c; }
+      return t;
+    }
+    last = t;
+  }
+  return -1.;
+}
+// Part of the key light that arrives at a point.
+float sun(vec3 p, float count) {
+  float far = ((solids ? lid : size.y) - p.y) / key.y, lit = 1.;
+  for (float k = 0.; k < count; k++) {
+    float s = (k + .3 + .7 * turn) / count, t = far * s * mix(s, 1., .4) + .002;
+    vec3 q = p + key * t;
+    lit = min(lit, .5 + .5 * (q.y - ground(q)) / (t * .075 + .0015));
+  }
+  return smoothstep(0., 1., lit);
+}
+// Part of the sky that a point sees.
+float sky(vec3 p) {
+  float sum = 0.;
+  for (int i = 0; i < 6; i++) {
+    float a = 1.0472 * (float(i) + turn), h = 0.;
+    for (int j = 1; j < 4; j++) {
+      float r = .021 * float(j * j);
+      h = max(h, (ground(p + vec3(cos(a), 0, sin(a)) * r) - p.y) / length(vec2(r, max(0., ground(p + vec3(cos(a), 0, sin(a)) * r) - p.y))));
+    }
+    sum += 1. - h * h;
+  }
+  return sum / 6.;
+}
+float ruled(float x, float w) { return smoothstep(1.25 * w, .35 * w, x); }
+vec3 surface(vec3 p, vec3 d, float w, bool fine) {
+  vec2 q = plan(p), at = box.xy + q * box.zw; vec4 b = textureLod(bed, q, 0.);
+  vec3 n = normalize(vec3(-b.z * size.y, 1., -b.w * size.y));
+  vec3 c = decode(tint(b.r));
+  if (bands > 0.) {
+    float s = max(length(b.zw), 1e-4) * bands, f = abs(fract(b.r * bands - .5) - .5) / s;
+    c = mix(c, c * .22, .75 * ruled(f, w) * smoothstep(4. * w, 9. * w, 1. / s));
+  }
+  if (squared) {
+    vec2 g = (at - origin.xy) / tiles, l = abs(fract(g - .5) - .5) * tiles * origin.z;
+    c = mix(c, mix(c, vec3(1), .55), .26 * max(ruled(l.x, w), ruled(l.y, w)));
+  }
+  float lit = fine ? sun(p + n * .003, 26.) : 1., open = fine ? sky(p + n * .002) : 1.;
+  vec3 sum = vec3(1.03, 1., .95) * .66 * lit * max(dot(n, key), 0.) / key.y + vec3(.94, 1., 1.10) * .34 * open * (.55 + .45 * n.y);
+  // The lamps shine on slopes only, so a flat place keeps the colour of the scale.
+  vec3 shine = max(lamps(reflect(d, n)) - lamps(vec3(d.x, -d.y, d.z)), 0.);
+  return c * sum + shine * min(schlick(-dot(d, n), .035), .3) * .42 * (.3 + .7 * lit) * open;
+}
+vec3 wallAt(vec3 p, vec3 d, vec3 n, float w) {
+  float high = ground(p - n * .002), t = p.y / size.y;
+  vec3 c = p.y < 0. ? vec3(.030, .032, .037) : decode(tint(clamp(t, 0., 1.)));
+  float face = .30 + .34 * max(dot(n, normalize(vec3(-.25, .3, 1.))), 0.) + .30 * max(dot(n, key), 0.);
+  c *= face * mix(.55, 1., smoothstep(-base, .16, p.y)) * (p.y < 0. ? 1.5 : 1.);
+  if (p.y > .5 * w) {
+    float l = abs(fract((t - rule.x) / rule.y - .5) - .5) * rule.y * size.y;
+    c = mix(c, c * .45, .65 * ruled(l, w));
+  }
+  c += lamps(reflect(d, n)) * schlick(-dot(d, n), .04) * .22;
+  c = mix(c, vec3(.86, .9, .95), .85 * smoothstep(2.1 * w, .7 * w, high - p.y));
+  return mix(c, vec3(.45, .48, .52), .5 * ruled(abs(p.y), w));
+}
+vec3 metal(vec3 p, vec3 d, vec3 n, float w) {
+  float lit = sun(p + n * .004, 14.);
+  vec3 c = vec3(.27, .28, .30) * (lamp * max(dot(n, key), 0.) * lit * .66 + vec3(.34, .37, .41) * (.55 + .45 * n.y));
+  c += lamps(reflect(d, n)) * schlick(-dot(d, n), .06) * .5;
+  return n.y > .5 ? mix(c, vec3(.9), .5 * smoothstep(2. * w, .6 * w, -body(plan(p)))) : c;
+}
+vec3 shown(vec3 p, vec3 d, float w, bool fine) {
+  vec3 a = p - d * 4e-4;
+  if (land(a) <= 0.) {
+    vec3 n;
+    if (ring.z > 0.) { vec2 r = a.xz - ring.xy; n = vec3(normalize(r), 0.).xzy * (length(r) > .5 * (ring.z + max(ring.w, 0.)) ? 1. : -1.); }
+    else n = a.x <= 0. ? vec3(-1, 0, 0) : a.x >= size.x ? vec3(1, 0, 0) : a.z <= 0. ? vec3(0, 0, -1) : vec3(0, 0, 1);
+    vec2 q = plan(p - n * .002);
+    return body(q) < 0. ? metal(p, d, n, w) : wallAt(p, d, n, w);
+  }
+  vec2 q = plan(p - d * vec3(1, 0, 1) * -2e-4);
+  if (body(q) < 0.) {
+    if (a.y >= lid) return metal(p, d, vec3(0, 1, 0), w);
+    vec2 e = 1.5 / vec2(textureSize(edge, 0));
+    vec2 g = vec2(body(q + vec2(e.x, 0)) - body(q - vec2(e.x, 0)), body(q + vec2(0, e.y)) - body(q - vec2(0, e.y))) / (e * size.xz);
+    return metal(p, d, normalize(vec3(g.x, 0, -g.y) + 1e-6), w);
+  }
+  return surface(p, d, w, fine);
+}
+void main() {
+  vec4 a = back * vec4(uv * 2. - 1. + shift, -1., 1.), b = back * vec4(uv * 2. - 1. + shift, 1., 1.);
+  vec3 o = eye, d = normalize(b.xyz / b.w - a.xyz / a.w), c = wall(d);
+  float t = march(o, d, 260.), floor_ = d.y < 0. ? (-base - o.y) / d.y : -1.;
+  gl_FragDepth = 1.;
+  if (t > 0. && (floor_ < 0. || t < floor_)) {
+    vec3 p = o + d * t; vec4 s = view * vec4(p, 1.);
+    c = shown(p, d, t * pix, true);
+    gl_FragDepth = .5 * s.z / s.w + .5;
+  } else if (floor_ > 0.) {
+    vec3 p = o + d * floor_; vec4 s = view * vec4(p, 1.);
+    vec2 half2 = .5 * size.xz, q = p.xz - half2; float big = length(size), far = dot(q, q) / (big * big), w = floor_ * pix / max(-d.y, .1);
+    float lit = sun(p + vec3(0, 1e-4, 0), 40.);
+    vec3 e = vec3(.030, .032, .036) * (lamp * key.y * lit * exp(-far * 2.2) + vec3(.10, .12, .15) * exp(-far));
+    if (ring.z <= 0.) {
+      vec2 gap = max(abs(q) - half2, 0.), near = smoothstep(vec2(.055), vec2(0.), gap);
+      e *= .35 + .65 * smoothstep(0., .07, length(gap));
+    }
+    vec3 r = vec3(d.x, -d.y, d.z) + .012 * vec3(cos(turn * 43.), 0., sin(turn * 43.));
+    r = normalize(r);
+    float m = march(p + vec3(0, 1e-4, 0), r, 90.);
+    vec3 seen = m > 0. ? shown(p + r * m, r, (floor_ + m) * pix, false) : vec3(0);
+    c = mix(c, e, exp(-far * .5)) + seen * schlick(-d.y, .05) * exp(-far * .6);
+    gl_FragDepth = .5 * s.z / s.w + .5;
+  }
+  color = vec4(c, 1.);
 }`,
 ];
 

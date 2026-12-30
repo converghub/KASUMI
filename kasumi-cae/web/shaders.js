@@ -1,5 +1,5 @@
 // GLSL sources. Colours leave every shader premultiplied by alpha.
-const field = `
+export const field = `
 uniform sampler2D field, lut;
 uniform vec4 frame;      // origin and inverse spacing of the samples
 uniform vec2 cells, range;
@@ -49,11 +49,32 @@ void main() {
 }`,
   field +
     `uniform float dim; in vec2 at; out vec4 color;
+// Fine streaks along the flow: random dots, averaged along the path of the
+// gas. The mean slides with it, and the streaks are longer where it is fast.
+uniform sampler2D wind, dots; uniform bool silk; uniform float reach, phase, dotSize; uniform int fine;
+float streaks(vec2 p) {
+  float sum = 0., all = 0.;
+  for (int way = -1; way < 2; way += 2) {
+    vec2 q = p;
+    for (int k = way > 0 ? 0 : 1; k < fine; k++) {
+      float s = float(k * way) / float(fine), w = (1. - s * s) * (1. - s * s) * (.5 + .5 * cos(6.2832 * (2. * s - phase)));
+      sum += w * texture(dots, q / dotSize).r; all += w;
+      vec2 a = texture(wind, ((q - frame.xy) * frame.zw + .5) / cells).rg;
+      vec2 b = texture(wind, ((q + a * float(way) * reach * .5 - frame.xy) * frame.zw + .5) / cells).rg;
+      q += b * float(way) * reach;
+    }
+  }
+  return sum / max(all, 1e-4) - .5;
+}
 void main() {
   float inside; float v = value(at, inside);
   if (inside < .5) discard;
   float t = unit(v), l = bandLine(t);
   vec3 c = tint(t);
+  if (silk) {
+    float pace = length(texture(wind, ((at - frame.xy) * frame.zw + .5) / cells).rg);
+    c *= 1. + clamp(1.35 * streaks(at), -.24, .24) * smoothstep(.0, .12, pace);
+  }
   c = mix(c, dot(c, vec3(.3, .6, .1)) > .42 ? c * .45 : c * 1.2 + .22, .62 * l);
   float a = round2(at);
   color = vec4(c * dim, 1.) * a;
@@ -61,37 +82,7 @@ void main() {
 ];
 
 // Screen-space derivatives exist only in fragment shaders.
-const plain = field.replace('fwidth(c)', '1.').replace('fwidth(r)', '1.');
-export const relief = [
-  plain +
-    `uniform mat4 view; uniform vec4 box; uniform ivec2 grid; uniform float lift;
-out vec2 at; out float height;
-void main() {
-  int quad = gl_VertexID / 6, k = gl_VertexID % 6;
-  ivec2 c = ivec2(quad % grid.x, quad / grid.x) + ivec2(k == 1 || k == 2 || k == 4, k == 2 || k == 4 || k == 5);
-  at = box.xy + vec2(c) / vec2(grid) * box.zw;
-  float inside; height = unit(value(at, inside));
-  gl_Position = view * vec4(at, height * lift, 1.);
-}`,
-  field +
-    `uniform float lift; uniform vec2 scale; uniform vec3 eye, light; in vec2 at; in float height; out vec4 color;
-void main() {
-  float inside, skip; float v = value(at, inside);
-  if (inside < .5) discard;
-  vec2 e = .75 / frame.zw;
-  float gx = unit(value(at + vec2(e.x, 0), skip)) - unit(value(at - vec2(e.x, 0), skip));
-  float gy = unit(value(at + vec2(0, e.y), skip)) - unit(value(at - vec2(0, e.y), skip));
-  vec3 n = normalize(vec3(-gx * lift * scale.y / (2. * e.x * scale.x), -gy * lift * scale.y / (2. * e.y * scale.x), 1.));
-  vec3 p = vec3(at * scale.x, height * lift * scale.y);
-  vec3 w = normalize(eye - p), h = normalize(w + light);
-  float d = max(dot(n, light), 0.), s = pow(max(dot(n, h), 0.), 48.);
-  float t = unit(v), l = bandLine(t);
-  vec3 c = tint(t) * (.42 + .72 * d) + .16 * s + .05 * pow(1. - max(dot(n, w), 0.), 3.);
-  c = mix(c, c * .45, .6 * l);
-  color = vec4(c, 1.) * round2(at);
-}`,
-];
-
+export const plain = field.replace('fwidth(c)', '1.').replace('fwidth(r)', '1.');
 export const comet = [
   `uniform sampler2D trail; uniform mat4 view; uniform vec2 screen;
 uniform int tail, head; uniform float width, top;
@@ -126,6 +117,33 @@ void main() {
   float a = strength * alpha * pow(along, 1.4);
   vec3 c = tinted ? mix(texture(lut, vec2(pace, .5)).rgb, vec3(1), .3) : vec3(1);
   color = vec4(c * core, core + halo * (1. - core)) * a;
+}`,
+];
+
+// Lines that the gas carries. Each row of the texture is one line at one time.
+export const net = [
+  `uniform sampler2D paths, bed; uniform mat4 view; uniform vec4 box; uniform vec2 screen; uniform int points, rowA, rowB;
+uniform float blend, width; uniform bool raised; out float side; out vec2 spot;
+vec2 one(int k) {
+  ivec2 at = ivec2(clamp(k, 0, points - 1), gl_InstanceID);
+  return mix(texelFetch(paths, at + ivec2(0, rowA), 0).rg, texelFetch(paths, at + ivec2(0, rowB), 0).rg, blend);
+}
+vec4 place(vec2 p) { return view * vec4(p, raised ? textureLod(bed, clamp((p - box.xy) / box.zw, 0., 1.), 0.).r + .004 : 0., 1.); }
+void main() {
+  int k = gl_VertexID / 2; vec2 p = one(k);
+  vec4 a = place(one(k - 1)), b = place(one(k + 1)), c = place(p);
+  vec2 d = (b.xy / b.w - a.xy / a.w) * screen;
+  d = length(d) > 1e-6 ? normalize(d) : vec2(1, 0);
+  float w = width * .5 + 1.;
+  side = (float(gl_VertexID % 2) * 2. - 1.) * w; spot = (p - box.xy) / box.zw;
+  c.xy += vec2(-d.y, d.x) * side * 2. / screen * c.w;
+  c.z -= 1.2e-4 * c.w;
+  gl_Position = c;
+}`,
+  `uniform float width, alpha; in float side; in vec2 spot; out vec4 color;
+void main() {
+  if (min(spot.x, spot.y) < 0. || max(spot.x, spot.y) > 1.) discard;
+  color = vec4((1. - smoothstep(width * .5 - .5, width * .5 + .5, abs(side))) * alpha);
 }`,
 ];
 
@@ -168,31 +186,6 @@ void main() {
   float cover = 1. - smoothstep(width * .5 - .5, width * .5 + .5, abs(side));
   float a = cover * alpha * mix(rest, 1., beat) * smoothstep(0., .12, ends);
   color = vec4(mix(c, vec3(1), .4 * beat), 1.) * a;
-}`,
-];
-
-export const solid = [
-  `uniform mat4 view;
-layout(location = 0) in vec3 at; layout(location = 1) in vec3 normal; layout(location = 2) in float value;
-out vec3 spot, face; out float v;
-void main() { spot = at; face = normal; v = value; gl_Position = view * vec4(at, 1.); }`,
-  `uniform vec3 eye, light, paint, stretch; uniform vec2 range; uniform sampler2D lut; uniform bool tinted, glass;
-in vec3 spot, face; in float v; out vec4 color;
-void main() {
-  vec3 w = normalize((eye - spot) * stretch), n = normalize(face / stretch);
-  if (dot(n, w) < 0.) n = -n;
-  float rim = pow(1. - max(dot(n, w), 0.), 3.);
-  if (glass) {
-    float a = .03 + .34 * rim;
-    color = vec4(vec3(.78, .87, .95), 1.) * a;
-    return;
-  }
-  vec3 c = tinted ? texture(lut, vec2(clamp((v - range.x) / (range.y - range.x), .002, .998), .5)).rgb : paint;
-  float key = max(dot(n, light), 0.), back = max(dot(n, normalize(vec3(-.6, .1, -.5))), 0.);
-  vec3 h = normalize(w + light);
-  float sky = .5 + .5 * n.y;
-  c = c * (.2 + .26 * sky + .66 * key + .14 * back) + .2 * pow(max(dot(n, h), 0.), 42.) + .1 * rim;
-  color = vec4(c, 1.);
 }`,
 ];
 

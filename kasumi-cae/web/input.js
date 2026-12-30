@@ -82,9 +82,11 @@ export function labelFor(k, defaultLabel, p) {
 
 // The examples of the water run one step finer than in the shared list, so
 // that waves and thin sheets show. The fluid around the sphere is ten times
-// less viscous, so that an eddy stands behind it. Their checks pass as well.
+// less viscous, so that an eddy stands behind it. The vortex meets the shock
+// on a grid fine enough for the sound that it sends out. All checks pass.
 const finer = {
   aero: { 2: { nu: 0.0001 } },
+  shock: { 2: { nx: 224 } },
   water: { 0: { mesh: 5 }, 2: { mesh: 5 }, 3: { mesh: 5 } },
 };
 export function presetValues(model, j) {
