@@ -9,6 +9,7 @@ import { spark } from './charts.js';
 import { forceOf, si, fieldName, shown } from './guide.js';
 import { syncImpact } from './impact.js';
 import { Lane } from './lane.js';
+import { Stack } from './stack.js';
 import { Reel } from './reel.js';
 
 const say = (value, unit, digits) => {
@@ -19,6 +20,7 @@ const modeNames = {
   space: ['立体', 'cube'],
   tank: ['水面', 'water'],
   lane: ['立体', 'cube'],
+  stack: ['立体', 'cube'],
   custom: ['断面', 'layers'],
   flat: ['平面', null],
   slice: ['断面', 'layers'],
@@ -31,6 +33,7 @@ const layerNames = {
   back: ['背景の色', '奥の壁に、選んだ値を色で映します'],
   lid: ['上の面の色', '選んだ値を、上の面にも色で塗ります。奥行き方向の違いが分かります'],
   silk: ['筋', '流れの向きに沿った細かい筋です。速い所ほど長く伸びます'],
+  sheets: ['目印の線', '物と一緒に動く線。波面を通る瞬間にまっすぐになります。波面の後ろで間が狭いほど強く押し縮められ、曲がっているほど横にずれています'],
   ties: ['目印の線', '初めに等しい間隔で引いた線。物と一緒に動くので、間が詰まった所ほど強く押し縮められています'],
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
@@ -50,6 +53,7 @@ const layersFor = {
   space: ['smoke', 'lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
   lane: ['ties', 'lid'],
+  stack: ['ties', 'lid'],
   custom: ['lines'],
   section: ['lines'],
 };
@@ -292,6 +296,17 @@ class Source {
       );
     }
     return this.waves;
+  }
+  // A shock across layers, with the named fields.
+  async layers(names) {
+    const need = names.filter((k) => !this.pile?.has(k));
+    if (need.length) {
+      const [m, raw] = await this.bin('/motion?fields=' + need.join());
+      this.pile ||= new Stack(m);
+      const one = raw.length / need.length;
+      need.forEach((k, i) => this.pile.keep(k, raw.subarray(i * one, (i + 1) * one)));
+    }
+    return this.pile;
   }
   // The run in time for a plane, with the named fields.
   async reel(names, arr, wait) {
@@ -573,7 +588,7 @@ export class Viewer {
     const force = forceOf(row, data);
     this.stage.force = force;
     const list = data.arc
-      ? this.stage.gl ? ['space', 'section'] : ['section']
+      ? this.stage.gl ? ['stack', 'section'] : ['section']
       : !this.stage.gl
       ? ['custom']
       : data.impact
@@ -639,7 +654,7 @@ export class Viewer {
     return this.source.model === 'shock' && this.source.p.case === 'vortex' && this.field !== 'interaction' && Boolean(this.stage.gl);
   }
   setClock() {
-    const film = ['tank', 'lane'].includes(this.view) || this.plays,
+    const film = ['tank', 'lane', 'stack'].includes(this.view) || this.plays,
       frames = this.data.frames?.length,
       clock = film ? 'film' : frames ? 'frames' : null;
     if (clock === this.clock && clock) return;
@@ -658,7 +673,7 @@ export class Viewer {
     const box = $('viewport');
     if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
     const w = box.clientWidth,
-      limit = clamp(innerHeight * (['space', 'tank', 'lane', 'relief'].includes(this.view) ? 0.68 : 0.64), 360, 900);
+      limit = clamp(innerHeight * (['space', 'tank', 'lane', 'stack', 'relief'].includes(this.view) ? 0.68 : 0.64), 360, 900);
     let tall = limit;
     const pad = this.stage.pads,
       wide = w - pad.l - pad.r,
@@ -686,7 +701,7 @@ export class Viewer {
     const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && (slice || block)) || (view === 'custom' && deep);
     show('planeBox', slicing);
     show('followLiquid', Boolean(data.impact) && view === 'custom');
-    show('views', ['space', 'tank', 'relief', 'lane'].includes(view));
+    show('views', ['space', 'tank', 'relief', 'lane', 'stack'].includes(view));
     show('ruler', ['flat', 'slice'].includes(view));
     show('compare', !['custom', 'section', 'lane'].includes(view) && !data.arc);
     $('field').closest('.sel')?.toggleAttribute('hidden', view === 'tank');
@@ -700,8 +715,8 @@ export class Viewer {
     const body = this.source.body;
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
-      if (k === 'lid') return Boolean(data.impact);
-      if (k === 'ties' && this.view !== 'lane') return this.plays;
+      if (k === 'lid') return this.dimensionless;
+      if (k === 'ties' && !['lane', 'stack'].includes(this.view)) return this.plays;
       if (k === 'silk') return Boolean(this.arr?.velocity);
       if (k === 'iso') return data.dim === 3;
       if (k === 'smoke') return !data.arc;
@@ -713,7 +728,7 @@ export class Viewer {
     });
     box.replaceChildren();
     for (const k of list) {
-      const [name, tip] = layerNames[k === 'smoke' && !body ? 'dye' : k === 'slice' && data.dim === 2 ? 'back' : k];
+      const [name, tip] = layerNames[k === 'smoke' && !body ? 'dye' : k === 'slice' && data.dim === 2 ? 'back' : k === 'ties' && this.view === 'stack' ? 'sheets' : k];
       const b = el('button', name);
       if (k === 'lines' || k === 'mesh') b.id = k;
       b.dataset.layer = k;
@@ -883,6 +898,7 @@ export class Viewer {
       main = stage === this.stage;
     if (view === 'tank') return this.loadTank(stage, source, alive);
     if (view === 'lane') return this.loadLane(stage, source, alive);
+    if (view === 'stack') return this.loadStack(stage, source, alive);
     if (view === 'space') {
       const names = [...new Set([field, 'ux', 'uy', 'uz'])],
         plane = this.data.dim === 2;
@@ -1185,6 +1201,28 @@ export class Viewer {
     });
     this.unitOf(stage, unit);
     if (first && main) this.startReel(film.time.at(-1) - film.time[0], 8);
+  }
+  async loadStack(stage, source, alive) {
+    const { field } = this,
+      film = await source.layers([...new Set([field, 'density', 'ux'])]);
+    if (!alive()) return;
+    stage.color = this.tones(field, film.blocks.get(field));
+    const { lo, hi } = this.auto,
+      flat = !(hi > lo),
+      low = lo > 0 && lo < 0.5 * hi ? 0 : lo,
+      first = stage.mode !== 'stack';
+    if (first) stage.layers.lid = false;
+    stage.setStack({
+      film,
+      field,
+      base: lo,
+      unit: flat ? 1 : hi - lo,
+      low: flat ? lo - 1 : low,
+      high: flat ? lo + 1 : hi + 0.04 * (hi - low),
+      loop: true,
+    });
+    this.unitOf(stage, this.meta()[2]);
+    if (first && stage === this.stage) this.startReel(film.time.at(-1) - film.time[0], 8);
   }
   // Play from the start, at a pace that lasts about `seconds`.
   startReel(length, seconds) {

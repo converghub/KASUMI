@@ -189,3 +189,59 @@ def pulse(folder, names, count=9, inside=48):
         "fields": len(names),
     }
     return info, [b.ravel() for b in blocks]
+
+
+# ---- a shock across layers with one curved surface --------------------------
+def layers(folder, names, count=33, inside=64):
+    """The crossing shock as profiles over the layers, ahead of it and behind.
+
+    The closed solution is constant along the wave on each side of the front.
+    Across the layers it depends on y alone. The height enters only through the
+    curved surface between the first liquid and the gas. One profile per layer
+    and side therefore holds the whole solution at one time.
+    """
+    import numpy as np
+
+    from solvers import arc_fields
+
+    p = pr.load(Path(folder) / "case.json")["parameters"]
+    fine = dict(p, resolution=64)
+    times = np.linspace(0, p["duration"], count)
+    front, blocks = [], []
+    for t in times:
+        data = arc_fields.samples(fine, float(t), True)
+        y, kind = data["y"], data["material"][:, :, 0]
+        front.append(float(data["x"][1]))
+        middle = len(data["z"]) // 2
+        # The first liquid reaches furthest at the edges, the gas in the middle.
+        rows = [
+            (0, (kind[0] == 2) & (y <= 0)),
+            (middle, kind[middle] == 1),
+            (middle, (y > 0) & (y <= 1)),
+            (middle, y > 1),
+        ]
+        ends, block = [], []
+        for row, here in rows:
+            a = y[here]
+            ends.append([float(a[0]), float(a[-1])])
+            want = np.linspace(a[0], a[-1], inside)
+            block.append(
+                [
+                    [np.interp(want, a, data[k][row, here, side]) for side in (0, 3)]
+                    for k in names
+                ]
+            )
+        blocks.append(np.asarray(block, dtype="<f4").transpose(1, 0, 2, 3))
+    z = data["z"]
+    info = {
+        "time": times.tolist(),
+        "front": front,
+        "layers": ends,
+        "kinds": [2, 1, 2, 3],
+        "bowl": [-1.0, p["radius"]],
+        "thick": [float(z[0]), float(z[-1])],
+        "reach": p["length"],
+        "inside": inside,
+    }
+    # One field after the other, each [time][layer][side][sample].
+    return info, [np.stack(blocks, axis=1)]

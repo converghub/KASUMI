@@ -478,7 +478,13 @@ class Handler(BaseHTTPRequestHandler):
                     known = {k[0] for k in report["fields"]}
                     if not 1 <= len(names) <= 4 or not set(names) <= known:
                         raise ValueError("物理量を選択してください。")
-                    make = waves.pulse if "impact" in report else waves.film
+                    make = (
+                        waves.layers
+                        if "arc" in report
+                        else waves.pulse
+                        if "impact" in report
+                        else waves.film
+                    )
                     return self.send(
                         packet(*make(folder, names)), "application/octet-stream"
                     )

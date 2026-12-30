@@ -335,15 +335,16 @@ export class Cinema {
   }
 
   // ---- waves along one direction -------------------------------------------
-  lane(size, view) {
+  // The same table, light and lens for both kinds of block.
+  lane(size, view, name = 'lane', deep = 0.2) {
     const { how, cam, key, ...rest } = view;
     this.show(
       size,
       how,
       (_, sample, fresh) => {
-        const flat = Math.hypot(0.5 - cam.eye[0], 0.2 - cam.eye[2]) || 1;
+        const flat = Math.hypot(0.5 - cam.eye[0], deep - cam.eye[2]) || 1;
         this.into(fresh);
-        this.fill('lane', {
+        this.fill(name, {
           ...rest,
           eye: cam.eye,
           back: cam.back,
@@ -351,7 +352,7 @@ export class Cinema {
           turn: this.count ? sample.turn : 0.5,
           key: unit([key[0] + 0.045 * sample.disc[0], key[1], key[2] + 0.045 * sample.disc[1]]),
           lamp: LAMP,
-          aim: [(0.5 - cam.eye[0]) / flat, (0.2 - cam.eye[2]) / flat],
+          aim: [(0.5 - cam.eye[0]) / flat, (deep - cam.eye[2]) / flat],
         });
       },
       { bloom: 0.42, corner: 0.2, knee: 0.92 },

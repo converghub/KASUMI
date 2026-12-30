@@ -393,6 +393,218 @@ void main() {
 }`,
 ];
 
+// A shock that crosses four layers at once: liquid, gas, liquid and solid. The
+// first two meet at a curved surface. Lengths are parts of the drawn length.
+// x runs across the layers, y upwards and z along the wave, towards the
+// quiet side for small z. Two rows of the film: ahead of the front, behind it.
+export const stack = [
+  screen,
+  room +
+    `uniform mat4 back; uniform vec3 eye; uniform vec2 shift;
+uniform sampler2D film, lut;   // value, speed along the wave, density
+uniform vec4 from, to;         // ends of the four layers
+uniform vec3 bowl;             // centre and radius of the curved surface
+uniform vec3 size;             // of the block
+uniform vec3 board;            // foot, top and place of the graph
+uniform vec4 sheet;            // time, speed of the front, time between two marks, distance between two rows
+uniform vec2 window, level, jump, tick;
+uniform float front, each, pix;
+uniform bool covered, tied;
+in vec2 uv; out vec4 color;
+int layer(vec2 p) {
+  if (p.x > to.z) return 3;
+  if (p.x > to.y) return 2;
+  vec2 q = p - bowl.xy;
+  return p.x < bowl.x && dot(q, q) > bowl.z * bowl.z ? 0 : 1;
+}
+vec3 probe(int r, float x, float side) {
+  float q = clamp((x - from[r]) / (to[r] - from[r]), 0., 1.) * (each - 1.) + .5;
+  return textureLod(film, vec2((float(r) * each + q) / (4. * each), .25 + .5 * side), 0.).rgb;
+}
+vec3 tone(float v) { return decode(textureLod(lut, vec2((clamp((v - window.x) / (window.y - window.x), 0., 1.) * 255. + .5) / 256., .5), 0.).rgb); }
+vec3 over(vec4 a, vec3 b) { return a.rgb + b * (1. - a.a); }
+// ---- the graph behind: the same values along the middle of the block
+int middle(float x) { return x > to.z ? 3 : x > to.y ? 2 : x > from.y ? 1 : 0; }
+float rise(float x, float side) { x = clamp(x, 0., 1.); return board.x + (board.y - board.x) * clamp((probe(middle(x), x, side).r - level.x) / (level.y - level.x), 0., 1.); }
+float curve(vec2 p, float side, float w) {
+  float d = 1e3; vec2 a = vec2(p.x - 5. * w, rise(p.x - 5. * w, side));
+  for (int i = -4; i <= 5; i++) {
+    float x = p.x + float(i) * w;
+    vec2 b = vec2(x, rise(x, side)), q = (p - a) / w, r = (b - a) / w;
+    d = min(d, length(q - r * clamp(dot(q, r) / max(dot(r, r), 1e-6), 0., 1.)));
+    a = b;
+  }
+  return d;
+}
+vec4 graph(vec3 p, float w) {
+  if (p.x < 0. || p.x > 1. || p.y < board.x - .01 || p.y > board.y + .04) return vec4(0);
+  int r = middle(p.x);
+  vec2 v = vec2(probe(r, p.x, 0.).r, probe(r, p.x, 1.).r), top = vec2(rise(p.x, 0.), rise(p.x, 1.));
+  // The lower of the two stands in front.
+  float first = top.x < top.y ? 0. : 1., low = min(top.x, top.y), high = max(top.x, top.y), side = p.y < low ? first : 1. - first;
+  float under = step(p.y, high) * step(board.x, p.y), g = (p.y - board.x) / (board.y - board.x) * 4.;
+  float rule = under > 0. ? 0. : smoothstep(1.2, .2, abs(fract(g + .5) - .5) * (board.y - board.x) / 4. / w) * .028;
+  vec3 c = tone(side > .5 ? v.y : v.x);
+  float deep = clamp((p.y - (p.y < low ? board.x : low)) / max(p.y < low ? low - board.x : high - low, 1e-4), 0., 1.);
+  vec4 o = vec4(c, 1.) * under * mix(.14, .74, deep * deep) + vec4(vec3(rule), 0.);
+  for (int i = 0; i < 2; i++) {
+    float s = float(i), d = curve(p.xy, s, w);
+    vec3 t = tone(i == 1 ? v.y : v.x);
+    o.rgb += t * .24 * exp(-d * d * .012);
+    o = mix(o, vec4(mix(t, vec3(1.), i == 1 ? .66 : .42) * 1.3, 1.), smoothstep(i == 1 ? 2.5 : 1.7, .8, d) * (i == 1 ? 1. : .85));
+  }
+  return o;
+}
+// ---- the room
+float lit(vec3 p) {
+  vec3 e = -p / key, f = (size - p) / key, mn = min(e, f), mx = max(e, f);
+  return 1. - .85 * smoothstep(0., .22 * size.y, min(mx.x, min(mx.y, mx.z)) - max(max(mn.x, mn.z), 0.));
+}
+vec3 spill(float x, float side) {
+  vec3 s = vec3(0);
+  for (int i = -2; i <= 2; i++) { float at = clamp(x + float(i) * .05, 0., 1.); s += tone(probe(middle(at), at, side).r); }
+  return s / 5.;
+}
+vec3 ground(vec3 o, vec3 d) {
+  vec3 c = wall(d);
+  if (d.y >= 0. || o.y <= 0.) return c;
+  vec3 p = o - d * (o.y / d.y);
+  vec2 q = p.xz - vec2(.5, .5 * size.z), out_ = max(abs(q) - vec2(.5, .5 * size.z), 0.);
+  float far = dot(q, q) / 1.7;
+  vec3 e = vec3(.030, .032, .036) * (lamp * key.y * lit(p) * exp(-far * 2.2) + vec3(.10, .12, .15) * exp(-far));
+  // Light that the glowing layers throw on the table.
+  e += vec3(.10) * spill(p.x, step(front, p.z)) * exp(-length(out_) * 9.) * .32;
+  return mix(c, e, exp(-far * .5));
+}
+vec3 rear(vec3 o, vec3 d, bool dark) {
+  vec3 c = dark ? vec3(0) : ground(o, d);
+  float t = (board.z - o.z) / d.z;
+  return t > 0. && (d.y >= 0. || t < -o.y / d.y) ? over(graph(o + d * t, max(t, distance(eye, o + d * t)) * pix), c) : c;
+}
+// ---- the block
+vec3 steel(vec3 p, vec3 n, vec3 d) {
+  float grain = bits(uvec2(ivec2(floor(vec2(p.y * 900. + 31. * n.x, p.x * 900.) + 4096.)))), long_ = bits(uvec2(ivec2(floor(vec2(p.z * 40. + 7. * grain, (p.x + p.y) * 900.) + 4096.))));
+  vec3 c = vec3(.105, .110, .120) * (lamp * max(dot(n, key), 0.) * .62 + vec3(.30, .33, .37) * (.62 + .38 * n.y));
+  vec3 across = normalize(cross(n, vec3(0., 0., 1.)) + vec3(1e-4, 0., 0.)), r = vec3(0);
+  for (int i = -2; i <= 2; i++) r += lamps(normalize(reflect(d, normalize(n + across * float(i) * .16)))) / 5.;
+  return (c + min(r, vec3(3.)) * vec3(.075, .079, .086)) * (.72 + .56 * mix(grain, long_, .6));
+}
+// Marks that move with the material. A mark is flat at the moment at which the
+// front reaches it. From its speed on each side its place follows exactly.
+float marks(vec3 p, int r, float side, float w) {
+  float rel = probe(r, p.x, side).g - sheet.y, at = (sheet.x - (p.z - front) / rel) / sheet.z;
+  return abs(fract(at + .5) - .5) * abs(rel) * sheet.z / w;
+}
+vec3 drawn(vec3 c, vec3 p, int r, float side, vec3 n, float w, float strength) {
+  if (tied && abs(n.z) < .5) {
+    c = mix(c, mix(c, vec3(1.), .8), strength * smoothstep(1.3, .35, marks(p, r, side, w)));
+    if (n.y > .5) c = mix(c, mix(c, vec3(1.), .8), .4 * strength * smoothstep(1.3, .35, abs(fract((p.x - to.y) / sheet.w + .5) - .5) * sheet.w / w));
+  }
+  float d = abs(p.z - front) / w, e = 1e3;
+  if (abs(n.z) < .5) c = mix(c + vec3(.35, .5, .6) * strength * exp(-d * d / 40.) * .7, vec3(1.5, 1.6, 1.7), strength * 1.4 * smoothstep(2.2, .7, d));
+  // Where two materials meet.
+  if (abs(n.x) < .5) {
+    e = min(abs(p.x - to.y), abs(p.x - to.z));
+    if (p.x < bowl.x) e = min(e, abs(length(p.xy - bowl.xy) - bowl.z));
+    c += vec3(.45, .62, .68) * .7 * smoothstep(1.9, .4, e / w);
+  }
+  return c;
+}
+vec3 below(vec3 p, float w) {
+  vec2 g = abs(fract((p.xz - vec2(to.y, tick.x)) / tick.y + .5) - .5) * tick.y / w;
+  return vec3(.046, .050, .056) * (1. + 1.4 * smoothstep(1.4, .3, min(g.x, g.y))) + tone(probe(layer(p.xy), p.x, step(front, p.z)).r) * .05;
+}
+// The path of light: mist in the gas, water, metal. Mist and water glow in the
+// tone of the value there. The mist is as thick as the gas is dense. The front
+// is a sheet of light, brighter where the material becomes denser in it.
+vec3 block(vec3 o, vec3 d, float t, vec3 n, bool dark) {
+  vec3 p = o + d * t, p0 = p;
+  float w = max(t, distance(eye, p)) * pix, side = step(front, p.z);
+  int r = layer(p.xy);
+  if (covered && n.y > .5) return drawn(tone(probe(r, p.x, side).r), p, r, side, n, w, .62);
+  if (r == 3) return drawn(steel(p, n, d) + tone(probe(3, p.x, side).r) * (n.y > .5 ? .16 : .085), p, r, side, n, w, .4);
+  bool water = r != 1;
+  vec3 seen = lamps(reflect(d, n)) * schlick(-dot(n, d), .04) * (water ? .8 : .35);
+  vec3 dir = water ? refract(d, n, 1. / 1.33) : d, clear = vec3(1), glow = vec3(0), end = vec3(0);
+  for (int i = 0; i < 16; i++) {
+    vec3 f = (step(vec3(0), dir) * size - p) / dir, m = vec3(0);
+    float run = min(f.x, min(f.y, f.z));
+    int what = 0, next = r;
+    float c = r == 1 ? (dir.x > 0. ? to.y : -1.) : r == 2 ? (dir.x > 0. ? to.z : to.y) : -1.;
+    if (c > 0.) { float a = (c - p.x) / dir.x; if (a < run) { run = max(a, 0.); what = 1; next = r + (dir.x > 0. ? 1 : -1); m = vec3(-sign(dir.x), 0., 0.); } }
+    if (r < 2) {
+      vec2 q = p.xy - bowl.xy;
+      float A = dot(dir.xy, dir.xy), B = dot(q, dir.xy), C = dot(q, q) - bowl.z * bowl.z, h = B * B - A * C;
+      if (h > 0.) {
+        float a = (-B + (r == 0 ? -1. : 1.) * sqrt(h)) / A;
+        if (a > 1e-5 && a < run && p.x + dir.x * a < bowl.x) { run = a; what = 2; next = 1 - r; m = vec3((q + dir.xy * a) / bowl.z, 0.); if (r == 1) m = -m; }
+      }
+    }
+    float a = (front - p.z) / dir.z;
+    if (a > 1e-5 && a < run) { run = a; what = 3; }
+    run = max(run, 0.);
+    float ds = run / 4.;
+    for (int j = 0; j < 4; j++) {
+      vec3 q = p + dir * run * (float(j) + .5) / 4., v = probe(r, q.x, side);
+      vec3 k = tone(v.r) * (.55 + .45 * q.y / size.y);
+      if (r != 1) { glow += clear * (k * 1.5 + vec3(.004, .022, .030)) * (1. - exp(-1.5 * ds)); clear *= exp(-vec3(3.4, 1.1, .6) * ds); }
+      else { float b = 1. - exp(-1.05 * v.b * ds); glow += clear * (k * 1.35 + vec3(.020)) * b; clear *= 1. - b; }
+    }
+    p += dir * run;
+    if (what == 3) {
+      float slope = 1. - abs(dir.z);
+      glow += clear * vec3(.55, .78, 1.) * (r == 1 ? jump.x : jump.y) * (.16 + .5 * slope * slope);
+      side = 1. - side; p += dir * 1e-5;
+      continue;
+    }
+    if (what == 0) {
+      if (f.y <= min(f.x, f.z) && dir.y < 0.) { end = below(p, w); break; }
+      m = f.y <= min(f.x, f.z) ? vec3(0., -1., 0.) : f.x < f.z ? vec3(-sign(dir.x), 0., 0.) : vec3(0., 0., -sign(dir.z));
+      if (covered && m.y < -.5) { end = tone(probe(r, p.x, side).r) * .8; break; }
+      vec3 away = r != 1 ? refract(dir, m, 1.33) : dir;
+      if (away == vec3(0)) { dir = reflect(dir, m); p += dir * 1e-5; continue; }
+      end = rear(p, away, dark);
+      break;
+    }
+    if (next == 3) { end = drawn(steel(p, m, dir) + tone(probe(3, p.x, side).r) * .2, p, 3, side, vec3(0., 0., 1.), w, .3); break; }
+    // From gas to liquid or back.
+    vec3 bent = refract(dir, m, r != 1 ? 1.33 : 1. / 1.33);
+    if (bent == vec3(0)) { dir = reflect(dir, m); p += dir * 2e-5; continue; }
+    float slope = 1. - abs(dot(dir, m));
+    glow += clear * (lamps(reflect(dir, m)) * schlick(abs(dot(dir, m)), .02) * .5 + vec3(.05, .10, .12) * slope * slope);
+    dir = bent; r = next; p += dir * 1e-5;
+  }
+  vec3 c = seen + glow + clear * end;
+  vec3 e = min(p0, size - p0) + abs(n) * 9.;
+  c += vec3(.34, .44, .50) * .5 * smoothstep(1.9, .4, min(e.x, min(e.y, e.z)) / w);
+  return drawn(c, p0, layer(p0.xy), step(front, p0.z), n, w, n.y > .5 ? .42 : .26);
+}
+vec3 scene(vec3 o, vec3 d, bool dark, out float near) {
+  vec3 e = -o / d, f = (size - o) / d, a = min(e, f), b = max(e, f), n;
+  float tb = (board.z - o.z) / d.z, t0 = max(a.x, max(a.y, a.z)), t1 = min(b.x, min(b.y, b.z));
+  near = t0 < t1 && t0 > 0. ? t0 : 1e9;
+  if (near > 1e8) return rear(o, d, dark);
+  n = -sign(d) * step(vec3(t0 - 1e-6), a);
+  if (dot(n, n) > 1.5) n = vec3(0., n.y, n.y == 0. ? n.z : 0.);
+  vec3 c = block(o, d, t0, n, dark);
+  if (tb > 0. && tb < t0) c = over(graph(o + d * tb, max(tb, distance(eye, o + d * tb)) * pix), c);
+  return c;
+}
+void main() {
+  vec4 a = back * vec4(uv * 2. - 1. + shift, -1., 1.), b = back * vec4(uv * 2. - 1. + shift, 1., 1.);
+  vec3 o = eye, d = normalize(b.xyz / b.w - a.xyz / a.w);
+  float near, skip;
+  vec3 c = scene(o, d, false, near);
+  float t = d.y < 0. ? -o.y / d.y : 1e9, wallAt = (board.z - o.z) / d.z;
+  if (t < near && o.y > 0. && t < 1e8 && !(wallAt > 0. && wallAt < t && o.y + d.y * wallAt < board.y)) {
+    vec3 p = o + d * t;
+    vec2 q = p.xz - vec2(.5, .5 * size.z);
+    c += scene(p + vec3(0., 1e-4, 0.), reflect(d, vec3(0., 1., 0.)), true, skip) * schlick(-d.y, .05) * exp(-dot(q, q) * .35) * .9;
+  }
+  color = vec4(c, 1.);
+}`,
+];
+
 // ---- flow around and through things ----------------------------------------
 // The map of the air has finer cells near the body: along each axis the place
 // is a hyperbolic sine of the map coordinate.

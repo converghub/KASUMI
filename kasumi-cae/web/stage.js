@@ -79,7 +79,7 @@ export class Stage {
     for (const k of ['frame', 'marks']) this.space?.[k]?.free();
     if (this.space) this.dropSmoke();
     this.mode = 'none';
-    this.flat = this.space = this.tank = this.lane = this.tracers = this.lineMesh = this.pick = null;
+    this.flat = this.space = this.tank = this.lane = this.stack = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
     this.marks = [];
     this.zero = 0; // where the shown unit starts
@@ -508,9 +508,33 @@ export class Stage {
     this.lane.drawn = null;
     this.touch();
   }
+  // A shock that crosses four layers at once.
+  setStack({ film, ...more }) {
+    if (!this.stack) {
+      this.clear();
+      this.mode = 'stack';
+      const long = film.hi - film.lo,
+        slab = [(film.thick[1] - film.thick[0]) / long, (film.near - film.far) / long];
+      this.stack = {
+        film,
+        long,
+        time: film.time,
+        now: film.time[0],
+        playing: false,
+        slab,
+        board: [slab[0] + 0.012, slab[0] + 0.34, -0.004],
+        map: this.own(texture(this.gl, { size: film.size, format: 'rgba16f', linear: true })),
+        pack: new Float32Array(4 * film.size[0] * film.size[1]),
+      };
+      Object.assign(this.stack, more);
+      this.home();
+    } else Object.assign(this.stack, more);
+    this.stack.drawn = null;
+    this.touch();
+  }
   // Whatever plays: the water, a wave, a plane with times.
   get reel() {
-    return this.mode === 'tank' ? this.tank : this.mode === 'lane' ? this.lane : this.flat?.reel;
+    return { tank: this.tank, lane: this.lane, stack: this.stack }[this.mode] || this.flat?.reel;
   }
   // What the tank holds now, or a moment ago while the next times load.
   moment() {
@@ -554,6 +578,7 @@ export class Stage {
     let [yaw, pitch] = this.mode === 'relief' && name === 'tilt' ? [-0.42, 0.62] : angles[name];
     if (this.mode === 'tank' && name === 'tilt') yaw = this.tank?.yaw ?? yaw;
     if (this.mode === 'space' && this.space.turned && name === 'tilt') [yaw, pitch] = [0.42, 0.5];
+    if (this.mode === 'stack' && name === 'tilt') [yaw, pitch] = [-0.56, 0.36];
     if (this.mode === 'lane' && name === 'tilt') [yaw, pitch] = this.lane.film.solid ? [-0.22, 0.4] : [-0.2, 0.24];
     if (this.mode === 'space' && this.space.focus && name === 'tilt') [yaw, pitch] = this.space.plane ? [-0.44, 0.2] : [-0.5, 0.27];
     this.goal = { zoom: 1, dx: 0, dy: 0, yaw, pitch, px: 0, py: 0, lift: this.mode === 'relief' ? 1 : 0 };
@@ -585,8 +610,8 @@ export class Stage {
   // Corners of what is shown, in the units of the data.
   bounds() {
     if (this.mode === 'tank') return [[0, 0, 0], this.tank.box];
-    if (this.mode === 'lane') {
-      const { slab, board } = this.lane;
+    if (this.mode === 'lane' || this.mode === 'stack') {
+      const { slab, board } = this[this.mode];
       return [[-0.03, 0, board[2]], [1.03, board[1] + 0.06, slab[1]]];
     }
     if (this.mode === 'space') return this.space.focus || [this.space.lo, this.space.hi];
@@ -901,7 +926,7 @@ export class Stage {
     else this.last = 0;
   }
   get lit() {
-    return ['tank', 'space', 'lane', 'relief'].includes(this.mode);
+    return ['tank', 'space', 'lane', 'stack', 'relief'].includes(this.mode);
   }
   get refining() {
     return this.lit && this.cinema?.refining && !document.hidden;
@@ -1043,6 +1068,7 @@ export class Stage {
     else if (this.mode === 'space') this.drawSpace(how);
     else if (this.mode === 'tank') this.drawTank(how);
     else if (this.mode === 'lane') this.drawLane(how);
+    else if (this.mode === 'stack') this.drawStack(how);
     else if (this.mode === 'custom') this.pick = this.custom({ c, w: box.w, h: box.h }, this.cam);
     this.hooks.drawn?.();
   }
@@ -1749,6 +1775,164 @@ export class Stage {
     this.pick = (x, y) => this.pickLane(cam, x, y);
     if (!this.bare) this.nameLane(cam, { X, height, now, fronts });
     this.hooks.marks?.(this.c, null);
+  }
+  drawStack(how) {
+    const { gl } = this,
+      s = this.stack,
+      cam = this.camera(),
+      { film, long, slab, board, base, unit } = s,
+      { lo, hi } = this.color,
+      Y = (y) => (y - film.lo) / long,
+      Z = (x) => (x - film.far) / long,
+      front = film.frontAt(s.now),
+      key = s.now + s.field;
+    if (s.drawn !== key) {
+      s.map.write(
+        film.fill(s.pack, s.now, [
+          { field: s.field, base, unit },
+          { field: 'ux', base: 0, unit: long },
+          { field: 'density', base: 0, unit: film.thin() },
+        ]),
+      );
+      s.drawn = key;
+    }
+    const [at, radius] = film.bowl,
+      gap = 1 / 40,
+      ahead = film.value('ux', s.now, at, 0, 0) - film.pace,
+      step = nice((film.near - film.far) / 4);
+    this.cinema.lane(
+      [gl.drawingBufferWidth, gl.drawingBufferHeight],
+      {
+        how,
+        cam,
+        key: [0.3, 0.9, 0.42],
+        film: s.map,
+        lut: this.palette(),
+        from: film.layers.map((e) => Y(e[0])),
+        to: film.layers.map((e) => Y(e[1])),
+        bowl: [Y(at), slab[0] / 2, radius / long],
+        size: [1, slab[0], slab[1]],
+        board,
+        sheet: [s.now, film.pace / long, (gap * long) / ahead, gap],
+        tick: [Z(0), step / long],
+        window: [(lo - base) / unit, (hi - base) / unit],
+        level: [(s.low - base) / unit, (s.high - base) / unit],
+        jump: film.jumps(),
+        front: Z(front),
+        each: film.inside,
+        pix: (2 * Math.tan(FOV / 2)) / gl.drawingBufferHeight,
+        covered: Boolean(this.layers.lid),
+        tied: Boolean(this.layers.ties),
+      },
+      'stack',
+      slab[1] / 2,
+    );
+    const height = (v) => board[0] + (board[1] - board[0]) * clamp((v - s.low) / (s.high - s.low || 1), 0, 1);
+    this.project = ([x, y]) => this.toScreen(cam.view, [Y(y), height(film.value(s.field, s.now, y, 0, x > front ? 1 : 0)), board[2]]);
+    this.pick = (x, y) => this.pickStack(cam, x, y, front);
+    if (!this.bare) this.nameStack(cam, { Y, Z, height, front, step });
+    this.hooks.marks?.(this.c, null);
+  }
+  // Scales on three edges, the four layers, the front, and the two curves.
+  nameStack(cam, { Y, Z, height, front, step }) {
+    const { c } = this,
+      s = this.stack,
+      { film, slab, board } = s,
+      to = (...p) => this.toScreen(cam.view, p),
+      { yaw } = cam.yaw == null ? this.cam : cam,
+      behind = Math.cos(yaw) < 0,
+      rim = behind ? -0.026 : slab[1] + 0.026, // the long edge nearest to the viewer
+      right = Math.sin(yaw) > 0 === !behind;
+    c.save();
+    c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.fillStyle = 'rgba(238,238,243,.82)';
+    c.strokeStyle = 'rgba(235,235,240,.42)';
+    c.lineWidth = 1;
+    const say = (v, gap) => v.toFixed(Math.max(0, -Math.floor(Math.log10(gap) + 1e-9)));
+    // Places across the layers and along the wave.
+    const row = (a, b, gap, spot, name, out) => {
+      c.beginPath();
+      let last = null;
+      const list = [];
+      for (let k = Math.ceil(a / gap - 1e-6); k * gap <= b + 1e-6 * gap; k++) list.push(k * gap);
+      for (const v of list) {
+        const [p, q] = [spot(v, 0.3), spot(v, 1)];
+        if (!p || !q || (last && Math.hypot(q[0] - last[0], q[1] - last[1]) < 24)) continue;
+        c.moveTo(...p);
+        c.lineTo(...q);
+        c.textAlign = out ? 'center' : q[0] > p[0] ? 'left' : 'right';
+        c.textBaseline = out ? 'top' : 'middle';
+        c.fillText(say(v, gap), q[0] + (out ? 0 : q[0] > p[0] ? 5 : -5), q[1] + (out ? 5 : 3));
+        last = q;
+      }
+      c.stroke();
+      const p = spot((a + b) / 2, 1);
+      if (p && name) c.fillText(name, p[0], p[1]);
+    };
+    row(film.lo, film.hi, nice((film.hi - film.lo) / 6), (y, k) => to(Y(y), 0, behind ? rim * k : slab[1] + 0.026 * k), '', true);
+    // The short edge that turns towards the viewer.
+    const end = Math.sin(yaw) > 0 ? 1 : 0;
+    row(film.far, film.near, step, (x, k) => to(end + (end ? 0.02 : -0.02) * k, 0, Z(x)), '', false);
+    // Values beside the graph, on the side where it is free.
+    const post = Math.sin(yaw) > 0 ? 0 : 1,
+      p0 = to(post, board[0], board[2]),
+      p1 = to(1 - post, board[0], board[2]),
+      side = p0 && p1 && p0[0] < p1[0] ? -1 : 1;
+    c.textAlign = side < 0 ? 'right' : 'left';
+    c.textBaseline = 'middle';
+    for (const v of ticks(s.low, s.high, 3.4, this.zero).out) {
+      const p = to(post, height(v), board[2]);
+      if (p) c.fillText(this.say(v), p[0] + side * 10, p[1]);
+    }
+    c.restore();
+    film.layers.forEach(([a, b], i) => {
+      const p = to(Y((a + b) / 2), slab[0] * 0.5, behind ? 0 : slab[1]);
+      if (p) this.chip(['気体', '液体', '固体'][film.kinds[i] - 1], p[0], p[1], 'center');
+    });
+    this.pointer('衝撃波', to(end, slab[0], Z(front)), null, [end ? 58 : -58, -46]);
+    // The curves are named where they lie furthest apart.
+    let best = null;
+    for (let k = 3; k < 29; k++) {
+      const y = film.lo + (k / 31) * (film.hi - film.lo),
+        [u, v] = [0, 1].map((q) => height(film.value(s.field, s.now, y, 0, q)));
+      if (!best || Math.abs(u - v) > 1.02 * Math.abs(best.u - best.v)) best = { y, u, v };
+    }
+    if (best && Math.abs(best.u - best.v) > 0.012) {
+      const up = best.v > best.u;
+      const names = [
+        ['通る前', best.u, up ? -1 : 1],
+        ['通った後', best.v, up ? 1 : -1],
+      ];
+      for (const [text, v, way] of names) {
+        const x = clamp(Y(best.y) + (way > 0 ? -0.09 : 0.09), 0.06, 0.94),
+          h = height(film.value(s.field, s.now, film.lo + x * s.long, 0, text === '通る前' ? 0 : 1));
+        this.pointer(text, to(x, h, board[2]), null, [way > 0 ? -46 : 46, -34]);
+      }
+    }
+  }
+  pickStack(cam, x, y, front) {
+    const [a, b] = this.ray(cam.back, x, y),
+      { film, slab, board, field, now, long } = this.stack,
+      size = [1, ...slab],
+      hits = [];
+    for (let k = 0; k < 3; k++)
+      for (const v of k === 2 ? [0, size[2], board[2]] : [0, size[k]]) {
+        const t = (v - a[k]) / (b[k] - a[k]),
+          p = a.map((q, i) => q + t * (b[i] - q));
+        const graph = k === 2 && v === board[2];
+        if (!(t > 0 && t < 1) || p[0] < 0 || p[0] > 1) continue;
+        if (graph ? p[1] > board[0] - 0.02 && p[1] < board[1] + 0.02 : p.every((q, i) => q > -1e-6 && q < size[i] + 1e-6)) hits.push({ t, p, graph });
+      }
+    if (!hits.length) return null;
+    const { p, graph } = hits.reduce((m, h) => (h.t < m.t ? h : m)),
+      at = film.lo + p[0] * long;
+    if (graph) {
+      const [u, v] = [0, 1].map((side) => film.value(field, now, at, 0, side));
+      return { text: 'y ' + fmt(at, 4) + '　通る前 ' + this.say(u), value: v, at: [film.near, at] };
+    }
+    const wave = film.far + p[2] * long,
+      up = film.thick[0] + p[1] * long;
+    return { text: ['x ' + fmt(wave, 4), 'y ' + fmt(at, 4), 'z ' + fmt(up, 4)].join('  '), at: [wave, at], value: film.value(field, now, at, up, wave > front ? 1 : 0) };
   }
   // Scales, the three materials, and a name over every wave.
   nameLane(cam, { X, height, now, fronts }) {
