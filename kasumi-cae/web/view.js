@@ -11,6 +11,7 @@ import { syncImpact } from './impact.js';
 import { Lane } from './lane.js';
 import { Stack } from './stack.js';
 import { Reel } from './reel.js';
+import { Director, shots } from './director.js';
 
 const say = (value, unit, digits) => {
   const [v, u] = shown(value, unit);
@@ -483,6 +484,18 @@ export class Viewer {
       if (on) this.nudge('測りたい2か所を順に押してください');
       this.stage.touch();
     };
+    $('tour').onclick = () => this.tour();
+    $('endTour').onclick = () => this.stage.guide?.stop();
+    addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'Escape' || !this.stage.guide) return;
+        this.stage.guide.stop();
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true,
+    );
     $('views').onclick = () => togglePopover($('views'), () => this.viewMenu());
     $('legend').onclick = () => togglePopover($('legend'), () => this.colorMenu());
     $('camera').onclick = () => togglePopover($('camera'), () => this.pictureMenu());
@@ -553,6 +566,10 @@ export class Viewer {
           : this.stage.gl && (['aero', 'pipe', 'thermal'].includes(model) || s.angle)
             ? ['space', 'flat', 'relief']
             : ['relief', 'flat'];
+    if (flat && !this.told) {
+      this.told = true;
+      toast('この環境では光のついた立体の図を描けないので、平面の図で表示します。');
+    }
     this.modes = list;
     show('modeBox', list.length > 1);
     segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
@@ -608,6 +625,7 @@ export class Viewer {
       frames = this.data.frames?.length,
       clock = film ? 'film' : frames ? 'frames' : null;
     if (clock === this.clock && clock) return;
+    const reel = this.clock === 'film' && this.stage.reel;
     this.clock = clock;
     show('player', Boolean(clock));
     show('rate', film);
@@ -615,7 +633,10 @@ export class Viewer {
     $('rate').parentElement.hidden = !film;
     if (clock === 'frames') {
       $('frame').max = frames - 1;
-      this.index = -1;
+      // Stay at the moment that was on the screen. The last state is the one
+      // with the full resolution.
+      const near = reel ? this.nearest(reel.now) : -1;
+      this.index = near === frames - 1 ? -1 : near;
     }
   }
   // Give wide, flat scenes a shorter frame so no empty band is left.
@@ -650,6 +671,7 @@ export class Viewer {
     const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && this.stage.layers.slice) || (view === 'custom' && deep);
     show('planeBox', slicing);
     show('followLiquid', Boolean(data.impact) && view === 'custom');
+    show('tour', ['space', 'tank', 'lane', 'stack'].includes(view) || (view === 'relief' && this.clock === 'film'));
     show('views', ['space', 'tank', 'relief', 'lane', 'stack'].includes(view));
     show('ruler', ['flat', 'slice'].includes(view));
     show('compare', !['custom', 'section', 'lane'].includes(view) && !data.arc);
@@ -667,7 +689,7 @@ export class Viewer {
       if (k === 'lid') return this.dimensionless;
       if (k === 'ties' && !['lane', 'stack'].includes(this.view)) return this.plays;
       if (k === 'silk') return Boolean(this.arr?.velocity) && this.field !== 'schlieren';
-      if (k === 'iso') return data.dim === 3;
+      if (k === 'iso' || k === 'haze') return data.dim === 3;
       if (k === 'force') return Boolean(this.stage.force);
       if (k === 'surface') return Boolean(body?.xyz || this.source.solid) && this.source.model === 'aero';
       if (k === 'tracers' || k === 'lines') return this.view === 'space' || Boolean(this.arr?.velocity);
@@ -685,8 +707,11 @@ export class Viewer {
         layers[k] = !layers[k];
         b.setAttribute('aria-pressed', String(layers[k]));
         // White smoke in front of a coloured section would change its colours.
-        if (layers[k] && k === 'smoke') layers.haze = layers.iso = false;
-        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.smoke = false;
+        // Smoke and streamlines tell the same, so one of them is enough.
+        if (this.view === 'space' && layers[k]) {
+          if (k === 'smoke') layers.haze = layers.iso = layers.lines = false;
+          else if (['haze', 'iso', 'lines'].includes(k) || (k === 'slice' && data.dim === 3)) layers.smoke = false;
+        }
         // Behind a plane flow the section is a backdrop. Elsewhere it would
         // cut through the smoke.
         if (data.dim === 3 && layers.smoke) layers.slice = false;
@@ -1210,6 +1235,11 @@ export class Viewer {
       this.other.stage.touch();
     }
   }
+  // The saved state closest to a time.
+  nearest(t) {
+    const list = this.data.frames;
+    return list.reduce((j, f, i) => (Math.abs(f[1] - t) < Math.abs(list[j][1] - t) ? i : j), 0);
+  }
   // Show the time that was chosen in a diagram.
   seek(t) {
     if (!this.source) return;
@@ -1219,8 +1249,7 @@ export class Viewer {
       this.tick(t);
       this.stage.touch();
     } else if (this.clock === 'frames') {
-      const list = this.data.frames;
-      this.index = list.reduce((j, f, i) => (Math.abs(f[1] - t) < Math.abs(list[j][1] - t) ? i : j), 0);
+      this.index = this.nearest(t);
       this.fetch();
     }
   }
@@ -1261,6 +1290,7 @@ export class Viewer {
 
   // ---- reading values ----------------------------------------------------
   hover(x, y) {
+    if (this.stage.guide) return;
     const r = this.stage.pick?.(x, y);
     show('probe', Boolean(r));
     show('needle', Boolean(r) && !r?.surface);
@@ -1425,9 +1455,12 @@ export class Viewer {
     });
   }
   drawn() {
-    this.recorder?.();
     const { stage } = this,
-      twin = this.other?.stage;
+      { guide, c, width: w, height: hgt } = stage;
+    guide?.subtitle(c, w, hgt);
+    this.recorder?.();
+    guide?.bars(c, w, hgt);
+    const twin = this.other?.stage;
     if (!twin || twin.mode !== stage.mode) return;
     Object.assign(twin.goal, stage.goal);
     Object.assign(twin.cam, stage.cam);
@@ -1494,6 +1527,35 @@ export class Viewer {
     this.legends();
   }
 
+  // A guided look at the result: slow moves with a sentence each.
+  async tour(ended) {
+    const { stage } = this;
+    if (stage.guide || !this.source) return null;
+    const list = shots(this);
+    if (list.length < 2) return null;
+    closePopover();
+    if (this.other) await this.compare(null);
+    stage.stopTour();
+    this.leave();
+    this.pause();
+    // The distance fits the usual angle, whatever was chosen before.
+    stage.home();
+    stage.camera();
+    const { reel } = stage;
+    await reel?.movie?.want(reel.time[0], 12);
+    stage.guide = new Director(this, list, () => {
+      stage.guide = null;
+      $('viewport').classList.remove('guided');
+      ended?.();
+      if (this.clock === 'film' && this.view) this.play();
+      stage.touch();
+    });
+    $('viewport').classList.add('guided');
+    $('viewport').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    stage.touch();
+    return stage.guide;
+  }
+
   // ---- menus -------------------------------------------------------------
   viewMenu() {
     const s = this.stage;
@@ -1511,7 +1573,9 @@ export class Viewer {
     return menu(rows);
   }
   pictureMenu() {
+    const tour = !$('tour').hidden && shots(this);
     return menu([
+      ...(tour.length ? [{ label: '見どころを動画で保存', note: Math.round(tour.reduce((sum, s) => sum + (s.hold || 5), 0)) + ' 秒 · 説明の文つき', icon: 'play', act: () => this.saveFilm(true) }] : []),
       { label: '画像で保存', note: 'PNG · 表示の2倍の細かさ', icon: 'camera', act: () => this.savePicture() },
       { label: '動画で保存', note: this.clock === 'film' ? '最初から最後まで' : '8秒間', icon: 'film', act: () => this.saveFilm() },
     ]);
@@ -1568,7 +1632,7 @@ export class Viewer {
       toast('画像を保存しました。');
     }, 'image/png');
   }
-  async saveFilm() {
+  async saveFilm(guided = false) {
     const kind = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((k) =>
       window.MediaRecorder?.isTypeSupported(k),
     );
@@ -1602,6 +1666,12 @@ export class Viewer {
     const setPressedState = (on) => $('viewport').classList.toggle('recording', on);
     setPressedState(true);
     let span = 8000;
+    if (guided) {
+      const guide = await this.tour(() => rec.state === 'recording' && rec.stop());
+      if (!guide) return setPressedState(false);
+      rec.start();
+      return toast(Math.round(guide.length) + ' 秒間、動画を作っています。図に触れると、そこで終わります。');
+    }
     if (film) {
       const t = stage.reel;
       this.pause();
@@ -1621,7 +1691,7 @@ export class Viewer {
   }
   // A small picture for the history list.
   async savePreview(row) {
-    if (document.hidden || !this.stage.gl) return;
+    if (!this.stage.gl) return;
     try {
       const data = await this.thumbnail(480, 300);
       if (!data) return;

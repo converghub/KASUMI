@@ -70,6 +70,7 @@ export class Stage {
 
   // ---- scene -------------------------------------------------------------
   clear() {
+    this.guide?.stop(true);
     for (const t of this.owned || []) t.free();
     this.owned = [];
     for (const k of ['frame', 'marks']) this.space?.[k]?.free();
@@ -83,6 +84,7 @@ export class Stage {
     this.cinema?.free();
     if (this.cinema) this.cinema.burst = 1;
     this.most = undefined;
+    this.quality = this.best = 1;
     this.stopTour();
     this.touch();
   }
@@ -328,6 +330,7 @@ export class Stage {
       hi: [b[0] + (plane ? 3.2 : 1.6) * size, b[1], b[2]],
       middle,
       size,
+      fluid: flow.fluid,
       planes: plane ? [2] : [2, 1],
     });
   }
@@ -785,6 +788,7 @@ export class Stage {
       down.set(e.pointerId, [e.offsetX, e.offsetY]);
       moved = 0;
       this.stopTour();
+      this.guide?.stop(true);
       this.hooks.leave?.();
     });
     c.addEventListener('pointermove', (e) => {
@@ -874,6 +878,52 @@ export class Stage {
     this.hooks.tour?.(false);
   }
 
+  // Shifts of the camera that bring a point to the middle of the picture, a
+  // little above the sentence of a guided look.
+  aim(point, { yaw, pitch, zoom }) {
+    const dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)],
+      at = mat.apply(this.model(), point).slice(0, 3),
+      dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0),
+      right = [Math.cos(yaw), 0, -Math.sin(yaw)],
+      up = [-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch)],
+      { dist } = this.fitted || {};
+    if (!dist) return {};
+    const wide = dist / zoom - dot(dir, at);
+    return {
+      px: (-dot(right, at) * zoom) / dist - (this.slide || 0),
+      py: (-dot(up, at) * zoom) / dist - (this.raise || 0) + (0.09 * Math.tan(FOV / 2) * wide * zoom) / dist,
+    };
+  }
+
+  // Take a goal of the camera back until the height of the scene fits between
+  // the names above it and the sentence of a guided look below it.
+  within(goal, top = 50, foot = 104) {
+    const kept = this.cam,
+      [lo, hi] = this.bounds(),
+      room = this.height - top - foot;
+    for (let k = 0; k < 14; k++) {
+      this.cam = { ...kept, ...goal };
+      const { view } = this.camera(),
+        rows = [];
+      for (let q = 0; q < 8; q++) {
+        const p = this.toScreen(view, [q & 1 ? hi[0] : lo[0], q & 2 ? hi[1] : lo[1], q & 4 ? hi[2] : lo[2]]);
+        if (p) rows.push(p[1]);
+      }
+      const [a, b] = [Math.min(...rows), Math.max(...rows)];
+      if (b - a > room && k < 13) {
+        const less = Math.max(0.8, Math.min(0.985, room / (b - a)));
+        goal.zoom *= less;
+        goal.px *= less;
+        continue;
+      }
+      // Pixels to the units of the shift, at the middle of the scene.
+      const shift = a < top ? top - a : b > this.height - foot ? this.height - foot - b : 0;
+      goal.py -= (2 * shift * Math.tan(FOV / 2)) / this.height;
+      break;
+    }
+    this.cam = kept;
+  }
+
   // ---- frame loop --------------------------------------------------------
   touch() {
     this.dirty = true;
@@ -891,7 +941,8 @@ export class Stage {
     this.ticket = 0;
     const dt = Math.min(0.05, (now - (this.last || now)) / 1000);
     this.last = now;
-    let eased = false;
+    let eased = Boolean(this.guide);
+    this.guide?.step(dt);
     for (const k of Object.keys(this.goal)) {
       const gap = this.goal[k] - this.cam[k];
       if (Math.abs(gap) > 1e-4) {
@@ -927,11 +978,17 @@ export class Stage {
     this.count = (this.count || 0) + 1;
     if (this.count < 30) return;
     const { cinema } = this;
-    // A fast machine takes several samples per picture, for smooth edges.
-    if (this.mean < 0.019 && this.lit && cinema.burst < (this.most ?? 5)) cinema.burst++;
+    // A fast machine gets its full resolution back first, and then several
+    // samples per picture, for smooth edges.
+    if (this.mean < 0.019 && this.quality < this.best) this.quality = Math.min(this.best, this.quality + 0.15);
+    else if (this.mean < 0.019 && this.lit && cinema.burst < (this.most ?? 5)) cinema.burst++;
     else if (this.mean > 0.024 && cinema?.burst > 1) this.most = --cinema.burst;
-    else if (this.mean > 0.03 && this.quality > 0.5) this.quality = Math.max(0.5, this.quality - 0.15);
-    else return;
+    else if (this.mean > 0.03 && this.quality > 0.5) {
+      // Do not try a resolution again that has failed twice.
+      if (this.missed === this.quality) this.best = Math.max(0.5, this.quality - 0.15);
+      this.missed = this.quality;
+      this.quality = Math.max(0.5, this.quality - 0.15);
+    } else return;
     this.count = 0;
   }
   advance(dt) {
@@ -1574,7 +1631,7 @@ export class Stage {
     gl.depthMask(true);
     this.project = (p) => this.toScreen(cam.view, p);
     this.pick = (x, y) => this.pickSpace(cam, x, y);
-    if (layers.force && this.force) this.forceArrow((p) => this.toScreen(cam.view, s.plane ? [p[0], p[1], s.hi[2]] : p), size, (s.corners ||= corners(s.body)));
+    if (layers.force && this.force) this.forceArrow((p) => this.toScreen(cam.view, s.plane ? [p[0], p[1], s.hi[2]] : p), size, s.body);
     if (layers.smoke && s.born != null && s.eddies?.upright.length) this.pointer('後ろで回り続ける流れ', this.toScreen(cam.view, this.eddyCore()), '#ec6ba3');
     for (const { text, at, shift } of s.labels || []) {
       const q = this.toScreen(cam.view, at);
@@ -2042,7 +2099,7 @@ export class Stage {
       c.strokeStyle = 'rgba(255,255,255,.34)';
       c.stroke();
     }
-    if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1], f.solids.flat());
+    if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1], f.solids);
     if (!this.bare) {
       this.axes(s);
       for (const [text, at, side, shift] of f.reel?.names?.(f.reel.now) || this.notes || []) {
@@ -2054,17 +2111,19 @@ export class Stage {
   }
   // An arrow that pushes the body in the direction of the computed force, so
   // that the wake behind the body stays in sight. Its length is fixed.
-  forceArrow(to, size, points = []) {
+  forceArrow(to, size, body) {
     const f = this.force;
     if (!f) return;
     const l = Math.hypot(...f.vector);
     if (!(l > 0)) return;
     const way = f.vector.map((v) => v / l);
-    let reach = 0;
-    for (const p of points) reach = Math.max(reach, -f.at.reduce((sum, v, i) => sum + (p[i] - v) * way[i], 0));
+    if (f.body !== body) {
+      f.body = body;
+      f.reach = reach(body, f.at, way);
+    }
     const at = (d) => to(f.at.map((v, i) => v - way[i] * d));
-    const a = at(reach * 1.06 + size * 0.24),
-      b = at(reach * 1.06);
+    const a = at(f.reach + size * 0.26),
+      b = at(f.reach + size * 0.012);
     if (!a || !b) return;
     const dx = b[0] - a[0],
       dy = b[1] - a[1],
@@ -2089,7 +2148,15 @@ export class Stage {
     c.lineTo(b[0] - u * 13 + v * 6, b[1] - v * 13 - u * 6);
     c.fill();
     c.restore();
-    if (f.label) this.chip(f.label, a[0] - u * 10, a[1] - v * 10, u >= -0.2 ? 'right' : 'left');
+    if (!f.label) return;
+    // Without room before the arrow, its name stands above it.
+    c.save();
+    c.font = '600 15px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    const wide = c.measureText(f.label).width + 34,
+      left = this.mode === 'flat' ? this.pads.l + 4 : 6;
+    c.restore();
+    if (u >= -0.2 && a[0] - wide < left) this.chip(f.label, left, Math.min(a[1], b[1]) - 28);
+    else this.chip(f.label, a[0] - u * 10, a[1] - v * 10, u >= -0.2 ? 'right' : 'left');
   }
   // The middle of the lowest eddy.
   eddyCore() {
@@ -2100,6 +2167,8 @@ export class Stage {
   // A name beside the point that it belongs to, with a line between them.
   pointer(text, at, color, [dx, dy] = [58, 74]) {
     if (!at || this.quiet) return;
+    // Keep clear of the sentence of a guided look.
+    if (this.guide && at[1] + dy > this.height - 130) dy = -Math.abs(dy);
     const { c } = this,
       x = at[0] + dx,
       y = at[1] + dy;
@@ -2132,7 +2201,8 @@ export class Stage {
     const w = c.measureText(text).width + 24 + lead;
     let l = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
     l = clamp(l, 6, this.width - w - 6);
-    const t = clamp(y - 15, 6, this.height - 36);
+    // The colour scale is in this corner during a guided look.
+    const t = clamp(y - 15, this.guide && l < 320 ? 80 : 6, this.height - 36);
     c.fillStyle = 'rgba(14,14,16,.84)';
     c.beginPath();
     c.roundRect(l, t, w, 30, 15);
@@ -2374,11 +2444,42 @@ export function rod(solids, z0, z1, value) {
   return { xyz: new Float32Array(xyz), tri: new Uint32Array(tri), pressure: new Float32Array(pressure) };
 }
 
-// The points of a surface as triples.
-function corners(body) {
-  const out = [];
-  for (let i = 0; body && i < body.xyz.length; i += 3) out.push([body.xyz[i], body.xyz[i + 1], body.xyz[i + 2]]);
-  return out;
+// How far upstream of a point the force meets the surface: the last crossing
+// of its line with the triangles of a body or with the outlines of a plane one.
+function reach(body, at, way) {
+  let far = 0;
+  if (Array.isArray(body)) {
+    for (const line of body)
+      line.forEach((p, i) => {
+        const q = line[(i + 1) % line.length],
+          [ex, ey] = [q[0] - p[0], q[1] - p[1]],
+          [ox, oy] = [p[0] - at[0], p[1] - at[1]],
+          det = ey * way[0] - ex * way[1];
+        if (Math.abs(det) < 1e-18) return;
+        const u = (way[1] * ox - way[0] * oy) / det;
+        if (u >= -1e-9 && u <= 1 + 1e-9) far = Math.max(far, -(ox * ey - oy * ex) / det);
+      });
+    return far;
+  }
+  if (!body) return far;
+  const { xyz, tri } = body,
+    [lo, hi] = extent(xyz),
+    o = [at[0], at[1], at[2] ?? (lo[2] + hi[2]) / 2],
+    d = [way[0], way[1], way[2] ?? 0];
+  for (let i = 0; i < tri.length; i += 3) {
+    const [p, q, r] = [0, 1, 2].map((c) => [0, 1, 2].map((e) => xyz[3 * tri[i + c] + e])),
+      e1 = sub(q, p),
+      e2 = sub(r, p),
+      h = cross(d, e2),
+      det = dot(e1, h);
+    if (Math.abs(det) < 1e-24) continue;
+    const s = sub(o, p),
+      u = dot(s, h) / det,
+      g = cross(s, e1),
+      v = dot(d, g) / det;
+    if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) far = Math.max(far, -dot(e2, g) / det);
+  }
+  return far;
 }
 
 // Smallest and largest corner of a list of points.

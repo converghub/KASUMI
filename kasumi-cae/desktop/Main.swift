@@ -294,7 +294,11 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
   }
   private var downloadsPending: [ObjectIdentifier: URL] = [:]
   func downloadDidFinish(_ download: WKDownload) {
-    if smoke != nil {
+    if let smoke {
+      let saved = smoke.appendingPathComponent("saved.png")
+      guard let data = try? Data(contentsOf: saved), let map = NSBitmapImageRep(data: data),
+        varied(map)
+      else { return fail("保存した図が無地です。") }
       print("KASUMI CAE native view ready")
       NSApp.terminate(nil)
       return
@@ -340,10 +344,9 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
     reader.window.orderFrontRegardless()
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
       reader.web.takeSnapshot(with: nil) { image, error in
-        guard let data = image?.tiffRepresentation,
-          let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:]),
-          (try? png.write(to: folder.appendingPathComponent("papers.png"))) != nil
-        else { return self.fail(error?.localizedDescription ?? "論文の画面を保存できません。") }
+        guard self.keep(image, folder.appendingPathComponent("papers.png")) else {
+          return self.fail(error?.localizedDescription ?? "論文の画面が無地です。")
+        }
         reader.window.orderOut(nil)
         // Saving a picture ends the check in downloadDidFinish.
         self.web.evaluateJavaScript("kasumi.viewer.savePicture()") { _, error in
@@ -367,7 +370,11 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
     let ready = """
       (() => {
         if (document.body.dataset.view === 'home') {
-          if (document.body.classList.contains('ready')) document.querySelector('[data-card="aero-0"]').click();
+          if (!document.body.classList.contains('ready')) return false;
+          const card = document.querySelector('[data-card="aero-0"]');
+          if (!card) document.querySelector('#models [data-type=aero]').click();
+          else if (!card.classList.contains('on')) card.click();
+          else document.querySelector('#begin').click();
           return false;
         }
         return !!(document.querySelector('#badge.ok') && document.querySelectorAll('#summary strong').length===4
@@ -381,24 +388,54 @@ final class Lab: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigation
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.captureWhenReady() }
         return
       }
-      self.web.takeSnapshot(with: nil) { [weak self] image, error in
-        guard let self else { return }
-        guard let data = image?.tiffRepresentation,
-          let png = NSBitmapImageRep(data: data)?.representation(using: .png, properties: [:])
-        else {
-          self.fail(error?.localizedDescription ?? "画面の保存に失敗しました。")
-          return
+      // A locked screen stops the clock of a page. End its movements and draw
+      // the first seconds of the smoke by hand.
+      let still = """
+        (() => {
+          const style = document.createElement('style');
+          style.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
+          document.head.append(style);
+          const stage = kasumi.viewer.stage, start = performance.now();
+          for (let i = 0; i < 150; i++) {
+            cancelAnimationFrame(stage.ticket);
+            stage.loop(start + i * 33);
+          }
+          return stage.cinema.ok;
+        })()
+        """
+      self.web.evaluateJavaScript(still) { value, error in
+        guard value as? Bool == true else {
+          return self.fail(error?.localizedDescription ?? "立体の図を描けません。")
         }
-        do {
-          try png.write(to: folder.appendingPathComponent("result.png"))
-        } catch {
-          self.fail(error.localizedDescription)
-          return
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+          self.web.takeSnapshot(with: nil) { image, error in
+            guard self.keep(image, folder.appendingPathComponent("result.png")) else {
+              return self.fail(error?.localizedDescription ?? "結果の画面が無地です。")
+            }
+            self.web.evaluateJavaScript("document.querySelector('#papers').click()")
+            self.checkPapers(in: folder, tries: 40)
+          }
         }
-        self.web.evaluateJavaScript("document.querySelector('#papers').click()")
-        self.checkPapers(in: folder, tries: 40)
       }
     }
+  }
+  // Save a picture and tell whether there is something to see in it.
+  private func keep(_ image: NSImage?, _ url: URL) -> Bool {
+    guard let data = image?.tiffRepresentation, let map = NSBitmapImageRep(data: data),
+      let png = map.representation(using: .png, properties: [:]),
+      (try? png.write(to: url)) != nil
+    else { return false }
+    return varied(map)
+  }
+  private func varied(_ map: NSBitmapImageRep) -> Bool {
+    var tones = Set<Int>()
+    for y in stride(from: 0, to: map.pixelsHigh, by: max(1, map.pixelsHigh / 60)) {
+      for x in stride(from: 0, to: map.pixelsWide, by: max(1, map.pixelsWide / 80)) {
+        guard let color = map.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
+        tones.insert(Int(color.brightnessComponent * 40))
+      }
+    }
+    return tones.count > 5
   }
 }
 

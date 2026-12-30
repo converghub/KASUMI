@@ -131,6 +131,7 @@
                   </div>
                   <span class="fill"></span>
                   <div class="glass" id="modeBox"><div id="modes" class="seg" role="group" aria-label="見せ方"></div></div>
+                  <button id="tour" data-tip="カメラが動きながら、この結果の見どころを短い文で説明します"><i data-icon="play"></i>見どころ</button>
                   <div class="glass tools">
                     <button id="views" data-tip="見る向きを選びます"><i data-icon="cube"></i><span>向き</span></button>
                     <button id="ruler" aria-pressed="false" data-tip="図の中の2か所の距離を測ります"><i data-icon="ruler"></i><span>測る</span></button>
@@ -152,6 +153,7 @@
                   <span class="fill"></span>
                   <div class="glass" id="layers" role="group" aria-label="重ねる表示"></div>
                 </div>
+                <button id="endTour">見どころを終える</button>
                 <output id="probe" hidden></output>
                 <div id="notice" hidden></div>
                 <div id="nudge" hidden></div>
@@ -173,7 +175,7 @@
               <div class="seg tabs" id="tabs" role="tablist" aria-label="くわしい結果">
                 <button data-tab="arc" hidden>加熱の内訳</button>
                 <button data-tab="impact" hidden>波と加熱</button>
-                <button data-tab="inference" hidden>物性を言い当てる</button>
+                <button data-tab="inference" hidden>測定から材料を絞る</button>
                 <button data-tab="sensors" hidden>熱の流れ</button>
                 <button data-tab="graphs">グラフ</button>
                 <button data-tab="checks">検査<span id="badge"></span></button>

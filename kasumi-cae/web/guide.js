@@ -6,7 +6,7 @@ import { fmt, boundText, modelDim, isBody } from './util.js';
 export const G = 9.80665;
 export const celsius = (k) => k - 273.15;
 const sig = (x, n = 3) => Number(x.toPrecision(n));
-const plain = (x, n = 3) => {
+export const plain = (x, n = 3) => {
   const v = sig(x, n);
   return Math.abs(v) >= 1e4 ? v.toLocaleString('ja-JP') : fmt(v, n);
 };
@@ -32,7 +32,7 @@ export const length = (m) =>
 export const pace = (v) =>
   v < 0.01 ? sig(v * 1000) + ' mm/秒' : v < 1 ? sig(v * 100) + ' cm/秒' : sig(v) + ' m/秒';
 // A force as the weight of an everyday mass.
-function weight(newton) {
+export function weight(newton) {
   const kg = Math.abs(newton) / G;
   if (kg >= 1000) return '約 ' + plain(kg / 1000, 2) + ' トンの重さ';
   if (kg >= 1) return '約 ' + plain(kg, 2) + ' kg の重さ';
@@ -182,7 +182,7 @@ export const qualityLevels = {
 };
 
 // ---- readings in words ----------------------------------------------------
-const bodyNames = {
+export const bodyNames = {
   circle: '棒',
   plate: '板',
   profile: 'この断面',
@@ -203,17 +203,20 @@ export function headline(row, data) {
     const share = m.pdrag / (m.pdrag + m.vdrag);
     const lift = Math.abs(m.fy) / Math.abs(m.fx);
     const words = [];
-    const w = weight(f);
-    if (w) words.push('力の大きさは' + (deep ? '' : '、奥行 1 m で') + w + 'と同じくらいです。');
+    const w = weight(f),
+      slant = lift >= 0.02;
+    // The arrow in the figure is the whole force, the title its part along
+    // the flow. Name both where they differ.
+    if (slant)
+      words.push(
+        (m.fy > 0 ? '上' : '下') + '向きにも ' + si(Math.abs(m.fy), unit) + ' の力がかかり、合わせると ' + si(f, unit) + ' です（図の矢印）。',
+      );
+    if (w) words.push((slant ? 'これは' : '力の大きさは') + (deep ? '' : '、奥行 1 m で') + w + 'と同じくらいです。');
     if (share > 0 && share < 1)
       words.push(
         '押す力のうち ' + Math.round(share * 100) + '% は前後の圧力の差、' + Math.round((1 - share) * 100) + '% は表面のこすれです。',
       );
-    words.push(
-      lift < 0.02
-        ? '上下に動かす力はほとんどありません。'
-        : (m.fy > 0 ? '上' : '下') + '向きにも ' + si(Math.abs(m.fy), unit) + ' の力がかかります。',
-    );
+    if (!slant) words.push('上下に動かす力はほとんどありません。');
     return {
       title: (bodyNames[p.shape] || '物体') + 'は流れに' + (per ? '、' + per : ' ') + si(m.fx, 'N') + ' で押されます',
       text: words.join(''),
@@ -357,7 +360,7 @@ export function forceOf(row, data) {
   return {
     at: [p.cx, p.cy, deep ? p.cz : 0],
     vector: [m.fx, m.fy, deep ? m.fz : 0],
-    label: '力 ' + si(Math.hypot(m.fx, m.fy, deep ? m.fz : 0), deep ? 'N' : 'N/m'),
+    label: (Math.abs(m.fy) >= 0.02 * Math.abs(m.fx) ? '合わせた力 ' : '力 ') + si(Math.hypot(m.fx, m.fy, deep ? m.fz : 0), deep ? 'N' : 'N/m'),
   };
 }
 

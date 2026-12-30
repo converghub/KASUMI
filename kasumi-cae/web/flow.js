@@ -212,9 +212,12 @@ export function upstream(grid, p) {
 
 // Closed paths of air that circles behind a body, in the upright plane through
 // its middle and in the flat one: from the heart of each eddy to its edge.
-export function eddyLines(grid, { lo, hi, middle, size, planes = [2, 1] }) {
+// Only rounds that stay in the air count: the values one point inside a body
+// run backwards, so a path across its wall would close as well.
+export function eddyLines(grid, { lo, hi, middle, size, fluid, planes = [2, 1] }) {
   const h = Math.min(...grid.step) * 0.5,
-    far = Math.ceil((5 * size) / h);
+    far = Math.ceil((5 * size) / h),
+    air = new Grid(grid.axes, [fluid]);
   // One round from here back to here, or null where air does not circle.
   const round = (p) => {
     const v = grid.at(...p);
@@ -229,6 +232,7 @@ export function eddyLines(grid, { lo, hi, middle, size, planes = [2, 1] }) {
     });
     if (!back) return null;
     line.unshift(first);
+    if (line.some(([x, y, z]) => !(air.at(x, y, z)?.[0] > 0.5))) return null;
     // Spread the small gap at the end over the whole round.
     const end = line.at(-1),
       gap = [0, 1, 2].map((k) => p[k] - end[k]);

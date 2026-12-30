@@ -1084,6 +1084,7 @@ input[type='range']:active::-webkit-slider-thumb {
 #viewport {
   position: relative;
   min-height: 320px;
+  scroll-margin: 74px 0 12px;
   transition: height 0.4s var(--ease);
 }
 #viewport canvas,
@@ -1295,6 +1296,49 @@ button.legend:hover {
   50% {
     opacity: 0.6;
   }
+}
+/* A guided look: only the picture, its colour scale and a way out. */
+#tour,
+#endTour {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 17px 0 14px;
+  border-radius: 16px;
+  background: #f4f4f6;
+  color: #131316;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+#tour:hover,
+#endTour:hover {
+  background: #fff;
+}
+#endTour {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0 17px;
+  background: rgba(30, 30, 35, 0.84);
+  color: rgba(255, 255, 255, 0.92);
+}
+#endTour:hover {
+  background: rgba(58, 58, 64, 0.92);
+}
+.guided #endTour {
+  display: flex;
+}
+.guided .topbar,
+.guided #layers {
+  display: none;
+}
+.guided .lowbar {
+  top: 12px;
+  bottom: auto;
 }
 #viewport.recording::after {
   position: absolute;
@@ -2092,6 +2136,10 @@ td small {
 .option small {
   color: var(--mute);
 }
+.option.at small,
+.option:hover small {
+  color: var(--soft);
+}
 .option > span small {
   display: block;
   line-height: 1.5;
@@ -2599,12 +2647,13 @@ dialog::backdrop {
   display: block;
   width: 100%;
   min-height: 110px;
-  padding: 12px 15px;
+  padding: 12px;
   border: 0;
   border-radius: 15px;
   background: var(--raise);
   color: var(--text);
   font: 14px/1.8 var(--mono);
+  letter-spacing: -0.045em;
   resize: vertical;
 }
 #ctForm .fine {

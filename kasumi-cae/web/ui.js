@@ -359,11 +359,14 @@ export function commander(source) {
   const fold = (s) => s.normalize('NFKC').toLowerCase();
   const draw = () => {
     const words = fold(input.value).split(/\s+/).filter(Boolean);
+    const titled = (r) => words.every((w) => fold(r.label).includes(w));
     hits.replaceChildren();
     rows = [];
     for (const [title, list] of source()) {
       const found = list
         .filter((r) => words.every((w) => fold(r.label + ' ' + (r.words || '')).includes(w)))
+        // Names that hold the words come before mere mentions of them.
+        .sort((a, b) => titled(b) - titled(a))
         .slice(0, words.length ? 12 : 5);
       if (!found.length) continue;
       hits.append(el('p', title, 'optionTitle'));

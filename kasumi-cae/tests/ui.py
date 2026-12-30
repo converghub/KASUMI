@@ -118,10 +118,15 @@ class Walk:
             "console",
             lambda m: self.failures.append(m.text[:200]) if m.type == "error" else None,
         )
-        page.set_default_timeout(120000)
+        page.set_default_timeout(60000)
 
     def enable(self, where):
         self.one(where).first.wait_for(state="visible")
+
+    def eddies(self):
+        """Rounds of circling air that the page draws behind the body."""
+        self.page.wait_for_function("() => kasumi.viewer.stage.space?.eddies")
+        return self.page.evaluate("kasumi.viewer.stage.space.eddies.upright.length")
 
     def snap(self, name):
         self.page.wait_for_timeout(500)  # the frame height is animated
@@ -139,9 +144,21 @@ class Walk:
 
     def ready(self):
         self.enable("#summary strong")
-        self.enable("#unit:not(:empty), #player output")
+        # A picture of smoke alone has no colour scale to wait for.
+        self.page.wait_for_function(
+            "() => kasumi.viewer.row?.id === history.state?.run && kasumi.viewer.stage.mode !== 'none'"
+        )
         self.one("#notice").wait_for(state="hidden")
         assert self.text("#headline") and self.text("#detail")
+        if self.one("#tour").is_visible():
+            # Every sentence of the guided look must have its numbers.
+            words = self.page.evaluate("""async () => {
+                const {shots} = await import('./director.js');
+                return shots(kasumi.viewer).map((s) => s.words);
+            }""")
+            assert len(words) > 1, words
+            for q in words:
+                assert q and not any(k in q for k in ("NaN", "undefined", "null", "—")), q
         if self.failures:
             raise RuntimeError(self.failures)
         print(
@@ -154,17 +171,34 @@ class Walk:
         )
 
     def card(self, name):
-        if not self.one("#home").is_visible():
-            self.one("#goHome").click()
-        self.one(f"#cards [data-card={name}]").click()
+        self.pick(name)
+        self.one("#begin").click()
         # The click is answered at once, without a detour over the examples.
         assert not self.one("#blank").is_visible()
         self.finish()
 
+    def pick(self, name):
+        """Choose a topic on the first screen, and one of its examples."""
+        if not self.one("#home").is_visible():
+            self.one("#goHome").click()
+        self.one(f"#models [data-type={name.split('-')[0]}]").click()
+        card = self.one(f"#cards [data-card={name}]")
+        if "on" not in card.get_attribute("class").split():
+            card.click()
+
     def kind(self, name, preset=0):
-        self.one(f"[data-type={name}]").click()
+        """Open an example with all of its inputs, without computing it."""
+        self.pick(f"{name}-{preset}")
+        # An example that needs a file has only one way on.
+        plan = self.one("#plan")
+        (plan if plan.is_visible() else self.one("#begin")).click()
+        self.enable("#setupPane")
         self.one("#depth [data-key=full]").click()
-        self.preset(preset)
+
+    def setup(self):
+        if not self.one("#setupPane").is_visible():
+            self.one("#toggleSetup").click()
+            self.enable("#setupPane")
 
     def preset(self, i):
         self.one("#preset").select_option(str(i))
@@ -204,23 +238,71 @@ class Walk:
         return Path(event.value.path()), event.value.suggested_filename
 
 
+def guided(w):
+    """The guided look moves the camera, and gives everything back."""
+    page, one = w.page, w.one
+    view = "JSON.stringify(kasumi.viewer.stage.goal)"
+    before = page.evaluate(view)
+    one("#tour").click()
+    page.wait_for_function("() => kasumi.viewer.stage.guide?.k === 1")
+    assert one("#endTour").is_visible() and not one("#camera").is_visible()
+    assert page.evaluate(view) != before
+    w.snap("guided")
+    page.keyboard.press("Escape")
+    one("#camera").wait_for()
+    assert page.evaluate(view) == before
+    # A film of it, ended early by hand.
+    one("#camera").click()
+    with page.expect_download() as event:
+        one("button:has-text('見どころを動画で保存')").click()
+        page.wait_for_function("() => kasumi.viewer.stage.guide?.t > 2")
+        one("#endTour").click()
+    assert Path(event.value.path()).stat().st_size > 100000
+
+
 def start(w):
     """First screen, a plane result, exports, history and search."""
     page, one = w.page, w.one
-    cards = one(".card").count()
-    assert cards == 31, cards
-    page.wait_for_function("() => document.querySelector('.card img').naturalWidth > 0")
-    assert not page.evaluate("() => document.querySelectorAll('.card .face > svg').length")
+    count = 0
+    for name in page.evaluate("[...document.querySelectorAll('#models [data-type]')].map((b) => b.dataset.type)"):
+        one(f"#models [data-type={name}]").click()
+        page.wait_for_function(
+            """(name) => {
+                const cards = [...document.querySelectorAll('#cards [data-card]')];
+                const all = [...document.querySelectorAll('#cards img, #poster img')];
+                return cards.length && cards.every((c) => c.dataset.card.startsWith(name))
+                    && all.length > cards.length && all.every((i) => i.naturalWidth > 0);
+            }""",
+            arg=name,
+        )
+        count += one("#cards [data-card]").count()
+    assert count == 37, count
+    one("#models [data-type=aero]").click()
     w.snap("home")
     w.card("aero-0")
     test_decimal_bounds(page)
     test_plane_colours(page)
+    assert page.evaluate("kasumi.viewer.stage.mode") == "space"
     w.snap("cylinder")
-    one("#overlay").hover(position={"x": 230, "y": 145})
+    w.layer("lines")
+    w.layer("tracers")
+    guided(w)
+    one("[data-mode=flat]").click()
+    one("#notice").wait_for(state="hidden")
+    one("#overlay").hover(position={"x": 230, "y": 245})
     w.enable("#probe")
     w.layer("mesh")
     w.layer("contour")
-    w.layer("lines")
+    w.layer("silk")
+    # The arrow of the force has a place in the plane, too.
+    chips = page.evaluate("""() => {
+        const stage = kasumi.viewer.stage, chip = stage.chip.bind(stage), seen = [];
+        stage.chip = (text, x, y, ...rest) => { seen.push([text, x, y]); return chip(text, x, y, ...rest); };
+        stage.touch();
+        return new Promise((done) => setTimeout(() => { delete stage.chip; done(seen); }, 400));
+    }""")
+    assert any(t.startswith("力 ") and x > 0 and y > 0 for t, x, y in chips), chips
+    w.snap("plane")
     one("[data-mode=relief]").click()
     one("#notice").wait_for(state="hidden")
     page.wait_for_timeout(600)
@@ -246,9 +328,9 @@ def start(w):
     path, name = w.saved("#camera", "button:has-text('動画で保存')")
     assert name.endswith((".mp4", ".webm")) and path.stat().st_size > 100000, name
     # The list picture is written shortly after the first look at a result.
-    w.enable("#recent img")
-    page.wait_for_function("() => document.querySelector('#recent img').naturalWidth === 960")
+    page.wait_for_function("() => document.querySelector('#recent img')?.naturalWidth === 960")
     # Easy inputs: a knob changes the case, and the result is marked stale.
+    w.setup()
     one("#depth [data-key=easy]").click()
     knob = one("#easy .knobs input[type=range]").first
     before = page.evaluate("JSON.stringify(kasumi.inspector.p)")
@@ -278,6 +360,7 @@ def start(w):
     page.keyboard.press("ControlOrMeta+k")
     one("#query").fill("球")
     w.enable("#hits button, #hits [role=option]")
+    assert w.text("#hits [role=option]:first-of-type").startswith("球のまわりの流れ")
     w.snap("search")
     page.keyboard.press("Escape")
     one("#theme").click()
@@ -292,6 +375,7 @@ def flow(w):
     one("[name=shape]").select_option("duct")
     one("[name=resolution]").fill("3")
     w.submit()
+    w.layer("slice")
     one("#axis").select_option("y")
     one("#slice").press("ArrowRight")
     w.until("#at", "y ")
@@ -305,14 +389,18 @@ def flow(w):
     page.set_viewport_size({"width": 1110, "height": 740})
     w.kind("aero", 2)
     w.submit()
-    assert "表面" in w.text("#legend2")
+    assert "表面" in w.text("#legend")
     yaw = page.evaluate("kasumi.viewer.stage.goal.yaw")
     one("#overlay").hover()
     page.mouse.down()
     page.mouse.move(590, 400, steps=5)
     page.mouse.up()
     assert page.evaluate("kasumi.viewer.stage.goal.yaw") != yaw
+    assert w.eddies() > 0
     w.snap("sphere")
+    # Nothing in the computed flow runs back behind this plate.
+    w.card("aero-1")
+    assert w.eddies() == 0
     w.kind("pipe", 1)
     one("#study").check()
     one("#solve").click()
@@ -339,7 +427,7 @@ def files(w):
     assert wide <= 412, wide
     w.snap("compact")
     one("#goHome").click()
-    w.enable(".card")
+    w.enable("#cards [data-card]")
     w.snap("compact-home")
 
 
@@ -394,27 +482,30 @@ def impact(w):
     w.enable(".impactDiagram svg")
     page.wait_for_function("""() => {
         const mark = document.getElementById('impactTrace');
-        return mark && +mark.getAttribute('y1') === 22 && +mark.getAttribute('y2') === 22;
+        return mark && Math.abs(mark.getAttribute('y1') - 22) + Math.abs(mark.getAttribute('y2') - 22) < 0.01;
     }""")
     page.set_viewport_size({"width": 1400, "height": 1016})
     one("#panel").scroll_into_view_if_needed()
     w.snap("impact")
-    one("[data-impact-step='8']").click()
-    page.wait_for_function(
-        "() => document.getElementById('time').innerText === 't = 0'"
-    )
+    steps = one(".impactSteps button")
+    steps.nth(1).click()
+    w.until("#time", "t = 0.000")
+    w.snap("impact-hit")
+    # Sections of the saved states.
+    one("[data-mode=custom]").click()
+    one("#notice").wait_for(state="hidden")
     one("#field").select_option("vorticity")
     page.wait_for_function(
-        "() => document.getElementById('unit').innerText.includes('渦度')"
+        "() => document.getElementById('unit').innerText.includes('渦の強さ')"
     )
-    one("[data-impact-step='16']").click()
+    steps.last.click()
     page.wait_for_function(
-        "() => document.querySelector('[data-impact-step=\"16\"]').getAttribute('aria-pressed') === 'true'"
+        "() => document.querySelector('.impactSteps button:last-child').getAttribute('aria-pressed') === 'true'"
     )
     one("#followLiquid").click()
     w.until("#at", "x ")
     assert one("#followLiquid").get_attribute("aria-pressed") == "true"
-    one("[data-impact-step='8']").click()
+    steps.nth(1).click()
     page.wait_for_function(
         "() => document.getElementById('time').innerText === 't = 0'"
     )
@@ -456,26 +547,30 @@ def arc(w):
     page.set_viewport_size({"width": 1400, "height": 1016})
     w.card("arc-0")
     assert "0.8879 〜 0.8988" in w.text("#headline")
-    assert w.text("#easy .knobs").count("音速の 2 倍") == 1
     w.snap("arc")
-    # The cut block, moved in time and turned on another side.
-    assert one("[data-layer=block]").get_attribute("aria-pressed") == "true"
-    one("#frame").fill("0")
-    page.wait_for_function("() => document.getElementById('time').innerText === 't = 0'")
+    w.setup()
+    assert w.text("#easy .knobs").count("音速の 2 倍") == 1
+    one("#closeSetup").click()
+    # The layers with the wave between them, moved in time.
+    assert page.evaluate("kasumi.viewer.stage.mode") == "stack"
     one("#play").click()
+    one("#frame").fill("0")
+    w.until("#time", "t = 0.000")
+    w.layer("ties")
+    w.layer("lid")
+    w.snap("arc-lid")
+    one("#last").click()
     page.wait_for_function(
         "() => document.getElementById('frame').value === document.getElementById('frame').max"
     )
-    w.layer("haze")
-    assert one("[data-layer=block]").get_attribute("aria-pressed") == "false"
-    w.snap("arc-haze")
 
     table = w.tab("arc")
-    assert "0.8906488" in table and "0.8933419770075197" in table
+    # Five digits here; the tab with the bounds has all of them.
+    assert "0.89065" in table and "0.89334" in table and "1.551" in table
     selector, saved = one("#arcFraction"), w.text("#summary")
     selector.fill("750000")
     table = w.text(".arcGrid")
-    assert "0.896035" in table and "1.55095999" in table
+    assert "0.89604" in table and "1.551" in table
     assert w.text("#summary") == saved
     one(".arcTrial button").click()
     assert selector.input_value() == "250000"
@@ -490,10 +585,10 @@ def arc(w):
     one("#frame").fill("0")
     page.wait_for_function("() => document.getElementById('time').innerText === 't = 0'")
     cut.nth(2).click()
-    w.until("#unit", "渦度")
+    w.until("#unit", "渦の強さ")
     one("#last").click()
     page.wait_for_function(
-        "() => document.getElementById('time').innerText.includes('全解像度')"
+        "() => document.getElementById('time').dataset.full === 'true'"
     )
     w.snap("arc-curl")
     bound = w.tab("bound")
@@ -505,7 +600,7 @@ def arc(w):
     # Every example can be computed and opened as a volume.
     for i in range(1, 5):
         w.card(f"arc-{i}")
-        assert one("[data-layer=block]").is_visible()
+        assert page.evaluate("kasumi.viewer.stage.mode") == "stack"
     page.set_viewport_size({"width": 390, "height": 844})
     w.tab("arc")
     selector.scroll_into_view_if_needed()
@@ -516,9 +611,22 @@ def arc(w):
 def thermo(w):
     """Bounds on the heat from a table of measurements."""
     page, one = w.page, w.one
-    one("#openThermo").click()
+    w.pick("thermo-sensor")
+    one("#begin").click()
     save = one("#ctSave")
     save.wait_for()
+
+    def exact():
+        # The examples start with four digits.
+        one("#ctDigits").fill("12")
+        assert save.is_hidden()
+        one("#ctRun").click()
+        save.wait_for()
+
+    answer = w.text("#ctAnswer")
+    assert "36.257" in answer and "44.742" in answer
+    w.snap("thermo-short")
+    exact()
     answer = w.text("#ctAnswer")
     assert "36.25735931288" in answer and "44.74264068712" in answer
     w.snap("thermo")
@@ -531,6 +639,7 @@ def thermo(w):
     ]:
         one("#ctPreset").select_option(key)
         save.wait_for()
+        exact()
         if expected is None:
             assert "両立しません" in w.text("#ctAnswer")
             assert one("#ctRounding").is_hidden() and one("#ctBand").is_hidden()

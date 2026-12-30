@@ -191,13 +191,14 @@ function diagram(data) {
     b.onclick = () => seek(step);
     buttons.append(b);
   }
-  const wave = (m) => ['広がる波が返る', '跳ね返りなし', '衝撃波が返る'][m + 1];
+  const wave = (m) => ['広がる波が返る', '跳ね返りなし', '衝撃波が返る'][m + 1],
+    [gas, liquid] = reflection.map(wave);
   return box(
     'impactDiagram',
     box(
       'impactTitle',
       h('strong', '波の進み方'),
-      el('span', '気体へ' + wave(reflection[0]) + '・液体へ' + wave(reflection[1])),
+      el('span', gas === liquid ? 'どちらの境目でも、' + gas : '気体の側は' + gas + '・液体の側は' + liquid),
     ),
     s,
     buttons,
