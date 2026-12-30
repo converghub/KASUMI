@@ -1,4 +1,4 @@
-import { $, el, h, show, setText, setPressed, pressed, clamp, fmt, units, request, option, decode, setIcon, isBody } from './util.js';
+import { $, el, h, show, setText, setPressed, pressed, clamp, fmt, units, request, option, decode, setIcon, isBody, modelDim } from './util.js';
 import { segmented, togglePopover, menu, fillRange, toast, slider, closePopover } from './ui.js';
 import { Stage, NONE, seedPoints, rod, loops, cut, area, nice } from './stage.js';
 import { Grid, dilate } from './flow.js';
@@ -39,7 +39,6 @@ const layerNames = {
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
   contour: ['等高線', '同じ値の所を結んだ線'],
   mesh: ['格子', '計算に使った分割'],
-  block: ['切り欠き', '塊の角を切り取って中を見る。断面の位置を動かすと切り口が動きます'],
   slice: ['断面', '立体の中を切って色で見る'],
   haze: ['もや', '値の大きい所を濃い霧で見る'],
   iso: ['等値面', '同じ値になる面'],
@@ -50,7 +49,7 @@ const layersFor = {
   flat: ['ties', 'silk', 'tracers', 'lines', 'contour', 'force', 'mesh'],
   slice: ['silk', 'tracers', 'lines', 'contour'],
   relief: ['ties', 'tracers', 'lines', 'contour'],
-  space: ['smoke', 'lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
+  space: ['smoke', 'lines', 'tracers', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
   lane: ['ties', 'lid'],
   stack: ['ties', 'lid'],
@@ -227,8 +226,7 @@ class Source {
       velocity: m.channels.length === 3 ? [take(w * h), take(w * h)] : null,
     };
   }
-  async volume(names, frame = -1) {
-    if (this.data.arc) return this.moment(names, frame);
+  async volume(names) {
     const need = names.filter((k) => !this.volumes.has(k));
     if (need.length) {
       const [m, raw] = await this.bin('/volume?fields=' + need.join());
@@ -239,24 +237,6 @@ class Source {
       for (const name of need) this.volumes.set(name, take(count));
     }
     return names.map((k) => this.volumes.get(k));
-  }
-  // A moving domain: axes, fields and boundaries belong to one saved time.
-  async moment(names, frame) {
-    const keep = (this.moments ||= new Map());
-    const key = frame + ':' + names.join();
-    if (!keep.has(key)) {
-      const [m, raw] = await this.bin('/volume?fields=' + names.join() + '&frame=' + frame);
-      let k = 0;
-      const take = (n) => raw.subarray(k, (k += n));
-      const axes = m.size.map((n) => take(n)),
-        count = m.size[0] * m.size[1] * m.size[2];
-      keep.set(key, { axes, arrays: names.map(() => take(count)), ...arcScene(axes, m) });
-      if (keep.size > 40) keep.delete(keep.keys().next().value);
-    }
-    const all = keep.get(key);
-    this.axes = all.axes;
-    this.scene = { turned: true, marks: all.marks, tags: all.tags, key: String(frame) };
-    return all.arrays;
   }
   // The recomputed water film. It is prepared on first use.
   // The run in time for waves along one direction, with the named fields.
@@ -389,38 +369,6 @@ class Source {
     }
     return out;
   }
-}
-
-// Boundaries between gas, liquid and solid, the shock front, and their names.
-function arcScene(axes, { arc, front }) {
-  const [x, y, z] = axes;
-  const ends = [x[0], x.at(-1)],
-    sides = [z[0], z.at(-1)],
-    lines = [];
-  const add = (points, closed) => {
-    const line = points.map((p) => [...p, 0, 0]);
-    if (closed) line.push(line[0]);
-    lines.push(line);
-  };
-  const bow = (at) => Array.from(z, (v, i) => [at, arc[i], v]);
-  for (const at of [...ends, front]) add(bow(at));
-  for (const k of [0, z.length - 1]) add(ends.map((at) => [at, arc[k], z[k]]));
-  const loop = (f) => add([f(0, 0), f(1, 0), f(1, 1), f(0, 1)], true);
-  for (const level of [0, 1]) loop((a, b) => [ends[a], level, sides[b]]);
-  loop((a, b) => [front, a ? y.at(-1) : y[0], sides[b]]);
-  const top = sides[1],
-    edge = arc.at(-1);
-  const name = (text, at) => ({ text, at: [ends[0], at, top] });
-  return {
-    marks: lines,
-    tags: [
-      name('液体', (y[0] + edge) / 2),
-      name('気体', edge / 2),
-      name('液体', 0.5),
-      name('固体', (1 + y.at(-1)) / 2),
-      { text: '衝撃波', at: [front, y.at(-1), top] },
-    ],
-  };
 }
 
 // Numerical schlieren, as with a knife edge across the light: where the
@@ -587,10 +535,13 @@ export class Viewer {
     $('field').value = data.fields.some((a) => a[0] === first) ? first : data.fields[0][0];
     const force = forceOf(row, data);
     this.stage.force = force;
+    const flat = !this.stage.cinema?.ok;
     const list = data.arc
-      ? this.stage.gl ? ['stack', 'section'] : ['section']
-      : !this.stage.gl
+      ? flat ? ['section'] : ['stack', 'section']
+      : !this.stage.gl || (flat && this.dimensionless) || (flat && data.dim === 1)
       ? ['custom']
+      : flat
+      ? [data.dim === 3 ? 'slice' : 'flat']
       : data.impact
       ? ['lane', 'custom']
       : data.dim === 1
@@ -616,7 +567,6 @@ export class Viewer {
       contour: false,
       mesh: false,
       slice: list[0] === 'space' && (data.dim === 2 || (model === 'thermal' && data.dim === 3)),
-      block: Boolean(data.arc),
       haze: false,
       iso: false,
       // The colours behind a plane flow come first, one scale at a time.
@@ -697,8 +647,7 @@ export class Viewer {
   controls() {
     const { view, data } = this;
     const deep = data.dim === 3;
-    const { slice, block } = this.stage.layers;
-    const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && (slice || block)) || (view === 'custom' && deep);
+    const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && this.stage.layers.slice) || (view === 'custom' && deep);
     show('planeBox', slicing);
     show('followLiquid', Boolean(data.impact) && view === 'custom');
     show('views', ['space', 'tank', 'relief', 'lane', 'stack'].includes(view));
@@ -717,10 +666,8 @@ export class Viewer {
       if (k === 'mesh') return Boolean(body?.edges);
       if (k === 'lid') return this.dimensionless;
       if (k === 'ties' && !['lane', 'stack'].includes(this.view)) return this.plays;
-      if (k === 'silk') return Boolean(this.arr?.velocity);
+      if (k === 'silk') return Boolean(this.arr?.velocity) && this.field !== 'schlieren';
       if (k === 'iso') return data.dim === 3;
-      if (k === 'smoke') return !data.arc;
-      if (k === 'block') return !body && !this.source.duct && data.dim === 3;
       if (k === 'force') return Boolean(this.stage.force);
       if (k === 'surface') return Boolean(body?.xyz || this.source.solid) && this.source.model === 'aero';
       if (k === 'tracers' || k === 'lines') return this.view === 'space' || Boolean(this.arr?.velocity);
@@ -737,15 +684,13 @@ export class Viewer {
       b.onclick = () => {
         layers[k] = !layers[k];
         b.setAttribute('aria-pressed', String(layers[k]));
-        // A solid block hides what is inside it, and white smoke in front of
-        // a coloured section would change its colours.
-        if (layers[k] && k === 'block') layers.slice = layers.haze = layers.iso = layers.smoke = false;
-        else if (layers[k] && k === 'smoke') layers.block = layers.haze = layers.iso = false;
-        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.block = layers.smoke = false;
+        // White smoke in front of a coloured section would change its colours.
+        if (layers[k] && k === 'smoke') layers.haze = layers.iso = false;
+        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.smoke = false;
         // Behind a plane flow the section is a backdrop. Elsewhere it would
         // cut through the smoke.
         if (data.dim === 3 && layers.smoke) layers.slice = false;
-        if (this.view === 'space' && (layers.block || layers.slice)) this.moveSlice(true);
+        if (this.view === 'space' && layers.slice) this.moveSlice();
         if (this.other) this.other.stage.touch();
         this.controls();
         this.legends();
@@ -775,10 +720,10 @@ export class Viewer {
     }
     box.hidden = !list.length;
   }
-  // The three section directions in words. A turned scene has the shock
-  // running along the line of sight instead of from left to right.
-  nameAxes(turned = false) {
-    const names = turned ? { x: '正面', z: '上', y: '横' } : { z: '横', y: '上', x: '正面' };
+  // The three section directions in words. In a pile of layers the shock runs
+  // along the line of sight instead of from left to right.
+  nameAxes(pile = false) {
+    const names = pile ? { x: '正面', z: '上', y: '横' } : { z: '横', y: '上', x: '正面' };
     this.axisSeg = segmented($('axes'), Object.entries(names), $('axis').value, (k) => {
       $('axis').value = k;
       this.axisChanged();
@@ -792,22 +737,16 @@ export class Viewer {
     setPressed('followLiquid', false);
     this.axisSeg.set($('axis').value);
     this.pins = [];
-    if (this.view === 'space') return this.moveSlice(true);
+    if (this.view === 'space') return this.moveSlice();
     this.stage.home();
     this.fetch();
   }
-  // Read the slider, or with recall set it to the cut kept for this axis.
-  moveSlice(recall = false) {
+  moveSlice() {
     const axis = $('axis').value,
-      { look, layers } = this.stage;
-    if (recall && layers.block) {
-      $('slice').value = look.cut[axis] * $('slice').max;
-      fillRange($('slice'));
-    }
+      { look } = this.stage;
     // The section of a plane flow stands behind it, as a backdrop.
     const at = this.stage.space?.plane ? 0 : $('slice').value / $('slice').max;
     look.slice = { axis: this.stage.space?.plane ? 'z' : axis, at };
-    if (layers.block) look.cut[axis] = at;
     const s = this.stage.space;
     if (s) {
       const k = 'xyz'.indexOf(axis);
@@ -842,7 +781,7 @@ export class Viewer {
       if (this.other) {
         await this.load(this.other.stage, this.other.source, () => token === this.token);
         if (token !== this.token) return;
-        this.shareColors();
+        this.share();
       }
       show('notice', false);
       this.legends();
@@ -902,34 +841,29 @@ export class Viewer {
     if (view === 'space') {
       const names = [...new Set([field, 'ux', 'uy', 'uz'])],
         plane = this.data.dim === 2;
-      const got = plane ? await source.block(names) : await source.volume(names, this.index);
+      const got = plane ? await source.block(names) : await source.volume(names);
       const [values, ux, uy, uz] = [field, 'ux', 'uy', 'uz'].map((k) => got[names.indexOf(k)]);
       const body = plane ? source.solid : await source.skin();
       if (!alive()) return;
-      const { scene } = source;
-      if (stage.mode === 'space' && scene && stage.space.key !== scene.key)
-        stage.fillSpace({ axes: source.axes, velocity: [ux, uy, uz], ...scene });
       if (stage.mode !== 'space') {
         const { axes, duct } = source;
         const lo = axes.map((a) => a[0]),
           hi = axes.map((a) => a.at(-1));
-        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, plane, front: source.front, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
+        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, plane, front: source.front, seeds: seedPoints({ lo, hi, body, duct }) });
         if (body && source.model === 'aero') {
           const r = rangeOf('pressure', body.pressure.filter((v) => v !== Math.fround(NONE)));
-          stage.space.surfaceRange = [r.lo, r.hi];
+          stage.space.surfaceRange = stage.space.ownRange = [r.lo, r.hi];
         }
         if (body) stage.setAir(source.air());
         stage.space.wall = plane && source.model === 'thermal' ? 'temperature' : 'pressure';
       }
-      if (scene) stage.space.key = scene.key;
       if (source.front) stage.space.labels = this.signs(source, stage.space);
       stage.space.skinField = source.model === 'thermal' && stage.space.wall === field;
       stage.color = this.tones(field, values);
       stage.setVolume(values, this.auto);
       if (main) {
         this.arr = null;
-        if (this.clock === 'frames') this.afterPlane({}, 'x');
-        this.moveSlice(Boolean(scene));
+        this.moveSlice();
       }
       return;
     }
@@ -959,6 +893,8 @@ export class Viewer {
     const was = stage.mode;
     stage.notes = this.notes(source);
     stage.setPlane(arr, { key, mode: was === 'relief' || was === 'flat' ? was : 'flat', reel: film?.reel, ...around });
+    // Streaks would read as waves in a picture made of stripes.
+    stage.flat.plain = field === 'schlieren';
     if (fresh && camera && view === 'slice') Object.assign(stage, { goal: camera.goal, cam: camera.cam });
     stage.setMode(mode);
     this.unitOf(stage, this.meta()[2]);
@@ -1459,11 +1395,12 @@ export class Viewer {
   legends() {
     const { stage, view } = this,
       list = [];
+    let own = null;
     if (view !== 'tank' && this.source) {
       const { layers } = stage;
       const [, name, unit] = this.meta();
-      const own = { name, unit, ...stage.color };
-      const inside = view === 'space' && !(layers.slice || layers.block || layers.haze || layers.iso);
+      own = { name, unit, ...stage.color };
+      const inside = view === 'space' && !(layers.slice || layers.haze || layers.iso);
       if (!inside) list.push(own);
       if (view === 'space') {
         const r = stage.space?.surfaceRange;
@@ -1472,30 +1409,30 @@ export class Viewer {
           list.unshift({ name: '流れの速さ', unit: this.dimensionless ? '' : 'm/s', lo: 0, hi: stage.space.grid.top, scale: 'mist' });
       }
     }
+    this.scales = list;
     ['', '2'].forEach((k, i) => {
       const r = list[i];
       show('legend' + k, Boolean(r));
       if (!r) return;
-      setText('unit' + k, r.name + units(shown(0, r.unit)[1]));
+      const stripes = this.field === 'schlieren' && r === own;
+      setText('unit' + k, stripes ? '右下へ向かって密度が' : r.name + units(shown(0, r.unit)[1]));
       // Rounding residue at an end of the scale reads as about zero.
       const wide = Math.max(Math.abs(r.lo), Math.abs(r.hi));
       const end = (v) => (v && Math.abs(v) < 2e-3 * wide ? (Math.abs(v) < 1e-9 * wide ? '≈0' : '0') : fmt(shown(v, r.unit)[0], 3));
-      setText('min' + k, end(r.lo));
-      setText('max' + k, end(r.hi));
+      setText('min' + k, stripes ? '薄くなる' : end(r.lo));
+      setText('max' + k, stripes ? '濃くなる' : end(r.hi));
       $('scale' + k).style.background = gradient(r.scale);
     });
   }
   drawn() {
     this.recorder?.();
-    if (this.other && !this.other.busy && this.stage.mode !== 'tank') {
-      Object.assign(this.other.stage.goal, this.stage.goal);
-      Object.assign(this.other.stage.cam, this.stage.cam);
-      this.other.stage.touch();
-    } else if (this.other && this.stage.mode === 'tank' && this.other.stage.mode === 'tank') {
-      Object.assign(this.other.stage.goal, this.stage.goal);
-      Object.assign(this.other.stage.cam, this.stage.cam);
-      if (!this.stage.tank.playing) this.other.stage.touch();
-    }
+    const { stage } = this,
+      twin = this.other?.stage;
+    if (!twin || twin.mode !== stage.mode) return;
+    Object.assign(twin.goal, stage.goal);
+    Object.assign(twin.cam, stage.cam);
+    // While something plays, the clock moves the second figure.
+    if (!stage.reel?.playing) twin.touch();
   }
   colorMenu() {
     const box = el('div', null, 'sheetMenu'),
@@ -1602,16 +1539,16 @@ export class Viewer {
     c.fillStyle = 'rgba(255,255,255,.72)';
     c.textAlign = 'right';
     c.fillText('KASUMI CAE', w - 20, 34);
-    if (this.view === 'tank') {
-      c.fillText($('time').textContent + ' · ' + $('rate').selectedOptions[0].textContent, w - 20, hgt - 20);
-      return;
+    if (this.clock) {
+      const rate = this.clock === 'film' && !this.dimensionless && $('rate').selectedOptions[0]?.textContent;
+      c.fillText([$('time').textContent, rate].filter(Boolean).join(' · '), w - 20, hgt - 20);
+      if (this.view === 'tank') return;
     }
     let x = 20;
     for (const k of ['', '2']) {
       if ($('legend' + k).hidden) continue;
       const g = c.createLinearGradient(x, 0, x + 220, 0),
-        r = k ? null : this.stage.color;
-      const table = lut(r ? r.scale : $('unit2').textContent.startsWith('表面') ? 'split' : 'mist');
+        table = lut(this.scales[k ? 1 : 0].scale);
       for (let i = 0; i <= 16; i++) {
         const q = 4 * Math.round((i * 255) / 16);
         g.addColorStop(i / 16, 'rgb(' + table[q] + ',' + table[q + 1] + ',' + table[q + 2] + ')');
@@ -1657,7 +1594,7 @@ export class Viewer {
     rec.ondataavailable = (e) => parts.push(e.data);
     rec.onstop = () => {
       this.recorder = null;
-      if (stage.tank) stage.tank.loop = true;
+      if (stage.reel) stage.reel.loop = true;
       setPressedState(false);
       download(new Blob(parts, { type: kind.split(';')[0] }), this.fileName(kind.includes('mp4') ? 'mp4' : 'webm'));
       toast('動画を保存しました。');
@@ -1666,9 +1603,11 @@ export class Viewer {
     setPressedState(true);
     let span = 8000;
     if (film) {
-      const t = stage.tank;
+      const t = stage.reel;
+      this.pause();
       t.now = t.time[0];
       t.loop = false;
+      await t.movie?.want(t.now, 12);
       span = (1000 * (t.time.at(-1) - t.time[0])) / t.rate + 700;
       this.play();
     } else if (this.view === 'space' && !stage.touring) {
@@ -1684,7 +1623,7 @@ export class Viewer {
   async savePreview(row) {
     if (document.hidden || !this.stage.gl) return;
     try {
-      const data = this.thumbnail(480, 300);
+      const data = await this.thumbnail(480, 300);
       if (!data) return;
       const blob = await new Promise((r) => data.toBlob(r, 'image/jpeg', 0.86));
       if (blob && blob.size < 400000) {
@@ -1695,11 +1634,16 @@ export class Viewer {
       // The preview is only decoration; the result itself is unaffected.
     }
   }
-  // A picture without axes that fills its frame. The scene may ask for a
-  // zoom and, for a tank, a time between 0 and 1.
-  thumbnail(w, hgt, scene = {}) {
+  // A picture without words that fills its frame. The scene may ask for a
+  // zoom and, where something plays, for a time between 0 and 1.
+  async thumbnail(w, hgt, scene = {}) {
     const { stage, source } = this,
-      p = source.p;
+      { mode, reel } = stage,
+      p = source.p,
+      at = reel && reel.time[0] + (scene.time ?? 0.42) * (reel.time.at(-1) - reel.time[0]);
+    await reel?.movie?.want(at);
+    await stage.space?.waiting;
+    if (this.source !== source || stage.mode !== mode) return null;
     let cover = null;
     if (stage.mode === 'flat') {
       cover = { zoom: 1 };
@@ -1708,26 +1652,28 @@ export class Viewer {
       if (scene.zoom) cover.zoom *= scene.zoom;
     }
     const keep = stage.cam.zoom,
-      tank = stage.mode === 'tank' && stage.tank,
-      now = tank && tank.now;
-    if (tank) tank.now = tank.time[0] + (scene.time ?? 0.34) * (tank.time.at(-1) - tank.time[0]);
-    if (tank || stage.mode === 'space') stage.cam.zoom = scene.zoom ?? (tank ? 1.16 : 1.25);
+      now = reel?.now;
+    if (reel) reel.now = at;
+    if (stage.lit) stage.cam.zoom = scene.zoom ?? { tank: 1.16, space: 1.25 }[mode] ?? 1.1;
     try {
-      return stage.paint(w, hgt, 2, true, { cover, quiet: true });
+      return stage.paint(w, hgt, scene.fine ?? 2, true, { cover, quiet: true, samples: scene.samples });
     } finally {
       stage.cam.zoom = keep;
-      if (tank) tank.now = now;
+      if (reel) reel.now = now;
     }
   }
 
   // ---- side by side ------------------------------------------------------
   compareMenu() {
+    // Only figures of the same kind can share one camera and one scale.
+    const kind = ({ case: { model, parameters: p } }) =>
+      [modelDim(model, p), p.case, Boolean(p.shape && isBody(p))].join();
     const rows = (this.hooks.rows?.() || []).filter(
       (r) =>
         r.state === 'done' &&
         r.id !== this.row.id &&
         r.case.model === this.row.case.model &&
-        Boolean(r.case.parameters.shape && isBody(r.case.parameters)) === Boolean(this.source.p.shape && isBody(this.source.p)),
+        kind(r) === kind(this.row),
     );
     if (!rows.length) {
       const p = el('p', '並べられる結果がまだありません。条件を変えて計算すると選べます。', 'emptyMenu');
@@ -1745,12 +1691,14 @@ export class Viewer {
       this.other.stage.watch.disconnect();
       this.other.stage.clear();
       this.other.stage.gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      this.other = null;
+      this.other = this.stage.twin = this.stage.fitted = null;
+      const { space } = this.stage;
+      if (space?.ownRange) space.surfaceRange = space.ownRange;
       box.replaceChildren();
       show('second', false);
       setPressed('compare', false);
       this.fitHeight();
-      return this.legends();
+      return this.fetch();
     }
     const data = await request(row.id + '/result');
     if (data.dim !== this.data.dim) return toast('平面と立体の結果は並べられません。');
@@ -1768,13 +1716,23 @@ export class Viewer {
     stage.look = this.stage.look;
     stage.force = forceOf(row, data);
     this.other = { stage, source: new Source(row, data) };
+    stage.twin = this.stage;
+    this.stage.twin = stage;
     this.fitHeight();
     await this.fetch();
   }
-  shareColors() {
-    if (!this.other || this.view === 'tank') return;
+  // One scale of colours and one scale of lengths for both figures.
+  share() {
+    if (!this.other) return;
+    this.stage.fitted = this.other.stage.fitted = null;
+    if (this.view === 'tank') return;
     const a = this.stage.color,
-      b = this.other.stage.color;
+      b = this.other.stage.color,
+      skins = [this.stage.space, this.other.stage.space].filter((s) => s?.surfaceRange);
+    if (skins.length === 2) {
+      const top = Math.max(...skins.map((s) => s.ownRange[1]));
+      for (const s of skins) s.surfaceRange = [-top, top];
+    }
     if (a === b) return;
     const both = { scale: a.scale, lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi) };
     this.stage.color = this.other.stage.color = both;

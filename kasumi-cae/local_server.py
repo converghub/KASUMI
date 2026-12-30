@@ -146,7 +146,7 @@ def volume(folder, report, q):
     """Whole saved fields of a three-dimensional case for the 3D view."""
     import numpy as np
 
-    if report["dim"] != 3 or "impact" in report:
+    if report["dim"] != 3 or "impact" in report or "arc" in report:
         raise ValueError("立体表示に対応していない結果です。")
     names = q["fields"].split(",")
     known = {k[0] for k in report["fields"]}
@@ -154,39 +154,8 @@ def volume(folder, report, q):
         raise ValueError("物理量を選択してください。")
     with np.load(saved_file(folder, report, q), allow_pickle=False) as data:
         axes = [data[c] for c in "xyz"]
-        if "arc" in report:
-            axes, arrays, info = even_volume(data, axes, names)
-            return packet(info, axes + arrays)
         info = {"size": [len(a) for a in axes], "channels": names}
         return packet(info, axes + [data[k] for k in names])
-
-
-def even_volume(data, axes, names):
-    """Nearest saved samples on even axes, for the 3D view only.
-
-    The saved axes hold both one-sided traces of every jump, one binary64
-    step apart. Graphics hardware needs even spacing, so a jump is drawn one
-    display cell wide here. Sections keep the saved samples.
-    """
-    import numpy as np
-
-    even, picks = [], []
-    for a, n in zip(axes, (48, 192, 40)):
-        t = np.linspace(a[0], a[-1], n)
-        j = np.clip(np.searchsorted(a, t), 1, len(a) - 1)
-        even.append(t)
-        picks.append(j - (t - a[j - 1] <= a[j] - t))
-    at = np.ix_(*picks[::-1])
-    front = float(axes[0][1])
-    height = -1 - np.sqrt(np.maximum(0, (2 * axes[2][-1]) ** 2 - even[2] ** 2))
-    info = {
-        "size": [len(a) for a in even],
-        "channels": names,
-        "even": True,
-        "front": front,
-        "arc": [float(h) for h in height],
-    }
-    return even, [data[k][at] for k in names], info
 
 
 def fine_air(folder):
@@ -491,8 +460,11 @@ class Handler(BaseHTTPRequestHandler):
                 if "frame" in q:
                     data = film.frame(folder, int(q["frame"][-1]))
                     return self.send(data, "application/octet-stream")
-                gas = (folder / "shock-budget.json").is_file()
-                return self.send(srv.films.request(folder, waves if gas else film))
+                model = pr.load(folder / "case.json")["model"]
+                maker = {"shock": waves, "water": film}.get(model)
+                if maker is None:
+                    raise ValueError("再生データのない結果です。")
+                return self.send(srv.films.request(folder, maker))
             if view == "preview":
                 picture_file = folder / ".preview.jpg"
                 if picture_file.is_file():
@@ -550,7 +522,7 @@ def application(root):
     server.static = {
         f.name: f
         for f in static.iterdir()
-        if f.suffix in (".js", ".css", ".html", ".svg", ".jpg")
+        if f.suffix in (".js", ".css", ".html", ".svg", ".webp")
     }
     server.static[""] = static / "index.html"
     server.library = library(pr.ROOT.parent / "research")

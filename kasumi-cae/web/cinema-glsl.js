@@ -743,7 +743,7 @@ void main() {
 }`,
 ];
 const world = `
-uniform mat3 pose; uniform vec3 low, high; uniform float tiles; uniform bool block; uniform sampler3D veil; uniform bool veiled;
+uniform mat3 pose; uniform vec3 low, high; uniform float tiles; uniform sampler3D veil; uniform bool veiled;
 float keyAt(vec3 p) {
   float t = veiled ? textureLod(veil, clamp((p - low) / (high - low), vec3(0), vec3(1)), 0.).r : 1.;
   vec3 out2 = step(low - 1e-6, p) * step(p, high + 1e-6);
@@ -767,11 +767,6 @@ void main() {
     float size = length(hi - lo), far = dot(q, q) / (size * size);
     // Light on the table: the key light minus the shadow of the scene.
     float lit = keyAt(transpose(pose) * vec3(p.x, lo.y + .004 * (hi.y - lo.y), p.z));
-    if (block) {
-      vec3 e = (lo - p) / key, f = (hi - p) / key, mn = min(e, f), mx = max(e, f);
-      float s = max(max(mn.x, mn.z), 0.), r = min(mx.x, min(mx.y, mx.z));
-      lit *= 1. - .92 * smoothstep(0., .22 * (hi.y - lo.y), r - s);
-    }
     vec2 gap = max(abs(q) - half2, 0.);
     vec3 e = vec3(.030, .032, .036) * (lamp * key.y * lit * exp(-far * 2.2) + vec3(.10, .12, .15) * exp(-far));
     vec2 g = (p.xz - lo.xz) / tiles, w = max(fwidth(g), vec2(1e-5)), l = abs(fract(g - .5) - .5) / w;
@@ -825,7 +820,7 @@ void main() {
   gl_Position = view * vec4(at, 1.);
 }`,
   cloud +
-    `uniform sampler2D lut; uniform float bands, shade; in vec3 at; out vec4 color;
+    `uniform sampler2D lut; uniform float bands; in vec3 at; out vec4 color;
 void main() {
   vec2 s = probe(at);
   if (s.g < .34) discard;
@@ -836,7 +831,7 @@ void main() {
     float q = t * bands, w = fwidth(q), d = abs(fract(q - .5) - .5) / max(w, 1e-6);
     c = mix(c, c * .3, .6 * (1. - smoothstep(.35, 1.25, d)));
   }
-  color = vec4(c * shade, 1.);
+  color = vec4(c, 1.);
 }`,
 ];
 // Streamlines as lit cords. The bright beat runs with the flow.

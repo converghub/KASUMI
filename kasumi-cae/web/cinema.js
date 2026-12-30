@@ -590,15 +590,14 @@ export class Cinema {
             this.shader('cord').use({ ...see, plain: false, tone: [0, 0, 0], ...cords });
             cords.mesh.draw();
           }
-          if (view.sheets.length && s.cloud) {
+          if (view.sheet && s.cloud) {
             // Pushed back a little so boundary lines on a face stay visible.
             gl.enable(gl.POLYGON_OFFSET_FILL);
             gl.polygonOffset(4, 64);
-            for (const [corner, right, over, shade] of view.sheets) {
-              this.shader('plate').use({ ...see, cloud: s.cloud, lut: view.lut, corner, right, up: over, window: view.window, duct, bands: view.bands, shade });
-              gl.bindVertexArray(this.blank);
-              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-            }
+            const [corner, right, over] = view.sheet;
+            this.shader('plate').use({ ...see, cloud: s.cloud, lut: view.lut, corner, right, up: over, window: view.window, duct, bands: view.bands });
+            gl.bindVertexArray(this.blank);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
             gl.disable(gl.POLYGON_OFFSET_FILL);
           }
         };
@@ -614,7 +613,7 @@ export class Cinema {
         gl.depthMask(false);
         const shift = jitter.map((v) => -v),
           rays = { back: cam.back, eye: cam.eye, shift };
-        this.fill('stand', { ...world, ...rays, mirror: image.map, tiles: view.tiles, block: view.block });
+        this.fill('stand', { ...world, ...rays, mirror: image.map, tiles: view.tiles });
         gl.depthMask(true);
         solids(cam.view, cam.eye);
         gl.depthMask(false);

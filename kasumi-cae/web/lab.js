@@ -126,7 +126,7 @@ function plan(kind, index, push = true) {
 }
 
 // ---- first screen ----------------------------------------------------------
-const picture = (kind, index) => 'pic-' + kind + '-' + index + '.jpg';
+const picture = (kind, index) => 'pic-' + kind + '-' + index + '.webp';
 const matches = (r, model, p) =>
   r.case.model === model &&
   !r.case.geometry &&
