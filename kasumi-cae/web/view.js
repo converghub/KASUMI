@@ -509,6 +509,8 @@ export class Viewer {
       }
     });
     new ResizeObserver(() => this.fitHeight()).observe($('display'));
+    // The first figure reaches its height gradually, so compare the scales again then.
+    $('viewport').addEventListener('transitionend', (e) => e.propertyName === 'height' && requestAnimationFrame(() => this.scaleNote()));
   }
   clear() {
     this.token++;
@@ -644,7 +646,9 @@ export class Viewer {
     const box = $('viewport');
     if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
     const w = box.clientWidth,
-      limit = clamp(innerHeight * (['space', 'tank', 'lane', 'stack', 'relief'].includes(this.view) ? 0.68 : 0.64), 360, 900);
+      deep = ['space', 'tank', 'lane', 'stack', 'relief'].includes(this.view),
+      // Two figures share the height of the window.
+      limit = this.other && deep ? clamp((innerHeight - 100) / 2, 300, 700) : clamp(innerHeight * (deep ? 0.68 : 0.64), 360, 900);
     let tall = limit;
     const pad = this.stage.pads,
       wide = w - pad.l - pad.r,
@@ -658,7 +662,7 @@ export class Viewer {
       tall = !this.dimensionless || !a ? 460 : clamp((wide * (a.y.at(-1) - a.y[0])) / (a.x.at(-1) - a.x[0]) + rest, 380, limit);
     }
     const plane = ['flat', 'slice'].includes(this.view);
-    if (this.other && !plane) tall = Math.max(320, tall * 0.8);
+    if (this.other && !plane && !deep) tall = Math.max(320, tall * 0.8);
     box.style.height = Math.round(tall) + 'px';
     // Same drawn size in both figures.
     const thin = this.other && plane ? this.other.stage.pads : pad;
@@ -1774,7 +1778,7 @@ export class Viewer {
     if (data.dim !== this.data.dim) return toast('平面と立体の結果は並べられません。');
     const gl = el('canvas'),
       over = el('canvas'),
-      title = h('div', el('b', row.name), el('button', '並べるのをやめる', 'soft'));
+      title = h('div', el('b', row.name), el('small', ''), el('button', '並べるのをやめる', 'soft'));
     title.className = 'secondTitle';
     title.lastChild.onclick = () => this.compare(null);
     box.replaceChildren(gl, over, title);
@@ -1789,12 +1793,21 @@ export class Viewer {
     stage.twin = this.stage;
     this.stage.twin = stage;
     this.fitHeight();
+    // Both figures fit below the bar once the text above has moved away. The
+    // height of the first one is animated.
+    setTimeout(() => this.other && $('viewport').scrollIntoView({ block: 'start', behavior: 'smooth' }), 420);
     await this.fetch();
+  }
+  scaleNote() {
+    if (!this.other) return;
+    $('second').querySelector('small').textContent =
+      this.view === 'custom' ? '' : this.stage.alike ? '上と同じ縮尺' : '縮尺は上と別';
   }
   // One scale of colours and one scale of lengths for both figures.
   share() {
     if (!this.other) return;
     this.stage.fitted = this.other.stage.fitted = null;
+    this.scaleNote();
     if (this.view === 'tank') return;
     const a = this.stage.color,
       b = this.other.stage.color,

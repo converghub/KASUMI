@@ -344,6 +344,12 @@ def start(w):
     one(".option, .menu button, [role=menuitem]").first.click()
     w.enable("#second canvas")
     page.wait_for_timeout(700)
+    # Both figures fit in the window, at one scale, and the second says so.
+    page.wait_for_function(
+        "() => { const [a, b] = ['viewport', 'second'].map((i) => document.getElementById(i).getBoundingClientRect());"
+        " return a.top >= 0 && b.bottom <= innerHeight + 1; }"
+    )
+    page.wait_for_function("() => document.querySelector('#second small').textContent === '上と同じ縮尺'")
     w.snap("compare")
     one("#compare").click()
     one("#second").wait_for(state="hidden")

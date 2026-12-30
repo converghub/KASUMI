@@ -1363,7 +1363,13 @@ button.legend:hover {
   top: 12px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
+  z-index: 1;
+}
+.secondTitle small {
+  margin-right: auto;
+  color: var(--soft);
+  font-size: 15px;
 }
 .secondTitle .soft {
   background: rgba(30, 30, 35, 0.84);

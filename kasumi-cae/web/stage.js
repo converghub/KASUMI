@@ -595,9 +595,20 @@ export class Stage {
   // Corners of what is shown, in the units of the data.
   // Two figures side by side frame boxes of one size, so that a body that is
   // twice as large looks twice as large.
+  // Two compared scenes share one scale, unless one would be a speck in it.
+  get alike() {
+    if (!this.twin || this.twin.mode !== this.mode) return false;
+    if (this.mode === 'flat') return Math.abs(this.sheet().k / this.twin.sheet().k - 1) < 0.02;
+    if (!this.lit) return false;
+    const [a, b] = [this, this.twin].map((s) => {
+      const [lo, hi] = s.frame();
+      return Math.hypot(...hi.map((v, i) => v - lo[i]));
+    });
+    return Math.max(a, b) < 4 * Math.min(a, b);
+  }
   bounds() {
     const [lo, hi] = this.frame(),
-      twin = this.twin?.mode === this.mode && this.twin.frame();
+      twin = this.alike && this.twin.frame();
     if (!twin) return [lo, hi];
     const more = lo.map((v, i) => Math.max(0, twin[1][i] - twin[0][i] - hi[i] + v) / 2);
     return [lo.map((v, i) => v - more[i]), hi.map((v, i) => v + more[i])];
@@ -689,7 +700,9 @@ export class Stage {
       }
       this.fitted = { w, h, dist: b };
     }
-    const { V, P, eye } = at(this.fitted.dist / zoom);
+    // The second figure has more room, but keeps the scale of the first.
+    const dist = Math.max(this.fitted.dist, (this.slim && this.alike && this.twin.fitted?.dist) || 0);
+    const { V, P, eye } = at(dist / zoom);
     const VM = mat.mul(V, M),
       view = mat.mul(P, VM);
     const back = mat.invert(view);
