@@ -196,6 +196,13 @@ export function spaceLines(grid, seeds, reach) {
   return lines;
 }
 
+// Where the air from `p` is when it has come as far as `x`.
+export function follow(grid, p, x) {
+  const h = Math.min(...grid.step.filter((s, k) => k < 2)) * 0.6,
+    line = trace(grid, p, 1, h, 8000, (at) => at >= x);
+  return line.length ? line.at(-1) : p;
+}
+
 // The point of the inlet whose air ends at `p`, the front of a body.
 export function upstream(grid, p) {
   const h = Math.min(...grid.step) * 0.5,
@@ -205,7 +212,7 @@ export function upstream(grid, p) {
 
 // Closed paths of air that circles behind a body, in the upright plane through
 // its middle and in the flat one: from the heart of each eddy to its edge.
-export function eddyLines(grid, { lo, hi, middle, size }) {
+export function eddyLines(grid, { lo, hi, middle, size, planes = [2, 1] }) {
   const h = Math.min(...grid.step) * 0.5,
     far = Math.ceil((5 * size) / h);
   // One round from here back to here, or null where air does not circle.
@@ -231,7 +238,7 @@ export function eddyLines(grid, { lo, hi, middle, size }) {
     line.closed = true;
     return line;
   };
-  const planes = [2, 1].map((plane) => {
+  const sets = planes.map((plane) => {
     const across = plane === 2 ? 1 : 2,
       out = [];
     for (const side of [-1, 1]) {
@@ -255,7 +262,7 @@ export function eddyLines(grid, { lo, hi, middle, size }) {
     }
     return out;
   });
-  return { upright: planes[0], flat: planes[1] };
+  return { upright: sets[0], flat: sets[1] || [] };
 }
 
 // The air that leaves round nozzles, as nested tubes: for every nozzle and

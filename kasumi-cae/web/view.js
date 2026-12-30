@@ -1,6 +1,7 @@
 import { $, el, h, show, setText, setPressed, pressed, clamp, fmt, units, request, option, decode, setIcon, isBody } from './util.js';
 import { segmented, togglePopover, menu, fillRange, toast, slider, closePopover } from './ui.js';
-import { Stage, seedPoints, loops, cut, area, nice } from './stage.js';
+import { Stage, NONE, seedPoints, rod, loops, cut, area, nice } from './stage.js';
+import { Grid, dilate } from './flow.js';
 import { Movie } from './movie.js';
 import { scales, gradient, rangeOf, lut } from './colors.js';
 import { plane as planeForCanvas, drawPlane } from './scene.js';
@@ -22,6 +23,8 @@ const modeNames = {
 };
 const layerNames = {
   smoke: ['煙', '左の入口から流した煙。通り道も、濃淡の間隔も、計算した流れのとおりです'],
+  dye: ['染料', '入口から等しい間隔で入れた染料。速い所ほど先へ進むので、流れの速さの違いが形で見えます'],
+  back: ['背景の色', '奥の壁に、選んだ値を色で映します'],
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
   contour: ['等高線', '同じ値の所を結んだ線'],
@@ -42,6 +45,14 @@ const layersFor = {
   custom: ['lines'],
   section: ['lines'],
 };
+
+// The same plane of samples at both ends of a depth.
+function twice(a) {
+  const out = new Float32Array(2 * a.length);
+  out.set(a);
+  out.set(a, a.length);
+  return out;
+}
 
 // Saved arrays of one run, each read once.
 class Source {
@@ -84,9 +95,36 @@ class Source {
       let k = 0;
       const take = (n) => raw.subarray(k, (k += n));
       const axes = m.size.map(take),
-        count = m.size[0] * m.size[1] * m.size[2];
-      return { axes, velocity: [0, 1, 2].map(() => take(count)), fluid: take(count) };
+        count = m.size.reduce((a, b) => a * b),
+        velocity = axes.map(() => take(count)),
+        fluid = take(count);
+      if (axes.length === 3) return { axes, velocity, fluid };
+      return { axes: [...axes, this.depth], velocity: [...velocity.map(twice), new Float32Array(2 * count)], fluid: twice(fluid) };
     }));
+  }
+  // A plane flow is the same at every depth. Along a short depth it looks like
+  // the thing it describes: a rod, a plate, a gap.
+  get depth() {
+    const { p, body } = this;
+    return Float32Array.of(0, body?.solids?.length ? 3.2 * p.size : 1.15 * p.height);
+  }
+  async block(names) {
+    this.planes ||= new Map();
+    const read = async (field) => {
+      if (!this.planes.has(field)) this.planes.set(field, await this.plane({ field, axis: 'z', position: 0.5, frame: -1 }));
+      return this.planes.get(field);
+    };
+    const a = await read(names[0]),
+      { solids } = (await this.skin()) || {};
+    this.axes = [a.x, a.y, this.depth];
+    const wall = this.model === 'thermal' ? 'temperature' : 'pressure';
+    if (solids?.length && !this.solid) {
+      const { values, w, h, x, y } = await read(wall),
+        near = new Grid([x, y], [dilate(values, w, h, 4)]);
+      this.solid = rod(solids, ...this.depth, (u, v) => near.at(u, v)?.[0] ?? 0);
+    }
+    const [ux, uy] = a.velocity.map(twice);
+    return names.map((k) => ({ ux, uy, uz: new Float32Array(ux.length) })[k] || twice(this.planes.get(k)?.values || a.values));
   }
   async raw(q) {
     return request(this.row.id + '/plane?' + new URLSearchParams(q), undefined, true);
@@ -396,22 +434,26 @@ export class Viewer {
         ? ['tank', 'slice']
         : data.dim === 3
           ? ['space', 'slice']
-          : ['flat', 'relief'];
+          : this.stage.gl && ['aero', 'pipe', 'thermal'].includes(model)
+            ? ['space', 'flat', 'relief']
+            : ['flat', 'relief'];
     this.modes = list;
     show('modeBox', list.length > 1);
     segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
     for (const b of $('modes').querySelectorAll('button')) b.dataset.mode = b.dataset.key;
     Object.assign(this.stage.layers, {
-      tracers: model !== 'shock' && !data.arc && data.dim !== 3,
-      smoke: data.dim === 3 && !data.arc,
+      tracers: model !== 'shock' && !data.arc && list[0] !== 'space',
+      // Heat shows as colour, so a heated pipe starts with its section.
+      smoke: list[0] === 'space' && !data.arc && !(model === 'thermal' && data.dim === 3),
       lines: false,
       contour: false,
       mesh: false,
-      slice: false,
+      slice: list[0] === 'space' && (data.dim === 2 || (model === 'thermal' && data.dim === 3)),
       block: Boolean(data.arc),
       haze: false,
       iso: false,
-      surface: model === 'aero',
+      // The colours behind a plane flow come first, one scale at a time.
+      surface: model === 'aero' && data.dim === 3,
       force: model === 'aero',
     });
     if (this.dimensionless) this.stage.layers.lines = false;
@@ -475,7 +517,7 @@ export class Viewer {
     const { view, data } = this;
     const deep = data.dim === 3;
     const { slice, block } = this.stage.layers;
-    const slicing = ['slice', 'section'].includes(view) || (view === 'space' && (slice || block)) || (view === 'custom' && deep);
+    const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && (slice || block)) || (view === 'custom' && deep);
     show('planeBox', slicing);
     show('followLiquid', Boolean(data.impact));
     show('views', ['space', 'tank', 'relief'].includes(view));
@@ -492,19 +534,21 @@ export class Viewer {
     const body = this.source.body;
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
+      if (k === 'iso') return data.dim === 3;
       if (k === 'smoke') return !data.arc;
-      if (k === 'block') return !body && !this.source.duct;
+      if (k === 'block') return !body && !this.source.duct && data.dim === 3;
       if (k === 'force') return Boolean(this.stage.force);
-      if (k === 'surface') return Boolean(body?.xyz) && this.source.model === 'aero';
+      if (k === 'surface') return Boolean(body?.xyz || this.source.solid) && this.source.model === 'aero';
       if (k === 'tracers' || k === 'lines') return this.view === 'space' || Boolean(this.arr?.velocity);
       return true;
     });
     box.replaceChildren();
     for (const k of list) {
-      const b = el('button', layerNames[k][0]);
+      const [name, tip] = layerNames[k === 'smoke' && !body ? 'dye' : k === 'slice' && data.dim === 2 ? 'back' : k];
+      const b = el('button', name);
       if (k === 'lines' || k === 'mesh') b.id = k;
       b.dataset.layer = k;
-      b.dataset.tip = layerNames[k][1];
+      b.dataset.tip = tip;
       b.setAttribute('aria-pressed', String(layers[k]));
       b.onclick = () => {
         layers[k] = !layers[k];
@@ -512,8 +556,11 @@ export class Viewer {
         // A solid block hides what is inside it, and white smoke in front of
         // a coloured section would change its colours.
         if (layers[k] && k === 'block') layers.slice = layers.haze = layers.iso = layers.smoke = false;
-        else if (layers[k] && k === 'smoke') layers.block = layers.slice = layers.haze = layers.iso = false;
+        else if (layers[k] && k === 'smoke') layers.block = layers.haze = layers.iso = false;
         else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.block = layers.smoke = false;
+        // Behind a plane flow the section is a backdrop. Elsewhere it would
+        // cut through the smoke.
+        if (data.dim === 3 && layers.smoke) layers.slice = false;
         if (this.view === 'space' && (layers.block || layers.slice)) this.moveSlice(true);
         if (this.other) this.other.stage.touch();
         this.controls();
@@ -573,8 +620,9 @@ export class Viewer {
       $('slice').value = look.cut[axis] * $('slice').max;
       fillRange($('slice'));
     }
-    const at = $('slice').value / $('slice').max;
-    look.slice = { axis, at };
+    // The section of a plane flow stands behind it, as a backdrop.
+    const at = this.stage.space?.plane ? 0 : $('slice').value / $('slice').max;
+    look.slice = { axis: this.stage.space?.plane ? 'z' : axis, at };
     if (layers.block) look.cut[axis] = at;
     const s = this.stage.space;
     if (s) {
@@ -583,7 +631,7 @@ export class Viewer {
     }
     this.stage.touch();
     if (this.other) {
-      this.other.stage.look.slice = { axis, at };
+      this.other.stage.look.slice = { ...look.slice };
       this.other.stage.touch();
     }
   }
@@ -653,10 +701,11 @@ export class Viewer {
       main = stage === this.stage;
     if (view === 'tank') return this.loadTank(stage, source, alive);
     if (view === 'space') {
-      const names = [...new Set([field, 'ux', 'uy', 'uz'])];
-      const got = await source.volume(names, this.index);
+      const names = [...new Set([field, 'ux', 'uy', 'uz'])],
+        plane = this.data.dim === 2;
+      const got = plane ? await source.block(names) : await source.volume(names, this.index);
       const [values, ux, uy, uz] = [field, 'ux', 'uy', 'uz'].map((k) => got[names.indexOf(k)]);
-      const body = await source.skin();
+      const body = plane ? source.solid : await source.skin();
       if (!alive()) return;
       const { scene } = source;
       if (stage.mode === 'space' && scene && stage.space.key !== scene.key)
@@ -665,14 +714,16 @@ export class Viewer {
         const { axes, duct } = source;
         const lo = axes.map((a) => a[0]),
           hi = axes.map((a) => a.at(-1));
-        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
+        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, plane, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
         if (body && source.model === 'aero') {
-          const r = rangeOf('pressure', body.pressure);
+          const r = rangeOf('pressure', body.pressure.filter((v) => v !== Math.fround(NONE)));
           stage.space.surfaceRange = [r.lo, r.hi];
-          stage.setAir(source.air());
         }
+        if (body) stage.setAir(source.air());
+        stage.space.wall = plane && source.model === 'thermal' ? 'temperature' : 'pressure';
       }
       if (scene) stage.space.key = scene.key;
+      stage.space.skinField = source.model === 'thermal' && stage.space.wall === field;
       stage.color = this.tones(field, values);
       stage.setVolume(values, this.auto);
       if (main) {

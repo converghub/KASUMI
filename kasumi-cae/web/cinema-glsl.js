@@ -421,7 +421,9 @@ void main() {
     if (q.x <= airLow.x) {
       float part = (p.x - airLow.x) / max(p.x - q.x, 1e-12);
       q = mix(p, q, part);
-      color = vec4(q.y, q.z, time + part * ds / s, 1.);
+      // The mean speed on the way. Unlike the time it stays smooth up to a
+      // wall, where the time has no bound.
+      color = vec4(q.y, q.z, (first.x - airLow.x) / max(time + part * ds / s, 1e-20), 1.);
       return;
     }
     p = clamp(q, airLow, airHigh); time += ds / s;
@@ -442,33 +444,35 @@ void main() {
   color.z = -1.;
 }`,
 ];
-// How strongly the map stretches here. Threads of smoke that became thinner
-// than the samples of the map fade out instead of breaking up.
+// How strongly the map stretches here, how fast the mean speed changes, and
+// where the air circles. Threads of smoke that became thinner than the samples
+// of the map fade out instead of breaking up.
 export const ease = [
   screen,
   warp +
-    `uniform sampler3D map; uniform float thick, beat; uniform int layer; out vec4 color;
+    `uniform sampler3D map; uniform float thick; uniform int layer; out vec4 color;
 void main() {
   ivec3 i = ivec3(gl_FragCoord.xy, layer), n = textureSize(map, 0);
-  float sum = 0., good = 1., wait = 0., voxel = 1e9;
+  float sum = 0., good = 1., bend = 0., voxel = 1e9;
   for (int k = 0; k < 3; k++) {
     ivec3 e = ivec3(k == 0, k == 1, k == 2), u = min(i + e, n - 1), v = max(i - e, ivec3(0));
     vec4 a = texelFetch(map, u, 0), b = texelFetch(map, v, 0);
     float gap = placeOf((vec3(u) + .5) / vec3(n))[k] - placeOf((vec3(v) + .5) / vec3(n))[k], cell = gap / float(max(u[k] - v[k], 1));
     good = min(good, min(a.w, b.w));
     vec2 d = (a.xy - b.xy) / gap;
-    sum += dot(d, d); wait = max(wait, abs(a.z - b.z) * .5 / beat); voxel = min(voxel, cell);
+    float rise = (a.z * a.w - b.z * b.w) / gap;
+    sum += dot(d, d); bend += rise * rise; voxel = min(voxel, cell);
   }
   float g = sqrt(sum), circling = 0.;
   for (int k = 0; k < 27; k++) {
     vec4 m = texelFetch(map, clamp(i + ivec3(k % 3, (k / 3) % 3, k / 9) - 1, ivec3(0), n - 1), 0);
     circling += m.w < .5 && m.z < -.5 ? 1. / 27. : 0.;
   }
-  color = vec4(good * smoothstep(.10, .40, thick / max(g, 1e-6) / voxel), good > .5 ? g : 1e3, good > .5 ? wait : 1., circling);
+  color = vec4(good * smoothstep(.10, .40, thick / max(g, 1e-6) / voxel), good > .5 ? g : 1e3, sqrt(bend), circling);
 }`,
 ];
 const air = `
-uniform sampler3D map, ease, flow; uniform vec3 low, high; uniform vec4 duct, rake; uniform float rows, now, age, beat, milk, cross; uniform vec2 mix2; uniform int style;
+uniform sampler3D map, ease, flow; uniform vec3 low, high; uniform vec4 duct, rake; uniform float rows, now, age, beat, milk, cross; uniform vec2 mix2, behind; uniform int style;
 vec3 inRoom(vec3 p) { return (p - low) / (high - low); }
 float free(vec3 p) { vec3 n = vec3(textureSize(flow, 0)); return textureLod(flow, ((p - airLow) / (airHigh - airLow) * (n - 1.) + .5) / n, 0.).w; }
 // Smoke at a point, and how far the next smoke is away at least. The
@@ -479,18 +483,23 @@ float smoke(vec3 p, out float gap, out float eddy) {
   gap = 0.; eddy = 0.;
   if (any(lessThan(q, vec3(0))) || any(greaterThan(q, vec3(1)))) return 0.;
   eddy = smoothstep(.40, .66, e.a) * smoothstep(.2, .7, free(p));
-  if (m.w < .5) return 0.;
-  m.xyz /= m.w;
-  float phase = fract((now - m.z) / beat), front = smoothstep(0., .12 * beat, age - m.z);
+  if (style == 0 && m.w < .5) return 0.;
+  // At a wall the mean speed is zero, so there it is not divided by the weight.
+  float way = max(p.x - airLow.x, 0.), v = max(style == 1 ? m.z : m.z / m.w, 1e-20), since = way / v;
+  float phase = fract((now - since) / beat), front = smoothstep(0., .12 * beat, age - since);
   if (front <= 0.) return 0.;
-  front *= smoothstep(.5, .95, m.w);
   if (style == 1) {
     // Dye let in at equal times over the whole section. It fades where its
     // layers are thinner than the samples of the map, and when it gets old.
-    if (duct.z > 0. && length(p.yz - duct.xy) > duct.z * .995) return 0.;
-    return front * smoothstep(0., .03, phase) * smoothstep(.30, .05, phase) * smoothstep(.34, .08, e.b) * smoothstep(1.9, 1.1, m.z / cross);
+    if (duct.z > 0. && length(p.yz - duct.xy) > duct.z * .998) return 0.;
+    float cell = (airHigh.y - airLow.y) / float(textureSize(map, 0).y), thin = cell * (1. + way * e.b / v) / (v * beat);
+    return front * smoothstep(0., .03, phase) * smoothstep(.30, .05, phase) * smoothstep(.34, .08, thin) * smoothstep(1.9, 1.1, since / cross);
   }
+  m.xyz /= m.w;
+  front *= smoothstep(.5, .95, m.w);
   vec2 o = m.xy - rake.xy;
+  // The same row again, at other depths.
+  if (behind.y > 0.) o.y -= behind.x * clamp(floor(o.y / behind.x + .5), -behind.y, 0.);
   // Rows of nozzles, one upright and one flat.
   vec2 k = o - (clamp(floor(o / rake.z), -rows, rows - 1.) + .5) * rake.z, d2 = vec2(length(vec2(k.x, o.y)), length(vec2(o.x, k.y)));
   float d = min(mix2.x > .01 ? d2.x : 1e9, mix2.y > .01 ? d2.y : 1e9);
@@ -570,14 +579,16 @@ out vec3 spot, face; out float v;
 void main() { spot = at; face = normal; v = value; gl_Position = view * vec4(at, 1.); }`,
   room +
     world +
-    `uniform vec3 eye, tone; uniform vec2 range; uniform sampler2D lut; uniform bool tinted; in vec3 spot, face; in float v; out vec4 color;
+    `uniform vec3 eye, tone; uniform vec2 range, rise; uniform sampler2D lut; uniform bool tinted; in vec3 spot, face; in float v; out vec4 color;
 void main() {
   vec3 d = normalize(spot - eye), n = normalize(face);
   if (dot(n, d) > 0.) n = -n;
   float lit = keyAt(spot + n * .012 * length(high - low));
-  vec3 u = pose * n, w = pose * d, base = tinted ? decode(texture(lut, vec2(clamp((v - range.x) / (range.y - range.x), .002, .998), .5)).rgb) : tone;
+  vec3 u = pose * n, w = pose * d, base = tinted && v > -1e29 ? decode(texture(lut, vec2(clamp((v - range.x) / (range.y - range.x), .002, .998), .5)).rgb) : tone;
   float k = max(dot(u, key), 0.);
   vec3 c = base * (lamp * k * lit * .72 + vec3(.30, .33, .37) * (.62 + .38 * u.y));
+  // A cut face: turned metal under a lamp from above.
+  if (v < -1e29) c = tone * mix(.16, .86, smoothstep(0., 1.15, (spot.y - rise.x) / (rise.y - rise.x))) * vec3(1., 1.01, 1.04);
   c += lamps(reflect(w, u)) * min(schlick(-dot(u, w), .04), .22) * .6;
   color = vec4(c, 1.);
 }`,
@@ -642,7 +653,7 @@ void main() {
 // a film turns faint, as real smoke does. Each picture draws every layer at
 // another depth (`inner`), and their mean is smooth.
 export const thread = [
-  `uniform sampler2D paths; uniform int rings, around, shells; uniform float inner; uniform mat4 view;
+  `uniform sampler2D paths; uniform int rings, around, shells; uniform float inner; uniform vec3 shift; uniform mat4 view;
 out vec3 spot, normal; out float q, span, time, live;
 vec4 one(int row, int rim, int ring) { return texelFetch(paths, ivec2(clamp(ring, 0, rings - 1), row * around + (rim + around) % around), 0); }
 vec3 at(int row, int rim, int ring) { return mix(one(row, rim, ring).xyz, one(row + 1, rim, ring).xyz, inner); }
@@ -654,7 +665,7 @@ void main() {
   normal = cross(at(row, rim, i + 1) - at(row, rim, i - 1), at(row, rim + 1, i) - at(row, rim - 1, i));
   normal = length(normal) > 0. ? normalize(normal) : vec3(0, 1, 0);
   if (dot(normal, out2) < 0.) normal = -normal;
-  spot = mix(a.xyz, b.xyz, inner); span = dot(out2, normal); time = mix(a.w, b.w, inner);
+  spot = mix(a.xyz, b.xyz, inner) + shift; span = dot(out2, normal); time = mix(a.w, b.w, inner);
   q = (float(layer) + inner) / float(shells); live = min(a.w, b.w) < 0. ? 0. : 1.;
   gl_Position = view * vec4(spot, 1.);
 }`,

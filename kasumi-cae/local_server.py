@@ -467,7 +467,7 @@ class Handler(BaseHTTPRequestHandler):
             if view == "volume":
                 q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=2).items()}
                 return self.send(volume(folder, report, q), "application/octet-stream")
-            if view == "air" and (folder / "skin.npz").is_file() and report["dim"] == 3:
+            if view == "air" and (folder / "projection.npz").is_file():
                 return self.send(fine_air(folder), "application/octet-stream")
             if view == "tracks" and (folder / "bodies.csv").is_file():
                 return self.send(tracks(folder), "application/octet-stream")

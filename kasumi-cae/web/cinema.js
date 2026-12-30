@@ -341,9 +341,10 @@ export class Cinema {
     for (let i = 0; i < a.length; i++)
       if (a[i] === a[i]) flow.set([a[i], b[i], c[i], fluid ? fluid[i] : 1], 4 * i);
     const span = hi.map((v, i) => v - lo[i]),
-      voxel = Math.cbrt((span[0] * span[1] * span[2]) / 3.4e6),
+      // A plane flow needs few layers, so its own plane gets more points.
+      voxel = s.plane ? Math.sqrt((span[0] * span[1]) / 4.2e5) : Math.cbrt((span[0] * span[1] * span[2]) / 3.4e6),
       room = s.hi.map((v, i) => v - s.lo[i]),
-      size = span.map((v) => Math.max(8, Math.min(512, Math.round(v / voxel)))),
+      size = span.map((v, i) => (s.plane && i === 2 ? 6 : Math.max(8, Math.min(1400, Math.round(v / voxel))))),
       fine = gl.getExtension('OES_texture_float_linear') ? 'rgba32f' : 'rgba16f';
     s.air = {
       flow: texture(gl, { size: n, format: 'rgba16f', data: flow, linear: true }),
@@ -368,7 +369,7 @@ export class Cinema {
     return { ...box, bendAt: bend.at, bendBy: bend.by, bendLow: end(lo), bendHigh: end(hi) };
   }
   // One more part of the map. True when it is complete.
-  trace(s, rake, beat) {
+  trace(s, rake) {
     const { air } = s,
       depth = air.size[2],
       { box } = air;
@@ -380,7 +381,7 @@ export class Cinema {
       this.layers('origin', air.map, { flow: air.flow, ...box, pace: s.grid.typical, size: s.bend?.size ?? 1e9, count: depth }, air.done, air.done + part);
       air.done = Math.min(depth, air.done + part);
     } else {
-      this.layers('ease', air.ease, { map: air.map, ...box, thick: rake[3], beat });
+      this.layers('ease', air.ease, { map: air.map, ...box, thick: rake[3] });
       air.done = depth + 1;
     }
     return air.done > depth;
@@ -437,6 +438,7 @@ export class Cinema {
           duct,
           rake: smoke.rake,
           rows: smoke.rows,
+          behind: smoke.behind || [0, 0],
           mix2: smoke.mix || [1, 0],
           now: smoke.now,
           age: smoke.age,
@@ -471,11 +473,11 @@ export class Cinema {
           const see = { ...world, view: nudge(m), eye };
           gl.enable(gl.DEPTH_TEST);
           if (s.mesh) {
-            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], ...view.surface });
+            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], rise: view.rise, ...view.surface });
             s.mesh.draw();
           }
           if (s.core) {
-            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], tinted: false, range: [0, 1], lut: view.lut });
+            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], tinted: false, range: [0, 1], rise: [lo[1], hi[1]], lut: view.lut });
             s.core.draw();
           }
           for (const cords of view.cords) {
@@ -547,8 +549,8 @@ export class Cinema {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.ONE, gl.ONE);
           gl.bindVertexArray(this.blank);
-          for (const { paths, count, strength, rings, around, shells } of smoke.threads) {
-            this.shader('thread').use({ ...world, ...air, paths, strength, rings, around, shells, thin: (2.1 * smoke.rake[3]) / shells, inner: (0.5 + 0.754877 * this.count) % 1, view: nudge(cam.view), eye: cam.eye });
+          for (const { paths, count, strength, rings, around, shells, shift } of smoke.threads) {
+            this.shader('thread').use({ ...world, ...air, paths, strength, shift, rings, around, shells, thin: (2.1 * smoke.rake[3]) / shells, inner: (0.5 + 0.754877 * this.count) % 1, view: nudge(cam.view), eye: cam.eye });
             gl.bindVertexArray(this.blank);
             gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * rings, count * shells * around);
           }
