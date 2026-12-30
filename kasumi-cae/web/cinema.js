@@ -1,10 +1,12 @@
 // Lit pictures of the solution: high dynamic range, light that bends and
 // casts shadows, and a picture that keeps refining while nothing moves.
-import { program, texture } from './gl.js';
+import { program, texture, mat, dot } from './gl.js';
 import * as glsl from './cinema-glsl.js';
 import { halton } from './flow.js';
 
 const SAMPLES = 72;
+const LAMP = [1.62, 1.56, 1.46];
+const unit = (v) => v.map((x) => x / Math.hypot(...v));
 
 export class Cinema {
   constructor(gl) {
@@ -29,30 +31,47 @@ export class Cinema {
   }
   free() {
     const { gl } = this;
-    for (const t of Object.values(this.targets)) {
-      t.maps.forEach((m) => m.free());
-      gl.deleteFramebuffer(t.frame);
-    }
+    for (const t of Object.values(this.targets)) this.drop(t);
     for (const v of Object.values(this.volumes)) v.free();
+    for (const v of this.kept?.values() || []) v.free();
+    this.kept = this.film = this.at = null;
     this.targets = {};
     this.volumes = {};
     this.count = 0;
   }
   // A picture to draw into. It is kept until its size changes.
-  target(name, size, format = 'rgba16f', { count = 1, linear = true } = {}) {
+  target(name, size, format = 'rgba16f', { count = 1, linear = true, deep = false } = {}) {
     const { gl } = this,
       old = this.targets[name];
     if (old && old.size[0] === size[0] && old.size[1] === size[1]) return old;
-    if (old) {
-      old.maps.forEach((m) => m.free());
-      gl.deleteFramebuffer(old.frame);
-    }
+    if (old) this.drop(old);
     const maps = Array.from({ length: count }, () => texture(gl, { size, format, linear })),
       frame = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
     maps.forEach((m, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, m.texture, 0));
     gl.drawBuffers(maps.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
-    return (this.targets[name] = { size, maps, map: maps[0], frame });
+    const made = (this.targets[name] = { size, maps, map: maps[0], frame });
+    if (deep) this.deepen(made, texture(gl, { size, format: 'depth' })).owns = true;
+    return made;
+  }
+  // A second frame on the same picture, with a depth. Reading that depth
+  // while drawing into the first frame is allowed.
+  deepen(target, depth) {
+    const { gl } = this;
+    if (target.depth === depth) return target;
+    target.deepFrame ||= gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, target.deepFrame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, target.map.texture, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth.texture, 0);
+    target.depth = depth;
+    return target;
+  }
+  drop(t) {
+    const { gl } = this;
+    t.maps.forEach((m) => m.free());
+    gl.deleteFramebuffer(t.frame);
+    if (t.deepFrame) gl.deleteFramebuffer(t.deepFrame);
+    if (t.owns) t.depth.free();
   }
   volume(name, size, format, options = {}) {
     const old = this.volumes[name];
@@ -60,9 +79,9 @@ export class Cinema {
     old?.free();
     return (this.volumes[name] = texture(this.gl, { size, format, linear: true, ...options }));
   }
-  into(target) {
+  into(target, deep = false) {
     const { gl } = this;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, target.frame);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, deep ? target.deepFrame : target.frame);
     gl.viewport(0, 0, ...target.size);
   }
   // One triangle over the whole target.
@@ -72,10 +91,10 @@ export class Cinema {
     gl.bindVertexArray(this.blank);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  // Every layer of a volume, one triangle each.
-  layers(name, volume, values) {
+  // Layers of a volume, one triangle each.
+  layers(name, volume, values, from = 0, to = volume.size[2]) {
     const { gl } = this,
-      [w, h, d] = volume.size,
+      [w, h] = volume.size,
       shader = this.shader(name);
     this.layerFrame ||= gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.layerFrame);
@@ -83,7 +102,7 @@ export class Cinema {
     shader.use(values);
     gl.bindVertexArray(this.blank);
     const at = gl.getUniformLocation(shader.id, 'layer');
-    for (let k = 0; k < d; k++) {
+    for (let k = from; k < Math.min(to, volume.size[2]); k++) {
       gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, volume.texture, 0, k);
       gl.uniform1i(at, k);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -97,8 +116,8 @@ export class Cinema {
   }
   // Offsets of this sample. The first one sits in the middle of the pixel,
   // on the axis of the lens and at the centre of the lamp.
-  sample(size, still) {
-    const k = still ? this.count : 0;
+  sample(size) {
+    const k = this.count % 1024;
     if (!k) return { pixel: [0, 0], disc: [0, 0], lens: [0, 0], turn: 0 };
     const round = (a, b) => {
       const r = Math.sqrt(halton(k, a)),
@@ -115,26 +134,34 @@ export class Cinema {
     };
   }
   // Take one more sample drawn by `paint(size, sample)` and show the mean.
-  show(size, still, paint, { bloom = 0.5, corner = 0.28 } = {}) {
+  // how: 'still' keeps the mean of all samples, 'calm' a mean that forgets
+  // while only the smoke moves, 'moving' the newest sample alone.
+  show(size, how, paint, { bloom = 0.5, corner = 0.28, knee = 0.8 } = {}) {
     const { gl } = this;
-    if (!still) this.count = 0;
+    if (how === 'moving') this.count = 0;
+    else if (how === 'still' && this.how === 'calm') this.count = Math.min(this.count, 8);
+    this.how = how;
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(false);
     const fresh = this.target('fresh', size, 'rgba16f', { linear: false });
-    paint(size, this.sample(size, still), fresh);
+    const from = paint(size, this.sample(size), fresh) || fresh;
     const pair = [this.target('sumA', size), this.target('sumB', size)],
       to = pair[this.count % 2],
       kept = pair[1 - (this.count % 2)];
     this.into(to);
-    this.fill('gather', { fresh: fresh.map, kept: kept.map, share: 1 / (this.count + 1) });
+    this.fill('gather', { fresh: from.map, kept: kept.map, share: Math.max(1 / (this.count + 1), how === 'calm' ? 0.11 : 0) });
     this.count++;
     const glow = bloom ? this.glow(to) : to;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, ...size);
-    this.fill('finish', { map: to.map, glow: glow.map, bloom, corner, seed: 7.3 * (this.count % 8) });
-    gl.enable(gl.BLEND);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.ALWAYS);
     gl.depthMask(true);
+    const deep = from.depth;
+    this.fill('finish', { map: to.map, glow: glow.map, depth: deep || to.map, deep: Boolean(deep), bloom, corner, knee, seed: 7.3 * (this.count % 8) });
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);
   }
   // Light that spreads in the lens, from values above 1 only.
   glow(from) {
@@ -219,11 +246,11 @@ export class Cinema {
   }
   tank(size, t, view) {
     const { gl } = this,
-      { still, cam, moment, radii } = view,
+      { how, cam, moment, radii } = view,
       [L, H, W] = t.box;
     this.show(
       size,
-      still,
+      how,
       (_, sample, fresh) => {
         const now = [moment.a, moment.b, moment.blend, t.movie.id].join();
         if (this.count === 0 && this.at !== now) {
@@ -284,9 +311,9 @@ export class Cinema {
           over: cam.over,
           shift: sample.pixel.map((v) => 2 * v),
           lens: sample.lens.map((v) => v * wideLens),
-          focus: still && this.count ? far * 0.97 : 0,
+          focus: this.count ? far * 0.97 : 0,
           aim: [(L / 2 - cam.eye[0]) / flat, (W / 2 - cam.eye[2]) / flat],
-          lamp: [1.62, 1.56, 1.46],
+          lamp: LAMP,
           base: 0.022 * L,
           tiles: view.tiles,
           paint: view.paint || 0,
@@ -299,6 +326,247 @@ export class Cinema {
         });
       },
       { bloom: 0.45, corner: 0.22 },
+    );
+  }
+
+  // ---- flow around and through things --------------------------------------
+  // Where the air at every point came in and how long ago. The map takes a
+  // few frames; `share` tells how much of it is ready.
+  origins(s) {
+    if (s.air) return s.air;
+    const { gl } = this,
+      { lo, hi, n, grid, fluid } = s.flow,
+      [a, b, c] = grid.channels,
+      flow = new Float32Array(4 * a.length);
+    for (let i = 0; i < a.length; i++)
+      if (a[i] === a[i]) flow.set([a[i], b[i], c[i], fluid ? fluid[i] : 1], 4 * i);
+    const span = hi.map((v, i) => v - lo[i]),
+      voxel = Math.cbrt((span[0] * span[1] * span[2]) / 3.4e6),
+      room = s.hi.map((v, i) => v - s.lo[i]),
+      size = span.map((v) => Math.max(8, Math.min(512, Math.round(v / voxel)))),
+      fine = gl.getExtension('OES_texture_float_linear') ? 'rgba32f' : 'rgba16f';
+    s.air = {
+      flow: texture(gl, { size: n, format: 'rgba16f', data: flow, linear: true }),
+      map: texture(gl, { size, format: fine, linear: true }),
+      ease: texture(gl, { size, format: 'rgba16f', linear: true }),
+      veil: texture(gl, { size: room.map((v) => Math.max(8, Math.round((v / Math.max(...room)) * 128))), format: 'rgba16f', linear: true }),
+      size,
+      voxel: Math.max(...span.map((v, i) => v / size[i])),
+      box: this.warp(s),
+      done: 0,
+      free() {
+        for (const k of ['flow', 'map', 'ease', 'veil']) this[k].free();
+      },
+    };
+    return s.air;
+  }
+  // Finer cells of the map around the body and its wake.
+  warp({ flow: { lo, hi }, bend }) {
+    const box = { airLow: lo, airHigh: hi, bent: Boolean(bend), bendAt: lo, bendBy: [1, 1, 1], bendLow: lo, bendHigh: hi };
+    if (!bend) return box;
+    const end = (v) => v.map((x, i) => Math.asinh((x - bend.at[i]) / bend.by[i]));
+    return { ...box, bendAt: bend.at, bendBy: bend.by, bendLow: end(lo), bendHigh: end(hi) };
+  }
+  // One more part of the map. True when it is complete.
+  trace(s, rake, beat) {
+    const { air } = s,
+      depth = air.size[2],
+      { box } = air;
+    if (air.done >= depth + 1) return true;
+    const part = Math.max(1, Math.ceil(depth / 14));
+    this.gl.disable(this.gl.BLEND);
+    this.gl.disable(this.gl.DEPTH_TEST);
+    if (air.done < depth) {
+      this.layers('origin', air.map, { flow: air.flow, ...box, pace: s.grid.typical, size: s.bend?.size ?? 1e9, count: depth }, air.done, air.done + part);
+      air.done = Math.min(depth, air.done + part);
+    } else {
+      this.layers('ease', air.ease, { map: air.map, ...box, thick: rake[3], beat });
+      air.done = depth + 1;
+    }
+    return air.done > depth;
+  }
+  space(size, s, view) {
+    const { gl } = this,
+      { how, cam, smoke } = view,
+      { lo, hi } = s,
+      M = cam.M,
+      k = Math.hypot(M[0], M[1], M[2]),
+      pose = [0, 1, 2, 4, 5, 6, 8, 9, 10].map((i) => M[i] / k),
+      // A direction in the room, in the axes of the data.
+      home = (v) => [0, 1, 2].map((i) => dot(pose.slice(3 * i, 3 * i + 3), v)),
+      up = home([0, 1, 0]),
+      ground = dot(up, lo),
+      flat = Math.hypot(cam.far[0], cam.far[2]) || 1,
+      duct = s.duct ? [s.duct.y, s.duct.z, s.duct.outer, s.duct.inner || -1] : [0, 0, 0, 0];
+    // The scene mirrored in the table.
+    const mirror = new Float32Array(16);
+    for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) mirror[4 * c + r] = (r === c ? 1 : 0) - 2 * up[r] * up[c];
+    for (let r = 0; r < 3; r++) mirror[12 + r] = 2 * ground * up[r];
+    mirror[15] = 1;
+    this.show(
+      size,
+      how,
+      (_, sample, fresh) => {
+        const wide = 0.045,
+          key = unit([view.key[0] + wide * sample.disc[0], view.key[1], view.key[2] + wide * sample.disc[1]]),
+          toKey = home(key),
+          jitter = sample.pixel.map((v) => 2 * v),
+          nudge = (m) => {
+            const o = Float32Array.from(m);
+            for (let c = 0; c < 4; c++) for (let r = 0; r < 2; r++) o[4 * c + r] += jitter[r] * m[4 * c + 3];
+            return o;
+          };
+        const world = {
+          pose,
+          low: lo,
+          high: hi,
+          key,
+          lamp: LAMP,
+          aim: [-cam.far[0] / flat, -cam.far[2] / flat],
+          veiled: Boolean(smoke),
+          veil: smoke ? s.air.veil : (this.clear3 ||= texture(gl, { size: [1, 1, 1], data: new Uint8Array(4).fill(255) })),
+        };
+        const air = smoke && {
+          map: s.air.map,
+          ease: s.air.ease,
+          flow: s.air.flow,
+          low: lo,
+          high: hi,
+          ...s.air.box,
+          dye: view.dye,
+          duct,
+          rake: smoke.rake,
+          rows: smoke.rows,
+          mix2: smoke.mix || [1, 0],
+          now: smoke.now,
+          age: smoke.age,
+          beat: smoke.beat,
+          cross: smoke.cross,
+          thick: smoke.thick,
+          milk: smoke.milk,
+          style: smoke.style,
+          toKey,
+          boxLow: smoke.box ? smoke.box[0] : s.flow.lo,
+          boxHigh: smoke.box ? smoke.box[1] : s.flow.hi,
+          cloud: s.cloud || s.air.flow,
+          lut: view.lut,
+          window: view.window || [0, 1],
+          tint: view.tint && s.cloud ? 0.75 : 0,
+        };
+        gl.depthMask(true);
+        if (air) {
+          // Shadows are gathered from threads as wide as the steps, with the
+          // same amount of smoke in each.
+          const step = Math.max(s.air.voxel, (hi[1] - lo[1]) / 60),
+            w = smoke.rake[3],
+            broad = Math.max(w, step);
+          this.layers('veil', s.air.veil, {
+            ...air,
+            rake: [...smoke.rake.slice(0, 3), broad],
+            milk: smoke.milk * (smoke.style === 1 ? 1 : (w / broad) ** 2),
+            count: s.air.veil.size[2],
+          });
+        }
+        const solids = (m, eye) => {
+          const see = { ...world, view: nudge(m), eye };
+          gl.enable(gl.DEPTH_TEST);
+          if (s.mesh) {
+            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], ...view.surface });
+            s.mesh.draw();
+          }
+          if (s.core) {
+            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], tinted: false, range: [0, 1], lut: view.lut });
+            s.core.draw();
+          }
+          for (const cords of view.cords) {
+            this.shader('cord').use({ ...see, plain: false, tone: [0, 0, 0], ...cords });
+            cords.mesh.draw();
+          }
+          if (view.sheets.length && s.cloud) {
+            // Pushed back a little so boundary lines on a face stay visible.
+            gl.enable(gl.POLYGON_OFFSET_FILL);
+            gl.polygonOffset(4, 64);
+            for (const [corner, right, over, shade] of view.sheets) {
+              this.shader('plate').use({ ...see, cloud: s.cloud, lut: view.lut, corner, right, up: over, window: view.window, duct, bands: view.bands, shade });
+              gl.bindVertexArray(this.blank);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            }
+            gl.disable(gl.POLYGON_OFFSET_FILL);
+          }
+        };
+        const image = this.target('mirror', size.map((n) => Math.max(2, n >> 1)), 'rgba16f', { deep: true });
+        this.into(image, true);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        solids(mat.mul(cam.view, mirror), mat.apply(mirror, cam.eye).slice(0, 3));
+        const solid = this.target('solid', size, 'rgba16f', { linear: false, deep: true });
+        this.into(solid, true);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        const shift = jitter.map((v) => -v),
+          rays = { back: cam.back, eye: cam.eye, shift };
+        this.fill('stand', { ...world, ...rays, mirror: image.map, tiles: view.tiles, block: view.block });
+        gl.depthMask(true);
+        solids(cam.view, cam.eye);
+        gl.depthMask(false);
+        const glass = (side) => {
+          gl.enable(gl.BLEND);
+          this.shader('shell').use({ ...world, view: nudge(cam.view), eye: cam.eye, side });
+          s.shell.draw();
+          gl.disable(gl.BLEND);
+        };
+        if (s.shell) glass(-1);
+        gl.disable(gl.DEPTH_TEST);
+        let last = solid;
+        // Dye fills a pipe; behind a body only the circling air is dyed.
+        if (air && (smoke.style === 1 || smoke.box)) {
+          this.into(fresh);
+          this.fill('drift', {
+            ...world,
+            ...rays,
+            ...air,
+            solid: solid.map,
+            depth: solid.depth,
+            turn: sample.turn,
+            steps: smoke.style === 0 ? 70 : view.light ? 110 : 190,
+          });
+          last = this.deepen(fresh, solid.depth);
+        }
+        if (view.fog && s.cloud) {
+          gl.enable(gl.BLEND);
+          this.into(last);
+          this.fill('fog', { ...world, ...rays, cloud: s.cloud, lut: view.lut, depth: solid.depth, duct, window: view.window, turn: sample.turn, ...view.fog });
+          gl.disable(gl.BLEND);
+        }
+        if (smoke?.threads.length) {
+          const mist = this.deepen(this.target('mist', size, 'rgba16f', { linear: false }), solid.depth);
+          this.into(mist, true);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.enable(gl.DEPTH_TEST);
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE);
+          gl.bindVertexArray(this.blank);
+          for (const { paths, count, strength, rings, around, shells } of smoke.threads) {
+            this.shader('thread').use({ ...world, ...air, paths, strength, rings, around, shells, thin: (2.1 * smoke.rake[3]) / shells, inner: (0.5 + 0.754877 * this.count) % 1, view: nudge(cam.view), eye: cam.eye });
+            gl.bindVertexArray(this.blank);
+            gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 2 * rings, count * shells * around);
+          }
+          gl.disable(gl.DEPTH_TEST);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          this.into(last);
+          this.fill('mist', { map: mist.map });
+          gl.disable(gl.BLEND);
+        }
+        if (s.shell) {
+          this.into(last, true);
+          gl.enable(gl.DEPTH_TEST);
+          glass(1);
+          gl.disable(gl.DEPTH_TEST);
+        }
+        return last;
+      },
+      { bloom: 0.4, corner: 0.2, knee: 0.9 },
     );
   }
 }

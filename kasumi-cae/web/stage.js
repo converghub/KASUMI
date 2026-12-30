@@ -2,12 +2,16 @@
 // for axes, bodies and marks. All positions are in the saved units.
 import { program, texture, mesh, mat, sub, cross, norm, dot } from './gl.js';
 import * as glsl from './shaders.js';
-import { Grid, Tracers, evenLines, spaceLines, dilate, loops, cut, area, halton } from './flow.js';
+import { Grid, Tracers, evenLines, spaceLines, eddyLines, upstream, tubes, dilate, loops, cut, area, halton } from './flow.js';
 import { lut } from './colors.js';
 import { Cinema } from './cinema.js';
 import { clamp, fmt } from './util.js';
 
 const FOV = 0.5;
+// Paths of one thread of smoke: rings along it, points around it, layers.
+const WEAVE = { around: 32, shells: 5 };
+// Dye of the air that circles behind a body, in linear light.
+export const DYE = [0.84, 0.13, 0.36];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const light = norm([0.42, 0.82, 0.5]);
 export const angles = {
@@ -37,6 +41,7 @@ export class Stage {
       this.cinema = new Cinema(gl);
     }
     this.layers = {
+      smoke: false,
       tracers: true,
       lines: false,
       contour: false,
@@ -69,6 +74,7 @@ export class Stage {
     for (const t of this.owned || []) t.free();
     this.owned = [];
     for (const k of ['frame', 'marks']) this.space?.[k]?.free();
+    if (this.space) this.dropSmoke();
     this.mode = 'none';
     this.flat = this.space = this.tank = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
@@ -160,12 +166,32 @@ export class Stage {
     this.fillSpace({ axes, velocity, marks, tags });
     s.seeds = seeds;
     if (body) s.mesh = this.own(this.facets(body));
+    if (body && !duct && !turned) {
+      s.focus = this.around(body);
+      const [a, b] = extent(body.xyz),
+        size = Math.max(b[1] - a[1], b[2] - a[2]),
+        mid = a.map((v, i) => (v + b[i]) / 2);
+      s.bend = { size, at: [b[0] + 0.45 * size, mid[1], mid[2]], by: [1.1 * size, 0.55 * size, 0.55 * size] };
+    }
     if (duct) s.shell = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.outer));
     if (duct?.inner) s.core = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.inner));
     this.look.cut = { ...corner };
     this.mode = 'space';
     this.home();
     this.touch();
+  }
+  // The body, some room before it and more behind it, where the flow has
+  // something to show.
+  around(body) {
+    const { lo, hi } = this.space,
+      [a, b] = extent(body.xyz),
+      size = Math.max(...b.map((v, i) => v - a[i])),
+      room = [
+        [1.55, 2.9],
+        [0.72, 0.72],
+        [0.72, 0.72],
+      ];
+    return [a.map((v, i) => Math.max(lo[i], v - room[i][0] * size)), b.map((v, i) => Math.min(hi[i], v + room[i][1] * size))];
   }
   // The same scene at another time. The camera and the layers stay.
   fillSpace({ axes, velocity, marks, tags }) {
@@ -175,12 +201,56 @@ export class Stage {
     s.hi = axes.map((a) => a[a.length - 1]);
     s.n = axes.map((a) => a.length);
     s.grid = new Grid(axes, velocity);
+    s.flow = { lo: s.lo, hi: s.hi, n: s.n, grid: s.grid };
+    this.dropSmoke();
+    s.eddies = null;
     s.tags = tags;
     for (const k of ['frame', 'marks']) s[k]?.free();
     s.frame = this.polylines(this.edges(s));
     s.marks = marks ? this.polylines(marks) : null;
     this.tracers = this.lineList = null;
     this.touch();
+  }
+  // A finer flow around the body follows later, and the smoke waits for it.
+  setAir(promise) {
+    const s = this.space;
+    s.waiting = promise
+      .catch(() => null)
+      .then((air) => {
+        s.waiting = null;
+        if (!air || this.space !== s) return;
+        const { axes, velocity, fluid } = air;
+        s.flow = { lo: axes.map((a) => a[0]), hi: axes.map((a) => a.at(-1)), n: axes.map((a) => a.length), grid: new Grid(axes, velocity), fluid };
+        s.grid.inner = s.flow.grid;
+        this.dropSmoke();
+        s.eddies = this.eddies();
+        this.lineList = null;
+        s.rounds = {};
+        for (const k of ['upright', 'flat']) if (s.eddies[k].length) s.rounds[k] = this.polylines(s.eddies[k], s.flow.grid.top);
+        this.hooks.air?.();
+        this.touch();
+      });
+    return s.waiting;
+  }
+  // Everything that was derived from the flow for its smoke.
+  dropSmoke() {
+    const s = this.space;
+    s.air?.free();
+    for (const t of Object.values(s.threads || {})) t.paths?.free();
+    for (const t of Object.values(s.rounds || {})) t.free();
+    s.air = s.born = s.threads = s.rounds = null;
+  }
+  // Closed paths of air that circles behind the body. Slow flow has none.
+  eddies() {
+    const { flow, body } = this.space,
+      [a, b] = extent(body.xyz),
+      size = Math.max(b[1] - a[1], b[2] - a[2]);
+    return eddyLines(flow.grid, {
+      lo: [b[0] - 0.25 * size, a[1], a[2]],
+      hi: [b[0] + 1.6 * size, b[1], b[2]],
+      middle: a.map((v, i) => (v + b[i]) / 2),
+      size,
+    });
   }
   // Half floats keep eleven bits, so store the position within [lo, hi].
   setVolume(values, { lo, hi }) {
@@ -356,6 +426,7 @@ export class Stage {
     let [yaw, pitch] = this.mode === 'relief' && name === 'tilt' ? [-0.42, 0.62] : angles[name];
     if (this.mode === 'tank' && name === 'tilt') yaw = this.tank?.yaw ?? yaw;
     if (this.mode === 'space' && this.space.turned && name === 'tilt') [yaw, pitch] = [0.42, 0.5];
+    if (this.mode === 'space' && this.space.focus && name === 'tilt') [yaw, pitch] = [-0.5, 0.27];
     this.goal = { zoom: 1, dx: 0, dy: 0, yaw, pitch, px: 0, py: 0, lift: this.mode === 'relief' ? 1 : 0 };
     if (!this.cam || still.matches) this.cam = { ...this.goal };
     this.fitted = null;
@@ -385,7 +456,7 @@ export class Stage {
   // Corners of what is shown, in the units of the data.
   bounds() {
     if (this.mode === 'tank') return [[0, 0, 0], this.tank.box];
-    if (this.mode === 'space') return [this.space.lo, this.space.hi];
+    if (this.mode === 'space') return this.space.focus || [this.space.lo, this.space.hi];
     const { lo, hi } = this.flat;
     return [[...lo, 0], [...hi, 1]];
   }
@@ -406,18 +477,27 @@ export class Stage {
       return new Float32Array([0, 0, k, 0, k, 0, 0, 0, 0, k, 0, 0, -c[1] * k, -c[2] * k, -c[0] * k, 1]);
     return new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, -c[0] * k, -c[1] * k, -c[2] * k, 1]);
   }
+  // Distance from the middle of the view to the farthest corner of the scene.
+  reach() {
+    const s = this.mode === 'space' && this.space;
+    if (!s?.focus) return 1.6;
+    const [a, b] = s.focus,
+      far = s.lo.map((v, i) => Math.max((a[i] + b[i]) / 2 - v, s.hi[i] - (a[i] + b[i]) / 2));
+    return (2.4 * Math.hypot(...far)) / Math.hypot(...b.map((v, i) => v - a[i]));
+  }
   camera() {
     const w = this.width,
       h = this.height,
       { yaw, pitch, zoom, px, py } = this.cam;
-    const M = this.model();
+    const M = this.model(),
+      reach = this.reach();
     const dir = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     const at = (dist) => {
       const eye = dir.map((v) => v * dist);
       const V = mat.look(eye, [0, 0, 0], [0, 1, 0]);
       V[12] += px * dist;
       V[13] += (py + (this.raise || 0)) * dist;
-      const P = mat.perspective(FOV, w / h, Math.max(0.01, dist - 1.6), dist + 1.6);
+      const P = mat.perspective(FOV, w / h, Math.max(0.01, dist - reach), dist + reach);
       return { V, P, eye };
     };
     if (!this.fitted || this.fitted.w !== w || this.fitted.h !== h) {
@@ -652,10 +732,10 @@ export class Stage {
   }
   get moving() {
     if (this.mode === 'none' || this.mode === 'custom' || this.paused) return false;
-    const { tracers, lines } = this.layers;
+    const { tracers, lines, smoke } = this.layers;
     if (this.mode === 'tank') return this.tank.playing;
     const flow = this.mode === 'space' ? this.space.grid : this.flat?.grid;
-    return Boolean(flow) && flow.top > 0 && (tracers || lines) && !still.matches;
+    return Boolean(flow) && flow.top > 0 && (tracers || lines || (smoke && this.mode === 'space' && !this.space.turned)) && !still.matches;
   }
   loop(now) {
     this.ticket = 0;
@@ -672,18 +752,19 @@ export class Stage {
     if (this.touring) this.goal.yaw = this.cam.yaw = this.cam.yaw + dt * 0.35;
     const moving = this.moving || this.touring || eased;
     if (moving || this.dirty || this.refining) {
-      // While nothing changes, a lit picture gathers more samples.
-      const still = !moving && !this.dirty;
+      // While nothing changes, a lit picture gathers more samples. While only
+      // the smoke moves, it keeps a short memory.
+      const how = this.dirty || eased || this.touring ? 'moving' : !moving ? 'still' : this.mode === 'space' ? 'calm' : 'moving';
       this.dirty = false;
       this.advance(dt);
-      this.draw(null, still);
+      this.draw(null, how);
       this.pace(dt, moving);
     }
     if (moving || this.dirty || this.refining) this.ticket ||= requestAnimationFrame(this.loop);
     else this.last = 0;
   }
   get lit() {
-    return this.mode === 'tank';
+    return this.mode === 'tank' || this.mode === 'space';
   }
   get refining() {
     return this.lit && this.cinema?.refining && !document.hidden;
@@ -778,14 +859,13 @@ export class Stage {
   }
 
   // ---- drawing -----------------------------------------------------------
-  draw(target = null, still = false) {
+  draw(target = null, how = 'moving') {
     const { gl, canvas, over } = this;
     const box = target || { w: canvas.clientWidth, h: canvas.clientHeight, d: Math.min(devicePixelRatio || 1, 3) };
     if (!box.w || !box.h) return;
     this.width = box.w;
     this.height = box.h;
-    const heavy = this.lit || (this.mode === 'space' && (this.layers.haze || this.layers.iso));
-    const d = heavy && !target ? Math.min(box.d, 2) * (still ? 1 : this.quality) : box.d;
+    const d = this.lit && !target ? Math.min(box.d, 2) * (how === 'still' ? 1 : this.quality) : box.d;
     this.dpr = d;
     const W = Math.round(box.w * d),
       H = Math.round(box.h * d);
@@ -819,8 +899,8 @@ export class Stage {
     this.palette();
     if (this.mode === 'flat') this.drawFlat();
     else if (this.mode === 'relief') this.drawRelief();
-    else if (this.mode === 'space') this.drawSpace();
-    else if (this.mode === 'tank') this.drawTank(still);
+    else if (this.mode === 'space') this.drawSpace(how);
+    else if (this.mode === 'tank') this.drawTank(how);
     else if (this.mode === 'custom') this.pick = this.custom({ c, w: box.w, h: box.h }, this.cam);
     this.hooks.drawn?.();
   }
@@ -998,9 +1078,10 @@ export class Stage {
     if (!box) return [];
     return evenLines(f.grid, box, 17 / this.sheet().k);
   }
-  drawLines(view, eye, width, tube = false) {
+  // The streamlines of the present view. False where nothing flows.
+  lines() {
     const grid = this.mode === 'space' ? this.space.grid : this.flat.grid;
-    if (!grid) return;
+    if (!grid) return false;
     const settled = Math.abs(this.goal.zoom - this.cam.zoom) < 0.01;
     if (!this.lineList || (this.linesStale && this.mode === 'flat' && settled)) {
       this.lineMesh?.free();
@@ -1008,17 +1089,21 @@ export class Stage {
       this.lineMesh = this.polylines(this.lineList, grid.top);
       this.linesStale = false;
     }
+    return true;
+  }
+  drawLines(view, eye, width) {
+    if (!this.lines()) return;
     this.programs.ribbon.use({
       view,
       eye: eye || [0, 0, 1],
       screen: [this.width * this.dpr, this.height * this.dpr],
-      width: tube ? width : width * this.dpr,
+      width: width * this.dpr,
       clock: this.clock * 0.42,
       period: still.matches ? 0 : this.timescale * 2.3,
       rest: 0.42,
       alpha: 0.9,
-      tube,
-      tinted: tube,
+      tube: 0,
+      tinted: 0,
       paint: [1, 1, 1],
       light,
       lut: this.speedShade(),
@@ -1061,25 +1146,186 @@ export class Stage {
     gl.bindVertexArray(null);
   }
 
-  drawSpace() {
+  // Where smoke or dye enters, in the units of the data, and its rhythm.
+  nozzles() {
+    const s = this.space,
+      { lo, hi, grid, body, duct } = s;
+    if (s.turned || !(grid.typical > 0)) return null;
+    const cross = (hi[0] - lo[0]) / grid.typical;
+    if (!body) return { style: 1, rake: [0, 0, 1, 1], rows: 0, cross, beat: cross / 3.2, milk: 7 / (hi[1] - lo[1]), thick: 0 };
+    const [a, b] = extent(body.xyz),
+      size = Math.max(b[1] - a[1], b[2] - a[2]),
+      w = 0.0155 * size;
+    return {
+      style: 0,
+      // One straight row of nozzles. Its middle, between two of them, is
+      // where the flow divides: smoke from there would spread to a film.
+      rake: [...this.divide(), 0.145 * size, w],
+      rows: 6,
+      cross,
+      beat: cross / 7,
+      milk: 0.85 / w,
+      thick: 1.15 / size,
+    };
+  }
+  // Where on the inlet the air comes in that meets the front of the body, at
+  // the points of highest pressure.
+  divide() {
+    const { xyz, pressure } = this.space.body,
+      [a, b] = extent(xyz),
+      order = Array.from(pressure.keys()).sort((i, j) => pressure[j] - pressure[i]),
+      top = order.slice(0, Math.max(3, Math.round(order.length * 0.012)));
+    let y = 0,
+      z = 0;
+    for (const i of top) {
+      y += xyz[3 * i + 1] / top.length;
+      z += xyz[3 * i + 2] / top.length;
+    }
+    return upstream(this.space.grid, [a[0] - 0.12 * (b[1] - a[1]), y, z]).slice(1);
+  }
+  smokeNow() {
+    const s = this.space;
+    if (!this.layers.smoke || s.waiting) return null;
+    if (s.nozzles === undefined) s.nozzles = this.nozzles();
+    if (!s.nozzles) return null;
+    const { beat } = s.nozzles,
+      now = (this.clock * this.timescale) % (4096 * beat);
+    // Smoke starts to come in once its paths are known.
+    const age = s.born == null || still.matches || this.bare ? 1e9 : (this.clock - s.born) * this.timescale;
+    // The row stands upright, and lies flat when it is seen from above.
+    const t = clamp((Math.abs(this.cam.pitch) - 0.85) / 0.35, 0, 1),
+      flat = t * t * (3 - 2 * t);
+    const { style } = s.nozzles,
+      rows = [
+        ['upright', 1 - flat],
+        ['flat', flat],
+      ].filter(([, part]) => part > 0.01);
+    return { ...s.nozzles, now, age, mix: [1 - flat, flat], rows: s.nozzles.rows, sets: style === 0 ? rows : [], threads: [], box: this.circling() };
+  }
+  // Where the air circles behind the body, or null.
+  circling() {
+    const { eddies, body, bend } = this.space;
+    if (!eddies || !(eddies.upright.length + eddies.flat.length)) return null;
+    const [a, b] = extent(body.xyz);
+    return [
+      [b[0] - 0.2 * bend.size, a[1] - 0.08 * bend.size, a[2] - 0.08 * bend.size],
+      [b[0] + 3 * bend.size, b[1] + 0.08 * bend.size, b[2] + 0.08 * bend.size],
+    ];
+  }
+  // One more part of what the smoke needs. True when all of it is there.
+  prepare(smoke) {
+    const s = this.space;
+    this.cinema.origins(s);
+    let ready = this.cinema.trace(s, smoke.rake, smoke.beat);
+    smoke.threads = [];
+    for (const [kind, strength] of smoke.sets) {
+      const t = this.weave(kind);
+      if (t.paths) smoke.threads.push({ ...WEAVE, rings: t.rings, paths: t.paths, count: t.count, strength });
+      else ready = false;
+    }
+    return ready;
+  }
+  // The paths of one row of nozzles, nozzle by nozzle.
+  weave(kind) {
+    const s = this.space,
+      t = ((s.threads ||= {})[kind] ||= {});
+    if (t.paths) return t;
+    if (!t.job) {
+      const { rake, rows } = s.nozzles,
+        [y, z, gap] = rake,
+        w = 2.1 * rake[3],
+        k = kind === 'upright' ? 1 : 2,
+        [a, b] = extent(s.body.xyz),
+        { size } = s.bend;
+      const at = Array.from({ length: 2 * rows }, (_, i) => (i + 0.5 - rows) * gap)
+        .map((v) => (k === 1 ? [y + v, z] : [y, z + v]))
+        .filter((p) => p.every((v, i) => v - w > s.lo[i + 1] && v + w < s.hi[i + 1]));
+      const { around, shells } = WEAVE,
+        every = 2;
+      // Short steps near the body and its wake, longer ones elsewhere.
+      const pace = (x) => size * clamp(0.0125 + 0.04 * Math.max((a[0] - x) / size - 0.35, (x - b[0]) / size - 1.4), 0.0125, 0.09);
+      let steps = 60;
+      for (let x = s.lo[0]; x < s.hi[0]; x += pace(x)) steps++;
+      const rings = Math.ceil(steps / every);
+      t.count = at.length;
+      t.rings = rings;
+      t.job = tubes(s.grid, {
+        at,
+        radii: Array.from({ length: shells + 1 }, (_, j) => (w * j) / shells),
+        around,
+        rings,
+        every,
+        end: s.hi[0],
+        pace,
+      });
+    }
+    const { value, done } = t.job.next();
+    if (done) {
+      t.paths = texture(this.gl, { size: [t.rings, value.length / 4 / t.rings], format: 'rgba32f', data: value });
+      t.job = null;
+    }
+    return t;
+  }
+  drawSpace(how) {
     const { gl, layers, look } = this,
       s = this.space,
       cam = this.camera(),
-      pal = this.palette();
-    const { lo, hi } = this.color;
-    const window = [(lo - s.base) / s.unit, (hi - s.base) / s.unit];
-    const duct = s.duct ? [s.duct.y, s.duct.z, s.duct.outer, s.duct.inner || -1] : [0, 0, 0, 0];
-    const size = Math.min(s.hi[1] - s.lo[1], s.hi[2] - s.lo[2]);
-    const matte = {
-      view: cam.view,
-      eye: cam.eye,
-      stretch: [1, 1, 1],
-      light,
-      lut: pal,
-      range: s.surfaceRange || [0, 1],
-      paint: [0.78, 0.79, 0.82],
-      glass: 0,
+      pal = this.palette(),
+      { lo, hi } = this.color,
+      size = Math.min(s.hi[1] - s.lo[1], s.hi[2] - s.lo[2]),
+      smoke = this.smokeNow();
+    const cords = layers.lines && this.lines() && {
+      mesh: this.lineMesh,
+      width: size * (s.body ? 0.0058 : 0.0085),
+      clock: this.clock * 0.42,
+      period: still.matches ? 0 : this.timescale * 2.3,
+      lut: this.speedShade(),
     };
+    const ready = smoke && this.prepare(smoke),
+      rounds = ready && s.rounds?.[smoke.mix[0] > 0.5 ? 'upright' : 'flat'];
+    const eddy = rounds && {
+      mesh: rounds,
+      width: size * 0.0034,
+      clock: this.clock * 0.42,
+      period: still.matches ? 0 : this.timescale * 2.3,
+      plain: true,
+      tone: DYE,
+      lut: this.speedShade(),
+    };
+    this.cinema.space([gl.drawingBufferWidth, gl.drawingBufferHeight], s, {
+      how,
+      cam,
+      smoke: ready ? smoke : null,
+      cords: [cords, eddy].filter(Boolean),
+      dye: DYE,
+      key: s.turned ? [0.3, 0.9, 0.34] : [0.24, 0.93, 0.2],
+      light: this.quality < 0.8,
+      lut: pal,
+      window: s.cloud && [(lo - s.base) / s.unit, (hi - s.base) / s.unit],
+      surface: {
+        tinted: Boolean(s.mesh && layers.surface && s.surfaceRange),
+        range: s.surfaceRange || [0, 1],
+        lut: this.surfaceShade(),
+      },
+      sheets: this.sheets(cam),
+      bands: layers.contour ? 14 : 0,
+      block: Boolean(layers.block),
+      tiles: nice(Math.max(...s.hi.map((v, i) => v - s.lo[i])) / 12),
+      fog: (layers.haze || layers.iso) && {
+        amount: Math.pow(look.haze * 1.7, 2.2),
+        level: s.cloud ? (lo - s.base + look.level * (hi - lo)) / s.unit : 0,
+        twoSided: this.color.scale === 'split' ? 1 : 0,
+        iso: layers.iso ? 1 : 0,
+        haze: layers.haze ? 1 : 0,
+      },
+    });
+    if (smoke && !ready) this.dirty = true;
+    else if (smoke && s.born == null) s.born = this.clock;
+    // Marks over the finished picture. Its depth came along.
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(false);
     const outline = {
       view: cam.view,
       eye: cam.eye,
@@ -1088,90 +1334,26 @@ export class Stage {
       clock: 0,
       period: 0,
       rest: 1,
-      alpha: 0.34,
+      alpha: 0.3,
       tube: 0,
       tinted: 0,
       paint: [0.8, 0.86, 0.95],
       light,
       lut: pal,
     };
-    gl.enable(gl.DEPTH_TEST);
-    const solids = () => {
-      s.mesh?.draw();
-      s.core?.draw();
-    };
-    this.programs.solid.use({ ...matte, tinted: s.mesh && layers.surface && s.surfaceRange ? 1 : 0, lut: this.surfaceShade() });
-    s.mesh?.draw();
-    this.programs.solid.use({ ...matte, tinted: 0 });
-    s.core?.draw();
-    if (layers.lines) this.drawLines(cam.view, cam.eye, size * (s.body ? 0.0052 : 0.0075), true);
-    const sheets = this.sheets(cam);
-    if (sheets.length && s.cloud) {
-      // Pushed back a little so boundary lines on a face stay visible.
-      gl.enable(gl.POLYGON_OFFSET_FILL);
-      gl.polygonOffset(4, 64);
-      for (const [corner, right, up, shade] of sheets) {
-        this.programs.slice.use({
-          cloud: s.cloud,
-          lut: pal,
-          view: cam.view,
-          corner,
-          right,
-          up,
-          low: s.lo,
-          high: s.hi,
-          window,
-          duct,
-          bands: layers.contour ? 14 : 0,
-          alpha: 1,
-          shade,
-        });
-        gl.bindVertexArray(this.blank);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-      gl.disable(gl.POLYGON_OFFSET_FILL);
+    if (!s.focus) {
+      this.programs.ribbon.use(s.duct ? { ...outline, width: 1.5 * this.dpr, alpha: 0.6 } : outline);
+      s.frame.draw();
     }
-    this.programs.ribbon.use(outline);
-    s.frame.draw();
     if (s.marks) {
       this.programs.ribbon.use({ ...outline, width: 1.6 * this.dpr, alpha: 0.85, paint: [1, 1, 1] });
       s.marks.draw();
     }
-    if ((layers.haze || layers.iso) && s.cloud) {
-      const depth = this.depthPass(cam, solids);
-      gl.disable(gl.DEPTH_TEST);
-      this.programs.haze.use({
-        cloud: s.cloud,
-        lut: pal,
-        depth,
-        back: cam.back,
-        eye: cam.eye,
-        light,
-        stretch: [0, 4, 8].map((k) => Math.hypot(cam.M[k], cam.M[k + 1], cam.M[k + 2])),
-        low: s.lo,
-        high: s.hi,
-        window,
-        duct,
-        amount: Math.pow(look.haze * 1.7, 2.2),
-        level: (lo - s.base + look.level * (hi - lo)) / s.unit,
-        twoSided: this.color.scale === 'split' ? 1 : 0,
-        iso: layers.iso ? 1 : 0,
-        fog: layers.haze ? 1 : 0,
-      });
-      gl.bindVertexArray(this.blank);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.DEPTH_TEST);
-    }
-    gl.depthMask(false);
     if (layers.tracers) this.drawTracers(cam.view, 1.7);
-    if (s.shell) {
-      this.programs.solid.use({ ...matte, glass: 1, tinted: 0 });
-      s.shell.draw();
-    }
     gl.depthMask(true);
     this.project = (p) => this.toScreen(cam.view, p);
     this.pick = (x, y) => this.pickSpace(cam, x, y);
-    if (layers.force) this.forceArrow((p) => this.toScreen(cam.view, p), size);
+    if (layers.force) this.forceArrow((p) => this.toScreen(cam.view, p), size, (s.corners ||= corners(s.body)));
     for (const { text, at } of s.tags || []) {
       const q = this.toScreen(cam.view, at);
       if (q) this.chip(text, q[0], q[1] - 21, 'center');
@@ -1215,14 +1397,7 @@ export class Stage {
     return out;
   }
   surfaceShade() {
-    const signed = this.space.surfaceRange && this.space.surfaceRange[0] < 0 && this.space.surfaceRange[1] > 0;
-    const key = signed ? 'split' : 'mist';
-    if (this.surfaceKey !== key) {
-      this.surfaceTexture?.free();
-      this.surfaceTexture = texture(this.gl, { size: [256, 1], data: lut(key), linear: true });
-      this.surfaceKey = key;
-    }
-    return this.surfaceTexture;
+    return (this.surfaceTexture ||= texture(this.gl, { size: [256, 1], data: lut('press'), linear: true }));
   }
   sliceFrame() {
     const { lo, hi } = this.space,
@@ -1236,25 +1411,6 @@ export class Stage {
     right[i] = hi[i] - lo[i];
     up[j] = hi[j] - lo[j];
     return [corner, right, up];
-  }
-  // Depth of the opaque bodies alone, so the haze stops at them.
-  depthPass(cam, solids) {
-    const { gl } = this,
-      W = gl.drawingBufferWidth,
-      H = gl.drawingBufferHeight;
-    if (!this.depth || this.depth.size[0] !== W || this.depth.size[1] !== H) {
-      this.depth?.free();
-      this.depth = texture(gl, { size: [W, H], format: 'depth' });
-      this.depthFrame ||= gl.createFramebuffer();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, this.depthFrame);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, this.depth.texture, 0);
-    }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.depthFrame);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    this.programs.depthOnly.use({ view: cam.view });
-    solids();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return this.depth;
   }
   pickSpace(cam, x, y) {
     const s = this.space,
@@ -1311,14 +1467,14 @@ export class Stage {
     return best;
   }
 
-  drawTank(still) {
+  drawTank(how) {
     const t = this.tank,
       moment = this.moment(),
       cam = this.camera();
     if (!moment) return;
     const { x, y } = this.lensAxes(cam);
     this.cinema.tank([this.gl.drawingBufferWidth, this.gl.drawingBufferHeight], t, {
-      still,
+      how,
       light: this.quality < 0.8,
       cam: { ...cam, right: x, over: y },
       moment,
@@ -1380,21 +1536,26 @@ export class Stage {
       c.strokeStyle = 'rgba(255,255,255,.34)';
       c.stroke();
     }
-    if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1]);
+    if (this.layers.force) this.forceArrow((p) => s.to(p[0], p[1]), f.hi[1] - f.lo[1], f.solids.flat());
     if (!this.bare) {
       this.axes(s);
       for (const [text, at, side] of this.notes || []) this.chip(text, ...s.to(...at), side);
     }
     this.hooks.marks?.(c, s);
   }
-  // An arrow whose direction is the computed force. Its length is fixed.
-  forceArrow(to, size) {
+  // An arrow that pushes the body in the direction of the computed force, so
+  // that the wake behind the body stays in sight. Its length is fixed.
+  forceArrow(to, size, points = []) {
     const f = this.force;
     if (!f) return;
     const l = Math.hypot(...f.vector);
     if (!(l > 0)) return;
-    const a = to(f.at),
-      b = to(f.at.map((v, i) => v + (f.vector[i] / l) * size * 0.34));
+    const way = f.vector.map((v) => v / l);
+    let reach = 0;
+    for (const p of points) reach = Math.max(reach, -f.at.reduce((sum, v, i) => sum + (p[i] - v) * way[i], 0));
+    const at = (d) => to(f.at.map((v, i) => v - way[i] * d));
+    const a = at(reach * 1.06 + size * 0.24),
+      b = at(reach * 1.06);
     if (!a || !b) return;
     const dx = b[0] - a[0],
       dy = b[1] - a[1],
@@ -1419,7 +1580,7 @@ export class Stage {
     c.lineTo(b[0] - u * 13 + v * 6, b[1] - v * 13 - u * 6);
     c.fill();
     c.restore();
-    if (f.label) this.chip(f.label, b[0] + u * 10 + (u >= 0 ? 0 : -1), b[1] + v * 10, u >= -0.2 ? 'left' : 'right');
+    if (f.label) this.chip(f.label, a[0] - u * 10, a[1] - v * 10, u >= -0.2 ? 'right' : 'left');
   }
   chip(text, x, y, align = 'left') {
     if (this.quiet) return; // small pictures carry no text
@@ -1527,8 +1688,11 @@ export class Stage {
     this.fitted = null;
     this.linesStale = true;
     this.cinema?.restart();
+    // Smoke needs its whole map before a picture is taken.
+    const smoke = this.mode === 'space' && this.smokeNow();
+    if (smoke) while (!this.prepare(smoke));
     this.draw({ w, h, d });
-    for (let k = 1; this.lit && k < samples; k++) this.draw({ w, h, d }, true);
+    for (let k = 1; this.lit && k < samples; k++) this.draw({ w, h, d }, 'still');
     const out = document.createElement('canvas');
     out.width = Math.round(w * d);
     out.height = Math.round(h * d);
@@ -1547,6 +1711,24 @@ export class Stage {
     this.touch();
     return out;
   }
+}
+
+// The points of a surface as triples.
+function corners(body) {
+  const out = [];
+  for (let i = 0; body && i < body.xyz.length; i += 3) out.push([body.xyz[i], body.xyz[i + 1], body.xyz[i + 2]]);
+  return out;
+}
+
+// Smallest and largest corner of a list of points.
+function extent(xyz) {
+  const a = [Infinity, Infinity, Infinity],
+    b = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < xyz.length; i++) {
+    a[i % 3] = Math.min(a[i % 3], xyz[i]);
+    b[i % 3] = Math.max(b[i % 3], xyz[i]);
+  }
+  return [a, b];
 }
 
 export function nice(x) {
@@ -1608,12 +1790,7 @@ export function seedPoints({ lo, hi, body, duct }) {
         seeds.push([x, lo[1] + ((j + 0.5) / 6) * (hi[1] - lo[1]), lo[2] + ((k + 0.5) / 6) * (hi[2] - lo[2])]);
     return seeds;
   }
-  const a = [Infinity, Infinity, Infinity],
-    b = [-Infinity, -Infinity, -Infinity];
-  body.xyz.forEach((v, i) => {
-    a[i % 3] = Math.min(a[i % 3], v);
-    b[i % 3] = Math.max(b[i % 3], v);
-  });
+  const [a, b] = extent(body.xyz);
   const c = a.map((v, i) => (v + b[i]) / 2),
     s = Math.max(...b.map((v, i) => v - a[i]));
   // Two crossing sheets through the body, closer together near it, so the

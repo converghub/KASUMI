@@ -14,7 +14,9 @@ export class Grid {
   }
   // Multilinear value at a point, or null outside the fluid.
   at(x, y, z = 0) {
-    const { n, lo, step, channels, out } = this;
+    // A finer grid around a body answers first.
+    const { n, lo, step, channels, out, inner } = this;
+    if (inner && inner.holds(x, y, z)) return inner.at(x, y, z);
     const deep = n.length > 2;
     const a = (x - lo[0]) / step[0],
       b = (y - lo[1]) / step[1],
@@ -45,6 +47,10 @@ export class Grid {
       out[q] = r;
     }
     return out;
+  }
+  holds(x, y, z) {
+    const { lo, hi } = this;
+    return x >= lo[0] && x <= hi[0] && y >= lo[1] && y <= hi[1] && z >= lo[2] && z <= hi[2];
   }
   // Largest vector length over the samples.
   get top() {
@@ -95,7 +101,7 @@ function trace(grid, start, sign, h, count, stop) {
     if (deep) z += g * v[2];
     t += (sign * h) / s;
     if (!grid.at(x, y, z)) break;
-    if (stop && stop(x, y, k)) break;
+    if (stop && stop(x, y, k, z)) break;
     pts.push([x, y, z, t, s]);
   }
   return pts;
@@ -188,6 +194,133 @@ export function spaceLines(grid, seeds, reach) {
     if (line.length > 6) lines.push(line);
   }
   return lines;
+}
+
+// The point of the inlet whose air ends at `p`, the front of a body.
+export function upstream(grid, p) {
+  const h = Math.min(...grid.step) * 0.5,
+    line = trace(grid, p, -1, h, 20000);
+  return line.length ? line.at(-1).slice(0, 3) : p;
+}
+
+// Closed paths of air that circles behind a body, in the upright plane through
+// its middle and in the flat one: from the heart of each eddy to its edge.
+export function eddyLines(grid, { lo, hi, middle, size }) {
+  const h = Math.min(...grid.step) * 0.5,
+    far = Math.ceil((5 * size) / h);
+  // One round from here back to here, or null where air does not circle.
+  const round = (p) => {
+    const v = grid.at(...p);
+    if (!v) return null;
+    const first = [...p, 0, Math.hypot(v[0], v[1], v[2])];
+    let wide = 0,
+      back = false;
+    const line = trace(grid, p, 1, h, far, (x, y, k, z) => {
+      const d = Math.hypot(x - p[0], y - p[1], z - p[2]);
+      wide = Math.max(wide, d);
+      return (back = wide > 0.05 * size && d < 0.03 * size + 0.1 * (wide - 0.05 * size) && d < 0.5 * wide);
+    });
+    if (!back) return null;
+    line.unshift(first);
+    // Spread the small gap at the end over the whole round.
+    const end = line.at(-1),
+      gap = [0, 1, 2].map((k) => p[k] - end[k]);
+    line.forEach((q, i) => {
+      for (let k = 0; k < 3; k++) q[k] += (gap[k] * i) / (line.length - 1);
+    });
+    line.closed = true;
+    return line;
+  };
+  const planes = [2, 1].map((plane) => {
+    const across = plane === 2 ? 1 : 2,
+      out = [];
+    for (const side of [-1, 1]) {
+      const found = [];
+      for (let i = 0; i < 22; i++)
+        for (let j = 0; j < 14; j++) {
+          const p = [...middle];
+          p[0] = lo[0] + ((i + 0.5) / 22) * (hi[0] - lo[0]);
+          p[across] += (side * ((j + 0.5) / 14) * (hi[across] - lo[across])) / 2;
+          const line = round(p);
+          if (line) found.push(line);
+        }
+      found.sort((a, b) => a.length - b.length);
+      const longest = found.at(-1)?.length;
+      let last = 0;
+      for (const share of [0.28, 0.64, 1]) {
+        const line = found.reduce((best, l) => (Math.abs(l.length - share * longest) < Math.abs(best.length - share * longest) ? l : best), found[0]);
+        if (line && line.length > last + 0.14 * longest) out.push(line);
+        last = line?.length;
+      }
+    }
+    return out;
+  });
+  return { upright: planes[0], flat: planes[1] };
+}
+
+// The air that leaves round nozzles, as nested tubes: for every nozzle and
+// radius a ring of paths, followed downstream with fourth-order steps. Each
+// path is a row of `rings` points: x, y, z and the time since the inlet, or -1
+// after its end. Yields after every nozzle.
+export function* tubes(grid, { at, radii, around, rings, every, end, pace }) {
+  const data = new Float32Array(4 * at.length * radii.length * around * rings),
+    slow = grid.typical * 1e-4,
+    d = new Float64Array(3);
+  const way = (x, y, z) => {
+    const v = grid.at(x, y, z);
+    if (!v) return 0;
+    const s = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+    if (!(s > slow)) return 0;
+    d[0] = v[0] / s;
+    d[1] = v[1] / s;
+    d[2] = v[2] / s;
+    return s;
+  };
+  let row = 0;
+  for (const centre of at) {
+    for (const r of radii)
+      for (let k = 0; k < around; k++, row++) {
+        const to = 4 * row * rings;
+        if (!r && k) {
+          data.copyWithin(to, to - 4 * rings, to);
+          continue;
+        }
+        const turn = (2 * Math.PI * k) / around;
+        let x = grid.lo[0],
+          y = centre[0] + r * Math.cos(turn),
+          z = centre[1] + r * Math.sin(turn),
+          t = 0,
+          live = true;
+        for (let i = 0; i < rings; i++) {
+          const o = to + 4 * i;
+          data[o] = x;
+          data[o + 1] = y;
+          data[o + 2] = z;
+          data[o + 3] = live ? t : -1;
+          for (let q = 0; live && q < every; q++) {
+            const h = pace(x),
+              a = way(x, y, z),
+              [ax, ay, az] = d,
+              b = a && way(x + (h / 2) * ax, y + (h / 2) * ay, z + (h / 2) * az),
+              [bx, by, bz] = d,
+              c = b && way(x + (h / 2) * bx, y + (h / 2) * by, z + (h / 2) * bz),
+              [cx, cy, cz] = d,
+              e = c && way(x + h * cx, y + h * cy, z + h * cz);
+            if (!e) {
+              live = false;
+              break;
+            }
+            x += (h / 6) * (ax + 2 * bx + 2 * cx + d[0]);
+            y += (h / 6) * (ay + 2 * by + 2 * cy + d[1]);
+            z += (h / 6) * (az + 2 * bz + 2 * cz + d[2]);
+            t += (h / 6) * (1 / a + 2 / b + 2 / c + 1 / e);
+            if (x >= end) live = false;
+          }
+        }
+      }
+    yield row;
+  }
+  return data;
 }
 
 // Halton points give an even spread without a visible lattice.

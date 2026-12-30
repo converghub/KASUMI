@@ -21,6 +21,7 @@ const modeNames = {
   section: ['断面', 'layers'],
 };
 const layerNames = {
+  smoke: ['煙', '左の入口から流した煙。通り道も、濃淡の間隔も、計算した流れのとおりです'],
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
   contour: ['等高線', '同じ値の所を結んだ線'],
@@ -36,7 +37,7 @@ const layersFor = {
   flat: ['tracers', 'lines', 'contour', 'force', 'mesh'],
   slice: ['tracers', 'lines', 'contour'],
   relief: ['tracers', 'lines', 'contour'],
-  space: ['lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
+  space: ['smoke', 'lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
   custom: ['lines'],
   section: ['lines'],
@@ -76,6 +77,16 @@ class Source {
       this.body = out;
     }
     return this.body;
+  }
+  // The flow around a body at more points than are saved, for the smoke.
+  air() {
+    return (this.fine ||= this.bin('/air').then(([m, raw]) => {
+      let k = 0;
+      const take = (n) => raw.subarray(k, (k += n));
+      const axes = m.size.map(take),
+        count = m.size[0] * m.size[1] * m.size[2];
+      return { axes, velocity: [0, 1, 2].map(() => take(count)), fluid: take(count) };
+    }));
   }
   async raw(q) {
     return request(this.row.id + '/plane?' + new URLSearchParams(q), undefined, true);
@@ -391,11 +402,12 @@ export class Viewer {
     segmented($('modes'), list.filter((k) => modeNames[k]).map((k) => [k, modeNames[k][0], modeNames[k][1]]), list[0], (k) => this.setView(k));
     for (const b of $('modes').querySelectorAll('button')) b.dataset.mode = b.dataset.key;
     Object.assign(this.stage.layers, {
-      tracers: model !== 'shock' && !data.arc && !(model === 'aero' && data.dim === 3),
-      lines: model === 'aero' && data.dim === 3,
+      tracers: model !== 'shock' && !data.arc && data.dim !== 3,
+      smoke: data.dim === 3 && !data.arc,
+      lines: false,
       contour: false,
       mesh: false,
-      slice: model !== 'aero' && !data.arc,
+      slice: false,
       block: Boolean(data.arc),
       haze: false,
       iso: false,
@@ -475,10 +487,12 @@ export class Viewer {
   }
   layerChips() {
     const box = $('layers'),
+      { data } = this,
       { layers } = this.stage;
     const body = this.source.body;
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
+      if (k === 'smoke') return !data.arc;
       if (k === 'block') return !body && !this.source.duct;
       if (k === 'force') return Boolean(this.stage.force);
       if (k === 'surface') return Boolean(body?.xyz) && this.source.model === 'aero';
@@ -495,9 +509,11 @@ export class Viewer {
       b.onclick = () => {
         layers[k] = !layers[k];
         b.setAttribute('aria-pressed', String(layers[k]));
-        // A solid block would hide a section, haze or surface inside it.
-        if (layers[k] && k === 'block') layers.slice = layers.haze = layers.iso = false;
-        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.block = false;
+        // A solid block hides what is inside it, and white smoke in front of
+        // a coloured section would change its colours.
+        if (layers[k] && k === 'block') layers.slice = layers.haze = layers.iso = layers.smoke = false;
+        else if (layers[k] && k === 'smoke') layers.block = layers.slice = layers.haze = layers.iso = false;
+        else if (layers[k] && ['slice', 'haze', 'iso'].includes(k)) layers.block = layers.smoke = false;
         if (this.view === 'space' && (layers.block || layers.slice)) this.moveSlice(true);
         if (this.other) this.other.stage.touch();
         this.controls();
@@ -653,6 +669,7 @@ export class Viewer {
         if (body && source.model === 'aero') {
           const r = rangeOf('pressure', body.pressure);
           stage.space.surfaceRange = [r.lo, r.hi];
+          stage.setAir(source.air());
         }
       }
       if (scene) stage.space.key = scene.key;
@@ -1060,7 +1077,7 @@ export class Viewer {
       if (!inside) list.push(own);
       if (view === 'space') {
         const r = stage.space?.surfaceRange;
-        if (r && layers.surface) list.push({ name: '表面の圧力', unit: 'Pa', lo: r[0], hi: r[1], scale: r[0] < 0 && r[1] > 0 ? 'split' : 'mist' });
+        if (r && layers.surface) list.push({ name: '表面の圧力', unit: 'Pa', lo: r[0], hi: r[1], scale: 'press' });
         if ((layers.lines || layers.tracers) && list.length < 2 && stage.space && !(list[0]?.name === '速さ'))
           list.unshift({ name: '流れの速さ', unit: this.dimensionless ? '' : 'm/s', lo: 0, hi: stage.space.grid.top, scale: 'mist' });
       }

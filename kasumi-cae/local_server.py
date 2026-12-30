@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import air
 import project as pr
 from jobs import Jobs
 from motion import film
@@ -186,6 +187,11 @@ def even_volume(data, axes, names):
         "arc": [float(h) for h in height],
     }
     return even, [data[k][at] for k in names], info
+
+
+def fine_air(folder):
+    axes, velocity, fluid = air.around(folder)
+    return packet({"size": [len(a) for a in axes]}, [*axes, velocity, fluid])
 
 
 def tracks(folder):
@@ -461,6 +467,8 @@ class Handler(BaseHTTPRequestHandler):
             if view == "volume":
                 q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=2).items()}
                 return self.send(volume(folder, report, q), "application/octet-stream")
+            if view == "air" and (folder / "skin.npz").is_file() and report["dim"] == 3:
+                return self.send(fine_air(folder), "application/octet-stream")
             if view == "tracks" and (folder / "bodies.csv").is_file():
                 return self.send(tracks(folder), "application/octet-stream")
             if view == "motion":

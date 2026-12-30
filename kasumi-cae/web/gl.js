@@ -40,6 +40,7 @@ export function program(gl, vertex, fragment, name = 'shader') {
       else if (u.type === gl.FLOAT_VEC3) gl.uniform3fv(u.loc, v);
       else if (u.type === gl.FLOAT_VEC4) gl.uniform4fv(u.loc, v);
       else if (u.type === gl.FLOAT_MAT4) gl.uniformMatrix4fv(u.loc, false, v);
+      else if (u.type === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u.loc, false, v);
       else if (u.type === gl.INT_VEC2) gl.uniform2iv(u.loc, v);
       else gl.uniform1i(u.loc, v);
     }

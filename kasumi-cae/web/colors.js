@@ -52,6 +52,11 @@ export const scales = {
     dark: ['#a9d6ff', '#4b97e6', '#23518c', '#232327', '#8d4022', '#ea7a3b', '#ffd2a8'],
     light: ['#143c74', '#3f83cc', '#a5cbec', '#f1f1ef', '#f3bd93', '#d9652a', '#7d2c0c'],
   },
+  press: {
+    name: '青橙',
+    note: '立体の表面向き。低い所は青、高い所は橙',
+    stops: ['#1c4f9c', '#4f92d2', '#a9cde6', '#e9e8e2', '#f2b483', '#e2713a', '#a93a17'],
+  },
   rainbow: {
     name: '虹',
     note: 'CAE でよく見る色。差を大きく見せる癖があります',

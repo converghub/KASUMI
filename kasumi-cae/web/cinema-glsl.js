@@ -22,6 +22,7 @@ vec3 lamps(vec3 d) {
   return c + vec3(.62, .78, .92) * low * .34 + vec3(1., .985, .955) * soft * 4.4 + vec3(.62, .82, 1.) * side * 2.4 + vec3(1., .86, .72) * rim * 1.3;
 }
 vec3 wall(vec3 d) { return mix(vec3(.0125, .0135, .0165), vec3(.0030, .0032, .0038), smoothstep(-.12, .45, d.y)); }
+vec3 decode(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
 float schlick(float c, float f) { return f + (1. - f) * pow(clamp(1. - c, 0., 1.), 5.); }
 float bits(uvec2 v) { v = v * 1664525u + 1013904223u; v.x += v.y * 1664525u; v.y += v.x * 1664525u; v ^= v >> 16u; v.x += v.y * 1664525u; return float((v.x ^ (v.x >> 16u)) >> 8u) / 16777216.; }
 `;
@@ -203,7 +204,6 @@ export const tank = [
 uniform sampler2D lut; uniform sampler3D driftA, driftB; uniform vec2 speed, range; uniform float blend;
 in vec2 uv; out vec4 color;
 const float IOR = 1.333;
-vec3 decode(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
 vec3 through(vec3 p, vec3 d) {
   // Share of the key light that arrives after the water on its way.
   vec3 a = (vec3(0) - p) / d, b = (vec3(size.x, top, size.z) - p) / d, mn = min(a, b), mx = max(a, b);
@@ -391,6 +391,419 @@ void main() {
 }`,
 ];
 
+// ---- flow around and through things ----------------------------------------
+// The map of the air has finer cells near the body: along each axis the place
+// is a hyperbolic sine of the map coordinate.
+const warp = `
+uniform vec3 airLow, airHigh, bendAt, bendBy, bendLow, bendHigh; uniform bool bent;
+vec3 unitOf(vec3 p) { return bent ? (asinh((p - bendAt) / bendBy) - bendLow) / (bendHigh - bendLow) : (p - airLow) / (airHigh - airLow); }
+vec3 placeOf(vec3 t) { return bent ? bendAt + bendBy * sinh(mix(bendLow, bendHigh, t)) : mix(airLow, airHigh, t); }
+`;
+// For every point: where on the inlet its air came in, and how long ago. The
+// computed velocity is followed upstream. Air that never came in has w = 0;
+// where it goes round and round behind a body, z is negative.
+export const origin = [
+  screen,
+  warp +
+    `uniform sampler3D flow; uniform float pace, size; uniform int layer, count; in vec2 uv; out vec4 color;
+vec3 at(vec3 p) { vec3 n = vec3(textureSize(flow, 0)); return texture(flow, ((p - airLow) / (airHigh - airLow) * (n - 1.) + .5) / n).xyz; }
+void main() {
+  vec3 p = placeOf(vec3(uv, (float(layer) + .5) / float(count))), n = vec3(textureSize(flow, 0)), first = p, span = airHigh - airLow;
+  float ds = .5 * min(span.x / n.x, min(span.y / n.y, span.z / n.z)), time = 0., far = first.x - airLow.x + size;
+  vec4 found = vec4(0); bool slow = false, round = true;
+  for (int k = 0; k < 1100; k++) {
+    if (float(k) * ds > far) break;
+    vec3 u = at(p); float s = length(u);
+    if (s < 2e-4 * pace) { slow = true; break; }
+    u = at(p - .5 * ds * u / s); s = length(u);
+    if (s < 2e-4 * pace) { slow = true; break; }
+    vec3 q = p - ds * u / s;
+    if (q.x <= airLow.x) {
+      float part = (p.x - airLow.x) / max(p.x - q.x, 1e-12);
+      q = mix(p, q, part);
+      color = vec4(q.y, q.z, time + part * ds / s, 1.);
+      return;
+    }
+    p = clamp(q, airLow, airHigh); time += ds / s;
+  }
+  color = vec4(0);
+  if (slow) return;
+  // It took a long way round. It circles unless it leaves with the stream.
+  p = first; far = airHigh.x - first.x + size;
+  for (int k = 0; k < 1100; k++) {
+    if (float(k) * ds > far) break;
+    vec3 u = at(p); float s = length(u);
+    if (s < 2e-4 * pace) break;
+    u = at(p + .5 * ds * u / s); s = length(u);
+    if (s < 2e-4 * pace) break;
+    p += ds * u / s;
+    if (p.x >= airHigh.x) return;
+  }
+  color.z = -1.;
+}`,
+];
+// How strongly the map stretches here. Threads of smoke that became thinner
+// than the samples of the map fade out instead of breaking up.
+export const ease = [
+  screen,
+  warp +
+    `uniform sampler3D map; uniform float thick, beat; uniform int layer; out vec4 color;
+void main() {
+  ivec3 i = ivec3(gl_FragCoord.xy, layer), n = textureSize(map, 0);
+  float sum = 0., good = 1., wait = 0., voxel = 1e9;
+  for (int k = 0; k < 3; k++) {
+    ivec3 e = ivec3(k == 0, k == 1, k == 2), u = min(i + e, n - 1), v = max(i - e, ivec3(0));
+    vec4 a = texelFetch(map, u, 0), b = texelFetch(map, v, 0);
+    float gap = placeOf((vec3(u) + .5) / vec3(n))[k] - placeOf((vec3(v) + .5) / vec3(n))[k], cell = gap / float(max(u[k] - v[k], 1));
+    good = min(good, min(a.w, b.w));
+    vec2 d = (a.xy - b.xy) / gap;
+    sum += dot(d, d); wait = max(wait, abs(a.z - b.z) * .5 / beat); voxel = min(voxel, cell);
+  }
+  float g = sqrt(sum), circling = 0.;
+  for (int k = 0; k < 27; k++) {
+    vec4 m = texelFetch(map, clamp(i + ivec3(k % 3, (k / 3) % 3, k / 9) - 1, ivec3(0), n - 1), 0);
+    circling += m.w < .5 && m.z < -.5 ? 1. / 27. : 0.;
+  }
+  color = vec4(good * smoothstep(.10, .40, thick / max(g, 1e-6) / voxel), good > .5 ? g : 1e3, good > .5 ? wait : 1., circling);
+}`,
+];
+const air = `
+uniform sampler3D map, ease, flow; uniform vec3 low, high; uniform vec4 duct, rake; uniform float rows, now, age, beat, milk, cross; uniform vec2 mix2; uniform int style;
+vec3 inRoom(vec3 p) { return (p - low) / (high - low); }
+float free(vec3 p) { vec3 n = vec3(textureSize(flow, 0)); return textureLod(flow, ((p - airLow) / (airHigh - airLow) * (n - 1.) + .5) / n, 0.).w; }
+// Smoke at a point, and how far the next smoke is away at least. The
+// eddy is the share of air that circles there and never came in.
+float smoke(vec3 p, out float gap, out float eddy) {
+  vec3 q = unitOf(p);
+  vec4 m = textureLod(map, q, 0.), e = textureLod(ease, q, 0.);
+  gap = 0.; eddy = 0.;
+  if (any(lessThan(q, vec3(0))) || any(greaterThan(q, vec3(1)))) return 0.;
+  eddy = smoothstep(.40, .66, e.a) * smoothstep(.2, .7, free(p));
+  if (m.w < .5) return 0.;
+  m.xyz /= m.w;
+  float phase = fract((now - m.z) / beat), front = smoothstep(0., .12 * beat, age - m.z);
+  if (front <= 0.) return 0.;
+  front *= smoothstep(.5, .95, m.w);
+  if (style == 1) {
+    // Dye let in at equal times over the whole section. It fades where its
+    // layers are thinner than the samples of the map, and when it gets old.
+    if (duct.z > 0. && length(p.yz - duct.xy) > duct.z * .995) return 0.;
+    return front * smoothstep(0., .03, phase) * smoothstep(.30, .05, phase) * smoothstep(.34, .08, e.b) * smoothstep(1.9, 1.1, m.z / cross);
+  }
+  vec2 o = m.xy - rake.xy;
+  // Rows of nozzles, one upright and one flat.
+  vec2 k = o - (clamp(floor(o / rake.z), -rows, rows - 1.) + .5) * rake.z, d2 = vec2(length(vec2(k.x, o.y)), length(vec2(o.x, k.y)));
+  float d = min(mix2.x > .01 ? d2.x : 1e9, mix2.y > .01 ? d2.y : 1e9);
+  vec2 body = smoothstep(vec2(2.1), vec2(.8), d2 / rake.w) * mix2;
+  front *= smoothstep(high.x, mix(high.x, low.x, .14), p.x);
+  gap = max(d - 2.1 * rake.w, 0.) / max(e.y, 1.);
+  float puff = smoothstep(0., .16, phase) * smoothstep(1., .34, phase);
+  return front * max(body.x, body.y) * e.x * mix(.30, 1., puff);
+}
+`;
+// Share of the key light that reaches each point through smoke and past the
+// body.
+export const veil = [
+  screen,
+  warp +
+    air +
+    `uniform vec3 toKey; uniform int layer, count; in vec2 uv; out vec4 color;
+void main() {
+  vec3 p = low + vec3(uv, (float(layer) + .5) / float(count)) * (high - low), b = (mix(low, high, step(0., toKey)) - p) / toKey;
+  float far = min(b.x, min(b.y, b.z)), size = high.y - low.y, dt = min(far, size) / 30., sum = 0., wall = 1., gap, eddy;
+  for (int k = 0; k < 30; k++) {
+    vec3 q = p + toKey * dt * (float(k) + .7);
+    sum += smoke(q, gap, eddy);
+    if (duct.z <= 0.) wall = min(wall, smoothstep(.0, .7, free(q)));
+  }
+  color = vec4(exp(-sum * dt * milk * .55) * mix(.06, 1., wall), 0, 0, 0);
+}`,
+];
+const world = `
+uniform mat3 pose; uniform vec3 low, high; uniform float tiles; uniform bool block; uniform sampler3D veil; uniform bool veiled;
+float keyAt(vec3 p) {
+  float t = veiled ? textureLod(veil, clamp((p - low) / (high - low), vec3(0), vec3(1)), 0.).r : 1.;
+  vec3 out2 = step(low - 1e-6, p) * step(p, high + 1e-6);
+  return mix(1., t, veiled ? out2.x * out2.y * out2.z : 0.);
+}
+`;
+// The room and the black glass table that the scene stands on, with fine
+// lines at round distances under the computed region.
+export const stand = [
+  screen,
+  room +
+    world +
+    `uniform mat4 back; uniform vec3 eye; uniform vec2 shift; uniform sampler2D mirror; in vec2 uv; out vec4 color;
+void main() {
+  vec4 a = back * vec4(uv * 2. - 1. + shift, -1., 1.), b = back * vec4(uv * 2. - 1. + shift, 1., 1.);
+  vec3 d = pose * normalize(b.xyz / b.w - a.xyz / a.w), o = pose * eye, lo = pose * low, hi = pose * high;
+  vec3 c = wall(d);
+  float t = (lo.y - o.y) / d.y;
+  if (t > 0. && o.y > lo.y) {
+    vec3 p = o + d * t; vec2 mid = .5 * (lo.xz + hi.xz), half2 = .5 * (hi.xz - lo.xz), q = p.xz - mid;
+    float size = length(hi - lo), far = dot(q, q) / (size * size);
+    // Light on the table: the key light minus the shadow of the scene.
+    float lit = keyAt(transpose(pose) * vec3(p.x, lo.y + .004 * (hi.y - lo.y), p.z));
+    if (block) {
+      vec3 e = (lo - p) / key, f = (hi - p) / key, mn = min(e, f), mx = max(e, f);
+      float s = max(max(mn.x, mn.z), 0.), r = min(mx.x, min(mx.y, mx.z));
+      lit *= 1. - .92 * smoothstep(0., .22 * (hi.y - lo.y), r - s);
+    }
+    vec2 gap = max(abs(q) - half2, 0.);
+    vec3 e = vec3(.030, .032, .036) * (lamp * key.y * lit * exp(-far * 2.2) + vec3(.10, .12, .15) * exp(-far));
+    vec2 g = (p.xz - lo.xz) / tiles, w = max(fwidth(g), vec2(1e-5)), l = abs(fract(g - .5) - .5) / w;
+    float line = 1. - smoothstep(.2, 1.1, min(l.x, l.y)), inside = 1. - smoothstep(0., .004 * size, max(gap.x, gap.y));
+    vec2 rim = abs(abs(q) - half2) / max(fwidth(q), vec2(1e-6));
+    e += vec3(.030, .036, .042) * inside * line * (1. - smoothstep(.15, .5, max(w.x, w.y))) * (.35 + .65 * lit);
+    vec3 seen = vec3(0);
+    vec2 px = 1. / vec2(textureSize(mirror, 0));
+    for (int k = 0; k < 9; k++) seen += textureLod(mirror, uv + (vec2(k % 3, k / 3) - 1.) * px * 1.2, 0.).rgb / 9.;
+    c = mix(c, e, exp(-far * .5)) + seen * schlick(-d.y, .045) * exp(-far * .6);
+  }
+  color = vec4(c, 1.);
+}`,
+];
+// A solid surface under the lamps. A value on it keeps the hue of its scale.
+export const skin = [
+  `uniform mat4 view; layout(location = 0) in vec3 at; layout(location = 1) in vec3 normal; layout(location = 2) in float value;
+out vec3 spot, face; out float v;
+void main() { spot = at; face = normal; v = value; gl_Position = view * vec4(at, 1.); }`,
+  room +
+    world +
+    `uniform vec3 eye, tone; uniform vec2 range; uniform sampler2D lut; uniform bool tinted; in vec3 spot, face; in float v; out vec4 color;
+void main() {
+  vec3 d = normalize(spot - eye), n = normalize(face);
+  if (dot(n, d) > 0.) n = -n;
+  float lit = keyAt(spot + n * .012 * length(high - low));
+  vec3 u = pose * n, w = pose * d, base = tinted ? decode(texture(lut, vec2(clamp((v - range.x) / (range.y - range.x), .002, .998), .5)).rgb) : tone;
+  float k = max(dot(u, key), 0.);
+  vec3 c = base * (lamp * k * lit * .72 + vec3(.30, .33, .37) * (.62 + .38 * u.y));
+  c += lamps(reflect(w, u)) * min(schlick(-dot(u, w), .04), .22) * .6;
+  color = vec4(c, 1.);
+}`,
+];
+const cloud = `
+uniform sampler3D cloud; uniform vec3 low, high; uniform vec2 window; uniform vec4 duct;
+// Red holds value × mask and green the mask, so walls do not bleed.
+vec2 probe(vec3 p) {
+  vec3 n = vec3(textureSize(cloud, 0));
+  vec2 s = texture(cloud, ((p - low) / (high - low) * (n - 1.) + .5) / n).rg;
+  return vec2(s.g > 0. ? s.r / s.g : 0., s.g);
+}
+vec3 decode(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
+`;
+// A measuring plane: its colours equal the scale and carry no light.
+export const plate = [
+  `uniform mat4 view; uniform vec3 corner, right, up; out vec3 at;
+void main() {
+  at = corner + right * float(gl_VertexID & 1) + up * float(gl_VertexID >> 1);
+  gl_Position = view * vec4(at, 1.);
+}`,
+  cloud +
+    `uniform sampler2D lut; uniform float bands, shade; in vec3 at; out vec4 color;
+void main() {
+  vec2 s = probe(at);
+  if (s.g < .34) discard;
+  if (duct.z > 0.) { float r = length(at.yz - duct.xy); if (r > duct.z || r < duct.w) discard; }
+  float t = clamp((s.r - window.x) / (window.y - window.x), 0., 1.);
+  vec3 c = decode(texture(lut, vec2((t * 255. + .5) / 256., .5)).rgb);
+  if (bands > 0.) {
+    float q = t * bands, w = fwidth(q), d = abs(fract(q - .5) - .5) / max(w, 1e-6);
+    c = mix(c, c * .3, .6 * (1. - smoothstep(.35, 1.25, d)));
+  }
+  color = vec4(c * shade, 1.);
+}`,
+];
+// Streamlines as lit cords. The bright beat runs with the flow.
+export const cord = [
+  `uniform mat4 view; uniform vec3 eye; uniform float width;
+layout(location = 0) in vec3 at; layout(location = 1) in vec3 dir; layout(location = 2) in vec4 data;
+out float side, time, pace, ends; out vec3 normal, across, spot;
+void main() {
+  side = data.x; time = data.y; pace = data.z; ends = data.w; spot = at;
+  vec3 w = normalize(eye - at);
+  across = normalize(cross(dir, w)); normal = normalize(cross(across, dir));
+  gl_Position = view * vec4(at + across * side * width, 1.);
+}`,
+  room +
+    world +
+    `uniform float clock, period; uniform vec3 tone; uniform bool plain; uniform sampler2D lut; in float side, time, pace, ends; in vec3 normal, across, spot; out vec4 color;
+void main() {
+  if (ends < .02) discard;
+  vec3 base = plain ? tone : decode(texture(lut, vec2(clamp(pace, .002, .998), .5)).rgb);
+  float beat = period > 0. ? pow(fract(time / period - clock), 5.) : 0., s = clamp(side, -1., 1.);
+  vec3 n = pose * normalize(across * s + normal * sqrt(max(0., 1. - s * s)));
+  vec3 c = base * (lamp * max(dot(n, key), 0.) * .8 * keyAt(spot) + vec3(.34, .36, .40)) + vec3(.10) * pow(max(dot(n, normalize(key + pose * normal)), 0.), 24.);
+  color = vec4(plain ? c * (.75 + .9 * beat) : mix(c, vec3(.9), .5 * beat), 1.);
+}`,
+];
+// Threads of smoke as nested tubes of paths. The volume between two tubes
+// carries the same smoke all the way, so a thread that the flow stretches to
+// a film turns faint, as real smoke does. Each picture draws every layer at
+// another depth (`inner`), and their mean is smooth.
+export const thread = [
+  `uniform sampler2D paths; uniform int rings, around, shells; uniform float inner; uniform mat4 view;
+out vec3 spot, normal; out float q, span, time, live;
+vec4 one(int row, int rim, int ring) { return texelFetch(paths, ivec2(clamp(ring, 0, rings - 1), row * around + (rim + around) % around), 0); }
+vec3 at(int row, int rim, int ring) { return mix(one(row, rim, ring).xyz, one(row + 1, rim, ring).xyz, inner); }
+void main() {
+  int k = gl_InstanceID % around, layer = (gl_InstanceID / around) % shells, row = gl_InstanceID / (around * shells) * (shells + 1) + layer;
+  int i = gl_VertexID >> 1, rim = k + (gl_VertexID & 1);
+  vec4 a = one(row, rim, i), b = one(row + 1, rim, i);
+  vec3 out2 = b.xyz - a.xyz;
+  normal = cross(at(row, rim, i + 1) - at(row, rim, i - 1), at(row, rim + 1, i) - at(row, rim - 1, i));
+  normal = length(normal) > 0. ? normalize(normal) : vec3(0, 1, 0);
+  if (dot(normal, out2) < 0.) normal = -normal;
+  spot = mix(a.xyz, b.xyz, inner); span = dot(out2, normal); time = mix(a.w, b.w, inner);
+  q = (float(layer) + inner) / float(shells); live = min(a.w, b.w) < 0. ? 0. : 1.;
+  gl_Position = view * vec4(spot, 1.);
+}`,
+  room +
+    world +
+    `uniform vec3 eye, toKey; uniform float now, age, beat, milk, strength, tint, thin; uniform sampler3D cloud; uniform sampler2D lut; uniform vec2 window;
+in vec3 spot, normal; in float q, span, time, live; out vec4 color;
+void main() {
+  if (live < .999) discard;
+  float front = smoothstep(0., .12 * beat, age - time) * smoothstep(high.x, mix(high.x, low.x, .14), spot.x);
+  if (front <= 0.) discard;
+  vec3 d = normalize(spot - eye), n = normalize(normal);
+  float phase = fract((now - time) / beat), puff = smoothstep(0., .16, phase) * smoothstep(1., .34, phase);
+  // A ray crosses a round layer over a limited length, even at its rim. Films
+  // are drawn fainter than they are, or they would hide what they wrap.
+  float o = exp(-3.4 * q * q) * smoothstep(1., .8, q) * pow(clamp(span / thin, 0., 1.), .9) * front * mix(.30, 1., puff) * strength * milk * span / max(abs(dot(n, d)), mix(.5, .16, q));
+  float form = mix(.46, 1.42, smoothstep(-1., .9, dot(n, toKey) * smoothstep(0., .8, q))), glance = dot(pose * d, key);
+  float lobe = .9 + .9 * pow(max(glance, 0.), 4.) + .2 * max(-glance, 0.);
+  vec3 tone = vec3(.80, .85, .92);
+  if (tint > 0.) {
+    vec3 s = vec3(textureSize(cloud, 0)); vec2 v = textureLod(cloud, ((spot - low) / (high - low) * (s - 1.) + .5) / s, 0.).rg;
+    tone = mix(tone, decode(texture(lut, vec2(clamp((v.r / max(v.g, 1e-4) - window.x) / (window.y - window.x), .002, .998), .5)).rgb) * 1.5, tint);
+  }
+  color = vec4(tone * (lamp * keyAt(spot) * form * lobe * .74 + vec3(.075, .09, .115)), 1.) * o;
+}`,
+];
+// The gathered threads over the picture behind them.
+export const mist = [
+  screen,
+  `uniform sampler2D map; in vec2 uv; out vec4 color;
+void main() {
+  vec4 m = texelFetch(map, ivec2(gl_FragCoord.xy), 0);
+  float a = 1. - exp(-m.a);
+  color = vec4(m.rgb / max(m.a, 1e-5) * a, a);
+}`,
+];
+// Dye in a pipe, or the air that circles behind a body, in front of the solid
+// picture.
+export const drift = [
+  screen,
+  room +
+    warp +
+    air +
+    `uniform mat3 pose; uniform mat4 back; uniform vec3 eye, toKey, boxLow, boxHigh; uniform vec2 shift; uniform float turn, thick; uniform vec3 dye; uniform int steps; uniform sampler2D solid, depth; uniform sampler3D veil; uniform sampler3D cloud; uniform sampler2D lut; uniform vec2 window; uniform float tint;
+in vec2 uv; out vec4 color;
+float hash(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+void main() {
+  vec4 base = texelFetch(solid, ivec2(gl_FragCoord.xy), 0); float z = texelFetch(depth, ivec2(gl_FragCoord.xy), 0).r;
+  vec2 q = uv * 2. - 1. + shift;
+  vec4 a = back * vec4(q, -1., 1.), b = back * vec4(q, z * 2. - 1., 1.);
+  vec3 o = eye, e = b.xyz / b.w; float stop = z < 1. ? length(e - o) : 1e9;
+  vec3 d = normalize((back * vec4(q, 1., 1.)).xyz / (back * vec4(q, 1., 1.)).w - a.xyz / a.w);
+  vec3 f = (boxLow - o) / d, g = (boxHigh - o) / d, mn = min(f, g), mx = max(f, g);
+  float s = max(max(mn.x, mn.y), max(mn.z, 0.)), end = min(min(mx.x, mx.y), min(mx.z, stop));
+  if (duct.z > 0.) {
+    vec2 c = o.yz - duct.xy; float A = dot(d.yz, d.yz), B = dot(c, d.yz), C = dot(c, c) - duct.z * duct.z, D = B * B - A * C;
+    if (D <= 0.) { color = base; return; }
+    s = max(s, (-B - sqrt(D)) / A); end = min(end, (-B + sqrt(D)) / A);
+  }
+  if (end <= s) { color = base; return; }
+  float fine = (end - s) / float(steps), t = s + fine * fract(hash(gl_FragCoord.xy) + turn), clear = 1., gap, eddy;
+  vec3 sum = vec3(0), w = pose * d;
+  float glance = dot(w, key), phase = .9 + .9 * pow(max(glance, 0.), 4.) + .2 * max(-glance, 0.);
+  for (int k = 0; k < steps && t < end && clear > .015; k++) {
+    vec3 p = o + d * t;
+    float r = smoke(p, gap, eddy), dt = fine;
+    if (style == 0) r = 0.;
+    if (eddy > .01) {
+      // Air that circles behind the body, dyed. Denser dye would hide it.
+      float lit = textureLod(veil, inRoom(p), 0.).r, o2 = 1. - exp(-eddy * dt * thick);
+      sum += clear * o2 * dye * (lamp * (.3 + .7 * lit) * .62 + vec3(.24, .24, .26));
+      clear *= 1. - o2;
+    }
+    if (r > .004) {
+      float lit = textureLod(veil, inRoom(p), 0.).r;
+      vec3 tone = vec3(.80, .85, .92);
+      if (tint > 0.) {
+        vec3 n = vec3(textureSize(cloud, 0)); vec2 v = textureLod(cloud, (inRoom(p) * (n - 1.) + .5) / n, 0.).rg;
+        tone = mix(tone, decode(texture(lut, vec2(clamp((v.r / max(v.g, 1e-4) - window.x) / (window.y - window.x), .002, .998), .5)).rgb) * 1.5, tint);
+      }
+      float o2 = 1. - exp(-r * dt * milk);
+      sum += clear * o2 * tone * (lamp * lit * phase * .74 + vec3(.075, .09, .115));
+      clear *= 1. - o2;
+    }
+    t += dt;
+  }
+  color = vec4(sum + clear * base.rgb, 1.);
+}`,
+];
+// The wall of a round pipe.
+export const shell = [
+  skin[0],
+  room +
+    `uniform mat3 pose; uniform vec3 eye; uniform float side; in vec3 spot, face; in float v; out vec4 color;
+void main() {
+  vec3 d = normalize(spot - eye), n = normalize(face);
+  bool front = dot(n, d) < 0.;
+  if (front != side > 0.) discard;
+  if (!front) n = -n;
+  vec3 u = pose * n, w = pose * d;
+  float c = -dot(u, w), F = schlick(c, .04), edge = smoothstep(.42, .06, c);
+  vec3 light = lamps(reflect(w, u)) * F * (front ? .42 : .2) + vec3(.09, .14, .15) * edge * edge * (front ? 1. : .5);
+  color = vec4(light, clamp(F * .3 + .22 * edge, 0., 1.) * (front ? 1. : .6));
+}`,
+];
+// Values as fog, or one surface of equal value.
+export const fog = [
+  screen,
+  room +
+    cloud.replace(/vec3 decode[^\n]*\n/, '') +
+    `uniform mat3 pose; uniform mat4 back; uniform sampler2D lut, depth; uniform float amount, level, twoSided, turn; uniform bool iso, haze;
+uniform vec3 eye; uniform vec2 shift; in vec2 uv; out vec4 color;
+float hash(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+float unit(float v) { return clamp((v - window.x) / (window.y - window.x), 0., 1.); }
+vec3 paint(float t) { return decode(texture(lut, vec2((t * 255. + .5) / 256., .5)).rgb); }
+vec3 spot(float z) { vec4 p = back * vec4(uv * 2. - 1. + shift, z * 2. - 1., 1.); return p.xyz / p.w; }
+void main() {
+  vec3 a = spot(0.), b = spot(texelFetch(depth, ivec2(gl_FragCoord.xy), 0).r), d = b - a;
+  vec3 p = (low - a) / d, q = (high - a) / d, mn = min(p, q), mx = max(p, q);
+  float s = max(max(mn.x, mn.y), max(mn.z, 0.)), e = min(min(mx.x, mx.y), min(mx.z, 1.));
+  if (e <= s) discard;
+  const int N = 150;
+  float dt = (e - s) / float(N), t = s + dt * fract(hash(gl_FragCoord.xy) + turn), len = length(d) * dt / length(high - low) * 2.;
+  vec3 sum = vec3(0); float clear = 1., last = 0.; bool had = false;
+  for (int k = 0; k < N && clear > .02; k++, t += dt) {
+    vec3 at = a + d * t; vec2 v = probe(at);
+    if (duct.z > 0.) { float r = length(at.yz - duct.xy); if (r > duct.z || r < duct.w) v.g = 0.; }
+    if (v.g < .5) { had = false; continue; }
+    if (iso && had && (last - level) * (v.r - level) < 0.) {
+      vec3 h = a + d * (t - dt * (v.r - level) / (v.r - last)), g = 1. / vec3(textureSize(cloud, 0)) * (high - low);
+      vec3 n = vec3(probe(h + vec3(g.x, 0, 0)).r - probe(h - vec3(g.x, 0, 0)).r, probe(h + vec3(0, g.y, 0)).r - probe(h - vec3(0, g.y, 0)).r,
+        probe(h + vec3(0, 0, g.z)).r - probe(h - vec3(0, 0, g.z)).r) / g;
+      n = pose * (length(n) > 0. ? normalize(n) : vec3(0, 1, 0));
+      vec3 w = pose * normalize(h - eye);
+      if (dot(n, w) > 0.) n = -n;
+      float rim = pow(1. + dot(n, w), 2.), o = .34 + .42 * rim;
+      vec3 c = paint(unit(level)) * (lamp * .6 * max(dot(n, key), 0.) + .34) + lamps(reflect(w, n)) * schlick(-dot(n, w), .04) * .8;
+      sum += clear * o * c; clear *= 1. - o;
+    }
+    last = v.r; had = true;
+    if (haze) {
+      float u = unit(v.r), k2 = twoSided > .5 ? abs(u * 2. - 1.) : u, o = 1. - exp(-amount * k2 * k2 * k2 * len * 14.);
+      sum += clear * o * paint(u); clear *= 1. - o;
+    }
+  }
+  color = vec4(sum, 1. - clear);
+}`,
+];
+
 // ---- the way to the screen ------------------------------------------------
 // The mean over all samples so far. Bright points weigh less, so that edges
 // against a lamp stay smooth.
@@ -429,15 +842,15 @@ void main() {
   color = vec4(c * amount, 1.);
 }`,
 ];
-// Values up to .8 pass unchanged, so colours that carry values stay equal to
-// their scale. Brighter light bends towards white.
+// Light up to `knee` passes unchanged, so colours that carry values stay
+// equal to their scale. Brighter light bends towards white.
 export const finish = [
   screen,
-  `uniform sampler2D map, glow; uniform float bloom, corner, seed; in vec2 uv; out vec4 color;
+  `uniform sampler2D map, glow; uniform sampler2D depth; uniform float bloom, corner, seed, knee; uniform bool deep; in vec2 uv; out vec4 color;
 vec3 tone(vec3 c) {
   float m = max(c.r, max(c.g, c.b));
-  if (m <= .8) return c;
-  float to = 1. - .04 / (m - .6);
+  if (m <= knee) return min(c, 1.);
+  float r = 1. - knee, to = 1. - r * r / (m - knee + r);
   return mix(c * to / m, vec3(to), 1. - 1. / (.15 * (m - to) + 1.));
 }
 float grain(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
@@ -449,6 +862,7 @@ void main() {
   c *= 1. - corner * smoothstep(.16, .62, dot(q, q));
   c = tone(c);
   c = mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c));
-  color = vec4(c + (grain(gl_FragCoord.xy + seed) - .5) / 255., 1.) * s.a;
+  color = vec4(c + (grain(gl_FragCoord.xy + seed) - .5) / 255., 1.);
+  gl_FragDepth = deep ? texelFetch(depth, ivec2(gl_FragCoord.xy), 0).r : 1.;
 }`,
 ];
