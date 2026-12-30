@@ -163,7 +163,7 @@ export function regime(key, p) {
   else if (inside && re < 1) text = 'とてもゆっくりした、なめらかな流れです。この計算の対象です。';
   else if (inside)
     text = isBody(p)
-      ? '後ろの渦が落ち着いた流れです。この計算の対象です。'
+      ? '時間がたっても形の変わらない流れです。この計算の対象です。'
       : 'なめらかに流れる範囲です。この計算の対象です。';
   else
     text = isBody(p)
