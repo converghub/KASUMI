@@ -10,7 +10,11 @@
 
 ## 物体に働く力や熱量を調べる
 
-Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波・気液固・曲面連成を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+
+## 実際の加熱と数値計算の誤差を分ける
+
+[曲面連成の例題](kasumi-cae/README.md#三相衝撃と測定の復元)では、せん断のある流れと衝撃波、表面張力、固体の変形を扱います。熱積分2件と比較計算3件を保存し、観測表だけから5種類の加熱と空間・時間・反復の誤差を復元できます。[第40稿](research/records/hull/README.md)では保存した値の誤差上限と、同じ測定では区別できない解から求まる下限を示します。[第41稿](research/records/adaptive/README.md)では、全格子の出力を知った場合と同じ最悪誤差に5回の測定で届く条件を証明しました。対象は[所定の解族](research/records/realization/README.md)です。読み込んだ任意の形状に対する場全体の誤差は未保証です。
 
 ## 5種類の熱を測れば、渦の強さが分かるか
 

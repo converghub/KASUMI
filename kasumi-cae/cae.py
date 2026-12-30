@@ -104,6 +104,49 @@ def main():
         "worker", help="internal child process for the local application"
     )
     a.add_argument("folder", type=Path)
+    a = sub.add_parser(
+        "thermo",
+        help="certify shock heating from an exact caloric CSV, exit 1 on a proved contradiction",
+    )
+    a.add_argument("--table", type=Path, required=True)
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--left", type=int, default=1, help="upstream row, starting at 1")
+    a.add_argument("--right", type=int, default=2, help="downstream row, starting at 1")
+    a.add_argument(
+        "--t", default="", help="reciprocal of a global Hessian bound, e.g. 1/3"
+    )
+    a.add_argument("--pressure", default="0", help="strict pressure floor at the query")
+    a.add_argument(
+        "--temperature", default="0", help="strict temperature floor at the query"
+    )
+    a.add_argument("--digits", type=int, default=12)
+    a = sub.add_parser(
+        "verify-thermo",
+        help="check a saved certificate without invoking Lean or the search",
+    )
+    a.add_argument("directory", type=Path)
+    a = sub.add_parser(
+        "survey", help="recover the signed arc budget from three or five readings alone"
+    )
+    a.add_argument("--table", type=Path, required=True)
+    a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--layers", type=int, help="target spatial layers per material")
+    a.add_argument("--steps", type=int, help="target time steps")
+    a.add_argument("--sweeps", type=int, help="target residual sweeps per step")
+    a = sub.add_parser(
+        "verify-survey", help="recompute a standalone measurement inversion"
+    )
+    a.add_argument("directory", type=Path)
+    a = sub.add_parser("flux", help="bound normal-shock heat flux from a velocity drop")
+    a.add_argument("--gamma", required=True, help="ratio of specific heats, above one")
+    a.add_argument("--rho", required=True, help="upstream density")
+    a.add_argument("--drop", required=True, help="positive normal velocity decrease")
+    a.add_argument("--mach", help="upstream shock-relative normal Mach, above one")
+    a.add_argument("--heat", help="measured thermal flux after isentropic subtraction")
+    a.add_argument("--terms", type=int, default=32, help="retained terms from 0 to 256")
+    a.add_argument("--out", type=Path, help="new directory for replay and Lean proof")
+    a = sub.add_parser("verify-flux", help="replay a saved normal-shock calculation")
+    a.add_argument("directory", type=Path)
     a = sub.add_parser("serve", help="start loopback application")
     a.add_argument("--root", type=Path, default=pr.ROOT / "build" / "runs")
     a.add_argument("--open", action="store_true")
@@ -119,6 +162,88 @@ def main():
             return int(not status["passed"])
         if args.action == "worker":
             return calculate(args.folder, True)
+        if args.action in ("thermo", "verify-thermo"):
+            from solvers import thermo_archive as ta
+
+            if args.action == "thermo":
+                raw = ta.read(args.table, ta.CASE_BYTES).decode("utf-8-sig")
+                result, files = ta.analyze(
+                    {
+                        "table": raw,
+                        "left": args.left,
+                        "right": args.right,
+                        "t": args.t,
+                        "pressure": args.pressure,
+                        "temperature": args.temperature,
+                        "digits": args.digits,
+                    }
+                )
+                ta.save(args.out, files)
+            else:
+                result = ta.verify(args.directory)
+            print(
+                json.dumps(
+                    {
+                        "status": result["status"],
+                        "rows": result["rows"],
+                        "heat": result.get("heat"),
+                        "certificate": "checked",
+                        "lean": "source only",
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return int(args.action == "thermo" and result["status"] == "inconsistent")
+        if args.action in ("survey", "verify-survey"):
+            from solvers import survey_archive as sa
+
+            if args.action == "survey":
+                result = sa.run(
+                    args.table, args.out, args.layers, args.steps, args.sweeps
+                )
+            else:
+                result = sa.verify(args.directory)
+            print(
+                json.dumps(
+                    {
+                        "compatibility": result["compatibility"]["kind"],
+                        "joint": result["joint"]["kind"],
+                        "exact_minimax": [
+                            k
+                            for k, v in result["joint"]["estimates"].items()
+                            if v["optimal"]
+                        ],
+                        **{
+                            k: result[k]
+                            for k in (
+                                "status",
+                                "mode",
+                                "grid",
+                                "saved_limit",
+                                "inconsistent",
+                            )
+                        },
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            return int(args.action == "survey" and result["status"] == "inconsistent")
+        if args.action in ("flux", "verify-flux"):
+            from solvers import cubic_archive
+
+            if args.action == "flux":
+                result, files = cubic_archive.analyze(
+                    {
+                        key: getattr(args, key)
+                        for key in ("gamma", "rho", "drop", "mach", "terms", "heat")
+                    }
+                )
+                if args.out:
+                    cubic_archive.save(args.out, files)
+            else:
+                result = cubic_archive.verify(args.directory)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return int(args.action == "flux" and result["compatibility"] == "excluded")
         if args.action == "models":
             print(json.dumps(pr.SPECS, ensure_ascii=False, indent=2))
         if args.action == "serve":

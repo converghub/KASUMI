@@ -14,13 +14,15 @@ from math import isfinite
 from pathlib import Path
 from time import perf_counter
 
-from solvers import shock, steady, water
+from solvers import arc, impact, shock, steady, water
+
+UNSTEADY = {"water": water, "shock": shock, "impact": impact, "arc": arc}
 
 ROOT = Path(__file__).resolve().parent
 SPECS = {
     key: spec
     | {"integers": [row[0] for row in spec["parameters"] if type(row[3]) is int]}
-    for key, spec in {**steady.SPECS, "water": water.SPEC, "shock": shock.SPEC}.items()
+    for key, spec in (steady.SPECS | {k: v.SPEC for k, v in UNSTEADY.items()}).items()
 }
 EXTENSIONS = {
     "solid": (".step", ".stp", ".stl", ".obj"),
@@ -109,7 +111,7 @@ def checked(key, p):
     if key in steady.SPECS:
         steady.validate(key, values)
     else:
-        (water if key == "water" else shock).validate(values)
+        UNSTEADY[key].validate(values)
     return values
 
 
@@ -247,15 +249,18 @@ def datafiles(folder):
         for f in folder.iterdir()
         if f.is_file()
         and not f.is_symlink()
-        and f.suffix
-        in {".csv", ".json", ".vtk", ".vtu", ".npz", *sum(EXTENSIONS.values(), ())}
+        and (
+            f.suffix
+            in {".csv", ".json", ".vtk", ".vtu", ".npz", *sum(EXTENSIONS.values(), ())}
+            or f.name in {"arc-material.lean", "arc-survey.lean"}
+        )
         and f.name not in ("progress.json", "receipt.json")
         and not f.name.startswith(".")
     )
 
 
 def verify(folder):
-    """Check output hashes and both integer statements without a PDE solve."""
+    """Check output hashes and replay the applicable numerical certificates."""
     folder = Path(folder)
     receipt = load(folder / "receipt.json")
     if {p.name: digest(p) for p in datafiles(folder)} != receipt["files"]:
@@ -269,6 +274,22 @@ def verify(folder):
     ):
         raise ValueError("検査記録と出力が一致しません。")
     steady_case = case["model"] in steady.SPECS
+    if case["model"] == "impact":
+        from solvers.impact_report import replay as replay_impact
+
+        replay_impact(checked("impact", case["parameters"]), folder, report)
+    elif "impact" in report or "impact-intervals.json" in receipt["files"]:
+        raise ValueError("連成衝撃の記録と解析の種類が一致しません。")
+    if case["model"] == "arc":
+        from solvers.arc_report import replay as replay_arc
+
+        replay_arc(checked("arc", case["parameters"]), folder, report)
+    elif (
+        "arc" in report
+        or {"arc-intervals.json", "arc-material.lean", "arc-survey.lean"}
+        & receipt["files"].keys()
+    ):
+        raise ValueError("円弧界面の記録と解析の種類が一致しません。")
     if steady_case:
         from solvers.certify import displayed, replay
         from solvers.recovery import axes
@@ -322,6 +343,8 @@ def verify(folder):
     return dict(
         files=len(receipt["files"]),
         graph=steady_case,
+        **({"impact": True} if case["model"] == "impact" else {}),
+        **({"arc": True} if case["model"] == "arc" else {}),
         same_sources=receipt.get("sources") == source_info(),
         **summary(report),
     )
@@ -343,7 +366,7 @@ def execute(folder, progress):
     if key in steady.SPECS:
         report = steady.solve(key, p, folder, progress)
     else:
-        report = (water if key == "water" else shock).solve(p, folder, progress)
+        report = UNSTEADY[key].solve(p, folder, progress)
     report["quality"] = summary(report)
     report["axes"] = axis_info(folder, report)
     by_id = {m[0]: m for m in report["metrics"]}

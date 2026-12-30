@@ -3,12 +3,12 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROOFS = HERE / 'proofs'
@@ -30,7 +30,7 @@ def closure(roots):
         if not re.fullmatch(r'[A-Za-z0-9_]+', name):
             raise ValueError(name)
         local.add(name)
-        for dep in re.findall(r'^import (\S+)$', (SOURCES/(name+'.lean')).read_text(), re.M):
+        for dep in re.findall(r'^import (\S+)$', (SOURCES/(name+'.lean')).read_text(), re.MULTILINE):
             visit(dep)
 
     for name in roots:
@@ -47,6 +47,21 @@ def digest(local, base=PROOFS):
     for path in paths(local):
         h.update(path.encode() + b'\0' + hashlib.sha256((base/path).read_bytes()).digest())
     return h.hexdigest()
+
+
+def replay_stack():
+    """Set the main-thread stack only in the aggregate verification shell."""
+    import resource
+
+    # lean -s changes worker stacks. The kernel replay started by --run
+    # also needs room on the main thread. Never lower a user's limit.
+    soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    kib = 48 * 1024
+    if hard != resource.RLIM_INFINITY:
+        kib = min(kib, hard // 1024)
+    if soft == resource.RLIM_INFINITY or soft >= kib * 1024:
+        return ''
+    return f'ulimit -Ss {kib}\n'
 
 
 def main():
@@ -113,7 +128,8 @@ def main():
             launcher.parent.mkdir()
             launcher.write_text('#!/bin/sh\nexec "$KASUMI_LEAN" -s65536 "$@"\n')
             launcher.chmod(0o700)
-            stack = ('KASUMI_LEAN=$(type -P lean)\n'
+            stack = (replay_stack() +
+                     'KASUMI_LEAN=$(type -P lean)\n'
                      'export KASUMI_LEAN PATH="$root/../bin:$PATH"\n')
         lake('bash', '-eu', '-c',
              stack + 'export LEAN_PATH="$out:$1:$LEAN_PATH"\nexec "$2" -B "$3" "$4"',
@@ -135,7 +151,7 @@ def main():
     if opt.keep:
         compiled = {n: hashlib.sha256((logs/'olean'/(n+'.olean')).read_bytes()).hexdigest()
                     for n in local}
-        (logs/'compiled.json').write_text(json.dumps(dict(sources=fingerprint, modules=compiled),
+        (logs/'compiled.json').write_text(json.dumps({'sources': fingerprint, 'modules': compiled},
                                                       indent=2, sort_keys=True)+'\n')
     if opt.record:
         record.mkdir(parents=True, exist_ok=True)

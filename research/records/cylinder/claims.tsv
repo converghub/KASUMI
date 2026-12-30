@@ -1,0 +1,902 @@
+theorem	module	declaration
+1 One joint experiment	ImpactCylinderRim	Kasumi.Impact.Atlas.Cylinder.fourfold_mach
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRim	Kasumi.Impact.Atlas.Cylinder.all_mach_experiment
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.flight_complete
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.all_mach
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.mach_formula
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.normal_formula
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.curl_formula
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.arbitrary_speed
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.side_pressure
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.pressure_iff
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.calibrated
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.lab_zero
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.design
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.realize
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimTrace	Kasumi.Impact.Atlas.Cylinder.wave_point
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimTrace	Kasumi.Impact.Atlas.Cylinder.wave_adjacent
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimTrace	Kasumi.Impact.Atlas.Cylinder.wave_traces
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimTrace	Kasumi.Impact.Atlas.Cylinder.wave_location
+Theorem 1 Laboratory Mach number and curl	ImpactCylinderRimTrace	Kasumi.Impact.Atlas.Cylinder.wave_contact
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.boundary_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.boundary_load
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.cross_formula
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.cross_location
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.face_cross
+Theorem 1 Translating weak solution	ImpactCylinderRimCross	Kasumi.Impact.Atlas.Cylinder.cross_power
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.thermo_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.entropy_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.heat_current_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.entropy_flux_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.mixture_flux_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.integral_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.entropy_integral
+Theorem 1 Translating weak solution	ImpactCylinderRimCurrent	Kasumi.Impact.Atlas.Cylinder.mixture_integral
+Theorem 1 Translating weak solution	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.dissipative_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.each_iff
+Theorem 1 Translating weak solution	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.combined_iff
+Theorem 1 Translating weak solution	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.volume_entropy_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.flight_entropy_balance
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.spatial
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.smooth_flight
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_law
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_distribution
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_measurable
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.pull_origin
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.tag_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_frame
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_present
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_attached
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_conserves
+Theorem 1 Translating weak solution	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_sum
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.advect_area
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.advect_storage
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.advect_momentum_work
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.advect_energy_work
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.power_probe
+2 Weak equations and surface terms	ImpactCylinder	Kasumi.Impact.Atlas.Cylinder.transverse_detectable
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_graph
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_face
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.chart_perturbed
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_slope
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_conormal
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_jacobian
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_normal
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_time
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_velocity
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_ratio
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_curvature
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_force
+2 Weak equations and surface terms	ImpactCylinderBoost	Kasumi.Impact.Atlas.Cylinder.advect_power
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_height
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_graph
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_face
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_jacobian
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_normal
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_velocity
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_curvature
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_curvature_eq
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_force
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_power
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_time
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.moving_power_eq
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.transverse_power
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.transverse_power_ne
+2 Weak equations and surface terms	ImpactCylinderMoving	Kasumi.Impact.Atlas.Cylinder.lateral_power_ne
+2 Weak equations and surface terms	ImpactCylinderRimCovariance	Kasumi.Impact.Atlas.Cylinder.total_power_frame
+2 Weak equations and surface terms	ImpactCylinderRimCovariance	Kasumi.Impact.Atlas.Cylinder.surface_power_frame
+2 Weak equations and surface terms	ImpactCylinderRimCovariance	Kasumi.Impact.Atlas.Cylinder.attachment_frame
+2 Weak equations and surface terms	ImpactCylinderRimCovariance	Kasumi.Impact.Atlas.Cylinder.attached_frame_iff
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.first_variation_vector
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_rule
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_potential
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_force
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_power
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transport_isotropic
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_storage
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_momentum_work
+2 Weak equations and surface terms	ImpactCylinderRimEnergy	Kasumi.Impact.Atlas.Cylinder.transported_energy_work
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.transported_presents
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.transported_stamp
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.transported_chart
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.transported_packet
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.packet_force
+2 Weak equations and surface terms	ImpactCylinderRimLayer	Kasumi.Impact.Atlas.Cylinder.packet_power
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.band_core
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.band_spatial
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.window_frame
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.band_sample
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.band_contains
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.footprint_iff
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.footprint_volume
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimBox	Kasumi.Impact.Atlas.Cylinder.band_cut
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimElliptic	Kasumi.Impact.Atlas.Cylinder.active_flux
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.integrate_force
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.integrate_momentum
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.integrate_energy
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.net_transfer
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimFubini	Kasumi.Impact.Atlas.Cylinder.footprint_measurable
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimFubini	Kasumi.Impact.Atlas.Cylinder.separate
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimFubini	Kasumi.Impact.Atlas.Cylinder.integrate_band
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInterior	Kasumi.Impact.Atlas.Cylinder.interior_limit
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInterior	Kasumi.Impact.Atlas.Cylinder.interior_accounts
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInterior	Kasumi.Impact.Atlas.Cylinder.cell_tests
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInverse	Kasumi.Impact.Atlas.Cylinder.gain_equations
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInverse	Kasumi.Impact.Atlas.Cylinder.scalar_diamond
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInverse	Kasumi.Impact.Atlas.Cylinder.half_region
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimInverse	Kasumi.Impact.Atlas.Cylinder.band_bound
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimNet	Kasumi.Impact.Atlas.Cylinder.interior_flux
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimNet	Kasumi.Impact.Atlas.Cylinder.surface_cell
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.signal
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.band_gains
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.unseen_vertical
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.unseen_lateral
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.vertical_minimax
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimOptimal	Kasumi.Impact.Atlas.Cylinder.lateral_minimax
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.surface_power
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.active_iff
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.open_chamber
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.crossing_in
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.target_test
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.root_square
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.root_derivative
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.work_derivative
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.power_primitive
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.work_formula
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimPrimitive	Kasumi.Impact.Atlas.Cylinder.force_profile
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.chamber_inside
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.lab_reading
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.lift_pos
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.detect_at
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.detection_iff
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_compact
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_law
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.entropy_sum
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.entropy_outlet
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_report
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_balance
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.entropy_in_band
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_center
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_even
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_outer
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_lower
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_upper
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.root_strict
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.wide
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.left_band
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.right_band
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.gains
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.full_transfer
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.half_transfer
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimWitness	Kasumi.Impact.Atlas.Cylinder.power_combination
+Theorem 2 Two halves of a moving arc	ImpactCylinderRimWitness	Kasumi.Impact.Atlas.Cylinder.simultaneous_probe
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.pressure_mode
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.shock_mode
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.no_sliding
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.mode_regular
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.no_volume
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.measurable_heat
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.five
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.budget_zero
+3 Shock through four layers	ImpactCurvedHeat	Kasumi.Impact.Atlas.Curved.five_values
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.sound_nice
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.sound_pos
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.level_on_front
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.split_reading
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.mode_integral
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.heating
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.work_integral
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.reading_integral
+3 Shock through four layers	ImpactCurvedIntegral	Kasumi.Impact.Atlas.Curved.reading_pos
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.work_positive
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.coeff_pos
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.raw
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.split_raw
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.raw_area
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.raw_pos
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.probe
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.detectable
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.speed_unique
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.image_nice
+3 Shock through four layers	ImpactCurvedObserve	Kasumi.Impact.Atlas.Curved.data_iff
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.wave_load
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.wall_load
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.wave_contacts
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.adjacent_wave
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.wall_contacts
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.regions
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.law
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.smooth
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.distribution
+3 Shock through four layers	ImpactCurvedSystem	Kasumi.Impact.Atlas.Curved.conserved
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCollision	Kasumi.Impact.Atlas.Cylinder.packet_congr
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCollision	Kasumi.Impact.Atlas.Cylinder.nearby_collision
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCollision	Kasumi.Impact.Atlas.Cylinder.realized_transcript
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCone	Kasumi.Impact.Atlas.Cylinder.data_of_aperture
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCone	Kasumi.Impact.Atlas.Cylinder.offset_root
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimCone	Kasumi.Impact.Atlas.Cylinder.aperture_of_data
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimInvisible	Kasumi.Impact.Atlas.Cylinder.near_data
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimInvisible	Kasumi.Impact.Atlas.Cylinder.data_line
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimInvisible	Kasumi.Impact.Atlas.Cylinder.read_add
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimInvisible	Kasumi.Impact.Atlas.Cylinder.read_scale
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimInvisible	Kasumi.Impact.Atlas.Cylinder.packet_kernel
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.adjusted_channels
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.centered_range
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.range_open
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.bipolar_rows
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.demix_encode
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.demix_sub
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.demix_parseval
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.aperture_gains
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.meter_eq
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimQuartet	Kasumi.Impact.Atlas.Cylinder.exact_packet
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimRadius	Kasumi.Impact.Atlas.Cylinder.circle_identity
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimRadius	Kasumi.Impact.Atlas.Cylinder.gain_norm
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimRadius	Kasumi.Impact.Atlas.Cylinder.extracted_parameters
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimRadius	Kasumi.Impact.Atlas.Cylinder.four_readings
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimRadius	Kasumi.Impact.Atlas.Cylinder.axial_blind
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimShell	Kasumi.Impact.Atlas.Cylinder.enlarge_band
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimShell	Kasumi.Impact.Atlas.Cylinder.masked_cut
+Theorem 3 Four measurements for an unknown cylinder	ImpactCylinderRimShell	Kasumi.Impact.Atlas.Cylinder.shell_formula
+Theorem 4 Energy audit in five frames	ImpactCylinderRimAudit	Kasumi.Impact.Atlas.Cylinder.zero_path
+Theorem 4 Energy audit in five frames	ImpactCylinderRimAudit	Kasumi.Impact.Atlas.Cylinder.adaptive_obstruction
+Theorem 4 Energy audit in five frames	ImpactCylinderRimAudit	Kasumi.Impact.Atlas.Cylinder.insufficient
+Theorem 4 Energy audit in five frames	ImpactCylinderRimCount	Kasumi.Impact.Atlas.Cylinder.zero_test
+Theorem 4 Energy audit in five frames	ImpactCylinderRimCount	Kasumi.Impact.Atlas.Cylinder.sufficient
+Theorem 4 Energy audit in five frames	ImpactCylinderRimCount	Kasumi.Impact.Atlas.Cylinder.perform_pad
+Theorem 4 Energy audit in five frames	ImpactCylinderRimCount	Kasumi.Impact.Atlas.Cylinder.frame_count
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.sheet_mix
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.sum_tests
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.total_defect_mix
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.vanishing
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.defect_zero_mix
+Theorem 4 Energy audit in five frames	ImpactCylinderRimDefect	Kasumi.Impact.Atlas.Cylinder.conserves_frame_iff
+Theorem 4 Energy audit in five frames	ImpactCylinderRimFlux	Kasumi.Impact.Atlas.Cylinder.trial_thermo
+Theorem 4 Energy audit in five frames	ImpactCylinderRimFlux	Kasumi.Impact.Atlas.Cylinder.trial_inside
+Theorem 4 Energy audit in five frames	ImpactCylinderRimFlux	Kasumi.Impact.Atlas.Cylinder.trial_regular
+Theorem 4 Energy audit in five frames	ImpactCylinderRimFlux	Kasumi.Impact.Atlas.Cylinder.trial_trace
+Theorem 4 Energy audit in five frames	ImpactCylinderRimGas	Kasumi.Impact.Atlas.Cylinder.axial_root
+Theorem 4 Energy audit in five frames	ImpactCylinderRimGas	Kasumi.Impact.Atlas.Cylinder.from_flux
+Theorem 4 Energy audit in five frames	ImpactCylinderRimGas	Kasumi.Impact.Atlas.Cylinder.every_jump
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRealize	Kasumi.Impact.Atlas.Cylinder.trial_defect
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRealize	Kasumi.Impact.Atlas.Cylinder.trial_rows
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRealize	Kasumi.Impact.Atlas.Cylinder.trial_reading
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRealize	Kasumi.Impact.Atlas.Cylinder.normalized_test
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRealize	Kasumi.Impact.Atlas.Cylinder.trial_iff
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.evaluated_zero
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.evaluated_origin
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.evaluate_add
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.evaluate_scale
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.unseen_rows
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.frame_quadratic
+Theorem 4 Energy audit in five frames	ImpactCylinderRimRows	Kasumi.Impact.Atlas.Cylinder.zero_tests_iff
+Theorem 4 Energy audit in five frames	ImpactCylinderRimTetra	Kasumi.Impact.Atlas.Cylinder.decode_exact
+Theorem 4 Energy audit in five frames	ImpactCylinderRimTetra	Kasumi.Impact.Atlas.Cylinder.tetra_radius
+Theorem 4 Energy audit in five frames	ImpactCylinderRimTetra	Kasumi.Impact.Atlas.Cylinder.mechanical_decode
+Theorem 4 Energy audit in five frames	ImpactCylinderRimTetra	Kasumi.Impact.Atlas.Cylinder.five_frames_iff
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_nonneg
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_zero
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_pos
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_scale
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_difference
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.sqv_parallelogram
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.centered_scalar
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.centered_bound
+Theorem 5 Optimal frame geometry	ImpactCylinderRimBounds	Kasumi.Impact.Atlas.Cylinder.necessary_width
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.limits_energy
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.radial_bound
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.limits_mass
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.has_center
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.arbitrary_scale
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.measured_injective
+Theorem 5 Optimal frame geometry	ImpactCylinderRimCenter	Kasumi.Impact.Atlas.Cylinder.measured_surjective
+Theorem 5 Optimal frame geometry	ImpactCylinderRimClassification	Kasumi.Impact.Atlas.Cylinder.extract_limits
+Theorem 5 Optimal frame geometry	ImpactCylinderRimClassification	Kasumi.Impact.Atlas.Cylinder.robust_extract
+Theorem 5 Optimal frame geometry	ImpactCylinderRimClassification	Kasumi.Impact.Atlas.Cylinder.classification
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.project_weighted
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.project_simplex
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.weighted_square
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.extract_samples
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.extract_injective
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.reordered_rows
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtraction	Kasumi.Impact.Atlas.Cylinder.extract_difference
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtremal	Kasumi.Impact.Atlas.Cylinder.remove_center
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtremal	Kasumi.Impact.Atlas.Cylinder.extremal_rows
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtremal	Kasumi.Impact.Atlas.Cylinder.extremal_geometry
+Theorem 5 Optimal frame geometry	ImpactCylinderRimExtremal	Kasumi.Impact.Atlas.Cylinder.optimal_design
+Theorem 5 Optimal frame geometry	ImpactCylinderRimGram	Kasumi.Impact.Atlas.Cylinder.sign_difference
+Theorem 5 Optimal frame geometry	ImpactCylinderRimGram	Kasumi.Impact.Atlas.Cylinder.dot_transform
+Theorem 5 Optimal frame geometry	ImpactCylinderRimGram	Kasumi.Impact.Atlas.Cylinder.simplex_of_extremal
+Theorem 5 Optimal frame geometry	ImpactCylinderRimHadamard	Kasumi.Impact.Atlas.Cylinder.orthogonal_column
+Theorem 5 Optimal frame geometry	ImpactCylinderRimHadamard	Kasumi.Impact.Atlas.Cylinder.transform_norm
+Theorem 5 Optimal frame geometry	ImpactCylinderRimHadamard	Kasumi.Impact.Atlas.Cylinder.reconstruct_axis
+Theorem 5 Optimal frame geometry	ImpactCylinderRimHadamard	Kasumi.Impact.Atlas.Cylinder.trace_pairing
+Theorem 5 Optimal frame geometry	ImpactCylinderRimNoise	Kasumi.Impact.Atlas.Cylinder.decode_sub
+Theorem 5 Optimal frame geometry	ImpactCylinderRimNoise	Kasumi.Impact.Atlas.Cylinder.decode_orthogonal
+Theorem 5 Optimal frame geometry	ImpactCylinderRimNoise	Kasumi.Impact.Atlas.Cylinder.decode_limits
+Theorem 5 Optimal frame geometry	ImpactCylinderRimNoise	Kasumi.Impact.Atlas.Cylinder.robust_tetra
+Theorem 5 Optimal frame geometry	ImpactCylinderRimRigidity	Kasumi.Impact.Atlas.Cylinder.stability
+Theorem 5 Optimal frame geometry	ImpactCylinderRimRigidity	Kasumi.Impact.Atlas.Cylinder.radius_sum
+Theorem 5 Optimal frame geometry	ImpactCylinderRimRigidity	Kasumi.Impact.Atlas.Cylinder.limits_momentum
+Theorem 5 Optimal frame geometry	ImpactCylinderRimRigidity	Kasumi.Impact.Atlas.Cylinder.equality_case
+Theorem 5 Optimal frame geometry	ImpactCylinderRimSigns	Kasumi.Impact.Atlas.Cylinder.center_map
+Theorem 5 Optimal frame geometry	ImpactCylinderRimSigns	Kasumi.Impact.Atlas.Cylinder.signs_bound
+Theorem 5 Optimal frame geometry	ImpactCylinderRimSigns	Kasumi.Impact.Atlas.Cylinder.paired_limits
+Theorem 5 Optimal frame geometry	ImpactCylinderRimSigns	Kasumi.Impact.Atlas.Cylinder.response_bound
+6 Noisy data and exact speed test	ImpactCylinderRimConfidence	Kasumi.Impact.Atlas.Cylinder.compatible_speed
+6 Noisy data and exact speed test	ImpactCylinderRimConfidence	Kasumi.Impact.Atlas.Cylinder.reported_speed
+6 Noisy data and exact speed test	ImpactCylinderRimDiamonds	Kasumi.Impact.Atlas.Cylinder.encode_demix
+6 Noisy data and exact speed test	ImpactCylinderRimDiamonds	Kasumi.Impact.Atlas.Cylinder.gain_diamond
+6 Noisy data and exact speed test	ImpactCylinderRimDiamonds	Kasumi.Impact.Atlas.Cylinder.transverse_diamonds
+6 Noisy data and exact speed test	ImpactCylinderRimDiamonds	Kasumi.Impact.Atlas.Cylinder.projected
+6 Noisy data and exact speed test	ImpactCylinderRimEndpoints	Kasumi.Impact.Atlas.Cylinder.endpoint_attained
+6 Noisy data and exact speed test	ImpactCylinderRimEndpoints	Kasumi.Impact.Atlas.Cylinder.sharp_geometry
+6 Noisy data and exact speed test	ImpactCylinderRimOrder	Kasumi.Impact.Atlas.Cylinder.steep_ratio
+6 Noisy data and exact speed test	ImpactCylinderRimOrder	Kasumi.Impact.Atlas.Cylinder.tension_monotone
+6 Noisy data and exact speed test	ImpactCylinderRimOrder	Kasumi.Impact.Atlas.Cylinder.radius_monotone
+6 Noisy data and exact speed test	ImpactCylinderRimOrder	Kasumi.Impact.Atlas.Cylinder.joint_order
+6 Noisy data and exact speed test	ImpactCylinderRimRisk	Kasumi.Impact.Atlas.Cylinder.packet_noise
+6 Noisy data and exact speed test	ImpactCylinderRimRisk	Kasumi.Impact.Atlas.Cylinder.component
+6 Noisy data and exact speed test	ImpactCylinderRimRisk	Kasumi.Impact.Atlas.Cylinder.packet_minimax
+6 Noisy data and exact speed test	ImpactCylinderRimSafety	Kasumi.Impact.Atlas.Cylinder.radius_order
+6 Noisy data and exact speed test	ImpactCylinderRimSafety	Kasumi.Impact.Atlas.Cylinder.diamond_inside
+6 Noisy data and exact speed test	ImpactCylinderRimSafety	Kasumi.Impact.Atlas.Cylinder.adjust_inside
+6 Noisy data and exact speed test	ImpactCylinderRimSafety	Kasumi.Impact.Atlas.Cylinder.adjust_signal
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.endpoint_adjust
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.interior_iff
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.interior_realizable
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.observed_cube
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.demix_distance
+6 Noisy data and exact speed test	ImpactCylinderRimValidity	Kasumi.Impact.Atlas.Cylinder.valid_near
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.drift_ne_gain
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.gain_positive
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.drift_identity
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.dual_bound
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.drift_diamond
+6 Noisy data and exact speed test	ImpactCylinderRimVelocity	Kasumi.Impact.Atlas.Cylinder.attain_axis
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.physical
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.resistance
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.exchange
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.no_mass
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.acceleration
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.heating
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.no_energy
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.input
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.energy
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.step_work
+Theorem 6 Checked comparison trajectories	ImpactRelax	Kasumi.Impact.Relax.exact_iff
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.fine_exists
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.fine_positive
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.fine_bound
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.run_controlled
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.run_checked
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.nonvacuous
+Theorem 6 Checked comparison trajectories	ImpactRelaxCertificate	Kasumi.Impact.Relax.certificate
+Theorem 6 Checked comparison trajectories	ImpactRelaxErrors	Kasumi.Impact.Relax.signed
+Theorem 6 Checked comparison trajectories	ImpactRelaxErrors	Kasumi.Impact.Relax.time_interval
+Theorem 6 Checked comparison trajectories	ImpactRelaxErrors	Kasumi.Impact.Relax.iteration_interval
+Theorem 6 Checked comparison trajectories	ImpactRelaxErrors	Kasumi.Impact.Relax.iteration_exact
+Theorem 6 Checked comparison trajectories	ImpactRelaxErrors	Kasumi.Impact.Relax.attained
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.restart
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.comoving
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.initial_pos
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.normalized
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.scaled_kinetic
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.scaled_power
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.matched
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.step_pos
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.finish_grid
+Theorem 6 Checked comparison trajectories	ImpactRelaxFilm	Kasumi.Impact.Relax.film_trial
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.mixed
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.span_length
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.width_pos
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.coordinates
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.rates
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.defect_vector
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.contracting
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.rate_bound
+Theorem 6 Checked comparison trajectories	ImpactRelaxLine	Kasumi.Impact.Relax.stability
+Theorem 6 Checked comparison trajectories	ImpactRelaxRun	Kasumi.Impact.Relax.run_path
+Theorem 6 Checked comparison trajectories	ImpactRelaxRun	Kasumi.Impact.Relax.run_residual
+Theorem 6 Checked comparison trajectories	ImpactRelaxRun	Kasumi.Impact.Relax.run_lag
+Theorem 6 Checked comparison trajectories	ImpactRelaxRun	Kasumi.Impact.Relax.iteration_run
+Theorem 6 Checked comparison trajectories	ImpactRelaxRun	Kasumi.Impact.Relax.run_accuracy
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.exact_samples
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.sample_step
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.temporal_lag
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.consistency
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.velocity_gap
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.time_bound
+Theorem 6 Checked comparison trajectories	ImpactRelaxTime	Kasumi.Impact.Relax.strict_time
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.initial_decay
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.decay_pos
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.decay_bound
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.dynamics
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.continuous
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.semidiscrete
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.start_grid
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.step_size
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.increasing
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.grid_order
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.initial_be
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.be_pos
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.admissible_be
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.be_update
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.be_resolves
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.path
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.complete
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.trial
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.increment_eq
+Theorem 6 Checked comparison trajectories	ImpactRelaxTrial	Kasumi.Impact.Relax.defect_eq
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.cost_eq
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.algebraic_eq
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.cost_cap
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.continuous_safe
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.algebraic_safe
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.checked
+Theorem 6 Checked comparison trajectories	ImpactRelaxTube	Kasumi.Impact.Relax.certified
+Theorem 6 Five heats and three errors	ImpactCylinderRimDrag	Kasumi.Impact.Atlas.Cylinder.mean_mass
+Theorem 6 Five heats and three errors	ImpactCylinderRimDrag	Kasumi.Impact.Atlas.Cylinder.drag_power
+Theorem 6 Five heats and three errors	ImpactCylinderRimDrag	Kasumi.Impact.Atlas.Cylinder.drag_time
+Theorem 6 Five heats and three errors	ImpactCylinderRimDrag	Kasumi.Impact.Atlas.Cylinder.vertical_drag
+Theorem 6 Five heats and three errors	ImpactCylinderRimDrag	Kasumi.Impact.Atlas.Cylinder.drag_point
+Theorem 6 Five heats and three errors	ImpactCylinderRimEight	Kasumi.Impact.Atlas.Cylinder.eight_in_band
+Theorem 6 Five heats and three errors	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.fade_pos
+Theorem 6 Five heats and three errors	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.layer_time
+Theorem 6 Five heats and three errors	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.chamber_laws
+Theorem 6 Five heats and three errors	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.block_positive
+Theorem 6 Five heats and three errors	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.amplitude_positive
+Theorem 6 Five heats and three errors	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.drag_mass
+Theorem 6 Five heats and three errors	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.block_square
+Theorem 6 Five heats and three errors	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.drag_exact
+Theorem 6 Five heats and three errors	ImpactCylinderRimReceipt	Kasumi.Impact.Atlas.Cylinder.certificate_for_mode
+Theorem 6 Five heats and three errors	ImpactCylinderRimReceipt	Kasumi.Impact.Atlas.Cylinder.certified_band
+Theorem 6 Five heats and three errors	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.fixed_selection
+Theorem 6 Five heats and three errors	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.stored_all
+Theorem 6 Five heats and three errors	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.same_slice
+Theorem 6 Five heats and three errors	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.stored_constant
+Theorem 6 Five heats and three errors	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.total_export
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimCapture	Kasumi.Impact.Atlas.Cylinder.polynomial_read
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimCapture	Kasumi.Impact.Atlas.Cylinder.forward_exact
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimCapture	Kasumi.Impact.Atlas.Cylinder.measured_heats
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimCost	Kasumi.Impact.Atlas.Cylinder.survey_five
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimCost	Kasumi.Impact.Atlas.Cylinder.survey_four
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDecoder	Kasumi.Impact.Atlas.Cylinder.heat_inverse
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDecoder	Kasumi.Impact.Atlas.Cylinder.weight_norm
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDecoder	Kasumi.Impact.Atlas.Cylinder.physical_eq
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDecoder	Kasumi.Impact.Atlas.Cylinder.five_recovered
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDensity	Kasumi.Impact.Atlas.Cylinder.vertical_loss
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDensity	Kasumi.Impact.Atlas.Cylinder.axial_shape
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDensity	Kasumi.Impact.Atlas.Cylinder.volume_drag
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDensity	Kasumi.Impact.Atlas.Cylinder.volume_loss
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_null
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_window
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.dimension_gap
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.rescaled
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.pack_lift
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.solver_book
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.solver_read
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.normalized_path
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.normalized_stop
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.stopped_book
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.five_stopped
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.four_stopped
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimHistory	Kasumi.Impact.Atlas.Cylinder.stopped_certified
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_spatial
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.inside_caps
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_mem
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_compact
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_heat
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.zeroth_band
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.lower_band
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.upper_band
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.polynomial_integral
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.rectangle_moments
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_smooth
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_positive
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.unchanged
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.front_nice
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.front_variation
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.slope_positive
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.admissible_motion
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.adjusted_alternative
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.physical_interior
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProduct	Kasumi.Impact.Atlas.Cylinder.coordinates
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProduct	Kasumi.Impact.Atlas.Cylinder.four_coordinates
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProduct	Kasumi.Impact.Atlas.Cylinder.open_length
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProportional	Kasumi.Impact.Atlas.Cylinder.shock_slice
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProportional	Kasumi.Impact.Atlas.Cylinder.front_length
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimProportional	Kasumi.Impact.Atlas.Cylinder.width_scale
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.null_heat
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.shape_scaled
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.rank_obstruction
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRankFixed	Kasumi.Impact.Atlas.Cylinder.null_fixed
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRankFixed	Kasumi.Impact.Atlas.Cylinder.rank_fixed
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.dissipated_pos
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_time
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_solve
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_sign
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_contract
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.profiled_front
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.readings_unchanged
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.flat_test
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.flat_channels
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.shape_response
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.baseline_read
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.shear_positive
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.adjusted_run
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.fit_at_center
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRoute	Kasumi.Impact.Atlas.Cylinder.original_alternative
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRoute	Kasumi.Impact.Atlas.Cylinder.initial_five
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRoute	Kasumi.Impact.Atlas.Cylinder.solves_distinct
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRoute	Kasumi.Impact.Atlas.Cylinder.short_route
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRoute	Kasumi.Impact.Atlas.Cylinder.short_calibrated
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.fine_steps
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.refine_bound
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.last_step
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.comparison
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.signed_lags
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimRun	Kasumi.Impact.Atlas.Cylinder.channel_values
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.lens_shock
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.half_integral
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.indicator_product
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.seam_cut
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.seam_formula
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.lens_slip
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimShapes	Kasumi.Impact.Atlas.Cylinder.taper
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimShapes	Kasumi.Impact.Atlas.Cylinder.profile_law
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimShapes	Kasumi.Impact.Atlas.Cylinder.design_moment
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimShapes	Kasumi.Impact.Atlas.Cylinder.shape_moments
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSlices	Kasumi.Impact.Atlas.Cylinder.axial_first
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSlices	Kasumi.Impact.Atlas.Cylinder.mass_section
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSlices	Kasumi.Impact.Atlas.Cylinder.axial_slice
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSlices	Kasumi.Impact.Atlas.Cylinder.section_integral
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.common_answers
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.static_run
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.extended_run
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimViews	Kasumi.Impact.Atlas.Cylinder.recover_scan
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimViews	Kasumi.Impact.Atlas.Cylinder.closed_sub
+Theorem 7 Drag comparison and thermal readings	ImpactCylinderRimViews	Kasumi.Impact.Atlas.Cylinder.compact_upper
+Theorem 7 Four views with known amplitude	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.calibrated_inverse
+Theorem 7 Four views with known amplitude	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.fixed_norm
+Theorem 7 Four views with known amplitude	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.calibrated_stability
+Theorem 7 Four views with known amplitude	ImpactCylinderRimKnown	Kasumi.Impact.Atlas.Cylinder.four_heat
+Theorem 7 Four views with known amplitude	ImpactCylinderRimKnown	Kasumi.Impact.Atlas.Cylinder.exact_four
+Theorem 7 Four views with known amplitude	ImpactCylinderRimKnown	Kasumi.Impact.Atlas.Cylinder.invariant_drag
+Theorem 7 Four views with known amplitude	ImpactCylinderRimKnown	Kasumi.Impact.Atlas.Cylinder.four_tail
+Theorem 7 Four views with known amplitude	ImpactCylinderRimMatched	Kasumi.Impact.Atlas.Cylinder.accumulated_zero
+Theorem 7 Four views with known amplitude	ImpactCylinderRimMatched	Kasumi.Impact.Atlas.Cylinder.left_moment
+Theorem 7 Four views with known amplitude	ImpactCylinderRimMatched	Kasumi.Impact.Atlas.Cylinder.right_moment
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.accumulated_deriv
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.accumulated_one
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.accumulated_tail
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.lower_smooth
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.upper_smooth
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.lower_off
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.upper_off
+Theorem 7 Four views with known amplitude	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.attenuation_bounds
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.ruler_bound
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.quartet_cap
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.twin_row
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.quartet_row
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.quartet_read
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwins	Kasumi.Impact.Atlas.Cylinder.twin_range
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwins	Kasumi.Impact.Atlas.Cylinder.twin_cap
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwins	Kasumi.Impact.Atlas.Cylinder.twin_lower
+Theorem 7 Four views with known amplitude	ImpactCylinderRimTwins	Kasumi.Impact.Atlas.Cylinder.twin_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRim	Kasumi.Impact.Atlas.Cylinder.moving_experiment
+Theorem 8 Width and the noise limit	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.exchange_bound
+Theorem 8 Width and the noise limit	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.scan_law
+Theorem 8 Width and the noise limit	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.scan_difference
+Theorem 8 Width and the noise limit	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.exchange_window
+Theorem 8 Width and the noise limit	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.design_cap
+Theorem 8 Width and the noise limit	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.exact_flat
+Theorem 8 Width and the noise limit	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.ideal_limit
+Theorem 8 Width and the noise limit	ImpactCylinderRimContrast	Kasumi.Impact.Atlas.Cylinder.weight_cont
+Theorem 8 Width and the noise limit	ImpactCylinderRimContrast	Kasumi.Impact.Atlas.Cylinder.weight_integral
+Theorem 8 Width and the noise limit	ImpactCylinderRimContrast	Kasumi.Impact.Atlas.Cylinder.weight_variation
+Theorem 8 Width and the noise limit	ImpactCylinderRimContrast	Kasumi.Impact.Atlas.Cylinder.masked_weight
+Theorem 8 Width and the noise limit	ImpactCylinderRimCouple	Kasumi.Impact.Atlas.Cylinder.lift_distance
+Theorem 8 Width and the noise limit	ImpactCylinderRimCouple	Kasumi.Impact.Atlas.Cylinder.amplitude_law
+Theorem 8 Width and the noise limit	ImpactCylinderRimCouple	Kasumi.Impact.Atlas.Cylinder.same_amplitude
+Theorem 8 Width and the noise limit	ImpactCylinderRimCouple	Kasumi.Impact.Atlas.Cylinder.exchange_amplitude
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_low_cube
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_high_cube
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_low_bounds
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_high_bounds
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_intervals
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.contrast_range
+Theorem 8 Width and the noise limit	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.global_floor_iff
+Theorem 8 Width and the noise limit	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.drag_floor_pos
+Theorem 8 Width and the noise limit	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.global_direction
+Theorem 8 Width and the noise limit	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.capped_shift
+Theorem 8 Width and the noise limit	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.line_window
+Theorem 8 Width and the noise limit	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.limsup_accuracy
+Theorem 8 Width and the noise limit	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.sampled_law
+Theorem 8 Width and the noise limit	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.limit_error
+Theorem 8 Width and the noise limit	ImpactCylinderRimExperiment	Kasumi.Impact.Atlas.Cylinder.band_experiment
+Theorem 8 Width and the noise limit	ImpactCylinderRimFinite	Kasumi.Impact.Atlas.Cylinder.finite_bijective
+Theorem 8 Width and the noise limit	ImpactCylinderRimFinite	Kasumi.Impact.Atlas.Cylinder.finite_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimFinite	Kasumi.Impact.Atlas.Cylinder.finite_design
+Theorem 8 Width and the noise limit	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.weighted_cap
+Theorem 8 Width and the noise limit	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_pairing
+Theorem 8 Width and the noise limit	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_bound
+Theorem 8 Width and the noise limit	ImpactCylinderRimGap	Kasumi.Impact.Atlas.Cylinder.adaptive_gap
+Theorem 8 Width and the noise limit	ImpactCylinderRimGap	Kasumi.Impact.Atlas.Cylinder.width_threshold
+Theorem 8 Width and the noise limit	ImpactCylinderRimGlobal	Kasumi.Impact.Atlas.Cylinder.global_lower
+Theorem 8 Width and the noise limit	ImpactCylinderRimGlobal	Kasumi.Impact.Atlas.Cylinder.capped_minimax
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_inverse
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_norm
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.row_dominated
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_stability
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdealCost	Kasumi.Impact.Atlas.Cylinder.row_ceiling
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdealCost	Kasumi.Impact.Atlas.Cylinder.ideal_error
+Theorem 8 Width and the noise limit	ImpactCylinderRimIdealCost	Kasumi.Impact.Atlas.Cylinder.global_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.contrast_bracket
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.threshold_bracket
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.integer_budget
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.factor_three
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.integer_experiment
+Theorem 8 Width and the noise limit	ImpactCylinderRimInteger	Kasumi.Impact.Atlas.Cylinder.fourfold_budget
+Theorem 8 Width and the noise limit	ImpactCylinderRimKnownOpt	Kasumi.Impact.Atlas.Cylinder.known_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimKnownOpt	Kasumi.Impact.Atlas.Cylinder.optimal_four
+Theorem 8 Width and the noise limit	ImpactCylinderRimLimit	Kasumi.Impact.Atlas.Cylinder.cut_piece
+Theorem 8 Width and the noise limit	ImpactCylinderRimLimit	Kasumi.Impact.Atlas.Cylinder.cut_join
+Theorem 8 Width and the noise limit	ImpactCylinderRimMask	Kasumi.Impact.Atlas.Cylinder.first_pattern
+Theorem 8 Width and the noise limit	ImpactCylinderRimMask	Kasumi.Impact.Atlas.Cylinder.second_pattern
+Theorem 8 Width and the noise limit	ImpactCylinderRimMask	Kasumi.Impact.Atlas.Cylinder.third_pattern
+Theorem 8 Width and the noise limit	ImpactCylinderRimMask	Kasumi.Impact.Atlas.Cylinder.cut_cap
+Theorem 8 Width and the noise limit	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.mimic_run
+Theorem 8 Width and the noise limit	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.mimic_error
+Theorem 8 Width and the noise limit	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.path_error
+Theorem 8 Width and the noise limit	ImpactCylinderRimNear	Kasumi.Impact.Atlas.Cylinder.allowance_pos
+Theorem 8 Width and the noise limit	ImpactCylinderRimNear	Kasumi.Impact.Atlas.Cylinder.absorb_allowance
+Theorem 8 Width and the noise limit	ImpactCylinderRimNear	Kasumi.Impact.Atlas.Cylinder.exact_front_bound
+Theorem 8 Width and the noise limit	ImpactCylinderRimNear	Kasumi.Impact.Atlas.Cylinder.finite_bound
+Theorem 8 Width and the noise limit	ImpactCylinderRimOptimalBook	Kasumi.Impact.Atlas.Cylinder.solver_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimOptimalBook	Kasumi.Impact.Atlas.Cylinder.solver_lower
+Theorem 8 Width and the noise limit	ImpactCylinderRimOptimalBook	Kasumi.Impact.Atlas.Cylinder.optimal_eight
+Theorem 8 Width and the noise limit	ImpactCylinderRimPhase	Kasumi.Impact.Atlas.Cylinder.finite_survey
+Theorem 8 Width and the noise limit	ImpactCylinderRimPhase	Kasumi.Impact.Atlas.Cylinder.arbitrarily_close
+Theorem 8 Width and the noise limit	ImpactCylinderRimPhase	Kasumi.Impact.Atlas.Cylinder.finite_phase
+Theorem 8 Width and the noise limit	ImpactCylinderRimSharp	Kasumi.Impact.Atlas.Cylinder.front_lower
+Theorem 8 Width and the noise limit	ImpactCylinderRimSharp	Kasumi.Impact.Atlas.Cylinder.front_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimSharp	Kasumi.Impact.Atlas.Cylinder.joint_upper
+Theorem 8 Width and the noise limit	ImpactCylinderRimSharp	Kasumi.Impact.Atlas.Cylinder.optimal_views
+Theorem 8 Width and the noise limit	ImpactCylinderRimSignal	Kasumi.Impact.Atlas.Cylinder.signal_limit
+Theorem 8 Width and the noise limit	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_drag
+Theorem 8 Width and the noise limit	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_unit
+Theorem 8 Width and the noise limit	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.room_on_route
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.gate_on
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.gate_off
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.choose_smooth
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.split_smooth
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.left_smooth
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.choose_range
+Theorem 8 Width and the noise limit	ImpactCylinderRimSoft	Kasumi.Impact.Atlas.Cylinder.split_range
+Theorem 8 Width and the noise limit	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.no_jump
+Theorem 8 Width and the noise limit	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.strict_one_side
+Theorem 8 Width and the noise limit	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.strict_weight
+Theorem 8 Width and the noise limit	ImpactCylinderRimUniform	Kasumi.Impact.Atlas.Cylinder.channel_basis
+Theorem 8 Width and the noise limit	ImpactCylinderRimUniform	Kasumi.Impact.Atlas.Cylinder.uniform_rows
+Theorem 8 Width and the noise limit	ImpactCylinderRimUniform	Kasumi.Impact.Atlas.Cylinder.close_eventually
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.same
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.packet
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.allocation
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.selected
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.endpoint
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.original
+Theorem 9 Material test on the viscosity window	ImpactAppMaterialTrace	Kasumi.Impact.Atlas.Rail.AppMaterial.positive_test
+Theorem 9 Material test on the viscosity window	ImpactCylinderRimElliptic	Kasumi.Impact.Atlas.Cylinder.strong_flight
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.capillary
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.flux_eq
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.second_law
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.mixture_law
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.mixture_of_streams
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.entropy_identity
+Theorem 9 Material test on the viscosity window	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.outflow
+Theorem 9 Material test on the viscosity window	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.domain_time
+Theorem 9 Material test on the viscosity window	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.contacts
+Theorem 9 Material test on the viscosity window	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.gas_side
+Theorem 9 Material test on the viscosity window	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.measured_mach
+Theorem 9 Material test on the viscosity window	ImpactWindowFull	Kasumi.Impact.Atlas.Rail.Window.full
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.report_eq
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.balance
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.shift
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.test_eq
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.active
+Theorem 9 Material test on the viscosity window	ImpactWindowLedger	Kasumi.Impact.Atlas.Rail.Window.five
+Theorem 9 Material test on the viscosity window	ImpactWindowMach	Kasumi.Impact.Atlas.Rail.Window.unchanged
+Theorem 9 Material test on the viscosity window	ImpactWindowMach	Kasumi.Impact.Atlas.Rail.Window.complete
+Theorem 9 Material test on the viscosity window	ImpactWindowMach	Kasumi.Impact.Atlas.Rail.Window.all_mach
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.direct
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.from_twin
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.canonical
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.fits
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.packet
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.smooth
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.preserves
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.measurable
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.data
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.coupled
+Theorem 9 Material test on the viscosity window	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.distribution
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.line_response
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.coercive
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.mixed
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.positive
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.stiffness
+Theorem 9 Material test on the viscosity window	ImpactWindowRank	Kasumi.Impact.Atlas.Rail.Window.same_second
+Theorem 9 Material test on the viscosity window	ImpactWindowSelected	Kasumi.Impact.Atlas.Rail.Window.selected_state
+Theorem 9 Material test on the viscosity window	ImpactWindowSelected	Kasumi.Impact.Atlas.Rail.Window.selected_local
+Theorem 9 Material test on the viscosity window	ImpactWindowSelected	Kasumi.Impact.Atlas.Rail.Window.selected_jets
+Theorem 9 Material test on the viscosity window	ImpactWindowSelected	Kasumi.Impact.Atlas.Rail.Window.selected
+Theorem 9 Material test on the viscosity window	ImpactWindowShock	Kasumi.Impact.Atlas.Rail.Window.solid
+Theorem 9 Material test on the viscosity window	ImpactWindowShock	Kasumi.Impact.Atlas.Rail.Window.split_rate
+Theorem 9 Material test on the viscosity window	ImpactWindowShock	Kasumi.Impact.Atlas.Rail.Window.constitutive
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.positive_gain
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.propagated
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.signed_heat
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.radius_bound
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.observed_heat
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.uniform_gain
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.capped_bound
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.heat_bound
+10 Direct residual bound	ImpactRelaxResidual	Kasumi.Impact.Relax.simple_heat
+10 Direct residual bound	ImpactRelaxSharp	Kasumi.Impact.Relax.extremal_path
+10 Direct residual bound	ImpactRelaxSharp	Kasumi.Impact.Relax.extremal_observed
+10 Direct residual bound	ImpactRelaxSharp	Kasumi.Impact.Relax.extremal_cap
+10 Direct residual bound	ImpactRelaxSharp	Kasumi.Impact.Relax.extremal_heat
+10 Direct residual bound	ImpactRelaxSharp	Kasumi.Impact.Relax.sharp
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.factor_bound
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.step_stop
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.fraction_step
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.residual_stop
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.stopped_bounds
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.admissible_stop
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.stopped_lag
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.width_mono
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.local_cost
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.controlled_stop
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.fraction_bounds
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.controlled_fraction
+10 Direct residual bound	ImpactRelaxStop	Kasumi.Impact.Relax.witness
+10 Signed thermal targets and calibration	ImpactCylinderRimAccuracy	Kasumi.Impact.Atlas.Cylinder.recover_sub
+10 Signed thermal targets and calibration	ImpactCylinderRimAccuracy	Kasumi.Impact.Atlas.Cylinder.dual_heat
+10 Signed thermal targets and calibration	ImpactCylinderRimAccuracy	Kasumi.Impact.Atlas.Cylinder.noisy_components
+10 Signed thermal targets and calibration	ImpactCylinderRimAccuracy	Kasumi.Impact.Atlas.Cylinder.noisy_dual
+10 Signed thermal targets and calibration	ImpactCylinderRimDual	Kasumi.Impact.Atlas.Cylinder.lift_duality
+10 Signed thermal targets and calibration	ImpactCylinderRimDual	Kasumi.Impact.Atlas.Cylinder.solved_iff
+10 Signed thermal targets and calibration	ImpactCylinderRimDual	Kasumi.Impact.Atlas.Cylinder.solve_minimax
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.heat_right_inverse
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.target_add
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.target_sub
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.sign_size
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.worst_exact
+10 Signed thermal targets and calibration	ImpactCylinderRimExposure	Kasumi.Impact.Atlas.Cylinder.exposure
+10 Signed thermal targets and calibration	ImpactCylinderRimMinimax	Kasumi.Impact.Atlas.Cylinder.risk_upper
+10 Signed thermal targets and calibration	ImpactCylinderRimMinimax	Kasumi.Impact.Atlas.Cylinder.exact_target
+10 Signed thermal targets and calibration	ImpactCylinderRimMinimax	Kasumi.Impact.Atlas.Cylinder.heat_minimax
+Theorem 10 Moving slab and exposure	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.spatial
+Theorem 10 Moving slab and exposure	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.geometry
+Theorem 10 Moving slab and exposure	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.moving
+Theorem 10 Moving slab and exposure	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.intersection
+Theorem 10 Moving slab and exposure	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.footprint_iff
+Theorem 10 Moving slab and exposure	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.footprint_volume
+Theorem 10 Moving slab and exposure	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.cut
+Theorem 10 Moving slab and exposure	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.solid_exposure
+Theorem 10 Moving slab and exposure	ImpactAppMaterialRisk	Kasumi.Impact.Atlas.Rail.AppMaterial.read_difference
+Theorem 10 Moving slab and exposure	ImpactAppMaterialRisk	Kasumi.Impact.Atlas.Rail.AppMaterial.half_width
+Theorem 10 Sharp obstruction and archive	ImpactAppMaterialPhysics	Kasumi.Impact.Atlas.Rail.AppMaterial.sharp_interval
+Theorem 10 Sharp obstruction and archive	ImpactAppMaterialRisk	Kasumi.Impact.Atlas.Rail.AppMaterial.three_prices
+Theorem 10 Sharp obstruction and archive	ImpactWindowArchive	Kasumi.Impact.Atlas.Rail.Window.calorimetry
+Theorem 10 Sharp obstruction and archive	ImpactWindowArchive	Kasumi.Impact.Atlas.Rail.Window.identical
+Theorem 10 Sharp obstruction and archive	ImpactWindowArchive	Kasumi.Impact.Atlas.Rail.Window.insensitive
+Theorem 10 Sharp obstruction and archive	ImpactWindowArchive	Kasumi.Impact.Atlas.Rail.Window.same_response
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.combined
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.rhs
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.measured_rhs
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.measured_face
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.measured
+Theorem 10 Sharp obstruction and archive	ImpactWindowReadings	Kasumi.Impact.Atlas.Rail.Window.accounts
+Theorem 10 Sharp obstruction and archive	ImpactWindowRecovery	Kasumi.Impact.Atlas.Rail.Window.shock_range
+Theorem 10 Sharp obstruction and archive	ImpactWindowRecovery	Kasumi.Impact.Atlas.Rail.Window.computed
+Theorem 10 Sharp obstruction and archive	ImpactWindowRecovery	Kasumi.Impact.Atlas.Rail.Window.risk
+Theorem 10 Sharp obstruction and archive	ImpactWindowRecovery	Kasumi.Impact.Atlas.Rail.Window.unique
+Theorem 10 Sharp obstruction and archive	ImpactWindowRecovery	Kasumi.Impact.Atlas.Rail.Window.identifiable
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.visible
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.affine_response
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.simultaneous
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.determines
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.transfer
+Theorem 10 Sharp obstruction and archive	ImpactWindowSeries	Kasumi.Impact.Atlas.Rail.Window.invariant
+Theorem 10 Sharp obstruction and archive	ImpactWindowTrace	Kasumi.Impact.Atlas.Rail.Window.limit_eq
+Theorem 10 Sharp obstruction and archive	ImpactWindowTrace	Kasumi.Impact.Atlas.Rail.Window.reconstruct
+Theorem 10 Sharp obstruction and archive	ImpactWindowTrace	Kasumi.Impact.Atlas.Rail.Window.recorded
+Theorem 10 Sharp obstruction and archive	ImpactWindowValidity	Kasumi.Impact.Atlas.Rail.Window.valid
+Theorem 10 Sharp obstruction and archive	ImpactWindowValidity	Kasumi.Impact.Atlas.Rail.Window.exact_split
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimAperture	Kasumi.Impact.Atlas.Cylinder.compact_moments
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimAperture	Kasumi.Impact.Atlas.Cylinder.compact_row
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimAperture	Kasumi.Impact.Atlas.Cylinder.capped_measure
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimCompact	Kasumi.Impact.Atlas.Cylinder.masks_smooth
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimCompact	Kasumi.Impact.Atlas.Cylinder.masks_lower
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimCompact	Kasumi.Impact.Atlas.Cylinder.masks_upper
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimCompact	Kasumi.Impact.Atlas.Cylinder.masks_range
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimCompact	Kasumi.Impact.Atlas.Cylinder.global_cap
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimIntegrals	Kasumi.Impact.Atlas.Cylinder.bottom_piece
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimIntegrals	Kasumi.Impact.Atlas.Cylinder.top_piece
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimIntegrals	Kasumi.Impact.Atlas.Cylinder.mask_integral
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimJoint	Kasumi.Impact.Atlas.Cylinder.compact_inverse
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimJoint	Kasumi.Impact.Atlas.Cylinder.compact_norm
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimJoint	Kasumi.Impact.Atlas.Cylinder.joint_factor_iff
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.pulse_continuous
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.rise_smooth
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.rise_core
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.rise_before
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.rise_after
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.rise_range
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimRamp	Kasumi.Impact.Atlas.Cylinder.bulge_range
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimTable	Kasumi.Impact.Atlas.Cylinder.lowMean_eq
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimTable	Kasumi.Impact.Atlas.Cylinder.highMean_eq
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimTable	Kasumi.Impact.Atlas.Cylinder.lowSquare_eq
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimTable	Kasumi.Impact.Atlas.Cylinder.highSquare_eq
+11 Table 3 Smooth five-view inverse	ImpactCylinderRimTable	Kasumi.Impact.Atlas.Cylinder.seamValue_eq
+Theorem 11 Material certificate	ImpactAppMaterial	Kasumi.Impact.Atlas.Rail.AppMaterial.certify
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.pressure
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.design_spec
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.times
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.moving_sample
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.reached
+Theorem 11 Material certificate	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.positive
+Theorem 11 Material certificate	ImpactAppMaterialInput	Kasumi.Impact.Atlas.Rail.AppMaterial.observation
+Theorem 11 Material certificate	ImpactAppMaterialInput	Kasumi.Impact.Atlas.Rail.AppMaterial.complete
+Theorem 11 Material certificate	ImpactAppMaterialPhysics	Kasumi.Impact.Atlas.Rail.AppMaterial.supported
+Theorem 11 Material certificate	ImpactAppMaterialPhysics	Kasumi.Impact.Atlas.Rail.AppMaterial.rounded
+Theorem 11 Material certificate	ImpactAppMaterialPhysics	Kasumi.Impact.Atlas.Rail.AppMaterial.accepted
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.lower
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.upper
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.check_iff
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.design_range
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.time_range
+Theorem 11 Material certificate	ImpactAppMaterialReport	Kasumi.Impact.Atlas.Rail.AppMaterial.record_exposure
+Theorem 12 Joint error criterion	ImpactAppMaterialRisk	Kasumi.Impact.Atlas.Rail.AppMaterial.joint_risk
+Theorem 12 Joint error criterion	ImpactAppMaterialRisk	Kasumi.Impact.Atlas.Rail.AppMaterial.weighted
+Theorem 12 Joint error criterion	ImpactWindowAggregate	Kasumi.Impact.Atlas.Rail.Window.aggregate_eq
+Theorem 12 Joint error criterion	ImpactWindowAggregate	Kasumi.Impact.Atlas.Rail.Window.aggregate_bound
+Theorem 12 Joint error criterion	ImpactWindowAggregate	Kasumi.Impact.Atlas.Rail.Window.aggregate_risk
+Theorem 12 Joint error criterion	ImpactWindowAggregate	Kasumi.Impact.Atlas.Rail.Window.cancellation
+Theorem 12 Joint error criterion	ImpactWindowDual	Kasumi.Impact.Atlas.Rail.Window.ray_bound
+Theorem 12 Joint error criterion	ImpactWindowDual	Kasumi.Impact.Atlas.Rail.Window.rectangle_bound
+Theorem 12 Joint error criterion	ImpactWindowDual	Kasumi.Impact.Atlas.Rail.Window.dual_bound
+Theorem 12 Joint error criterion	ImpactWindowJointRisk	Kasumi.Impact.Atlas.Rail.Window.aggregate_calibrated
+Theorem 12 Joint error criterion	ImpactWindowJointRisk	Kasumi.Impact.Atlas.Rail.Window.physical_risk
+Theorem 12 Joint error criterion	ImpactWindowPath	Kasumi.Impact.Atlas.Rail.Window.history
+Theorem 12 Joint error criterion	ImpactWindowSpectrum	Kasumi.Impact.Atlas.Rail.Window.response_condition
+Theorem 12 Joint error criterion	ImpactWindowSpectrum	Kasumi.Impact.Atlas.Rail.Window.joint
+Theorem 12 Joint error criterion	ImpactWindowSurvey	Kasumi.Impact.Atlas.Rail.Window.dossier_eq
+Theorem 12 Joint error criterion	ImpactWindowSurvey	Kasumi.Impact.Atlas.Rail.Window.forced
+Theorem 12 Joint error criterion	ImpactWindowSurvey	Kasumi.Impact.Atlas.Rail.Window.matching
+14 Rational inlet	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.central
+14 Rational inlet	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.all_curls
+14 Rational inlet	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.centre_nonempty
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.K_pos
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.den_pos
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.amplitude_le
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.strict_bound
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.discriminant
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.full_bound
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.sharp
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.close
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.branch_lower
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.branch_pos
+14 Rational inlet	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.sound_pos
+14 Rational inlet	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.smooth
+14 Rational inlet	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.slope
+14 Rational inlet	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.peak
+14 Rational inlet	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.peak_bound
+14 Rational inlet	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.roots
+15 Application experiment and Table 4	ImpactAppMaterialCertified	Kasumi.Impact.Atlas.Rail.AppMaterial.Casee8b0123910002729e93d.legal
+15 Application experiment and Table 4	ImpactAppMaterialCertified	Kasumi.Impact.Atlas.Rail.AppMaterial.Casee8b0123910002729e93d.matches_output
+15 Application experiment and Table 4	ImpactAppMaterialCertified	Kasumi.Impact.Atlas.Rail.AppMaterial.Casee8b0123910002729e93d.report
+15 Application experiment and Table 4	ImpactAppMaterialLimited	Kasumi.Impact.Atlas.Rail.AppMaterial.Case0a7e30ecef413586e8ef.legal
+15 Application experiment and Table 4	ImpactAppMaterialLimited	Kasumi.Impact.Atlas.Rail.AppMaterial.Case0a7e30ecef413586e8ef.matches_output
+15 Application experiment and Table 4	ImpactAppMaterialLimited	Kasumi.Impact.Atlas.Rail.AppMaterial.Case0a7e30ecef413586e8ef.report

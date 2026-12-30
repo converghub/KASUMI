@@ -2,6 +2,12 @@
 
 三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** 第15〜20稿では、実際の計算コードから読み戻した値も検査します。各証明の仮定と検査対象は論文ごとに示しています。
 
+## 加熱の分離を実際に試す
+
+[CAEの例題](../kasumi-cae/README.md#三相衝撃と測定の復元)で熱積分と計算結果をCSVに保存し、元の流れ場を渡さずに読み直せます。最初に[第40稿](records/hull/README.md)の3行の測定表を試すと、数値3項の相殺と各項の誤差上限を確認できます。5種類の物理的な加熱も求めるときは、[第36稿](records/survey/README.md)の混合方式か[第37稿](records/optics/README.md)の熱積分を使います。[第41稿](records/adaptive/README.md)は測定前に決める回数と精度を扱います。
+
+[第30稿](records/cylinder/README.md)と[第34稿](records/realization/README.md)の曲面をもつ解族では、実験室系のマッハ数を0以上に選べます。衝撃波に対する上流法線マッハ数は1を超えます。証明したのは所定の形状、構成則、安定条件下の解と、対応する比較計算の収支です。一般の三次元初期境界値問題の存在・一意性、任意形状の自由界面や変形固体への適用、場全体の総誤差保証は未解決です。
+
 ## 論文
 
 | 番号 | 研究上の問い | 原稿と証明 |
@@ -30,6 +36,23 @@
 | 22 | 摩擦熱の予測に必要な測定は何回か。観測が1回足りないとき、全予測時刻に共通する最悪の2解を構成する | [英語論文](output/pdf/thermal.pdf) · [編集用原稿](papers/thermal.typ) · [日本語要旨と検証手順](records/thermal/README.md) · [日英デモ](examples/thermal.html) · [Lean の対応表](records/thermal/claims.tsv) |
 | 23 | 緩和率もモード数も不明なとき、どこまで先の摩擦熱を予測できるか | [英語論文](output/pdf/free.pdf) · [編集用原稿](papers/free.typ) · [日本語解説と計算例](records/free/README.md) · [65相のデモ](examples/free.html) · [観測値からの予測](examples/heat_interval.py) · [65相の反例](examples/late_pair.lean#L94) · [Lean の対応表](records/free/claims.tsv) |
 | 24 | 5種類の積算熱と衝撃面の発熱率から渦度は決まるか。全相が熱交換する解と、温度計1点の最良誤差 | [英語論文](output/pdf/coupled.pdf) · [編集用原稿](papers/coupled.typ) · [日本語解説と実行例](records/coupled/README.md) · [日英デモ](examples/coupled.html) · [連成解の構成](proofs/formal/CoupledExchange.lean) · [8項の誤差保証](examples/coupled_certificate.lean) · [Lean の対応表](records/coupled/claims.tsv) |
+| 25 | 液層の両側で圧縮や解放が起きたとき、どの熱流束を追加で測れば5種類の加熱と3種類の誤差が決まるか | [英語論文](output/pdf/impact.pdf) · [編集用原稿](papers/impact.typ) · [日本語解説と検証手順](records/impact/README.md) · [Lean の対応表](records/impact/claims.tsv) |
+| 26 | 衝撃波の加熱量は圧力と温度の測定からどこまで絞れるか | [英語論文](output/pdf/caloric.pdf) · [編集用原稿](papers/caloric.typ) · [日本語解説と検証手順](records/caloric/README.md) · [Lean の対応表](records/caloric/claims.tsv) |
+| 27 | 上流圧力が欠けても、法線速度の低下量から衝撃加熱率の範囲をどこまで求められるか | [英語論文](output/pdf/flux.pdf) · [編集用原稿](papers/flux.typ) · [日本語解説と検証手順](records/flux/README.md) · [Lean の対応表](records/flux/claims.tsv) |
+| 28 | 弾性固体の渦度から衝撃波による加熱をどこまで特定できるか | [英語論文](output/pdf/diffuse.pdf) · [編集用原稿](papers/diffuse.typ) · [日本語解説と検証手順](records/diffuse/README.md) · [Lean の対応表](records/diffuse/claims.tsv) |
+| 29 | 三次元の固気液連成流で衝撃波発熱と固体の剛性を見分けられるか | [英語論文](output/pdf/atlas.pdf) · [編集用原稿](papers/atlas.typ) · [日本語解説と検証手順](records/atlas/README.md) · [Lean の対応表](records/atlas/claims.tsv) |
+| 30 | 移動する円筒面で表面張力の仕事と衝撃波による発熱をどう分けるか | [英語論文](output/pdf/cylinder.pdf) · [編集用原稿](papers/cylinder.typ) · [日本語解説と検証手順](records/cylinder/README.md) · [Lean の対応表](records/cylinder/claims.tsv) |
+| 31 | 五つの観測窓で加熱と数値誤差をどこまで見分けられるか | [英語論文](output/pdf/aperture.pdf) · [編集用原稿](papers/aperture.typ) · [日本語解説と検証手順](records/aperture/README.md) · [Lean の対応表](records/aperture/claims.tsv) |
+| 32 | 物性値が一部しか分からないとき、衝撃波による発熱をどこまで復元できるか | [英語論文](output/pdf/recovery.pdf) · [編集用原稿](papers/recovery.typ) · [日本語解説と検証手順](records/recovery/README.md) · [Lean の対応表](records/recovery/claims.tsv) |
+| 33 | 衝撃加熱の許容範囲を保ったまま、観測記録を4件まで減らせるか | [英語論文](output/pdf/observatory.pdf) · [編集用原稿](papers/observatory.typ) · [日本語解説と検証手順](records/observatory/README.md) · [Lean の対応表](records/observatory/claims.tsv) |
+| 34 | 同じ解で実現できる5種類の発熱量と衝撃加熱の内訳はどこまで指定できるか | [英語論文](output/pdf/realization.pdf) · [編集用原稿](papers/realization.typ) · [日本語解説と検証手順](records/realization/README.md) · [Lean の対応表](records/realization/claims.tsv) |
+| 35 | 複数の試験で同じ材料定数を使えるか。有限個の試験から無限列に移ると何が変わるか | [英語論文](output/pdf/ensemble.pdf) · [編集用原稿](papers/ensemble.typ) · [日本語解説と検証手順](records/ensemble/README.md) · [Lean の対応表](records/ensemble/claims.tsv) |
+| 36 | 熱積分2回と比較計算3回から、5種類の加熱と3種類の数値誤差をどう復元するか | [英語論文](output/pdf/survey.pdf) · [編集用原稿](papers/survey.typ) · [日本語解説と検証手順](records/survey/README.md) · [Lean の対応表](records/survey/claims.tsv) |
+| 37 | 比較計算を使わず、熱を測るスリットだけで最良の誤差に達する条件は何か | [英語論文](output/pdf/optics.pdf) · [編集用原稿](papers/optics.typ) · [日本語解説と検証手順](records/optics/README.md) · [Lean の対応表](records/optics/claims.tsv) |
+| 38 | 数値誤差がほぼ打ち消し合うとき、増分の符号をどう確定するか | [英語論文](output/pdf/gridbox.pdf) · [編集用原稿](papers/gridbox.typ) · [日本語解説と検証手順](records/gridbox/README.md) · [Lean の対応表](records/gridbox/claims.tsv) |
+| 39 | 許容集合が端点を含まなくても、誤差上限が最良かを有理数で検査できるか | [英語論文](output/pdf/price.pdf) · [編集用原稿](papers/price.typ) · [日本語解説と検証手順](records/price/README.md) · [Lean の対応表](records/price/claims.tsv) |
+| 40 | ほぼゼロの合計から時間離散化による加熱を見分け、保存後の推定誤差を上下から挟めるか | [英語論文](output/pdf/hull.pdf) · [編集用原稿](papers/hull.typ) · [日本語解説と検証手順](records/hull/README.md) · [Lean の対応表](records/hull/claims.tsv) |
+| 41 | 観測誤差の小ささに頼らず、全格子の出力を知る場合と同じ最悪誤差を5回で達成できるか | [英語論文](output/pdf/adaptive.pdf) · [編集用原稿](papers/adaptive.typ) · [日本語解説と検証手順](records/adaptive/README.md) · [Lean の対応表](records/adaptive/claims.tsv) |
 
 ## 証明を調べる
 
@@ -55,9 +78,11 @@ python3 examples/check_ledger.py build/ledger-cases
 
 ### 全体を照合する
 
-[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 1,960 モジュールを対象に検査しました。検査済みの1,959モジュールのコンパイル結果を再利用し、残る1モジュールをビルドした上で、全体をカーネルで再検査しました。ソースで命名した定理・補題は 11,259 件、コンパイラ生成分を含めたカーネルの検査対象は 20,828 件です。同じ定理が複数のモジュールで生成された場合は、型と証明項などの一致を確かめ、重複する 130 件を除いています。第24稿では18モジュールに384件の命名済み定理・補題を追加し、依存先を含む42モジュールを別途クリーンビルドで検査しました。[8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)は別集計です。各稿でファイルを共有するため、論文別の定理数の単純な合計とは異なります。
+[全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 3,946 モジュールをローカルのコンパイル結果を再利用せずにビルドし、全件をカーネルで再検査しました。ソースで命名した定理・補題は 23,407 件、コンパイラ生成分を含めたカーネルの検査対象は 41,495 件です。複数のモジュールで生成された同じ定理は、型と証明項などの一致を確かめ、重複する 283 件を除いています。
 
-`check_records.py` は論文別の監査記録 28 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
+第25〜41稿で追加した 1,986 モジュールの命名済み定理・補題 12,148 件は、各稿の `claims.tsv` からたどれます。[8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
+
+`check_records.py` は論文別の監査記録 45 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 
 ```sh
 cd research
@@ -67,7 +92,7 @@ python3 -B verify.py all --keep
 python3 -B verify.py all --reuse
 ```
 
-最初の全体検査はローカルモジュールを作り直します。次の検査は検証済みのコンパイル結果を利用し、全件をもう一度カーネルで調べます。全体検査では 1 万件を超える名前を一度に扱うときのスタック不足を避けるため、検査中の Lean に限って `-s65536` を指定します。衝撃波の [別の検査](../kasumi-cae/docs/shock.md) はここでの集計に含みません。
+最初の全体検査はローカルモジュールを作り直します。次の検査は検証済みのコンパイル結果を利用し、全件をもう一度カーネルで調べます。全体検査では、定理名をまとめて扱うワーカースレッドに `-s65536` を指定します。カーネルの再検査はメインスレッドで動くため、スタックの上限が 48 MiB より低ければ、検査用の子プロセス内だけで OS のハードリミットの範囲内で 48 MiB まで引き上げます。衝撃波の [別の検査](../kasumi-cae/docs/shock.md) はここでの集計に含みません。
 
 ## 原稿を組み直す
 

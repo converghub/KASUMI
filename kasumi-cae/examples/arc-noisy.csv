@@ -1,0 +1,4 @@
+channel,duration,layers,steps,sweeps,value,abs_error
+target,1/20,4,8,2,1.0780554914768496e-21,0.001
+frozen,1/20,4,8,0,-0.1407213806633365,0.001
+half,1/20,4,16,0,-0.14116153285653807,0.001

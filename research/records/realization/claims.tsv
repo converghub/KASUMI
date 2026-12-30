@@ -1,0 +1,155 @@
+theorem	module	declaration
+Theorem 1 (Sections 2 and 12)	ImpactRangeSamples	Kasumi.Impact.Atlas.Realization.prepare
+Theorem 1 (Sections 2 and 12)	ImpactRangeSamples	Kasumi.Impact.Atlas.Realization.necessary
+Theorem 1 (Sections 2 and 12)	ImpactRangeImage	Kasumi.Impact.Atlas.Realization.visible_necessary
+Theorem 1 (Sections 2 and 12)	ImpactRangeImage	Kasumi.Impact.Atlas.Realization.joint
+Theorem 1 (Sections 2 and 12)	ImpactRangeImage	Kasumi.Impact.Atlas.Realization.all_integrals
+Theorem 1 (Sections 2 and 12)	ImpactRangeImage	Kasumi.Impact.Atlas.Realization.all_splits
+Theorem 1 (Sections 2 and 12)	ImpactRangeImage	Kasumi.Impact.Atlas.Realization.onto
+Section 3 and Table 1	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.distributional
+Section 3 and Table 1	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_law
+Section 3 and Table 1	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_distribution
+Section 3 and Table 1	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_present
+Section 3 and Table 1	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_attached
+Section 3 and Table 1	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_conserves
+Section 3 and Table 1	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.flight_complete
+Section 3 and Table 1	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_balance
+Section 3 and Proposition 2	ImpactRangeFields	Kasumi.Impact.Atlas.Realization.mechanical
+Section 3 and Proposition 2	ImpactRangeFields	Kasumi.Impact.Atlas.Realization.channels
+Section 4 and Table 2	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.height_lt
+Section 4 and Table 2	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.circle
+Section 4 and Table 2	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.slope
+Section 4 and Table 2	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.pressure_iff
+Section 4 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_arc
+Section 4 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_slip
+Section 4 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_free
+Section 4 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_front
+Section 4 and Table 2	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.integrate_force
+Section 4 and Table 2	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.net_transfer
+Section 4 and Theorem 8	CoupledFront	Kasumi.Coupled.Crossing.gas_branch
+Section 4 and Theorem 8	CoupledFront	Kasumi.Coupled.Crossing.oriented
+Section 4 and Theorem 8	CoupledFront	Kasumi.Coupled.Crossing.vorticity
+Section 4 and Theorem 8	CoupledFront	Kasumi.Coupled.Crossing.normal_mach
+Section 4 and Theorem 8	CoupledFront	Kasumi.Coupled.Crossing.laboratory
+Section 4 and Theorem 8	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.calibrated
+Section 4 and Theorem 8	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.design
+Section 5	ImpactRailRig	Kasumi.Impact.Atlas.Rail.phase_pressure
+Section 5	ImpactRailRig	Kasumi.Impact.Atlas.Rail.phase_mass
+Section 5	ImpactRailRig	Kasumi.Impact.Atlas.Rail.branch_speed
+Section 5	ImpactRailRig	Kasumi.Impact.Atlas.Rail.work_split
+Section 5	ImpactRailRig	Kasumi.Impact.Atlas.Rail.lip_heat
+Section 5	ImpactRailSystem	Kasumi.Impact.Atlas.Rail.at_slip
+Section 5	ImpactRailSystem	Kasumi.Impact.Atlas.Rail.at_free
+Section 5	ImpactRailSystem	Kasumi.Impact.Atlas.Rail.at_front
+Section 5	ImpactRailSystem	Kasumi.Impact.Atlas.Rail.law
+Section 5	ImpactRailState	Kasumi.Impact.Atlas.Rail.visc_pos
+Section 5	ImpactRailState	Kasumi.Impact.Atlas.Rail.exchange_pos
+Section 5	ImpactRailState	Kasumi.Impact.Atlas.Rail.exported_pos
+Section 5	ImpactRailState	Kasumi.Impact.Atlas.Rail.stored_energy
+Section 6	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_tilt
+Section 6	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_piola_tilt
+Section 6	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_potential
+Section 6	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.entropy_scaled
+Section 6	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.entropy_rise
+Section 6	ImpactRailControl	Kasumi.Impact.Atlas.Rail.ellipticity
+Section 6	ImpactCylinderRimElliptic	Kasumi.Impact.Atlas.Cylinder.strong_flight
+Section 6	ImpactRailEntropyLimit	Kasumi.Impact.Atlas.Rail.downstream_temperature_order
+Section 6	ImpactRailEntropyLimit	Kasumi.Impact.Atlas.Rail.critical_slip_nonpos
+Section 6	ImpactRailEntropyLimit	Kasumi.Impact.Atlas.Rail.slip_entropy_above
+Section 6	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.each_iff
+Section 6	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.combined_iff
+Proposition 2 (Section 7)	CoupledFront	Kasumi.Coupled.Crossing.heat_formula
+Proposition 2 (Section 7)	CoupledFront	Kasumi.Coupled.Crossing.factor_pos
+Proposition 2 (Section 7)	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.heat_eq
+Proposition 2 (Section 7)	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.wave_heat
+Proposition 2 (Section 7)	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.thermal_jump
+Proposition 2 (Section 7)	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.reversible_jump
+Proposition 2 (Section 7)	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.wave_shock
+Proposition 2 (Section 7)	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.shock_zero
+Proposition 2 (Section 7)	ImpactCylinderRimProportional	Kasumi.Impact.Atlas.Cylinder.width_scale
+Proposition 2 (Section 7)	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.chamber_laws
+Proposition 2 (Section 7)	ImpactRangeArc	Kasumi.Impact.Atlas.Realization.open_section
+Proposition 2 (Section 7)	ImpactRangeArc	Kasumi.Impact.Atlas.Realization.air_pos
+Proposition 2 (Section 7)	ImpactRangeArc	Kasumi.Impact.Atlas.Realization.weighted
+Proposition 2 (Section 7)	ImpactRangeArc	Kasumi.Impact.Atlas.Realization.stationary
+Proposition 2 (Section 7)	ImpactRangeArc	Kasumi.Impact.Atlas.Realization.factorization
+Theorem 3 (Section 8)	ImpactRangeGerms	Kasumi.Impact.Atlas.Realization.on_closure
+Theorem 3 (Section 8)	ImpactRangeGerms	Kasumi.Impact.Atlas.Realization.gate
+Theorem 3 (Section 8)	ImpactRangeGerms	Kasumi.Impact.Atlas.Realization.mask_smooth
+Theorem 3 (Section 8)	ImpactRangeGerms	Kasumi.Impact.Atlas.Realization.near_sample
+Theorem 3 (Section 8)	ImpactRangeGerms	Kasumi.Impact.Atlas.Realization.mask_limit
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.finite_mass
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.mass_fixed
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.strict_mass
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.full_mass
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.remaining_smooth
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.remaining_bound
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.remaining_integrable
+Theorem 3 (Section 8)	ImpactRangeUnseen	Kasumi.Impact.Atlas.Realization.remaining_limit
+Theorem 3 (Section 8)	ImpactRangePin	Kasumi.Impact.Atlas.Realization.reweight_preserves
+Theorem 3 (Section 8)	ImpactRangePin	Kasumi.Impact.Atlas.Realization.reweight_integral
+Theorem 3 (Section 8)	ImpactRangePin	Kasumi.Impact.Atlas.Realization.pin
+Theorem 3 (Section 8)	ImpactRangeImages	Kasumi.Impact.Atlas.Realization.mass_necessary
+Theorem 3 (Section 8)	ImpactRangeImages	Kasumi.Impact.Atlas.Realization.mass_sufficient
+Theorem 3 (Section 8)	ImpactRangeImages	Kasumi.Impact.Atlas.Realization.image
+Theorem 3 (Section 8)	ImpactRangeImages	Kasumi.Impact.Atlas.Realization.sparse
+Sections 8–9 (fixed upper contribution)	ImpactRangeFront	Kasumi.Impact.Atlas.Realization.monotone_value
+Sections 8–9 (fixed upper contribution)	ImpactRangeFront	Kasumi.Impact.Atlas.Realization.allowed_iff
+Sections 8–9 (fixed upper contribution)	ImpactRangeFront	Kasumi.Impact.Atlas.Realization.front_image
+Sections 8–9 (fixed upper contribution)	ImpactRangeAir	Kasumi.Impact.Atlas.Realization.air_image
+Sections 8–9 (fixed upper contribution)	ImpactRangeAir	Kasumi.Impact.Atlas.Realization.no_atoms
+Sections 8–9 (fixed upper contribution)	ImpactRangeAir	Kasumi.Impact.Atlas.Realization.blind
+Sections 8–9 (fixed upper contribution)	ImpactRangeAir	Kasumi.Impact.Atlas.Realization.available
+Corollary 4 (Section 9, projection)	ImpactRangeVisibility	Kasumi.Impact.Atlas.Realization.sparse_share
+Corollary 4 (Section 9, projection)	ImpactRangeVisibility	Kasumi.Impact.Atlas.Realization.exact_share
+Corollary 4 (Section 9, projection)	ImpactRangeVisibility	Kasumi.Impact.Atlas.Realization.splits
+Theorem 5 (Section 10)	ImpactRangePower	Kasumi.Impact.Atlas.Realization.horizon_iff
+Theorem 5 (Section 10)	ImpactRangePower	Kasumi.Impact.Atlas.Realization.demand_exact
+Theorem 5 (Section 10)	ImpactRangePower	Kasumi.Impact.Atlas.Realization.residual
+Theorem 5 (Section 10)	ImpactRangePower	Kasumi.Impact.Atlas.Realization.signs
+Theorem 5 (Section 10)	ImpactRangePower	Kasumi.Impact.Atlas.Realization.limit
+Theorem 5 (Section 10)	ImpactRangeTune	Kasumi.Impact.Atlas.Realization.fitted
+Theorem 5 (Section 10)	ImpactRangeTune	Kasumi.Impact.Atlas.Realization.unique_drive
+Theorem 5 (Section 10)	ImpactRangeTune	Kasumi.Impact.Atlas.Realization.tuned
+Theorem 5 (Section 10)	ImpactRangeRate	Kasumi.Impact.Atlas.Realization.time_criterion
+Theorem 5 (Section 10)	ImpactRangeRate	Kasumi.Impact.Atlas.Realization.rate_criterion
+Theorem 5 (Section 10)	ImpactRangeRate	Kasumi.Impact.Atlas.Realization.rate_image
+Theorem 5 (Section 10)	ImpactRangeRate	Kasumi.Impact.Atlas.Realization.drive_image
+Theorem 5 (Section 10)	ImpactRangeFields	Kasumi.Impact.Atlas.Realization.admissible
+Theorem 6 (Section 11 and Table 3)	ImpactRangeViscosity	Kasumi.Impact.Atlas.Realization.rate_budget
+Theorem 6 (Section 11 and Table 3)	ImpactRangeViscosity	Kasumi.Impact.Atlas.Realization.viscosity_image
+Theorem 6 (Section 11 and Table 3)	ImpactRangeViscosity	Kasumi.Impact.Atlas.Realization.determined
+Theorem 6 (Section 11 and Table 3)	ImpactRangeFixture	Kasumi.Impact.Atlas.Realization.modulus_pos
+Theorem 6 (Section 11 and Table 3)	ImpactRangeFixture	Kasumi.Impact.Atlas.Realization.stretch_pos
+Theorem 6 (Section 11 and Table 3)	ImpactRangeFixture	Kasumi.Impact.Atlas.Realization.fixture_drive
+Theorem 6 (Section 11 and Table 3)	ImpactRangeFixture	Kasumi.Impact.Atlas.Realization.manufacture
+Theorem 6 (Section 11 and Table 3)	ImpactRangeFixture	Kasumi.Impact.Atlas.Realization.vary
+Theorem 6 (Section 11 and Table 3)	ImpactRangeMaterial	Kasumi.Impact.Atlas.Realization.factor
+Theorem 6 (Section 11 and Table 3)	ImpactRangeMaterial	Kasumi.Impact.Atlas.Realization.prescribed_shear
+Theorem 6 (Section 11 and Table 3)	ImpactRangeMaterial	Kasumi.Impact.Atlas.Realization.prescribed_viscosity
+Theorem 6 (Section 11 and Table 3)	ImpactRangeMaterial	Kasumi.Impact.Atlas.Realization.fixed_material
+Theorem 6 (Section 11 and Table 3)	ImpactRangeMaterial	Kasumi.Impact.Atlas.Realization.finite_samples
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeDensity	Kasumi.Impact.Atlas.Realization.material_pos
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeDensity	Kasumi.Impact.Atlas.Realization.inverse_sqrt
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeDensity	Kasumi.Impact.Atlas.Realization.density_for
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeCapacity	Kasumi.Impact.Atlas.Realization.height_pos
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeCapacity	Kasumi.Impact.Atlas.Realization.capacity_scaled
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeCapacity	Kasumi.Impact.Atlas.Realization.floor
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeCapacity	Kasumi.Impact.Atlas.Realization.raised
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeRatio	Kasumi.Impact.Atlas.Realization.exposure_pos
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeRatio	Kasumi.Impact.Atlas.Realization.reference
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeRatio	Kasumi.Impact.Atlas.Realization.split_amount
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeRatio	Kasumi.Impact.Atlas.Realization.specification
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeRatio	Kasumi.Impact.Atlas.Realization.general_share
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeVisibility	Kasumi.Impact.Atlas.Realization.variable_density
+Proposition 7 and Theorem 1 (Section 12)	ImpactRangeVisibility	Kasumi.Impact.Atlas.Realization.variable_offset
+Section 13 (work and detection)	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.full_transfer
+Section 13 (work and detection)	ImpactCylinderRimSymmetry	Kasumi.Impact.Atlas.Cylinder.half_transfer
+Section 13 (work and detection)	ImpactCylinderRimElliptic	Kasumi.Impact.Atlas.Cylinder.active_flux
+Section 13 (work and detection)	ImpactCylinderRimProbe	Kasumi.Impact.Atlas.Cylinder.detection_iff
+Theorem 8 (Section 13)	ImpactRangeMach	Kasumi.Impact.Atlas.Realization.calibrate
+Theorem 8 (Section 13)	ImpactRangeMach	Kasumi.Impact.Atlas.Realization.still
+Theorem 8 (Section 13)	ImpactRangeMach	Kasumi.Impact.Atlas.Realization.law
+Theorem 8 (Section 13)	ImpactRangeMach	Kasumi.Impact.Atlas.Realization.transverse_zero
+Theorem 8 (Section 13)	ImpactRangeUniversal	Kasumi.Impact.Atlas.Realization.universal
+Theorem 8 (Section 13)	ImpactRangeUniversal	Kasumi.Impact.Atlas.Realization.all_mach

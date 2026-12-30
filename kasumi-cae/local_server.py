@@ -1,5 +1,6 @@
 """Single-user, loopback-only interface. No external resources or path inputs."""
 
+import hashlib
 import json
 import mimetypes
 import os
@@ -19,13 +20,14 @@ from jobs import Jobs
 
 
 def packet(metadata, parts):
-    """JSON line followed by little-endian Float32 arrays, only for display."""
+    """JSON header and little-endian arrays, defaulting to Float32."""
     import numpy as np
 
+    dtype = "<f8" if metadata.get("dtype") == "float64" else "<f4"
     return b"\n".join(
         (
             json.dumps(metadata, ensure_ascii=True, allow_nan=False).encode(),
-            b"".join(np.asarray(a, dtype="<f4").tobytes() for a in parts),
+            b"".join(np.asarray(a, dtype=dtype).tobytes() for a in parts),
         )
     )
 
@@ -55,6 +57,10 @@ def picture(folder, report, q):
             "dim": report["dim"],
             "height": None,
         }
+        if "impact" in report or "arc" in report:
+            # A material interface and its right trace can be one binary64
+            # step apart. A Float32 cast can also erase a finite field.
+            info.update(dtype="float64", rectilinear=True)
         inputs = [field]
         if all("u" + c in data for c in pair) and report["dim"] > 1:
             inputs += ["u" + c for c in pair]
@@ -63,7 +69,55 @@ def picture(folder, report, q):
             pos = float(q.get("position", ".5"))
             if not 0 <= pos <= 1:
                 raise ValueError("位置が範囲外です。")
-            idx = round(pos * (len(normal) - 1))
+            if "arc" in report:
+                # Both transverse and axial coordinates are nonuniform.
+                # Pick the left trace at a split. Use the stored shock
+                # location for the exact midpoint even at large offsets.
+                target = (1 - pos) * normal[0] + pos * normal[-1]
+                if plane == "x" and pos == 0.5:
+                    target = normal[1]
+                j = int(np.searchsorted(normal, target, side="left"))
+                if 0 < j < len(normal) and target - normal[j - 1] <= normal[j] - target:
+                    j -= 1
+                idx = min(j, len(normal) - 1)
+                if plane == "x":
+                    info["trace"] = "上流" if idx <= 1 else "下流"
+                info.update(arc=True, normalRange=[float(normal[0]), float(normal[-1])])
+            elif "impact" in report:
+                target = (1 - pos) * normal[0] + pos * normal[-1]
+                info["normalRange"] = [float(normal[0]), float(normal[-1])]
+                # Material is independent of y and z. Both contacts
+                # carry their left traces on the saved x axis.
+                liquid = (
+                    np.flatnonzero(data["material"][0, 0] == 2)
+                    if "material" in data
+                    else np.empty(0, dtype=int)
+                )
+                if liquid.size:
+                    x = normal if plane == "x" else axes[0]
+                    lo = float(x[max(0, liquid[0] - 1)])
+                    hi = float(x[liquid[-1]])
+                    info["liquidBounds"] = [lo, hi]
+                if plane == "x" and q.get("track") == "liquid":
+                    if not liquid.size:
+                        raise ValueError("この時刻の断面に液相の標本がありません。")
+                    # A rounded midpoint can coincide with a boundary.
+                    # Prefer strictly interior samples whenever possible.
+                    inside = liquid[(normal[liquid] > lo) & (normal[liquid] < hi)]
+                    candidates = inside if inside.size else liquid
+                    points = normal[candidates]
+                    offset = (points - lo) - (hi - points)
+                    idx = int(candidates[np.argmin(np.abs(offset))])
+                elif plane == "y":
+                    # At the slip plane resolve a tie towards positive y,
+                    # just like a probe on the centre row in the viewer.
+                    idx = (
+                        len(normal) - 1 - int(np.argmin(np.abs(normal[::-1] - target)))
+                    )
+                else:
+                    idx = int(np.argmin(np.abs(normal - target)))
+            else:
+                idx = round(pos * (len(normal) - 1))
             info.update(height=float(normal[idx]), index=idx, samples=len(normal))
             arrays = [
                 np.take(data[k], idx, axis=names[::-1].index(plane)) for k in inputs
@@ -132,6 +186,98 @@ class Handler(BaseHTTPRequestHandler):
             f.seek(0)
             shutil.copyfileobj(f, self.wfile)
 
+    def survey(self, size):
+        from solvers.survey_archive import archive, bundle
+        from solvers.survey_exchange import TABLE_LIMIT
+        from solvers.survey_grid import Grid
+
+        if size > TABLE_LIMIT + 128:
+            raise ValueError("測定 CSV は16 KiB 以下にしてください。")
+        body = self.rfile.read(size)
+        head, sep, table = body.partition(b"\n")
+        if len(body) != size or not sep or len(head) > 128:
+            raise ValueError("復元先の設定を確認してください。")
+        grid = json.loads(head)
+        if not isinstance(grid, list) or len(grid) != 3:
+            raise ValueError("復元先には層数・時間分割数・反復回数が必要です。")
+        if not self.server.heating_slots.acquire(blocking=False):
+            raise ValueError("誤差を検査中です。しばらく待って再実行してください。")
+        try:
+            target = Grid(*grid)
+            report, files = bundle(table, target)
+            package = archive(files)
+            complete = not report["inconsistent"]
+            key = secrets.token_hex(12)
+            with self.server.survey_lock:
+                cache = self.server.survey_files
+                if len(cache) >= 8:
+                    del cache[next(iter(cache))]
+                cache[key] = (files["recovery.csv"] if complete else None, package)
+            self.send(
+                {
+                    "result": report,
+                    "time": report["joint"]["duration"],
+                    "download": f"survey/{key}/recovery.csv" if complete else None,
+                    "bundle": f"survey/{key}/bundle",
+                }
+            )
+        finally:
+            self.server.heating_slots.release()
+
+    def deliver_csv(self, payload, name):
+        if payload is None:
+            return self.send({"error": "再計算してから保存してください。"}, status=404)
+        self.headers_for(len(payload), "text/csv; charset=utf-8")
+        self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def heating(self, size, kind):
+        from solvers.thermo_case import strict_json
+
+        if kind == "flux":
+            from solvers import cubic_archive as model
+
+            if size > model.CASE_BYTES:
+                raise ValueError("加熱流束の計算条件は4 KiB以下にしてください。")
+        else:
+            from solvers import thermo_archive as model
+
+            if size > 2 * model.CASE_BYTES:
+                raise ValueError("物性表のリクエストは192 KiB以下にしてください。")
+        raw = self.rfile.read(size)
+        if len(raw) != size:
+            raise ValueError("計算条件が途中で切れています。")
+        if not self.server.heating_slots.acquire(blocking=False):
+            raise ValueError("加熱量を計算中です。しばらく待って再実行してください。")
+        try:
+            result, files = model.analyze(strict_json(raw))
+            payload = model.archive(files)
+            key = secrets.token_hex(12)
+            with self.server.heating_lock:
+                cache = self.server.heating_cache[kind]
+                if len(cache) >= 8:
+                    del cache[next(iter(cache))]
+                cache[key] = payload
+            self.send({"result": result, "download": f"{kind}/{key}/bundle"})
+        finally:
+            self.server.heating_slots.release()
+
+    def heating_bundle(self, kind, key):
+        with self.server.heating_lock:
+            payload = self.server.heating_cache[kind].get(key)
+        return self.deliver_bundle(kind, payload)
+
+    def deliver_bundle(self, kind, payload):
+        if payload is None:
+            return self.send({"error": "再計算してから保存してください。"}, status=404)
+        self.headers_for(len(payload), "application/zip")
+        self.send_header(
+            "Content-Disposition", f'attachment; filename="KASUMI-{kind}.zip"'
+        )
+        self.end_headers()
+        self.wfile.write(payload)
+
     def dispatch(self, post):
         srv = self.server
         jobs = srv.jobs
@@ -156,6 +302,10 @@ class Handler(BaseHTTPRequestHandler):
                 "Transfer-Encoding"
             ):
                 raise ValueError("ファイルは24 MiB以下にしてください。")
+            if path == "survey":
+                return self.survey(n)
+            if path in ("thermo", "flux"):
+                return self.heating(n, path)
             if path == "run":
                 body = self.rfile.read(n)
                 line, _, data = body.partition(b"\n")
@@ -165,10 +315,37 @@ class Handler(BaseHTTPRequestHandler):
             if path.endswith("/cancel"):
                 jobs.cancel(path[:-7])
                 return self.send(True)
+        elif path == "survey-example":
+            return self.send(
+                {
+                    "table": (pr.ROOT / "examples" / "arc-noisy.csv").read_text(
+                        encoding="utf-8-sig"
+                    ),
+                }
+            )
         elif path in srv.static:
             item = srv.static[path]
             kind = mimetypes.guess_type(str(item))[0] or "application/octet-stream"
             return self.send(item.read_bytes(), kind + "; charset=utf-8")
+        elif path == "thermo/examples":
+            return self.send(
+                {
+                    name: (pr.ROOT / "examples" / f"thermo-{name}.csv").read_text(
+                        encoding="utf-8"
+                    )
+                    for name in ("planes", "lens", "sensor", "known", "double")
+                }
+            )
+        elif re.fullmatch("(?:thermo|flux)/[0-9a-f]{24}/bundle", path):
+            return self.heating_bundle(*path.split("/")[:2])
+        elif re.fullmatch("survey/[0-9a-f]{24}/(?:recovery[.]csv|bundle)", path):
+            with srv.survey_lock:
+                payload, package = srv.survey_files.get(
+                    path.split("/")[1], (None, None)
+                )
+            if path.endswith("/bundle"):
+                return self.deliver_bundle("survey", package)
+            return self.deliver_csv(payload, "KASUMI-recovery.csv")
         elif path == "models":
             return self.send(pr.SPECS)
         elif path == "list":
@@ -184,6 +361,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(picture(folder, report, q), "application/octet-stream")
             if view == "skin" and (folder / "skin.npz").is_file():
                 return self.send(skin(folder), "application/octet-stream")
+            if "arc" in report and view in {
+                "arc-thermal.csv",
+                "arc-mixed.csv",
+                "arc-stops.csv",
+            }:
+                from solvers.survey_archive import read
+
+                payload = read(folder / view)
+                receipt = pr.load(folder / "receipt.json")
+                if hashlib.sha256(payload).hexdigest() != receipt["files"].get(view):
+                    raise ValueError("測定データが保存後に変更されています。")
+                return self.deliver_csv(payload, view)
             if view == "bundle":
                 return self.archive(folder)
             if view == "verify":
@@ -220,9 +409,15 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(False)
 
 
+class LocalServer(ThreadingHTTPServer):
+    # A cold WebKit or Chromium page can queue the style sheets, modules
+    # and initial data requests before the main thread resumes accepting.
+    request_queue_size = 64
+
+
 def application(root):
     static = pr.ROOT / "web"
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server = LocalServer(("127.0.0.1", 0), Handler)
     try:
         server.jobs = Jobs(root)
     except Exception:
@@ -230,6 +425,11 @@ def application(root):
         raise
     server.address = "127.0.0.1:" + str(server.server_port)
     server.prefix = "/" + secrets.token_urlsafe(24) + "/"
+    server.survey_lock = threading.Lock()
+    server.survey_files = {}
+    server.heating_cache = {"thermo": {}, "flux": {}}
+    server.heating_slots = threading.BoundedSemaphore(2)
+    server.heating_lock = threading.Lock()
     server.static = {
         f.name: f
         for f in static.iterdir()

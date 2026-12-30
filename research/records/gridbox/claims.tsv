@@ -1,0 +1,516 @@
+theorem	module	declaration
+2.1 Stopped mode and forward increment	ImpactPortIteration	Kasumi.Impact.Port.sweeps
+2.1 Stopped mode and forward increment	ImpactPortIteration	Kasumi.Impact.Port.update
+2.1 Stopped mode and forward increment	ImpactPortIteration	Kasumi.Impact.Port.eps_bounds
+2.1 Stopped mode and forward increment	ImpactPortIteration	Kasumi.Impact.Port.feasible
+2.1 Stopped mode and forward increment	ImpactPortIteration	Kasumi.Impact.Port.step_residual
+2.1 Stopped mode and forward increment	ImpactPortQuadrature	Kasumi.Impact.Port.clock
+2.1 Stopped mode and forward increment	ImpactPortQuadrature	Kasumi.Impact.Port.exact_drag
+2.1 Stopped mode and forward increment	ImpactPortQuadrature	Kasumi.Impact.Port.total_port
+2.1 Stopped mode and forward increment	ImpactPortQuadrature	Kasumi.Impact.Port.cut_interval
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.elapsed
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.release_pos
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.step_resolved
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.unit_release
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.unit_resolved
+2.1 Stopped mode and forward increment	ImpactPortRate	Kasumi.Impact.Port.speed_eq
+2.1 Stopped mode and forward increment	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.kinetic_id
+2.1 Stopped mode and forward increment	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.closed_output
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.amount_eq
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.amount_pos
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.rate_mem
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.realizes
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_storage
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_closed
+3.1 Five heat loads and three signed errors	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_shear
+3.1 Five heat loads and three signed errors	ImpactAppMaterialInput	Kasumi.Impact.Atlas.Rail.AppMaterial.observation
+3.1 Five heat loads and three signed errors	ImpactHeat	Kasumi.Impact.Fluid.ratio
+3.1 Five heat loads and three signed errors	ImpactHeat	Kasumi.Impact.Fluid.σ_pos
+3.1 Five heat loads and three signed errors	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.mechanical
+3.1 Five heat loads and three signed errors	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.thermal
+3.1 Five heat loads and three signed errors	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.positive_ceiling
+3.1 Five heat loads and three signed errors	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.cap_pos
+3.1 Five heat loads and three signed errors	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.exact_choice
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.amp_pos
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.load_pos
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.mesh_pos
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.aligned
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.as_eight
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.actual
+3.1 Five heat loads and three signed errors	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.sums
+3.1 Five heat loads and three signed errors	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.all_pos
+3.1 Five heat loads and three signed errors	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.ratio_range
+3.1 Five heat loads and three signed errors	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.signs
+3.1 Five heat loads and three signed errors	ImpactPortMidpoint	Kasumi.Impact.Port.midpoint_rule
+3.1 Five heat loads and three signed errors	ImpactPortMidpoint	Kasumi.Impact.Port.spatial_gap
+3.1 Five heat loads and three signed errors	ImpactPortMidpoint	Kasumi.Impact.Port.mesh_refinement
+3.1 Five heat loads and three signed errors	ImpactPortLift	Kasumi.Impact.Port.space_eq
+3.1 Five heat loads and three signed errors	ImpactPortLift	Kasumi.Impact.Port.lag_eq
+3.1 Five heat loads and three signed errors	ImpactPortLift	Kasumi.Impact.Port.assemble
+3.1 Five heat loads and three signed errors	ImpactPortLift	Kasumi.Impact.Port.factorization
+3.1 Five heat loads and three signed errors	ImpactPortSigns	Kasumi.Impact.Port.price_positive
+3.1 Five heat loads and three signed errors	ImpactPortSigns	Kasumi.Impact.Port.signed_lift
+3.1 Five heat loads and three signed errors	ImpactPortSigns	Kasumi.Impact.Port.total
+3.1 Five heat loads and three signed errors	ImpactPortSigns	Kasumi.Impact.Port.cancel_iff
+3.1 Five heat loads and three signed errors	ImpactPortRate	Kasumi.Impact.Port.gain_lower
+3.1 Five heat loads and three signed errors	ImpactPortRate	Kasumi.Impact.Port.speed_bounds
+3.1 Five heat loads and three signed errors	ImpactPortIteration	Kasumi.Impact.Port.affine_power
+3.1 Five heat loads and three signed errors	ImpactPortIteration	Kasumi.Impact.Port.relative
+3.1 Five heat loads and three signed errors	ImpactPortLoss	Kasumi.Impact.Port.damping_bounds
+3.1 Five heat loads and three signed errors	ImpactPortLoss	Kasumi.Impact.Port.damping_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.impactRise_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.modulus_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.compression_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.mass_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.kinetic_eq
+3.1 Five heat loads and three signed errors	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.loading_eq
+4.1 Sharp mesh bound	ImpactPortQuadrature	Kasumi.Impact.Port.rectangle
+4.1 Sharp mesh bound	ImpactPortMonotone	Kasumi.Impact.Port.ratio_mono
+4.1 Sharp mesh bound	ImpactPortMonotone	Kasumi.Impact.Port.net_mono
+4.1 Sharp mesh bound	ImpactPortPair	Kasumi.Impact.Port.more
+4.1 Sharp mesh bound	ImpactPortPair	Kasumi.Impact.Port.quadratic_exp
+4.1 Sharp mesh bound	ImpactPortPair	Kasumi.Impact.Port.pair_margin
+4.1 Sharp mesh bound	ImpactPortPair	Kasumi.Impact.Port.two_suffice
+4.1 Sharp mesh bound	ImpactGridBoxBarrier	Kasumi.Impact.Port.GridBox.first_reserve
+4.1 Sharp mesh bound	ImpactGridBoxBarrier	Kasumi.Impact.Port.GridBox.fraction_barrier
+4.1 Sharp mesh bound	ImpactGridBoxBarrier	Kasumi.Impact.Port.GridBox.first_bound
+4.1 Sharp mesh bound	ImpactGridBoxBarrier	Kasumi.Impact.Port.GridBox.all_steps
+4.1 Sharp mesh bound	ImpactGridBoxBarrier	Kasumi.Impact.Port.GridBox.speed_margin
+4.1 Sharp mesh bound	ImpactGridBoxSweep	Kasumi.Impact.Port.GridBox.single_reserve
+4.1 Sharp mesh bound	ImpactGridBoxSweep	Kasumi.Impact.Port.GridBox.single_first
+4.1 Sharp mesh bound	ImpactGridBoxSweep	Kasumi.Impact.Port.GridBox.single_lower
+4.1 Sharp mesh bound	ImpactGridBoxSweep	Kasumi.Impact.Port.GridBox.single_upper
+4.1 Sharp mesh bound	ImpactGridBoxSharp	Kasumi.Impact.Port.GridBox.implicit_envelope
+4.1 Sharp mesh bound	ImpactGridBoxSharp	Kasumi.Impact.Port.GridBox.sharp_each
+4.1 Sharp mesh bound	ImpactGridBoxSharp	Kasumi.Impact.Port.GridBox.sharp_global
+4.1 Sharp mesh bound	ImpactGridBoxClassification	Kasumi.Impact.Port.GridBox.sharp_single
+4.1 Sharp mesh bound	ImpactGridBoxClassification	Kasumi.Impact.Port.GridBox.no_frozen_floor
+4.1 Sharp mesh bound	ImpactGridBoxClassification	Kasumi.Impact.Port.GridBox.sharp_sweeps
+4.1 Sharp mesh bound	ImpactGridBoxMeshSharp	Kasumi.Impact.Port.GridBox.small_upper
+4.1 Sharp mesh bound	ImpactGridBoxMeshSharp	Kasumi.Impact.Port.GridBox.clock_below
+4.1 Sharp mesh bound	ImpactGridBoxMeshSharp	Kasumi.Impact.Port.GridBox.rational_frozen
+4.1 Sharp mesh bound	ImpactGridBoxMeshSharp	Kasumi.Impact.Port.GridBox.sharp_mesh
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.point_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.widen
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.width_nonneg
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.neg_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.add_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.sub_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.mul_between
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.mul_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.away_iff
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.inv_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.div_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.div_checked
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.div_rejects_zero
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.scale_pos
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.down_bounds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.up_bounds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.roundOut_holds
+5 Interval arithmetic	ImpactBracket	Kasumi.Impact.Bracket.roundOut_width
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.endpoints_holds
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.endpoints_width
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.abs_ratio
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.scale_pos_real
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.tick_pos
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.value_nonneg
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.value_scale
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.value_le_one
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.one_le_value
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.directed_lower
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.directed_upper
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.grid_lower
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.grid_upper
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.ratio_lower
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.ratio_upper
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.times_lower
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.times_upper
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.ratio_upper_le_one
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.one_le_ratio_lower
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.times_upper_le_one
+5 Interval arithmetic	ImpactBracketGrid	Kasumi.Impact.Bracket.one_le_times_lower
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.width_neg
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.width_sub
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.point_width
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.narrow
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.point_mul_width
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.unit_mul_width
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.quotient_width
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.point_div_width
+5 Interval arithmetic	ImpactGridBoxBounds	Kasumi.Impact.Port.GridBox.scaled_width
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.seriesDen_pos
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.series_eval
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.series_one
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.series_tail
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.series_bounds
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.reducedDen_pos
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.reduced_eq
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.reduced_le
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.radius_le_one
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.seed_one
+5.1 Exponential enclosure	ImpactBracketSeries	Kasumi.Impact.Bracket.seed_spec
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.squareN_one
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.squareN_spec
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expAbs_one
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expAbs_away
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expAbs_holds
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expAt_holds
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expAt_pos
+5.1 Exponential enclosure	ImpactBracketExp	Kasumi.Impact.Bracket.expBox_holds
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.times_relative
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.squareN_relative
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expBudget_nonneg
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.initialError_eq
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.seed_relative
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAbs_relative
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAt_relative
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAt_relative_width
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.exp_200_bound
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAt_width
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.radius_compare
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.tick_compare
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expBudget_compare
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expBudget_55
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAt_relative_55
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expAt_55
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expBox_width
+5.1 Exponential enclosure	ImpactBracketPrecision	Kasumi.Impact.Bracket.expBox_55
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.decimal_width
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_signed
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_rejection
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_exp_twentieth
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_exp_large
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_exp_negative
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_exp_tiny
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_decay
+5 Corner cases	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_exp_interval
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.base_band
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.band_mul
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.powBits_band
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.power_spec
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.power_holds
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.power_width
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.powAt_holds
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.powAt_width
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.powAt_55_scaled
+6.1 Powers and divided differences	ImpactBracketPower	Kasumi.Impact.Bracket.powAt_55
+6.1 Powers and divided differences	ImpactGridBoxSecant	Kasumi.Impact.Port.GridBox.difference
+6.1 Powers and divided differences	ImpactGridBoxSecant	Kasumi.Impact.Port.GridBox.divided_add
+6.1 Powers and divided differences	ImpactGridBoxSecant	Kasumi.Impact.Port.GridBox.diagonal
+6.1 Powers and divided differences	ImpactGridBoxSecant	Kasumi.Impact.Port.GridBox.units_add
+6.1 Powers and divided differences	ImpactGridBoxSecant	Kasumi.Impact.Port.GridBox.bounded_product
+6.1 Powers and divided differences	ImpactGridBoxJet	Kasumi.Impact.Port.GridBox.product_estimate
+6.1 Powers and divided differences	ImpactGridBoxJet	Kasumi.Impact.Port.GridBox.jet_product
+6.1 Powers and divided differences	ImpactGridBoxJet	Kasumi.Impact.Port.GridBox.jet_base
+6.1 Powers and divided differences	ImpactGridBoxJet	Kasumi.Impact.Port.GridBox.jet_valid
+6.1 Powers and divided differences	ImpactGridBoxPowers	Kasumi.Impact.Port.GridBox.increase
+6.1 Powers and divided differences	ImpactGridBoxPowers	Kasumi.Impact.Port.GridBox.powers_valid
+6.1 Powers and divided differences	ImpactGridBoxPropagation	Kasumi.Impact.Port.GridBox.jet_components
+6.1 Powers and divided differences	ImpactGridBoxPropagation	Kasumi.Impact.Port.GridBox.power_components
+6.1 Powers and divided differences	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_power
+6.1 Powers and divided differences	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_power_long
+6.1 Powers and divided differences	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_power_interval
+6.1 Powers and divided differences	ImpactBracketExamples	Kasumi.Impact.Bracket.sample_boundaries
+6 Counted products	ImpactGridBoxCost	Kasumi.Impact.Port.GridBox.chain_jet
+6 Counted products	ImpactGridBoxCost	Kasumi.Impact.Port.GridBox.chain_power
+6 Counted products	ImpactGridBoxCost	Kasumi.Impact.Port.GridBox.chain_count
+6 Counted products	ImpactGridBoxCost	Kasumi.Impact.Port.GridBox.binaryProducts_bound
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.cast_step
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.step_pos
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.step_max
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.cast_pos
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.states_bound
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.be_square
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.stop_square
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.exp_floor
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.implicit_holds
+7 Shared computation and signs	ImpactGridBoxCompare	Kasumi.Impact.Port.GridBox.stopped_power
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.retained_range
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.implicit_range
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.complement
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.cast_implicit
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.cast_retained
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.correction_holds
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.correction_bounds
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.correction_positive
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.stopped_holds
+7 Shared computation and signs	ImpactGridBoxStep	Kasumi.Impact.Port.GridBox.stopped_bounds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.restrict_holds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.one_holds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.exp_arg
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.decay_holds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.loss_bounds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.released_holds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.released_pos
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.shifted_holds
+7 Shared computation and signs	ImpactGridBoxDecay	Kasumi.Impact.Port.GridBox.shifted_pos
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.cut_upper
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.cutAt_holds
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.restrict_width
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.cutAt_width
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.released_width
+7 Shared computation and signs	ImpactGridBoxClock	Kasumi.Impact.Port.GridBox.release_witness
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.implicitLoss_pos
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.stoppedLoss_pos
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.stoppedLoss_nonneg
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.implicitLoss_holds
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.loss_floor
+7 Shared computation and signs	ImpactGridBoxDecrement	Kasumi.Impact.Port.GridBox.stoppedLoss_holds
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.quotient_holds
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.implicitGain_holds
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.finiteGain_holds
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.implicitGain_pos
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.finiteGain_pos
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.frozen_gain
+7 Shared computation and signs	ImpactGridBoxRatio	Kasumi.Impact.Port.GridBox.cutAt_pos
+7 Shared computation and signs	ImpactGridBoxSlope	Kasumi.Impact.Port.GridBox.divided_floor
+7 Shared computation and signs	ImpactGridBoxSlope	Kasumi.Impact.Port.GridBox.secant_positive
+7 Shared computation and signs	ImpactGridBoxSlope	Kasumi.Impact.Port.GridBox.secant_holds
+7 Shared computation and signs	ImpactGridBoxSlope	Kasumi.Impact.Port.GridBox.secant_width
+7 Shared computation and signs	ImpactGridBoxSlope	Kasumi.Impact.Port.GridBox.secant_precise
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.elapsed_release
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.real_drop
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.attenuation_holds
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.ordered
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.mul_ends
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.div_ends
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.attenuation_formula
+7 Shared computation and signs	ImpactGridBoxAttenuation	Kasumi.Impact.Port.GridBox.attenuation_negative
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.gridCut_holds
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.rate_eq
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.rate_pos
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.netFactor_holds
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.timeFactor_holds
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.weights_cover
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.factors_some
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.factors_iff
+7 Shared computation and signs	ImpactGridBoxFactors	Kasumi.Impact.Port.GridBox.factors_holds
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.gridCut_positive
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.gridCut_max
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.timeFactor_floor
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.netFactor_floor
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.netFactor_frozen
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.factors_signed
+7 Shared computation and signs	ImpactGridBoxQuality	Kasumi.Impact.Port.GridBox.total_factors
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.multiplier_positive
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.multiplier_holds
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.factored_holds
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.factored_negative
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.factored_agrees
+7 Shared computation and signs	ImpactGridBoxFactored	Kasumi.Impact.Port.GridBox.expanded_control
+7.1 Prepared evaluation	ImpactGridBoxOutput	Kasumi.Impact.Port.GridBox.deploy
+7.1 Prepared evaluation	ImpactGridBoxOutput	Kasumi.Impact.Port.GridBox.increment_some
+7.1 Prepared evaluation	ImpactGridBoxOutput	Kasumi.Impact.Port.GridBox.increment_iff
+7.1 Prepared evaluation	ImpactGridBoxOutput	Kasumi.Impact.Port.GridBox.increment_holds
+7.1 Prepared evaluation	ImpactGridBoxOutput	Kasumi.Impact.Port.GridBox.increment_output
+7.1 Prepared evaluation	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.output_holds
+7.1 Prepared evaluation	ImpactGridBoxCase	Kasumi.Impact.Port.GridBox.all_grids
+7.1 Prepared evaluation	ImpactGridBoxPrepared	Kasumi.Impact.Port.GridBox.assemble_factors
+7.1 Prepared evaluation	ImpactGridBoxPrepared	Kasumi.Impact.Port.GridBox.assemble_damping
+7.1 Prepared evaluation	ImpactGridBoxPrepared	Kasumi.Impact.Port.GridBox.assemble_forward
+7.1 Prepared evaluation	ImpactGridBoxPreparedSpec	Kasumi.Impact.Port.GridBox.prepare_iff
+7.1 Prepared evaluation	ImpactGridBoxPreparedSpec	Kasumi.Impact.Port.GridBox.prepare_spec
+7.1 Prepared evaluation	ImpactGridBoxPreparedSpec	Kasumi.Impact.Port.GridBox.prepare_holds
+7.1 Prepared evaluation	ImpactGridBoxPreparedSpec	Kasumi.Impact.Port.GridBox.pairRun_eq
+7.1 Prepared evaluation	ImpactGridBoxPreparedSpec	Kasumi.Impact.Port.GridBox.pairRun_holds
+7.1 Prepared evaluation	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.recorded_values
+7.1 Prepared evaluation	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.recorded_probe
+7.1 Prepared evaluation	ImpactGridBoxPreparedExamples	Kasumi.Impact.Port.GridBox.prepared_values
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.amplification_one
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.amplification_pos
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.amplification_release
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.exp_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.release_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.shifted_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorClock	Kasumi.Impact.Port.GridBox.cut_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.panels
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.trajectory_nonneg
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.trajectory_dom
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.correction_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.base_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.implicit_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.stopped_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorLoss	Kasumi.Impact.Port.GridBox.slope_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorSlope	Kasumi.Impact.Port.GridBox.slope_bound
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorSlope	Kasumi.Impact.Port.GridBox.drop_quotient
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorSlope	Kasumi.Impact.Port.GridBox.drop_product
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorSlope	Kasumi.Impact.Port.GridBox.drop_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.fraction_dom
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.fraction_pos
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.quotient_identity
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.fraction_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.exact_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.gain_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorGain	Kasumi.Impact.Port.GridBox.damping_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorAll	Kasumi.Impact.Port.GridBox.gridScale_pos
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorAll	Kasumi.Impact.Port.GridBox.uniform_mono
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorAll	Kasumi.Impact.Port.GridBox.factor_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxErrorAll	Kasumi.Impact.Port.GridBox.signal_control
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxPropagation	Kasumi.Impact.Port.GridBox.implicitLoss_width
+8.1 Absolute widths and 8.2 component bounds	ImpactGridBoxPropagation	Kasumi.Impact.Port.GridBox.stoppedLoss_width
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.blocks_eq
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.blockCount_eq
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.exp_le_roundoff
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.unit_le_roundoff
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.roundoff_pos
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.exp_block
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.roundoff_block
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.roundoff_blocks
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.roundoff_at
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.warmed
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.bitsFor_min
+8 Precision schedule	ImpactGridBoxBudget	Kasumi.Impact.Port.GridBox.bitsFor_spec
+8 Precision schedule	ImpactGridBoxSchedule	Kasumi.Impact.Port.GridBox.schedule_formula
+8 Precision schedule	ImpactGridBoxSchedule	Kasumi.Impact.Port.GridBox.schedule_spec
+8 Precision schedule	ImpactGridBoxSchedule	Kasumi.Impact.Port.GridBox.scheduled
+8 Precision schedule	ImpactGridBoxSchedule	Kasumi.Impact.Port.GridBox.scheduled_case
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.dampingScale_pos
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.slope_floor
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.slope_proportional
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.release_proportional
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.multiplier_relative
+9.1 Absolute and relative precision	ImpactGridBoxRelative	Kasumi.Impact.Port.GridBox.factored_relative
+9.1 Absolute and relative precision	ImpactGridBox	Kasumi.Impact.Port.GridBox.certified_grid
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.scale_mono
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.duration_pos
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.step_min
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.rate_min
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.critical_size
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.iteration_cost
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.exp_cost
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.exp_relative
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.release_min
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.minus_arg
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.decay_floor
+9 Table 3 Fixed precision	ImpactGridBoxOperating	Kasumi.Impact.Port.GridBox.lower_exp
+9 Table 3 Fixed precision	ImpactGridBoxReleaseBound	Kasumi.Impact.Port.GridBox.release_relative
+9 Table 3 Fixed precision	ImpactGridBoxReleaseBound	Kasumi.Impact.Port.GridBox.shifted_relative
+9 Table 3 Fixed precision	ImpactGridBoxReleaseBound	Kasumi.Impact.Port.GridBox.cut_relative
+9 Table 3 Fixed precision	ImpactGridBoxReleaseBound	Kasumi.Impact.Port.GridBox.cut_absolute
+9 Table 3 Fixed precision	ImpactGridBoxReleaseBound	Kasumi.Impact.Port.GridBox.release_absolute
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.retained_floor
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.implicitLoss_floor
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.stoppedLoss_floor
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.implicit_relative
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.stopped_relative
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.exact_relative
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.gain_relative
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.exact_absolute
+9 Table 3 Fixed precision	ImpactGridBoxGainBound	Kasumi.Impact.Port.GridBox.gain_absolute
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.time_width
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.net_width
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.time_relative
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.net_relative
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.frozen_relative
+9 Table 3 Fixed precision	ImpactGridBoxTimeBound	Kasumi.Impact.Port.GridBox.residual_sign
+9 Table 3 Fixed precision	ImpactGridBoxSignBound	Kasumi.Impact.Port.GridBox.neg_quotient_width
+9 Table 3 Fixed precision	ImpactGridBoxSignBound	Kasumi.Impact.Port.GridBox.secant_relative
+9 Table 3 Fixed precision	ImpactGridBoxSignBound	Kasumi.Impact.Port.GridBox.damping_relative
+9 Table 3 Fixed precision	ImpactGridBoxSignBound	Kasumi.Impact.Port.GridBox.damping_absolute
+9 Table 3 Fixed precision	ImpactGridBoxOutputBound	Kasumi.Impact.Port.GridBox.outflow_width
+9 Table 3 Fixed precision	ImpactGridBoxOutputBound	Kasumi.Impact.Port.GridBox.total_width
+9 Table 3 Fixed precision	ImpactGridBoxOutputBound	Kasumi.Impact.Port.GridBox.increment_width
+9 Table 3 Fixed precision	ImpactGridBoxOutputBound	Kasumi.Impact.Port.GridBox.output_width
+9 Table 3 Fixed precision	ImpactGridBox	Kasumi.Impact.Port.GridBox.factors_accurate
+9 Table 3 Fixed precision	ImpactGridBox	Kasumi.Impact.Port.GridBox.certified
+9 Table 3 Fixed precision	ImpactGridBox	Kasumi.Impact.Port.GridBox.certified_case
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.clockPolynomial_nonzero
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.clockPolynomial_root
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.integer_evaluation
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.separate_integer
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.integer_norm
+10.1 Transcendence and ties	ImpactGridBoxExponential	Kasumi.Impact.Port.GridBox.large_prime
+10.1 Transcendence and ties	ImpactGridBoxRemainder	Kasumi.Impact.Port.GridBox.remainder_sum
+10.1 Transcendence and ties	ImpactGridBoxRemainder	Kasumi.Impact.Port.GridBox.exponential_independence
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.clock_power
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.unit_decay
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.den_mul
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.rational_decay_int
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.rational_extension
+10.1 Transcendence and ties	ImpactGridBoxTranscendence	Kasumi.Impact.Port.GridBox.rational_decay
+10.1 Transcendence and ties	ImpactGridBoxOrigin	Kasumi.Impact.Port.GridBox.origin_test
+10.1 Transcendence and ties	ImpactGridBoxOrigin	Kasumi.Impact.Port.GridBox.affine_test
+10.1 Transcendence and ties	ImpactGridBoxOrigin	Kasumi.Impact.Port.GridBox.ratio_test
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.decay_transcendental
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.normalization_pos
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.clock_identity
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.clock_bound
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.cut_transcendental
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.drain_transcendental
+10.1 Transcendence and ties	ImpactGridBoxOriginClock	Kasumi.Impact.Port.GridBox.difference_transcendental
+10.1 Transcendence and ties	ImpactGridBoxSeparation	Kasumi.Impact.Port.GridBox.rational_implicit
+10.1 Transcendence and ties	ImpactGridBoxSeparation	Kasumi.Impact.Port.GridBox.rational_stopped
+10.1 Transcendence and ties	ImpactGridBoxSeparation	Kasumi.Impact.Port.GridBox.separated
+10.1 Transcendence and ties	ImpactGridBoxSeparation	Kasumi.Impact.Port.GridBox.mesh_separated
+10.1 Transcendence and ties	ImpactGridBoxSignal	Kasumi.Impact.Port.GridBox.forward_affine
+10.1 Transcendence and ties	ImpactGridBoxSignal	Kasumi.Impact.Port.GridBox.zero_forward
+10.1 Transcendence and ties	ImpactGridBoxSignal	Kasumi.Impact.Port.GridBox.zero_total
+10.1 Transcendence and ties	ImpactGridBoxSignal	Kasumi.Impact.Port.GridBox.forward_transcendental
+10.1 Transcendence and ties	ImpactGridBoxSignal	Kasumi.Impact.Port.GridBox.output_transcendental
+10.1 Transcendence and ties	ImpactGridBoxRead	Kasumi.Impact.Port.GridBox.reading_cases
+10.1 Transcendence and ties	ImpactGridBoxDecisionCase	Kasumi.Impact.Port.GridBox.ties
+11.1 Finite comparison	ImpactGridBoxRead	Kasumi.Impact.Port.GridBox.reading_holds
+11.1 Finite comparison	ImpactGridBoxRead	Kasumi.Impact.Port.GridBox.reading_width
+11.1 Finite comparison	ImpactGridBoxThreshold	Kasumi.Impact.Port.GridBox.inspect_correct
+11.1 Finite comparison	ImpactGridBoxThreshold	Kasumi.Impact.Port.GridBox.point_comparison
+11.1 Finite comparison	ImpactGridBoxThreshold	Kasumi.Impact.Port.GridBox.inspect_far
+11.1 Finite comparison	ImpactGridBoxThreshold	Kasumi.Impact.Port.GridBox.eventually_decides
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.attempt_correct
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.terminates
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.resolved
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.resolve_correct
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.earlier
+11.1 Finite comparison	ImpactGridBoxDecision	Kasumi.Impact.Port.GridBox.confirms_iff
+11.1 Finite comparison	ImpactGridBoxDecisionCase	Kasumi.Impact.Port.GridBox.order_eq_iff
+11.1 Finite comparison	ImpactGridBoxDecisionCase	Kasumi.Impact.Port.GridBox.material_reading
+11.1 Finite comparison	ImpactGridBoxDecisionCase	Kasumi.Impact.Port.GridBox.material_comparison
+11.1 Finite comparison	ImpactGridBoxAdaptive	Kasumi.Impact.Port.GridBox.precision_min
+11.1 Finite comparison	ImpactGridBoxAdaptive	Kasumi.Impact.Port.GridBox.certified_comparison
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.strict_nearest
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.choose_nearest
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.nearest_exclusive
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.nearest_unique
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.anchor_span
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.nearest_spec
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.nearest_iff
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.index_transcript
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.digits_from
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.digits_spec
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.confirmsIndex_iff
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.irrational_close
+11.2 Correct rounding	ImpactGridBoxRound	Kasumi.Impact.Port.GridBox.material_digits
+12 One-sweep transition	ImpactPortSwitch	Kasumi.Impact.Port.switch_identity
+12 One-sweep transition	ImpactPortSwitch	Kasumi.Impact.Port.switch_early
+12 One-sweep transition	ImpactPortSwitch	Kasumi.Impact.Port.switch_derivative
+12 One-sweep transition	ImpactPortSwitch	Kasumi.Impact.Port.switch_up
+12 One-sweep transition	ImpactPortRoot	Kasumi.Impact.Port.switch_low
+12 One-sweep transition	ImpactPortRoot	Kasumi.Impact.Port.switch_high
+12 One-sweep transition	ImpactPortRoot	Kasumi.Impact.Port.switch_root
+12 One-sweep transition	ImpactPortRoot	Kasumi.Impact.Port.switch_at
+12 One-sweep transition	ImpactPortRoot	Kasumi.Impact.Port.transition
+12 One-sweep transition	ImpactGridBoxCrossing	Kasumi.Impact.Port.GridBox.crossing_irrational
+12 One-sweep transition	ImpactGridBoxCrossing	Kasumi.Impact.Port.GridBox.left_order
+12 One-sweep transition	ImpactGridBoxCrossing	Kasumi.Impact.Port.GridBox.right_order
+12 One-sweep transition	ImpactGridBoxCrossing	Kasumi.Impact.Port.GridBox.crossing_window
+12 One-sweep transition	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.transition
+12 Table 4 and 13 Comparison and rounding cases	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.both_sides
+12 Table 4 and 13 Comparison and rounding cases	ImpactGridBoxDecisionExamples	Kasumi.Impact.Port.GridBox.comparison_examples
+12 Table 4 and 13 Comparison and rounding cases	ImpactGridBoxRoundExamples	Kasumi.Impact.Port.GridBox.rounded_probes
+12 Legal material instance	ImpactAppMaterialCertified	Kasumi.Impact.Atlas.Rail.AppMaterial.Casee8b0123910002729e93d.legal
+12 Legal material instance	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.recorded_material
+12 Legal material instance	ImpactGridBoxPreparedExamples	Kasumi.Impact.Port.GridBox.paired_material
+12 Legal material instance	ImpactGridBoxDecisionExamples	Kasumi.Impact.Port.GridBox.material_decisions
+12 Legal material instance	ImpactGridBoxRoundExamples	Kasumi.Impact.Port.GridBox.rounded_material
+13 Table 5 Precision and product counts	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.clocks_selected
+13 Table 5 Precision and product counts	ImpactGridBoxPreparedExamples	Kasumi.Impact.Port.GridBox.binary_examples
+13 Large exponents and dense grids	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.frozen_and_many
+13 Large exponents and dense grids	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.many_precision
+13 Large exponents and dense grids	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.many_probe
+13 Large exponents and dense grids	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.many_factored_data
+13 Large exponents and dense grids	ImpactGridBoxStress	Kasumi.Impact.Port.GridBox.many_factored_sign
+13 Large exponents and dense grids	ImpactGridBoxPreparedExamples	Kasumi.Impact.Port.GridBox.prepared_large
+13 Large exponents and dense grids	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.tiny_attenuation
+13 Large exponents and dense grids	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.late_attenuation
+13 Large exponents and dense grids	ImpactGridBoxRoundExamples	Kasumi.Impact.Port.GridBox.rounded_damping
+13 Signed ties and rejected requests	ImpactGridBoxRoundExamples	Kasumi.Impact.Port.GridBox.tie_examples
+13 Signed ties and rejected requests	ImpactGridBoxExamples	Kasumi.Impact.Port.GridBox.rejected

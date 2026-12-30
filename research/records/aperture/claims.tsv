@@ -1,0 +1,367 @@
+theorem	module	declaration
+2 The balance on a band and Table 1	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.height_lt
+2 The balance on a band and Table 1	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.circle
+2 The balance on a band and Table 1	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.slope
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_arc
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_slip
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_free
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_front
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.law
+2 The balance on a band and Table 1	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.distribution
+2 The balance on a band and Table 1	ImpactRimHeat	Kasumi.Impact.Atlas.Rim.heats_eq
+2 The balance on a band and Table 1	ImpactRimHeat	Kasumi.Impact.Atlas.Rim.positive
+2 The balance on a band and Table 1	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.mass_formula
+2 The balance on a band and Table 1	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.work_eq
+2 The balance on a band and Table 1	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.heat_eq
+2 The balance on a band and Table 1	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.energy_jump
+2 The balance on a band and Table 1	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.wave_heat
+2 The balance on a band and Table 1	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.flight_complete
+2 The balance on a band and Table 1	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_law
+2 The balance on a band and Table 1	ImpactCylinderRimSample	Kasumi.Impact.Atlas.Cylinder.band_balance
+2 The balance on a band and Table 1	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.stored_constant
+2 The balance on a band and Table 1	ImpactCylinderRimStorage	Kasumi.Impact.Atlas.Cylinder.total_export
+Proposition 1. Response law	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_mem
+Proposition 1. Response law	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_compact
+Proposition 1. Response law	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_heat
+Proposition 1. Response law	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.lens_shock
+Proposition 1. Response law	ImpactCylinderRimSeam	Kasumi.Impact.Atlas.Cylinder.lens_slip
+Proposition 1. Response law	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.shape_response
+Proposition 1. Response law	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.baseline_read
+Proposition 1. Response law	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.shape_scaled
+Proposition 1. Response law	ImpactCylinderRimProportional	Kasumi.Impact.Atlas.Cylinder.width_scale
+Lemma 2. Interior of the physical image	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.chamber_laws
+Lemma 2. Interior of the physical image	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_smooth
+Lemma 2. Interior of the physical image	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_positive
+Lemma 2. Interior of the physical image	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.unchanged
+Lemma 2. Interior of the physical image	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.front_variation
+Lemma 2. Interior of the physical image	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.slope_positive
+Lemma 2. Interior of the physical image	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.profiled_front
+Lemma 2. Interior of the physical image	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.readings_unchanged
+Lemma 2. Interior of the physical image	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.adjusted_run
+Lemma 2. Interior of the physical image	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.fit_at_center
+Lemma 2. Interior of the physical image	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.adjusted_channels
+Lemma 2. Interior of the physical image	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.centered_range
+Lemma 2. Interior of the physical image	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.range_open
+Lemma 2. Interior of the physical image	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.admissible_motion
+Lemma 2. Interior of the physical image	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.adjusted_alternative
+Lemma 2. Interior of the physical image	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.physical_interior
+Lemma 2. Interior of the physical image	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.net_transfer
+4 Three signed differences from one heat	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.amplitude_positive
+4 Three signed differences from one heat	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.drag_exact
+4 Three signed differences from one heat	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.dissipated_pos
+4 Three signed differences from one heat	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_time
+4 Three signed differences from one heat	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_solve
+4 Three signed differences from one heat	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_sign
+4 Three signed differences from one heat	ImpactCylinderRimRatios	Kasumi.Impact.Atlas.Cylinder.ratio_contract
+4 Three signed differences from one heat	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.solver_book
+4 Three signed differences from one heat	ImpactCylinderRimFactor	Kasumi.Impact.Atlas.Cylinder.solver_read
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.unit_le
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.penalty_pos
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.unit_penalty
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.winner
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.lift_weighted
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.opposite
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.implicit_cap
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.penalty_ceiling
+4 Three signed differences from one heat	ImpactLensExactWeight	Kasumi.Impact.Atlas.Cylinder.LensExact.penalty_bound
+Theorem 3. Sharp error and finite attainment	ImpactLensExactPhase	Kasumi.Impact.Atlas.Cylinder.LensExact.all_paths
+Theorem 3. Sharp error and finite attainment	ImpactLensExactPhase	Kasumi.Impact.Atlas.Cylinder.LensExact.equipped
+Theorem 3. Sharp error and finite attainment	ImpactLensExactPhase	Kasumi.Impact.Atlas.Cylinder.LensExact.finite_all_paths
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.demand_eq
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.threshold_shift
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.charged_cap
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.priced
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.charged_limit
+Theorem 3. Sharp error and finite attainment	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.price_limit
+Theorem 3. Sharp error and finite attainment	ImpactLensExactUpper	Kasumi.Impact.Atlas.Cylinder.LensExact.transfer_bound
+Theorem 3. Sharp error and finite attainment	ImpactLensExactUpper	Kasumi.Impact.Atlas.Cylinder.LensExact.physical_bound
+Theorem 3. Sharp error and finite attainment	ImpactLensExactUpper	Kasumi.Impact.Atlas.Cylinder.LensExact.survey_bound
+Theorem 3. Sharp error and finite attainment	ImpactLensExactUpper	Kasumi.Impact.Atlas.Cylinder.LensExact.approach
+Theorem 3. Sharp error and finite attainment	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.full_limit
+Theorem 3. Sharp error and finite attainment	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.strictly_capped
+Theorem 3. Sharp error and finite attainment	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.attained_iff
+Theorem 3. Sharp error and finite attainment	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.approximately
+5 Two directions force the minimax radius	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_low_cube
+5 Two directions force the minimax radius	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_high_cube
+5 Two directions force the minimax radius	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_intervals
+5 Two directions force the minimax radius	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.contrast_range
+5 Two directions force the minimax radius	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.weighted_cap
+5 Two directions force the minimax radius	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_pairing
+5 Two directions force the minimax radius	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_bound
+5 Two directions force the minimax radius	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.no_jump
+5 Two directions force the minimax radius	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.strict_one_side
+5 Two directions force the minimax radius	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.strict_weight
+5 Two directions force the minimax radius	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_drag
+5 Two directions force the minimax radius	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_unit
+5 Two directions force the minimax radius	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.room_on_route
+5 Two directions force the minimax radius	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.drag_floor_pos
+5 Two directions force the minimax radius	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.global_direction
+5 Two directions force the minimax radius	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.capped_shift
+5 Two directions force the minimax radius	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.line_window
+5 Two directions force the minimax radius	ImpactCylinderRimGlobal	Kasumi.Impact.Atlas.Cylinder.global_lower
+5 Two directions force the minimax radius	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.common_answers
+5 Two directions force the minimax radius	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.mimic_run
+5 Two directions force the minimax radius	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.mimic_error
+5 Two directions force the minimax radius	ImpactCylinderRimMimic	Kasumi.Impact.Atlas.Cylinder.path_error
+5 Two directions force the minimax radius	ImpactLensExactCountable	Kasumi.Impact.Atlas.Cylinder.LensExact.countable_lower
+5 Two directions force the minimax radius	ImpactLensExactObstruction	Kasumi.Impact.Atlas.Cylinder.LensExact.finite_gap
+6 Countable upper bound	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.limsup_accuracy
+6 Countable upper bound	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.sampled_law
+6 Countable upper bound	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.limit_error
+6 Countable upper bound	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_inverse
+6 Countable upper bound	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_norm
+6 Countable upper bound	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.row_dominated
+6 Countable upper bound	ImpactCylinderRimIdeal	Kasumi.Impact.Atlas.Cylinder.ideal_stability
+6 Countable upper bound	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.design_cap
+6 Countable upper bound	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.exact_flat
+6 Countable upper bound	ImpactCylinderRimAsymptotic	Kasumi.Impact.Atlas.Cylinder.ideal_limit
+6 Countable upper bound	ImpactLensExactCountable	Kasumi.Impact.Atlas.Cylinder.LensExact.ideal_drag
+6 Countable upper bound	ImpactLensExactCountable	Kasumi.Impact.Atlas.Cylinder.LensExact.countable_upper
+6 The exact number of queries	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_null
+6 The exact number of queries	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_window
+6 The exact number of queries	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.dimension_gap
+6 The exact number of queries	ImpactLensExactObstruction	Kasumi.Impact.Atlas.Cylinder.LensExact.insufficient
+6 The exact number of queries	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.static_run
+6 The exact number of queries	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.extended_run
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.smooth
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.ranged
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.before
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.sweep
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.after
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.core
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.endpoints
+Proposition 4. Exact separation	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.derivative
+Proposition 4. Exact separation	ImpactLensExactPrimitive	Kasumi.Impact.Atlas.Cylinder.LensExact.primitive_derivative
+Proposition 4. Exact separation	ImpactLensExactPrimitive	Kasumi.Impact.Atlas.Cylinder.LensExact.area_derivative
+Proposition 4. Exact separation	ImpactLensExactPrimitive	Kasumi.Impact.Atlas.Cylinder.LensExact.moment_derivative
+Proposition 4. Exact separation	ImpactLensExactCut	Kasumi.Impact.Atlas.Cylinder.LensExact.cut
+Proposition 4. Exact separation	ImpactLensExactCut	Kasumi.Impact.Atlas.Cylinder.LensExact.mean_eq
+Proposition 4. Exact separation	ImpactLensExactCut	Kasumi.Impact.Atlas.Cylinder.LensExact.weighted_eq
+Proposition 4. Exact separation	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.separation
+Proposition 4. Exact separation	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.left_end
+Proposition 4. Exact separation	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.right_end
+Proposition 4. Exact separation	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.ordered
+Proposition 4. Exact separation	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.bounded
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.uniform
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.sum
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.scale
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.diff
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.lower
+Proposition 4. Exact separation	ImpactLensExactReadings	Kasumi.Impact.Atlas.Cylinder.LensExact.upper
+Proposition 4. Exact separation	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.signatures
+Proposition 4. Exact separation	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.capped
+Proposition 4. Exact separation	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.matrix_eq
+Proposition 4. Exact separation	ImpactLensExactCofactors	Kasumi.Impact.Atlas.Cylinder.LensExact.geometric
+Proposition 4. Exact separation	ImpactLensExactCofactors	Kasumi.Impact.Atlas.Cylinder.LensExact.forward
+Proposition 4. Exact separation	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_modes
+Proposition 4. Exact separation	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_det
+Proposition 4. Exact separation	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_peak
+Proposition 4. Exact separation	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_ceiling
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_coeff
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_determinant
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_shock
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_row
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_rows
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_cost
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_peak
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_signal
+Proposition 4. Exact separation	ImpactLensExactRational	Kasumi.Impact.Atlas.Cylinder.LensExact.cast_solution
+Proposition 4. Exact separation	ImpactLensExactInverse	Kasumi.Impact.Atlas.Cylinder.LensExact.closure
+Proposition 4. Exact separation	ImpactLensExactInverse	Kasumi.Impact.Atlas.Cylinder.LensExact.invert
+Proposition 4. Exact separation	ImpactLensExactInverse	Kasumi.Impact.Atlas.Cylinder.LensExact.decode
+Proposition 4. Exact separation	ImpactLensExactInverse	Kasumi.Impact.Atlas.Cylinder.LensExact.nonsingular
+Proposition 4. Exact separation	ImpactLensExactPhysical	Kasumi.Impact.Atlas.Cylinder.LensExact.exposed
+Proposition 4. Exact separation	ImpactLensExactPhysical	Kasumi.Impact.Atlas.Cylinder.LensExact.exact_eight
+Proposition 4. Exact separation	ImpactLensExactPhysical	Kasumi.Impact.Atlas.Cylinder.LensExact.exact_stopped
+Proposition 4. Exact separation	ImpactLensExactMach	Kasumi.Impact.Atlas.Cylinder.LensExact.closed_recovery
+Theorem 5. Unequal error bars	ImpactLensExactBox	Kasumi.Impact.Atlas.Cylinder.LensExact.row_form
+Theorem 5. Unequal error bars	ImpactLensExactBox	Kasumi.Impact.Atlas.Cylinder.LensExact.margins
+Theorem 5. Unequal error bars	ImpactLensExactBox	Kasumi.Impact.Atlas.Cylinder.LensExact.margin_exact
+Theorem 5. Unequal error bars	ImpactLensExactBox	Kasumi.Impact.Atlas.Cylinder.LensExact.physical_box
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.solution_sub
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.solution_add
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.saturated
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.radius_exact
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.radius_bound
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.flat
+Theorem 5. Unequal error bars	ImpactLensExactBudget	Kasumi.Impact.Atlas.Cylinder.LensExact.error
+Theorem 5. Unequal error bars	ImpactLensExactOpen	Kasumi.Impact.Atlas.Cylinder.LensExact.heat_solution
+Theorem 5. Unequal error bars	ImpactLensExactOpen	Kasumi.Impact.Atlas.Cylinder.LensExact.data_solution
+Theorem 5. Unequal error bars	ImpactLensExactOpen	Kasumi.Impact.Atlas.Cylinder.LensExact.neighbourhood
+Theorem 5. Unequal error bars	ImpactLensExactLocal	Kasumi.Impact.Atlas.Cylinder.LensExact.sharp_upper
+Theorem 5. Unequal error bars	ImpactLensExactLocal	Kasumi.Impact.Atlas.Cylinder.LensExact.sharp_lower
+Theorem 5. Unequal error bars	ImpactLensExactLocal	Kasumi.Impact.Atlas.Cylinder.LensExact.sharp_box
+Theorem 5. Unequal error bars	ImpactPortBox	Kasumi.Impact.Port.matrix_estimate
+Theorem 5. Unequal error bars	ImpactPortBox	Kasumi.Impact.Port.vertex
+Theorem 5. Unequal error bars	ImpactPortBox	Kasumi.Impact.Port.two_states
+Theorem 5. Unequal error bars	ImpactPortBox	Kasumi.Impact.Port.sharp_box
+8 Completing the finite construction	ImpactLensExactSharp	Kasumi.Impact.Atlas.Cylinder.LensExact.physical_margin
+8 Completing the finite construction	ImpactLensExactSharp	Kasumi.Impact.Atlas.Cylinder.LensExact.drag_margin
+8 Completing the finite construction	ImpactLensExactSharp	Kasumi.Impact.Atlas.Cylinder.LensExact.flat_le
+8 Completing the finite construction	ImpactLensExactSharp	Kasumi.Impact.Atlas.Cylinder.LensExact.sharp_price
+8 Completing the finite construction	ImpactLensExactFee	Kasumi.Impact.Atlas.Cylinder.LensExact.nonshock
+8 Completing the finite construction	ImpactLensExactFee	Kasumi.Impact.Atlas.Cylinder.LensExact.threshold
+8 Completing the finite construction	ImpactLensExactFee	Kasumi.Impact.Atlas.Cylinder.LensExact.shock_cost
+8 Completing the finite construction	ImpactLensExactFee	Kasumi.Impact.Atlas.Cylinder.LensExact.all_cost
+8 Completing the finite construction	ImpactLensExactFee	Kasumi.Impact.Atlas.Cylinder.LensExact.maximum_cost
+8 Completing the finite construction	ImpactLensExactNecessity	Kasumi.Impact.Atlas.Cylinder.LensExact.strict_cost
+8 Completing the finite construction	ImpactLensExactNecessity	Kasumi.Impact.Atlas.Cylinder.LensExact.strict_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.parameter_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.det_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.det_limit_ne
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.drag_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.fluid_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.solid_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.match_limit
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.limiting_cost
+8 Completing the finite construction	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.limiting_peak
+8 Completing the finite construction	ImpactLensExactSurvey	Kasumi.Impact.Atlas.Cylinder.LensExact.reliable
+8 Completing the finite construction	ImpactLensExactSurvey	Kasumi.Impact.Atlas.Cylinder.LensExact.optimum
+8 Joint uncertainty	ImpactLensExactImage	Kasumi.Impact.Atlas.Cylinder.LensExact.possible_images
+8 Joint uncertainty	ImpactLensExactImage	Kasumi.Impact.Atlas.Cylinder.LensExact.exact_images
+9 An inverse that can be checked by hand	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_inverse
+9 An inverse that can be checked by hand	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_costs
+9 An inverse that can be checked by hand	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_exact
+9 An inverse that can be checked by hand	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_legal
+9 An inverse that can be checked by hand	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_limit
+9 An inverse that can be checked by hand	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_width
+9 An inverse that can be checked by hand	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_amplification
+9 An inverse that can be checked by hand	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_geometry
+9 An inverse that can be checked by hand	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_optimal
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.deadStop_valid
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.worst_exact
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.implicit_bound
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.worst_bound
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.rational_envelope
+Theorem 6. Common optimum	ImpactLensExactHorizon	Kasumi.Impact.Atlas.Cylinder.LensExact.all_contractive
+Theorem 6. Common optimum	ImpactLensExactCommon	Kasumi.Impact.Atlas.Cylinder.LensExact.fit_all
+Theorem 6. Common optimum	ImpactLensExactCommon	Kasumi.Impact.Atlas.Cylinder.LensExact.common_upper
+Theorem 6. Common optimum	ImpactLensExactCommon	Kasumi.Impact.Atlas.Cylinder.LensExact.common_iff
+Theorem 6. Common optimum	ImpactLensExactCommon	Kasumi.Impact.Atlas.Cylinder.LensExact.common_phase
+Theorem 6. Common optimum	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_common
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.envelope_upper
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.implicit_limit
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.envelope_limit
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.reserve_exact
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.conservative
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactEnvelope	Kasumi.Impact.Atlas.Cylinder.LensExact.reserve_limit
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactShared	Kasumi.Impact.Atlas.Cylinder.LensExact.accepted_width
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactShared	Kasumi.Impact.Atlas.Cylinder.LensExact.certified
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactShared	Kasumi.Impact.Atlas.Cylinder.LensExact.shared_complete
+10 Certifying a shared layout with rational arithmetic	ImpactLensExactShared	Kasumi.Impact.Atlas.Cylinder.LensExact.shared_equivalence
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.width_pos
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.width_half
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.width_limit
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.cut_bracket
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.cut_limit
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.lower_limit
+11 An exact search and a failed design	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.upper_limit
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.converge
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.param
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_det
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.unobstructed
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_drag
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_fluid
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_solid
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_rows
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.cost_limit
+11 An exact search and a failed design	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.gap_limit
+11 An exact search and a failed design	ImpactLensExactSearch	Kasumi.Impact.Atlas.Cylinder.LensExact.eventually_legal
+11 An exact search and a failed design	ImpactLensExactSearch	Kasumi.Impact.Atlas.Cylinder.LensExact.width_criterion
+11 An exact search and a failed design	ImpactLensExactSearch	Kasumi.Impact.Atlas.Cylinder.LensExact.search_limit
+11 An exact search and a failed design	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.distinct_root
+11 An exact search and a failed design	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.algebraic
+11 An exact search and a failed design	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.permission
+11 An exact search and a failed design	ImpactLensExactDesign	Kasumi.Impact.Atlas.Cylinder.LensExact.attainable
+11 An exact search and a failed design	ImpactLensExactDesign	Kasumi.Impact.Atlas.Cylinder.LensExact.rejected
+11 An exact search and a failed design	ImpactLensExactDesign	Kasumi.Impact.Atlas.Cylinder.LensExact.selected
+11 An exact search and a failed design	ImpactLensExactDesign	Kasumi.Impact.Atlas.Cylinder.LensExact.succeeds
+11 An exact search and a failed design	ImpactLensExactChecks	Kasumi.Impact.Atlas.Cylinder.LensExact.depth_three
+11 An exact search and a failed design	ImpactLensExactChecks	Kasumi.Impact.Atlas.Cylinder.LensExact.depth_half
+11 An exact search and a failed design	ImpactLensExactChecks	Kasumi.Impact.Atlas.Cylinder.LensExact.narrow
+11 An exact search and a failed design	ImpactLensExactChecks	Kasumi.Impact.Atlas.Cylinder.LensExact.near_threshold
+11 An exact search and a failed design	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.design_spec
+11 An exact search and a failed design	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.phase_test
+Example 7. An optimum lost by stopping	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.shared_example
+Example 7. An optimum lost by stopping	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.shared_optimal
+Example 7. An optimum lost by stopping	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.shared_mach
+Example 7. An optimum lost by stopping	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_gap
+Example 7. An optimum lost by stopping	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_failure
+11 Existence across Mach numbers	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.mach_formula
+11 Existence across Mach numbers	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.normal_formula
+11 Existence across Mach numbers	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.curl_formula
+11 Existence across Mach numbers	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.all_mach
+11 Existence across Mach numbers	ImpactLensExactMach	Kasumi.Impact.Atlas.Cylinder.LensExact.long_drive
+11 Existence across Mach numbers	ImpactLensExactMach	Kasumi.Impact.Atlas.Cylinder.LensExact.arbitrary_mach
+Proposition 8. Open-cell errors	ImpactPortMidpoint	Kasumi.Impact.Port.midpoint_rule
+Proposition 8. Open-cell errors	ImpactPortMidpoint	Kasumi.Impact.Port.spatial_gap
+Proposition 8. Open-cell errors	ImpactPortBand	Kasumi.Impact.Port.match_band
+Proposition 8. Open-cell errors	ImpactPortBand	Kasumi.Impact.Port.band_lift
+Proposition 8. Open-cell errors	ImpactPortBand	Kasumi.Impact.Port.band_sum
+Proposition 8. Open-cell errors	ImpactPortBook	Kasumi.Impact.Port.comparison
+Proposition 8. Open-cell errors	ImpactPortBook	Kasumi.Impact.Port.signed
+Proposition 8. Open-cell errors	ImpactPortOutput	Kasumi.Impact.Port.increment_sum
+Proposition 8. Open-cell errors	ImpactPortOutput	Kasumi.Impact.Port.read_sum
+Proposition 8. Open-cell errors	ImpactPortIteration	Kasumi.Impact.Port.sweeps
+Proposition 8. Open-cell errors	ImpactPortIteration	Kasumi.Impact.Port.update
+Proposition 8. Open-cell errors	ImpactPortIteration	Kasumi.Impact.Port.eps_bounds
+Proposition 8. Open-cell errors	ImpactPortIteration	Kasumi.Impact.Port.relative
+Proposition 8. Open-cell errors	ImpactPortQuadrature	Kasumi.Impact.Port.exact_drag
+Proposition 8. Open-cell errors	ImpactPortQuadrature	Kasumi.Impact.Port.total_port
+Proposition 8. Open-cell errors	ImpactPortQuadrature	Kasumi.Impact.Port.rectangle
+Proposition 8. Open-cell errors	ImpactPortLoss	Kasumi.Impact.Port.incomplete
+Proposition 8. Open-cell errors	ImpactPortLoss	Kasumi.Impact.Port.damping_bounds
+Proposition 8. Open-cell errors	ImpactPortLoss	Kasumi.Impact.Port.residual_negative
+Proposition 8. Open-cell errors	ImpactPortRate	Kasumi.Impact.Port.lag_strict
+Proposition 8. Open-cell errors	ImpactPortRate	Kasumi.Impact.Port.speed_bounds
+Proposition 8. Open-cell errors	ImpactPortRate	Kasumi.Impact.Port.speed_eq
+Proposition 8. Open-cell errors	ImpactPortLift	Kasumi.Impact.Port.space_eq
+Proposition 8. Open-cell errors	ImpactPortLift	Kasumi.Impact.Port.lag_eq
+Proposition 8. Open-cell errors	ImpactPortLift	Kasumi.Impact.Port.assemble
+Proposition 8. Open-cell errors	ImpactPortLift	Kasumi.Impact.Port.factorization
+Proposition 8. Open-cell errors	ImpactPortSigns	Kasumi.Impact.Port.price_positive
+Proposition 8. Open-cell errors	ImpactPortSigns	Kasumi.Impact.Port.signed_lift
+Proposition 8. Open-cell errors	ImpactPortSigns	Kasumi.Impact.Port.total
+Proposition 8. Open-cell errors	ImpactPortSigns	Kasumi.Impact.Port.cancel_iff
+12 Cancellation in one step	ImpactPortBlind	Kasumi.Impact.Port.criterion
+12 Cancellation in one step	ImpactPortBlind	Kasumi.Impact.Port.two_sweep_cancellation
+12 Cancellation in one step	ImpactPortPair	Kasumi.Impact.Port.two_suffice
+12 Cancellation in one step	ImpactPortHidden	Kasumi.Impact.Port.freely
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.rational_exp
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.cut_floor
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.speed_pos
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.speed_cut
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.face_bounds
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.weight_bounds
+Theorem 9. Transfer by an isometry	ImpactPortGain	Kasumi.Impact.Port.safe_unit
+Theorem 9. Transfer by an isometry	ImpactPortDistance	Kasumi.Impact.Port.retained
+Theorem 9. Transfer by an isometry	ImpactPortDistance	Kasumi.Impact.Port.forget
+Theorem 9. Transfer by an isometry	ImpactPortDistance	Kasumi.Impact.Port.upper
+Theorem 9. Transfer by an isometry	ImpactPortDistance	Kasumi.Impact.Port.isometric
+Theorem 9. Transfer by an isometry	ImpactPortDistance	Kasumi.Impact.Port.sharp
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.translated
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.preserve_old
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.from_control
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.to_control
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.accurate_trim
+Theorem 9. Transfer by an isometry	ImpactPortRecode	Kasumi.Impact.Port.accurate_extend
+Theorem 9. Transfer by an isometry	ImpactPortRisk	Kasumi.Impact.Port.shift
+Theorem 9. Transfer by an isometry	ImpactPortRisk	Kasumi.Impact.Port.shift_known
+Theorem 9. Transfer by an isometry	ImpactPortRisk	Kasumi.Impact.Port.shift_finite
+Theorem 9. Transfer by an isometry	ImpactPortPrice	Kasumi.Impact.Port.joint
+Theorem 9. Transfer by an isometry	ImpactPortPrice	Kasumi.Impact.Port.lower_all_steps
+13 Known amplitude is a different experiment	ImpactPortCount	Kasumi.Impact.Port.five
+13 Known amplitude is a different experiment	ImpactPortCount	Kasumi.Impact.Port.four
+13 Known amplitude is a different experiment	ImpactCylinderRimKnownOpt	Kasumi.Impact.Atlas.Cylinder.optimal_four
+Supplement. Asymptotic cost	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.design_cost
+Supplement. Asymptotic cost	ImpactLensExactAsymptotic	Kasumi.Impact.Atlas.Cylinder.LensExact.optimum_formula
+Supplement. Gain estimates	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.demand_pos
+Supplement. Gain estimates	ImpactLensExactDemand	Kasumi.Impact.Atlas.Cylinder.LensExact.charged_strict
+Supplement. Template checks	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.fine_legal
+Supplement. Template checks	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.fine_limit
+Supplement. Template checks	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.fine_width
+Supplement. Template checks	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.fine_amplification
+Supplement. Finite design	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.fine_optimal
+Supplement. Finite design	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.real_optimal
+Supplement. Flux inversion	ImpactLensExactPhysical	Kasumi.Impact.Atlas.Cylinder.LensExact.calibrated
+Supplement. Flux inversion	ImpactLensExactPhysical	Kasumi.Impact.Atlas.Cylinder.LensExact.controlled

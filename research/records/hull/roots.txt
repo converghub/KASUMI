@@ -1,0 +1,8 @@
+ImpactHullAdaptive
+ImpactHullGain
+ImpactHullLong
+ImpactHullMixed
+ImpactHullReject
+ImpactHullShort
+ImpactHullThermal
+ImpactHullUncertain

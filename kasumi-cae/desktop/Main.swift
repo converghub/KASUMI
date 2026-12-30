@@ -146,10 +146,23 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     }
   }
 
+  // Survey CSV and ZIP downloads use the already checked bytes from a same-origin
+  // fetch. Only allow these local blobs as downloads, never as navigations.
+  private func localBlob(_ url: URL) -> Bool {
+    guard let session, url.scheme == "blob" else { return false }
+    let origin = session.deletingLastPathComponent().absoluteString
+    return url.absoluteString.hasPrefix("blob:" + origin)
+  }
   func webView(
     _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
   ) {
+    if let url = action.request.url, localBlob(url), action.shouldPerformDownload,
+      action.sourceFrame.isMainFrame, action.sourceFrame.request.url == session
+    {
+      decisionHandler(.download)
+      return
+    }
     guard let url = action.request.url, let session,
       url.absoluteString.hasPrefix(session.absoluteString)
     else {
@@ -183,8 +196,18 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     _ download: WKDownload, decideDestinationUsing response: URLResponse,
     suggestedFilename: String, completionHandler: @escaping (URL?) -> Void
   ) {
+    guard let url = response.url, url == download.originalRequest?.url,
+      let kind = downloadType(response, url: url, name: suggestedFilename)
+    else {
+      completionHandler(nil)
+      let alert = NSAlert()
+      alert.messageText = "保存できません。"
+      alert.informativeText = "応答とファイル形式を確認できませんでした。もう一度計算してから保存してください。"
+      alert.beginSheetModal(for: window)
+      return
+    }
     let save = NSSavePanel()
-    save.allowedContentTypes = [.zip]
+    save.allowedContentTypes = [kind]
     save.nameFieldStringValue = suggestedFilename
     save.beginSheetModal(for: window) { [weak self] result in
       guard let self, result == .OK, let target = save.url else {
@@ -195,10 +218,25 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
       // only after a complete download and the native save confirmation.
       self.downloads[ObjectIdentifier(download)] = (download, target)
       let tmp = FileManager.default.temporaryDirectory.appendingPathComponent(
-        UUID().uuidString + ".zip")
+        UUID().uuidString + (kind == .commaSeparatedText ? ".csv" : ".zip"))
       self.downloadsPending[ObjectIdentifier(download)] = tmp
       completionHandler(tmp)
     }
+  }
+  private func downloadType(_ response: URLResponse, url: URL, name: String) -> UTType? {
+    if let http = response as? HTTPURLResponse {
+      guard let session, url.absoluteString.hasPrefix(session.absoluteString),
+        http.statusCode == 200, url.lastPathComponent == "bundle",
+        http.mimeType == "application/zip", name.hasSuffix(".zip")
+      else { return nil }
+      return .zip
+    }
+    guard localBlob(url) else { return nil }
+    if name == "KASUMI-survey.zip", response.mimeType == "application/zip" { return .zip }
+    guard response.mimeType == "text/csv",
+      ["arc-mixed.csv", "arc-stops.csv", "arc-thermal.csv", "KASUMI-recovery.csv"].contains(name)
+    else { return nil }
+    return .commaSeparatedText
   }
   private var downloadsPending: [ObjectIdentifier: URL] = [:]
   func downloadDidFinish(_ download: WKDownload) {

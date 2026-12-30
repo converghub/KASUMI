@@ -1,0 +1,336 @@
+theorem	module	declaration
+Main theorem	ImpactArcObserver	Kasumi.Impact.Atlas.ArcObserver.observer
+Main theorem	ImpactArcObserver	Kasumi.Impact.Atlas.ArcObserver.all_speeds
+Proposition 1 and Table 2	ImpactArcObserverAllMach	Kasumi.Impact.Atlas.ArcObserver.verify
+Proposition 1 and Table 2	ImpactArcObserverAllMach	Kasumi.Impact.Atlas.ArcObserver.all_mach
+Proposition 1 and Table 2	ImpactWindowFull	Kasumi.Impact.Atlas.Rail.Window.full
+Proposition 1 and Table 2	ImpactWindowMach	Kasumi.Impact.Atlas.Rail.Window.complete
+Proposition 1 and Table 2	ImpactWindowMach	Kasumi.Impact.Atlas.Rail.Window.all_mach
+Proposition 1 and Table 2	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.domain_time
+Proposition 1 and Table 2	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.contacts
+Proposition 1 and Table 2	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.gas_side
+Proposition 1 and Table 2	ImpactWindowFace	Kasumi.Impact.Atlas.Rail.Window.measured_mach
+Proposition 1 and Table 2	ImpactRailMach	Kasumi.Impact.Atlas.Rail.rise_pos
+Proposition 1 and Table 2	ImpactRailMach	Kasumi.Impact.Atlas.Rail.observation
+Proposition 1 and Table 2	ImpactRailMach	Kasumi.Impact.Atlas.Rail.all_mach
+Proposition 1 and Table 2	ImpactRailState	Kasumi.Impact.Atlas.Rail.visc_pos
+Proposition 1 and Table 2	ImpactRailState	Kasumi.Impact.Atlas.Rail.factor_pos
+Proposition 1 and Table 2	ImpactRailState	Kasumi.Impact.Atlas.Rail.exchange_pos
+Proposition 1 and Table 2	ImpactRailState	Kasumi.Impact.Atlas.Rail.exported_pos
+Proposition 1 and Table 2	ImpactRailRig	Kasumi.Impact.Atlas.Rail.phase_mass
+Proposition 1 and Table 2	ImpactRailRig	Kasumi.Impact.Atlas.Rail.stretch_pos
+Proposition 1 and Table 2	ImpactRailRig	Kasumi.Impact.Atlas.Rail.plane_speed
+Proposition 1 and Table 2	ImpactRailRig	Kasumi.Impact.Atlas.Rail.shock_pos
+Proposition 1 and Table 2	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.height_eq
+Proposition 1 and Table 2	ImpactCylinderHeight	Kasumi.Impact.Atlas.Cylinder.circle
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.gap_pos
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.open_domain
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.level_eq
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.normal_load
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.slip_load
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.free_load
+Proposition 1 and Table 2	ImpactRimMesh	Kasumi.Impact.Atlas.Rim.front_load
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_arc
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_slip
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_free
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_front
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.law
+Proposition 1 and Table 2	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.distribution
+Proposition 1 and Table 2	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.effective
+Proposition 1 and Table 2	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.internal
+Proposition 1 and Table 2	ImpactOffsetFront	Kasumi.Impact.Atlas.Offset.energy_jump
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.finite
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.visible
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.missing
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.positive_flux
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.tight
+Proposition 2	ImpactArcObserverSite	Kasumi.Impact.Atlas.ArcObserver.first
+Proposition 2	ImpactArcObserverJump	Kasumi.Impact.Atlas.ArcObserver.discontinuity
+Proposition 2	ImpactArcObserverJump	Kasumi.Impact.Atlas.ArcObserver.station
+Proposition 2	ImpactArcObserverJump	Kasumi.Impact.Atlas.ArcObserver.sample_site
+Proposition 2	ImpactArcObserverJump	Kasumi.Impact.Atlas.ArcObserver.split_site
+Proposition 2	ImpactArcObserverJump	Kasumi.Impact.Atlas.ArcObserver.reading
+Proposition 2	ImpactArcObserverLabel	Kasumi.Impact.Atlas.ArcObserver.off
+Proposition 2	ImpactArcObserverLabel	Kasumi.Impact.Atlas.ArcObserver.stack
+Proposition 2	ImpactArcObserverLabel	Kasumi.Impact.Atlas.ArcObserver.longitudinal
+Proposition 2	ImpactArcObserverLabel	Kasumi.Impact.Atlas.ArcObserver.physical
+Proposition 2	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.energy
+Proposition 2	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.entropy_rise
+Proposition 2	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.adiabat_post
+Proposition 2	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.thermal_jump
+Proposition 2	ImpactRailHeat	Kasumi.Impact.Atlas.Rail.reversible_jump
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.decrease
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.warming
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.distinct
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.chart_pressure
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.chart_temperature
+Proposition 2	ImpactStableTraces	Kasumi.Impact.Atlas.Rail.Stability.total
+Proposition 2	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.mechanical
+Proposition 2	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.thermal
+Proposition 2	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.limit_eq
+Proposition 2	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.positive_ceiling
+Proposition 2	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.interval
+Proposition 2	ImpactStablePair	Kasumi.Impact.Atlas.Rail.Stability.heat_mem
+Proposition 2	ImpactStablePair	Kasumi.Impact.Atlas.Rail.Stability.realize
+Proposition 2	ImpactStablePair	Kasumi.Impact.Atlas.Rail.Stability.measured_heat
+Proposition 2	ImpactStablePair	Kasumi.Impact.Atlas.Rail.Stability.measured_work
+Proposition 2	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.cap_pos
+Proposition 2	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.exact_choice
+3 Elastic and entropy conditions	ImpactReinforcedMaterial	Kasumi.Impact.Atlas.Reinforced.weight_pos
+3 Elastic and entropy conditions	ImpactReinforcedMaterial	Kasumi.Impact.Atlas.Reinforced.margin_pos
+3 Elastic and entropy conditions	ImpactReinforcedMaterial	Kasumi.Impact.Atlas.Reinforced.layer_fits
+3 Elastic and entropy conditions	ImpactReinforcedRadial	Kasumi.Impact.Atlas.Reinforced.material_smooth
+3 Elastic and entropy conditions	ImpactReinforcedRadial	Kasumi.Impact.Atlas.Reinforced.material_physical
+3 Elastic and entropy conditions	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.direct
+3 Elastic and entropy conditions	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.fits
+3 Elastic and entropy conditions	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.coupled
+3 Elastic and entropy conditions	ImpactWindowMaterial	Kasumi.Impact.Atlas.Rail.Window.distribution
+3 Elastic and entropy conditions	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.capillary
+3 Elastic and entropy conditions	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.second_law
+3 Elastic and entropy conditions	ImpactWindowEntropy	Kasumi.Impact.Atlas.Rail.Window.mixture_of_streams
+3 Elastic and entropy conditions	ImpactWindowValidity	Kasumi.Impact.Atlas.Rail.Window.valid
+3 Elastic and entropy conditions	ImpactWindowValidity	Kasumi.Impact.Atlas.Rail.Window.exact_split
+Theorem 3	ImpactArcObserverScene	Kasumi.Impact.Atlas.ArcObserver.trace
+Theorem 3	ImpactArcObserverScene	Kasumi.Impact.Atlas.ArcObserver.unchanged
+Theorem 3	ImpactArcObserverFamily	Kasumi.Impact.Atlas.ArcObserver.integrable
+Theorem 3	ImpactArcObserverFamily	Kasumi.Impact.Atlas.ArcObserver.family
+Theorem 3	ImpactArcObserverFamily	Kasumi.Impact.Atlas.ArcObserver.loss_change
+Theorem 3	ImpactArcObserverFamily	Kasumi.Impact.Atlas.ArcObserver.exact_loads
+Theorem 3	ImpactArcObserverFamily	Kasumi.Impact.Atlas.ArcObserver.matches_loads
+Theorem 3	ImpactArcObserverAtomic	Kasumi.Impact.Atlas.ArcObserver.point_mass
+Theorem 3	ImpactArcObserverAtomic	Kasumi.Impact.Atlas.ArcObserver.zero_transport
+Theorem 3	ImpactArcObserverAtomic	Kasumi.Impact.Atlas.ArcObserver.unmarked
+Theorem 3	ImpactArcObserverAtomic	Kasumi.Impact.Atlas.ArcObserver.empty
+Theorem 3	ImpactArcObserverExposure	Kasumi.Impact.Atlas.ArcObserver.one_stream
+Theorem 3	ImpactArcObserverExposure	Kasumi.Impact.Atlas.ArcObserver.emitted
+Theorem 3	ImpactArcObserverExposure	Kasumi.Impact.Atlas.ArcObserver.dirac
+Theorem 3	ImpactArcObserverExposure	Kasumi.Impact.Atlas.ArcObserver.exposure_nonneg
+Theorem 3	ImpactArcObserverExposure	Kasumi.Impact.Atlas.ArcObserver.measured
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.one_readout
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.scalar
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.gain_eq
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.aperture_zero
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.from_window
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.from_energy
+Theorem 3	ImpactArcObserverResponse	Kasumi.Impact.Atlas.ArcObserver.same_hidden
+Theorem 3	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.fixed
+Theorem 3	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.shock_shift
+Theorem 3	ImpactStableIntegral	Kasumi.Impact.Atlas.Rail.Stability.work_shift
+4 A gauge calibrated by its duration	ImpactArcObserverInstrument	Kasumi.Impact.Atlas.ArcObserver.gauge_gain
+4 A gauge calibrated by its duration	ImpactArcObserverInstrument	Kasumi.Impact.Atlas.ArcObserver.sensor
+4 A gauge calibrated by its duration	ImpactArcObserverInstrument	Kasumi.Impact.Atlas.ArcObserver.capture_gain
+4 A gauge calibrated by its duration	ImpactArcObserverInstrument	Kasumi.Impact.Atlas.ArcObserver.box_mass
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.aperture_meter
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.nonzero
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.registered
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.recover
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.recover_book
+4 A gauge calibrated by its duration	ImpactArcObserverTracking	Kasumi.Impact.Atlas.ArcObserver.duration_iff
+4 A gauge calibrated by its duration	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.geometry
+4 A gauge calibrated by its duration	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.moving
+4 A gauge calibrated by its duration	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.intersection
+4 A gauge calibrated by its duration	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.footprint_volume
+4 A gauge calibrated by its duration	ImpactAppMaterialExposure	Kasumi.Impact.Atlas.Rail.AppMaterial.solid_exposure
+4 A gauge calibrated by its duration	ImpactRimProbe	Kasumi.Impact.Atlas.Rim.detects
+Theorem 4	ImpactArcObserverEquality	Kasumi.Impact.Atlas.ArcObserver.mass_nonneg
+Theorem 4	ImpactArcObserverEquality	Kasumi.Impact.Atlas.ArcObserver.contrast_mass
+Theorem 4	ImpactArcObserverEquality	Kasumi.Impact.Atlas.ArcObserver.moment_eq
+Theorem 4	ImpactArcObserverEquality	Kasumi.Impact.Atlas.ArcObserver.uncovered
+Theorem 4	ImpactArcObserverEquality	Kasumi.Impact.Atlas.ArcObserver.balanced_iff
+Theorem 4	ImpactArcObserverBranch	Kasumi.Impact.Atlas.ArcObserver.certificate_iff
+Theorem 4	ImpactArcObserverBranch	Kasumi.Impact.Atlas.ArcObserver.picked
+Theorem 4	ImpactArcObserverBranch	Kasumi.Impact.Atlas.ArcObserver.decide_branch
+Theorem 4	ImpactArcObserverBranch	Kasumi.Impact.Atlas.ArcObserver.decidable_record
+Theorem 4	ImpactArcObserverBranch	Kasumi.Impact.Atlas.ArcObserver.unrecoverable
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.same_stations
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.rates_eq
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.blind_record
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.blind_possible
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.determined_record
+Theorem 4	ImpactArcObserverArchive	Kasumi.Impact.Atlas.ArcObserver.determined_possible
+Theorem 4	ImpactArcObserverRoute	Kasumi.Impact.Atlas.ArcObserver.route
+Theorem 4	ImpactArcObserverRoute	Kasumi.Impact.Atlas.ArcObserver.sample_route
+Theorem 4	ImpactArcObserverRoute	Kasumi.Impact.Atlas.ArcObserver.extend_route
+Theorem 4	ImpactArcObserverRoute	Kasumi.Impact.Atlas.ArcObserver.same_route
+Theorem 4	ImpactPopulationProtocol	Kasumi.Impact.Atlas.Calorimetry.replies_match
+Theorem 5	ImpactArcObserverNoise	Kasumi.Impact.Atlas.ArcObserver.observed_data
+Theorem 5	ImpactArcObserverNoise	Kasumi.Impact.Atlas.ArcObserver.replay
+Theorem 5	ImpactArcObserverReadings	Kasumi.Impact.Atlas.ArcObserver.read_iff
+Theorem 5	ImpactArcObserverReadings	Kasumi.Impact.Atlas.ArcObserver.nominal
+Theorem 5	ImpactArcObserverReadings	Kasumi.Impact.Atlas.ArcObserver.scanned_finite
+Theorem 5	ImpactArcObserverReadings	Kasumi.Impact.Atlas.ArcObserver.received_finite
+Theorem 5	ImpactArcObserverReadings	Kasumi.Impact.Atlas.ArcObserver.retain
+Theorem 5	ImpactArcObserverStrip	Kasumi.Impact.Atlas.ArcObserver.rescale
+Theorem 5	ImpactArcObserverStrip	Kasumi.Impact.Atlas.ArcObserver.strip_interval
+Theorem 5	ImpactArcObserverStrip	Kasumi.Impact.Atlas.ArcObserver.filter_record
+Theorem 5	ImpactArcObserverStrip	Kasumi.Impact.Atlas.ArcObserver.active_finite
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.positive_stations
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.elsewhere
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.at_point
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.four_rates
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.finite_points
+Theorem 6	ImpactArcObserverCompression	Kasumi.Impact.Atlas.ArcObserver.four_record
+Theorem 6	ImpactArcObserverInterval	Kasumi.Impact.Atlas.ArcObserver.unit_cut
+Theorem 6	ImpactArcObserverInterval	Kasumi.Impact.Atlas.ArcObserver.reverse_price
+Theorem 6	ImpactArcObserverInterval	Kasumi.Impact.Atlas.ArcObserver.price_interval
+Theorem 6	ImpactArcObserverInterval	Kasumi.Impact.Atlas.ArcObserver.extrema
+Theorem 6	ImpactArcObserverInterval	Kasumi.Impact.Atlas.ArcObserver.record_bounds
+Theorem 6	ImpactArcObserverSources	Kasumi.Impact.Atlas.ArcObserver.sources
+Theorem 6	ImpactArcObserverSources	Kasumi.Impact.Atlas.ArcObserver.max_on
+Theorem 6	ImpactEnvelopeExtrema	Kasumi.Impact.Envelope.lower_source
+Theorem 6	ImpactEnvelopeExtrema	Kasumi.Impact.Envelope.upper_iff
+Theorem 6	ImpactEnvelopeExtrema	Kasumi.Impact.Envelope.least_cut
+Theorem 6	ImpactEnvelopeBatch	Kasumi.Impact.Envelope.direct_bound
+Theorem 6	ImpactEnvelopeBatch	Kasumi.Impact.Envelope.direct_iff
+Theorem 6	ImpactEnvelopeHelly	Kasumi.Impact.Envelope.compact_helly
+Theorem 6	ImpactEnvelopeTriples	Kasumi.Impact.Envelope.compact_triples
+Theorem 6	ImpactEnvelopeUnion	Kasumi.Impact.Envelope.extra_jet
+Theorem 6	ImpactEnvelopeRecovery	Kasumi.Impact.Envelope.sampled_bounds
+Theorem 6	ImpactEnvelopeRecovery	Kasumi.Impact.Envelope.spectrum_iff
+Theorem 6	ImpactEnvelopeCompact	Kasumi.Impact.Envelope.compact_extension
+Theorem 7 and Table 3	ImpactArcObserverConstraint	Kasumi.Impact.Atlas.ArcObserver.select_bound
+Theorem 7 and Table 3	ImpactArcObserverConstraint	Kasumi.Impact.Atlas.ArcObserver.select_lower
+Theorem 7 and Table 3	ImpactArcObserverConstraint	Kasumi.Impact.Atlas.ArcObserver.select_upper
+Theorem 7 and Table 3	ImpactArcObserverCombined	Kasumi.Impact.Atlas.ArcObserver.four_combined
+Theorem 7 and Table 3	ImpactArcObserverCombined	Kasumi.Impact.Atlas.ArcObserver.four_noisy
+Proposition 8 and Tables 4-5	ImpactArcObserverJets	Kasumi.Impact.Atlas.ArcObserver.query
+Proposition 8 and Tables 4-5	ImpactArcObserverJets	Kasumi.Impact.Atlas.ArcObserver.sites_eq
+Proposition 8 and Tables 4-5	ImpactArcObserverJets	Kasumi.Impact.Atlas.ArcObserver.inverse_price
+Proposition 8 and Tables 4-5	ImpactArcObserverJets	Kasumi.Impact.Atlas.ArcObserver.measured_rates
+Proposition 8 and Tables 4-5	ImpactArcObserverData	Kasumi.Impact.Atlas.ArcObserver.exact_test
+Proposition 8 and Tables 4-5	ImpactArcObserverData	Kasumi.Impact.Atlas.ArcObserver.test_count
+Proposition 8 and Tables 4-5	ImpactArcObserverData	Kasumi.Impact.Atlas.ArcObserver.test_bound
+Proposition 8 and Tables 4-5	ImpactArcObserverData	Kasumi.Impact.Atlas.ArcObserver.finite_data
+Proposition 8 and Tables 4-5	ImpactArcObserverCandidates	Kasumi.Impact.Atlas.ArcObserver.unseen
+Proposition 8 and Tables 4-5	ImpactArcObserverCandidates	Kasumi.Impact.Atlas.ArcObserver.fixed_rate
+Proposition 8 and Tables 4-5	ImpactArcObserverCandidates	Kasumi.Impact.Atlas.ArcObserver.enclose_numeric
+Proposition 8 and Tables 4-5	ImpactArcObserverLimits	Kasumi.Impact.Atlas.ArcObserver.interior_numeric
+Proposition 8 and Tables 4-5	ImpactArcObserverLimits	Kasumi.Impact.Atlas.ArcObserver.determine_ends
+Proposition 8 and Tables 4-5	ImpactArcObserverLimits	Kasumi.Impact.Atlas.ArcObserver.finite_limits
+Proposition 8 and Tables 4-5	ImpactArcObserverCertificate	Kasumi.Impact.Atlas.ArcObserver.certificate
+Proposition 8 and Tables 4-5	ImpactArcObserverCertificate	Kasumi.Impact.Atlas.ArcObserver.rate_maximum
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.determinant_iff
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.checks_iff
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.mass_pos
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.shift_value
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.test_count
+Proposition 8 and Tables 4-5	ImpactPrice	Kasumi.Impact.Envelope.Price.threshold_iff
+Proposition 8 and Tables 4-5	ImpactEnvelopeIndices	Kasumi.Impact.Envelope.computed_upper
+Proposition 8 and Tables 4-5	ImpactEnvelopeIndices	Kasumi.Impact.Envelope.extract
+Lemma 9, Figure 2 and Table 6	ImpactFourData	Kasumi.Impact.Envelope.Four.gap
+Lemma 9, Figure 2 and Table 6	ImpactFourData	Kasumi.Impact.Envelope.Four.reference_exists
+Lemma 9, Figure 2 and Table 6	ImpactFourData	Kasumi.Impact.Envelope.Four.reference_data
+Lemma 9, Figure 2 and Table 6	ImpactFourData	Kasumi.Impact.Envelope.Four.separated
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.forced
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.probe_bound
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.value_bound
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.interior_tests
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.interior_jet
+Lemma 9, Figure 2 and Table 6	ImpactFourValue	Kasumi.Impact.Envelope.Four.exact_values
+Lemma 9, Figure 2 and Table 6	ImpactFourOmit	Kasumi.Impact.Envelope.Four.trial_tests
+Lemma 9, Figure 2 and Table 6	ImpactFourOmit	Kasumi.Impact.Envelope.Four.trial_jet
+Lemma 9, Figure 2 and Table 6	ImpactFourOmit	Kasumi.Impact.Envelope.Four.trial_separates
+Lemma 9, Figure 2 and Table 6	ImpactFourOmit	Kasumi.Impact.Envelope.Four.missing_values
+Lemma 9, Figure 2 and Table 6	ImpactFourOmit	Kasumi.Impact.Envelope.Four.complete_iff
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.distinct_position
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.coincide
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.preserve
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.gap_eq
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.scale_linked
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.linked_tests
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.linked_symm
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.linked_ne
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.linked_tangent
+Theorem 10	ImpactArcObserverScale	Kasumi.Impact.Atlas.ArcObserver.germ_eq
+Theorem 10	ImpactArcObserverCentral	Kasumi.Impact.Atlas.ArcObserver.at_center
+Theorem 10	ImpactArcObserverCentral	Kasumi.Impact.Atlas.ArcObserver.increasing_value
+Theorem 10	ImpactArcObserverCentral	Kasumi.Impact.Atlas.ArcObserver.unscale
+Theorem 10	ImpactArcObserverCentral	Kasumi.Impact.Atlas.ArcObserver.middle
+Theorem 10	ImpactArcObserverCentral	Kasumi.Impact.Atlas.ArcObserver.small_scale
+Theorem 10	ImpactArcObserverNear	Kasumi.Impact.Atlas.ArcObserver.cont_scaled
+Theorem 10	ImpactArcObserverNear	Kasumi.Impact.Atlas.ArcObserver.eventual_pair
+Theorem 10	ImpactArcObserverNear	Kasumi.Impact.Atlas.ArcObserver.eventual_allowed
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.count_targets
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.finite_targets
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.distinct_probe
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.unobserved
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.location
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.connected
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.off_catalogue
+Theorem 10	ImpactArcObserverGeometry	Kasumi.Impact.Atlas.ArcObserver.all_positive
+Theorem 10	ImpactArcObserverInstall	Kasumi.Impact.Atlas.ArcObserver.interpolate_rows
+Theorem 10	ImpactArcObserverInstall	Kasumi.Impact.Atlas.ArcObserver.install
+Theorem 10	ImpactArcObserverAttain	Kasumi.Impact.Atlas.ArcObserver.attain
+Theorem 10	ImpactArcObserverAttain	Kasumi.Impact.Atlas.ArcObserver.force
+Theorem 10	ImpactArcObserverSpectrum	Kasumi.Impact.Atlas.ArcObserver.range_value
+Theorem 10	ImpactArcObserverSpectrum	Kasumi.Impact.Atlas.ArcObserver.full_interval
+Theorem 10	ImpactArcObserverSpectrum	Kasumi.Impact.Atlas.ArcObserver.omission
+Theorem 10	ImpactArcObserverSpectrum	Kasumi.Impact.Atlas.ArcObserver.essential
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.width_pos
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.target_away
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.trial_price
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.band_exact
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.band_missed
+Theorem 10	ImpactArcObserverWidth	Kasumi.Impact.Atlas.ArcObserver.band_iff
+Theorem 10	ImpactArcObserverSharp	Kasumi.Impact.Atlas.ArcObserver.sharp_scale
+Theorem 10	ImpactArcObserverSharp	Kasumi.Impact.Atlas.ArcObserver.local_sharpness
+Theorem 10	ImpactArcObserverSharp	Kasumi.Impact.Atlas.ArcObserver.four_necessary
+Corollary 10.1	ImpactArcObserverFuture	Kasumi.Impact.Atlas.ArcObserver.silent_reply
+Corollary 10.1	ImpactArcObserverFuture	Kasumi.Impact.Atlas.ArcObserver.active_reply
+Corollary 10.1	ImpactArcObserverFuture	Kasumi.Impact.Atlas.ArcObserver.continued_active
+Corollary 10.1	ImpactArcObserverFuture	Kasumi.Impact.Atlas.ArcObserver.continued_rates
+Corollary 10.1	ImpactArcObserverFuture	Kasumi.Impact.Atlas.ArcObserver.continued_sample
+Corollary 10.1	ImpactArcObserverExtend	Kasumi.Impact.Atlas.ArcObserver.extend_log
+Corollary 10.1	ImpactArcObserverExtend	Kasumi.Impact.Atlas.ArcObserver.sample_log
+Corollary 10.1	ImpactArcObserverExtend	Kasumi.Impact.Atlas.ArcObserver.quartet_sites
+Corollary 10.1	ImpactArcObserverContinuation	Kasumi.Impact.Atlas.ArcObserver.prior
+Corollary 10.1	ImpactArcObserverContinuation	Kasumi.Impact.Atlas.ArcObserver.four_sampled
+Corollary 10.1	ImpactArcObserverContinuation	Kasumi.Impact.Atlas.ArcObserver.continued_criterion
+Corollary 10.1	ImpactArcObserverContinuation	Kasumi.Impact.Atlas.ArcObserver.missing_candidate
+Corollary 10.1	ImpactArcObserverContinuation	Kasumi.Impact.Atlas.ArcObserver.minimum_inspections
+Corollary 10.1	ImpactArcObserverOptimal	Kasumi.Impact.Atlas.ArcObserver.optimal
+Corollary 10.1	ImpactArcObserverOptimal	Kasumi.Impact.Atlas.ArcObserver.initial
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverTriangle	Kasumi.Impact.Atlas.ArcObserver.three_settings
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverTriangle	Kasumi.Impact.Atlas.ArcObserver.count_three
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverTriangle	Kasumi.Impact.Atlas.ArcObserver.fewer_rates
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverTriangle	Kasumi.Impact.Atlas.ArcObserver.sharp_lower
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverTriangle	Kasumi.Impact.Atlas.ArcObserver.lower_three
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverShift	Kasumi.Impact.Atlas.ArcObserver.calibrated
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverShift	Kasumi.Impact.Atlas.ArcObserver.ran_three
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverClipped	Kasumi.Impact.Atlas.ArcObserver.mixed_interval
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverClipped	Kasumi.Impact.Atlas.ArcObserver.mixed_observed
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverClipped	Kasumi.Impact.Atlas.ArcObserver.mixed_irredundant
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverMixed	Kasumi.Impact.Atlas.ArcObserver.demand
+Theorem 11, Figure 3 and Table 7	ImpactArcObserverMixed	Kasumi.Impact.Atlas.ArcObserver.physical_mixture
+Theorem 12	ImpactArcObserverClosure	Kasumi.Impact.Atlas.ArcObserver.connected_rates
+Theorem 12	ImpactArcObserverClosure	Kasumi.Impact.Atlas.ArcObserver.connected_record
+Theorem 12	ImpactArcObserverClosure	Kasumi.Impact.Atlas.ArcObserver.contained_rates
+Theorem 12	ImpactArcObserverClosure	Kasumi.Impact.Atlas.ArcObserver.closed_rates
+Theorem 12	ImpactArcObserverProjection	Kasumi.Impact.Atlas.ArcObserver.inclusion
+Theorem 12	ImpactArcObserverProjection	Kasumi.Impact.Atlas.ArcObserver.project_closed
+Theorem 12	ImpactArcObserverProjection	Kasumi.Impact.Atlas.ArcObserver.project_weights
+Theorem 12	ImpactArcObserverProjection	Kasumi.Impact.Atlas.ArcObserver.project_sup
+Theorem 12	ImpactArcObserverSupport	Kasumi.Impact.Atlas.ArcObserver.closed_image
+Theorem 12	ImpactArcObserverSupport	Kasumi.Impact.Atlas.ArcObserver.sharp_support
+Theorem 12	ImpactArcObserverLedger	Kasumi.Impact.Atlas.ArcObserver.nonnegative_aperture
+Theorem 12	ImpactArcObserverLedger	Kasumi.Impact.Atlas.ArcObserver.ledger_image
+Theorem 12	ImpactArcObserverLedger	Kasumi.Impact.Atlas.ArcObserver.all_volumes
+Theorem 12	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.moving_input
+Theorem 12	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.book_front
+Theorem 12	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.closed_book
+Theorem 12	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.total_entries
+Theorem 12	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.fixed_channels
+Theorem 12	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.reversible
+Theorem 12	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.restore
+Theorem 12	ImpactPopulationRadius	Kasumi.Impact.Atlas.Calorimetry.weighted_iff
+Theorem 12	ImpactPopulationSup	Kasumi.Impact.Atlas.Calorimetry.components
+Theorem 12	ImpactPopulationSup	Kasumi.Impact.Atlas.Calorimetry.best
+Theorem 12	ImpactError	Kasumi.Impact.Film.error_coordinates
+Theorem 12	ImpactError	Kasumi.Impact.Film.weighted_error
+Theorem 12	ImpactError	Kasumi.Impact.Film.optimal_margin
+Theorem 12	ImpactError	Kasumi.Impact.Film.allocation
+Theorem 12	ImpactError	Kasumi.Impact.Film.from_one_path
+13 Checking the weight	ImpactArmourBound	Kasumi.Impact.Atlas.Rail.Armour.rational_bounds_spec
+13 Checking the weight	ImpactArmourBound	Kasumi.Impact.Atlas.Rail.Armour.explicit_weight_spec
+13 Checking the weight	ImpactArmourBound	Kasumi.Impact.Atlas.Rail.Armour.explicit_full_traces
+13 Checking the weight	ImpactArmourBoundUniform	Kasumi.Impact.Atlas.Rail.Armour.explicit_uniform

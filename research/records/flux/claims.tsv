@@ -1,0 +1,184 @@
+theorem	module	declaration
+2 Which part of the energy jump is heat?	ImpactFluxMach	Kasumi.Impact.CubicFlux.alpha_mem
+2 Which part of the energy jump is heat?	ImpactFluxMach	Kasumi.Impact.CubicFlux.ratio_jump
+2 Which part of the energy jump is heat?	ImpactFluxMach	Kasumi.Impact.CubicFlux.strength_mem
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCompression	Kasumi.Impact.CubicFlux.compression
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCompression	Kasumi.Impact.CubicFlux.compression_increases
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCompression	Kasumi.Impact.CubicFlux.compression_lt
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCompression	Kasumi.Impact.CubicFlux.rise_iff
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCompression	Kasumi.Impact.CubicFlux.rise_pos
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.bend_pos
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.cubic_pos
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.d_cubic
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.d_slope
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.slope_pos
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxCubic	Kasumi.Impact.CubicFlux.transform
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.bijection
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.range_eq
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.saturation_gt
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.scale_continuous
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.upper
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxEndpoint	Kasumi.Impact.CubicFlux.upper_value
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxJump	Kasumi.Impact.CubicFlux.jump_order
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxJump	Kasumi.Impact.CubicFlux.velocity_cube
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxJump	Kasumi.Impact.CubicFlux.velocity_law
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxJump	Kasumi.Impact.CubicFlux.velocity_square
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.correction_eq
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.exact
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.predictor_pos
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.sandwich
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.sharp
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.strictly
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxLaw	Kasumi.Impact.CubicFlux.uniform
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxSlope	Kasumi.Impact.CubicFlux.comparison
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxSlope	Kasumi.Impact.CubicFlux.increasing
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxSlope	Kasumi.Impact.CubicFlux.initial
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxSlope	Kasumi.Impact.CubicFlux.lower
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxSlope	Kasumi.Impact.CubicFlux.second_ratio
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxTransfer	Kasumi.Impact.CubicFlux.secant
+3 A sharp cubic comparison (Theorem 1)	ImpactFluxTransfer	Kasumi.Impact.CubicFlux.transfer
+4 The exact inverse at fixed velocity drop (Table 1)	ImpactFluxCaseAlgebraic	Kasumi.Impact.CubicFlux.Record.Rf8dd0a603d5cb4e1ccf7de63.verified
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxAttain	Kasumi.Impact.CubicFlux.attain
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxAttain	Kasumi.Impact.CubicFlux.in_range
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxAttain	Kasumi.Impact.CubicFlux.recover_pressure
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxAttain	Kasumi.Impact.CubicFlux.scale_pos
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxDetermination	Kasumi.Impact.CubicFlux.known
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxDetermination	Kasumi.Impact.CubicFlux.pressure_rise
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxDetermination	Kasumi.Impact.CubicFlux.upstream
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.alpha_product
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.compressed
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.forward
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.known_ratio
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.strength_strict
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxForward	Kasumi.Impact.CubicFlux.supersonic
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxIdentify	Kasumi.Impact.CubicFlux.injective
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxIdentify	Kasumi.Impact.CubicFlux.inverse
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxIdentify	Kasumi.Impact.CubicFlux.normalized_data
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxPiston	Kasumi.Impact.CubicFlux.effective_pos
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxPiston	Kasumi.Impact.CubicFlux.jump_recover
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxPiston	Kasumi.Impact.CubicFlux.prescribed_pos
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxPiston	Kasumi.Impact.CubicFlux.prescribed_r
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxPiston	Kasumi.Impact.CubicFlux.prescribed_u
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxRisk	Kasumi.Impact.CubicFlux.guarantee_iff
+4 The exact inverse at fixed velocity drop (Theorem 2)	ImpactFluxRisk	Kasumi.Impact.CubicFlux.minimax
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxFloor	Kasumi.Impact.CubicFlux.cutoff_eq
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxFloor	Kasumi.Impact.CubicFlux.cutoff_iff
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxFloor	Kasumi.Impact.CubicFlux.cutoff_mem
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxFloor	Kasumi.Impact.CubicFlux.pressure_cut
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxFloor	Kasumi.Impact.CubicFlux.ratio_pos
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxLimited	Kasumi.Impact.CubicFlux.nonnegative
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxLimited	Kasumi.Impact.CubicFlux.pressure_iff
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxLimited	Kasumi.Impact.CubicFlux.restricted
+4 The exact inverse at fixed velocity drop (Theorem 3)	ImpactFluxLimited	Kasumi.Impact.CubicFlux.top_mem
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxDeficit	Kasumi.Impact.CubicFlux.base_residual
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxDeficit	Kasumi.Impact.CubicFlux.base_step
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxDeficit	Kasumi.Impact.CubicFlux.base_zero
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxDeficit	Kasumi.Impact.CubicFlux.step_d
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxEnclose	Kasumi.Impact.CubicFlux.certified
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxEnclose	Kasumi.Impact.CubicFlux.estimate_sign
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxEnclose	Kasumi.Impact.CubicFlux.lower_bound
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxEnclose	Kasumi.Impact.CubicFlux.upper_bound
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMach	Kasumi.Impact.CubicFlux.denom_pos
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMach	Kasumi.Impact.CubicFlux.foundation_pos
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMach	Kasumi.Impact.CubicFlux.kernel_pos
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMap	Kasumi.Impact.CubicFlux.material
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMap	Kasumi.Impact.CubicFlux.physical
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMap	Kasumi.Impact.CubicFlux.power_map
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxMap	Kasumi.Impact.CubicFlux.value_eq
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.estimate_antitone
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.geometric_error
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.improvement
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.lower_rate_mem
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.nested
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxNested	Kasumi.Impact.CubicFlux.upper_rate_mem
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxODE	Kasumi.Impact.CubicFlux.kernel_d
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxODE	Kasumi.Impact.CubicFlux.quotient_d
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxODE	Kasumi.Impact.CubicFlux.residual_test
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.common_le
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.common_mem
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.geometric
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.rate_ge
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.rate_le
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRatios	Kasumi.Impact.CubicFlux.rate_update
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRemainder	Kasumi.Impact.CubicFlux.enclosure_estimate
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRemainder	Kasumi.Impact.CubicFlux.sum_error
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRemainder	Kasumi.Impact.CubicFlux.uniform_error
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxRemainder	Kasumi.Impact.CubicFlux.width_estimate
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxSeries	Kasumi.Impact.CubicFlux.coeff_bound
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxSeries	Kasumi.Impact.CubicFlux.coeff_pos
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxSeries	Kasumi.Impact.CubicFlux.rate_mem
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxTail	Kasumi.Impact.CubicFlux.step_pos
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxTail	Kasumi.Impact.CubicFlux.tail_residual
+5 Nested rational bounds at every strength (Theorem 4)	ImpactFluxTail	Kasumi.Impact.CubicFlux.tail_test
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxLocal	Kasumi.Impact.CubicFlux.anchor_step
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxLocal	Kasumi.Impact.CubicFlux.best_taylor
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxLocal	Kasumi.Impact.CubicFlux.taylor
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.closed_end
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.closed_start
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.coefficient_limit
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.difference
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.poly_end
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.poly_limit
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.poly_start
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.poly_step
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.poly_zero
+6 Sharp polynomial error and inverse stability (Theorem 5)	ImpactFluxPolynomial	Kasumi.Impact.CubicFlux.weight_pos
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxLocal	Kasumi.Impact.CubicFlux.linear_error
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxLocal	Kasumi.Impact.CubicFlux.sharp_slope
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.closed_strict
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.inverse_bound
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.inverse_uniform
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.poly_gap
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.slope_lower
+6 Sharp polynomial error and inverse stability (Theorem 6)	ImpactFluxModulus	Kasumi.Impact.CubicFlux.weight_zero
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxExponent	Kasumi.Impact.CubicFlux.coeff_gap
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxExponent	Kasumi.Impact.CubicFlux.rate_gap
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxExponent	Kasumi.Impact.CubicFlux.series_order
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxOrder	Kasumi.Impact.CubicFlux.anchor_limit
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxOrder	Kasumi.Impact.CubicFlux.anti
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxOrder	Kasumi.Impact.CubicFlux.by_gamma
+6 Sharp polynomial error and inverse stability (Theorem 7)	ImpactFluxOrder	Kasumi.Impact.CubicFlux.quantitative
+7 How to check a reported interval	ImpactFluxAccumulator	Kasumi.Impact.CubicFlux.Certificate.abs_num
+7 How to check a reported interval	ImpactFluxAccumulator	Kasumi.Impact.CubicFlux.Certificate.accumulator
+7 How to check a reported interval	ImpactFluxAccumulator	Kasumi.Impact.CubicFlux.Certificate.denominator
+7 How to check a reported interval	ImpactFluxCompare	Kasumi.Impact.CubicFlux.Certificate.lower_iff
+7 How to check a reported interval	ImpactFluxCompare	Kasumi.Impact.CubicFlux.Certificate.lower_lt_iff
+7 How to check a reported interval	ImpactFluxCompare	Kasumi.Impact.CubicFlux.Certificate.passes
+7 How to check a reported interval	ImpactFluxCompare	Kasumi.Impact.CubicFlux.Certificate.upper_iff
+7 How to check a reported interval	ImpactFluxCompare	Kasumi.Impact.CubicFlux.Certificate.upper_lt_iff
+7 How to check a reported interval	ImpactFluxDecision	Kasumi.Impact.CubicFlux.Certificate.exact_two
+7 How to check a reported interval	ImpactFluxDecision	Kasumi.Impact.CubicFlux.Certificate.tested
+7 How to check a reported interval	ImpactFluxExport	Kasumi.Impact.CubicFlux.Certificate.Free.certify
+7 How to check a reported interval	ImpactFluxFixed	Kasumi.Impact.CubicFlux.Certificate.state_correct
+7 How to check a reported interval	ImpactFluxForwardCheck	Kasumi.Impact.CubicFlux.Certificate.Fixed.certify
+7 How to check a reported interval	ImpactFluxPacket	Kasumi.Impact.CubicFlux.Certificate.num
+7 How to check a reported interval	ImpactFluxPacket	Kasumi.Impact.CubicFlux.Certificate.packet_pos
+7 How to check a reported interval	ImpactFluxPacket	Kasumi.Impact.CubicFlux.Certificate.packet_sound
+7 How to check a reported interval	ImpactFluxScore	Kasumi.Impact.CubicFlux.Certificate.cast_unit
+7 How to check a reported interval	ImpactFluxScore	Kasumi.Impact.CubicFlux.Certificate.pace_cast
+7 How to check a reported interval	ImpactFluxScore	Kasumi.Impact.CubicFlux.Certificate.represents
+7 How to check a reported interval	ImpactFluxScore	Kasumi.Impact.CubicFlux.Certificate.score_pair
+7 How to check a reported interval	ImpactFluxSource	Kasumi.Impact.CubicFlux.Certificate.calibration
+7 How to check a reported interval	ImpactFluxSource	Kasumi.Impact.CubicFlux.Certificate.cast_parameter
+7 How to check a reported interval	ImpactFluxSource	Kasumi.Impact.CubicFlux.Certificate.included
+7 How to check a reported interval	ImpactFluxSource	Kasumi.Impact.CubicFlux.Certificate.parameter_mem
+7 How to check a reported interval	ImpactFluxSource	Kasumi.Impact.CubicFlux.Certificate.specimen
+7 How to check a reported interval	ImpactFluxUnknown	Kasumi.Impact.CubicFlux.Certificate.prediction_valid
+7 How to check a reported interval	ImpactFluxUnknown	Kasumi.Impact.CubicFlux.Certificate.rounded
+7 How to check a reported interval (Theorem 8)	ImpactFluxWindow	Kasumi.Impact.CubicFlux.Certificate.inverse_cover
+7 How to check a reported interval (Theorem 8)	ImpactFluxWindow	Kasumi.Impact.CubicFlux.Certificate.strength_order
+7 How to check a reported interval (Theorem 8)	ImpactFluxWindow	Kasumi.Impact.CubicFlux.Certificate.value_order
+8 From a heat observation to a Mach interval	ImpactFluxCaseAir	Kasumi.Impact.CubicFlux.Record.R3f8a803ffc0b8a37c8cde11c.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseEndpoint	Kasumi.Impact.CubicFlux.Record.Rdf64ca4485a5b022cf9b8661.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseExcluded	Kasumi.Impact.CubicFlux.Record.Rcae7bc0bd64fe6df732f32a5.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseIndeterminate	Kasumi.Impact.CubicFlux.Record.R7795ca2148acbfd260162948.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseInverse	Kasumi.Impact.CubicFlux.Record.R80152d43a22f10d78da93ad9.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseNearLimit	Kasumi.Impact.CubicFlux.Record.R03d20c3163eb2aecb9d17164.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseOpen	Kasumi.Impact.CubicFlux.Record.Rcaf63e00a1223f606adb9cc7.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseRational	Kasumi.Impact.CubicFlux.Record.Ra200476383a74a43b51b0223.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseStrong	Kasumi.Impact.CubicFlux.Record.R28ed30ee37899cfa4cf5ecc5.verified
+8 From a heat observation to a Mach interval	ImpactFluxCaseWeak	Kasumi.Impact.CubicFlux.Record.R3ff8f3f160304ca99d33941b.verified
+9 Reproduction and limits of the guarantee	ImpactFluxRejection	Kasumi.Impact.CubicFlux.Certificate.excluded_limit
+9 Reproduction and limits of the guarantee	ImpactFluxRejection	Kasumi.Impact.CubicFlux.Certificate.forward_mutations
+9 Reproduction and limits of the guarantee	ImpactFluxRejection	Kasumi.Impact.CubicFlux.Certificate.inverse_mutations
+9 Reproduction and limits of the guarantee	ImpactFluxRejection	Kasumi.Impact.CubicFlux.Certificate.rounded_mutation

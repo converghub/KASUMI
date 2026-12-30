@@ -1,0 +1,251 @@
+theorem	module	declaration
+Theorem 1. The price of an unknown initial amplitude	ImpactOpticsFinite	Kasumi.Impact.Port.Optics.phase
+Theorem 1. The price of an unknown initial amplitude	ImpactOpticsMinimax	Kasumi.Impact.Port.Optics.minimax
+Theorem 1. The price of an unknown initial amplitude	ImpactOpticsScope	Kasumi.Impact.Port.Optics.comparison
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.all_mach
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimFlight	Kasumi.Impact.Atlas.Cylinder.flight_complete
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.curl_formula
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.mach_formula
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimMach	Kasumi.Impact.Atlas.Cylinder.normal_formula
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.active_iff
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.crossing_in
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimPower	Kasumi.Impact.Atlas.Cylinder.surface_power
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.arbitrary_speed
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimProfile	Kasumi.Impact.Atlas.Cylinder.pressure_iff
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.calibrated
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.design
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.lab_zero
+Theorem 2. A shock crossing a curved material interface	ImpactCylinderRimSpeed	Kasumi.Impact.Atlas.Cylinder.realize
+Theorem 2. A shock crossing a curved material interface	ImpactOptics	Kasumi.Impact.Port.Optics.all_mach
+Lemma 3. From weak balance to a scalar slit reading	CoupledBulk	Kasumi.Coupled.exact_rate
+Lemma 3. From weak balance to a scalar slit reading	CoupledBulk	Kasumi.Coupled.mixture_rate
+Lemma 3. From weak balance to a scalar slit reading	CoupledBulk	Kasumi.Coupled.stress_power
+Lemma 3. From weak balance to a scalar slit reading	CoupledBulk	Kasumi.Coupled.total_formula
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.scan_law
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimElliptic	Kasumi.Impact.Atlas.Cylinder.strong_flight
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.combined_iff
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimEntropy	Kasumi.Impact.Atlas.Cylinder.each_iff
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_heat
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimLens	Kasumi.Impact.Atlas.Cylinder.lens_mem
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.lower_band
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.upper_band
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimMoments	Kasumi.Impact.Atlas.Cylinder.zeroth_band
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.shape_scaled
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.flat_channels
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.shape_response
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.films_attached
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_conserves
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_distribution
+Lemma 3. From weak balance to a scalar slit reading	ImpactCylinderRimSystem	Kasumi.Impact.Atlas.Cylinder.flight_law
+Lemma 3. From weak balance to a scalar slit reading	ImpactOpticsExperiment	Kasumi.Impact.Port.Optics.physical
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimCouple	Kasumi.Impact.Atlas.Cylinder.same_amplitude
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_window
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimExchange	Kasumi.Impact.Atlas.Cylinder.net_transfer
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.chamber_laws
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.layer_time
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.amplitude_positive
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.block_positive
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimNormalize	Kasumi.Impact.Atlas.Cylinder.drag_exact
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.slope_positive
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.unchanged
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.adjusted_alternative
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.admissible_motion
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.physical_interior
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.profiled_front
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.readings_unchanged
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.adjusted_run
+Lemma 4. What the admissible alternatives can change	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.fit_at_center
+Proposition 5. The three signed errors in the same balance	CoupledBalance	Kasumi.Coupled.Balance.heat_sum
+Proposition 5. The three signed errors in the same balance	ImpactError	Kasumi.Impact.Film.allocation
+Proposition 5. The three signed errors in the same balance	ImpactOpticsScope	Kasumi.Impact.Port.Optics.per_grid
+Proposition 5. The three signed errors in the same balance	ImpactPortBand	Kasumi.Impact.Port.band_lift
+Proposition 5. The three signed errors in the same balance	ImpactPortBand	Kasumi.Impact.Port.band_sum
+Proposition 5. The three signed errors in the same balance	ImpactPortBand	Kasumi.Impact.Port.match_band
+Proposition 5. The three signed errors in the same balance	ImpactPortBlind	Kasumi.Impact.Port.criterion
+Proposition 5. The three signed errors in the same balance	ImpactPortBlind	Kasumi.Impact.Port.two_sweep_cancellation
+Proposition 5. The three signed errors in the same balance	ImpactPortBook	Kasumi.Impact.Port.signed
+Proposition 5. The three signed errors in the same balance	ImpactPortIteration	Kasumi.Impact.Port.sweeps
+Proposition 5. The three signed errors in the same balance	ImpactPortIteration	Kasumi.Impact.Port.update
+Proposition 5. The three signed errors in the same balance	ImpactPortLift	Kasumi.Impact.Port.factorization
+Proposition 5. The three signed errors in the same balance	ImpactPortLift	Kasumi.Impact.Port.lag_eq
+Proposition 5. The three signed errors in the same balance	ImpactPortLift	Kasumi.Impact.Port.space_eq
+Proposition 5. The three signed errors in the same balance	ImpactPortLoss	Kasumi.Impact.Port.damping_bounds
+Proposition 5. The three signed errors in the same balance	ImpactPortMidpoint	Kasumi.Impact.Port.midpoint_rule
+Proposition 5. The three signed errors in the same balance	ImpactPortMidpoint	Kasumi.Impact.Port.spatial_gap
+Proposition 5. The three signed errors in the same balance	ImpactPortPair	Kasumi.Impact.Port.two_suffice
+Proposition 5. The three signed errors in the same balance	ImpactPortQuadrature	Kasumi.Impact.Port.exact_drag
+Proposition 5. The three signed errors in the same balance	ImpactPortQuadrature	Kasumi.Impact.Port.total_port
+Proposition 5. The three signed errors in the same balance	ImpactPortRate	Kasumi.Impact.Port.speed_bounds
+Proposition 5. The three signed errors in the same balance	ImpactPortSigns	Kasumi.Impact.Port.cancel_iff
+Proposition 5. The three signed errors in the same balance	ImpactPortSigns	Kasumi.Impact.Port.signed_lift
+Proposition 5. The three signed errors in the same balance	ImpactPortSigns	Kasumi.Impact.Port.total
+Lemma 6. One extra row controls every grid	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.lag_guard
+Lemma 6. One extra row controls every grid	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.propagate
+Lemma 6. One extra row controls every grid	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.segment
+Lemma 6. One extra row controls every grid	ImpactOpticsRows	Kasumi.Impact.Port.Optics.all_runs
+Lemma 6. One extra row controls every grid	ImpactOpticsRows	Kasumi.Impact.Port.Optics.combo_eq
+Lemma 6. One extra row controls every grid	ImpactOpticsRows	Kasumi.Impact.Port.Optics.row_size
+Lemma 6. One extra row controls every grid	ImpactOpticsRows	Kasumi.Impact.Port.Optics.rows_guard
+Lemma 6. One extra row controls every grid	ImpactPortDistance	Kasumi.Impact.Port.forget
+Lemma 6. One extra row controls every grid	ImpactPortDistance	Kasumi.Impact.Port.retained
+Lemma 6. One extra row controls every grid	ImpactPortDistance	Kasumi.Impact.Port.sharp
+Lemma 6. One extra row controls every grid	ImpactPortDistance	Kasumi.Impact.Port.upper
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimAmbiguity	Kasumi.Impact.Atlas.Cylinder.exchange_bound
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimContrast	Kasumi.Impact.Atlas.Cylinder.weight_variation
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.contrast_range
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_high_cube
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_intervals
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimCuts	Kasumi.Impact.Atlas.Cylinder.cut_low_cube
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.capped_shift
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimDirection	Kasumi.Impact.Atlas.Cylinder.global_direction
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_bound
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimFloor	Kasumi.Impact.Atlas.Cylinder.drag_pairing
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimGlobal	Kasumi.Impact.Atlas.Cylinder.global_lower
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_drag
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.strict_unit
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.no_jump
+Lemma 7. Two indistinguishable perturbations	ImpactCylinderRimStrict	Kasumi.Impact.Atlas.Cylinder.strict_weight
+Lemma 7. Two indistinguishable perturbations	ImpactOpticsKnown	Kasumi.Impact.Port.Optics.calibrated_lower
+Lemma 7. Two indistinguishable perturbations	ImpactPortPrice	Kasumi.Impact.Port.lower_all_steps
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.dimension_gap
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimDimension	Kasumi.Impact.Atlas.Cylinder.unit_null
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimExperiment	Kasumi.Impact.Atlas.Cylinder.band_experiment
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimGap	Kasumi.Impact.Atlas.Cylinder.adaptive_gap
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimGap	Kasumi.Impact.Atlas.Cylinder.width_threshold
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimRank	Kasumi.Impact.Atlas.Cylinder.null_heat
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimSlack	Kasumi.Impact.Atlas.Cylinder.room_on_route
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.common_answers
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.extended_run
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.static_run
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactOpticsDimension	Kasumi.Impact.Port.Optics.known_dimension
+Proposition 8. Why an adaptive scan cannot lift the obstruction	ImpactOpticsDimension	Kasumi.Impact.Port.Optics.unit_fixed
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.calibrated_inverse
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.calibrated_stability
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimCalibrated	Kasumi.Impact.Atlas.Cylinder.fixed_norm
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimKnown	Kasumi.Impact.Atlas.Cylinder.four_heat
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimMatched	Kasumi.Impact.Atlas.Cylinder.left_moment
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimMatched	Kasumi.Impact.Atlas.Cylinder.right_moment
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.accumulated_one
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.accumulated_tail
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.attenuation_bounds
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.lower_smooth
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimRuler	Kasumi.Impact.Atlas.Cylinder.upper_smooth
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.quartet_cap
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.quartet_read
+Proposition 9. Four slits with one amplitude calibration	ImpactCylinderRimTwinRows	Kasumi.Impact.Atlas.Cylinder.twin_row
+Proposition 9. Four slits with one amplitude calibration	ImpactOpticsFinite	Kasumi.Impact.Port.Optics.sharp_four
+Proposition 9. Four slits with one amplitude calibration	ImpactOpticsKnown	Kasumi.Impact.Port.Optics.fixed_guard
+Proposition 9. Four slits with one amplitude calibration	ImpactOpticsKnown	Kasumi.Impact.Port.Optics.simultaneous_four
+Section 10. Five continuously differentiable slits	ImpactLensExactCofactors	Kasumi.Impact.Atlas.Cylinder.LensExact.forward
+Section 10. Five continuously differentiable slits	ImpactLensExactCofactors	Kasumi.Impact.Atlas.Cylinder.LensExact.geometric
+Section 10. Five continuously differentiable slits	ImpactLensExactCut	Kasumi.Impact.Atlas.Cylinder.LensExact.mean_eq
+Section 10. Five continuously differentiable slits	ImpactLensExactCut	Kasumi.Impact.Atlas.Cylinder.LensExact.weighted_eq
+Section 10. Five continuously differentiable slits	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.capped
+Section 10. Five continuously differentiable slits	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.matrix_eq
+Section 10. Five continuously differentiable slits	ImpactLensExactMatrix	Kasumi.Impact.Atlas.Cylinder.LensExact.signatures
+Section 10. Five continuously differentiable slits	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.core
+Section 10. Five continuously differentiable slits	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.ranged
+Section 10. Five continuously differentiable slits	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.smooth
+Section 10. Five continuously differentiable slits	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.bounded
+Section 10. Five continuously differentiable slits	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.ordered
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.admissible
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.eventually_fits
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.geometry_eq
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.inverse
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.original_ne
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.sees
+Section 10. Five continuously differentiable slits	ImpactOpticsDevice	Kasumi.Impact.Port.Optics.supplement_eq
+Lemma 11. Exchanging the last slit	ImpactLensExactInverse	Kasumi.Impact.Atlas.Cylinder.LensExact.invert
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.det_limit
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.drag_limit
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.fluid_limit
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.match_limit
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.parameter_limit
+Lemma 11. Exchanging the last slit	ImpactLensExactLimit	Kasumi.Impact.Atlas.Cylinder.LensExact.solid_limit
+Lemma 11. Exchanging the last slit	ImpactOpticsExchange	Kasumi.Impact.Port.Optics.adjustment
+Lemma 11. Exchanging the last slit	ImpactOpticsExchange	Kasumi.Impact.Port.Optics.exact_update
+Lemma 11. Exchanging the last slit	ImpactOpticsExchange	Kasumi.Impact.Port.Optics.prediction
+Lemma 11. Exchanging the last slit	ImpactOpticsExchange	Kasumi.Impact.Port.Optics.replace_formula
+Lemma 11. Exchanging the last slit	ImpactOpticsExchange	Kasumi.Impact.Port.Optics.updated
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.correction
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.other
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.response_last
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.restored
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.same_column
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.same_pivot
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.same_row
+Lemma 11. Exchanging the last slit	ImpactOpticsRepair	Kasumi.Impact.Port.Optics.shock_adjusted
+Proposition 12. A common certificate at the limiting cuts	ImpactCylinderRimEnvelope	Kasumi.Impact.Atlas.Cylinder.limsup_accuracy
+Proposition 12. A common certificate at the limiting cuts	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_det
+Proposition 12. A common certificate at the limiting cuts	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.continuous_rows
+Proposition 12. A common certificate at the limiting cuts	ImpactLensExactPath	Kasumi.Impact.Atlas.Cylinder.LensExact.converge
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.approach
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.combo_limit
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.eventually_safe
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.ordinary
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.pivot_nonzero
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.projected
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsApproach	Kasumi.Impact.Port.Optics.row_limit
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsBudget	Kasumi.Impact.Port.Optics.boundary_risk
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsBudget	Kasumi.Impact.Port.Optics.budget
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsBudget	Kasumi.Impact.Port.Optics.device_risk
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsBudget	Kasumi.Impact.Port.Optics.price
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.cast_normalized
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.contrast_bound
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.endpoint_high
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.endpoint_zero
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.guard_normalized
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsEndpoints	Kasumi.Impact.Port.Optics.interior
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsExperiment	Kasumi.Impact.Port.Optics.simultaneous_five
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsExperiment	Kasumi.Impact.Port.Optics.simultaneous_long
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsFinite	Kasumi.Impact.Port.Optics.choose_five
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsFinite	Kasumi.Impact.Port.Optics.sharp_five
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.at_zero
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.denominator
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.extra_values
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.limit_safe
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.pivot_limit
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsLimit	Kasumi.Impact.Port.Optics.scaled
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsMinimax	Kasumi.Impact.Port.Optics.near
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSegment	Kasumi.Impact.Port.Optics.convex
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSegment	Kasumi.Impact.Port.Optics.divide_rows
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSegment	Kasumi.Impact.Port.Optics.row_blend
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSequence	Kasumi.Impact.Port.Optics.bounded_shape
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSequence	Kasumi.Impact.Port.Optics.deep
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSequence	Kasumi.Impact.Port.Optics.deeper
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSequence	Kasumi.Impact.Port.Optics.long_bound
+Proposition 12. A common certificate at the limiting cuts	ImpactOpticsSequence	Kasumi.Impact.Port.Optics.signal_limit
+Proposition 13. A terminating search over rational widths	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.cut_bracket
+Proposition 13. A terminating search over rational widths	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.cut_limit
+Proposition 13. A terminating search over rational widths	ImpactLensExactBisection	Kasumi.Impact.Atlas.Cylinder.LensExact.width_limit
+Proposition 13. A terminating search over rational widths	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.algebraic
+Proposition 13. A terminating search over rational widths	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.distinct_root
+Proposition 13. A terminating search over rational widths	ImpactLensExactThreshold	Kasumi.Impact.Atlas.Cylinder.LensExact.permission
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.cutoff
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.fine
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.narrow
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.rough
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.validated
+Proposition 13. A terminating search over rational widths	ImpactOpticsChecks	Kasumi.Impact.Port.Optics.very_fine
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.adjusted_cast
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.extra_cast
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.image_cast
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.pass_iff
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.pivot_cast
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.safe_iff
+Proposition 13. A terminating search over rational widths	ImpactOpticsRational	Kasumi.Impact.Port.Optics.sequence_cast
+Proposition 13. A terminating search over rational widths	ImpactOpticsSearch	Kasumi.Impact.Port.Optics.arbitrarily_near
+Proposition 13. A terminating search over rational widths	ImpactOpticsSearch	Kasumi.Impact.Port.Optics.first_valid
+Proposition 13. A terminating search over rational widths	ImpactOpticsSearch	Kasumi.Impact.Port.Optics.reject
+Proposition 13. A terminating search over rational widths	ImpactOpticsSearch	Kasumi.Impact.Port.Optics.strict
+Proposition 13. A terminating search over rational widths	ImpactOpticsSearch	Kasumi.Impact.Port.Optics.success
+Example 14. A worked example with relatively wide ramps	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_costs
+Example 14. A worked example with relatively wide ramps	ImpactLensExact	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_inverse
+Example 14. A worked example with relatively wide ramps	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_legal
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.all_broad
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.broad_cast
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.broad_guard
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.cast_size
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.combined_exact
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.transfer
+Example 14. A worked example with relatively wide ramps	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.undo_broad

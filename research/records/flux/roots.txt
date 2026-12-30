@@ -1,0 +1,8 @@
+ImpactFluxCaseIndeterminate
+ImpactFluxCaseNearLimit
+ImpactFluxCaseOpen
+ImpactFluxCaseRational
+ImpactFluxCaseStrong
+ImpactFluxCaseWeak
+ImpactFluxLimited
+ImpactFluxRejection

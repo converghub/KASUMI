@@ -13,6 +13,8 @@ import {
 } from './util.js';
 import { plane, skin, drawPlane, drawOrbit, backdrop } from './scene.js';
 
+import { syncImpact } from './impact.js';
+
 const camera = () => ({ zoom: 1, dx: 0, dy: 0, yaw: -0.63, pitch: 0.36 });
 
 export class Viewer {
@@ -23,11 +25,20 @@ export class Viewer {
     this.dim = new ResizeObserver(() => this.render());
     this.dim.observe(this.canvas);
     $('field').onchange = () => this.fetch();
+    $('followLiquid').onclick = () => {
+      clearTimeout(this.debounce);
+      setPressed('followLiquid', !pressed('followLiquid'));
+      if ($('axis').value !== 'x') this.camera = camera();
+      $('axis').value = 'x';
+      this.fetch();
+    };
     $('axis').onchange = () => {
+      setPressed('followLiquid', false);
       this.camera = camera();
       this.fetch();
     };
     $('slice').oninput = () => {
+      setPressed('followLiquid', false);
       clearTimeout(this.debounce);
       this.debounce = setTimeout(() => this.fetch(), 65);
     };
@@ -125,10 +136,13 @@ export class Viewer {
     this.clear();
     this.row = row;
     this.data = data;
+    this.dimensionless = Boolean(data.impact || data.arc);
     this.index = -1;
     this.camera = camera();
     $('axis').value = 'z';
-    $('slice').value = 500;
+    setPressed('followLiquid', false);
+    $('slice').max = this.dimensionless ? 1000000000 : 1000;
+    $('slice').value = $('slice').max / 2;
     $('field').replaceChildren();
     for (const [k, label] of data.fields) option($('field'), label, k);
     $('field').value = data.fields.some((a) => a[0] === spec.default_field)
@@ -137,7 +151,7 @@ export class Viewer {
     const m = data.frames?.length;
     show('player', Boolean(m));
     if (m) $('frame').max = m - 1;
-    setPressed('lines', row.case.model !== 'water');
+    setPressed('lines', !['water', 'impact', 'arc'].includes(row.case.model));
     setPressed('mesh', false);
     this.controls();
     if (data.hasSkin) {
@@ -155,6 +169,7 @@ export class Viewer {
   controls() {
     const orbit = this.orbit;
     show('field', !orbit);
+    show('followLiquid', Boolean(this.data?.impact) && !orbit);
     show('planeBox', this.data?.dim === 3 && !orbit);
     show('lines', this.arr?.velocity != null && !orbit);
     show('mesh', Boolean(this.body?.edges) || orbit);
@@ -199,7 +214,14 @@ export class Viewer {
     }
     const field = $('field').value,
       axis = $('axis').value;
-    const q = new URLSearchParams({ field, axis, position: $('slice').value / 1000, frame: this.index });
+    const q = new URLSearchParams({
+      field,
+      axis,
+      position: $('slice').value / $('slice').max,
+      frame: this.index,
+    });
+    const track = this.data.impact && axis === 'x' && pressed('followLiquid');
+    if (track) q.set('track', 'liquid');
     try {
       const bytes = await request(this.row.id + '/plane?' + q, undefined, true);
       if (token !== this.read) return;
@@ -207,12 +229,32 @@ export class Viewer {
       this.meta = this.data.fields.find((a) => a[0] === field);
       this.axis = axis;
       const m = this.arr.m;
+      if (track) {
+        const [a, b] = m.normalRange;
+        $('slice').value = clamp((m.height - a) / (b - a), 0, 1) * $('slice').max;
+      }
       this.controls();
-      setText('at', m.height == null ? '' : axis + ' ' + fmt(m.height, 4) + ' m');
+      setText(
+        'at',
+        m.height == null
+          ? ''
+          : axis +
+              ' ' +
+              fmt(m.height, 4) +
+              (this.dimensionless ? '' : ' m') +
+              (m.trace ? ' · ' + m.trace : ''),
+      );
       if (this.data.frames?.length) {
         const i = this.index >= 0 ? this.index : this.data.frames.length - 1;
         $('frame').value = i;
-        setText('time', fmt(this.data.frames[i][1], 5) + ' s' + (this.index < 0 ? ' · 全解像度' : ''));
+        setText(
+          'time',
+          (this.dimensionless ? 't = ' : '') +
+            fmt(this.data.frames[i][1], 5) +
+            (this.dimensionless ? '' : ' s') +
+            (this.index < 0 ? ' · 全解像度' : ''),
+        );
+        if (this.data.impact) syncImpact(i);
       }
       show('notice', false);
       this.render();
@@ -234,7 +276,7 @@ export class Viewer {
       text +=
         '\n' +
         r.component.map((a, i) => 'u' + this.arr.m.axes[i] + ' ' + fmt(a, 4)).join('   ') +
-        ' m/s';
+        (this.dimensionless ? '' : ' m/s');
     setText('probe', text);
     const pop = $('probe');
     pop.style.left = clamp(x + 14, 4, this.canvas.clientWidth - pop.offsetWidth - 5) + 'px';
@@ -248,7 +290,12 @@ export class Viewer {
     if (!this.arr) return;
     const o = this.orbit;
     const palette = o ? this.body.palette : this.arr.palette;
-    const v = { ...this.camera, mesh: pressed('mesh'), lines: pressed('lines') };
+    const v = {
+      ...this.camera,
+      dimensionless: this.dimensionless,
+      mesh: pressed('mesh'),
+      lines: pressed('lines'),
+    };
     if (palette.empty) {
       setText('notice', 'この断面には補間できる点がありません');
       show('notice');
