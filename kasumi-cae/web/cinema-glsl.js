@@ -579,7 +579,7 @@ out vec3 spot, face; out float v;
 void main() { spot = at; face = normal; v = value; gl_Position = view * vec4(at, 1.); }`,
   room +
     world +
-    `uniform vec3 eye, tone; uniform vec2 range, rise; uniform sampler2D lut; uniform bool tinted; in vec3 spot, face; in float v; out vec4 color;
+    `uniform vec3 eye, tone; uniform vec2 range, rise; uniform float gloss; uniform sampler2D lut; uniform bool tinted; in vec3 spot, face; in float v; out vec4 color;
 void main() {
   vec3 d = normalize(spot - eye), n = normalize(face);
   if (dot(n, d) > 0.) n = -n;
@@ -589,7 +589,7 @@ void main() {
   vec3 c = base * (lamp * k * lit * .72 + vec3(.30, .33, .37) * (.62 + .38 * u.y));
   // A cut face: turned metal under a lamp from above.
   if (v < -1e29) c = tone * mix(.16, .86, smoothstep(0., 1.15, (spot.y - rise.x) / (rise.y - rise.x))) * vec3(1., 1.01, 1.04);
-  c += lamps(reflect(w, u)) * min(schlick(-dot(u, w), .04), .22) * .6;
+  c += lamps(reflect(w, u)) * min(schlick(-dot(u, w), .04), .22) * gloss;
   color = vec4(c, 1.);
 }`,
 ];
@@ -771,7 +771,240 @@ void main() {
   color = vec4(light, clamp(F * .3 + .22 * edge, 0., 1.) * (front ? 1. : .6));
 }`,
 ];
+// A shock: a sheet that glows more the flatter it is seen.
+export const wave = [
+  skin[0],
+  room +
+    `uniform mat3 pose; uniform vec3 eye; in vec3 spot, face; in float v; out vec4 color;
+void main() {
+  vec3 d = normalize(spot - eye), n = normalize(face);
+  if (dot(n, d) > 0.) n = -n;
+  vec3 u = pose * n, w = pose * d;
+  float c = -dot(u, w), edge = smoothstep(.75, .05, c);
+  color = vec4(vec3(.50, .74, 1.) * (.055 + .5 * edge) + lamps(reflect(w, u)) * schlick(c, .04) * .3, .05 + .16 * edge);
+}`,
+];
 // Values as fog, or one surface of equal value.
+// Waves along one direction: a tube or a slab of three materials on the table,
+// and the graph of the same values standing behind it in light. The tone of a
+// value is exact on the top of the slab, along the middle of the tube and in
+// the graph. Lengths are parts of the drawn length.
+export const lane = [
+  screen,
+  room +
+    `const int CUTS = 12, TIES = 192, FRONTS = 8;
+uniform mat4 back; uniform vec3 eye; uniform vec2 shift;
+uniform sampler2D film, lut;   // red: value, green: density, one block per region
+uniform float cuts[CUTS], kinds[CUTS], sharp[CUTS], ties[TIES], fronts[FRONTS];
+uniform int count, tied, fronted;
+uniform bool covered;          // the top of the slab carries the tones of the value
+uniform vec2 rule;             // first place with a number, and the step between two
+uniform float each, turn, pix, middle;
+uniform vec2 window, level;    // part of the scale in use; values at the foot and the top of the graph
+uniform vec3 slab;             // height and depth; radius of the tube, 0 for a slab
+uniform vec3 board;            // foot, top and place of the graph
+in vec2 uv; out vec4 color;
+int region(float x) { int r = 0; for (int i = 1; i < count; i++) if (x > cuts[i]) r = i; return r; }
+vec2 probe(float x, float across) {
+  int r = region(x);
+  float q = clamp((x - cuts[r]) / max(cuts[r + 1] - cuts[r], 1e-7), 0., 1.) * each;
+  return textureLod(film, vec2((float(r) * each + clamp(q, .5, each - .5)) / float(textureSize(film, 0).x), across), 0.).rg;
+}
+vec3 tone(float v) { return decode(textureLod(lut, vec2((clamp((v - window.x) / (window.y - window.x), 0., 1.) * 255. + .5) / 256., .5), 0.).rgb); }
+float rise(float x) { return board.x + (board.y - board.x) * clamp((probe(x, .5).r - level.x) / (level.y - level.x), 0., 1.); }
+vec3 spill(float x, float wide) {
+  vec3 s = vec3(0);
+  for (int i = -2; i <= 2; i++) { float at = x + float(i) * wide * .5; if (at > 0. && at < 1.) s += tone(probe(at, .5).r); }
+  return s / 5.;
+}
+// The graph is made of light, so it hides nothing: colour and cover.
+vec4 graph(vec3 p, float w) {
+  if (p.x < 0. || p.x > 1. || p.y < board.x - .01 || p.y > board.y + .04) return vec4(0);
+  vec3 c = tone(probe(p.x, .5).r);
+  float top = rise(p.x), d = 1e3;
+  vec2 a = vec2(p.x - 5. * w, rise(clamp(p.x - 5. * w, 0., 1.)));
+  for (int i = -4; i <= 5; i++) {
+    float x = p.x + float(i) * w;
+    vec2 b = vec2(x, rise(clamp(x, 0., 1.))), q = (p.xy - a) / w, r = (b - a) / w;
+    d = min(d, length(q - r * clamp(dot(q, r) / max(dot(r, r), 1e-6), 0., 1.)));
+    a = b;
+  }
+  float deep = clamp((p.y - board.x) / max(top - board.x, 1e-4), 0., 1.), under = step(p.y, top) * step(board.x, p.y);
+  float g = (p.y - board.x) / (board.y - board.x) * 4., rule = under > 0. ? 0. : smoothstep(1.2, .2, abs(fract(g + .5) - .5) * (board.y - board.x) / 4. / w) * .028;
+  vec4 o = vec4(c, 1.) * under * mix(.16, .82, deep * deep) + vec4(vec3(rule), 0.);
+  for (int i = 0; i < fronted; i++) {
+    float e = smoothstep(1.4, .3, abs(p.x - fronts[i]) / w) * (under > 0. ? .25 : .5);
+    o = mix(o, vec4(.8, .88, 1., 1.), e);
+  }
+  o.rgb += c * .28 * exp(-d * d * .012);
+  return mix(o, vec4(mix(c, vec3(1.), .62) * 1.35, 1.), smoothstep(2.4, 1.1, d));
+}
+float axisY() { return slab.x * .5; }
+// Light of the key lamp that reaches the table.
+float lit(vec3 p) {
+  if (slab.z > 0.) {
+    vec2 q = vec2(axisY(), slab.y * .5) - p.yz, k = normalize(key.yz);
+    float away = abs(q.x * k.y - q.y * k.x), ahead = dot(q, k), x = p.x + key.x * ahead / length(key.yz);
+    return 1. - .72 * smoothstep(1.08 * slab.z, .72 * slab.z, away) * step(0., ahead) * smoothstep(-.01, .01, x) * smoothstep(1.01, .99, x);
+  }
+  vec3 e = -p / key, f = (vec3(1., slab.xy) - p) / key, mn = min(e, f), mx = max(e, f);
+  return 1. - .85 * smoothstep(0., .22 * slab.x, min(mx.x, min(mx.y, mx.z)) - max(max(mn.x, mn.z), 0.));
+}
+vec3 ground(vec3 o, vec3 d) {
+  vec3 c = wall(d);
+  if (d.y >= 0. || o.y <= 0.) return c;
+  vec3 p = o - d * (o.y / d.y);
+  vec2 q = p.xz - vec2(.5, .5 * slab.y);
+  float far = dot(q, q) / 1.7;
+  vec3 e = vec3(.030, .032, .036) * (lamp * key.y * lit(p) * exp(-far * 2.2) + vec3(.10, .12, .15) * exp(-far));
+  // Light that the coloured parts throw on the table.
+  float z = p.z - board.z;
+  e += vec3(.10) * spill(p.x, .06 + z) * exp(-abs(z) * 3.6) * .55;
+  if (slab.z > 0.) { float r = length(vec2(axisY(), p.z - slab.y * .5)) / slab.z; e += vec3(.13) * spill(p.x, .5 * slab.z * r) / (r * r); }
+  return mix(c, e, exp(-far * .5));
+}
+vec3 over(vec4 a, vec3 b) { return a.rgb + b * (1. - a.a); }
+// Everything behind a thing on the table.
+vec3 rear(vec3 o, vec3 d, bool dark) {
+  vec3 c = dark ? vec3(0) : ground(o, d);
+  float t = (board.z - o.z) / d.z;
+  return t > 0. && (d.y >= 0. || t < -o.y / d.y) ? over(graph(o + d * t, max(t, distance(eye, o + d * t)) * pix), c) : c;
+}
+// Metal, brushed along the wave.
+vec3 steel(vec3 p, vec3 n, vec3 d) {
+  float grain = bits(uvec2(ivec2(floor(vec2(p.y * 900., p.z * 900. + 31. * n.x) + 4096.)))), long_ = bits(uvec2(ivec2(floor(vec2(p.x * 40. + 7. * grain, p.y * 900.) + 4096.))));
+  vec3 c = vec3(.105, .110, .120) * (lamp * max(dot(n, key), 0.) * .62 + vec3(.30, .33, .37) * (.62 + .38 * n.y));
+  vec3 across = normalize(cross(n, vec3(1., 0., 0.)) + vec3(0., 0., 1e-4)), r = vec3(0);
+  for (int i = -2; i <= 2; i++) r += lamps(normalize(reflect(d, normalize(n + across * float(i) * .16)))) / 5.;
+  return (c + min(r, vec3(3.)) * vec3(.052, .055, .060)) * (.80 + .40 * mix(grain, long_, .6));
+}
+// What is drawn on a coloured surface at one place along the wave.
+vec3 drawn(vec3 c, float x, float w, float strength) {
+  float d = 1e3;
+  if (tied > 0) {
+    int a = 0, b = tied; // the carried lines are in order
+    while (b - a > 1) { int m = (a + b) / 2; if (ties[m] <= x) a = m; else b = m; }
+    d = min(abs(x - ties[a]), b < tied ? abs(ties[b] - x) : 1e3);
+  }
+  c = mix(c, mix(c, vec3(1.), .8), strength * smoothstep(1.3, .35, d / w));
+  d = 1e3;
+  for (int i = 0; i < fronted; i++) d = min(d, abs(x - fronts[i]));
+  return mix(c + vec3(.35, .5, .6) * strength * exp(-d * d / (w * w * 40.)) * .6, vec3(1.5, 1.6, 1.7), strength * smoothstep(2.2, .7, d / w));
+}
+vec3 lid(vec3 p, float w) { return drawn(tone(probe(p.x, 1. - p.z / slab.y).r), p.x, w, .62); }
+// The table under the slab, lit through it.
+vec3 below(vec3 p, float w) {
+  float x = (p.x - rule.x) / rule.y, line = smoothstep(1.4, .3, abs(fract(x + .5) - .5) * rule.y / w);
+  return vec3(.050, .054, .060) * (1. + 1.6 * line) + tone(probe(clamp(p.x, 0., 1.), 1. - p.z / slab.y).r) * .05;
+}
+// The path of light through the slab: mist in the gas, water, and metal. Mist
+// and water glow in the tone of the value there. The mist is as thick as the
+// gas is dense. Light bends at the water, as it does at a flat pane.
+vec3 block(vec3 o, vec3 d, float t, vec3 n, bool dark) {
+  vec3 p = o + d * t, size = vec3(1., slab.xy), p0 = p;
+  float w = max(t, distance(eye, p)) * pix;
+  if (covered && n.y > .5) return lid(p, w);
+  int r = n.x < -.5 ? 0 : n.x > .5 ? count - 1 : region(p.x);
+  if (kinds[r] > 2.5) return drawn(steel(p, n, d) + tone(probe(p.x, 1. - p.z / slab.y).r) * .20 * (n.y > .5 ? 1. : .6), p.x, w, .34);
+  vec3 seen = lamps(reflect(d, n)) * schlick(-dot(n, d), .04) * (kinds[r] > 1.5 ? .8 : .35);
+  vec3 dir = kinds[r] > 1.5 ? refract(d, n, 1. / 1.33) : d, clear = vec3(1), glow = vec3(0), end = vec3(0);
+  for (int i = 0; i < 12; i++) {
+    vec3 f = (step(vec3(0), dir) * size - p) / dir;
+    float side = ((dir.x > 0. ? cuts[r + 1] : cuts[r]) - p.x) / dir.x, face = min(f.y, f.z), run = max(min(side, face), 0.), ds = run / 5.;
+    bool water = kinds[r] > 1.5;
+    for (int j = 0; j < 5; j++) {
+      vec3 q = p + dir * run * (float(j) + .5) / 5.;
+      vec2 v = probe(clamp(q.x, cuts[r] + 1e-5, cuts[r + 1] - 1e-5), 1. - q.z / slab.y);
+      vec3 c = tone(v.r) * (.55 + .45 * q.y / slab.x);
+      if (water) { vec3 a = vec3(4.6, 1.5, .85) * ds; glow += clear * (c * 1.5 + vec3(.004, .022, .030)) * (1. - exp(-1.6 * ds)); clear *= exp(-a); }
+      else { float a = 1. - exp(-2.6 * v.g * ds); glow += clear * (c * 1.35 + vec3(.020)) * a; clear *= 1. - a; }
+    }
+    p += dir * run;
+    if (face < side) {
+      if (f.y < f.z && dir.y < 0.) { end = below(p, w); break; }
+      vec3 m = f.y < f.z ? vec3(0., -1., 0.) : vec3(0., 0., -sign(dir.z)), away = water ? refract(dir, m, 1.33) : dir;
+      if (covered && m.y < -.5) { end = tone(probe(p.x, 1. - p.z / slab.y).r) * .8; break; }
+      if (away == vec3(0)) { dir = reflect(dir, m); p += dir * 1e-5; continue; }
+      end = rear(p, away, dark);
+      break;
+    }
+    int next = r + (dir.x > 0. ? 1 : -1);
+    if (next < 0 || next >= count) { end = rear(p, dir, dark); break; }
+    float slope = 1. - abs(dir.x);
+    if (kinds[next] != kinds[r]) {
+      vec3 m = vec3(-sign(dir.x), 0., 0.);
+      if (kinds[next] > 2.5) { end = steel(p, m, dir) + tone(probe(p.x, 1. - p.z / slab.y).r) * .2; break; }
+      vec3 bent = refract(dir, m, water ? 1.33 : 1. / 1.33);
+      if (bent == vec3(0)) { dir = reflect(dir, m); p += dir * 1e-5; continue; }
+      glow += clear * (lamps(reflect(dir, m)) * schlick(abs(dir.x), .02) * .5 + vec3(.05, .10, .12) * slope * slope);
+      dir = bent;
+    } else if (sharp[dir.x > 0. ? next : r] > .5) glow += clear * vec3(.55, .78, 1.) * (.10 + .42 * slope * slope);
+    r = next;
+  }
+  vec3 c = seen + glow + clear * end;
+  vec3 e = min(p0, size - p0) + abs(n) * 9.;
+  c += vec3(.34, .44, .50) * .5 * smoothstep(1.9, .4, min(e.x, min(e.y, e.z)) / w);
+  if (abs(n.x) < .5) for (int i = 1; i < count; i++) if (kinds[i] != kinds[i - 1]) c += vec3(.45, .62, .68) * .7 * smoothstep(1.9, .4, abs(p0.x - cuts[i]) / w);
+  return abs(n.x) > .5 ? c : drawn(c, p0.x, w, n.y > .5 ? .42 : .26);
+}
+// First point of a round bar along the wave.
+bool barrel(vec3 o, vec3 d, float r, float x0, float x1, out float t, out vec3 n) {
+  vec2 q = o.yz - vec2(axisY(), slab.y * .5);
+  float A = dot(d.yz, d.yz), B = dot(q, d.yz), C = dot(q, q) - r * r, h = B * B - A * C;
+  t = 1e9; n = vec3(0);
+  if (h > 0.) { float s = (-B - sqrt(h)) / A, x = o.x + d.x * s; if (s > 0. && x > x0 && x < x1) { t = s; n = vec3(0., (q + d.yz * s) / r); } }
+  float s = ((d.x > 0. ? x0 : x1) - o.x) / d.x;
+  vec2 e = q + d.yz * s;
+  if (s > 0. && s < t && dot(e, e) < r * r) { t = s; n = vec3(-sign(d.x), 0., 0.); }
+  return t < 1e8;
+}
+vec3 pipe(vec3 o, vec3 d, float t, vec3 n, bool dark) {
+  vec3 p = o + d * t, m;
+  float w = max(t, distance(eye, p)) * pix, c = -dot(n, d), s;
+  vec3 seen = lamps(reflect(d, n)) * schlick(c, .04) * 1.25 + vec3(.16, .24, .26) * pow(1. - clamp(c / max(length(d.yz), .2), 0., 1.), 3.);
+  if (!barrel(o, d, slab.z * .84, 0., 1., s, m)) return seen + rear(p, d, dark) * .8;
+  vec3 q = o + d * s;
+  float face = abs(m.x) > .5 ? 1. : clamp(-dot(m.yz, normalize(d.yz)), 0., 1.);
+  vec3 gas = tone(probe(q.x, .5).r) * mix(.22, 1., pow(face, .8));
+  return seen + drawn(gas, q.x, w, .5);
+}
+vec3 scene(vec3 o, vec3 d, bool dark, out float near) {
+  float tb = (board.z - o.z) / d.z, t = 1e9, s;
+  vec3 n = vec3(0), m;
+  int what = 0;
+  if (slab.z > 0.) {
+    if (barrel(o, d, slab.z, 0., 1., t, n)) what = 1;
+    // Flanges at the closed ends and a clamp where the two gases were parted.
+    for (int i = 0; i < 3; i++) {
+      float at = i == 0 ? -.008 : i == 1 ? 1.008 : middle, half_ = i == 2 ? .0045 : .010;
+      if (barrel(o, d, slab.z * (i == 2 ? 1.10 : 1.24), at - half_, at + half_, s, m) && s < t) { t = s; n = m; what = 2; }
+    }
+  } else {
+    vec3 e = -o / d, f = (vec3(1., slab.xy) - o) / d, a = min(e, f), b = max(e, f);
+    float t0 = max(a.x, max(a.y, a.z)), t1 = min(b.x, min(b.y, b.z));
+    if (t0 < t1 && t0 > 0.) { t = t0; what = 3; n = -sign(d) * step(vec3(t0 - 1e-6), a); }
+  }
+  near = t;
+  if (what == 0) return rear(o, d, dark);
+  vec3 c = what == 1 ? pipe(o, d, t, n, dark) : what == 2 ? steel(o + d * t, n, d) : block(o, d, t, n, dark);
+  // From behind, the graph stands in front of the thing.
+  if (tb > 0. && tb < t) c = over(graph(o + d * tb, max(tb, distance(eye, o + d * tb)) * pix), c);
+  return c;
+}
+void main() {
+  vec4 a = back * vec4(uv * 2. - 1. + shift, -1., 1.), b = back * vec4(uv * 2. - 1. + shift, 1., 1.);
+  vec3 o = eye, d = normalize(b.xyz / b.w - a.xyz / a.w);
+  float near, skip;
+  vec3 c = scene(o, d, false, near);
+  float t = d.y < 0. ? -o.y / d.y : 1e9, wallAt = (board.z - o.z) / d.z;
+  if (t < near && o.y > 0. && t < 1e8 && !(wallAt > 0. && wallAt < t && o.y + d.y * wallAt < board.y)) {
+    vec3 p = o + d * t;
+    vec2 q = p.xz - vec2(.5, .5 * slab.y);
+    c += scene(p + vec3(0., 1e-4, 0.), reflect(d, vec3(0., 1., 0.)), true, skip) * schlick(-d.y, .05) * exp(-dot(q, q) * .35) * .9;
+  }
+  color = vec4(c, 1.);
+}`,
+];
 export const fog = [
   screen,
   room +

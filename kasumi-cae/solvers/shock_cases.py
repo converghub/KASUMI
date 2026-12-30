@@ -227,11 +227,13 @@ def tube(out):
     model = Transport(g, dx, "tube", left, out.high, trace_blend=True)
     start, q = model.integrals(w), model.conserved(w)
     time, traces = [0.0], [np.interp(gauges, x, w[3])]
+    out.watch(0.0, w)
     while time[-1] < end:
         dt = min(end - time[-1], model.step_limit(w))
         w, q, used = model.step(w, q, dt)
         time.append(time[-1] + used)
         traces.append(np.interp(gauges, x, w[3]))
+        out.watch(time[-1], w)
         out.update(time[-1] / end, "波の伝播と圧力計の履歴を計算中")
     time = np.asarray(time)
     traces = np.asarray(traces).T
@@ -422,11 +424,13 @@ def vortex(out):
         starts.append(model.integrals(w))
         group.append((model, w, q))
     time = [0.0]
+    out.watch(0.0, group[0][1])
     cumulative = [np.zeros(4)]
     while time[-1] < end:
         step = min(model.step_limit(w) for model, w, _ in group)
         group, used = advance(group, min(step, end - time[-1]))
         time.append(time[-1] + used)
+        out.watch(time[-1], group[0][1])
         cumulative.append(
             np.array(
                 [

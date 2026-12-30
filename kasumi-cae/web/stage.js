@@ -52,6 +52,8 @@ export class Stage {
       iso: false,
       surface: true,
       force: true,
+      ties: true,
+      lid: false,
     };
     this.look = { density: 1, speed: 1, level: 0.6, haze: 0.5, slice: { axis: 'z', at: 0.5 }, cut: { ...corner } };
     this.color = { lo: 0, hi: 1, scale: 'mist' };
@@ -76,10 +78,10 @@ export class Stage {
     for (const k of ['frame', 'marks']) this.space?.[k]?.free();
     if (this.space) this.dropSmoke();
     this.mode = 'none';
-    this.flat = this.space = this.tank = this.tracers = this.lineMesh = this.pick = null;
+    this.flat = this.space = this.tank = this.lane = this.tracers = this.lineMesh = this.pick = null;
     this.lineList = null;
     this.marks = [];
-    this.cinema?.restart();
+    this.cinema?.free();
     this.stopTour();
     this.touch();
   }
@@ -161,9 +163,11 @@ export class Stage {
   // turned lays y along the screen and x towards the viewer. marks are
   // boundary lines and tags are names at points, both in saved units.
   // `plane` marks a flow that is the same at every depth.
-  setSpace({ axes, velocity, body, duct, plane, seeds, inside, turned, marks, tags }) {
+  // `front` is the line of a shock in such a flow, above a wedge.
+  setSpace({ axes, velocity, body, duct, plane, front, seeds, inside, turned, marks, tags }) {
     this.clear();
-    const s = (this.space = { body, duct, plane, inside, turned });
+    const s = (this.space = { body, duct, plane, front, inside, turned });
+    if (front) marks = axes[2].length && [axes[2][0], axes[2].at(-1)].map((z) => front.map(([x, y]) => [x, y, z, 0, 0]));
     this.fillSpace({ axes, velocity, marks, tags });
     s.seeds = seeds;
     if (body) s.mesh = this.own(this.facets(body));
@@ -177,6 +181,12 @@ export class Stage {
         const thick = b[1] - a[1];
         s.bend = { size: thick, at: [b[0] + 0.8 * thick, mid[1], mid[2]], by: [1.6 * thick, 1.1 * thick, 1e3 * thick] };
       }
+      if (front) {
+        // The flow has detail everywhere, so its map is even.
+        const all = s.hi[0] - s.lo[0];
+        s.bend = { size: 0.3 * all, at: mid, by: [1e3 * all, 1e3 * all, 1e3 * all] };
+        s.wave = this.own(this.curtain(front, s.lo[2], s.hi[2]));
+      }
     }
     if (duct) s.shell = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.outer));
     if (duct?.inner) s.core = this.own(this.shell(s.lo[0], s.hi[0], duct, duct.inner));
@@ -185,9 +195,35 @@ export class Stage {
     this.home();
     this.touch();
   }
+  // A line drawn out along the depth.
+  curtain(line, z0, z1) {
+    const at = [],
+      normal = [];
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]],
+        n = norm([a[1] - b[1], b[0] - a[0], 0]);
+      for (const [p, z] of [
+        [a, z0],
+        [b, z0],
+        [b, z1],
+        [a, z0],
+        [b, z1],
+        [a, z1],
+      ]) {
+        at.push(p[0], p[1], z);
+        normal.push(...n);
+      }
+    }
+    return mesh(this.gl, [
+      [new Float32Array(at), 3],
+      [new Float32Array(normal), 3],
+      [new Float32Array(at.length / 3), 1],
+    ]);
+  }
   // The body, some room before it and more behind it, where the flow has
   // something to show.
   around(body) {
+    if (this.space.front) return [this.space.lo, this.space.hi];
     const { lo, hi } = this.space,
       [a, b] = extent(body.xyz),
       size = Math.max(...b.map((v, i) => v - a[i])),
@@ -255,6 +291,7 @@ export class Stage {
   }
   // Closed paths of air that circles behind the body. Slow flow has none.
   eddies() {
+    if (this.space.front) return { upright: [], flat: [] };
     const { flow, body, bend, plane } = this.space,
       [a, b] = extent(body.xyz),
       { size } = bend,
@@ -400,6 +437,38 @@ export class Stage {
     } else Object.assign(this.tank, tank);
     this.touch();
   }
+  // Waves along one direction run through a thing on the table: a glass tube,
+  // or a slab of gas, liquid and solid. Behind it stands the graph. Lengths are
+  // parts of the drawn length.
+  setLane({ film, ...more }) {
+    if (!this.lane) {
+      this.clear();
+      this.mode = 'lane';
+      const r = 0.05,
+        // The slab keeps its depth. Nothing changes along its height, and
+        // along the width of a tube, so those are free.
+        slab = film.solid ? [0.16, clamp(2 / (film.hi - film.lo), 0.2, 0.6), 0] : [2.5 * r, 2.5 * r, r],
+        [w, h] = film.size;
+      this.lane = {
+        film,
+        time: film.time,
+        now: film.time[0],
+        playing: false,
+        slab,
+        board: [slab[0] + 0.012, slab[0] + 0.4, -0.004],
+        map: this.own(texture(this.gl, { size: [w, h], format: 'rg16f', linear: true })),
+        pack: new Float32Array(2 * w * h),
+      };
+      Object.assign(this.lane, more);
+      this.home();
+    } else Object.assign(this.lane, more);
+    this.lane.drawn = null;
+    this.touch();
+  }
+  // Whatever plays: the water, a wave, a plane with times.
+  get reel() {
+    return this.mode === 'tank' ? this.tank : this.mode === 'lane' ? this.lane : this.flat?.reel;
+  }
   // What the tank holds now, or a moment ago while the next times load.
   moment() {
     const t = this.tank,
@@ -442,6 +511,7 @@ export class Stage {
     let [yaw, pitch] = this.mode === 'relief' && name === 'tilt' ? [-0.42, 0.62] : angles[name];
     if (this.mode === 'tank' && name === 'tilt') yaw = this.tank?.yaw ?? yaw;
     if (this.mode === 'space' && this.space.turned && name === 'tilt') [yaw, pitch] = [0.42, 0.5];
+    if (this.mode === 'lane' && name === 'tilt') [yaw, pitch] = this.lane.film.solid ? [-0.22, 0.4] : [-0.2, 0.24];
     if (this.mode === 'space' && this.space.focus && name === 'tilt') [yaw, pitch] = this.space.plane ? [-0.44, 0.2] : [-0.5, 0.27];
     this.goal = { zoom: 1, dx: 0, dy: 0, yaw, pitch, px: 0, py: 0, lift: this.mode === 'relief' ? 1 : 0 };
     if (!this.cam || still.matches) this.cam = { ...this.goal };
@@ -472,6 +542,10 @@ export class Stage {
   // Corners of what is shown, in the units of the data.
   bounds() {
     if (this.mode === 'tank') return [[0, 0, 0], this.tank.box];
+    if (this.mode === 'lane') {
+      const { slab, board } = this.lane;
+      return [[-0.03, 0, board[2]], [1.03, board[1] + 0.06, slab[1]]];
+    }
     if (this.mode === 'space') return this.space.focus || [this.space.lo, this.space.hi];
     const { lo, hi } = this.flat;
     return [[...lo, 0], [...hi, 1]];
@@ -749,7 +823,7 @@ export class Stage {
   get moving() {
     if (this.mode === 'none' || this.mode === 'custom' || this.paused) return false;
     const { tracers, lines, smoke } = this.layers;
-    if (this.mode === 'tank') return this.tank.playing;
+    if (this.reel) return this.reel.playing;
     const flow = this.mode === 'space' ? this.space.grid : this.flat?.grid;
     return Boolean(flow) && flow.top > 0 && (tracers || lines || (smoke && this.mode === 'space' && !this.space.turned)) && !still.matches;
   }
@@ -780,7 +854,7 @@ export class Stage {
     else this.last = 0;
   }
   get lit() {
-    return this.mode === 'tank' || this.mode === 'space';
+    return ['tank', 'space', 'lane'].includes(this.mode);
   }
   get refining() {
     return this.lit && this.cinema?.refining && !document.hidden;
@@ -799,13 +873,13 @@ export class Stage {
   advance(dt) {
     if (this.paused) dt = 0;
     this.clock += dt * this.look.speed;
-    if (this.mode === 'tank' && this.tank.playing) {
-      const t = this.tank,
-        end = t.time.at(-1),
+    const t = this.reel;
+    if (t?.playing) {
+      const end = t.time.at(-1),
         next = Math.min(end, t.now + dt * t.rate);
-      t.movie.want(next, 8);
+      t.movie?.want(next, 8);
       // Wait for a time that is still on its way.
-      if (t.movie.ready(next)) t.now = next;
+      if (!t.movie || t.movie.ready(next)) t.now = next;
       if (t.now >= end) {
         if (t.loop && (t.rest = (t.rest || 0) + dt) > 1.4) {
           t.now = t.time[0];
@@ -917,6 +991,7 @@ export class Stage {
     else if (this.mode === 'relief') this.drawRelief();
     else if (this.mode === 'space') this.drawSpace(how);
     else if (this.mode === 'tank') this.drawTank(how);
+    else if (this.mode === 'lane') this.drawLane(how);
     else if (this.mode === 'custom') this.pick = this.custom({ c, w: box.w, h: box.h }, this.cam);
     this.hooks.drawn?.();
   }
@@ -1177,15 +1252,15 @@ export class Stage {
     const cross = (hi[0] - lo[0]) / grid.typical;
     if (!body) return { style: 1, rake: [0, 0, 1, 1], rows: 0, cross, beat: cross / 3.2, milk: 7 / (hi[1] - lo[1]), thick: 0 };
     const { size } = s.bend,
-      w = (s.plane ? 0.02 : 0.0155) * size;
+      w = (s.front ? 0.011 : s.plane ? 0.02 : 0.0155) * size;
     // A plane flow has several such rows, one behind the other.
     if (s.plane) {
-      const gap = Math.max(0.19 * size, (hi[1] - lo[1]) / 21),
+      const gap = Math.max((s.front ? 0.12 : 0.19) * size, (hi[1] - lo[1]) / 21),
         back = (hi[2] - lo[2]) / 2.2;
       return {
         style: 0,
         rake: [this.divide()[0], hi[2] - 2.2 * w, gap, w],
-        rows: Math.ceil((hi[1] - lo[1]) / gap / 2) + 1,
+        rows: Math.ceil((hi[1] - lo[1]) / gap / (s.front ? 1 : 2)) + 1,
         behind: [back, this.layers.slice ? 0 : 2],
         cross,
         beat: cross / 7,
@@ -1214,6 +1289,7 @@ export class Stage {
     const { body, plane, grid, lo, hi } = this.space,
       { xyz, pressure } = body,
       [a, b] = extent(xyz);
+    if (this.space.front) return [lo[1], hi[2]];
     if (plane) {
       // Air from above this height passes over the body.
       const middle = (a[1] + b[1]) / 2;
@@ -1361,6 +1437,9 @@ export class Stage {
       window: s.cloud && [(lo - s.base) / s.unit, (hi - s.base) / s.unit],
       // The body wears its own scale, or the scale of the field if that is
       // what its surface carries.
+      tone: s.front ? [0.25, 0.26, 0.28] : [0.5, 0.51, 0.53],
+      // One flat face would mirror the whole lamp.
+      gloss: s.front ? 0.2 : 0.6,
       rise: s.body && [(s.extent ||= extent(s.body.xyz))[0][1], s.extent[1][1]],
       surface: s.skinField
         ? { tinted: true, range: [lo, hi], lut: pal }
@@ -1413,6 +1492,11 @@ export class Stage {
     this.pick = (x, y) => this.pickSpace(cam, x, y);
     if (layers.force && this.force) this.forceArrow((p) => this.toScreen(cam.view, s.plane ? [p[0], p[1], s.hi[2]] : p), size, (s.corners ||= corners(s.body)));
     if (layers.smoke && s.born != null && s.eddies?.upright.length) this.pointer('後ろで回り続ける流れ', this.toScreen(cam.view, this.eddyCore()), '#ec6ba3');
+    for (const { text, at, shift } of s.labels || []) {
+      const q = this.toScreen(cam.view, at);
+      if (q && shift) this.pointer(text, q, null, shift);
+      else if (q) this.chip(text, q[0], q[1], 'center');
+    }
     for (const { text, at } of s.tags || []) {
       const q = this.toScreen(cam.view, at);
       if (q) this.chip(text, q[0], q[1] - 21, 'center');
@@ -1547,6 +1631,168 @@ export class Stage {
     this.pick = null;
     this.sizes(cam);
   }
+  drawLane(how) {
+    const { gl } = this,
+      s = this.lane,
+      cam = this.camera(),
+      { film, slab, board, base, unit } = s,
+      { lo, hi } = this.color,
+      span = film.hi - film.lo,
+      X = (x) => (x - film.lo) / span,
+      now = film.at(s.now),
+      fronts = film.fronts(s.now),
+      { lines } = film.ties(s.now),
+      pad = (list, n) => Float32Array.from({ length: n }, (_, i) => list[i] ?? 9);
+    const key = s.now + s.field;
+    if (s.drawn !== key) {
+      s.map.write(film.fill(s.pack, s.now, [{ field: s.field, base, unit }, { field: 'density', base: 0, unit: s.dense }]));
+      s.drawn = key;
+    }
+    const sharp = fronts.filter((f) => !f.fan).map((f) => X(f.x)),
+      step = nice(span / 6);
+    this.cinema.lane([gl.drawingBufferWidth, gl.drawingBufferHeight], {
+      how,
+      cam,
+      key: [0.3, 0.9, 0.42],
+      film: s.map,
+      lut: this.palette(),
+      cuts: pad(now.cuts.map(X), 12),
+      kinds: pad(now.kinds, 12),
+      sharp: Float32Array.from({ length: 12 }, (_, i) => (sharp.some((x) => Math.abs(x - X(now.cuts[i] ?? 9e9)) < 1e-6) ? 1 : 0)),
+      covered: Boolean(this.layers.lid),
+      rule: [X(Math.ceil(film.lo / step) * step), step / span],
+      count: now.kinds.length,
+      ties: pad(lines.map(X), 192),
+      tied: this.layers.ties ? Math.min(192, lines.length) : 0,
+      fronts: pad(sharp, 8),
+      fronted: Math.min(8, sharp.length),
+      each: film.inside,
+      pix: (2 * Math.tan(FOV / 2)) / gl.drawingBufferHeight,
+      middle: 0.5,
+      window: [(lo - base) / unit, (hi - base) / unit],
+      level: [(s.low - base) / unit, (s.high - base) / unit],
+      slab,
+      board,
+    });
+    const height = (v) => board[0] + (board[1] - board[0]) * clamp((v - s.low) / (s.high - s.low || 1), 0, 1);
+    this.project = ([x]) => this.toScreen(cam.view, [X(x), height(film.value(s.field, s.now, x)), board[2]]);
+    this.pick = (x, y) => this.pickLane(cam, x, y);
+    if (!this.bare) this.nameLane(cam, { X, height, now, fronts });
+    this.hooks.marks?.(this.c, null);
+  }
+  // Scales, the three materials, and a name over every wave.
+  nameLane(cam, { X, height, now, fronts }) {
+    const { c } = this,
+      s = this.lane,
+      { film, slab, board } = s,
+      to = (x, y, z) => this.toScreen(cam.view, [x, y, z]);
+    c.save();
+    c.font = '14px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    c.fillStyle = 'rgba(238,238,243,.82)';
+    c.strokeStyle = 'rgba(235,235,240,.42)';
+    c.lineWidth = 1;
+    const behind = Math.cos(cam.yaw ?? this.cam.yaw) < 0,
+      end = behind ? 1 : 0;
+    c.textBaseline = 'middle';
+    const p0 = to(end, board[0], board[2]),
+      side = p0 && p0[0] < this.width / 2 ? -1 : 1;
+    c.textAlign = side < 0 ? 'right' : 'left';
+    const step = nice((s.high - s.low) / 3.4);
+    for (let k = Math.ceil(s.low / step - 1e-6); k * step <= s.high + 1e-6 * step; k++) {
+      const p = to(end, height(k * step), board[2]);
+      if (p) c.fillText(s.say(k * step), p[0] + side * 10, p[1]);
+    }
+    // Places along the front edge of the table.
+    const span = film.hi - film.lo,
+      gap = nice(span / 6),
+      digits = Math.max(0, -Math.floor(Math.log10(gap) + 1e-9));
+    c.textAlign = 'center';
+    c.textBaseline = 'top';
+    c.beginPath();
+    const last = Math.floor(film.hi / gap + 1e-6);
+    for (let k = Math.ceil(film.lo / gap - 1e-6); k <= last; k++) {
+      const [a, b] = [0.008, 0.026].map((d) => to(X(k * gap), 0, slab[1] + d));
+      if (!a || !b) continue;
+      c.moveTo(...a);
+      c.lineTo(...b);
+      c.fillText((k * gap).toFixed(digits) + (k === last && s.length ? ' ' + s.length : ''), b[0], b[1] + 5);
+    }
+    c.stroke();
+    c.restore();
+    if (film.solid) {
+      const at = (k) => now.cuts[k];
+      const places = [1, 2, 3].map((kind) => [at(now.kinds.indexOf(kind)), at(now.kinds.lastIndexOf(kind) + 1)]);
+      places.forEach(([a, b], i) => {
+        const p = to(X((a + b) / 2), slab[0] * 0.5, slab[1]);
+        if (p) this.chip(['気体', '液体', '固体'][i], p[0], p[1], 'center');
+      });
+    }
+    // Names in one row over the graph, pushed apart where waves are close.
+    const list = fronts
+      .filter((f) => f.born > 0.004)
+      .map((f) => ({ ...f, p: to(X(f.x), board[1], board[2]), q: to(X(f.x), height(film.value(s.field, s.now, f.x)), board[2]) }))
+      .filter((f) => f.p && f.q)
+      .sort((a, b) => a.p[0] - b.p[0]);
+    if (!list.length) return;
+    c.save();
+    c.font = '600 15px -apple-system, "Hiragino Sans", system-ui, sans-serif';
+    for (const f of list) {
+      f.wide = c.measureText(f.text).width + 30;
+      f.x = clamp(f.p[0], f.wide / 2 + 8, this.width - f.wide / 2 - 8);
+    }
+    for (let k = 0; k < 24; k++)
+      for (let i = 1; i < list.length; i++) {
+        const [a, b] = [list[i - 1], list[i]],
+          over = (a.wide + b.wide) / 2 - (b.x - a.x);
+        if (over <= 0) continue;
+        a.x = Math.max(a.wide / 2 + 8, a.x - over / 2);
+        b.x = Math.min(this.width - b.wide / 2 - 8, b.x + over / 2);
+      }
+    const row = Math.min(...list.map((f) => f.p[1])) - 24;
+    c.lineCap = 'round';
+    for (const f of list) {
+      for (const [w, tone] of [
+        [4, 'rgba(8,8,10,.4)'],
+        [1.5, 'rgba(255,255,255,.75)'],
+      ]) {
+        c.lineWidth = w;
+        c.strokeStyle = tone;
+        c.beginPath();
+        c.moveTo(f.x, row + 14);
+        c.lineTo(f.p[0], f.p[1] - 2);
+        if (f.fan) c.lineTo(...f.q);
+        c.stroke();
+      }
+      if (f.fan) {
+        c.fillStyle = '#fff';
+        c.beginPath();
+        c.arc(...f.q, 4, 0, 7);
+        c.fill();
+      }
+    }
+    c.restore();
+    for (const f of list) this.chip(f.text, f.x, row, 'center');
+  }
+  pickLane(cam, x, y) {
+    const [a, b] = this.ray(cam.back, x, y),
+      { film, slab, board, field, now } = this.lane,
+      on = (axis, v) => {
+        const t = (v - a[axis]) / (b[axis] - a[axis]);
+        return t > 0 && t < 1 ? { t, p: a.map((q, i) => q + t * (b[i] - q)) } : null;
+      },
+      inside = (h, test) => h && h.p[0] >= 0 && h.p[0] <= 1 && test(h.p) && h;
+    const hits = [
+      inside(on(2, board[2]), (p) => p[1] > board[0] - 0.02 && p[1] < board[1] + 0.02),
+      ...(slab[2]
+        ? [inside(on(2, slab[1] / 2), (p) => Math.abs(p[1] - slab[0] / 2) < slab[2])]
+        : [inside(on(1, slab[0]), (p) => p[2] > 0 && p[2] < slab[1]), inside(on(2, slab[1]), (p) => p[1] > 0 && p[1] < slab[0])]),
+    ].filter(Boolean);
+    if (!hits.length) return null;
+    const { p } = hits.reduce((m, h) => (h.t < m.t ? h : m)),
+      at = film.lo + p[0] * (film.hi - film.lo),
+      across = p[2] > 0.001 && !slab[2] ? 1 - p[2] / slab[1] : 0.5;
+    return { at: [at], value: film.value(field, now, at, across) };
+  }
   // Directions across the lens, in the units of the data.
   lensAxes(cam) {
     const [o, a, b] = [
@@ -1647,12 +1893,12 @@ export class Stage {
       .map((l) => [0, 1, 2].map((i) => l.reduce((sum, p) => sum + p[i], 0) / l.length))
       .reduce((a, b) => (b[1] < a[1] ? b : a)));
   }
-  // A name below and to the right of the point that it belongs to.
-  pointer(text, at, color) {
+  // A name beside the point that it belongs to, with a line between them.
+  pointer(text, at, color, [dx, dy] = [58, 74]) {
     if (!at || this.quiet) return;
     const { c } = this,
-      x = at[0] + 58,
-      y = at[1] + 74;
+      x = at[0] + dx,
+      y = at[1] + dy;
     c.save();
     c.lineCap = 'round';
     for (const [w, tone] of [
@@ -1671,7 +1917,7 @@ export class Stage {
     c.arc(at[0], at[1], 4, 0, 7);
     c.fill();
     c.restore();
-    this.chip(text, x - 16, y, 'left', color);
+    this.chip(text, x - 16 * Math.sign(dx), y, dx < 0 ? 'right' : 'left', color);
   }
   chip(text, x, y, align = 'left', dot = null) {
     if (this.quiet) return; // small pictures carry no text

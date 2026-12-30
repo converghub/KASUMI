@@ -329,6 +329,30 @@ export class Cinema {
     );
   }
 
+  // ---- waves along one direction -------------------------------------------
+  lane(size, view) {
+    const { how, cam, key, ...rest } = view;
+    this.show(
+      size,
+      how,
+      (_, sample, fresh) => {
+        const flat = Math.hypot(0.5 - cam.eye[0], 0.2 - cam.eye[2]) || 1;
+        this.into(fresh);
+        this.fill('lane', {
+          ...rest,
+          eye: cam.eye,
+          back: cam.back,
+          shift: sample.pixel.map((v) => 2 * v),
+          turn: this.count ? sample.turn : 0.5,
+          key: unit([key[0] + 0.045 * sample.disc[0], key[1], key[2] + 0.045 * sample.disc[1]]),
+          lamp: LAMP,
+          aim: [(0.5 - cam.eye[0]) / flat, (0.2 - cam.eye[2]) / flat],
+        });
+      },
+      { bloom: 0.42, corner: 0.2, knee: 0.92 },
+    );
+  }
+
   // ---- flow around and through things --------------------------------------
   // Where the air at every point came in and how long ago. The map takes a
   // few frames; `share` tells how much of it is ready.
@@ -473,11 +497,11 @@ export class Cinema {
           const see = { ...world, view: nudge(m), eye };
           gl.enable(gl.DEPTH_TEST);
           if (s.mesh) {
-            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], rise: view.rise, ...view.surface });
+            this.shader('skin').use({ ...see, tone: view.tone, rise: view.rise, gloss: view.gloss, ...view.surface });
             s.mesh.draw();
           }
           if (s.core) {
-            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], tinted: false, range: [0, 1], rise: [lo[1], hi[1]], lut: view.lut });
+            this.shader('skin').use({ ...see, tone: [0.5, 0.51, 0.53], tinted: false, range: [0, 1], rise: [lo[1], hi[1]], gloss: 0.6, lut: view.lut });
             s.core.draw();
           }
           for (const cords of view.cords) {
@@ -559,6 +583,16 @@ export class Cinema {
           this.into(last);
           this.fill('mist', { map: mist.map });
           gl.disable(gl.BLEND);
+        }
+        if (s.wave) {
+          // A shock as a thin bright sheet.
+          this.into(last, true);
+          gl.enable(gl.DEPTH_TEST);
+          gl.enable(gl.BLEND);
+          this.shader('wave').use({ ...world, view: nudge(cam.view), eye: cam.eye });
+          s.wave.draw();
+          gl.disable(gl.BLEND);
+          gl.disable(gl.DEPTH_TEST);
         }
         if (s.shell) {
           this.into(last, true);

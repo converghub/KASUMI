@@ -8,6 +8,7 @@ import { plane as planeForCanvas, drawPlane } from './scene.js';
 import { spark } from './charts.js';
 import { forceOf, si, fieldName, shown } from './guide.js';
 import { syncImpact } from './impact.js';
+import { Lane } from './lane.js';
 
 const say = (value, unit, digits) => {
   const [v, u] = shown(value, unit);
@@ -16,6 +17,8 @@ const say = (value, unit, digits) => {
 const modeNames = {
   space: ['立体', 'cube'],
   tank: ['水面', 'water'],
+  lane: ['立体', 'cube'],
+  custom: ['断面', 'layers'],
   flat: ['平面', null],
   slice: ['断面', 'layers'],
   relief: ['起伏', null],
@@ -25,6 +28,8 @@ const layerNames = {
   smoke: ['煙', '左の入口から流した煙。通り道も、濃淡の間隔も、計算した流れのとおりです'],
   dye: ['染料', '入口から等しい間隔で入れた染料。速い所ほど先へ進むので、流れの速さの違いが形で見えます'],
   back: ['背景の色', '奥の壁に、選んだ値を色で映します'],
+  lid: ['上の面の色', '選んだ値を、上の面にも色で塗ります。奥行き方向の違いが分かります'],
+  ties: ['目印の線', '初めに等しい間隔で引いた線。物と一緒に動くので、間が詰まった所ほど強く押し縮められています'],
   tracers: ['粒子', '流れに乗って動く粒。速い所ほど速く動きます'],
   lines: ['流線', '流れの道すじ。明るい所が流れの向きに走ります'],
   contour: ['等高線', '同じ値の所を結んだ線'],
@@ -42,6 +47,7 @@ const layersFor = {
   relief: ['tracers', 'lines', 'contour'],
   space: ['smoke', 'lines', 'tracers', 'block', 'slice', 'haze', 'iso', 'surface', 'force'],
   tank: [],
+  lane: ['ties', 'lid'],
   custom: ['lines'],
   section: ['lines'],
 };
@@ -91,6 +97,10 @@ class Source {
   }
   // The flow around a body at more points than are saved, for the smoke.
   air() {
+    if (this.angle) {
+      const { ux, uy, fluid } = this.planes.get('pressure');
+      return Promise.resolve({ axes: this.axes, velocity: [twice(ux), twice(uy), new Float32Array(2 * ux.length)], fluid: twice(fluid) });
+    }
     return (this.fine ||= this.bin('/air').then(([m, raw]) => {
       let k = 0;
       const take = (n) => raw.subarray(k, (k += n));
@@ -106,16 +116,83 @@ class Source {
   // the thing it describes: a rod, a plate, a gap.
   get depth() {
     const { p, body } = this;
-    return Float32Array.of(0, body?.solids?.length ? 3.2 * p.size : 1.15 * p.height);
+    return Float32Array.of(0, this.angle ? 0.46 * p.length : body?.solids?.length ? 3.2 * p.size : 1.15 * p.height);
+  }
+  // The run over a wedge lies along its wall. Here it stands upright: the
+  // stream runs from left to right and the wedge lies on the floor. Left of
+  // the computed region and above it the stream has the values that the run
+  // prescribes at its inlet.
+  upright(a) {
+    const L = this.p.length,
+      [c, s] = [Math.cos(this.angle), Math.sin(this.angle)],
+      top = 0.8 * L,
+      left = -0.62 * L,
+      right = L * c - Math.max(0, top - L * s) * (s / c),
+      step = L / 320,
+      x = Float32Array.from({ length: Math.round((right - left) / step) + 1 }, (_, i) => left + i * step),
+      y = Float32Array.from({ length: Math.round(top / step) + 1 }, (_, j) => j * step),
+      n = x.length * y.length,
+      grid = new Grid([a.x, a.y], [a.values, ...a.velocity]),
+      [x0, x1, y0, y1] = [a.x[0], a.x.at(-1), a.y[0], a.y.at(-1)],
+      [values, ux, uy, fluid] = Array.from({ length: 4 }, () => new Float32Array(n).fill(NaN));
+    for (let j = 0, k = 0; j < y.length; j++)
+      for (let i = 0; i < x.length; i++, k++) {
+        const u = x[i] * c + y[j] * s,
+          v = -x[i] * s + y[j] * c,
+          wall = x[i] > 0 && v < 0;
+        fluid[k] = wall ? 0 : 1;
+        // One more layer inside the wall, so that values reach the wall.
+        if (wall && v < -1.6 * step) continue;
+        const f = grid.at(clamp(u, x0, x1), clamp(v, y0, y1));
+        if (!f) continue;
+        values[k] = f[0];
+        ux[k] = f[1] * c - f[2] * s;
+        uy[k] = f[1] * s + f[2] * c;
+      }
+    return { ...a, x, y, w: x.length, h: y.length, values, velocity: [ux, uy], ux, uy, fluid };
+  }
+  // The shock over the wedge: half of its rise in pressure, from the tip on.
+  crest({ x, y, w, h, values }, right) {
+    const [c, s] = [Math.cos(this.angle), Math.sin(this.angle)],
+      half = (values[0] + values.reduce((m, v) => Math.max(m, v), 0)) / 2,
+      out = [[0, 0]];
+    for (let j = 3; j < h; j++) {
+      let i = 0;
+      while (i < w && !(values[j * w + i] > half)) i++;
+      if (i < 1 || i >= w) continue;
+      const [a, b] = [values[j * w + i - 1], values[j * w + i]],
+        u = x[i - 1] + ((half - a) / (b - a)) * (x[i] - x[i - 1]);
+      out.push([u * c - y[j] * s, u * s + y[j] * c]);
+      if (out.at(-1)[0] > right) break;
+    }
+    // Every row crosses at a slightly different part of a cell.
+    const even = out.map((p, i) => (i ? [0, 1].map((k) => {
+      const near = out.slice(Math.max(0, i - 4), i + 5);
+      return near.reduce((sum, q) => sum + q[k], 0) / near.length;
+    }) : p));
+    while (even.length > 2 && even.at(-1)[0] > right) even.pop();
+    const [p, q] = [even.at(-6), even.at(-1)];
+    even.push([right, q[1] + ((q[1] - p[1]) / (q[0] - p[0])) * (right - q[0])]);
+    return even;
   }
   async block(names) {
     this.planes ||= new Map();
     const read = async (field) => {
-      if (!this.planes.has(field)) this.planes.set(field, await this.plane({ field, axis: 'z', position: 0.5, frame: -1 }));
+      if (!this.planes.has(field)) {
+        const got = await this.plane({ field: field === 'schlieren' ? 'density' : field, axis: 'z', position: 0.5, frame: -1 }),
+          a = field === 'schlieren' ? schlieren(got) : got;
+        this.planes.set(field, this.angle ? this.upright(a) : a);
+        if (this.angle && field === 'pressure') {
+          const right = this.planes.get(field).x.at(-1);
+          this.front = this.crest(got, right);
+          this.body = { solids: [[[0, 0], [right, 0], [right, right * Math.tan(this.angle)]]] };
+        }
+      }
       return this.planes.get(field);
     };
+    if (this.angle) await read('pressure');
     const a = await read(names[0]),
-      { solids } = (await this.skin()) || {};
+      { solids } = this.body || (await this.skin()) || {};
     this.axes = [a.x, a.y, this.depth];
     const wall = this.model === 'thermal' ? 'temperature' : 'pressure';
     if (solids?.length && !this.solid) {
@@ -176,6 +253,54 @@ class Source {
     return all.arrays;
   }
   // The recomputed water film. It is prepared on first use.
+  // The run in time for waves along one direction, with the named fields.
+  async lane(names, wait) {
+    const pulse = Boolean(this.data.impact);
+    if (!pulse && !this.head) {
+      this.head = await this.replay(wait);
+      if (!this.head) return null;
+    }
+    const need = names.filter((k) => !this.waves?.has(k));
+    if (!need.length) return this.waves;
+    const [m, raw] = await this.bin('/motion?fields=' + need.join());
+    if (pulse) {
+      this.waves ||= new Lane({ rows: m.rows, inside: m.inside, lines: m.lines, solid: true });
+      const one = m.lines * m.inside;
+      let k = 0;
+      const blocks = need.map(() => []);
+      for (const row of m.rows) {
+        const count = row.cuts.length - 1;
+        need.forEach((_, f) => {
+          const out = new Float32Array(count * one);
+          for (let r = 0; r < count; r++) out.set(raw.subarray(k + (r * need.length + f) * one, k + (r * need.length + f + 1) * one), r * one);
+          blocks[f].push(out);
+        });
+        k += count * need.length * one;
+      }
+      need.forEach((name, f) => this.waves.keep(name, blocks[f]));
+    } else {
+      const [, times, lines, n] = m.size;
+      this.waves ||= Lane.tube(this.head.time, n, this.p.length);
+      this.waves.speed = this.data.metrics.find((q) => q[0] === 'shock_speed')?.[3];
+      need.forEach((name, f) =>
+        this.waves.keep(
+          name,
+          Array.from({ length: times }, (_, t) => raw.subarray((f * times + t) * lines * n, (f * times + t) * lines * n + n)),
+        ),
+      );
+    }
+    return this.waves;
+  }
+  // Wait until the server has repeated the run.
+  async replay(wait) {
+    for (;;) {
+      const head = await request(this.row.id + '/motion');
+      if (head.state === 'failed') throw Error('動きを用意できませんでした。' + (head.message || ''));
+      if (head.state === 'ready') return head;
+      if (!wait(head.share)) return null;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
   async film(wait) {
     while (!this.movie) {
       const head = await request(this.row.id + '/motion');
@@ -268,7 +393,9 @@ function arcScene(axes, { arc, front }) {
   };
 }
 
-// Numerical schlieren: how sharply the density changes from cell to cell.
+// Numerical schlieren, as with a knife edge across the light: where the
+// density rises towards the lower right the picture is bright, where it
+// falls it is dark.
 function schlieren(arr) {
   const { w, h, x, y, values } = arr;
   const g = new Float32Array(w * h);
@@ -283,10 +410,10 @@ function schlieren(arr) {
         d = Math.min(h - 1, j + 1);
       const u = (values[j * w + b] - values[j * w + a]) / ((b - a) * dx),
         v = (values[d * w + i] - values[c * w + i]) / ((d - c) * dy);
-      g[j * w + i] = Math.hypot(u, v);
-      if (g[j * w + i] > top) top = g[j * w + i];
+      g[j * w + i] = 0.6 * u - 0.8 * v;
+      top = Math.max(top, Math.abs(g[j * w + i]));
     }
-  return { ...arr, values: g.map((v) => Math.exp((-6 * v) / (top || 1))) };
+  return { ...arr, values: g.map((v) => 0.3 + (v > 0 ? 0.7 : 0.3) * Math.sign(v) * (1 - Math.exp((-7 * Math.abs(v)) / (top || 1)))) };
 }
 
 export class Viewer {
@@ -333,7 +460,7 @@ export class Viewer {
       this.pause();
       fillRange($('frame'));
       if (this.clock === 'film') {
-        const t = this.stage.tank;
+        const t = this.stage.reel;
         t.now = t.time[0] + ($('frame').value / 1000) * (t.time.at(-1) - t.time[0]);
         this.tick(t.now);
         this.stage.touch();
@@ -345,8 +472,9 @@ export class Viewer {
     $('last').onclick = () => {
       this.pause();
       if (this.clock === 'film') {
-        this.stage.tank.now = this.stage.tank.time.at(-1);
-        this.tick(this.stage.tank.now);
+        const t = this.stage.reel;
+        t.now = t.time.at(-1);
+        this.tick(t.now);
         this.stage.touch();
       } else {
         this.index = -1;
@@ -354,8 +482,9 @@ export class Viewer {
       }
     };
     $('play').onclick = () => (this.playing ? this.pause() : this.play());
+    document.addEventListener('seek', (e) => this.seek(e.detail));
     $('rate').onchange = () => {
-      if (this.stage.tank) this.stage.tank.rate = +$('rate').value;
+      if (this.stage.reel) this.stage.reel.rate = +$('rate').value;
     };
     $('fit').onclick = () => {
       this.stage.stopTour();
@@ -428,13 +557,17 @@ export class Viewer {
     this.stage.force = force;
     const list = data.arc
       ? this.stage.gl ? ['space', 'section'] : ['section']
-      : !this.stage.gl || data.impact || data.dim === 1
+      : !this.stage.gl
       ? ['custom']
+      : data.impact
+      ? ['lane', 'custom']
+      : data.dim === 1
+      ? ['lane']
       : model === 'water'
         ? ['tank', 'slice']
         : data.dim === 3
           ? ['space', 'slice']
-          : this.stage.gl && ['aero', 'pipe', 'thermal'].includes(model)
+          : this.stage.gl && (['aero', 'pipe', 'thermal'].includes(model) || s.angle)
             ? ['space', 'flat', 'relief']
             : ['flat', 'relief'];
     this.modes = list;
@@ -472,11 +605,12 @@ export class Viewer {
     this.pause();
     this.pins = [];
     if (pressed('ruler')) $('ruler').click();
-    const film = key === 'tank',
+    const film = key === 'tank' || key === 'lane',
       frames = this.data.frames?.length;
     this.clock = film ? 'film' : frames ? 'frames' : null;
     show('player', Boolean(this.clock));
     show('rate', film);
+    $('rate').replaceChildren();
     $('rate').parentElement.hidden = !film;
     if (this.clock === 'frames') {
       $('frame').max = frames - 1;
@@ -492,7 +626,7 @@ export class Viewer {
     const box = $('viewport');
     if (!this.source || pressed('expand')) return void (box.style.height = $('second').style.height = '');
     const w = box.clientWidth,
-      limit = clamp(innerHeight * (['space', 'tank'].includes(this.view) ? 0.68 : 0.64), 360, 900);
+      limit = clamp(innerHeight * (['space', 'tank', 'lane'].includes(this.view) ? 0.68 : 0.64), 360, 900);
     let tall = limit;
     const pad = this.stage.pads,
       wide = w - pad.l - pad.r,
@@ -519,10 +653,10 @@ export class Viewer {
     const { slice, block } = this.stage.layers;
     const slicing = ['slice', 'section'].includes(view) || (view === 'space' && deep && (slice || block)) || (view === 'custom' && deep);
     show('planeBox', slicing);
-    show('followLiquid', Boolean(data.impact));
-    show('views', ['space', 'tank', 'relief'].includes(view));
+    show('followLiquid', Boolean(data.impact) && view === 'custom');
+    show('views', ['space', 'tank', 'relief', 'lane'].includes(view));
     show('ruler', ['flat', 'slice'].includes(view));
-    show('compare', !['custom', 'section'].includes(view) && !data.arc);
+    show('compare', !['custom', 'section', 'lane'].includes(view) && !data.arc);
     $('field').closest('.sel')?.toggleAttribute('hidden', view === 'tank');
     $('field').closest('.glass').hidden = view === 'tank';
     this.layerChips();
@@ -534,6 +668,7 @@ export class Viewer {
     const body = this.source.body;
     const list = (layersFor[this.view] || []).filter((k) => {
       if (k === 'mesh') return Boolean(body?.edges);
+      if (k === 'lid') return Boolean(data.impact);
       if (k === 'iso') return data.dim === 3;
       if (k === 'smoke') return !data.arc;
       if (k === 'block') return !body && !this.source.duct && data.dim === 3;
@@ -689,6 +824,19 @@ export class Viewer {
       ...(slope > 0 ? [['衝撃波 ' + fmt(beta, 3) + '°', [0.55 * L, 0.55 * L * slope + 0.075 * L], 'right']] : []),
     ];
   }
+  // Names in the 3D view of the wedge: the shock, and the speed before and
+  // behind it.
+  signs({ front, angle }, { lo, hi }) {
+    const get = (k) => this.data.metrics.find((m) => m[0] === k)?.[3],
+      z = hi[2],
+      at = front[Math.round(0.72 * (front.length - 1))],
+      times = (v) => '音速の ' + fmt(v, 3) + ' 倍';
+    return [
+      { text: '衝撃波 ' + fmt(get('beta'), 3) + '°', at: [...at, z], shift: [-64, -52] },
+      { text: times(this.source.p.mach), at: [lo[0] * 0.62, 0.86 * hi[1], z] },
+      { text: times(get('m2')), at: [0.8 * hi[0], 0.8 * hi[0] * Math.tan(angle) + 0.12 * hi[1], z] },
+    ].filter((s) => !/undefined|NaN/.test(s.text));
+  }
   // Colours for a field: the user's fixed range, or the range of the data.
   tones(field, values) {
     const own = this.range[field] || {};
@@ -700,6 +848,7 @@ export class Viewer {
     const { view, field } = this,
       main = stage === this.stage;
     if (view === 'tank') return this.loadTank(stage, source, alive);
+    if (view === 'lane') return this.loadLane(stage, source, alive);
     if (view === 'space') {
       const names = [...new Set([field, 'ux', 'uy', 'uz'])],
         plane = this.data.dim === 2;
@@ -714,7 +863,7 @@ export class Viewer {
         const { axes, duct } = source;
         const lo = axes.map((a) => a[0]),
           hi = axes.map((a) => a.at(-1));
-        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, plane, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
+        stage.setSpace({ axes, velocity: [ux, uy, uz], body, duct, plane, front: source.front, seeds: seedPoints({ lo, hi, body, duct }), ...scene });
         if (body && source.model === 'aero') {
           const r = rangeOf('pressure', body.pressure.filter((v) => v !== Math.fround(NONE)));
           stage.space.surfaceRange = [r.lo, r.hi];
@@ -723,6 +872,7 @@ export class Viewer {
         stage.space.wall = plane && source.model === 'thermal' ? 'temperature' : 'pressure';
       }
       if (scene) stage.space.key = scene.key;
+      if (source.front) stage.space.labels = this.signs(source, stage.space);
       stage.space.skinField = source.model === 'thermal' && stage.space.wall === field;
       stage.color = this.tones(field, values);
       stage.setVolume(values, this.auto);
@@ -780,7 +930,7 @@ export class Viewer {
     );
     // The last moment is drawn from every saved point.
     $('time').dataset.full = String(this.index < 0);
-    if (this.data.impact) syncImpact(i);
+    if (this.data.impact) syncImpact(list[i][1]);
     else this.hooks.time?.(list[i][1]);
   }
   // Nondimensional impact sections and the one-dimensional shock tube.
@@ -921,38 +1071,114 @@ export class Viewer {
         yaw: source.p.mode === 'cylinder' ? -2.32 : undefined,
         playing: false,
       });
-      if (main) {
-        const options = [1 / 100, 1 / 50, 1 / 20, 1 / 10, 1 / 5, 1 / 2, 1, 2];
-        const best = options.reduce((a, b) => (Math.abs(Math.log(end / b / 6)) < Math.abs(Math.log(end / a / 6)) ? b : a));
-        $('rate').replaceChildren();
-        for (const r of options)
-          if (r >= best / 12 && r <= best * 12)
-            option($('rate'), r === 1 ? '実際の速さ' : r < 1 ? '1/' + Math.round(1 / r) + ' の速さ' : r + ' 倍の速さ', r);
-        $('rate').value = String(best);
-        stage.tank.rate = best;
-        $('frame').max = 1000;
-        stage.tank.now = film.time[0];
-        this.tick(film.time[0]);
-        this.play();
-      }
+      if (main) this.startReel(end, 6);
     }
   }
+  // The waves of a tube or of the three materials.
+  async loadLane(stage, source, alive) {
+    const { field } = this,
+      main = stage === this.stage,
+      words = '波の動きを用意しています';
+    if (!source.waves && main) this.busy(words);
+    const film = await source.lane([...new Set([field, 'density', 'ux'])], (share) => {
+      if (!alive()) return false;
+      if (main && share) this.busy(words + ' ' + Math.floor(100 * share) + '%');
+      return true;
+    });
+    if (!film || !alive()) return;
+    const blocks = film.blocks.get(field),
+      ends = blocks.map((b) => rangeOf(field, b)).filter(Boolean),
+      all = [Math.min(...ends.map((r) => r.lo)), Math.max(...ends.map((r) => r.hi))];
+    stage.color = this.tones(field, all);
+    const { lo, hi } = this.auto,
+      flat = !(hi > lo),
+      unit = this.meta()[2];
+    // The graph starts from zero where zero is near.
+    const low = lo > 0 && lo < 0.5 * hi ? 0 : lo;
+    const first = stage.mode !== 'lane';
+    if (film.solid && (first || stage.lane.field !== field)) stage.layers.lid = film.varies(field);
+    stage.setLane({
+      film,
+      field,
+      base: lo,
+      unit: flat ? 1 : hi - lo,
+      low: flat ? lo - 1 : low,
+      high: flat ? lo + 1 : hi + 0.04 * (hi - low),
+      dense: film.dense(),
+      loop: true,
+      length: this.dimensionless ? '' : 'm',
+      say: (v) => fmt(shown(v, unit)[0], 3),
+    });
+    if (first && main) this.startReel(film.time.at(-1) - film.time[0], 8);
+  }
+  // Play from the start, at a pace that lasts about `seconds`.
+  startReel(length, seconds) {
+    const t = this.stage.reel,
+      list = $('rate');
+    list.replaceChildren();
+    if (this.dimensionless) {
+      for (const [name, k] of [
+        ['とてもゆっくり', 4],
+        ['ゆっくり', 2],
+        ['ふつうの速さ', 1],
+        ['速く', 0.5],
+      ])
+        option(list, name, length / seconds / k);
+      t.rate = length / seconds;
+    } else {
+      const options = [];
+      for (let p = -6; p <= 0; p++) for (const k of [1, 2, 5]) options.push(+(k * 10 ** p).toPrecision(1));
+      options.splice(options.indexOf(5));
+      const best = options.reduce((a, b) => (Math.abs(Math.log(length / b / seconds)) < Math.abs(Math.log(length / a / seconds)) ? b : a));
+      const slow = (n) => (n >= 1e4 ? n / 1e4 + '万分の1' : '1/' + n);
+      for (const r of options)
+        if (r >= best / 12 && r <= best * 12)
+          option(list, r === 1 ? '実際の速さ' : r < 1 ? slow(Math.round(1 / r)) + ' の速さ' : r + ' 倍の速さ', r);
+      t.rate = best;
+    }
+    list.value = String(t.rate);
+    $('frame').max = 1000;
+    t.now = t.time[0];
+    this.tick(t.now);
+    this.play();
+  }
   tick(t) {
-    if (this.clock !== 'film' || !this.stage.tank) return;
-    const { time } = this.stage.tank;
-    $('frame').value = (1000 * (t - time[0])) / (time.at(-1) - time[0] || 1);
+    const reel = this.stage.reel;
+    if (this.clock !== 'film' || !reel) return;
+    const { time } = reel,
+      end = time.at(-1);
+    $('frame').value = (1000 * (t - time[0])) / (end - time[0] || 1);
     fillRange($('frame'));
-    setText('time', t.toFixed(time.at(-1) < 1 ? 3 : 2) + ' 秒');
-    this.hooks.time?.(t);
-    if (this.other?.stage.tank) {
-      this.other.stage.tank.now = Math.min(t, this.other.stage.tank.time.at(-1));
+    setText(
+      'time',
+      this.dimensionless ? 't = ' + t.toFixed(3) : end < 0.02 ? (1000 * t).toFixed(3) + ' ミリ秒' : t.toFixed(end < 1 ? 3 : 2) + ' 秒',
+    );
+    if (this.data.impact) syncImpact(t);
+    else this.hooks.time?.(t);
+    const other = this.other?.stage.reel;
+    if (other) {
+      other.now = Math.min(t, other.time.at(-1));
       this.other.stage.touch();
+    }
+  }
+  // Show the time that was chosen in a diagram.
+  seek(t) {
+    if (!this.source) return;
+    this.pause();
+    if (this.clock === 'film' && this.stage.reel) {
+      this.stage.reel.now = t;
+      this.tick(t);
+      this.stage.touch();
+    } else if (this.clock === 'frames') {
+      const list = this.data.frames;
+      this.index = list.reduce((j, f, i) => (Math.abs(f[1] - t) < Math.abs(list[j][1] - t) ? i : j), 0);
+      this.fetch();
     }
   }
   pause() {
     this.playing = false;
     clearTimeout(this.ticket);
-    if (this.stage?.tank) this.stage.tank.playing = false;
+    if (this.stage?.reel) this.stage.reel.playing = false;
     setIcon($('play').firstElementChild, 'play');
     $('play').setAttribute('aria-label', '再生');
   }
@@ -962,7 +1188,7 @@ export class Viewer {
     setIcon($('play').firstElementChild, 'pause');
     $('play').setAttribute('aria-label', '停止');
     if (this.clock === 'film') {
-      const t = this.stage.tank;
+      const t = this.stage.reel;
       if (!t) return;
       if (t.now >= t.time.at(-1) - 1e-9) t.now = t.time[0];
       t.playing = true;

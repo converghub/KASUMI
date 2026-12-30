@@ -83,8 +83,15 @@ def build(folder, progress=lambda share: None):
     (folder / EARLIER).unlink(missing_ok=True)
 
 
+def missing():
+    return None if BINARY.is_file() else "再生用のプログラムがありません。"
+
+
 class Films:
-    """At most one film is prepared at a time. Failures stay in memory."""
+    """At most one film is prepared at a time. Failures stay in memory.
+
+    A maker is a module with NAME, build(folder, progress) and head(folder).
+    """
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -92,29 +99,32 @@ class Films:
         self.share = 0
         self.failed = {}
 
-    def request(self, folder):
+    def request(self, folder, maker):
         folder = Path(folder)
-        if (folder / NAME).is_file():
-            return {"state": "ready", **head(folder)}
-        if not BINARY.is_file():
-            return {"state": "failed", "message": "再生用のプログラムがありません。"}
+        if (folder / maker.NAME).is_file():
+            return {"state": "ready", **maker.head(folder)}
+        trouble = getattr(maker, "missing", lambda: None)()
+        if trouble:
+            return {"state": "failed", "message": trouble}
         with self.lock:
             if folder.name in self.failed:
                 return {"state": "failed", "message": self.failed[folder.name]}
             if self.busy is None:
                 self.busy, self.share = folder.name, 0
-                threading.Thread(target=self._run, args=(folder,), daemon=True).start()
+                threading.Thread(
+                    target=self._run, args=(folder, maker), daemon=True
+                ).start()
             return {
                 "state": "preparing",
                 "share": self.share if self.busy == folder.name else 0,
             }
 
-    def _run(self, folder):
+    def _run(self, folder, maker):
         def progress(share):
             self.share = share
 
         try:
-            build(folder, progress)
+            maker.build(folder, progress)
         except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as e:
             self.failed[folder.name] = str(e)[:200]
         finally:

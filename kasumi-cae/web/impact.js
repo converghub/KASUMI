@@ -19,20 +19,20 @@ function svgNode(name, attrs, label) {
   return node;
 }
 
-function seek(j) {
-  $('frame').value = j;
-  $('frame').dispatchEvent(new Event('input', { bubbles: true }));
-}
+// The figure goes to this time.
+const seek = (t) => document.dispatchEvent(new CustomEvent('seek', { detail: t }));
 
-export function syncImpact(j) {
+let shownTime = null;
+export function syncImpact(t) {
+  shownTime = t;
   const trace = $('impactTrace');
   if (!trace) return;
-  const rows = trace.dataset.rows.split(',');
-  const y = rows[j] ?? rows.at(-1);
+  const [t0, t1, y0, y1] = trace.dataset.ends.split(',').map(Number),
+    y = y0 + ((t - t0) / (t1 - t0)) * (y1 - y0);
   trace.setAttribute('y1', y);
   trace.setAttribute('y2', y);
   for (const b of document.querySelectorAll('[data-impact-step]'))
-    b.setAttribute('aria-pressed', String(+b.dataset.impactStep === j));
+    b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.impactStep - t) < 0.004 * (t1 - t0)));
 }
 
 // Vertical position is actual elapsed time. The three flight times can
@@ -153,10 +153,9 @@ function diagram(data) {
   }
   echo(0, 0, reflection[0], v.gas_head, v.gas_tail);
   echo(D, T, reflection[1], v.liquid_head, v.liquid_tail);
-  const rows = data.frames.map(([, t]) => Y(t));
   add('line', {
     id: 'impactTrace',
-    'data-rows': rows.join(','),
+    'data-ends': [start, F, Y(start), Y(F)].join(','),
     x1: 13,
     x2: 447,
     y1: Y(F),
@@ -182,12 +181,12 @@ function diagram(data) {
   s.onclick = (e) => {
     const r = s.getBoundingClientRect();
     const y = clamp((214 * (e.clientY - r.top)) / r.height, 22, 184);
-    seek(rows.reduce((j, v, i) => (Math.abs(v - y) < Math.abs(rows[j] - y) ? i : j), 0));
+    seek(start + ((184 - y) / 162) * (F - start));
   };
   const buttons = box('impactSteps');
   for (const [i, name] of ['当たる前', '液体に入る', '固体に入る', '最後'].entries()) {
     const b = el('button', name);
-    const step = [0, 8, 16, rows.length - 1][i];
+    const step = [start, 0, T, F][i];
     b.dataset.impactStep = step;
     b.onclick = () => seek(step);
     buttons.append(b);
@@ -256,9 +255,7 @@ function bars(q) {
 export function balanceView(out, data) {
   const { budget: q, recovery: rec } = data.impact;
   out.append(box('impactGrid', diagram(data), bars(q)));
-  syncImpact(
-    $('frame').max === String(data.frames.length - 1) ? +$('frame').value : data.frames.length - 1,
-  );
+  syncImpact(shownTime ?? data.frames.at(-1)[1]);
   const inference = el(
     'button',
     rec.pair ? '同じ圧力になる2つの材料を比べる' : '測定から、当たる波の加熱を絞る',

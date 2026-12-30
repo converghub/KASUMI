@@ -17,7 +17,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import air
 import project as pr
 from jobs import Jobs
-from motion import film
+from motion import film, waves
 
 
 def packet(metadata, parts):
@@ -473,10 +473,20 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(tracks(folder), "application/octet-stream")
             if view == "motion":
                 q = parse_qs(url.query, max_num_fields=1)
+                if "fields" in q:
+                    names = q["fields"][-1].split(",")
+                    known = {k[0] for k in report["fields"]}
+                    if not 1 <= len(names) <= 4 or not set(names) <= known:
+                        raise ValueError("物理量を選択してください。")
+                    make = waves.pulse if "impact" in report else waves.film
+                    return self.send(
+                        packet(*make(folder, names)), "application/octet-stream"
+                    )
                 if "frame" in q:
                     data = film.frame(folder, int(q["frame"][-1]))
                     return self.send(data, "application/octet-stream")
-                return self.send(srv.films.request(folder))
+                gas = (folder / "shock-budget.json").is_file()
+                return self.send(srv.films.request(folder, waves if gas else film))
             if view == "preview":
                 picture_file = folder / ".preview.jpg"
                 if picture_file.is_file():
