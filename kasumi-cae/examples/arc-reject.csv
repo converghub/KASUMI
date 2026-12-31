@@ -1,0 +1,4 @@
+﻿channel,duration,layers,steps,sweeps,value,abs_error
+target,1,1,1,1,2,0
+frozen,1,1,1,0,1,0
+half,1,1,2,0,-2,0

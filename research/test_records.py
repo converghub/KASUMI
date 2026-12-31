@@ -7,8 +7,30 @@ from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from verify import AUDIT, HERE
+from verify import AUDIT, HERE, replay_stack
+
+
+@unittest.skipUnless(sys.platform in ('darwin', 'linux'), 'POSIX stack limits')
+class ReplayStackTests(unittest.TestCase):
+    def test_main_thread_limit(self):
+        import resource
+
+        mib = 1024 * 1024
+        unlimited = resource.RLIM_INFINITY
+        for soft, hard, expected in [
+            (8 * mib, 64 * mib, 'ulimit -Ss 49152\n'),
+            (8 * mib, unlimited, 'ulimit -Ss 49152\n'),
+            (8 * mib, 16 * mib, 'ulimit -Ss 16384\n'),
+            (8 * mib, 8 * mib, ''),
+            (64 * mib, unlimited, ''),
+            (unlimited, unlimited, ''),
+        ]:
+            mock_limit = patch('resource.getrlimit', return_value=(soft, hard))
+            with self.subTest(soft=soft, hard=hard), mock_limit as limits:
+                self.assertEqual(replay_stack(), expected)
+                limits.assert_called_once_with(resource.RLIMIT_STACK)
 
 
 class AggregateAuditTests(unittest.TestCase):

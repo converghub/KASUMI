@@ -1,0 +1,604 @@
+theorem	module	declaration
+2 Theorem 1. Moving experiment	ImpactAppMaterialInput	Kasumi.Impact.Atlas.Rail.AppMaterial.observation
+2 Theorem 1. Moving experiment	ImpactAppMaterialInput	Kasumi.Impact.Atlas.Rail.AppMaterial.complete
+2 Theorem 1. Moving experiment	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.geometry
+2 Theorem 1. Moving experiment	ImpactAppMaterialBox	Kasumi.Impact.Atlas.Rail.AppMaterial.moving
+2 Theorem 1. Moving experiment	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.design_spec
+2 Theorem 1. Moving experiment	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.times
+2 Theorem 1. Moving experiment	ImpactAppMaterialBounds	Kasumi.Impact.Atlas.Rail.AppMaterial.moving_sample
+2 Theorem 1. Moving experiment	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.amplitude_le
+2 Theorem 1. Moving experiment	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.full_bound
+2 Theorem 1. Moving experiment	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.close
+2 Theorem 1. Moving experiment	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.sound_pos
+2 Theorem 1. Moving experiment	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.smooth
+2 Theorem 1. Moving experiment	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.slope
+2 Theorem 1. Moving experiment	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.peak
+2 Theorem 1. Moving experiment	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.central
+2 Theorem 1. Moving experiment	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.all_curls
+2 Theorem 1. Moving experiment	ImpactTrackingLensSolution	Kasumi.Impact.Atlas.TrackingLens.field_law
+2 Theorem 1. Moving experiment	ImpactTrackingLensSolution	Kasumi.Impact.Atlas.TrackingLens.field_report
+2 Theorem 1. Moving experiment	ImpactTrackingLensResult	Kasumi.Impact.Atlas.TrackingLens.app_result
+2 Theorem 1. Moving experiment	ImpactTrackingLensResult	Kasumi.Impact.Atlas.TrackingLens.requested
+3 Proposition 2. Five integrated heats	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.mechanical
+3 Proposition 2. Five integrated heats	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.thermal
+3 Proposition 2. Five integrated heats	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.limit_eq
+3 Proposition 2. Five integrated heats	ImpactStableCeiling	Kasumi.Impact.Atlas.Rail.Stability.positive_ceiling
+3 Proposition 2. Five integrated heats	ImpactHeat	Kasumi.Impact.Fluid.heat_pos
+3 Proposition 2. Five integrated heats	ImpactHeat	Kasumi.Impact.Fluid.formula
+3 Proposition 2. Five integrated heats	ImpactHeat	Kasumi.Impact.Fluid.defect_eq
+3 Proposition 2. Five integrated heats	ImpactHeat	Kasumi.Impact.Fluid.heat_eq
+3 Proposition 2. Five integrated heats	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.full_strip
+3 Proposition 2. Five integrated heats	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.wave_shock
+3 Proposition 2. Five integrated heats	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.wave_work
+3 Proposition 2. Five integrated heats	ImpactTrackingLensBalance	Kasumi.Impact.Atlas.TrackingLens.unchanged
+3 Proposition 2. Five integrated heats	ImpactTrackingLensBalance	Kasumi.Impact.Atlas.TrackingLens.laws
+3 Proposition 2. Five integrated heats	ImpactTrackingLensBalance	Kasumi.Impact.Atlas.TrackingLens.read_total
+3 Proposition 2. Five integrated heats	ImpactTrackingLensBalance	Kasumi.Impact.Atlas.TrackingLens.constant_storage
+3 Proposition 2. Five integrated heats	ImpactTrackingLensBalance	Kasumi.Impact.Atlas.TrackingLens.export_heat
+3 Proposition 2. Five integrated heats	ImpactTrackingLensLedger	Kasumi.Impact.Atlas.TrackingLens.app_ledger
+3 Proposition 2. Five integrated heats	ImpactTrackingLensLedger	Kasumi.Impact.Atlas.TrackingLens.analytic_signal
+3 Proposition 2. Five integrated heats	ImpactTrackingLensLedger	Kasumi.Impact.Atlas.TrackingLens.analytic_affine
+3 Proposition 2. Five integrated heats	ImpactTrackingLensLedger	Kasumi.Impact.Atlas.TrackingLens.analytic_closed
+3 Proposition 2. Five integrated heats	ImpactTrackingLensLedger	Kasumi.Impact.Atlas.TrackingLens.analytic_balance
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.length_pos
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.duration_pos
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.duration_le
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.amount_eq
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.amount_pos
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.rate_mem
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.realizes
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.reference
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_storage
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_closed
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_response
+3 Proposition 2. Five integrated heats	ImpactTrackingLensApp	Kasumi.Impact.Atlas.TrackingLens.app_shear
+3 Proposition 2. Five integrated heats	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.all_pos
+3 Proposition 2. Five integrated heats	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.ratio_range
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.fade_pos
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.layer_time
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimLaws	Kasumi.Impact.Atlas.Cylinder.chamber_laws
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.shear_positive
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.adjusted_run
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimRetune	Kasumi.Impact.Atlas.Cylinder.fit_at_center
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_smooth
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.varies_positive
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.unchanged
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.front_nice
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.front_variation
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPerturb	Kasumi.Impact.Atlas.Cylinder.slope_positive
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.profiled_front
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimReprofile	Kasumi.Impact.Atlas.Cylinder.readings_unchanged
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.adjusted_channels
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.centered_range
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimNeighborhood	Kasumi.Impact.Atlas.Cylinder.range_open
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.admissible_motion
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.adjusted_alternative
+3 Proposition 3. Physical neighborhood	ImpactCylinderRimPhysical	Kasumi.Impact.Atlas.Cylinder.physical_interior
+3 Proposition 3. Physical neighborhood	ImpactPortHidden	Kasumi.Impact.Port.freely
+3 Proposition 3. Physical neighborhood	ImpactPortHidden	Kasumi.Impact.Port.shear_pos
+4 Proposition 4. Matched open cell	ImpactPortMatch	Kasumi.Impact.Port.cancellation
+4 Proposition 4. Matched open cell	ImpactPortMatch	Kasumi.Impact.Port.layer_integral
+4 Proposition 4. Matched open cell	ImpactPortMatch	Kasumi.Impact.Port.drag_integral
+4 Proposition 4. Matched open cell	ImpactPortMatch	Kasumi.Impact.Port.matched_exterior
+4 Proposition 4. Matched open cell	ImpactPortMidpoint	Kasumi.Impact.Port.scaled_sum
+4 Proposition 4. Matched open cell	ImpactPortMidpoint	Kasumi.Impact.Port.midpoint_rule
+4 Proposition 4. Matched open cell	ImpactPortMidpoint	Kasumi.Impact.Port.spatial_gap
+4 Proposition 4. Matched open cell	ImpactPortMidpoint	Kasumi.Impact.Port.room
+4 Proposition 4. Matched open cell	ImpactPortMidpoint	Kasumi.Impact.Port.mesh_refinement
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.physical
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.internal_eq
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.source_eq
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.no_mass
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.momentum
+4 Proposition 4. Matched open cell	ImpactPortCell	Kasumi.Impact.Port.exchange
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.slope
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.empty
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.square_decay
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.rate_cap
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.volume_cap
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.funded
+4 Proposition 4. Matched open cell	ImpactPortDrain	Kasumi.Impact.Port.funded_semi
+4 Proposition 4. Matched open cell	ImpactPortAdvance	Kasumi.Impact.Port.dynamics
+4 Proposition 4. Matched open cell	ImpactPortAdvance	Kasumi.Impact.Port.semidiscrete
+4 Proposition 4. Matched open cell	ImpactPortTrial	Kasumi.Impact.Port.semi_eq
+4 Proposition 4. Matched open cell	ImpactPortBand	Kasumi.Impact.Port.strength_pos
+4 Proposition 4. Matched open cell	ImpactPortBand	Kasumi.Impact.Port.match_band
+4 Proposition 4. Matched open cell	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.amp_pos
+4 Proposition 4. Matched open cell	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.load_pos
+4 Proposition 4. Matched open cell	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.mesh_pos
+4 Proposition 4. Matched open cell	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.aligned
+5 Theorem 5. Signed errors and propagation	ImpactPortAdvance	Kasumi.Impact.Port.advance
+5 Theorem 5. Signed errors and propagation	ImpactPortAdvance	Kasumi.Impact.Port.unresolved
+5 Theorem 5. Signed errors and propagation	ImpactPortAdvance	Kasumi.Impact.Port.paid
+5 Theorem 5. Signed errors and propagation	ImpactPortTrial	Kasumi.Impact.Port.path
+5 Theorem 5. Signed errors and propagation	ImpactPortTrial	Kasumi.Impact.Port.complete
+5 Theorem 5. Signed errors and propagation	ImpactPortTrial	Kasumi.Impact.Port.trial
+5 Theorem 5. Signed errors and propagation	ImpactPortTrial	Kasumi.Impact.Port.increment_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortTrial	Kasumi.Impact.Port.defect_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.sweeps
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.update
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.eps_bounds
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.feasible
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.step_residual
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.affine_power
+5 Theorem 5. Signed errors and propagation	ImpactPortIteration	Kasumi.Impact.Port.relative
+5 Theorem 5. Signed errors and propagation	ImpactPortQuadrature	Kasumi.Impact.Port.clock
+5 Theorem 5. Signed errors and propagation	ImpactPortQuadrature	Kasumi.Impact.Port.exact_drag
+5 Theorem 5. Signed errors and propagation	ImpactPortQuadrature	Kasumi.Impact.Port.total_port
+5 Theorem 5. Signed errors and propagation	ImpactPortQuadrature	Kasumi.Impact.Port.cut_interval
+5 Theorem 5. Signed errors and propagation	ImpactPortQuadrature	Kasumi.Impact.Port.rectangle
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.elapsed
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.release_pos
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.lag_strict
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.step_resolved
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.gain_lower
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.speed_bounds
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.unit_release
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.unit_resolved
+5 Theorem 5. Signed errors and propagation	ImpactPortRate	Kasumi.Impact.Port.speed_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortLoss	Kasumi.Impact.Port.unit_unfinished
+5 Theorem 5. Signed errors and propagation	ImpactPortLoss	Kasumi.Impact.Port.incomplete
+5 Theorem 5. Signed errors and propagation	ImpactPortLoss	Kasumi.Impact.Port.damping_bounds
+5 Theorem 5. Signed errors and propagation	ImpactPortLoss	Kasumi.Impact.Port.damping_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortLoss	Kasumi.Impact.Port.residual_negative
+5 Theorem 5. Signed errors and propagation	ImpactPortBook	Kasumi.Impact.Port.comparison
+5 Theorem 5. Signed errors and propagation	ImpactPortBook	Kasumi.Impact.Port.signed
+5 Theorem 5. Signed errors and propagation	ImpactPortLift	Kasumi.Impact.Port.space_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortLift	Kasumi.Impact.Port.lag_eq
+5 Theorem 5. Signed errors and propagation	ImpactPortLift	Kasumi.Impact.Port.assemble
+5 Theorem 5. Signed errors and propagation	ImpactPortLift	Kasumi.Impact.Port.factorization
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.rational_exp
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.cut_floor
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.speed_pos
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.speed_cut
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.face_bounds
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.weight_bounds
+5 Theorem 5. Signed errors and propagation	ImpactPortGain	Kasumi.Impact.Port.safe_unit
+5 Theorem 5. Signed errors and propagation	ImpactPortDistance	Kasumi.Impact.Port.retained
+5 Theorem 5. Signed errors and propagation	ImpactPortDistance	Kasumi.Impact.Port.forget
+5 Theorem 5. Signed errors and propagation	ImpactPortDistance	Kasumi.Impact.Port.upper
+5 Theorem 5. Signed errors and propagation	ImpactPortDistance	Kasumi.Impact.Port.isometric
+5 Theorem 5. Signed errors and propagation	ImpactPortDistance	Kasumi.Impact.Port.sharp
+5 Theorem 5. Signed errors and propagation	ImpactPortSigns	Kasumi.Impact.Port.price_positive
+5 Theorem 5. Signed errors and propagation	ImpactPortSigns	Kasumi.Impact.Port.signed_lift
+5 Theorem 5. Signed errors and propagation	ImpactPortSigns	Kasumi.Impact.Port.total
+5 Theorem 5. Signed errors and propagation	ImpactPortSigns	Kasumi.Impact.Port.cancel_iff
+5 Theorem 5. Signed errors and propagation	ImpactPortBand	Kasumi.Impact.Port.band_lift
+5 Theorem 5. Signed errors and propagation	ImpactPortBand	Kasumi.Impact.Port.band_sum
+5 Theorem 5. Signed errors and propagation	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.as_eight
+5 Theorem 5. Signed errors and propagation	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.actual
+5 Theorem 5. Signed errors and propagation	ImpactSurveyLedger	Kasumi.Impact.Port.SurveyApp.sums
+5 Theorem 5. Signed errors and propagation	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.kinetic_id
+5 Theorem 5. Signed errors and propagation	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.closed_output
+5 Theorem 5. Signed errors and propagation	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.signs
+5 Theorem 5. Signed errors and propagation	ImpactSurveyEvidence	Kasumi.Impact.Port.SurveyApp.filters
+6 Theorem 6. Cancellation and detection	ImpactPortOutput	Kasumi.Impact.Port.increment_sum
+6 Theorem 6. Cancellation and detection	ImpactPortOutput	Kasumi.Impact.Port.read_sum
+6 Theorem 6. Cancellation and detection	ImpactPortOutput	Kasumi.Impact.Port.double_gap
+6 Theorem 6. Cancellation and detection	ImpactPortOutput	Kasumi.Impact.Port.detect
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.sample_release
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.sample_update
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.pressure
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.fractional
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.momentum_order
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.retained_lag
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.net_eq
+6 Theorem 6. Cancellation and detection	ImpactPortRatio	Kasumi.Impact.Port.first_eq
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.cross_succ
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.cross_pos
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.ratio_mono
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.net_mono
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.net_limit
+6 Theorem 6. Cancellation and detection	ImpactPortMonotone	Kasumi.Impact.Port.eventually_positive
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.more
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.first_factor
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.quadratic_exp
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.pair_margin
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.pair_positive
+6 Theorem 6. Cancellation and detection	ImpactPortPair	Kasumi.Impact.Port.two_suffice
+6 Theorem 6. Cancellation and detection	ImpactPortSwitch	Kasumi.Impact.Port.switch_identity
+6 Theorem 6. Cancellation and detection	ImpactPortSwitch	Kasumi.Impact.Port.switch_early
+6 Theorem 6. Cancellation and detection	ImpactPortSwitch	Kasumi.Impact.Port.switch_derivative
+6 Theorem 6. Cancellation and detection	ImpactPortSwitch	Kasumi.Impact.Port.switch_up
+6 Theorem 6. Cancellation and detection	ImpactPortRoot	Kasumi.Impact.Port.switch_low
+6 Theorem 6. Cancellation and detection	ImpactPortRoot	Kasumi.Impact.Port.switch_high
+6 Theorem 6. Cancellation and detection	ImpactPortRoot	Kasumi.Impact.Port.switch_root
+6 Theorem 6. Cancellation and detection	ImpactPortRoot	Kasumi.Impact.Port.switch_at
+6 Theorem 6. Cancellation and detection	ImpactPortRoot	Kasumi.Impact.Port.transition
+6 Theorem 6. Cancellation and detection	ImpactPortBlind	Kasumi.Impact.Port.criterion
+6 Theorem 6. Cancellation and detection	ImpactPortBlind	Kasumi.Impact.Port.two_sweep_cancellation
+6 Theorem 6. Cancellation and detection	ImpactPortBlind	Kasumi.Impact.Port.one_sweep_boundary
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.zero_sweep
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.gain_pos
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.gain_split
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.drag_observed
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.weight_double
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.outputs
+7 Theorem 7. Three stopped runs	ImpactPortProbe	Kasumi.Impact.Port.three
+7 Theorem 7. Three stopped runs	ImpactPortThree	Kasumi.Impact.Port.half_step
+7 Theorem 7. Three stopped runs	ImpactPortThree	Kasumi.Impact.Port.sampled
+7 Theorem 7. Three stopped runs	ImpactPortThree	Kasumi.Impact.Port.separate
+7 Theorem 7. Three stopped runs	ImpactPortThree	Kasumi.Impact.Port.conserves
+7 Theorem 7. Three stopped runs	ImpactPortLinear	Kasumi.Impact.Port.by_rows
+7 Theorem 7. Three stopped runs	ImpactPortLinear	Kasumi.Impact.Port.value_sub
+7 Theorem 7. Three stopped runs	ImpactPortLinear	Kasumi.Impact.Port.box
+7 Theorem 7. Three stopped runs	ImpactPortLinear	Kasumi.Impact.Port.witness
+7 Theorem 7. Three stopped runs	ImpactPortLinear	Kasumi.Impact.Port.radius
+7 Theorem 7. Three stopped runs	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.as_samples
+7 Theorem 7. Three stopped runs	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.three_exact
+7 Theorem 7. Three stopped runs	ImpactSurveyTarget	Kasumi.Impact.Port.SurveyApp.stopped_bound
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMix	Kasumi.Impact.Port.side_eq
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMix	Kasumi.Impact.Port.layers_from
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMix	Kasumi.Impact.Port.left_inverse
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixMap	Kasumi.Impact.Port.sensor_bijective
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixMap	Kasumi.Impact.Port.restore_sensor
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixMap	Kasumi.Impact.Port.restore_eq
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixed	Kasumi.Impact.Port.device_eq
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixed	Kasumi.Impact.Port.physical_mixed
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortMixed	Kasumi.Impact.Port.neighbourhood
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortBox	Kasumi.Impact.Port.matrix_estimate
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortBox	Kasumi.Impact.Port.vertex
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortBox	Kasumi.Impact.Port.two_states
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortBox	Kasumi.Impact.Port.sharp_box
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortLocal	Kasumi.Impact.Port.table_acts
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortLocal	Kasumi.Impact.Port.prediction
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortLocal	Kasumi.Impact.Port.feasible_box
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortLocal	Kasumi.Impact.Port.optimal_mixed
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortOptimalTriple	Kasumi.Impact.Port.acts3
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortOptimalTriple	Kasumi.Impact.Port.margin3
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortOptimalTriple	Kasumi.Impact.Port.replace3_le
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortOptimalTriple	Kasumi.Impact.Port.prediction3
+7 Proposition 8. Fixed-grid optimal radii	ImpactPortOptimalTriple	Kasumi.Impact.Port.optimal_three
+8 Theorem 9. Worst amplification	ImpactPortAmplify	Kasumi.Impact.Port.bridge_eq
+8 Theorem 9. Worst amplification	ImpactPortAmplify	Kasumi.Impact.Port.rho_positive
+8 Theorem 9. Worst amplification	ImpactPortAmplify	Kasumi.Impact.Port.gain_mono
+8 Theorem 9. Worst amplification	ImpactPortAmplify	Kasumi.Impact.Port.rho_capped
+8 Theorem 9. Worst amplification	ImpactPortAmplify	Kasumi.Impact.Port.rho_first
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.profile_d
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.up
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.down
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.at_peak
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.worst_spatial
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.peak_exact
+8 Theorem 9. Worst amplification	ImpactPortPeak	Kasumi.Impact.Port.worst_large
+8 Theorem 9. Worst amplification	ImpactPortCap	Kasumi.Impact.Port.relative_gain
+8 Theorem 9. Worst amplification	ImpactPortCap	Kasumi.Impact.Port.decay_sufficient
+8 Theorem 9. Worst amplification	ImpactPortCap	Kasumi.Impact.Port.eta_bounds
+8 Theorem 9. Worst amplification	ImpactPortCap	Kasumi.Impact.Port.eta_strict
+8 Theorem 9. Worst amplification	ImpactPortWorst	Kasumi.Impact.Port.costs
+8 Theorem 9. Worst amplification	ImpactPortWorst	Kasumi.Impact.Port.estimate
+8 Theorem 9. Worst amplification	ImpactPortWorst	Kasumi.Impact.Port.noise
+8 Theorem 9. Worst amplification	ImpactPortWorst	Kasumi.Impact.Port.optimum
+9 Proposition 10. Five-reading inverse	ImpactDesignAccess	Kasumi.Impact.Port.Design.on_design
+9 Proposition 10. Five-reading inverse	ImpactDesignAccess	Kasumi.Impact.Port.Design.one_layer
+9 Proposition 10. Five-reading inverse	ImpactDesignAccess	Kasumi.Impact.Port.Design.on_trial
+9 Proposition 10. Five-reading inverse	ImpactDesignWeights	Kasumi.Impact.Port.Design.normalize
+9 Proposition 10. Five-reading inverse	ImpactDesignWeights	Kasumi.Impact.Port.Design.invert
+9 Proposition 10. Five-reading inverse	ImpactDesignRecover	Kasumi.Impact.Port.Design.decode_sum
+9 Proposition 10. Five-reading inverse	ImpactDesignRecover	Kasumi.Impact.Port.Design.solve_system
+9 Proposition 10. Five-reading inverse	ImpactDesignRecover	Kasumi.Impact.Port.Design.all_data
+9 Proposition 10. Five-reading inverse	ImpactDesignRecover	Kasumi.Impact.Port.Design.system_solve
+9 Proposition 10. Five-reading inverse	ImpactDesignRecover	Kasumi.Impact.Port.Design.entry_le
+9 Proposition 10. Five-reading inverse	ImpactDesignPhysical	Kasumi.Impact.Port.Design.matched_full
+9 Proposition 10. Five-reading inverse	ImpactDesignPhysical	Kasumi.Impact.Port.Design.matched_record
+9 Proposition 10. Five-reading inverse	ImpactDesignPhysical	Kasumi.Impact.Port.Design.ideal
+9 Proposition 10. Five-reading inverse	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.response
+9 Proposition 10. Five-reading inverse	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.combined
+10 Lemma 11a. Schedule inequalities	ImpactDesignWeights	Kasumi.Impact.Port.Design.step_coeffs
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.twice
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.cut_small
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.cut_high
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.sweep_min
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.retained
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.gap
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.separation
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.spread_any
+10 Lemma 11a. Schedule inequalities	ImpactDesignCut	Kasumi.Impact.Port.Design.spread_large
+10 Lemma 11a. Schedule inequalities	ImpactDesignSchedule	Kasumi.Impact.Port.Design.count_pos
+10 Lemma 11a. Schedule inequalities	ImpactDesignSchedule	Kasumi.Impact.Port.Design.short
+10 Lemma 11a. Schedule inequalities	ImpactDesignSchedule	Kasumi.Impact.Port.Design.large_step
+10 Lemma 11a. Schedule inequalities	ImpactDesignSchedule	Kasumi.Impact.Port.Design.long
+10 Lemma 11a. Schedule inequalities	ImpactDesignSchedule	Kasumi.Impact.Port.Design.schedule
+10 Theorem 11. Uniform mixed bound	ImpactDesignCompensation	Kasumi.Impact.Port.Design.gap_pos
+10 Theorem 11. Uniform mixed bound	ImpactDesignCompensation	Kasumi.Impact.Port.Design.price_pos
+10 Theorem 11. Uniform mixed bound	ImpactDesignCompensation	Kasumi.Impact.Port.Design.one_step
+10 Theorem 11. Uniform mixed bound	ImpactDesignCompensation	Kasumi.Impact.Port.Design.liquid_price
+10 Theorem 11. Uniform mixed bound	ImpactDesignCompensation	Kasumi.Impact.Port.Design.combined_price
+10 Theorem 11. Uniform mixed bound	ImpactDesignControl	Kasumi.Impact.Port.Design.control
+10 Theorem 11. Uniform mixed bound	ImpactDesignControl	Kasumi.Impact.Port.Design.controlled_error
+10 Theorem 11. Uniform mixed bound	ImpactDesignControl	Kasumi.Impact.Port.Design.signed_bound
+10 Theorem 11. Uniform mixed bound	ImpactDesignControl	Kasumi.Impact.Port.Design.weight_abs
+10 Theorem 11. Uniform mixed bound	ImpactDesignUniform	Kasumi.Impact.Port.Design.discretization
+10 Theorem 11. Uniform mixed bound	ImpactDesignUniform	Kasumi.Impact.Port.Design.all_eight
+10 Theorem 11. Uniform mixed bound	ImpactDesignUniform	Kasumi.Impact.Port.Design.any_grid
+10 Theorem 11. Uniform mixed bound	ImpactDesignPhysical	Kasumi.Impact.Port.Design.finite_upper
+10 Theorem 11. Uniform mixed bound	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.combined_bound
+11 Theorem 12. Minimax and adaptive count	ImpactDesignAdversary	Kasumi.Impact.Port.Design.size
+11 Theorem 12. Minimax and adaptive count	ImpactDesignAdversary	Kasumi.Impact.Port.Design.action
+11 Theorem 12. Minimax and adaptive count	ImpactDesignAdversary	Kasumi.Impact.Port.Design.saturation
+11 Theorem 12. Minimax and adaptive count	ImpactDesignAdversary	Kasumi.Impact.Port.Design.small
+11 Theorem 12. Minimax and adaptive count	ImpactDesignTwins	Kasumi.Impact.Port.Design.inner
+11 Theorem 12. Minimax and adaptive count	ImpactDesignTwins	Kasumi.Impact.Port.Design.twins
+11 Theorem 12. Minimax and adaptive count	ImpactDesignMinimax	Kasumi.Impact.Port.Design.pair_bound
+11 Theorem 12. Minimax and adaptive count	ImpactDesignMinimax	Kasumi.Impact.Port.Design.includes
+11 Theorem 12. Minimax and adaptive count	ImpactDesignMinimax	Kasumi.Impact.Port.Design.minimax
+11 Theorem 12. Minimax and adaptive count	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.common_answers
+11 Theorem 12. Minimax and adaptive count	ImpactCylinderRimSurvey	Kasumi.Impact.Atlas.Cylinder.static_run
+11 Theorem 12. Minimax and adaptive count	ImpactDesignRank	Kasumi.Impact.Port.Design.kernel_vector
+11 Theorem 12. Minimax and adaptive count	ImpactDesignRank	Kasumi.Impact.Port.Design.short_path
+11 Theorem 12. Minimax and adaptive count	ImpactDesignRank	Kasumi.Impact.Port.Design.first_heat
+11 Theorem 12. Minimax and adaptive count	ImpactDesignRank	Kasumi.Impact.Port.Design.deficient
+11 Theorem 12. Minimax and adaptive count	ImpactDesignFive	Kasumi.Impact.Port.Design.mandatory
+11 Theorem 12. Minimax and adaptive count	ImpactDesignFive	Kasumi.Impact.Port.Design.price_inclusion
+11 Theorem 12. Minimax and adaptive count	ImpactDesignFive	Kasumi.Impact.Port.Design.charge_pos
+11 Theorem 12. Minimax and adaptive count	ImpactDesignFive	Kasumi.Impact.Port.Design.preset_bound
+11 Theorem 12. Minimax and adaptive count	ImpactDesignFive	Kasumi.Impact.Port.Design.five
+12 Theorem 13. Thermal-only protocol	ImpactTrackingLensResponse	Kasumi.Impact.Atlas.TrackingLens.shaped_total
+12 Theorem 13. Thermal-only protocol	ImpactTrackingLensResponse	Kasumi.Impact.Atlas.TrackingLens.response
+12 Theorem 13. Thermal-only protocol	ImpactTrackingLensResponse	Kasumi.Impact.Atlas.TrackingLens.rectangle_storage
+12 Theorem 13. Thermal-only protocol	ImpactTrackingLensResponse	Kasumi.Impact.Atlas.TrackingLens.rectangle_closed
+12 Theorem 13. Thermal-only protocol	ImpactTrackingLensResponse	Kasumi.Impact.Atlas.TrackingLens.rectangle_laws
+12 Theorem 13. Thermal-only protocol	ImpactCylinderRimResponse	Kasumi.Impact.Atlas.Cylinder.shape_response
+12 Theorem 13. Thermal-only protocol	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.smooth
+12 Theorem 13. Thermal-only protocol	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.ranged
+12 Theorem 13. Thermal-only protocol	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.before
+12 Theorem 13. Thermal-only protocol	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.after
+12 Theorem 13. Thermal-only protocol	ImpactLensExactRamp	Kasumi.Impact.Atlas.Cylinder.LensExact.core
+12 Theorem 13. Thermal-only protocol	ImpactLensExactShape	Kasumi.Impact.Atlas.Cylinder.LensExact.bounded
+12 Theorem 13. Thermal-only protocol	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_modes
+12 Theorem 13. Thermal-only protocol	ImpactLensExactTemplate	Kasumi.Impact.Atlas.Cylinder.LensExact.shape_det
+12 Theorem 13. Thermal-only protocol	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_legal
+12 Theorem 13. Thermal-only protocol	ImpactLensExactExamples	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_amplification
+12 Theorem 13. Thermal-only protocol	ImpactLensExactFinite	Kasumi.Impact.Atlas.Cylinder.LensExact.broad_geometry
+12 Theorem 13. Thermal-only protocol	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.segment
+12 Theorem 13. Thermal-only protocol	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.lag_guard
+12 Theorem 13. Thermal-only protocol	ImpactOpticsCorners	Kasumi.Impact.Port.Optics.propagate
+12 Theorem 13. Thermal-only protocol	ImpactOpticsRows	Kasumi.Impact.Port.Optics.row_size
+12 Theorem 13. Thermal-only protocol	ImpactOpticsRows	Kasumi.Impact.Port.Optics.combo_eq
+12 Theorem 13. Thermal-only protocol	ImpactOpticsRows	Kasumi.Impact.Port.Optics.rows_guard
+12 Theorem 13. Thermal-only protocol	ImpactOpticsRows	Kasumi.Impact.Port.Optics.all_runs
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.cast_size
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.transfer
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.combined_exact
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.broad_guard
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.broad_cast
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.undo_broad
+12 Theorem 13. Thermal-only protocol	ImpactOpticsBroad	Kasumi.Impact.Port.Optics.all_broad
+12 Theorem 13. Thermal-only protocol	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.calibrated
+12 Theorem 13. Thermal-only protocol	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.thermal
+12 Theorem 13. Thermal-only protocol	ImpactSurveyScans	Kasumi.Impact.Port.SurveyApp.thermal_bound
+13 and 14 Theorem 14. Application examples	ImpactSurveyCancellation	Kasumi.Impact.Port.SurveyApp.Case06a9dba223a437ceab24.legal
+13 and 14 Theorem 14. Application examples	ImpactSurveyCancellation	Kasumi.Impact.Port.SurveyApp.Case06a9dba223a437ceab24.checked
+13 and 14 Theorem 14. Application examples	ImpactSurveyCancellation	Kasumi.Impact.Port.SurveyApp.Case06a9dba223a437ceab24.report
+13 and 14 Theorem 14. Application examples	ImpactSurveyLong	Kasumi.Impact.Port.SurveyApp.Case931acd85d784df76c2a9.legal
+13 and 14 Theorem 14. Application examples	ImpactSurveyLong	Kasumi.Impact.Port.SurveyApp.Case931acd85d784df76c2a9.checked
+13 and 14 Theorem 14. Application examples	ImpactSurveyLong	Kasumi.Impact.Port.SurveyApp.Case931acd85d784df76c2a9.report
+14 Theorem 14. Conditional certificate	ImpactSurveySchedule	Kasumi.Impact.Port.SurveyApp.round_up
+14 Theorem 14. Conditional certificate	ImpactSurveySchedule	Kasumi.Impact.Port.SurveyApp.scheduled
+14 Theorem 14. Conditional certificate	ImpactSurveySchedule	Kasumi.Impact.Port.SurveyApp.half_iff
+14 Theorem 14. Conditional certificate	ImpactSurveyData	Kasumi.Impact.Port.SurveyApp.ticket_bounds
+14 Theorem 14. Conditional certificate	ImpactSurveyData	Kasumi.Impact.Port.SurveyApp.ticket_tags
+14 Theorem 14. Conditional certificate	ImpactSurveyData	Kasumi.Impact.Port.SurveyApp.prices
+14 Theorem 14. Conditional certificate	ImpactSurveyProtocol	Kasumi.Impact.Port.SurveyApp.width_pos
+14 Theorem 14. Conditional certificate	ImpactSurveyProtocol	Kasumi.Impact.Port.SurveyApp.ideal
+14 Theorem 14. Conditional certificate	ImpactSurveyProtocol	Kasumi.Impact.Port.SurveyApp.plan_check
+14 Theorem 14. Conditional certificate	ImpactSurveyProtocol	Kasumi.Impact.Port.SurveyApp.guarantee
+14 Theorem 14. Conditional certificate	ImpactSurveyProtocol	Kasumi.Impact.Port.SurveyApp.certify
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_grid
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_time
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_replay
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_regime
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_thermal
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.wrong_mixed
+14 Table 9. Rejected files	ImpactSurveyRejection	Kasumi.Impact.Port.SurveyApp.negative_radius
+14 Independent calibration	ImpactCalibration	Kasumi.Impact.Fits.other
+14 Independent calibration	ImpactCalibration	Kasumi.Impact.Fits.infer
+14 Independent calibration	ImpactCalibration	Kasumi.Impact.Fits.error_iff
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.noise_nn
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.bounds
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.coverage
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.indistinguishable
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.risk_zero
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.futile
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.improvement
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.risk_mono
+14 Independent calibration	ImpactDesign	Kasumi.Impact.Shot.distance
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensAxial	Kasumi.Impact.Atlas.TrackingLens.wall_position
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensAxial	Kasumi.Impact.Atlas.TrackingLens.flux_form
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensAxial	Kasumi.Impact.Atlas.TrackingLens.axial_integral
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensAxial	Kasumi.Impact.Atlas.TrackingLens.x_panel
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.fluid_internal
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.gas_energy
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.material_energy
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.app_endpoints
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.app_boundary
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensBoundary	Kasumi.Impact.Atlas.TrackingLens.app_capillary
+Supplement. Moving domain and storage	ImpactTrackingLensBox	Kasumi.Impact.Atlas.TrackingLens.span_band
+Supplement. Moving domain and storage	ImpactTrackingLensBox	Kasumi.Impact.Atlas.TrackingLens.flat_cell
+Supplement. Moving domain and storage	ImpactTrackingLensBox	Kasumi.Impact.Atlas.TrackingLens.slab_equivalent
+Supplement. Moving domain and storage	ImpactTrackingLensBox	Kasumi.Impact.Atlas.TrackingLens.same_box
+Supplement. Moving domain and storage	ImpactTrackingLensBulk	Kasumi.Impact.Atlas.TrackingLens.layer_integral
+Supplement. Moving domain and storage	ImpactTrackingLensBulk	Kasumi.Impact.Atlas.TrackingLens.drag
+Supplement. Moving domain and storage	ImpactTrackingLensBulk	Kasumi.Impact.Atlas.TrackingLens.viscous
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensCapillary	Kasumi.Impact.Atlas.TrackingLens.arc_mask
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensCapillary	Kasumi.Impact.Atlas.TrackingLens.projected_force
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensCapillary	Kasumi.Impact.Atlas.TrackingLens.same_summed
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensCapillary	Kasumi.Impact.Atlas.TrackingLens.mechanical_net
+Supplement. Moving domain and storage	ImpactTrackingLensChannels	Kasumi.Impact.Atlas.TrackingLens.entries
+Supplement. Moving domain and storage	ImpactTrackingLensChannels	Kasumi.Impact.Atlas.TrackingLens.flat
+Supplement. Moving entropy balance	ImpactTrackingLensColdEntropy	Kasumi.Impact.Atlas.TrackingLens.compression_entropy
+Supplement. Moving entropy balance	ImpactTrackingLensColdEntropy	Kasumi.Impact.Atlas.TrackingLens.cold_normal
+Supplement. Moving entropy balance	ImpactTrackingLensColdEntropy	Kasumi.Impact.Atlas.TrackingLens.cold_difference
+Supplement. Moving entropy balance	ImpactTrackingLensColdEntropy	Kasumi.Impact.Atlas.TrackingLens.shock_entropy_trace
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensColumn	Kasumi.Impact.Atlas.TrackingLens.split_middle
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensColumn	Kasumi.Impact.Atlas.TrackingLens.half_mass
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensColumn	Kasumi.Impact.Atlas.TrackingLens.column_integral
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensColumn	Kasumi.Impact.Atlas.TrackingLens.flat_column
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensConductive	Kasumi.Impact.Atlas.TrackingLens.top_deriv
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensConductive	Kasumi.Impact.Atlas.TrackingLens.top_cont
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensConductive	Kasumi.Impact.Atlas.TrackingLens.top_integral
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensConductive	Kasumi.Impact.Atlas.TrackingLens.top_export
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensConductive	Kasumi.Impact.Atlas.TrackingLens.top_pair
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.stored_stack
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.stored_mask
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.constant_reading
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.energy_stack
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.endpoint
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensEndpoint	Kasumi.Impact.Atlas.TrackingLens.endpoint_values
+Supplement. Caloric evaluation	ImpactTrackingLensEnergy	Kasumi.Impact.Atlas.TrackingLens.gas_flux_speed
+Supplement. Caloric evaluation	ImpactTrackingLensEnergy	Kasumi.Impact.Atlas.TrackingLens.energy_volume
+Supplement. Caloric evaluation	ImpactTrackingLensEnergy	Kasumi.Impact.Atlas.TrackingLens.beam
+Supplement. Caloric evaluation	ImpactTrackingLensEnergy	Kasumi.Impact.Atlas.TrackingLens.offset_beam
+Supplement. Caloric evaluation	ImpactTrackingLensEnergy	Kasumi.Impact.Atlas.TrackingLens.hot_beam
+Supplement. Moving entropy balance	ImpactTrackingLensEntropy	Kasumi.Impact.Atlas.TrackingLens.app_entropy
+Supplement. Moving entropy balance	ImpactTrackingLensEntropy	Kasumi.Impact.Atlas.TrackingLens.app_entropy_sum
+Supplement. Moving entropy balance	ImpactTrackingLensEntropy	Kasumi.Impact.Atlas.TrackingLens.app_second_law
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyBulk	Kasumi.Impact.Atlas.TrackingLens.height_first
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyBulk	Kasumi.Impact.Atlas.TrackingLens.physical_cut
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyBulk	Kasumi.Impact.Atlas.TrackingLens.bulk_column
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyBulk	Kasumi.Impact.Atlas.TrackingLens.entropy_bulk
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyColumn	Kasumi.Impact.Atlas.TrackingLens.column_balance
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyColumn	Kasumi.Impact.Atlas.TrackingLens.entropy_profile
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyColumn	Kasumi.Impact.Atlas.TrackingLens.column_time
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyDerivative	Kasumi.Impact.Atlas.TrackingLens.conductive_derivative
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyDerivative	Kasumi.Impact.Atlas.TrackingLens.entropy_derivative
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyDerivative	Kasumi.Impact.Atlas.TrackingLens.generated_cont
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyDerivative	Kasumi.Impact.Atlas.TrackingLens.generated_integral
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyDerivative	Kasumi.Impact.Atlas.TrackingLens.layer_production
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyFrame	Kasumi.Impact.Atlas.TrackingLens.entropy_label_pull
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyFrame	Kasumi.Impact.Atlas.TrackingLens.entropy_boost
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyReport	Kasumi.Impact.Atlas.TrackingLens.front_integral
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyReport	Kasumi.Impact.Atlas.TrackingLens.mass_temp_pos
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyReport	Kasumi.Impact.Atlas.TrackingLens.through_pos
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyReport	Kasumi.Impact.Atlas.TrackingLens.seams_split
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyReport	Kasumi.Impact.Atlas.TrackingLens.entropy_report
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyTop	Kasumi.Impact.Atlas.TrackingLens.entropy_upper
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyTop	Kasumi.Impact.Atlas.TrackingLens.entropy_top_trace
+Supplement. Moving entropy balance	ImpactTrackingLensEntropyTop	Kasumi.Impact.Atlas.TrackingLens.entropy_top
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensExterior	Kasumi.Impact.Atlas.TrackingLens.side_stack
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensExterior	Kasumi.Impact.Atlas.TrackingLens.side_trace
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensExterior	Kasumi.Impact.Atlas.TrackingLens.side_panel
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensExterior	Kasumi.Impact.Atlas.TrackingLens.exterior_value
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.clip_eq
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.clip_shift
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.transported
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.cut_spatial
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.panel_rest
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensFaces	Kasumi.Impact.Atlas.TrackingLens.six_panels
+Supplement. Shock heat and pressure work	ImpactTrackingLensFront	Kasumi.Impact.Atlas.TrackingLens.on_wave
+Supplement. Shock heat and pressure work	ImpactTrackingLensFront	Kasumi.Impact.Atlas.TrackingLens.front
+Supplement. Shock heat and pressure work	ImpactTrackingLensFront	Kasumi.Impact.Atlas.TrackingLens.on_solid
+Supplement. Shock heat and pressure work	ImpactTrackingLensFront	Kasumi.Impact.Atlas.TrackingLens.exposure_eq
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.pull_lab
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.moving_mem
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.as_pull
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.sample
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.crossing
+Supplement. Moving domain and storage	ImpactTrackingLensGeometry	Kasumi.Impact.Atlas.TrackingLens.scale_integral
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.certifiedCase
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.timeLimited
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.both_reports
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.identical_observations
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.identical_signals
+Supplement. Caloric evaluation	ImpactTrackingLensInstances	Kasumi.Impact.Atlas.TrackingLens.distinct_stiffness
+Supplement. Shock heat and pressure work	ImpactTrackingLensMaterial	Kasumi.Impact.Atlas.TrackingLens.frame_independent
+Supplement. Shock heat and pressure work	ImpactTrackingLensMaterial	Kasumi.Impact.Atlas.TrackingLens.same_readings
+Supplement. Shock heat and pressure work	ImpactTrackingLensMaterial	Kasumi.Impact.Atlas.TrackingLens.all_weights
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseRates	Kasumi.Impact.Atlas.TrackingLens.actual_phase
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseRates	Kasumi.Impact.Atlas.TrackingLens.paired_rate
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseWeights	Kasumi.Impact.Atlas.TrackingLens.phase_integral
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseWeights	Kasumi.Impact.Atlas.TrackingLens.app_phases
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseWeights	Kasumi.Impact.Atlas.TrackingLens.phase_totals
+Supplement. Shock heat and pressure work	ImpactTrackingLensPhaseWeights	Kasumi.Impact.Atlas.TrackingLens.phase_change
+Supplement. Shock heat and pressure work	ImpactTrackingLensPressure	Kasumi.Impact.Atlas.TrackingLens.front_work
+Supplement. Shock heat and pressure work	ImpactTrackingLensPressure	Kasumi.Impact.Atlas.TrackingLens.rectangle_front_work
+Supplement. Shock heat and pressure work	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.weights
+Supplement. Shock heat and pressure work	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.const_weight
+Supplement. Shock heat and pressure work	ImpactTrackingLensRates	Kasumi.Impact.Atlas.TrackingLens.work_zero
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_shock
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_plane
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_graph
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_v
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_gas
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_offset
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_axial
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_body
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_layers
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_air
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_liquid
+Supplement. Moving domain and storage	ImpactTrackingLensRest	Kasumi.Impact.Atlas.TrackingLens.rest_mesh
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSeam	Kasumi.Impact.Atlas.TrackingLens.seam_chart
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSeam	Kasumi.Impact.Atlas.TrackingLens.cut_sheet
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSeam	Kasumi.Impact.Atlas.TrackingLens.slip_sheet
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSeam	Kasumi.Impact.Atlas.TrackingLens.slip
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.split_first
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.window_integral
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.layer_able
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.layer_section
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.disjoint_stack
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.pieces
+Supplement. Moving domain and storage	ImpactTrackingLensSection	Kasumi.Impact.Atlas.TrackingLens.moving_cross_section
+Supplement. Shock heat and pressure work	ImpactTrackingLensShock	Kasumi.Impact.Atlas.TrackingLens.section_data
+Supplement. Shock heat and pressure work	ImpactTrackingLensShock	Kasumi.Impact.Atlas.TrackingLens.app_front
+Supplement. Shock heat and pressure work	ImpactTrackingLensShock	Kasumi.Impact.Atlas.TrackingLens.app_front_parts
+Supplement. Shock heat and pressure work	ImpactTrackingLensShock	Kasumi.Impact.Atlas.TrackingLens.app_work
+Supplement. Shock heat and pressure work	ImpactTrackingLensShock	Kasumi.Impact.Atlas.TrackingLens.app_range
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.cold_cont
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.weight_pos
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.warm_cont
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.warm_log
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.shock_value
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.flat_mask
+Supplement. Moving entropy balance	ImpactTrackingLensShockEntropy	Kasumi.Impact.Atlas.TrackingLens.entropy_shock
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSideIntegral	Kasumi.Impact.Atlas.TrackingLens.side_lower
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSideIntegral	Kasumi.Impact.Atlas.TrackingLens.side_upper
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSideIntegral	Kasumi.Impact.Atlas.TrackingLens.side_height
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSideIntegral	Kasumi.Impact.Atlas.TrackingLens.side_time
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensSideIntegral	Kasumi.Impact.Atlas.TrackingLens.side_integral
+Supplement. Moving entropy balance	ImpactTrackingLensSlipEntropy	Kasumi.Impact.Atlas.TrackingLens.local_slip
+Supplement. Moving entropy balance	ImpactTrackingLensSlipEntropy	Kasumi.Impact.Atlas.TrackingLens.slip_branch
+Supplement. Moving entropy balance	ImpactTrackingLensSlipEntropy	Kasumi.Impact.Atlas.TrackingLens.entropy_seam
+Supplement. Moving entropy balance	ImpactTrackingLensSlipEntropy	Kasumi.Impact.Atlas.TrackingLens.entropy_surface
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.lens_stationary
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.box_stationary
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.same_readout
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.stored_pull
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.stored_slice
+Supplement. Moving domain and storage	ImpactTrackingLensStorage	Kasumi.Impact.Atlas.TrackingLens.constant
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.work_isentropic
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_pressure
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_jump
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_stiffness
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_impedance
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_speed
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_ratio
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_acceleration
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_downstream
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_isentropic
+Supplement. Caloric evaluation	ImpactTrackingLensThermo	Kasumi.Impact.Atlas.TrackingLens.gas_heat
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.flat_look
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.stack_look
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.shock_look
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.curved_look
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.near_stack
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.x_state
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.stack_flux
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.relative_layer
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensThrough	Kasumi.Impact.Atlas.TrackingLens.x_trace
+Supplement. Moving domain and storage	ImpactTrackingLensTriplet	Kasumi.Impact.Atlas.TrackingLens.triplet
+Supplement. Moving domain and storage	ImpactTrackingLensTriplet	Kasumi.Impact.Atlas.TrackingLens.two_halves
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.transverse_choice
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.bottom_trace
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.top_state
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.top_trace
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.bottom_panel
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVertical	Kasumi.Impact.Atlas.TrackingLens.top_panel
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.trace_form
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.plane_look
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.behind
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.plane_x
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.plane_y
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.plane_z
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.x_visible
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.y_visible
+Supplement. Face traces and integrated fluxes	ImpactTrackingLensVisibility	Kasumi.Impact.Atlas.TrackingLens.z_visible

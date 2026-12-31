@@ -1,0 +1,134 @@
+theorem	module	declaration
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.mix_bound
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.mix_flat
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.mix_flat_bound
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.mix_time
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.mix_end
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.cell_corner
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.cell_amplitude
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.cell_energy
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.grid_energy
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.errors_nonempty
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.grid_sup
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.sample_contains
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.sample_certified
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.sample_attained
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.sample_sup
+7. Space-time interpolation	evolve_grid	Kasumi.Evolve.Grid.rational_grid
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.back_push
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.push_back
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.smooth_back
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.smooth_push
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.swept
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.zone_closed
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.zone_dense
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.material_gradient
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.motion_rate
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.carried_c1
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.along_material
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.thermal_c1
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.total_c1
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.thermal_rate
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.point_eq
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.laws
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.zero_integral
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.variation
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.all_regular
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.exact_flow
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.reverse_equation
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.smooth_of_solution
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.exact_iff
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.transported_value
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.on_shape
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.data_iff
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.to_data
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.same_at
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.same_traces
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_ibvp
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_gap
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.rotation
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_sharp
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.actual_input
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_state
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_certificate
+12. A shearing material domain	evolve_shear	Kasumi.Evolve.Moving.moving_error
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.ball_crossing
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.disagreement
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.outside_band
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.phase_measure
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.frontier_distance
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.translation_dist
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.translated_half
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.jump_strip
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.jump_positive
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.sharp_jump
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.positions
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.generator_lip
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.generator_time
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.transported
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.actual_time
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.self_consistent
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.computed_approx
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.uniform_configuration
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.velocity_error
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.eulerian
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.coupled_bounds
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.probe_shift
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.control_regular
+13. State-dependent motion	evolve_feedback	Kasumi.Evolve.Feedback.controlled
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.small_displacement
+14. Phase uncertainty	evolve_feedback	Kasumi.Evolve.Feedback.classify_phase
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.unit_axis
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.unit_transverse
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.shear_lip
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.offset_deriv
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.drift_deriv
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.time_derivative
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.motion_formula
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.transverse_fixed
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.front_coordinate
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.center_moved
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.offset_bound
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.clearance
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.well_defined
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.scheme
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.approx_lip
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.half_supported
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.certified_radius
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.guarantee
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.anchored
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.exact_third
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.rigid_offset
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.shear_gradient
+15. Certified deformation	evolve_feedback	Kasumi.Evolve.Feedback.TestBody.strain
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.shift_layer
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.shear_volume
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.preserves
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.warp_measure
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.warp_integral
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.exact_warp
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.approx_warp
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.force_eq
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.force_cont
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.acceleration
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.path_cont
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.speed_cont
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.pulled_cont
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.pulled_change
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.can_integrate
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.density_cont
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.exact_integral
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.moment_balance
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.pair_bound
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.paired_integrable
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.moment_estimate
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Transport.moment_error
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.kinetic_c1
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.kinetic_work
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.balance_of_c1
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.pressureless
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.coupled_solution
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.drift_bound
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.energy_scalar
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.kinetic_pair
+16. Weak moment laws	evolve_feedback	Kasumi.Evolve.Feedback.Equations.kinetic_error

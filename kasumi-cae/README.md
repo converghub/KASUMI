@@ -42,10 +42,59 @@ open output/Kasumi-CAE.app
 | 伝熱 `thermal` | 定常速度場を使った移流拡散。加熱壁、熱流束、粘性発熱 | 熱収支、二次要素内の極値、既知の分布との差。温度による流れの変化は扱わない |
 | 自由水面 `water` | KASUMI Transport による三次元の密閉水槽と漂流体。水位、右壁荷重・作用高さ | [圧力補正とセル内の液体配置の不確かさ](docs/water.md)、静水・定在波・水柱崩壊との比較 |
 | 衝撃波 `shock` | 理想気体。くさび、衝撃波管、渦との干渉。圧力、荷重、等エントロピー圧縮からの超過 | [対照計算と格子依存性](docs/shock.md)。渦の熱量差は細分で符号が変わり、増減の判定を保留 |
+| 気液固 `impact` | 有限厚の液層と変形固体。波の伝播と二つの界面での反射、五つの加熱 | [同じ圧力で異なる発熱が可能な条件](../research/records/impact/README.md)、滑り面で追加測定する効果 |
+| 曲面連成 `arc` | 円筒面を横切る衝撃波と移動観測域。表面張力の仕事、渦、固体のせん断 | [許される熱量の組合せ](../research/records/realization/README.md)、比較計算の空間・時間・反復誤差 |
 
 流体力・配管・伝熱の流れには二次速度・一次圧力要素を使う。線形系の自動選択では二次元に連立直接法、三次元に圧力 Schur 補行列の GMRES を使う。二次元は GMRES にも切り替えられる。三次元はメモリ使用量を抑えるため連立直接法を選べない。保存した面流量と、二次要素を厳密に積分した面流量を区別し、重み付き射影と反力への寄与を再検査する。[第19稿](../research/records/force-write/README.md)の例では、流量の誤差を小さくしても抗力の対流項が正しい丸めから外れる。
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
+
+## 三相衝撃と測定の復元
+
+「曲面連成」で「円弧と滑り面を横切る衝撃」を計算し、「八項の復元」を開く。**衝撃、成分間の抵抗、液体と固体それぞれの粘性、界面の滑り**による熱の5項に、比較計算の空間・時間・反復の符号付き誤差を加えた収支を調べられる。「気液固」と「曲面連成」は無次元で、形状と材料則を指定した別々の解族を使う。読み込んだ立体にこの証明をそのまま適用することはできない。
+
+| 読みの組合せ | 復元結果 | 観測後に変えられるもの |
+|---|---|---|
+| 熱積分 2 ＋ 計算 3 | 8項 | 比較計算の層数、時間分割数、反復回数 |
+| 熱積分 5 | 8項 | 同上。熱積分に使う5種類の観測域は固定 |
+| 計算 3 | 数値3項 | 復元先は `target` 行で決まる。物理的な加熱5項はこの表だけでは決まらない |
+
+「観測値と復元先を変更する」から[相殺の例](examples/arc-noisy.csv)を読み込む。対象の層数4、時間分割数8、反復回数2を指定し、「この読みで復元」を押す。合計がほぼゼロでも、[時間項の区間](../research/records/hull/README.md)は正の側にある。インポートした結果は独立した試算として「CSV と証明を保存 · ZIP」で保存する。元の計算を保存する「結果一式」とは内容が異なる。
+
+観測表は16 KiB以下のUTF-8 CSV。読値と絶対誤差に十進数または分数を使い、同じ観測時間（$10^{-14}$ から100）の行を組み合わせる。復元先の層数と時間分割数はそれぞれ1〜100万、反復回数は1〜32。観測時の分割数や反復回数は測定方式が決める。行ごとに誤差を申告できる。[測定計画の最良誤差](../research/records/adaptive/README.md)にはその幅と候補の組合せに仮定がある。
+
+### 元の流れ場を渡さずに復元する
+
+以下は `kasumi-cae` 内で実行する例。通常の計算と検査を行い、以降は観測CSVだけを使う。
+
+```sh
+make setup
+P=build/runtime/bin/python
+D=$(mktemp -d build/measured.XXXXXX)
+"$P" cae.py run arc --preset 0 --out "$D/arc"
+"$P" cae.py verify "$D/arc"
+"$P" cae.py survey --table "$D/arc/arc-mixed.csv" \
+  --layers 4 --steps 8 --sweeps 2 --out "$D/mixed"
+"$P" cae.py verify-survey "$D/mixed"
+cat "$D/mixed/joint.csv"
+"$P" cae.py survey --table examples/arc-noisy.csv --out "$D/noisy"
+"$P" cae.py verify-survey "$D/noisy"
+```
+
+`recovery.csv` は直接の復元、`joint.csv` は全行が同じ物理状態に対応する条件を使った結果。後者の `abs_error` は保存した推定値の誤差上限、`minimax_lower` はどの推定法にも残る最悪誤差の下限を示す。下限が空欄なら未確定。整合性が保留なら上限は条件付きで使う。不整合のときは測定条件と読値を点検する。[不整合例](examples/arc-reject.csv)の計算は終了コード1になる。
+
+### 物性表や速度差から調べる
+
+「加熱範囲」では[物性表](../research/records/caloric/README.md)から、「速度差から推定」では[法線速度の低下量](../research/records/flux/README.md)から、衝撃波による不可逆な加熱を調べる。前者は比エネルギー、後者は熱流束を扱う。上と同じシェルで以下を実行できる。
+
+```sh
+"$P" cae.py thermo --table examples/thermo-known.csv --out "$D/thermo"
+"$P" cae.py verify-thermo "$D/thermo"
+"$P" cae.py flux --gamma 7/5 --rho 1 --drop 1 --mach 2 --out "$D/flux"
+"$P" cae.py verify-flux "$D/flux"
+```
+
+各 `verify-*` は保存内容の検査を行う。これらのコマンドはLeanを起動しない。出力の `Proof.lean` は生成したソースなので、自分の測定表で使うときは[第40稿の再検査手順](../research/records/hull/README.md#手元で確認する)に従い、入力方式に対応する `hull`、`caloric`、`flux` のコンパイル結果を使う。測定精度、物性モデルの妥当性、計測器から入力までの対応は別途確かめる。
 
 ## コマンドで再現する
 
@@ -71,4 +120,4 @@ P=build/runtime/bin/python
 - `make check` で保存データ、Lean 入力の再生成、独立検算、回帰試験を実行する。
 - `make -k studies` で工学的な目標を調べる。未達の例を含むため、今回の一括実行は非ゼロ終了する。
 - `make check-shock-lean MATHLIB_PROJECT=/absolute/path/to/project` で [衝撃波の研究ノート](docs/shock.md)の Lean 部分を検査する。ほかの証明は [research](../research/README.md) から再生する。
-- ブラウザーの操作試験には別途 Playwright と Chromium が必要。`python3 tests/ui.py build/ui-check` を使う。
+- ブラウザーの操作試験には別途 Playwright と Chromium が必要。`python3 tests/ui.py build/ui-check` を使う。速度差からの推定には `python3 tests/ui_flux.py build/flux-check` も使える。WebKit の操作はこのコマンドに `--browser webkit` を追加する。

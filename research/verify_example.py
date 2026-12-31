@@ -1,8 +1,8 @@
-"""Audit a standalone Lean example and its imports with the unmodified paper verifier.
+"""Audit a Lean example and its imports with the unmodified paper verifier.
 
-Recompile the local closure in a private project, including the example's
-main declaration. Executables with the same entry point are kept apart.
-The example must have a #print axioms anchor for every named result.
+Recompile the local closure in a private project. Only the entry file is
+renamed to CheckedExample. Other examples in its import graph keep their
+module names and must also have a #print axioms anchor for every named result.
 """
 import argparse
 import os
@@ -13,20 +13,46 @@ import sys
 import tempfile
 from pathlib import Path
 
-from verify import HERE, PIN, PROOFS, closure, digest, paths
+from verify import HERE, PIN, PROOFS, SOURCES, closure, digest, paths
+
+
+def sources(app):
+    """Resolve example imports first, leaving formal and Mathlib imports to verify.py."""
+    files = {p.stem: p for p in (HERE / "examples").glob("*.lean")}
+    reserved = {p.stem.casefold() for p in SOURCES.glob("*.lean")}
+    reserved.add("checkedexample")
+    examples, imports, visiting = {}, set(), set()
+
+    def visit(name):
+        if name in examples:
+            return
+        if name in visiting:
+            raise ValueError("cyclic example import: " + name)
+        if name.casefold() in reserved:
+            raise ValueError("module name collision: " + name)
+        reserved.add(name.casefold())
+        visiting.add(name)
+        data = files[name].read_bytes()
+        for dep in re.findall(r"^import (\S+)$", data.decode(), re.MULTILINE):
+            if dep in files and re.fullmatch(r"[A-Za-z0-9_]+", dep):
+                visit(dep)
+            else:
+                imports.add(dep)
+        visiting.remove(name)
+        examples[name] = data
+
+    visit(app)
+    local, _ = closure(imports)
+    if any(name.casefold() == "checkedexample" for name in local):
+        raise ValueError("module name collision: CheckedExample")
+    return local, digest(local), examples
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", choices=sorted(p.stem for p in (HERE / "examples").glob("*.lean")))
     app = parser.parse_args().app
-    src = HERE / "examples" / (app + ".lean")
-    data = src.read_bytes()
-    imports = re.findall(r"^import (\S+)$", data.decode(), re.MULTILINE)
-    local, _ = closure(imports)
-    before = digest(local)
-    if "CheckedExample" in local:
-        raise ValueError("module name collision")
+    local, before, examples = sources(app)
     work = HERE / "build"
     work.mkdir(exist_ok=True)
     project = Path(tempfile.mkdtemp(prefix=f"audit-{app}-", dir=work))
@@ -37,7 +63,12 @@ def main():
         shutil.copyfile(PROOFS / path, proofs / path)
     if digest(local, proofs) != before:
         raise RuntimeError("imports changed while taking the snapshot")
-    (formal / "CheckedExample.lean").write_bytes(data)
+    names = list(local)
+    for name, data in examples.items():
+        module = "CheckedExample" if name == app else name
+        (formal / (module + ".lean")).write_bytes(data)
+        names.append(module)
+    key = digest(sorted(names), proofs)
     roots = project / "records" / "example"
     roots.mkdir(parents=True)
     (roots / "roots.txt").write_text("CheckedExample\n")
@@ -50,8 +81,10 @@ def main():
     env["MATHLIB_PROJECT"] = str(Path(env.get("MATHLIB_PROJECT", PROOFS)).resolve())
     subprocess.run([sys.executable, "-B", "verify.py", "example", "--record"],
                    check=True, cwd=project, env=env)
-    if digest(local) != before or src.read_bytes() != data:
+    if sources(app) != (local, before, examples):
         raise RuntimeError("source changed during example audit")
+    if (roots / "audit.txt").read_text().splitlines()[0] != "source-sha256 " + key:
+        raise RuntimeError("replayed sources differ from the snapshot")
     print("Verified", app, roots / "audit.txt")
 
 

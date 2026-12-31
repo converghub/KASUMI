@@ -8,6 +8,7 @@ import time
 import unittest
 from fractions import Fraction
 from hashlib import sha256
+from http.client import HTTPConnection
 from io import BytesIO
 from math import inf, nextafter
 from pathlib import Path
@@ -52,7 +53,9 @@ class Project(unittest.TestCase):
 
     def test_models(self):
         models = self.cli(0, "models")
-        self.assertEqual(set(models), {"aero", "pipe", "thermal", "water", "shock"})
+        self.assertEqual(
+            set(models), {"aero", "pipe", "thermal", "water", "shock", "impact", "arc"}
+        )
         for key, spec in models.items():
             for i, preset in enumerate(spec["presets"]):
                 with self.subTest(model=key, preset=i):
@@ -307,6 +310,46 @@ class Project(unittest.TestCase):
             ):
                 pr.verify(folder)
 
+    def test_arc_slices_on_either_side_of_jump(self):
+        from solvers.arc_fields import FIELDS, frames, samples
+
+        p = pr.select("arc")
+        meta = {"arc": {}, "fields": FIELDS, "dim": 3}
+        with np.errstate(all="raise"):
+            for t in (0, p["duration"]):
+                arrays = samples(p, t, True)
+                np.savez(self.root / "fields.npz", **arrays)
+                for axis, pos, i in [
+                    ("x", 0.5, 1),
+                    ("x", 0.51, 2),
+                    ("x", 0.21, 0),
+                    ("x", 0.7, 2),
+                    ("y", 0.61, int(np.flatnonzero(arrays["y"] == 0.0625)[0])),
+                    ("z", 0.5, len(arrays["z"]) // 2),
+                ]:
+                    req = {"field": "material", "axis": axis, "position": str(pos)}
+                    line, packet = local_server.picture(self.root, meta, req).split(
+                        b"\n", 1
+                    )
+                    info = json.loads(line)
+                    self.assertTrue(info["arc"])
+                    self.assertEqual(info["dtype"], "float64")
+                    self.assertEqual(info["index"], i)
+                    pair = "xyz".replace(axis, "")
+                    self.assertEqual(info["axes"], pair)
+                    expected = [arrays[b] for b in pair] + [
+                        np.take(arrays[name], i, axis="zyx".index(axis)).ravel()
+                        for name in ("material", "u" + pair[0], "u" + pair[1])
+                    ]
+                    np.testing.assert_array_equal(
+                        np.frombuffer(packet, dtype="<f8"), np.concatenate(expected)
+                    )
+            for i in range(4):
+                case = pr.select("arc", i)
+                for _, t in frames(case):
+                    for v in samples(case, t, False).values():
+                        self.assertTrue(np.isfinite(v).all())
+
     def test_movie_slice_axes(self):
         # All axes have different sizes and nonconstant values, so transposition
         # and channel order mistakes in slice extraction are observable.
@@ -339,6 +382,28 @@ class Project(unittest.TestCase):
             np.testing.assert_array_equal(
                 values, np.concatenate(expected).astype("<f4")
             )
+
+    def test_browser_startup_burst(self):
+        # Hold the handler until every linked stylesheet and module has
+        # connected. This reproduces a cold page racing the accept loop.
+        server = self.enterContext(local_server.application(self.root))
+        self.addCleanup(server.jobs.close)
+        pending = []
+        for key, path in server.static.items():
+            if path.suffix not in (".js", ".css"):
+                continue
+            conn = HTTPConnection(*server.server_address, timeout=3)
+            self.addCleanup(conn.close)
+            conn.request("GET", server.prefix + key)
+            pending.append((conn, path))
+        self.assertTrue(pending)
+        server.timeout = 3
+        for _ in pending:
+            server.handle_request()
+        for conn, path in pending:
+            with conn.getresponse() as response:
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.read(), path.read_bytes())
 
     def test_upload_series_and_export(self):
         server = self.enterContext(local_server.application(self.root))

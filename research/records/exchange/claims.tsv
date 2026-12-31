@@ -1,0 +1,115 @@
+theorem	module	declaration
+2. The full equations	exchange	Kasumi.Exchange.material_thermal
+2. The full equations	exchange	Kasumi.Exchange.material_total
+2. The full equations	exchange	Kasumi.Exchange.energy_rate
+2. The full equations	exchange	Kasumi.Exchange.mechanical_rows
+2. The full equations	exchange	Kasumi.Exchange.install_regular
+2. The full equations	exchange	Kasumi.Exchange.install_laws
+2. The full equations	exchange	Kasumi.Exchange.install_interior
+2. The full equations	exchange	Kasumi.Exchange.install_chamber
+2. The full equations	exchange	Kasumi.Exchange.install_compatible
+2. The full equations	exchange	Kasumi.Exchange.install_finite
+2. The full equations	exchange	Kasumi.Exchange.install_weak
+2. The full equations	exchange	Kasumi.Exchange.current_time
+2. The full equations	exchange	Kasumi.Exchange.current_space
+2. The full equations	exchange	Kasumi.Exchange.thermal_c1
+2. The full equations	exchange	Kasumi.Exchange.thermal_rate
+2. The full equations	exchange	Kasumi.Exchange.rate_along
+2. The full equations	exchange	Kasumi.Exchange.exact_path
+2. The full equations	exchange	Kasumi.Exchange.fibre_lip
+2. The full equations	exchange	Kasumi.Exchange.fibre_time
+3. Existence and uniqueness	exchange	Kasumi.Exchange.trajectories
+3. Existence and uniqueness	exchange	Kasumi.Exchange.fibre_match
+3. Existence and uniqueness	exchange	Kasumi.Exchange.attained
+3. Existence and uniqueness	exchange	Kasumi.Exchange.extension_rate
+3. Existence and uniqueness	exchange	Kasumi.Exchange.prescribed_iff
+3. Existence and uniqueness	exchange	Kasumi.Exchange.chamber_unique
+4. Residual bounds	exchange	Kasumi.Exchange.row_identity
+4. Residual bounds	exchange	Kasumi.Exchange.residual_iff
+4. Residual bounds	exchange	Kasumi.Exchange.approximate_path
+4. Residual bounds	exchange	Kasumi.Exchange.full_bound
+5. Constitutive laws	exchange	Kasumi.Exchange.law_continuous
+5. Constitutive laws	exchange	Kasumi.Exchange.law_balanced
+5. Constitutive laws	exchange	Kasumi.Exchange.law_zero
+5. Constitutive laws	exchange	Kasumi.Exchange.law_trace
+5. Constitutive laws	exchange	Kasumi.Exchange.power_gain
+5. Constitutive laws	exchange	Kasumi.Exchange.law_compare
+5. Constitutive laws	exchange	Kasumi.Exchange.law_gap
+5. Constitutive laws	exchange	Kasumi.Exchange.law_limit
+5. Constitutive laws	exchange	Kasumi.Exchange.shifted_sqrt_lip
+5. Constitutive laws	exchange	Kasumi.Exchange.law_regular
+5. Constitutive laws	exchange	Kasumi.Exchange.law_slope
+5. Constitutive laws	exchange	Kasumi.Exchange.law_necessary
+5. Constitutive laws	exchange	Kasumi.Exchange.law_optimal
+5. Constitutive laws	exchange	Kasumi.Exchange.law_singular
+5. Constitutive laws	exchange	Kasumi.Exchange.law_gap_sharp
+6. Exact histories	exchange	Kasumi.Exchange.pulse_c1
+6. Exact histories	exchange	Kasumi.Exchange.path_c1
+6. Exact histories	exchange	Kasumi.Exchange.pulse_nonneg
+6. Exact histories	exchange	Kasumi.Exchange.pulse_rate
+6. Exact histories	exchange	Kasumi.Exchange.path_rate
+6. Exact histories	exchange	Kasumi.Exchange.path_trace
+6. Exact histories	exchange	Kasumi.Exchange.path_total
+6. Exact histories	exchange	Kasumi.Exchange.pulse_bound
+6. Exact histories	exchange	Kasumi.Exchange.path_positive
+6. Exact histories	exchange	Kasumi.Exchange.path_order
+6. Exact histories	exchange	Kasumi.Exchange.active_speed
+6. Exact histories	exchange	Kasumi.Exchange.active_exchange
+6. Exact histories	exchange	Kasumi.Exchange.path_terminal
+6. Exact histories	exchange	Kasumi.Exchange.path_volume_gap
+6. Exact histories	exchange	Kasumi.Exchange.pair_radius
+6. Exact histories	exchange	Kasumi.Exchange.installed
+6. Exact histories	exchange	Kasumi.Exchange.weak_installed
+6. Exact histories	exchange	Kasumi.Exchange.common_data
+6. Exact histories	exchange	Kasumi.Exchange.singular_pair
+6. Exact histories	exchange	Kasumi.Exchange.precise
+6. Exact histories	exchange	Kasumi.Exchange.test_residual
+6. Exact histories	exchange	Kasumi.Exchange.least_residual
+6. Exact histories	exchange	Kasumi.Exchange.current_sum
+7. Failure of uniform control	exchange	Kasumi.Exchange.witness_volume
+7. Failure of uniform control	exchange	Kasumi.Exchange.witness_gap
+7. Failure of uniform control	exchange	Kasumi.Exchange.failure
+7. Failure of uniform control	exchange	Kasumi.Exchange.arbitrarily_small
+7. Failure of uniform control	exchange	Kasumi.Exchange.no_uniform_tolerance
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_regular
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_balanced
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_smooth
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_wall
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_initial
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_track
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_formula
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_ray
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_slope
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_obstruction
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_continuous
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_fibres
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_propagated_wall
+8. Loss of regularity	exchange	Kasumi.Exchange.kink_positive
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_bounds
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_defect
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_c1
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_rate
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_initial
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_wall
+9. Vanishing residuals	exchange	Kasumi.Exchange.rounded_residual
+9. Vanishing residuals	exchange	Kasumi.Exchange.kink_approx
+9. Vanishing residuals	exchange	Kasumi.Exchange.limit_bound
+9. Vanishing residuals	exchange	Kasumi.Exchange.kink_limit
+9. Vanishing residuals	exchange	Kasumi.Exchange.kink_gap
+10. Uniform enclosures	exchange	Kasumi.Exchange.envelope_shift
+10. Uniform enclosures	exchange	Kasumi.Exchange.scalar_envelope
+10. Uniform enclosures	exchange	Kasumi.Exchange.range_balanced
+10. Uniform enclosures	exchange	Kasumi.Exchange.endpoints
+10. Uniform enclosures	exchange	Kasumi.Exchange.endpoint_candidate
+10. Uniform enclosures	exchange	Kasumi.Exchange.chamber_line
+10. Uniform enclosures	exchange	Kasumi.Exchange.share_relation
+10. Uniform enclosures	exchange	Kasumi.Exchange.controlled_flow
+10. Uniform enclosures	exchange	Kasumi.Exchange.box_envelope
+10. Uniform enclosures	exchange	Kasumi.Exchange.power_endpoints
+10. Uniform enclosures	exchange	Kasumi.Exchange.segment_error
+10. Uniform enclosures	exchange	Kasumi.Exchange.energy_endpoints
+10. Uniform enclosures	exchange	Kasumi.Exchange.rate_endpoints
+10. Uniform enclosures	exchange	Kasumi.Exchange.endpoint_covers
+10. Uniform enclosures	exchange	Kasumi.Exchange.covers_iff
+10. Uniform enclosures	exchange	Kasumi.Exchange.class_radius
+10. Uniform enclosures	exchange	Kasumi.Exchange.singular_radius

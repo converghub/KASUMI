@@ -10,7 +10,23 @@
 
 ## 物体に働く力や熱量を調べる
 
-Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波・気液固・曲面連成を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+
+## 実際の加熱と数値計算の誤差を分ける
+
+[曲面連成の例題](kasumi-cae/README.md#三相衝撃と測定の復元)では、せん断のある流れと衝撃波、表面張力、固体の変形を扱います。熱積分2件と比較計算3件を保存し、観測表だけから5種類の加熱と空間・時間・反復の誤差を復元できます。[第40稿](research/records/hull/README.md)では保存した値の誤差上限と、同じ測定では区別できない解から求まる下限を示します。[第41稿](research/records/adaptive/README.md)では、全格子の出力を知った場合と同じ最悪誤差に5回の測定で届く条件を証明しました。対象は[所定の解族](research/records/realization/README.md)です。読み込んだ任意の形状に対する場全体の誤差は未保証です。
+
+[第42稿](research/records/general/README.md)では、[複数の移動面を含む成分別の弱形式](research/examples/general_mask.lean#L980)を証明しました。[全11成分を軸方向の抗力で結んだ解](research/examples/general_link.lean#L754)でも、合算流束が時空全体で一致したまま流体と固体の発熱配分が変わります。[日英デモ](research/examples/general.html)で測定点の位置や精度を変えると、区別できない二つの解と最良の誤差上限が分かります。[復元ツール](research/examples/general_report.py)は入力区間と総和の不確かさを使い、合計を守る推定値と誤差上限のLean証明を生成します。
+
+[第43稿](research/records/evolve/README.md)では、三成分の熱交換モデルで同じ初期値と境界値から複数の解が生じる例と、解が一意になる必要十分条件を示しました。[格子計算ツール](research/examples/evolve.py)と[検査コマンド](research/verify_evolve.py)で、せん断する領域の全点について熱エネルギーと交換率の誤差上限を確認できます。[界面に応じて速度が変わる別の運動則](research/examples/evolve_feedback.lean#L596)では、所定の初期境界の族に対し、位置・速度・界面の誤差を無次元で1/2000以内に抑えました。一般のCAE出力には別の検証が必要です。
+
+[第44稿](research/records/kinetic/README.md)では、体積ゼロの点を一つ加えるだけで、境界との距離から決まる力が変わり、同じ初期状態から異なる運動が生じる例を示しました。三次元の無圧モデルで、物質のある領域の境界を使うと[形状と速度が一意に決まります](research/examples/kinetic.lean#L547)。[箱の照会ツール](research/examples/kinetic.py)は位置と速度の誤差上限を1/23,000,000とし、内外を保証できない点では判定を保留します。
+
+[第45稿](research/records/euler/README.md)は、三次元の無圧せん断流で質量・運動量の収支とエネルギー不等式から各相の運動を復元し、領域のずれを含む運動量の誤差を評価します。[第46稿](research/records/exchange/README.md)は、力学を固定した三相の51式で、同じ熱交換則と初期・壁条件を満たす二解を構成します。指定した交換則の範囲で、全候補に共通するエネルギーと交換率の限界を証明しました。[計算例](research/examples/exchange.py)では残差と誤差を有理数で比べられます。
+
+[第47稿](research/records/validation/README.md)では、参照解を使わずに、計算した場の近くに解が一つだけあることを保証する[十分条件](research/examples/validation.lean#L1060)を証明しました。衝撃波の位置ずれを体積で見積もり、場の誤差と5種類の加熱、空間・時間・反復停止の誤差を同じ解について評価します。適用には、更新の安定性と各方程式の残差などを候補の範囲全体で確かめる必要があります。
+
+[第48稿](research/records/onset/README.md)では、同じ初期・側面データ、正の温度とエントロピー生成、5種類の加熱がそろっても、固体から液体へ移る熱量を一意に決められない例を証明しました。力学を指定したこの解族では、終端のエントロピー密度を空間全体で測れば過去の各相を復元でき、観測誤差に応じた[最小の最悪誤差](research/examples/onset.lean#L370)も求まります。
 
 ## 5種類の熱を測れば、渦の強さが分かるか
 

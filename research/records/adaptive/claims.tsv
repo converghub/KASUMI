@@ -1,0 +1,62 @@
+theorem	module	declaration
+2 Proposition 1	ImpactAdaptiveCone	Kasumi.Impact.Port.Adaptive.initial
+2 Proposition 1	ImpactAdaptiveCone	Kasumi.Impact.Port.Adaptive.cube
+2 Proposition 1	ImpactAdaptiveCone	Kasumi.Impact.Port.Adaptive.space_at
+2 Proposition 1	ImpactAdaptiveCone	Kasumi.Impact.Port.Adaptive.deep
+2 Proposition 1	ImpactAdaptiveLaboratory	Kasumi.Impact.Port.Adaptive.extend
+2 Proposition 1	ImpactAdaptiveLaboratory	Kasumi.Impact.Port.Adaptive.range_iff
+2 Proposition 1	ImpactAdaptiveLaboratory	Kasumi.Impact.Port.Adaptive.in_lab
+2 Proposition 1	ImpactAdaptiveLaboratory	Kasumi.Impact.Port.Adaptive.lab_room
+2 Proposition 1	ImpactAdaptiveLaboratory	Kasumi.Impact.Port.Adaptive.broad
+4 Lemma 2	ImpactAdaptiveHistory	Kasumi.Impact.Port.Adaptive.local_bound
+4 Lemma 2	ImpactAdaptiveEscape	Kasumi.Impact.Port.Adaptive.trap
+4 Lemma 2	ImpactAdaptiveEscape	Kasumi.Impact.Port.Adaptive.balance
+4 Lemma 2	ImpactAdaptiveSlack	Kasumi.Impact.Port.Adaptive.star
+4 Lemma 2	ImpactAdaptiveSlack	Kasumi.Impact.Port.Adaptive.room_bound
+4 Lemma 2	ImpactAdaptiveSlack	Kasumi.Impact.Port.Adaptive.trade
+4 Lemma 2	ImpactAdaptiveSlack	Kasumi.Impact.Port.Adaptive.exact_trade
+5 Lemma 3	ImpactAdaptiveSplit	Kasumi.Impact.Port.Adaptive.expansion
+5 Lemma 3	ImpactAdaptiveSplit	Kasumi.Impact.Port.Adaptive.signed_apply
+5 Lemma 3	ImpactAdaptiveSplit	Kasumi.Impact.Port.Adaptive.free_apply
+5 Lemma 3	ImpactAdaptiveSplit	Kasumi.Impact.Port.Adaptive.represented
+5 Lemma 3	ImpactAdaptiveWeights	Kasumi.Impact.Port.Adaptive.charge_bound
+5 Lemma 3	ImpactAdaptiveWeights	Kasumi.Impact.Port.Adaptive.shifted
+5 Lemma 3	ImpactAdaptiveWeights	Kasumi.Impact.Port.Adaptive.centered
+5 Lemma 3	ImpactAdaptiveBudget	Kasumi.Impact.Port.Adaptive.budget_iff
+5 Lemma 3	ImpactAdaptiveBudget	Kasumi.Impact.Port.Adaptive.exact_budget
+5 Lemma 3	ImpactAdaptiveBudget	Kasumi.Impact.Port.Adaptive.residual_budget
+5 Lemma 3	ImpactAdaptiveBudget	Kasumi.Impact.Port.Adaptive.weaken
+6 Theorem 4	ImpactAdaptiveFrontier	Kasumi.Impact.Port.Adaptive.frontier
+6 Theorem 4	ImpactAdaptiveFrontier	Kasumi.Impact.Port.Adaptive.global_frontier
+6 Theorem 4	ImpactAdaptiveStatic	Kasumi.Impact.Port.Adaptive.listed
+6 Theorem 4	ImpactAdaptiveStatic	Kasumi.Impact.Port.Adaptive.same_list
+6 Theorem 4	ImpactAdaptiveStatic	Kasumi.Impact.Port.Adaptive.compile
+6 Theorem 4	ImpactAdaptiveStatic	Kasumi.Impact.Port.Adaptive.linearize
+6 Theorem 4	ImpactAdaptiveRobust	Kasumi.Impact.Port.Adaptive.realize
+6 Theorem 4	ImpactAdaptiveRobust	Kasumi.Impact.Port.Adaptive.fresh_frontier
+6 Theorem 4	ImpactAdaptiveTrace	Kasumi.Impact.Port.Adaptive.fixed
+6 Theorem 4	ImpactAdaptiveTrace	Kasumi.Impact.Port.Adaptive.inspect
+6 Theorem 4	ImpactAdaptiveTrace	Kasumi.Impact.Port.Adaptive.repeated
+6 Theorem 4	ImpactAdaptiveInstrument	Kasumi.Impact.Port.Adaptive.truth_eq
+6 Theorem 4	ImpactAdaptiveInstrument	Kasumi.Impact.Port.Adaptive.transfer
+6 Theorem 4	ImpactAdaptiveInstrument	Kasumi.Impact.Port.Adaptive.unrestricted
+6 Theorem 4	ImpactAdaptiveInstrument	Kasumi.Impact.Port.Adaptive.physical_frontier
+7-8 Theorems 5 and 6	ImpactAdaptivePrice	Kasumi.Impact.Port.Adaptive.entry
+7-8 Theorems 5 and 6	ImpactAdaptivePrice	Kasumi.Impact.Port.Adaptive.lower
+7-8 Theorems 5 and 6	ImpactAdaptivePrice	Kasumi.Impact.Port.Adaptive.price
+7-8 Theorems 5 and 6	ImpactAdaptivePrice	Kasumi.Impact.Port.Adaptive.joint
+7-8 Theorems 5 and 6	ImpactAdaptiveAll	Kasumi.Impact.Port.Adaptive.five_values
+7-8 Theorems 5 and 6	ImpactAdaptiveAll	Kasumi.Impact.Port.Adaptive.table_trade
+7-8 Theorems 5 and 6	ImpactAdaptiveAll	Kasumi.Impact.Port.Adaptive.full_price
+7-8 Theorems 5 and 6	ImpactAdaptiveMixed	Kasumi.Impact.Port.Adaptive.hardware
+7-8 Theorems 5 and 6	ImpactAdaptiveMixed	Kasumi.Impact.Port.Adaptive.bound_iff
+7-8 Theorems 5 and 6	ImpactAdaptiveMixed	Kasumi.Impact.Port.Adaptive.guaranteed
+7-8 Theorems 5 and 6	ImpactAdaptiveMixed	Kasumi.Impact.Port.Adaptive.always
+9 Theorem 7	ImpactAdaptiveReach	Kasumi.Impact.Port.Adaptive.transport
+9 Theorem 7	ImpactAdaptiveReach	Kasumi.Impact.Port.Adaptive.available
+9 Theorem 7	ImpactAdaptiveReach	Kasumi.Impact.Port.Adaptive.tilted
+9 Theorem 7	ImpactAdaptiveReach	Kasumi.Impact.Port.Adaptive.outside
+9 Theorem 7	ImpactAdaptiveCount	Kasumi.Impact.Port.Adaptive.rank_trace
+9 Theorem 7	ImpactAdaptiveCount	Kasumi.Impact.Port.Adaptive.needed
+9 Theorem 7	ImpactAdaptiveCount	Kasumi.Impact.Port.Adaptive.at_least_five
+9 Theorem 7	ImpactAdaptiveCount	Kasumi.Impact.Port.Adaptive.five

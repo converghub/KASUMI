@@ -1,0 +1,530 @@
+theorem	module	declaration
+2. The constituent equations	carrier	Kasumi.Carrier.cold
+2. The constituent equations	carrier	Kasumi.Carrier.hot
+2. The constituent equations	carrier	Kasumi.Carrier.unchanged
+2. The constituent equations	carrier	Kasumi.Carrier.coincide
+2. The constituent equations	carrier	Kasumi.Carrier.increment_c1
+2. The constituent equations	carrier	Kasumi.Carrier.supply_sum
+2. The constituent equations	carrier	Kasumi.Carrier.exchange_sum
+2. The constituent equations	carrier	Kasumi.Carrier.thermal_eq
+2. The constituent equations	carrier	Kasumi.Carrier.total_eq
+2. The constituent equations	carrier	Kasumi.Carrier.regular_field
+2. The constituent equations	carrier	Kasumi.Carrier.total_increment
+2. The constituent equations	carrier	Kasumi.Carrier.rate_neg
+2. The constituent equations	carrier	Kasumi.Carrier.stream_eq
+2. The constituent equations	carrier	Kasumi.Carrier.stream_product
+2. The constituent equations	carrier	Kasumi.Carrier.carry_rate
+2. The constituent equations	carrier	Kasumi.Carrier.regular
+2. The constituent equations	carrier	Kasumi.Carrier.balance_rows
+2. The constituent equations	carrier	Kasumi.Carrier.interior_iff
+2. The constituent equations	carrier	Kasumi.Carrier.defect
+2. The constituent equations	carrier	Kasumi.Carrier.residual_bound
+2. The constituent equations	carrier	Kasumi.Carrier.trace_eq
+2. The constituent equations	carrier	Kasumi.Carrier.same_face
+2. The constituent equations	carrier	Kasumi.Carrier.transmission
+2. The constituent equations	carrier	Kasumi.Carrier.surface_heat
+2. The constituent equations	carrier	Kasumi.Carrier.sheets
+2. The constituent equations	carrier	Kasumi.Carrier.compatible
+2. The constituent equations	carrier	Kasumi.Carrier.solution_iff
+8. The balance data do not select a history	carrier	Kasumi.Carrier.mixed_sum
+8. The balance data do not select a history	carrier	Kasumi.Carrier.thermal_sum
+8. The balance data do not select a history	carrier	Kasumi.Carrier.total_sum
+8. The balance data do not select a history	carrier	Kasumi.Carrier.snapshot
+8. The balance data do not select a history	carrier	Kasumi.Carrier.volume_heat
+8. The balance data do not select a history	carrier	Kasumi.Carrier.finite
+8. The balance data do not select a history	carrier	Kasumi.Carrier.reversible
+8. The balance data do not select a history	carrier	Kasumi.Carrier.admissible
+8. The balance data do not select a history	carrier	Kasumi.Carrier.weak
+8. The balance data do not select a history	carrier	Kasumi.Carrier.stream_regular
+8. The balance data do not select a history	carrier	Kasumi.Carrier.stream_flat
+8. The balance data do not select a history	carrier	Kasumi.Carrier.stream_test
+8. The balance data do not select a history	carrier	Kasumi.Carrier.stream_silent
+8. The balance data do not select a history	carrier	Kasumi.Carrier.stream_action
+8. The balance data do not select a history	carrier	Kasumi.Carrier.term
+8. The balance data do not select a history	carrier	Kasumi.Carrier.growth
+8. The balance data do not select a history	carrier	Kasumi.Carrier.outflow
+8. The balance data do not select a history	carrier	Kasumi.Carrier.eight
+8. The balance data do not select a history	carrier	Kasumi.Carrier.weak_blind
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.rate_cont
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.rate_ae
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.rate_on
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.solution_univ_iff
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.invalid
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.row_identity
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.row_bound
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.within_iff
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.within_univ_iff
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.recover_c1
+9. Small residuals near a change of uniqueness	carrier	Kasumi.Carrier.exact_regular_iff
+4. Positive temperatures and the entropy test	carrier	Kasumi.Carrier.advect_log
+4. Positive temperatures and the entropy test	carrier	Kasumi.Carrier.entropy_rates
+4. Positive temperatures and the entropy test	carrier	Kasumi.Carrier.entropy_production
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.unchanged
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.smooth
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.regular
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.currents
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.offset_rate
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.material_derivative
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.no_heat
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.sliding_lower
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.positive
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.interior
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.trace
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.face_eq
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.surfaces
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.solution
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.finite
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.admissible
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.physical_congr
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.physical_eq
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.gradient
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.fourier
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.entropy_flux
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.entropy_transport
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.entropy_rate
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.entropy_identity
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.thermal_increment
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.slide_regular
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.thermal
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.supply_nonnegative
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.production
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.normal_entropy
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.entropy_jump
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.material_entropy
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.sliding_entropy
+4. Positive temperatures and the entropy test	positive_slide	Kasumi.PositiveSlide.surface_production
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.label_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.gate_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.beta_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.power_c1
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_continuous
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.label_along
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.beta_along
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_along
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_rate
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_along
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_rate
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.gate_bounds
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.beta_bounds
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_bounds
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_nonneg
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_nonneg
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_le
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_bounds
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.power_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.gate_wall
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.beta_wall
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_trace
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_trace
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_trace
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.power_trace
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_trace
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.label_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.beta_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.amp_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.path_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.power_center
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_active
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_stopped
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.stopped_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.pair_positive
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_nonneg
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_ordered
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.entropy_production
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_shape
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.active_nonneg
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.active_step
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.cut_bin
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.cut_active
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.cut_stopped
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.cut_step
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.root_mono
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.root_lower
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.root_increment
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.forward_slope
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.reverse_slope
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.shape_lip
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.gain_nonneg
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_lipschitz
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.uniform_gain
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.uniform_lipschitz
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.split_isometry
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.split_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.shape_interior
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.onset_lower
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.cutoff_lower
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.minimum_lipschitz
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.law_singular
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.peak_polynomial
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_sharp
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.peak_label
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.peak_speed
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.speed_reached
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.uniform_sharp
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.sharp_bound
+5. A law driven by the two actual energies	trigger	Kasumi.Trigger.stopped_max
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_closed
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_interior
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.inward_zero
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.inward_label
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_dense
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_ae
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_volume
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.terminal_mem
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.peak_mem
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.amp_tube
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.path_tube
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.power_tube
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.path_max_ae
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.power_max_ae
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.stopped_max_ae
+10. Estimating two fields with one history	trigger	Kasumi.Trigger.tube_gain_ae
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.base_pos
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.active_source
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.active
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.at_rest
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.stopped
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.source_continuous
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.here
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.clock
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.keep
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.along_line
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.clock_rate
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.current_nonnegative
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.current_upper
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.current_eq
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.clock_mono
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.increasing
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.nonnegative
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.upper_aux
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.upper
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.clipped
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.active_rate
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.root_progress
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.positive_branch
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.threshold
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.classify
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.scalar
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.branch
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.dominant
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.power_bound
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.determined
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.time_line
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.wait_zero
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.wait_c1
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.waiting
+7. Deriving the scalar evolution from energy	ignition	Kasumi.Ignition.attainable
+8. The balance data do not select a history	ignition	Kasumi.Ignition.coupled
+8. The balance data do not select a history	ignition	Kasumi.Ignition.physical
+8. The balance data do not select a history	ignition	Kasumi.Ignition.fit
+8. The balance data do not select a history	ignition	Kasumi.Ignition.fitted_iff
+8. The balance data do not select a history	ignition	Kasumi.Ignition.identical_data
+8. The balance data do not select a history	ignition	Kasumi.Ignition.observed
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.defect_iff
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.rest_error
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.false_solution
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.exact_gap
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.cell_gap
+9. Small residuals near a change of uniqueness	ignition	Kasumi.Ignition.no_uniform_accuracy
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.track
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.track_cont
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.track_bound
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.track_power
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.along_value
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.diameters
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.box_bound
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.independent
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.covers_everywhere
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.root_source
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.factor_range
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.endpoint
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.peak_clock
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.two_samples
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.required
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.necessary
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.trial_bounds
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.sufficient
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.pareto
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.joint_interval
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.fastest_interval
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.joint_optimal
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.power_optimal
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.energy_optimal
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.error_tradeoff
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.close_iff
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.center_equiv
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.center_region
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.one_center
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.possible_energies
+10. Estimating two fields with one history	ignition_fit	Kasumi.Ignition.unique_future
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.basis_zero
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.mirror
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.smoothed_flat
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.smoothed_constant
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.constant_ae
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.mask_locallyIntegrable
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.mask_test
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.local_mask
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.mask_on
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.mask_value
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.glue_local
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.glue_support
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.live_interior
+6. Thermal transmission on measurable cells	contact_values	Kasumi.ContactValues.glue
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.pasting
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.charged
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.region_closed
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.typical
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.upgrade
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.value
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.fill
+6. Thermal transmission on measurable cells	ignition_cells	Kasumi.Ignition.Piecewise.transport
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.energy_smooth
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.offset_smooth
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.flux_cont
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.as_increment
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.from_energy
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.rates
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.transmits
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.continuous_joined
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.across
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.read
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.part_cont
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.pair_rate
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.initial_pair
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.sum_law
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.flux
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.trace_along
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.trajectory
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.two_values
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.pair_at
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.determined_pair
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.actual
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.recovers
+7. Deriving the scalar evolution from energy	ignition_cells	Kasumi.Ignition.Piecewise.possible
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.against_track
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.consistent
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.risk_iff
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.free_equiv
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.free_region
+10. Estimating two fields with one history	ignition_cells	Kasumi.Ignition.Piecewise.free_joint
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.pair
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.zones
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.measurable
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.phases
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.connected
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.coefficient
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.realize
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.partition
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.center
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.front_values
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.material
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.event
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.warm
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.positive
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.admissible
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.solution
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.universal
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.identical
+3. A shock, two sliding fluids and eight shears	onset_base	Kasumi.Onset.window
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.advection
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_smooth
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_balance
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_normal
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_parameters
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_surface
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_reduction
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.gas_jump
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_energy
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_specific
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_stream
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_jump
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.stream_product
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.temperature_smooth
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_positive
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_regular
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_balance
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.cross_eq
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.cross_nonnegative
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.shear_nonnegative
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.mixed_sum
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_energy
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_eq
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_near
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_regular
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_rate
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.slide_jump
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.group
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.total_jump
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.surface
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.regular
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.total_regular
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.total_rate
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.bulk
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weighted_test
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weighted_product
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weighted_integrable
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.local_form
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.strict_body
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weak_balance
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weak_positive
+4. Positive temperatures and the entropy test	onset_entropy	Kasumi.Onset.Entropy.weak_nonnegative
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.slide_constant
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.mixed_diff
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.read_eq
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.product_zero
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.product_step
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.product_pos
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.product_strict
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.rise_strict
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.rise_zero
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.rise_diff
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.secant
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.slope_pos
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.slope_anti
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.slope_cont
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.ordered_bounds
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.bounds
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.best
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.raw_rise
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.range
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.from_data
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.strip
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.limit_bound
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.any_law
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.attainable
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.feasible
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.envelope
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.best_readout
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.center_error
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.minimax
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.slope_base
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.floor_pos
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.tube_slope
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.central_live
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.tube_ae_le
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.gains_everywhere
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.site_gain
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.gains_necessary
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.gains_sufficient
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.tube_best
+11. Calibrating the entropy measurement	onset_readout	Kasumi.Onset.Entropy.inverse_gain
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.product_mono
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.gap_min
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.left_spec
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.width_bound
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.scaled_step
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.scaled
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.estimate_range
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.estimate_bounds
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.estimate_global
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.estimate_spec
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.left_gap
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.worst
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.optimal
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.radius_bounds
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.diameter
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.saturation
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.noiseless
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.radius_scale
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.left_limit
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.radius_sandwich
+14. The exact worst error for a spatial record	onset_noise	Kasumi.Onset.Entropy.radius_limit
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.site_upper
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.site_nonnegative
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.rise_continuous
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.overlap
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.site_lower
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.site_minimax
+15. A second experiment with local sensors	onset_noise	Kasumi.Onset.Entropy.site_limit
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.open_flank
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.seen
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.live
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.detected
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.crossing
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.common
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.law
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.bifurcation
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.not_unique
+8. The balance data do not select a history	onset_bounds	Kasumi.Onset.sharp_energy
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.determined
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.tradeoff
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.simultaneous
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.relaxation
+9. Small residuals near a change of uniqueness	onset_bounds	Kasumi.Onset.radius
+9. Small residuals near a change of uniqueness	onset_bounds	Kasumi.Onset.near_miss
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.restriction
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.threshold
+10. Estimating two fields with one history	onset_bounds	Kasumi.Onset.separate
+8. The balance data do not select a history	onset_slab	Kasumi.Onset.closed
+8. The balance data do not select a history	onset_slab	Kasumi.Onset.included
+8. The balance data do not select a history	onset_slab	Kasumi.Onset.sharp_region
+8. The balance data do not select a history	onset_slab	Kasumi.Onset.sharp_radius
+8. The balance data do not select a history	onset_slab	Kasumi.Onset.obstruction
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.actual_region
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.extract
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.reduce
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.unique
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.complete
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.liquid_congr
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.onset
+7. Deriving the scalar evolution from energy	onset_slab	Kasumi.Onset.criterion
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.back_exact
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.back_mono
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.back_gain
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.backward
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.terminal_norm
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.trace_density
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.calibrated
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.decode
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.one_slice
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.continuous_place
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.place_eq
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.off_plane
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.side
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.top_range
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.sensitivity_pos
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.terminal_range
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.observed_slice
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.rooted
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.log_gain
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.source_gain
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.slice_bound
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.slice_unique
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.local_bound
+12. Backwards along a material trajectory	onset_slab	Kasumi.Onset.resolved
+13. An observation defined almost everywhere	onset	Kasumi.Onset.clean_congr
+13. An observation defined almost everywhere	onset	Kasumi.Onset.clean_bound
+13. An observation defined almost everywhere	onset	Kasumi.Onset.baseline_eq
+13. An observation defined almost everywhere	onset	Kasumi.Onset.level_one
+13. An observation defined almost everywhere	onset	Kasumi.Onset.top_mem
+13. An observation defined almost everywhere	onset	Kasumi.Onset.identity
+13. An observation defined almost everywhere	onset	Kasumi.Onset.sound
+13. An observation defined almost everywhere	onset	Kasumi.Onset.infer_congr
+13. An observation defined almost everywhere	onset	Kasumi.Onset.cap_range
+13. An observation defined almost everywhere	onset	Kasumi.Onset.back_range
+13. An observation defined almost everywhere	onset	Kasumi.Onset.infer_bounds
+13. An observation defined almost everywhere	onset	Kasumi.Onset.certifies
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.amplitude_c1
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.amplitude_nonneg
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.selected
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.scaled_value
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.cap_le
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.at_center
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.scale_choice
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.small_gap
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.explicit_matches
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.common_record
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.necessary_width
+14. The exact worst error for a spatial record	onset	Kasumi.Onset.nonlocal
+13. An observation defined almost everywhere	onset	Kasumi.Onset.swap_history
+13. An observation defined almost everywhere	onset	Kasumi.Onset.reconstruct
+13. An observation defined almost everywhere	onset	Kasumi.Onset.asymptotic
+13. An observation defined almost everywhere	onset	Kasumi.Onset.saturation
+13. An observation defined almost everywhere	onset	Kasumi.Onset.exact_record

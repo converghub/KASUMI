@@ -1,0 +1,384 @@
+.surveyControls,
+.surveyFile,
+.surveyTarget,
+.surveyHeading,
+.surveyKey {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.surveyControls {
+  margin: 0 0 14px;
+  gap: 8px;
+}
+.surveyControls span {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 11px;
+}
+.survey button {
+  padding: 6px 11px;
+  font-size: 12px;
+  border-radius: 6px;
+  color: var(--primary);
+  background: #edf6f4;
+}
+.survey button:hover {
+  background: #d5eae5;
+}
+.survey [aria-pressed='true'],
+.survey button[type='submit'] {
+  background: var(--primary);
+  color: #fff;
+}
+.survey button:disabled {
+  opacity: 0.62;
+}
+#panel:has(.survey) {
+  container-type: inline-size;
+}
+.surveyCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.surveyStale .surveyHeading strong::after {
+  content: ' · 更新前';
+  color: var(--amber);
+}
+.surveyStale button:disabled {
+  cursor: not-allowed;
+}
+#panel .surveyConsistent {
+  color: var(--primary);
+}
+.surveyCards > div {
+  min-width: 0;
+}
+.surveyHeading,
+.surveyKey {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.surveyHeading {
+  margin-bottom: 8px;
+}
+.surveyHeading strong {
+  font-size: 14px;
+}
+.surveyHeading span,
+.surveySave,
+.surveyStatus {
+  font-size: 11px;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+.surveyLine {
+  display: grid;
+  grid-template-columns: minmax(5.5em, 1fr) minmax(105px, 1.9fr) minmax(100px, 1.3fr);
+  gap: 7px;
+  align-items: baseline;
+  font-size: 12px;
+  padding: 5px 0;
+  border-top: 1px solid #e9eeee;
+}
+.surveyLine.head {
+  color: var(--mute);
+  font-size: 11px;
+  border: 0;
+}
+.surveyLine > *:not(:first-child) {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.surveyLine:not(.head) > *:not(:first-child),
+.surveyKey b,
+.surveyMark b {
+  font: 12px/1.55 var(--mono);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.surveyLine:not(.head) b,
+.surveyKey b {
+  color: var(--primary);
+}
+.surveyLine.boundary {
+  border-top: 1px solid #acc3c1;
+  margin-top: 3px;
+}
+.surveyPlot {
+  padding: 9px 12px;
+  background: #f3f7f7;
+  border-radius: 6px;
+  margin: 0 0 6px;
+}
+.surveyMark {
+  display: grid;
+  grid-template-columns: 5em 1fr 9em;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 2px 0;
+}
+.surveyTrack {
+  display: block;
+  position: relative;
+  height: 19px;
+}
+.surveyTrack::before,
+.surveyTrack i {
+  content: '';
+  position: absolute;
+  display: block;
+}
+.surveyTrack::before {
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: #92a6ae;
+}
+.surveyTrack i {
+  top: 4px;
+  bottom: 4px;
+}
+.surveyTrack .negative {
+  right: 50%;
+  background: #b55622;
+  border-radius: 3px 0 0 3px;
+}
+.surveyTrack .positive {
+  left: 50%;
+  background: #008778;
+  border-radius: 0 3px 3px 0;
+}
+.surveyKey {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.surveyKey b {
+  max-width: 100%;
+  font-weight: 600;
+}
+.surveyPlot .surveyKey {
+  margin: 7px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.survey details,
+.arcMaterial {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.survey summary,
+.arcMaterial summary {
+  font-size: 12px;
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 600;
+}
+.surveyFile {
+  margin: 12px 0 0;
+}
+.survey textarea {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  resize: vertical;
+  padding: 9px;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: 12px/1.6 var(--mono);
+}
+.surveyTarget {
+  align-items: end;
+  gap: 8px;
+}
+.surveyTarget label {
+  flex: 1 1 87px;
+  color: var(--mute);
+  font-size: 12px;
+  max-width: 135px;
+}
+.surveyTarget input {
+  width: 100%;
+}
+.surveyStatus,
+.surveySave {
+  display: block;
+  margin-top: 5px;
+}
+.surveyStatus:empty,
+.surveySave:empty {
+  display: none;
+}
+.surveySave,
+.surveyStatus.failed,
+#panel .surveyCancel {
+  color: var(--amber);
+}
+#panel .surveyCancel {
+  background: #fff5e7;
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+@container (max-width:800px) {
+  .surveyCards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@container (max-width:465px) {
+  .surveyLine:not(.head) {
+    grid-template-columns: minmax(5.5em, 1fr) minmax(90px, 2fr);
+    gap: 1px;
+  }
+  .surveyLine.head {
+    display: none;
+  }
+  .surveyLine:first-of-type + div {
+    border-top: 0;
+  }
+  .surveyLine:not(.head) > span:first-child {
+    grid-row: span 2;
+  }
+  .surveyLine:not(.head) > b::before {
+    content: '誤差 ≤ ';
+    font: 11px system-ui;
+  }
+  .surveyLine.boundary {
+    margin-top: 1px;
+  }
+  .surveyMark {
+    grid-template-columns: 4.5em 1fr 8em;
+  }
+  .surveyMark b {
+    font-size: 11px;
+  }
+  .surveyControls {
+    gap: 5px;
+  }
+  .surveyControls span {
+    display: none;
+  }
+  .surveyControls button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+.jointIntro:not([hidden]),
+.jointSurvey:not([hidden]) {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f5faf9;
+  border: 1px solid #dbeae6;
+  border-radius: 8px;
+  color: var(--fg);
+}
+.jointIntro:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.jointIntro span {
+  font-size: 12px;
+  color: var(--mute);
+  margin-right: auto;
+}
+.jointIntro button:first-of-type,
+.jointSurvey .surveyHeading button {
+  color: white;
+  background: var(--primary);
+}
+.jointIntro button:first-of-type:hover,
+.jointSurvey .surveyHeading button:hover {
+  background: #005d51;
+}
+.jointLine {
+  display: grid;
+  grid-template-columns: minmax(6em, 1fr) minmax(0, 1.64fr) repeat(2, minmax(0, 1.22fr)) minmax(
+      4.5em,
+      0.65fr
+    );
+  gap: 7px;
+  border-top: 1px solid #deebe8;
+  padding: 6px 0;
+  font: 12px/1.5 var(--mono);
+  text-align: right;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.jointLine > span:first-child {
+  text-align: left;
+  font: 12px/1.5 system-ui;
+}
+.jointHead {
+  font: 11px/1.5 system-ui;
+  color: var(--mute);
+}
+.jointLine b,
+.jointRatio.improved {
+  color: var(--primary);
+  font-weight: 600;
+}
+.jointLine[data-component='space'] {
+  border-top-color: #a5c6bf;
+}
+@container (max-width:750px) {
+  .jointHead {
+    display: none;
+  }
+  .jointLine[data-component] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 10px;
+    grid-template-areas: 'label ratio' 'value value' 'floor ceiling';
+  }
+  .jointLine > span:first-child {
+    grid-area: label;
+    font-weight: 600;
+  }
+  .jointLine > span:nth-child(2) {
+    grid-area: value;
+  }
+  .jointLine > span:nth-child(3) {
+    grid-area: floor;
+  }
+  .jointLine > b {
+    grid-area: ceiling;
+  }
+  .jointRatio {
+    grid-area: ratio;
+  }
+  .jointLine > :not(:first-child)::before {
+    font: 11px/1.5 system-ui;
+    color: var(--mute);
+    margin-right: 6px;
+  }
+  .jointLine > span:nth-child(2)::before {
+    content: '推定値';
+  }
+  .jointLine > span:nth-child(3)::before {
+    content: '下限';
+  }
+  .jointLine > b::before {
+    content: '上限';
+  }
+  .jointRatio::before {
+    content: '従来比';
+  }
+}
+@container (max-width:440px) {
+  .jointLine[data-component] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'label ratio' 'value value' 'floor floor' 'ceiling ceiling';
+  }
+  .jointLine > :not(:first-child, .jointRatio)::before {
+    float: left;
+  }
+}

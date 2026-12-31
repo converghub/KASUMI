@@ -1,0 +1,783 @@
+theorem	module	declaration
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.regular
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.first
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.second
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.gradient
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.strictly
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.stable
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.tight
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.chart
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.thermal_rate
+2 One material and its balance laws	ImpactDiffuseFrontEnergy	Kasumi.Impact.Atlas.DiffuseFront.pressure_rate
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.elastic_physical
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.elastic_energy
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.rate
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.slope_elastic
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.rank_size
+2 One material and its balance laws	ImpactDiffuseFrontSolid	Kasumi.Impact.Atlas.DiffuseFront.rank_positive
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.stretch_pos
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.specific
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.orientation
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.reference_mass
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.flow_rate
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.physical_volume
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.reference
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.state
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.reference_kinematics
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.no_work
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.no_loss
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.pressure_varies
+2 One material and its balance laws	ImpactDiffuseFrontBody	Kasumi.Impact.Atlas.DiffuseFront.activated
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.volume_eq
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.orientation
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.reference_mass
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.flow_rate
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.reference
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.stored_energy
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.field
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.gradient
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_work
+2 One material and its balance laws	ImpactDiffuseFrontShearBody	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_loss
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.velocity_smooth
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.deformation_smooth
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.stress_formula
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.traction_regular
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.mass_regular
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.flux_regular
+2 One material and its balance laws	ImpactDiffuseFrontShearSmooth	Kasumi.Impact.Atlas.DiffuseFront.Shear.body_regular
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.mach_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.r_gt
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.r_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.k_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.A_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.m_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.gain_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.scale_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.heat_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.work_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.scaled
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.traction
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.hugoniot
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.acoustic
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.mass
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.supersonic
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.shear
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontRegime	Kasumi.Impact.Atlas.DiffuseFront.Regime.downstream
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.bounds
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.decreasing
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.regular_temp
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.temp_pos
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.exp_ent
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.warming
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.ent_anti
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.ent_smooth
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.hidden_continuous
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.hidden_injective
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.occupied_closed
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.mixed_threshold
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.trace_in
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontStrata	Kasumi.Impact.Atlas.DiffuseFront.unseen
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.hadamard
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.impulse
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.thermal_jump
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.hugoniot
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.entropy_rise
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.shock
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontJump	Kasumi.Impact.Atlas.DiffuseFront.compatible
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.selected
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_regular
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_interior
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_normal
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_face
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_strict
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_weak
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontEntropy	Kasumi.Impact.Atlas.DiffuseFront.entropy_inequality
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontInterface	Kasumi.Impact.Atlas.DiffuseFront.split_rates
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontInterface	Kasumi.Impact.Atlas.DiffuseFront.encode_trace
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontInterface	Kasumi.Impact.Atlas.DiffuseFront.mixed_coordinate
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontInterface	Kasumi.Impact.Atlas.DiffuseFront.measured
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.imprint
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.hadamard
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.impulse
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.hugoniot
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.shock
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearJump	Kasumi.Impact.Atlas.DiffuseFront.Shear.compatible
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_regular
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_interior
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_normal
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_face
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_weak
+3 Proposition 1. Jump balances.	ImpactDiffuseFrontShearEntropy	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_inequality
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.constant_momentum
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.smooth
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.body_regular
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.mass_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.impulse_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.material_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.thermal_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.energy_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.solenoidal
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontBulk	Kasumi.Impact.Atlas.DiffuseFront.interior
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.projected
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.corner
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.traceable
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.marked
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.strong
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.no_sources
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.heat
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontExperiment	Kasumi.Impact.Atlas.DiffuseFront.weak
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.on_face
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.fast_pos
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.slow_pos
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.gap
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.overtakes
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.phase_trace
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.phase_regular
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.regular
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.signal_dx
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.signal_space
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.signal_transport
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.signal_flat
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSignal	Kasumi.Impact.Atlas.DiffuseFront.Shear.signal_constant
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.trace_values
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.tilt_regular
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.velocityZ_regular
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.tilt_dx
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.velocityZ_dx
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.tangent
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.parallel
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.kinematic
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearSystem	Kasumi.Impact.Atlas.DiffuseFront.Shear.dynamic
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGeometry	Kasumi.Impact.Atlas.DiffuseFront.Shear.stretch_rate
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGeometry	Kasumi.Impact.Atlas.DiffuseFront.Shear.moving
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGeometry	Kasumi.Impact.Atlas.DiffuseFront.Shear.kinematics
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearImpulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.axial_stress
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearImpulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.momentum_x
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearImpulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.acceleration
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearImpulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.force
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearImpulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.impulse_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.same_transverse
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.mass_invariant
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.continuity
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermal_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.solenoidal
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearTransverse	Kasumi.Impact.Atlas.DiffuseFront.Shear.momentum_tangent
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearBulk	Kasumi.Impact.Atlas.DiffuseFront.Shear.energy_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearBulk	Kasumi.Impact.Atlas.DiffuseFront.Shear.equations
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearBulk	Kasumi.Impact.Atlas.DiffuseFront.Shear.row_zero
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearBulk	Kasumi.Impact.Atlas.DiffuseFront.Shear.interior
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.selected
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.traceable
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.marked
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.strong
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_sources
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.heat
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.weak
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearExperiment	Kasumi.Impact.Atlas.DiffuseFront.Shear.every_law
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearDisplacement	Kasumi.Impact.Atlas.DiffuseFront.Shear.watch_eq
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearDisplacement	Kasumi.Impact.Atlas.DiffuseFront.Shear.potential_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearDisplacement	Kasumi.Impact.Atlas.DiffuseFront.Shear.offset_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearDisplacement	Kasumi.Impact.Atlas.DiffuseFront.Shear.potential_derivative
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearDisplacement	Kasumi.Impact.Atlas.DiffuseFront.Shear.offset_derivative
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.axial_rate
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.transverse_rate
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.chart_velocity
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.chart_gradient
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.reference_trace
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearGradient	Kasumi.Impact.Atlas.DiffuseFront.Shear.relative_position
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.compress_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.recover_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.recover_left
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.recover_right
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.order_preserved
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.offset_eq
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.origin_track
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.initial_track
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.track_initial
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.label_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.track_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotion	Kasumi.Impact.Atlas.DiffuseFront.Shear.initial_continuous
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.track_formula
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.relative_track
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.on_track
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.selection
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.local_chart
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.realization_velocity
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.realization_gradient
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.crossing_sign
+4 Theorem 2. Exact motion.	ImpactDiffuseFrontShearMotionLaw	Kasumi.Impact.Atlas.DiffuseFront.Shear.crossing_once
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.axial_jac
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.axial_trace
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.axial_energy
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.physical_reference
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.physical_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.physical_force
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrimitive	Kasumi.Impact.Atlas.DiffuseFront.physical_flux
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontActual	Kasumi.Impact.Atlas.DiffuseFront.material_germ
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontActual	Kasumi.Impact.Atlas.DiffuseFront.trace_pressure
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontActual	Kasumi.Impact.Atlas.DiffuseFront.actual_row
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontActual	Kasumi.Impact.Atlas.DiffuseFront.actual_flux
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontActual	Kasumi.Impact.Atlas.DiffuseFront.calibrated_flux
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrincipal	Kasumi.Impact.Atlas.DiffuseFront.plane_gradient
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrincipal	Kasumi.Impact.Atlas.DiffuseFront.plane_source
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontPrincipal	Kasumi.Impact.Atlas.DiffuseFront.physical_kernel
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.normal_positive
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.transverse_lower
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.neighborhood_positive
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.load_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.force_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.caloric_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.force_work
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.stored_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontRates	Kasumi.Impact.Atlas.DiffuseFront.total_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.mass_iff
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.strain_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.transverse_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.impulse_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.internal_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSymbol	Kasumi.Impact.Atlas.DiffuseFront.energy_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSpectrum	Kasumi.Impact.Atlas.DiffuseFront.kernel_iff
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSpectrum	Kasumi.Impact.Atlas.DiffuseFront.polarized
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontSpectrum	Kasumi.Impact.Atlas.DiffuseFront.spectrum
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.acoustic_pos
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.leading_rate
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.leading_mode
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.trace_relative
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.slower_iff
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.incoming
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.outgoing
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.incident_speed
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.mach_identity
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.subsonic
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.upstream_order
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.behind
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontLax	Kasumi.Impact.Atlas.DiffuseFront.downstream_order
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontMach	Kasumi.Impact.Atlas.DiffuseFront.leading_polarization
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontMach	Kasumi.Impact.Atlas.DiffuseFront.first_shock
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontMach	Kasumi.Impact.Atlas.DiffuseFront.fixed_material
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontMach	Kasumi.Impact.Atlas.DiffuseFront.calibration
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearSymbol	Kasumi.Impact.Atlas.DiffuseFront.Shear.actual_row
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearSymbol	Kasumi.Impact.Atlas.DiffuseFront.Shear.calibrated_flux
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearSymbol	Kasumi.Impact.Atlas.DiffuseFront.Shear.kernel
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearSymbol	Kasumi.Impact.Atlas.DiffuseFront.Shear.equivalent
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearSymbol	Kasumi.Impact.Atlas.DiffuseFront.Shear.shear_modes
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearOrdering	Kasumi.Impact.Atlas.DiffuseFront.Shear.normal_mach
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearOrdering	Kasumi.Impact.Atlas.DiffuseFront.Shear.shear_order
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearOrdering	Kasumi.Impact.Atlas.DiffuseFront.Shear.ordering
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearTraceData	Kasumi.Impact.Atlas.DiffuseFront.Shear.readings_iff
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearTraceData	Kasumi.Impact.Atlas.DiffuseFront.Shear.realize_traces
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearTraceData	Kasumi.Impact.Atlas.DiffuseFront.Shear.transmitted
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearTraceData	Kasumi.Impact.Atlas.DiffuseFront.Shear.lab_normal
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFrontShearTraceData	Kasumi.Impact.Atlas.DiffuseFront.Shear.all_times
+5 Proposition 3. Axial characteristics.	ImpactDiffuseFront	Kasumi.Impact.Atlas.DiffuseFront.all_mach
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.ray_split
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.ray_smooth
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.curvature
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.nonnegative
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.coercive
+5 A separate check on material stability	ImpactDiffuseFrontElliptic	Kasumi.Impact.Atlas.DiffuseFront.elliptic
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.classical_curl
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.profile
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.curl_trace
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.upstream
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.downstream
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.amplification
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.specific_curl
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.strict_gain
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.deformation
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.directional_regular
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.directional_div
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.directional_flux
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.rotation_regular
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.rotation_div
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.rotation_flux
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_sheet
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCurl	Kasumi.Impact.Atlas.DiffuseFront.Shear.rotation_weak
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearDirectional	Kasumi.Impact.Atlas.DiffuseFront.Shear.test_pair
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearDirectional	Kasumi.Impact.Atlas.DiffuseFront.Shear.stable_zero
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearDirectional	Kasumi.Impact.Atlas.DiffuseFront.Shear.directional_integral
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearDirectional	Kasumi.Impact.Atlas.DiffuseFront.Shear.free_transport
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.phase_constant
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.amount_continuous
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.current_weak
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.through
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.passage_cont
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.passage_trace
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.transmission
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCarrier	Kasumi.Impact.Atlas.DiffuseFront.Shear.add_weak
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.fast_density
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.slow_density
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.tilt_stress
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.stress_gradient
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.current_flux
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.decomposition
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearCirculation	Kasumi.Impact.Atlas.DiffuseFront.Shear.weak_vorticity
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.flux_pair
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.passage_law
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.advection
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.stress_flux
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.balanced_cancel
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearThroughput	Kasumi.Impact.Atlas.DiffuseFront.Shear.strict_transmission
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.frontTilt_smooth
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.frontVelocity_smooth
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.incident_continuous
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.tilt_rate
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.velocity_rate
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.trace_ode
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.compose_tilt
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.compose_velocity
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.signals_equal
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearTraces	Kasumi.Impact.Atlas.DiffuseFront.Shear.traces_injective
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.integral_rate
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.integral_regular
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.strain_continuous
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.realization
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.unique_signals
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearControl	Kasumi.Impact.Atlas.DiffuseFront.Shear.inverse
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearPrescription	Kasumi.Impact.Atlas.DiffuseFront.Shear.velocity_primitive
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearPrescription	Kasumi.Impact.Atlas.DiffuseFront.Shear.targets_iff
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearPrescription	Kasumi.Impact.Atlas.DiffuseFront.Shear.inverse_flux
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShearPrescription	Kasumi.Impact.Atlas.DiffuseFront.Shear.outgoing_targets
+6 Theorem 4. Transmission and inverse.	ImpactDiffuseFrontShear	Kasumi.Impact.Atlas.DiffuseFront.Shear.all_mach
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.mechanical
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.advected_heat
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.wave_power
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.power_trace
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.nonnegative
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.positive_power
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergy	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_power_defect
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.wave_energy_weak
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.excess_weak
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.mode_flux
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.excess_flux
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.physical_components
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.excess_density
+6 The mechanical power passes through	ImpactDiffuseFrontShearEnergyCurrent	Kasumi.Impact.Atlas.DiffuseFront.Shear.energy_compression
+7 A pulse with and without net transmission	ImpactDiffuseFrontShear	Kasumi.Impact.Atlas.DiffuseFront.Shear.passing_front
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.travel
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.meets
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.before
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.after
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.ray_iff
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.ray_label
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.path_in
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.path_out
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearRay	Kasumi.Impact.Atlas.DiffuseFront.Shear.speed_ratio
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.window
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.strict_window
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_center
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_bound
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPacket	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_rate
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.balanced_rest
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.balanced_curl
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.balanced_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.always_rotating
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.unique_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.globally_small
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounded	Kasumi.Impact.Atlas.DiffuseFront.Shear.lab_face
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.euclidean
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.lab_margin
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.lab_everywhere
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.amplitude_bound
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.interior_curl
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearBounds	Kasumi.Impact.Atlas.DiffuseFront.Shear.interior_bound
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.speed_scale
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_gradient
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.curl_input
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.passage_input
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.through_nonzero
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.full_pulse
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.everywhere_rotating
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.positive_excess
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPulse	Kasumi.Impact.Atlas.DiffuseFront.Shear.at_center
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_fields
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_mach
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.off_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.peak_location
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.before_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPeak	Kasumi.Impact.Atlas.DiffuseFront.Shear.after_peak
+7 A pulse with and without net transmission	ImpactDiffuseFrontShearPassage	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_passage
+7 A check with exact numbers	ImpactDiffuseFrontShearSpecimen	Kasumi.Impact.Atlas.DiffuseFront.Shear.specimen_center
+7 A check with exact numbers	ImpactDiffuseFrontShearSpecimen	Kasumi.Impact.Atlas.DiffuseFront.Shear.specimen_window
+7 A check with exact numbers	ImpactDiffuseFront	Kasumi.Impact.Atlas.DiffuseFront.unit_window
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermal_derivative
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermal_negative
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_formula
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropySlope_continuous
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropySlope_negative
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_ratio
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.decay_band
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropySlope_jump
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.entropy_dx
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearStratification	Kasumi.Impact.Atlas.DiffuseFront.Shear.gain_derivative
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_carrier
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_weak
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_normal
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.passingWeight_cont
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_trace
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearWeighted	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_balance
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.pv_formula
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.pv_trace
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.pv_ratio
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.pv_nonzero
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.pv_attenuation
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.temperature_gradient
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.weighted_transmission
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.warming_value
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialVorticity	Kasumi.Impact.Atlas.DiffuseFront.Shear.baseline_estimate
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.potential_time
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.potential_weak
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.source_law
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.source_iff
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.temperature_current
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.temperature_weak
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_source
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearPotentialBalance	Kasumi.Impact.Atlas.DiffuseFront.Shear.balanced_zero
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearBox	Kasumi.Impact.Atlas.DiffuseFront.Shear.product_three
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearBox	Kasumi.Impact.Atlas.DiffuseFront.Shear.box_mem
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearBox	Kasumi.Impact.Atlas.DiffuseFront.Shear.box_product
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.rise_smooth
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.rise_rate
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.increasing_rise
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.rate_integral
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.box_source
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.box_zero_iff
+8 Proposition 5. Attenuation and production.	ImpactDiffuseFrontShearIntegral	Kasumi.Impact.Atlas.DiffuseFront.Shear.sensor_source
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.aperture_pos
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_formula
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_rate
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_flux
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_balanced
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_velocity_rate
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearHistory	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_passing
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearReconstruction	Kasumi.Impact.Atlas.DiffuseFront.Shear.extracted_continuous
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearReconstruction	Kasumi.Impact.Atlas.DiffuseFront.Shear.history_differentiable
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearReconstruction	Kasumi.Impact.Atlas.DiffuseFront.Shear.reconstruction_iff
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearReconstruction	Kasumi.Impact.Atlas.DiffuseFront.Shear.reconstruct
+8 Oriented histories and an apparent heat measurement	ImpactDiffuseFrontShearReconstruction	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_integral
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontMaterial	Kasumi.Impact.Atlas.DiffuseFront.transfer
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontMaterial	Kasumi.Impact.Atlas.DiffuseFront.physical_pair
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontMaterial	Kasumi.Impact.Atlas.DiffuseFront.fixed_total
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontMaterial	Kasumi.Impact.Atlas.DiffuseFront.front_positive
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontMaterial	Kasumi.Impact.Atlas.DiffuseFront.work_positive
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontCertificate	Kasumi.Impact.Atlas.DiffuseFront.loads_at
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontCertificate	Kasumi.Impact.Atlas.DiffuseFront.certificate
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontCertificate	Kasumi.Impact.Atlas.DiffuseFront.base_certificate
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.surface_band
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.no_component
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.base_work
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.base_heats
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.base_shock
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.base_display
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontAllocation	Kasumi.Impact.Atlas.DiffuseFront.thermal_input
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShared	Kasumi.Impact.Atlas.DiffuseFront.correction_bound
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShared	Kasumi.Impact.Atlas.DiffuseFront.automatically
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShared	Kasumi.Impact.Atlas.DiffuseFront.shared_law
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShared	Kasumi.Impact.Atlas.DiffuseFront.universal
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShared	Kasumi.Impact.Atlas.DiffuseFront.baseline
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontHistory	Kasumi.Impact.Atlas.DiffuseFront.single_display
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontHistory	Kasumi.Impact.Atlas.DiffuseFront.inactive
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontHistory	Kasumi.Impact.Atlas.DiffuseFront.accounting
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontHistory	Kasumi.Impact.Atlas.DiffuseFront.reallocation
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearReading	Kasumi.Impact.Atlas.DiffuseFront.Shear.split_rates
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearReading	Kasumi.Impact.Atlas.DiffuseFront.Shear.mixed_coordinate
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearReading	Kasumi.Impact.Atlas.DiffuseFront.Shear.measured
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearReading	Kasumi.Impact.Atlas.DiffuseFront.Shear.transfer
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearReading	Kasumi.Impact.Atlas.DiffuseFront.Shear.physical_pair
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.certify
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.lift_universal
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.common
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.admissible
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.baseline
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearCertificate	Kasumi.Impact.Atlas.DiffuseFront.Shear.physical
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.no_component
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.work_same
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.inactive
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.heats_same
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.input_same
+9 Proposition 6. Material dependence.	ImpactDiffuseFrontShearAllocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermal_input
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFront	Kasumi.Impact.Atlas.DiffuseFront.mixed_protocol
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPopulation	Kasumi.Impact.Atlas.DiffuseFront.transport_formula
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPopulation	Kasumi.Impact.Atlas.DiffuseFront.projection_fiber
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPopulation	Kasumi.Impact.Atlas.DiffuseFront.atomless
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPopulation	Kasumi.Impact.Atlas.DiffuseFront.hidden_population
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPopulation	Kasumi.Impact.Atlas.DiffuseFront.criterion
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.unrestricted
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.panel_restrict
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.compatible_mass
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.mass_row
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.on_patch
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontEvaluation	Kasumi.Impact.Atlas.DiffuseFront.linear_reading
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontInterpolation	Kasumi.Impact.Atlas.DiffuseFront.realization
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontInterpolation	Kasumi.Impact.Atlas.DiffuseFront.independent_states
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPoint	Kasumi.Impact.Atlas.DiffuseFront.point_mass
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPoint	Kasumi.Impact.Atlas.DiffuseFront.invisible_point
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPoint	Kasumi.Impact.Atlas.DiffuseFront.open_chamber
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPoint	Kasumi.Impact.Atlas.DiffuseFront.centered
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPoint	Kasumi.Impact.Atlas.DiffuseFront.separated
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPointwise	Kasumi.Impact.Atlas.DiffuseFront.independent_heat
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPointwise	Kasumi.Impact.Atlas.DiffuseFront.uninspected
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPointwise	Kasumi.Impact.Atlas.DiffuseFront.point_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.invisible
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.point_survey
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.finite_survey
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.every_neighborhood
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.estimation_limit
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPerturbation	Kasumi.Impact.Atlas.DiffuseFront.localized_direction
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPerturbation	Kasumi.Impact.Atlas.DiffuseFront.unaltered
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontBlend	Kasumi.Impact.Atlas.DiffuseFront.offset_probe
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontBlend	Kasumi.Impact.Atlas.DiffuseFront.offset_moment
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontBlend	Kasumi.Impact.Atlas.DiffuseFront.localized_germ
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontBlend	Kasumi.Impact.Atlas.DiffuseFront.unperturbed_germ
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontBlend	Kasumi.Impact.Atlas.DiffuseFront.superpose
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPatch	Kasumi.Impact.Atlas.DiffuseFront.packing
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPatch	Kasumi.Impact.Atlas.DiffuseFront.localized
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontPatch	Kasumi.Impact.Atlas.DiffuseFront.nearby
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.mass_same
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.heat_same
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.atomless
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.hidden_population
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.mass_total
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.present
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPopulation	Kasumi.Impact.Atlas.DiffuseFront.Shear.automatically
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.reduce_direct
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.direct_reduce
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.erase_display
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.transcript
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.reduced_windows
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.reduced_length
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearObservation	Kasumi.Impact.Atlas.DiffuseFront.Shear.reduced_points
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRecovery	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_criterion
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRecovery	Kasumi.Impact.Atlas.DiffuseFront.Shear.point_criterion
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRecovery	Kasumi.Impact.Atlas.DiffuseFront.Shear.point_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRecovery	Kasumi.Impact.Atlas.DiffuseFront.Shear.estimation_limit
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.repeat_reduction
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.response
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.launch_count
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.inspection_list
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.knows_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearSurvey	Kasumi.Impact.Atlas.DiffuseFront.Shear.adaptive_neighborhood
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.Shear.split_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.Shear.from_base
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.Shear.point_survey
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.Shear.finite_survey
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearAmbiguity	Kasumi.Impact.Atlas.DiffuseFront.Shear.mixed_protocol
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCampaign	Kasumi.Impact.Atlas.DiffuseFront.Shear.nominal_eq
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCampaign	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_value
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCampaign	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_count
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCampaign	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_sites
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearReplay	Kasumi.Impact.Atlas.DiffuseFront.Shear.result_match
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearReplay	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_match
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearReplay	Kasumi.Impact.Atlas.DiffuseFront.Shear.replay_focal
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearReplay	Kasumi.Impact.Atlas.DiffuseFront.Shear.preserved_trial
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearReplay	Kasumi.Impact.Atlas.DiffuseFront.Shear.replay
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.shift_continuous
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.shift_inverse
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.shift_finite
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.shift_face
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermal_formula
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.same_heat
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.relocate_heat
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearRelocation	Kasumi.Impact.Atlas.DiffuseFront.Shear.translate_display
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.zone_open
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.zone_member
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.zone_away
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.zone_replay
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.zone_restrict
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearIsolate	Kasumi.Impact.Atlas.DiffuseFront.Shear.accessible_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCriterion	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_necessary
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCriterion	Kasumi.Impact.Atlas.DiffuseFront.Shear.alternative_reading
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCriterion	Kasumi.Impact.Atlas.DiffuseFront.Shear.decode_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCriterion	Kasumi.Impact.Atlas.DiffuseFront.Shear.detector_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCriterion	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCounterexample	Kasumi.Impact.Atlas.DiffuseFront.Shear.extend_family
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCounterexample	Kasumi.Impact.Atlas.DiffuseFront.Shear.ambiguity_of_failure
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCounterexample	Kasumi.Impact.Atlas.DiffuseFront.Shear.local_failure
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCounterexample	Kasumi.Impact.Atlas.DiffuseFront.Shear.unvisited
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearCounterexample	Kasumi.Impact.Atlas.DiffuseFront.Shear.campaign_missed
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPoint	Kasumi.Impact.Atlas.DiffuseFront.Shear.independent_points
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearPoint	Kasumi.Impact.Atlas.DiffuseFront.Shear.campaign_point_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearProxy	Kasumi.Impact.Atlas.DiffuseFront.Shear.proxy_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearProxy	Kasumi.Impact.Atlas.DiffuseFront.Shear.pulse_proxy_iff
+10 Theorem 7. Identification at the nominal transcript.	ImpactDiffuseFrontShearProxy	Kasumi.Impact.Atlas.DiffuseFront.Shear.proxy_failure
+10 Full material scans.	ImpactDiffuseFrontSlice	Kasumi.Impact.Atlas.DiffuseFront.profile_iff
+10 Full material scans.	ImpactDiffuseFrontSlice	Kasumi.Impact.Atlas.DiffuseFront.profile_support
+10 Full material scans.	ImpactDiffuseFrontSlice	Kasumi.Impact.Atlas.DiffuseFront.profile_points
+10 Full material scans.	ImpactDiffuseFrontSlice	Kasumi.Impact.Atlas.DiffuseFront.profile_windows
+10 Full material scans.	ImpactDiffuseFrontSlice	Kasumi.Impact.Atlas.DiffuseFront.same_slice
+10 Full material scans.	ImpactDiffuseFrontSweep	Kasumi.Impact.Atlas.DiffuseFront.same_replies
+10 Full material scans.	ImpactDiffuseFrontSweep	Kasumi.Impact.Atlas.DiffuseFront.open_omitted
+10 Full material scans.	ImpactDiffuseFrontSweep	Kasumi.Impact.Atlas.DiffuseFront.preserved
+10 Full material scans.	ImpactDiffuseFrontTransfer	Kasumi.Impact.Atlas.DiffuseFront.replay_data
+10 Full material scans.	ImpactDiffuseFrontTransfer	Kasumi.Impact.Atlas.DiffuseFront.patch_points
+10 Full material scans.	ImpactDiffuseFrontTransfer	Kasumi.Impact.Atlas.DiffuseFront.vary_unscanned
+10 Full material scans.	ImpactDiffuseFrontTransfer	Kasumi.Impact.Atlas.DiffuseFront.band_iff
+10 Full material scans.	ImpactDiffuseFrontSweepPoint	Kasumi.Impact.Atlas.DiffuseFront.independent_unscanned
+10 Full material scans.	ImpactDiffuseFrontSweepPoint	Kasumi.Impact.Atlas.DiffuseFront.profile_point_iff
+10 Full material scans.	ImpactDiffuseFrontSweepRank	Kasumi.Impact.Atlas.DiffuseFront.scan_bound
+10 Full material scans.	ImpactDiffuseFrontSweepRank	Kasumi.Impact.Atlas.DiffuseFront.scanned
+10 Full material scans.	ImpactDiffuseFrontSweepRank	Kasumi.Impact.Atlas.DiffuseFront.sufficient_scans
+10 Full material scans.	ImpactDiffuseFrontSweepRank	Kasumi.Impact.Atlas.DiffuseFront.unscanned_in
+10 Full material scans.	ImpactDiffuseFrontSweepRank	Kasumi.Impact.Atlas.DiffuseFront.uncalibrated_in
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.crossing
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.window_trace
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.projected_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.volume_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.weight
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontWindow	Kasumi.Impact.Atlas.DiffuseFront.present
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.compact_arc
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.in_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.supported
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.excluded
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.empty_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.response_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.diagonal
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontLocalization	Kasumi.Impact.Atlas.DiffuseFront.off_diagonal
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.patch_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.lower_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.missed_band
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.inspections
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.direct_windows
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.achieved
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontRank	Kasumi.Impact.Atlas.DiffuseFront.upper_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearRank	Kasumi.Impact.Atlas.DiffuseFront.Shear.lower_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearRank	Kasumi.Impact.Atlas.DiffuseFront.Shear.upper_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearRank	Kasumi.Impact.Atlas.DiffuseFront.Shear.missed
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearRank	Kasumi.Impact.Atlas.DiffuseFront.Shear.independent_heat
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearCost	Kasumi.Impact.Atlas.DiffuseFront.Shear.local_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearCost	Kasumi.Impact.Atlas.DiffuseFront.Shear.focus_step
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearCost	Kasumi.Impact.Atlas.DiffuseFront.Shear.distinct_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearCost	Kasumi.Impact.Atlas.DiffuseFront.Shear.campaign_bound
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearCost	Kasumi.Impact.Atlas.DiffuseFront.Shear.campaign_deficit
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearAttainment	Kasumi.Impact.Atlas.DiffuseFront.Shear.installed
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearAttainment	Kasumi.Impact.Atlas.DiffuseFront.Shear.scheduled
+11 Corollary 8. Exact trial cost.	ImpactDiffuseFrontShearAttainment	Kasumi.Impact.Atlas.DiffuseFront.Shear.campaign_attained
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearGap	Kasumi.Impact.Atlas.DiffuseFront.Shear.free_open
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearGap	Kasumi.Impact.Atlas.DiffuseFront.Shear.avoiding
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearGap	Kasumi.Impact.Atlas.DiffuseFront.Shear.protect_inspection
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearGap	Kasumi.Impact.Atlas.DiffuseFront.Shear.protect_launch
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearGap	Kasumi.Impact.Atlas.DiffuseFront.Shear.open_interval
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.ratio_injective
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.ratio_pos
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.thermalScale_pos
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.continuous_stateMap
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.strip_compact
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.strip_covers
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPlateau	Kasumi.Impact.Atlas.DiffuseFront.Shear.strip_unseen
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearUniform	Kasumi.Impact.Atlas.DiffuseFront.Shear.allowed_open
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearUniform	Kasumi.Impact.Atlas.DiffuseFront.Shear.undetected
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearUniform	Kasumi.Impact.Atlas.DiffuseFront.Shear.common_offset
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearUniform	Kasumi.Impact.Atlas.DiffuseFront.Shear.continuum
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearJets	Kasumi.Impact.Atlas.DiffuseFront.Shear.level_shift
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearJets	Kasumi.Impact.Atlas.DiffuseFront.Shear.positive_derivatives
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearJets	Kasumi.Impact.Atlas.DiffuseFront.Shear.all_orders
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearJets	Kasumi.Impact.Atlas.DiffuseFront.Shear.all_derivatives
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearOffset	Kasumi.Impact.Atlas.DiffuseFront.Shear.shifted_points
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearOffset	Kasumi.Impact.Atlas.DiffuseFront.Shear.shifted_rates
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearOffset	Kasumi.Impact.Atlas.DiffuseFront.Shear.shifted_display
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearOffset	Kasumi.Impact.Atlas.DiffuseFront.Shear.shifted_window
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearOffset	Kasumi.Impact.Atlas.DiffuseFront.Shear.shifted_proxy
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPairs	Kasumi.Impact.Atlas.DiffuseFront.Shear.paired_laws
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPairs	Kasumi.Impact.Atlas.DiffuseFront.Shear.joint_effect
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearPairs	Kasumi.Impact.Atlas.DiffuseFront.Shear.shift_separates
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearRisk	Kasumi.Impact.Atlas.DiffuseFront.Shear.worst_pair
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearRisk	Kasumi.Impact.Atlas.DiffuseFront.Shear.point_risk
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearRisk	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_risk
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearRisk	Kasumi.Impact.Atlas.DiffuseFront.Shear.risk_floor
+11 Theorem 9. Indistinguishable materials.	ImpactDiffuseFrontShearRisk	Kasumi.Impact.Atlas.DiffuseFront.Shear.sharp_proxy
+12 Theorem 10. Point error.	ImpactDiffuseFrontShear	Kasumi.Impact.Atlas.DiffuseFront.Shear.indistinguishable_interval
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.fraction_range
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.fraction_pos
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.incoming_temperature
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.anchor_temperature
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.anchor_occupied
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.width_log
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.width_bounds
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.width_pos
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.mixed_anchor
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearThreshold	Kasumi.Impact.Atlas.DiffuseFront.Shear.calibrated_anchor
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.temp_anchor
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.temp_positive
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.strict_tangents
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.energy_step
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.growing
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.increasing_temperature
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.caloric_path
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearIsochore	Kasumi.Impact.Atlas.DiffuseFront.Shear.lower_heat
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.mesh_positive
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.mesh_step
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.levels_increasing
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.upper_level
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.lower_level
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.grid_interior
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.grid_injective
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.pad_upper
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.pad_error
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearSharedGrid	Kasumi.Impact.Atlas.DiffuseFront.Shear.pad_temperature
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.clipped_first
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.clipped_final
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.portion_bounds
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.reading_lower
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.reading_increases
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearClipped	Kasumi.Impact.Atlas.DiffuseFront.Shear.portion_enclosure
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTrapezoid	Kasumi.Impact.Atlas.DiffuseFront.Shear.segment_bound
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTrapezoid	Kasumi.Impact.Atlas.DiffuseFront.Shear.sum_bound
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_exact
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_units
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.shared_budget
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_bound
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_work
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_relative
+12 Theorem 10. Point error.	ImpactDiffuseFrontShearTable	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_sufficient
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.spacing_pos
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.first_knot
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.final_knot
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.next_knot
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.distinct_knots
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.interior_site
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.distinct_sites
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.physical_samples
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.exact_samples
+12 If only one location matters.	ImpactDiffuseFrontShearSampling	Kasumi.Impact.Atlas.DiffuseFront.Shear.sample_interval
+12 If only one location matters.	ImpactDiffuseFrontShearQuadrature	Kasumi.Impact.Atlas.DiffuseFront.Shear.tangent_sums
+12 If only one location matters.	ImpactDiffuseFrontShearQuadrature	Kasumi.Impact.Atlas.DiffuseFront.Shear.sample_sum_error
+12 If only one location matters.	ImpactDiffuseFrontShearQuadrature	Kasumi.Impact.Atlas.DiffuseFront.Shear.interior_estimate
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.same_estimate
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.budget_pos
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.radius_bound
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.heat_error
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.work_error
+12 If only one location matters.	ImpactDiffuseFrontShearEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.relative_error
+12 If only one location matters.	ImpactDiffuseFrontShearResolution	Kasumi.Impact.Atlas.DiffuseFront.Shear.enough
+12 If only one location matters.	ImpactDiffuseFrontShearResolution	Kasumi.Impact.Atlas.DiffuseFront.Shear.sufficient
+12 If only one location matters.	ImpactDiffuseFrontShearResolution	Kasumi.Impact.Atlas.DiffuseFront.Shear.physical_certificate
+12 If only one location matters.	ImpactDiffuseFrontShearResolution	Kasumi.Impact.Atlas.DiffuseFront.Shear.exact_certificate
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBand	Kasumi.Impact.Atlas.DiffuseFront.Shear.front_rate
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBand	Kasumi.Impact.Atlas.DiffuseFront.Shear.lateral
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBand	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_integral
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBand	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_total
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBand	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_lower
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearVariation	Kasumi.Impact.Atlas.DiffuseFront.Shear.fraction_decreasing
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearVariation	Kasumi.Impact.Atlas.DiffuseFront.Shear.regular_heat
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearVariation	Kasumi.Impact.Atlas.DiffuseFront.Shear.controlled_heat
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearVariation	Kasumi.Impact.Atlas.DiffuseFront.Shear.variation_budget
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearSpatial	Kasumi.Impact.Atlas.DiffuseFront.Shear.endpoint_control
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearSpatial	Kasumi.Impact.Atlas.DiffuseFront.Shear.interval_control
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearSpatial	Kasumi.Impact.Atlas.DiffuseFront.Shear.spatial_control
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.position_zero
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.position_last
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.position_next
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.bandBudget_pos
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_error
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_work_error
+13 Theorem 11. Band error.	ImpactDiffuseFrontShearBandEstimate	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_relative
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearBandCount	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_formula
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearBandCount	Kasumi.Impact.Atlas.DiffuseFront.Shear.band_enough
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearBandCount	Kasumi.Impact.Atlas.DiffuseFront.Shear.table_all
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearBandCount	Kasumi.Impact.Atlas.DiffuseFront.Shear.window_exact
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearPercent	Kasumi.Impact.Atlas.DiffuseFront.Shear.log_upper
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearPercent	Kasumi.Impact.Atlas.DiffuseFront.Shear.percent_counts
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearPercent	Kasumi.Impact.Atlas.DiffuseFront.Shear.one_percent_exact
+13 Sufficient counts for a requested relative error	ImpactDiffuseFrontShearPercent	Kasumi.Impact.Atlas.DiffuseFront.Shear.one_percent_noisy

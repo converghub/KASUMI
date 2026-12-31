@@ -1,0 +1,607 @@
+theorem	module	declaration
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.edges_all
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.edges_and
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.matching_iff
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.matching
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.phase_data
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.localized
+2 The flow and the available data	ImpactAtlasSystem	Kasumi.Impact.Atlas.Flow.distributional
+2 The flow and the available data	ImpactAtlasBulk	Kasumi.Impact.Atlas.Flow.zero_divergence
+2 The flow and the available data	ImpactAtlasBulk	Kasumi.Impact.Atlas.Flow.rates
+2 The flow and the available data	ImpactAtlasBulk	Kasumi.Impact.Atlas.Flow.rates_iff
+2 The flow and the available data	ImpactAtlasBulk	Kasumi.Impact.Atlas.Flow.local_rate
+2 The flow and the available data	ImpactAtlasBulk	Kasumi.Impact.Atlas.Flow.interior_iff
+2 The flow and the available data	ImpactAtlasFive	Kasumi.Impact.Atlas.Flow.volume_sum
+2 The flow and the available data	ImpactAtlasFive	Kasumi.Impact.Atlas.Flow.five_terms
+2 The flow and the available data	ImpactAtlasFive	Kasumi.Impact.Atlas.Flow.component_nonneg
+2 The flow and the available data	ImpactAtlasFive	Kasumi.Impact.Atlas.Flow.five_nonneg
+2 The flow and the available data	ImpactAtlasFive	Kasumi.Impact.Atlas.Flow.five
+2 The flow and the available data	ImpactPopulationExperiment	Kasumi.Impact.Atlas.Calorimetry.sensing
+2 The flow and the available data	ImpactPopulationExperiment	Kasumi.Impact.Atlas.Calorimetry.finite_sensor
+2 The flow and the available data	ImpactPopulationExperiment	Kasumi.Impact.Atlas.Calorimetry.base_loads
+2 The flow and the available data	ImpactPopulationExperiment	Kasumi.Impact.Atlas.Calorimetry.governing
+2 The flow and the available data	ImpactPopulationExperiment	Kasumi.Impact.Atlas.Calorimetry.base_law
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSite	Kasumi.Impact.Atlas.Calorimetry.positive_sample
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSite	Kasumi.Impact.Atlas.Calorimetry.tagged_match
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSite	Kasumi.Impact.Atlas.Calorimetry.gain
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationJump	Kasumi.Impact.Atlas.Calorimetry.read_physical
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationJump	Kasumi.Impact.Atlas.Calorimetry.replacement
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationJump	Kasumi.Impact.Atlas.Calorimetry.right_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationFlow	Kasumi.Impact.Atlas.Calorimetry.invariance
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationFlow	Kasumi.Impact.Atlas.Calorimetry.relabel
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationFlow	Kasumi.Impact.Atlas.Calorimetry.flow
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationFlow	Kasumi.Impact.Atlas.Calorimetry.weak_iff
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationFlow	Kasumi.Impact.Atlas.Calorimetry.weak_flow
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSampler	Kasumi.Impact.Atlas.Calorimetry.restrict_window
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSampler	Kasumi.Impact.Atlas.Calorimetry.carriers
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationTransport	Kasumi.Impact.Atlas.Calorimetry.finite
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationTransport	Kasumi.Impact.Atlas.Calorimetry.transport_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSum	Kasumi.Impact.Atlas.Calorimetry.part_integral
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSum	Kasumi.Impact.Atlas.Calorimetry.finite_sum
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSum	Kasumi.Impact.Atlas.Calorimetry.transport_sum
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSection	Kasumi.Impact.Atlas.Calorimetry.population_finite
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationSection	Kasumi.Impact.Atlas.Calorimetry.section_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationTree	Kasumi.Impact.Atlas.Calorimetry.surface_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationTree	Kasumi.Impact.Atlas.Calorimetry.sample_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.fixed_slip
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.work_source
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.shock_source
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.work_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.shock_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.other_eq
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationBudget	Kasumi.Impact.Atlas.Calorimetry.combined
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationAllocation	Kasumi.Impact.Atlas.Calorimetry.base_observable
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationAllocation	Kasumi.Impact.Atlas.Calorimetry.balance
+3 From shocks to measures on state space (Theorem 1)	ImpactPopulationAllocation	Kasumi.Impact.Atlas.Calorimetry.compact_effect
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.vertical
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.vertical_floor
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.interval
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.ceiling_eq
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.ceiling_data
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.projection
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.continuous_law
+4 Calibration from covered states (Theorem 2)	ImpactPopulationVertical	Kasumi.Impact.Atlas.Calorimetry.ceiling_measurable
+4 Calibration from covered states (Theorem 2)	ImpactPopulationBracket	Kasumi.Impact.Atlas.Calorimetry.outgoing
+4 Calibration from covered states (Theorem 2)	ImpactPopulationBracket	Kasumi.Impact.Atlas.Calorimetry.dominant
+4 Calibration from covered states (Theorem 2)	ImpactPopulationAffordable	Kasumi.Impact.Atlas.Calorimetry.paid
+4 Calibration from covered states (Theorem 2)	ImpactPopulationAffordable	Kasumi.Impact.Atlas.Calorimetry.affordable
+4 Calibration from covered states (Theorem 2)	ImpactPopulationAffordable	Kasumi.Impact.Atlas.Calorimetry.purchase
+4 Calibration from covered states (Theorem 2)	ImpactPopulationAffordable	Kasumi.Impact.Atlas.Calorimetry.measurable_debit
+4 Calibration from covered states (Theorem 2)	ImpactPopulationIntegrable	Kasumi.Impact.Atlas.Calorimetry.finance
+4 Calibration from covered states (Theorem 2)	ImpactPopulationIntegrable	Kasumi.Impact.Atlas.Calorimetry.base_correction
+4 Calibration from covered states (Theorem 2)	ImpactPopulationIntegrable	Kasumi.Impact.Atlas.Calorimetry.common_ceiling
+4 Calibration from covered states (Theorem 2)	ImpactPopulationIntegrable	Kasumi.Impact.Atlas.Calorimetry.charged_iff
+4 Calibration from covered states (Theorem 2)	ImpactPopulationMonotone	Kasumi.Impact.Atlas.Calorimetry.surface_le
+4 Calibration from covered states (Theorem 2)	ImpactPopulationMonotone	Kasumi.Impact.Atlas.Calorimetry.is_charged
+4 Calibration from covered states (Theorem 2)	ImpactPopulationRaw	Kasumi.Impact.Atlas.Calorimetry.outlet_eq
+4 Calibration from covered states (Theorem 2)	ImpactPopulationRaw	Kasumi.Impact.Atlas.Calorimetry.direct_eq
+4 Calibration from covered states (Theorem 2)	ImpactPopulationRaw	Kasumi.Impact.Atlas.Calorimetry.direct_pos
+4 Calibration from covered states (Theorem 2)	ImpactPopulationRaw	Kasumi.Impact.Atlas.Calorimetry.kept_agrees
+4 Calibration from covered states (Theorem 2)	ImpactPopulationObserved	Kasumi.Impact.Atlas.Calorimetry.known_unchanged
+4 Calibration from covered states (Theorem 2)	ImpactPopulationObserved	Kasumi.Impact.Atlas.Calorimetry.discounted_eq
+4 Calibration from covered states (Theorem 2)	ImpactPopulationObserved	Kasumi.Impact.Atlas.Calorimetry.determined
+4 Calibration from covered states (Theorem 2)	ImpactPopulationObserved	Kasumi.Impact.Atlas.Calorimetry.ceiling_ok
+4 Calibration from covered states (Theorem 2)	ImpactPopulationObserved	Kasumi.Impact.Atlas.Calorimetry.predicted_eq
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationProtocol	Kasumi.Impact.Atlas.Calorimetry.replies_match
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationMatrix	Kasumi.Impact.Atlas.Calorimetry.panel_finite
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationMatrix	Kasumi.Impact.Atlas.Calorimetry.response_formula
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationMatrix	Kasumi.Impact.Atlas.Calorimetry.data_equiv
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationAmbiguity	Kasumi.Impact.Atlas.Calorimetry.inferred
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationAmbiguity	Kasumi.Impact.Atlas.Calorimetry.direction
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationAmbiguity	Kasumi.Impact.Atlas.Calorimetry.ambiguity
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationCriterion	Kasumi.Impact.Atlas.Calorimetry.identifiable
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationCriterion	Kasumi.Impact.Atlas.Calorimetry.common_record
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationFreeze	Kasumi.Impact.Atlas.Calorimetry.fixed_formula
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationFreeze	Kasumi.Impact.Atlas.Calorimetry.frozen_iff
+5 What one adaptive record determines (Theorem 3)	ImpactPopulationFreeze	Kasumi.Impact.Atlas.Calorimetry.equivalence
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDifference	Kasumi.Impact.Atlas.Calorimetry.extended
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDifference	Kasumi.Impact.Atlas.Calorimetry.unmeasured
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDifference	Kasumi.Impact.Atlas.Calorimetry.comparison
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationAtoms	Kasumi.Impact.Atlas.Calorimetry.site_iff
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationAtoms	Kasumi.Impact.Atlas.Calorimetry.partition
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationAtoms	Kasumi.Impact.Atlas.Calorimetry.integrate_sites
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationFormula	Kasumi.Impact.Atlas.Calorimetry.identity
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationFormula	Kasumi.Impact.Atlas.Calorimetry.calibration_formula
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDecoder	Kasumi.Impact.Atlas.Calorimetry.zero_readings
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDecoder	Kasumi.Impact.Atlas.Calorimetry.eq_decode
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDecoder	Kasumi.Impact.Atlas.Calorimetry.reference_free
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDiffuse	Kasumi.Impact.Atlas.Calorimetry.coverage_gap
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDiffuse	Kasumi.Impact.Atlas.Calorimetry.remove_null
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDiffuse	Kasumi.Impact.Atlas.Calorimetry.no_atoms
+6 An explicit reconstruction formula (Theorem 4)	ImpactPopulationDiffuse	Kasumi.Impact.Atlas.Calorimetry.diffuse
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPopulationDifferential	Kasumi.Impact.Atlas.Calorimetry.cancels
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPopulationDifferential	Kasumi.Impact.Atlas.Calorimetry.variation
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPopulationGuarantee	Kasumi.Impact.Atlas.Calorimetry.remainder
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPopulationGuarantee	Kasumi.Impact.Atlas.Calorimetry.global_bound
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPopulationGuarantee	Kasumi.Impact.Atlas.Calorimetry.saturation
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.fee_nonneg
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.fee_bound
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.fee_attained
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.gap_eq
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.scaled
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.sound
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceBox	Kasumi.Impact.Price.factor
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceDual	Kasumi.Impact.Price.extension
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceDual	Kasumi.Impact.Price.certificate
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceDual	Kasumi.Impact.Price.dual
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceOptimal	Kasumi.Impact.Price.normalize
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceOptimal	Kasumi.Impact.Price.maximum
+7 The cost of correlated measurement errors (Theorem 5)	ImpactPriceOptimal	Kasumi.Impact.Price.sharp
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationNoise	Kasumi.Impact.Atlas.Calorimetry.quiet
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationNoise	Kasumi.Impact.Atlas.Calorimetry.same_path
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationNoise	Kasumi.Impact.Atlas.Calorimetry.stream_index
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationTranscript	Kasumi.Impact.Atlas.Calorimetry.forced_path
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationTranscript	Kasumi.Impact.Atlas.Calorimetry.record_iff
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationSpectrum	Kasumi.Impact.Atlas.Calorimetry.contained
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationSpectrum	Kasumi.Impact.Atlas.Calorimetry.fills
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationOptimal	Kasumi.Impact.Atlas.Calorimetry.optimum
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationOptimal	Kasumi.Impact.Atlas.Calorimetry.endpoint_bound
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationOptimal	Kasumi.Impact.Atlas.Calorimetry.adaptive_floor
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationMinimax	Kasumi.Impact.Atlas.Calorimetry.uses_finitely
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationMinimax	Kasumi.Impact.Atlas.Calorimetry.risk_floor
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationMinimax	Kasumi.Impact.Atlas.Calorimetry.minimax
+8 A sharp interval on one adaptive branch (Theorem 6)	ImpactPopulationMinimax	Kasumi.Impact.Atlas.Calorimetry.persistent_floor
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.actual
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.smooth_input
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.moving_input
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.book_front
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationDomain	Kasumi.Impact.Atlas.Calorimetry.closed_book
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.total_entries
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.fixed_channels
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.reversible
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationNine	Kasumi.Impact.Atlas.Calorimetry.restore
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationCost	Kasumi.Impact.Atlas.Calorimetry.series
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationCost	Kasumi.Impact.Atlas.Calorimetry.weighted
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationCost	Kasumi.Impact.Atlas.Calorimetry.simultaneous
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationCost	Kasumi.Impact.Atlas.Calorimetry.opposite
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationRadius	Kasumi.Impact.Atlas.Calorimetry.weighted_iff
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationRadius	Kasumi.Impact.Atlas.Calorimetry.radius_zero
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationSup	Kasumi.Impact.Atlas.Calorimetry.components
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationSup	Kasumi.Impact.Atlas.Calorimetry.best
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationEstimate	Kasumi.Impact.Atlas.Calorimetry.conservative
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationEstimate	Kasumi.Impact.Atlas.Calorimetry.estimate_bound
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationEstimate	Kasumi.Impact.Atlas.Calorimetry.determined_weight
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationPosterior	Kasumi.Impact.Atlas.Calorimetry.posterior_eq
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationPosterior	Kasumi.Impact.Atlas.Calorimetry.exact_set
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationOptimum	Kasumi.Impact.Atlas.Calorimetry.joint_minimax
+9 The joint set on a moving volume (Theorem 7)	ImpactPopulationOptimum	Kasumi.Impact.Atlas.Calorimetry.ambiguity_floor
+10 What a stopped computation certifies (Theorem 8)	ImpactPopulationHistory	Kasumi.Impact.Atlas.Calorimetry.coupled_in
+10 What a stopped computation certifies (Theorem 8)	ImpactPopulationHistory	Kasumi.Impact.Atlas.Calorimetry.from_history
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.equation
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.resolved
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.energies
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.identity
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.linear_abs
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.remainder_bound
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.enclose
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.estimate
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.subset
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.semi_bound
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.be_bound
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.bounds
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.variance
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.physical_mix
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.endpoint
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.ends
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.mix_coord
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.weight
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.interpolate
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.growth
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.validate
+10 What a stopped computation certifies (Theorem 8)	FVTube	Kasumi.FVTube.one_path
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.len_nonneg
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.square
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.cauchy
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.len_self
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.grow_pos
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.energy_derivative
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.continuous_bound
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.slab
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.implicit_bound
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.stable_of_lipschitz
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.component
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.scale
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.triangle
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.chord_deriv
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.length
+10 What a stopped computation certifies (Theorem 8)	DefectTube	Kasumi.DefectTube.chord_upper
+10 What a stopped computation certifies (Theorem 8)	CompareFV	Kasumi.CompareFV.continuous_time
+10 What a stopped computation certifies (Theorem 8)	CompareFV	Kasumi.CompareFV.sum_path
+10 What a stopped computation certifies (Theorem 8)	CompareFV	Kasumi.CompareFV.positive_loss
+10 What a stopped computation certifies (Theorem 8)	CompareFV	Kasumi.CompareFV.no_defect
+10 What a stopped computation certifies (Theorem 8)	CompareFV	Kasumi.CompareFV.integrated
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.K_pos
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.den_pos
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.amplitude_le
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.strict_bound
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.discriminant
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.full_bound
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.sharp
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.close
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.branch_lower
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.branch_pos
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileShape	Kasumi.Impact.Atlas.Rail.ArcProfile.sound_pos
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.smooth
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.slope
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.peak
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.peak_bound
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileVortex	Kasumi.Impact.Atlas.Rail.ArcProfile.roots
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.reflection
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.ends
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.speed_range
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.minimum
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.reverse_bound
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.reverse_peak
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileExtrema	Kasumi.Impact.Atlas.Rail.ArcProfile.curl_factor_range
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.central
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.all_curls
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfileObserve	Kasumi.Impact.Atlas.Rail.ArcProfile.centre_nonempty
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfilePhysics	Kasumi.Impact.Atlas.Rail.ArcProfile.calibrated
+12 Prescribing the incident curl (Theorem 9)	ImpactArcProfilePhysics	Kasumi.Impact.Atlas.Rail.ArcProfile.full_ledger
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.below
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.arc_look
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.neighbour
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.adjacent
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.arc_join
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_arc
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_slip
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_free
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.at_front
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.extend
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.smooth
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.actual
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.stack_contacts
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.restricted
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.law
+12 Prescribing the incident curl (Theorem 9)	ImpactRimSystem	Kasumi.Impact.Atlas.Rim.distribution
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.common
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.sees
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.balance
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.contains
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.arc_inside
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.sample
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.complete_sample
+12 Prescribing the incident curl (Theorem 9)	ImpactRimControl	Kasumi.Impact.Atlas.Rim.complete_physics
+12 Prescribing the incident curl (Theorem 9)	ImpactRimEntropy	Kasumi.Impact.Atlas.Rim.build_entropy
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailMach	Kasumi.Impact.Atlas.Rail.rise_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailMach	Kasumi.Impact.Atlas.Rail.observation
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailMach	Kasumi.Impact.Atlas.Rail.all_mach
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.open_domain
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.visc_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.factor_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.drift_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.production_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.exchange_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.exported_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.regular_temperature
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.stored_energy
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailState	Kasumi.Impact.Atlas.Rail.stored_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailExport	Kasumi.Impact.Atlas.Rail.exported_dx
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailExport	Kasumi.Impact.Atlas.Rail.carried
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailExport	Kasumi.Impact.Atlas.Rail.heat
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailInterior	Kasumi.Impact.Atlas.Rail.total_balance
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailInterior	Kasumi.Impact.Atlas.Rail.interior
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailInterior	Kasumi.Impact.Atlas.Rail.invariants
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSolid	Kasumi.Impact.Atlas.Rail.hugoniot
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSolid	Kasumi.Impact.Atlas.Rail.strict_entropy
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSolid	Kasumi.Impact.Atlas.Rail.solid_front
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSolid	Kasumi.Impact.Atlas.Rail.solid_law
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSolid	Kasumi.Impact.Atlas.Rail.longitudinal
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailMomentum	Kasumi.Impact.Atlas.Rail.traction_rate
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailMomentum	Kasumi.Impact.Atlas.Rail.impulse
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slip_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.friction_pos
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.transverse_force
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slip_velocity
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slip_jump
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slide
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slide_law
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.dry
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.air_force
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.free
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.free_law
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailSlip	Kasumi.Impact.Atlas.Rail.slide_pair
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.insulated
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.traction_x
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.viscous_x
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.liquid
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.solid
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.reference
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.carrier
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.liquid_front
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.pre_flux
+13 Closing the solid and liquid layers (Theorem 9)	ImpactRailFront	Kasumi.Impact.Atlas.Rail.post_flux
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.tilt_mismatch
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_tilt
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_piola_tilt
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_objective
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_nonneg
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.mismatch_symm
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.target_derivative
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.target_work
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.mismatch_work
+13 Closing the solid and liquid layers (Theorem 9)	ImpactFiberReinforced	Kasumi.Impact.Atlas.Rail.reinforced_potential
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.strip_measurable
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.under_measurable
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.lo_lt
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.strip_integrable
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.full_strip
+14 Integrals on a circular section	ImpactArcProfileStrip	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_lt
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.ratio
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.num_pos
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.scale_pos
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.scale_sq
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.complete
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.den_derivative
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.num_derivative
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.zeta_derivative
+14 Integrals on a circular section	ImpactArcProfileSquare	Kasumi.Impact.Atlas.Rail.ArcProfile.arctan_derivative
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.correction_derivative
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.direct
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.inverse
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.integrate
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.integrate_inverse
+14 Integrals on a circular section	ImpactArcProfilePrimitive	Kasumi.Impact.Atlas.Rail.ArcProfile.no_curl
+14 Integrals on a circular section	ImpactArcProfileSlice	Kasumi.Impact.Atlas.Rail.ArcProfile.arc_slice
+14 Integrals on a circular section	ImpactArcProfileSlice	Kasumi.Impact.Atlas.Rail.ArcProfile.partition
+14 Integrals on a circular section	ImpactArcProfileSlice	Kasumi.Impact.Atlas.Rail.ArcProfile.area
+14 Integrals on a circular section	ImpactArcProfileSlice	Kasumi.Impact.Atlas.Rail.ArcProfile.full_weight
+14 Integrals on a circular section	ImpactArcProfileSlice	Kasumi.Impact.Atlas.Rail.ArcProfile.full_inverse
+14 Integrals on a circular section	ImpactArcProfileNormalize	Kasumi.Impact.Atlas.Rail.ArcProfile.base_pos
+14 Integrals on a circular section	ImpactArcProfileNormalize	Kasumi.Impact.Atlas.Rail.ArcProfile.simplex
+14 Integrals on a circular section	ImpactArcProfileNormalize	Kasumi.Impact.Atlas.Rail.ArcProfile.height_unit
+14 Integrals on a circular section	ImpactArcProfileNormalize	Kasumi.Impact.Atlas.Rail.ArcProfile.split_den
+14 Integrals on a circular section	ImpactArcProfileNormalize	Kasumi.Impact.Atlas.Rail.ArcProfile.split_log
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.unit_half
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.root_cont
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.loss_cont
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_able
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.rescale
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.height_average
+14 Integrals on a circular section	ImpactArcProfileMean	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_area
+14 Integrals on a circular section	ImpactArcProfileWeight	Kasumi.Impact.Atlas.Rail.ArcProfile.slice_formula
+14 Integrals on a circular section	ImpactArcProfileWeight	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_weight
+14 Integrals on a circular section	ImpactArcProfileWeight	Kasumi.Impact.Atlas.Rail.ArcProfile.gas_weight
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.zero_mem
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.square_mem
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.value_zero
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.abs_bound
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.radius
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.geometric
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.weights
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.values
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.derivatives
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.slopes
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileSeries	Kasumi.Impact.Atlas.Rail.ArcProfile.differential
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_zero
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_pos
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_bounds
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_step
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_sum
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileCoefficients	Kasumi.Impact.Atlas.Rail.ArcProfile.h_sum_lt
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRoot	Kasumi.Impact.Atlas.Rail.ArcProfile.h_equation
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRoot	Kasumi.Impact.Atlas.Rail.ArcProfile.h_constant
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRoot	Kasumi.Impact.Atlas.Rail.ArcProfile.root_series
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLoss	Kasumi.Impact.Atlas.Rail.ArcProfile.budget_unit
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLoss	Kasumi.Impact.Atlas.Rail.ArcProfile.coeff_budget
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLoss	Kasumi.Impact.Atlas.Rail.ArcProfile.coeff_admissible
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMajorant	Kasumi.Impact.Atlas.Rail.ArcProfile.value_factor
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMajorant	Kasumi.Impact.Atlas.Rail.ArcProfile.value_lt
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMajorant	Kasumi.Impact.Atlas.Rail.ArcProfile.one_sub_value_pos
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMajorant	Kasumi.Impact.Atlas.Rail.ArcProfile.unit_ne
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMajorant	Kasumi.Impact.Atlas.Rail.ArcProfile.constant
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLogCoeff	Kasumi.Impact.Atlas.Rail.ArcProfile.triangular
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLogCoeff	Kasumi.Impact.Atlas.Rail.ArcProfile.recurrence
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileLogCoeff	Kasumi.Impact.Atlas.Rail.ArcProfile.log_unit
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.log_equation
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.log_derivative
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.log_series
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileKernel	Kasumi.Impact.Atlas.Rail.ArcProfile.loss_series
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileKernel	Kasumi.Impact.Atlas.Rail.ArcProfile.loss_ne
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileKernel	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_series
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMonomial	Kasumi.Impact.Atlas.Rail.ArcProfile.moment_cont
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMonomial	Kasumi.Impact.Atlas.Rail.ArcProfile.weight_pos
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMonomial	Kasumi.Impact.Atlas.Rail.ArcProfile.scale_weight
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMonomial	Kasumi.Impact.Atlas.Rail.ArcProfile.monomial
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMonomial	Kasumi.Impact.Atlas.Rail.ArcProfile.polynomial
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRemainder	Kasumi.Impact.Atlas.Rail.ArcProfile.point_tail
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRemainder	Kasumi.Impact.Atlas.Rail.ArcProfile.remainder
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMeans	Kasumi.Impact.Atlas.Rail.ArcProfile.root_bounds
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMeans	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_bounds
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMeans	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_error
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_unit
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_eq
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_pos
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_atan
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduced_atan
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_abs
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.shrink
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAngle	Kasumi.Impact.Atlas.Rail.ArcProfile.reduced_small
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.power_start
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.power_step
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.power_norm
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_odd
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.term_deriv
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.residue_deriv
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.residue_cont
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.residue_integral
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.residue_bound
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.even_integral
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_nonneg_bound
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_bound
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_reduced
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.offset_error
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.uniform_inverse
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.inverse_exact
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.root_range
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_measurable
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.above_measurable
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.weighted_floor
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.area_bounds
+15 How many terms suffice? (Theorem 10)	ImpactArcProfilePositive	Kasumi.Impact.Atlas.Rail.ArcProfile.phase_bounds
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMargins	Kasumi.Impact.Atlas.Rail.ArcProfile.root_large
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMargins	Kasumi.Impact.Atlas.Rail.ArcProfile.min_x
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMargins	Kasumi.Impact.Atlas.Rail.ArcProfile.inverse_floor
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileMargins	Kasumi.Impact.Atlas.Rail.ArcProfile.margins
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.K_large
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.abs_s
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.small_factor
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.unit_scale
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.attenuation
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileUniform	Kasumi.Impact.Atlas.Rail.ArcProfile.uniform_lower
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileBits	Kasumi.Impact.Atlas.Rail.ArcProfile.mean_bits
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileBits	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_bits
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileBits	Kasumi.Impact.Atlas.Rail.ArcProfile.mean_relative_bits
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRelative	Kasumi.Impact.Atlas.Rail.ArcProfile.gas_error
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRelative	Kasumi.Impact.Atlas.Rail.ArcProfile.area_error
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRelative	Kasumi.Impact.Atlas.Rail.ArcProfile.relative_from_margin
+15 How many terms suffice? (Theorem 10)	ImpactArcProfileRelative	Kasumi.Impact.Atlas.Rail.ArcProfile.relative_accuracy
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.reflexive
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.chain
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.sum_pair
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.positive_product
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.positive_div
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.sum_bounds
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDirected	Kasumi.Impact.Atlas.Rail.ArcProfile.quotient
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrid	Kasumi.Impact.Atlas.Rail.ArcProfile.gridD_formula
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrid	Kasumi.Impact.Atlas.Rail.ArcProfile.rounded
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrid	Kasumi.Impact.Atlas.Rail.ArcProfile.coarse
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrid	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_slope
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridMean	Kasumi.Impact.Atlas.Rail.ArcProfile.denom_pos
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridMean	Kasumi.Impact.Atlas.Rail.ArcProfile.weighted_slope
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridMean	Kasumi.Impact.Atlas.Rail.ArcProfile.truncated
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridMean	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_kernel
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSide	Kasumi.Impact.Atlas.Rail.ArcProfile.tail_side
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSide	Kasumi.Impact.Atlas.Rail.ArcProfile.root_side
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSide	Kasumi.Impact.Atlas.Rail.ArcProfile.log_side
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSide	Kasumi.Impact.Atlas.Rail.ArcProfile.log_enclosure
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileRound	Kasumi.Impact.Atlas.Rail.ArcProfile.floor_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileRound	Kasumi.Impact.Atlas.Rail.ArcProfile.divide_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileRound	Kasumi.Impact.Atlas.Rail.ArcProfile.rounded_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileRound	Kasumi.Impact.Atlas.Rail.ArcProfile.coeff_lipschitz
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileRound	Kasumi.Impact.Atlas.Rail.ArcProfile.coeff_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePerturb	Kasumi.Impact.Atlas.Rail.ArcProfile.divided_input
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePerturb	Kasumi.Impact.Atlas.Rail.ArcProfile.abs_slope
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePerturb	Kasumi.Impact.Atlas.Rail.ArcProfile.product_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePerturb	Kasumi.Impact.Atlas.Rail.ArcProfile.leading_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrowth	Kasumi.Impact.Atlas.Rail.ArcProfile.growth_step
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrowth	Kasumi.Impact.Atlas.Rail.ArcProfile.growth_linear
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrowth	Kasumi.Impact.Atlas.Rail.ArcProfile.major_sum
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrowth	Kasumi.Impact.Atlas.Rail.ArcProfile.weighted_growth
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGrowth	Kasumi.Impact.Atlas.Rail.ArcProfile.integrated_growth
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSlope	Kasumi.Impact.Atlas.Rail.ArcProfile.cross_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSlope	Kasumi.Impact.Atlas.Rail.ArcProfile.slope_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridSlope	Kasumi.Impact.Atlas.Rail.ArcProfile.contribution_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridError	Kasumi.Impact.Atlas.Rail.ArcProfile.summed_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridError	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridError	Kasumi.Impact.Atlas.Rail.ArcProfile.parametric_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridError	Kasumi.Impact.Atlas.Rail.ArcProfile.exact_gap
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.fixed_pos
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.fixed_exp
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.series_budget
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.round_budget
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.perturb_budget
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridBits	Kasumi.Impact.Atlas.Rail.ArcProfile.combined_budget
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.side_accuracy
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_accuracy
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.exact_accuracy
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileGridAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_spread
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProject	Kasumi.Impact.Atlas.Rail.ArcProfile.right_pair
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProject	Kasumi.Impact.Atlas.Rail.ArcProfile.mul_pair
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProject	Kasumi.Impact.Atlas.Rail.ArcProfile.project_pair
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProject	Kasumi.Impact.Atlas.Rail.ArcProfile.point_alpha
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProject	Kasumi.Impact.Atlas.Rail.ArcProfile.point_beta
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProjectError	Kasumi.Impact.Atlas.Rail.ArcProfile.ratio_variation
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProjectError	Kasumi.Impact.Atlas.Rail.ArcProfile.projection_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileProjectError	Kasumi.Impact.Atlas.Rail.ArcProfile.exact_grid_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDependence	Kasumi.Impact.Atlas.Rail.ArcProfile.transfer
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfileDependence	Kasumi.Impact.Atlas.Rail.ArcProfile.transfer_relative
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.side_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_small
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_reserve
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.K2_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.K2_safe
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.alpha_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.beta_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointError	Kasumi.Impact.Atlas.Rail.ArcProfile.parameter_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_near
+16 Rounding the logarithmic recurrence (Theorem 11)	ImpactArcProfilePointAccuracy	Kasumi.Impact.Atlas.Rail.ArcProfile.projected_accuracy
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBands	Kasumi.Impact.Atlas.Rail.ArcProfile.point_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBands	Kasumi.Impact.Atlas.Rail.ArcProfile.grid_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBands	Kasumi.Impact.Atlas.Rail.ArcProfile.neg_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBands	Kasumi.Impact.Atlas.Rail.ArcProfile.plus_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBands	Kasumi.Impact.Atlas.Rail.ArcProfile.sub_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.between_mul
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.mul_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.div_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.abs_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.square_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandProduct	Kasumi.Impact.Atlas.Rail.ArcProfile.square_floor
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.half_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.reduce_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandTaylor	Kasumi.Impact.Atlas.Rail.ArcProfile.iterate_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.deviation_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBandAtan	Kasumi.Impact.Atlas.Rail.ArcProfile.atan_at
+17 What the intervals certify (Theorem 12)	ImpactArcProfileRequest	Kasumi.Impact.Atlas.Rail.ArcProfile.absolute_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileRequest	Kasumi.Impact.Atlas.Rail.ArcProfile.left_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.slope_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.K_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.k2_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.minimum_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.double_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.factor_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.den_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.base_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.alpha_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.beta_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.left_log
+17 What the intervals certify (Theorem 12)	ImpactArcProfileBasic	Kasumi.Impact.Atlas.Rail.ArcProfile.right_log
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.root_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.area_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_area_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.kernel_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.scaled_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.weight_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.lower_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSection	Kasumi.Impact.Atlas.Rail.ArcProfile.gas_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSectionInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.slope_zero
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSectionInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.scale_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSectionInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.correction_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileSectionInverse	Kasumi.Impact.Atlas.Rail.ArcProfile.inverse_band
+17 What the intervals certify (Theorem 12)	ImpactArcProfileEnclosure	Kasumi.Impact.Atlas.Rail.ArcProfile.section_enclosure
+17 What the intervals certify (Theorem 12)	ImpactArcProfileEnclosure	Kasumi.Impact.Atlas.Rail.ArcProfile.all_selections
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_neg
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_add
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_sub
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_mul
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_div
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_sq
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_right
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.atom_left
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.nonnegative_ratio
+17 What the intervals certify (Theorem 12)	ImpactArcProfileAtoms	Kasumi.Impact.Atlas.Rail.ArcProfile.fixed_floor
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.point_selection
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.point_slope
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.point_K
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.point_square
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.square_valid
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.square_order
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.discriminant_rounded
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePoint	Kasumi.Impact.Atlas.Rail.ArcProfile.k2_positive
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.point_left
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.point_den
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.den_positive
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.point_num
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.num_positive
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.base_order
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointDen	Kasumi.Impact.Atlas.Rail.ArcProfile.point_parameter
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointRun	Kasumi.Impact.Atlas.Rail.ArcProfile.radicand_positive
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointRun	Kasumi.Impact.Atlas.Rail.ArcProfile.point_shifted
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointRun	Kasumi.Impact.Atlas.Rail.ArcProfile.point_basic
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointRun	Kasumi.Impact.Atlas.Rail.ArcProfile.point_evaluates
+17 What the intervals certify (Theorem 12)	ImpactArcProfilePointRun	Kasumi.Impact.Atlas.Rail.ArcProfile.point_enclosure
+17 What the intervals certify (Theorem 12)	ImpactArcProfile	Kasumi.Impact.Atlas.Rail.ArcProfile.midpoint_error
+17 What the intervals certify (Theorem 12)	ImpactArcProfile	Kasumi.Impact.Atlas.Rail.ArcProfile.midpoint_relative
+17 What the intervals certify (Theorem 12)	ImpactArcProfile	Kasumi.Impact.Atlas.Rail.ArcProfile.accuracy
+17 What the intervals certify (Theorem 12)	ImpactArcProfile	Kasumi.Impact.Atlas.Rail.ArcProfile.calibrated_section

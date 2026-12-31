@@ -2,7 +2,14 @@ import { $, el, h, setText, show, units, fmt, boundText, option, ctx2d, request 
 
 import { visible, labelFor, choice } from './input.js';
 
+import { balanceView, inferenceView, errorView, sensorView } from './impact.js';
+
+import { arcView, arcBounds } from './arc.js';
+import { surveyView } from './survey.js';
+
 const names = {
+  arc: ['total', 'work', 'total_radius', 'entropy'],
+  impact: ['total', 'shock', 'error', 'analytic_cap'],
   aero: ['cd', 'cl', 'tap', 'fx', 'fy', 'fz', 'cells'],
   pipe: ['dp', 'flow', 'pump', 'dp_gap', 'darcy'],
   thermal: ['heat', 'tout', 'max_P2', 'qvisc', 'dp', 'flow', 'cells'],
@@ -12,6 +19,16 @@ const names = {
 function reading(value, label, prec) {
   if (label.includes('上限')) return boundText(value, true, prec);
   if (label.includes('下限')) return boundText(value, false, prec);
+  if (
+    [
+      '識別区間の中点',
+      '補正後の読み',
+      '数値処理後の読み',
+      '入射加熱の推定値',
+      '二物性を分離できる誤差',
+    ].some((k) => label.includes(k))
+  )
+    return String(value);
   return fmt(value, prec);
 }
 
@@ -55,7 +72,9 @@ function checks(data) {
   const q = data.quality;
   const intro = q.passed
     ? 'この例に設定した全検査を通過しました。'
-    : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
+    : data.arc
+      ? '未達の検査があります。固体の材料安定性を保証する時間と観測時間を確認してください。'
+      : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
   $('panel').append(
     el('p', intro + ' 設計への適用可否は、実験・格子依存性も含めて判断してください。'),
     table([['検査項目'], ['計算値', true], ['基準', true], ['判定']], rows),
@@ -64,7 +83,11 @@ function checks(data) {
 
 function bounds(data, model) {
   const out = $('panel');
-  if (model === 'water') {
+  if (model === 'arc') {
+    arcBounds(out, data.arc);
+  } else if (model === 'impact') {
+    errorView(out, data.impact);
+  } else if (model === 'water') {
     out.append(
       el(
         'p',
@@ -325,6 +348,7 @@ export class Results {
           result.files +
             ' ファイルが記録と一致' +
             (result.graph ? ' · 2種類の圧力補正を再検査済み' : '') +
+            (result.impact || result.arc ? ' · 区間と全時刻の場を再計算済み' : '') +
             (result.same_sources ? '' : ' · 計算時からソースに変更あり'),
         );
       } catch (err) {
@@ -358,7 +382,24 @@ export class Results {
     setText('method', data.method);
     setText('verified', '');
     $('verify').disabled = false;
-    this.select('checks');
+    for (const b of this.buttons) {
+      if (b.dataset.tab === 'arc') b.hidden = !data.arc;
+      if (b.dataset.tab === 'survey') b.hidden = !data.arc?.survey;
+      if (['impact', 'inference', 'sensors'].includes(b.dataset.tab)) b.hidden = !data.impact;
+    }
+    const tab =
+      data.arc && data.quality.passed
+        ? 'arc'
+        : !data.impact
+          ? 'checks'
+          : data.quality.passed
+            ? 'impact'
+            : data.impact.recovery.feasibility !== 'confirmed'
+              ? 'inference'
+              : data.impact.sensors.status !== 'positive'
+                ? 'sensors'
+                : 'checks';
+    this.select(tab);
   }
   chart(cursor) {
     if (this.canvas?.isConnected) drawChart(this.canvas, this.data.curves[this.pick.value], cursor);
@@ -370,6 +411,11 @@ export class Results {
     this.resize.disconnect();
     for (const b of this.buttons) b.classList.toggle('on', b.dataset.tab === key);
     out.replaceChildren();
+    if (key === 'arc') arcView(out, data.arc, this.row.case.parameters);
+    if (key === 'survey') surveyView(out, data.arc, this.row.case.parameters, this.row.id);
+    if (key === 'impact') balanceView(out, data);
+    if (key === 'sensors') sensorView(out, data.impact);
+    if (key === 'inference') inferenceView(out, data.impact, this.row.case.parameters);
     if (key === 'metrics') out.append(measures(data.metrics));
     if (key === 'checks') checks(data);
     if (key === 'bound') bounds(data, model);
@@ -379,7 +425,10 @@ export class Results {
       out.append(
         el(
           'p',
-          '色とカーソル値は表示用の単精度データです。各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',
+          (data.arc || data.impact
+            ? '色とカーソル値は表示用に倍精度で標本化しています。'
+            : '色とカーソル値は表示用の単精度データです。') +
+            '各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',
         ),
       );
     }

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>KASUMI 42 · 同じ観測、異なる発熱</title>
+<style>
+:root{--ink:#122f38;--muted:#46636b;--line:#bdceca;--paper:#f5f5ee;--green:#006956;--red:#a9421d;--sea:#e0eee8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}
+[lang=ja] .en,[lang=en] .ja{display:none}
+main{max-width:1150px;margin:auto;padding:20px 38px 54px}
+header,.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+header{border-bottom:1px solid var(--ink);padding-bottom:12px}
+header b,.cap{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--green)}
+h1,h2,h3,p,figure{margin:0}
+h1{font:600 clamp(29px,4vw,51px)/1.32 Georgia,"Hiragino Mincho ProN",serif;letter-spacing:-.03em;margin:24px 0 9px;text-wrap:balance}
+h2,h3{font-size:17px;line-height:1.5}
+p{color:var(--muted)}
+.intro{max-width:59em;font-size:16px}
+button,input{font:inherit;accent-color:var(--green);cursor:pointer}
+button{padding:5px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;border-radius:4px}
+button:hover{background:var(--sea)}
+:focus-visible{outline:3px solid #26789a;outline-offset:3px}
+.board{display:grid;grid-template-columns:minmax(272px, 1fr) minmax(0, 2.05fr);margin:26px 0 18px;border-block:1px solid var(--ink)}
+.controls{border-right:1px solid var(--line);padding:22px 26px 20px 0}
+.results{padding:22px 0 22px 30px}
+fieldset{border:0;margin:9px 0 20px;padding:0;min-inline-size:0}
+.choice{display:grid;grid-template-columns:auto 1fr;align-items:start;padding:6px 0;gap:9px}
+.choice input{height:16px;width:16px;margin:4px 0 0}
+label{cursor:pointer}label.knob{min-width:0}.knob output{margin-left:auto}
+.sliders{padding-block:5px;border-block:1px solid var(--line)}
+.knob{display:block;padding:8px 0}
+.knob output{font-weight:650;color:var(--green)}
+.knob input{display:block;width:100%;margin:7px 0;min-height:20px}
+input:disabled{cursor:default}
+.knob:has(input:disabled){opacity:.52}
+.note,figcaption{font-size:13px;line-height:1.62;color:var(--muted)}
+.note{margin-top:12px}
+.metric{display:flex;align-items:center;background:var(--sea);padding:16px 19px;gap:24px}
+.metric > div:first-child{flex:none}
+.metric strong{font:600 clamp(40px,5vw,62px)/1.15 Georgia,serif;color:var(--green);font-variant-numeric:lining-nums tabular-nums;display:block}
+.metric h2{font-size:14px}
+.metric p{font-size:14px;color:var(--ink)}
+.legend{margin:21px 0 11px;display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.key{display:flex;gap:15px;font-size:13px}
+.key b:before{content:"";display:inline-block;width:11px;height:11px;background:var(--green);margin-right:5px}
+.key b+ b:before{background:var(--red)}
+.split{display:grid;grid-template-columns:24px 1fr auto;gap:9px;margin-top:8px;align-items:center}
+.split>strong{font:600 21px Georgia,serif}
+.bar{display:flex;color:white;font-weight:600;font-size:15px;height:39px;text-align:center;line-height:39px}
+.bar span:first-child{background:var(--green);width:var(--fluid)}
+.bar span:last-child{background:var(--red);width:calc(100% - var(--fluid))}
+figcaption{margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:9px 5px;vertical-align:middle}
+th:first-child{text-align:left;width:38%;padding-left:0}
+th{font-weight:500}thead{color:var(--muted);font-size:13px}
+tr[hidden]{display:none}
+td{min-width:3.5em}
+td:last-child{font-weight:650}
+.changed td:last-child{color:var(--red)}
+.chart{display:grid;grid-template-columns:1fr 2.05fr;align-items:center;gap:16px;padding:4px 0 18px}
+.chart h2{margin-bottom:8px}
+.chart svg{width:100%;display:block;overflow:visible}
+svg text{font:13px ui-monospace,monospace;fill:var(--muted)}
+details{border-block:1px solid var(--line);padding:13px 0}
+summary{font-weight:600;cursor:pointer;user-select:none}
+.theory{max-width:62em;display:grid;gap:10px;padding:15px 0 7px}
+.math{display:flex;gap:6px 20px;flex-wrap:wrap;font-family:Georgia,"Times New Roman",serif;font-size:1.1em;color:var(--ink);overflow-wrap:anywhere}.math span{white-space:nowrap}
+footer{padding:14px 0;font-size:13px;color:var(--muted)}
+@media(max-width:790px){
+ main{padding:14px 20px 30px}.board,.chart{grid-template-columns:minmax(0,1fr)}
+ .controls{border-right:0;padding:15px 0}.results{padding:0 0 18px}
+ .sliders{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+ .choice{padding:3px 0}fieldset{margin-bottom:12px}
+ .metric{gap:14px;padding:12px}.metric strong{font-size:40px}
+ h1{margin-top:18px}.intro{font-size:15px}.board{margin-top:18px}
+}
+@media(max-width:460px){
+ main{padding:12px}.knob{font-size:13px}.sliders{gap:0 12px}.knob .row{gap:4px}
+ .metric{display:block}.metric>div:first-child{display:flex;align-items:center;gap:12px;justify-content:space-between}
+ .metric p{margin-top:6px}
+ .split{grid-template-columns:18px 1fr auto;gap:5px}.bar{font-size:13px}
+ table{font-size:12px}th:first-child{width:auto}td,th{padding:8px 3px}
+ header b{letter-spacing:.05em}.chart{gap:5px}
+}
+</style>
+<main>
+<header><b>KASUMI　/　WP 42　·　§ 19</b><button id="lang" type="button">English</button></header>
+<h1><span class="ja">同じ観測、異なる発熱</span><span class="en">One observation, two heat splits</span></h1>
+<p class="intro ja">全成分を足し合わせた質量・運動量・エネルギーなどの流束が、全時刻・全地点で同じになる二つの解を比べます。気体と液体の一組だけを測ると、流体と固体の粘性発熱をどこまで区別できるでしょうか。</p>
+<p class="intro en">Six summed currents, including mass, momentum and energy, agree at every event. How much can a measurement of one gas–liquid pair reveal about the split between fluid and solid heating?</p>
+<div class="board">
+<form class="controls" id="settings">
+<div class="row"><h2 id="pick"><span class="ja">追加する測定</span><span class="en">Extra measurements</span></h2>
+<button type="reset"><span class="ja">初期値</span><span class="en">Reset</span></button></div>
+<fieldset aria-labelledby="pick">
+<label class="choice"><input type="radio" name="sensors" value="0"><span class="ja">合算した流束だけ</span><span class="en">Summed currents only</span></label>
+<label class="choice"><input type="radio" name="sensors" value="1" checked><span class="ja">測定点を1つ追加</span><span class="en">One adjustable sensor</span></label>
+<label class="choice"><input type="radio" name="sensors" value="2"><span class="ja">固定した測定点も追加</span><span class="en">Also use a fixed sensor</span></label>
+</fieldset>
+<div class="sliders">
+<label class="knob" for="time"><span class="row"><span class="ja">測定時刻 t</span><span class="en">Time t</span><output id="t" for="time"></output></span><input id="time" type="range" min="0" max="4" step=".05" value="1"></label>
+<label class="knob" for="place"><span class="row"><span class="ja">層の位置 y</span><span class="en">Layer y</span><output id="y" for="place"></output></span><input id="place" type="range" min="0" max="1.5" step=".05" value=".5"></label>
+<label class="knob" for="noise"><span class="row"><span class="ja">測定誤差 ±ε</span><span class="en">Error ±ε</span><output id="eps" for="noise"></output></span><input id="noise" type="range" min="0" max="3" step=".05" value="1"></label>
+<label class="knob" for="drag"><span class="row"><span class="ja">抗力係数 κ</span><span class="en">Drag κ</span><output id="k" for="drag"></output></span><input id="drag" type="range" min=".25" max="3" step=".05" value="1"></label>
+</div>
+<p class="note ja">位置や時刻を変えてみてください。固定点は t = 1、y = 0、誤差は ±1 です。κ は両方の解に共通で、粘性も同時に変わります。</p>
+<p class="note en">Vary the sampling time or layer. The fixed sensor uses t = 1, y = 0 and error ±1. Both solutions share κ and the associated viscosity.</p>
+</form>
+<section class="results">
+<div class="metric" aria-live="polite">
+<div><h2><span class="ja">最小の最悪誤差</span><span class="en">Minimax error</span></h2><strong id="radius"></strong></div>
+<p id="explain"></p>
+</div>
+<figure>
+<div class="legend"><h2><span class="ja">粘性発熱の内訳</span><span class="en">Viscous heating</span></h2>
+<div class="key"><b><span class="ja">流体</span><span class="en">Fluid</span></b><b><span class="ja">固体</span><span class="en">Solid</span></b></div></div>
+<div class="split"><strong>A</strong><div class="bar" id="barA"><span></span><span></span></div><b>= 38</b></div>
+<div class="split"><strong>B</strong><div class="bar" id="barB"><span></span><span></span></div><b>= 38</b></div>
+<figcaption class="ja">同じ読値と両立する中で、発熱の差が最も大きい組です。衝撃・抗力・滑りの発熱と数値誤差3項は同じです。</figcaption>
+<figcaption class="en">A and B are as far apart as the readings allow. Shock, drag and slip heating and all three numerical entries agree.</figcaption>
+</figure>
+<table>
+<thead><tr><th><span class="ja">比較する量</span><span class="en">Quantity</span></th><th>A</th><th>B</th><th><span class="ja">共通の読値</span><span class="en">Shared reading</span></th></tr></thead>
+<tbody>
+<tr id="extra"><th><span class="ja">可動点の熱密度</span><span class="en">Adjustable sensor</span></th><td></td><td></td><td></td></tr>
+<tr id="fixed"><th><span class="ja">固定点の熱密度</span><span class="en">Fixed sensor</span></th><td></td><td></td><td></td></tr>
+<tr id="work"><th><span class="ja">8成分間の抗力発熱</span><span class="en">Drag in eight carriers</span></th><td></td><td></td><td></td></tr>
+<tr id="edge" class="changed"><th><span class="ja">気固間の1組の仕事</span><span class="en">One gas–solid edge</span></th><td></td><td></td><td>—</td></tr>
+</tbody>
+</table>
+<p class="note ja"><span class="withSensors">熱密度はどちらの解からも同じ読値が得られます。</span>下の2行は照合用で、誤差上限の計算には使いません。気固間の力が分かると追加情報になります。</p>
+<p class="note en"><span class="withSensors">A and B give model values rounded for display. Both permit the same reported readings.</span> The last two rows are diagnostics. Measuring individual forces would supply more information.</p>
+</section></div>
+<figure class="chart">
+<div><h2><span class="ja">測定時刻と誤差上限</span><span class="en">Error versus sampling time</span></h2>
+<p class="note ja">ほかの条件を固定し、可動点の測定時刻だけを変えたときの最適な上限です。点が現在の設定を示します。</p>
+<p class="note en">Optimal bound as the adjustable sensor time changes. The marker is the current setting.</p></div>
+<svg viewBox="0 0 534 154" role="img" aria-labelledby="plotTitle">
+<title id="plotTitle">最悪誤差と測定時刻</title>
+<g stroke="#c3d1cd" fill="none"><path d="M36 12H516 M36 50H516 M36 88H516 M36 126H516 M36 12V126"/></g>
+<g text-anchor="end"><text x="25" y="16">3</text><text x="25" y="54">2</text><text x="25" y="92">1</text><text x="25" y="130">0</text></g>
+<g text-anchor="middle"><text x="36" y="146">0</text><text x="156" y="146">1</text><text x="276" y="146">2</text><text x="396" y="146">3</text><text x="516" y="146">4</text><text x="532" y="146">t</text></g>
+<path id="curve" fill="none" stroke="#006956" stroke-width="2.6" />
+<circle id="isolated" cx="36" r="3" fill="#006956"/>
+<path id="guide" stroke="#a9421d" stroke-dasharray="4 3"/>
+<circle id="dot" r="5" fill="#a9421d" stroke="#f5f5ee" stroke-width="1.5"/>
+</svg></figure>
+<details><summary><span class="ja">式と適用条件を確認する</span><span class="en">Equations and scope</span></summary>
+<div class="theory">
+<p class="ja">論文第19節の無次元の例です。観測窓 φ の積分と y²φ の積分をいずれも 1 に正規化し、D = 6、粘性の基準値を 1 とします。位置 y での粘性は 1 + κy² です。</p>
+<p class="en">Section 19 in dimensionless units. Both φ and y²φ integrate to one. D = 6, the reference viscosity is one and the layer viscosity is 1 + κy².</p>
+<p class="math"><span>0 ≤ u ≤ 6</span><span>V<sub>f</sub> = 8 + u</span><span>V<sub>s</sub> = 30 − u</span><span>W = 1 + κ</span></p>
+<p class="math"><span>g = t (1 + 3κy²) / W</span><span>s(u) = 2 + g (6 + u)</span></p>
+<p class="math"><span>B = min(3, inf<sub>g &gt; 0</sub> ε/g)</span><span>u<sub>A</sub> = 3 − B</span><span>u<sub>B</sub> = 3 + B</span></p>
+<p class="ja">正の利得 g の測定がなければ B = 3 です。各点で s(3) が両解の共通読値になります。解族の中央 u = 3 はこの読値に対する一つの最適推定です。任意の読値に対する復元には、整合する u の範囲を求めます。</p>
+<p class="en">Without positive gain the error is 3. At every sensor s(3) fits both solutions. The midpoint u = 3 is optimal for these shared readings. Other reports require the interval of compatible parameters.</p>
+<p class="ja">追加の気体1、液体1、固体6の全組で抗力係数が正です。衝撃波と滑りを担う別の3成分とは力を交換しません。この解族は成分ごとの初期速度が異なります。任意の流れ場の誤差を保証する例ではありません。</p>
+<p class="en">All pairs among the added gas, liquid and six solid carriers have a positive drag coefficient. These eight exert no force on the three separate shock and slip carriers. Constituent initial velocities vary. The result concerns this family only.</p>
+</div></details>
+<footer><span class="ja">図は近似表示です。数学的な判定は general_drag.lean の continuum と survey_on_flows にあります。</span>
+<span class="en">Values are rounded for display. See continuum and survey_on_flows in general_drag.lean for the formal statements.</span></footer>
+</main>
+<script id="calculation">
+"use strict";
+// Section 19 with integral(phi) = integral(y² phi) = 1, μ(0) = 1 and D = 6.
+function experiment(count, time, layer, error, drag) {
+  const weight = 1 + drag;
+  const gain = time * (1 + 3 * drag * layer ** 2) / weight;
+  const fixed = 1 / weight;
+  const radius = Math.min(3, count && gain > 0 ? error / gain : Infinity,
+                          count === 2 ? 1 / fixed : Infinity);
+  function allocation(u) {
+    return { fluid:8 + u, solid:30 - u, edge:drag * (6 + u) / (2 * weight),
+             extra:2 + gain * (6 + u), fixed:2 + fixed * (6 + u) };
+  }
+  return { radius, gain, power:72 * drag / weight,
+           a:allocation(3 - radius), b:allocation(3 + radius), midpoint:allocation(3) };
+}
+</script>
+<script>
+"use strict";
+const node = id => document.getElementById(id);
+const number = v => Number(v.toFixed(3)).toString();
+const english = () => document.documentElement.lang === "en";
+const local = (ja,en) => english() ? en : ja;
+const form = node("settings");
+function row(id, hidden, a, b, report) {
+  const parent = node(id);
+  parent.hidden = hidden;
+  [a,b,report].forEach((v,i) => { parent.cells[i+1].textContent = v == null ? "—" : number(v); });
+}
+function bar(id, v) {
+  const box = node(id);
+  box.style.setProperty("--fluid", (v.fluid / 38 * 100) + "%");
+  box.children[0].textContent = number(v.fluid);
+  box.children[1].textContent = number(v.solid);
+}
+function graph(count, time, layer, error, drag) {
+  const X = t => 36 + 120*t;
+  const Y = t => 126 - 38 * experiment(count,t,layer,error,drag).radius;
+  // With zero noise the optimal error jumps at t = 0. Draw the isolated value.
+  const jump = count > 0 && !error;
+  let path = jump ? "M36.1 126" : "M36 " + Y(0);
+  for (let i=1; i<=400; i++) path += " L" + X(i/100) + " " + Y(i/100);
+  node("curve").setAttribute("d", path);
+  node("guide").setAttribute("d","M"+ X(time) +" 126 V"+Y(time));
+  node("isolated").setAttribute("cy", Y(0));
+  node("isolated").style.display = jump ? "" : "none";
+  node("dot").setAttribute("cx", X(time));
+  node("dot").setAttribute("cy", Y(time));
+  node("plotTitle").textContent = local("最悪誤差と測定時刻","Worst error versus time");
+}
+function update() {
+  const count = Number(form.elements.sensors.value);
+  document.querySelectorAll(".withSensors").forEach(el => {el.hidden = !count;});
+  const [time,layer,error,drag] = ["time","place","noise","drag"].map((id,i) => {
+    const knob = node(id);
+    knob.disabled = !count && i<3;
+    node(["t","y","eps","k"][i]).value = knob.valueAsNumber.toFixed(2);
+    return knob.valueAsNumber;
+  });
+  const {radius,a,b,power,midpoint} = experiment(count,time,layer,error,drag);
+  const gap = number(2*radius);
+  node("radius").textContent = number(radius);
+  node("explain").textContent = radius === 0
+    ? local("この解族では、熱密度から発熱の配分が一意に決まります。","Within this family the reading fixes the heat split exactly.")
+    : local("流体の発熱が "+gap+" 違っても、同じ観測になります。どの推定法でも、少なくとも一方の解で差の半分以上の誤差が残ります。",
+            "Fluid heating differs by "+gap+" despite identical observations. Every estimate misses at least one of the two values by half this gap or more.");
+  bar("barA", a); bar("barB", b);
+  row("extra", !count, a.extra, b.extra, midpoint.extra);
+  row("fixed", count !== 2, a.fixed, b.fixed, midpoint.fixed);
+  row("work", false, power, power, null);
+  row("edge", false, a.edge, b.edge, null);
+  graph(count,time,layer,error,drag);
+}
+node("lang").addEventListener("click", () => {
+  document.documentElement.lang = english() ? "ja" : "en";
+  node("lang").textContent = local("English","日本語");
+  document.title = "KASUMI 42 · " + local("同じ観測、異なる発熱","One observation, two heat splits");
+  update();
+});
+form.addEventListener("input", update);
+form.addEventListener("reset", () => requestAnimationFrame(update));
+update();
+</script>
+</html>

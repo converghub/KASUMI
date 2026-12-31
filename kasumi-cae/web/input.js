@@ -27,7 +27,17 @@ export function choice(k, v, options, unit) {
 export function visible(key, k, p) {
   const d = modelDim(key, p);
   const body = isBody(p);
-  if (key === 'shock') {
+  if (key === 'arc') return true;
+  if (key === 'impact') {
+    if (k === 'jump') return p.drive === 'jump';
+    if (k === 'shock_mach') return p.drive === 'mach';
+    if (k === 'ratio') return p.receiver === 'ratio';
+    if (k === 'density') return p.receiver === 'density';
+    if (k === 'alternative') return p.receiver === 'blind';
+    if (['solid_ratio', 'margin'].includes(k)) return p.plate === 'ratio';
+    if (['solid_density', 'solid_speed'].includes(k)) return p.plate === 'fixed';
+    if (['gauge1', 'gauge2'].includes(k)) return p.observation === 'manual';
+  } else if (key === 'shock') {
     if (k === 'angle') return p.case === 'wedge';
     if (k === 'sigma') return p.case === 'vortex';
     if (k === 'mach') return p.case !== 'tube';
@@ -117,6 +127,15 @@ export class Inspector {
       b.setAttribute('aria-pressed', String(active));
     });
     setText('modelTitle', m.title);
+    setText('inputUnits', ['impact', 'arc'].includes(id) ? '無次元' : 'SI');
+    setText(
+      'studyLabel',
+      id === 'arc'
+        ? '表示の分割数を3段階で比較'
+        : id === 'impact'
+          ? '時間刻みを3段階で比較'
+          : '格子を3段階で比較',
+    );
     setText('description', m.description);
     $('preset').replaceChildren();
     if (saved) option($('preset'), '履歴の条件', -1);
@@ -142,6 +161,8 @@ export class Inspector {
           '衝撃波管',
           '衝撃波管・渦',
           '数値計算',
+          '入射と渦',
+          '物性の識別',
         ].includes(group);
         const list = el('div', null, 'group');
         detail.append(h('summary', group, el('span')), list);
@@ -280,6 +301,29 @@ export class Inspector {
       detail.querySelector('summary span').textContent = choices
         .map((c) => c.selectedOptions[0]?.text)
         .join(' · ');
+    }
+    if (this.id === 'impact') {
+      const a = p.gamma * (p.pressure + p.offset);
+      const dp = p.drive === 'jump' ? p.jump : (2 * a * (p.shock_mach ** 2 - 1)) / (p.gamma + 1);
+      const G = (a + (p.gamma * dp) / 2) / (p.pressure + dp / 2);
+      const hint =
+        p.receiver === 'blind'
+          ? '同じ圧力になる二物性を比較します。比熱比の上限は約 ' +
+            fmt(G, 6) +
+            (p.pressure === 0 ? '（端点を除く）。' : '。')
+          : this.m.description;
+      setText('description', hint);
+    }
+    if (this.id === 'arc') {
+      const { nu, stiffness, duration } = p;
+      const T = nu / stiffness;
+      setText(
+        'description',
+        this.m.description +
+          (duration > T * (1 + 1e-12)
+            ? ' 観測時間が粘性の限界 ν/k ≈ ' + fmt(T) + ' を超えています。'
+            : ''),
+      );
     }
     if (this.id === 'thermal') {
       const inlet = p.heating === 'developed';
