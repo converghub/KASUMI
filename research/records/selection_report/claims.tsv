@@ -1,0 +1,413 @@
+theorem	module	declaration
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.disc_pos
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_nonneg
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.quadratic
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_clock
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_bounds
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_zero
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.state_zero
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_unique
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_shift
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.state_square
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.velocity_eq
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_smooth
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.state_smooth
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.state_c1
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.factor
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.root_deriv
+14. A local law that selects a delay	seed_curve	Kasumi.Selection.state_deriv
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.root_above
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.root_error
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.energy_gap
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.state_error
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.state_bounds
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.immediate
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_tail
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.root_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_tail_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_peak
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.peak_formula
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.peak_bounds
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_error
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_abs_error
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.state_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.energy_tail
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.energy_tail_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.energy_error_mono
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.energy_radius
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.velocity_radius
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.peak_limit
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.root_limit
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.early_limit
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.threshold_limit
+15. Where the largest error occurs	seed_curve	Kasumi.Selection.late_limit
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.clock_increasing
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.root_delay
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.root_delay_bound
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.state_delay
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.state_delay_lipschitz
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.tail_increasing
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.velocity_delay
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.velocity_delay_lipschitz
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.state_selection
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.velocity_selection
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.state_round_up
+18. One regular problem for each positive seed	seed_curve	Kasumi.Selection.velocity_round_up
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_shape
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_shift
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_state
+14. A local law that selects a delay	selection_law	Kasumi.Selection.velocity_pos
+14. A local law that selects a delay	selection_law	Kasumi.Selection.velocity_form
+14. A local law that selects a delay	selection_law	Kasumi.Selection.velocity_upper
+14. A local law that selects a delay	selection_law	Kasumi.Selection.velocity_lower
+14. A local law that selects a delay	selection_law	Kasumi.Selection.velocity_deviation
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_positive
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_nonneg
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_ordered
+14. A local law that selects a delay	selection_law	Kasumi.Selection.kernel_deviation
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_trace
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_nonneg
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_ordered
+14. A local law that selects a delay	selection_law	Kasumi.Selection.entropy_production
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_positive
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_continuous
+14. A local law that selects a delay	selection_law	Kasumi.Selection.source_continuous
+14. A local law that selects a delay	selection_law	Kasumi.Selection.law_deviation
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.ratio_step
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.chord_pos
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.chord_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.chord_diag
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.velocity_active
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.kernel_gain_pos
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.velocity_step
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.shape_increasing_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.shape_decreasing_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.shape_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.kernel_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.chord_continuous
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.shape_difference
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.shape_gain_lower
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.kernel_split
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.kernel_sharp
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.law_gain_pos
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.law_bound
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.law_lipschitz
+16. The exact temperature sensitivity	selection_law	Kasumi.Selection.law_sharp
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_c1
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_trace
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_cap
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_bounds
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_source
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_along
+14. A local law that selects a delay	selection_law	Kasumi.Selection.path_rate
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.index_poly
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.index_factor
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.index_decreases
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.index_critical
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.peak_time
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.defect_cont
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.defect_rate
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.slope_sign
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.defect_max
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.small_case
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.peak_input
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.seed_le_error
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.velocity_decreasing
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.velocity_defect
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.peak_defect
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.all_velocities
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.shape_error
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.shape_zero
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.shape_peak
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.kernel_attained
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.trigger_split
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.kernel_majorant
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_pos
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_bound
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.high_seed
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_valid
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_attained
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_optimal
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.error_limit
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_limit
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.uniform_laws
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.asymptotic_input
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.normalized_kernel
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.kernel_limit
+17. A sharp radius for changing the law	selection_curve	Kasumi.Selection.radius_asymptotic
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_zero
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_add
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_cont
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_smooth
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_volume
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_integral
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_test
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_deriv
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_rate
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.rate_support
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.pairing_integrable
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_pairing_deriv
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.shear_integral_rate
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.weak_of_along
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.weak_sub_same
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.homogeneous_pairing
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.homogeneous_shear
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.line_cont
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.line_repeat
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.sourcePrimitive_cont
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.sourcePrimitive_line
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.sourcePrimitive_deriv
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.weak_representation
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.transport_iff
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.prescribed_solves
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.weak_trace_formula
+6. From distributions to every characteristic	selection_weak	Kasumi.Selection.transport_existsUnique
+7. What a distributional residual certifies	selection_weak	Kasumi.Selection.transport_residual_identity
+7. What a distributional residual certifies	selection_weak	Kasumi.Selection.transport_residual_bound
+7. What a distributional residual certifies	selection_weak	Kasumi.Selection.transport_certificate
+7. What a distributional residual certifies	selection_weak	Kasumi.Selection.transport_sharp
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.site_label
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.site_time
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.position_c1
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.site_line
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.line_site
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.site_capacity
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.capacity_c1
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.capacity_range
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.unused
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.capacity_upper
+3. A local response on material coordinates	selection_classify	Kasumi.Selection.tail_limit
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.gap
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.cap_delay
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.observe_cont
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.at_site
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.observation_bound
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.readout
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.read_unique
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.track_site
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.classify
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.hold_zero
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.hold_cont
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.hold_bounds
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.wait_root
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.wait_power
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.hold_derivative
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.hold_tracks
+8. A canonical delay and its inverse	selection_classify	Kasumi.Selection.represent_self
+9. The entire future in a terminal profile	selection_classify	Kasumi.Selection.observation_limit
+9. The entire future in a terminal profile	selection_classify	Kasumi.Selection.root_metric
+9. The entire future in a terminal profile	selection_classify	Kasumi.Selection.hold_limit
+9. The entire future in a terminal profile	selection_classify	Kasumi.Selection.translate_squares
+9. The entire future in a terminal profile	selection_classify	Kasumi.Selection.field_metric
+16. The exact temperature sensitivity	selection_classify	Kasumi.Selection.temp_isometry
+16. The exact temperature sensitivity	selection_classify	Kasumi.Selection.applied_continuous
+16. The exact temperature sensitivity	selection_classify	Kasumi.Selection.rhs_lipschitz
+16. The exact temperature sensitivity	selection_classify	Kasumi.Selection.characteristic_unique
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.singular_tracks
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.path_cont
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.path_init
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.regular
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.path_characteristic
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.path_unique
+14. A local law that selects a delay	selection_classify	Kasumi.Selection.path_only
+19. The converse for general local limits	selection_classify	Kasumi.Selection.diagonal_convergence
+19. The converse for general local limits	selection_classify	Kasumi.Selection.convergence_diagonal
+19. The converse for general local limits	selection_classify	Kasumi.Selection.compose_local
+19. The converse for general local limits	selection_classify	Kasumi.Selection.point_limit
+19. The converse for general local limits	selection_classify	Kasumi.Selection.fixed_line_cont
+19. The converse for general local limits	selection_classify	Kasumi.Selection.source_limit
+19. The converse for general local limits	selection_classify	Kasumi.Selection.initial_limit
+19. The converse for general local limits	selection_classify	Kasumi.Selection.characteristic_closed
+19. The converse for general local limits	selection_classify	Kasumi.Selection.limit_classification
+18. One regular problem for each positive seed	selection_paste	Kasumi.Selection.round_exists
+18. One regular problem for each positive seed	selection_paste	Kasumi.Selection.family_exists
+18. One regular problem for each positive seed	selection_paste	Kasumi.Selection.rounded_energy
+18. One regular problem for each positive seed	selection_paste	Kasumi.Selection.seed_majorant
+18. One regular problem for each positive seed	selection_paste	Kasumi.Selection.rounded_power
+8. A canonical delay and its inverse	selection_paste	Kasumi.Selection.weak_iff
+8. A canonical delay and its inverse	selection_paste	Kasumi.Selection.singular_classification
+8. A canonical delay and its inverse	selection_paste	Kasumi.Selection.singular_exists
+16. The exact temperature sensitivity	selection_paste	Kasumi.Selection.weak_unique
+16. The exact temperature sensitivity	selection_paste	Kasumi.Selection.selected_path
+16. The exact temperature sensitivity	selection_paste	Kasumi.Selection.selected_unique
+19. The converse for general local limits	selection_paste	Kasumi.Selection.closed_weak
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_cont
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_clock
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_line
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_involution
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_speed
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_wait
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_applied
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.reverse_weak
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_right
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_left
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_cont
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_grad
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_c1
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.initial_grad
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_law
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_applied
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_derivative
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.splice_solution
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.both_weak
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.both_forward
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.both_backward
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.both_identified
+10. Joining past and future at the initial plane	selection_paste	Kasumi.Selection.both_complete
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.choose_delays
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.device_equal
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.device_cont
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.device_regular
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.device_weak
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.trajectory_smooth
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.trajectory_rate
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.device_error
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.history_error
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.transfer_error
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.supply_limit
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.vanishing
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.half_limit
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.converge_law
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.converge_state
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.converge_power
+18. One regular problem for each positive seed	selection_uniform	Kasumi.Selection.single
+19. The converse for general local limits	selection_uniform	Kasumi.Selection.select_all
+19. The converse for general local limits	selection_uniform	Kasumi.Selection.uniform_local
+19. The converse for general local limits	selection_uniform	Kasumi.Selection.local_solution
+19. The converse for general local limits	selection_uniform	Kasumi.Selection.closure_exact
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.warm_half
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.warm_component
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.shifted_current
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.current_regular
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.component_rate
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.product_pos
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.exchange_identity
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.thermal_rate
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.mechanical_pos
+11. Strict entropy with a nonsmooth temperature field	selection_entropy	Kasumi.Selection.entropy_density
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.density_iff
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.entropy_with_margin
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.worst_rate
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.worst_rate_iff
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.entropy_checked
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.entropy_signed
+12. When is the entropy test decisive?	selection_entropy	Kasumi.Selection.entropy_test
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.floorTemp_pos
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.floorTemp_rate
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.floorTemp_eq
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.logFactor_cont
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.logFactor_eq
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.renorm_log
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.support_floor
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_transport
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_restrict
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_log
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_sum
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.integral_over_cells
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_cells
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_jump
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.ambient_overlay
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_temperature
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_hidden
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.hidden_production
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.split_current
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.front_regular
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.sum_divergence
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.front_production
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.tested_restrict
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_entropy_balance
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_entropy_margin
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_entropy_checked
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_entropy_signed
+11. Strict entropy with a nonsmooth temperature field	selection_weak_entropy	Kasumi.Selection.weak_entropy_test
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.forward_nonzero
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.forward_plateau
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.active_open
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.dedicated_test
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.isolate_action
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.local_negative
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.local_nonpositive
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.sheet_nonnegative
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.interior_pairing
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.nonnegative_action_iff
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.positive_region
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.positive_cell
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.positive_action_iff
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.sum_at
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.divergence_at
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.weak_production_cont
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.entropy_sign_data
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.margin_factor
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.sign_factor
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.entropy_nonnegative_iff
+12. When is the entropy test decisive?	selection_weak_sign	Kasumi.Selection.entropy_positive_iff
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.subtract_background
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.overlay_iff
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.tested_change
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.tested_of_volume
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.background_rows
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.energy_iff
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.power_cont
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.opposite_pair
+5. Subtracting the background across a moving sheet	selection_rows	Kasumi.Selection.pair_iff
+16. The exact temperature sensitivity	selection_rows	Kasumi.Selection.pair_unique
+8. A canonical delay and its inverse	selection_rows	Kasumi.Selection.pair_solution
+8. A canonical delay and its inverse	selection_rows	Kasumi.Selection.pair_classification
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.cold_energy
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.hot_energy
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.shifted_rows
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.shifted_transmission
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.joint_shift
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.joint_energy
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.individual_iff
+4. Seventeen equations per constituent	selection_rows	Kasumi.Selection.rows_iff
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.profile_limit
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.profile_device
+5. Subtracting the background across a moving sheet	selection_mixed	Kasumi.Selection.ambient_background
+5. Subtracting the background across a moving sheet	selection_mixed	Kasumi.Selection.ambient_pair
+4. Seventeen equations per constituent	selection_mixed	Kasumi.Selection.induced_data
+4. Seventeen equations per constituent	selection_mixed	Kasumi.Selection.induced_warm
+4. Seventeen equations per constituent	selection_mixed	Kasumi.Selection.induced_feedback
+13. Five heat entries and three errors	selection_mixed	Kasumi.Selection.induced_heat
+5. Subtracting the background across a moving sheet	selection_mixed	Kasumi.Selection.induced_system
+5. Subtracting the background across a moving sheet	selection_mixed	Kasumi.Selection.full_reduction
+19. The converse for general local limits	selection_mixed	Kasumi.Selection.full_limit_iff
+8. A canonical delay and its inverse	selection_mixed	Kasumi.Selection.distributional_classification
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.unique_pair
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.classical_approximation
+2. Mechanics and the two unknown fields	selection_mixed	Kasumi.Selection.mechanical_event
+2. Mechanics and the two unknown fields	selection_mixed	Kasumi.Selection.mechanical_solid
+13. Five heat entries and three errors	selection_mixed	Kasumi.Selection.joint_window
+13. Five heat entries and three errors	selection_mixed	Kasumi.Selection.invariants
+20. Keeping the singular response unchanged	selection_mixed	Kasumi.Selection.piecewise_weak
+20. Keeping the singular response unchanged	selection_mixed	Kasumi.Selection.projection
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.site_congr
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.site_estimate
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.state_control
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.comparison
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.recover_distributional
+18. One regular problem for each positive seed	selection_mixed	Kasumi.Selection.recover_closed
+19. The converse for general local limits	selection_mixed	Kasumi.Selection.mixed_closed
+19. The converse for general local limits	selection_mixed	Kasumi.Selection.recover_all
+19. The converse for general local limits	selection_mixed	Kasumi.Selection.mixed_limit
+19. The converse for general local limits	selection_mixed	Kasumi.Selection.coupled_closure
+21. A strict enlargement at the shock	selection_report	Kasumi.Selection.clamped
+21. A strict enlargement at the shock	selection_report	Kasumi.Selection.clamp_preserves
+21. A strict enlargement at the shock	selection_report	Kasumi.Selection.crease_weak
+21. A strict enlargement at the shock	selection_report	Kasumi.Selection.corner_system
+21. A strict enlargement at the shock	selection_report	Kasumi.Selection.strict_gap
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.arbitrary_delay
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.splice_zero
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.smooth_both
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.smooth_history
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.rounded_root
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.both_range
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.rounded_both
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.forward_factor
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.compare_roots
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.fixed_bounds
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.unchanged_law
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.exact_parts
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.fixed_is_dense
+20. Keeping the singular response unchanged	selection_report	Kasumi.Selection.fixed_closure
