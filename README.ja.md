@@ -20,6 +20,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第43稿](research/records/evolve/README.md)では、三成分の熱交換モデルで同じ初期値と境界値から複数の解が生じる例と、解が一意になる必要十分条件を示しました。[格子計算ツール](research/examples/evolve.py)と[検査コマンド](research/verify_evolve.py)で、せん断する領域の全点について熱エネルギーと交換率の誤差上限を確認できます。[界面に応じて速度が変わる別の運動則](research/examples/evolve_feedback.lean#L596)では、所定の初期境界の族に対し、位置・速度・界面の誤差を無次元で1/2000以内に抑えました。一般のCAE出力には別の検証が必要です。
 
+[第44稿](research/records/kinetic/README.md)では、体積ゼロの点を一つ加えるだけで、境界との距離から決まる力が変わり、同じ初期状態から異なる運動が生じる例を示しました。三次元の無圧モデルで、物質のある領域の境界を使うと[形状と速度が一意に決まります](research/examples/kinetic.lean#L547)。[箱の照会ツール](research/examples/kinetic.py)は位置と速度の誤差上限を1/23,000,000とし、内外を保証できない点では判定を保留します。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。

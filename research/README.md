@@ -8,6 +8,8 @@
 
 [界面の位置で速度が変わる系](examples/evolve_feedback.lean#L340)では、任意の初期集合で有限時間の運動が一意に決まり、[無圧の質量・運動量・運動エネルギーの弱形式](examples/evolve_feedback.lean#L1050)を満たします。[三次元の数値例](examples/evolve_feedback.lean#L596)では、初期境界が原点を含み所定の半空間に入る場合、全点の位置・速度・界面位置の誤差は無次元で1/2000以下です。これは物質面を保つ特定の運動則に対する結果です。一般の衝撃波・相変化・応力連成を含む場全体の保証は未解決です。
 
+[第44稿](records/kinetic/README.md)は、位置と速度を同時に観測する積分方程式から、第43稿の無圧モデルの運動を復元します。物質の有無を体積の支持集合で定めて境界までの距離を測ると、任意のコンパクトな初期集合で支持集合とその上の速度が一意に決まります。境界の点群を使う場合の誤差評価と、特定の初期境界で一様誤差を1/23,000,000に抑える多項式を証明しました。箱の例は `python3 -B examples/kinetic.py -- 1 0 0 1/2` で試せます。
+
 ## 加熱の分離を実際に試す
 
 [第42稿](records/general/README.md)では、[動く複数の曲面に対する成分別17式と熱収支](examples/general_mask.lean#L980)を証明しました。[全11成分を結んだ三次元解](examples/general_link.lean#L754)でも、6種類の合算流束が時空全体で一致したまま、流体と固体の発熱の配分が変わります。[日英デモ](examples/general.html)では、追加測定の時刻・位置・精度を変え、判別できない二つの解と最良の誤差上限を確認できます。[計算ツール](examples/general_report.py)は、測定表から報告総和に一致する推定値と、各項の最悪誤差を検査するLean証明を出力します。観測区間が真値を含むことは入力条件です。
@@ -63,10 +65,11 @@
 | 41 | 観測誤差の小ささに頼らず、全格子の出力を知る場合と同じ最悪誤差を5回で達成できるか | [英語論文](output/pdf/adaptive.pdf) · [編集用原稿](papers/adaptive.typ) · [日本語解説と検証手順](records/adaptive/README.md) · [Lean の対応表](records/adaptive/claims.tsv) |
 | 42 | 混合物の流束をすべて合算して観測すると、何が区別できず、どの精度まで復元できるか | [英語論文](output/pdf/general.pdf) · [編集用原稿](papers/general.typ) · [日本語解説と検証手順](records/general/README.md) · [Lean の対応表](records/general/claims.tsv) · [追加の解族と数値例](records/general/examples.tsv) |
 | 43 | 三次元で初期値や観測から何が一意に決まり、移動する界面と場の誤差をどこまで抑えられるか | [英語論文](output/pdf/evolve.pdf) · [編集用原稿](papers/evolve.typ) · [日本語解説と検証手順](records/evolve/README.md) · [Lean の対応表](records/evolve/claims.tsv) · [格子・せん断・境界の証明](records/evolve/examples.tsv) |
+| 44 | 積分に寄与しない一点が力と運動を変えるとき、何を境界とすれば解が一意に決まるか | [英語論文](output/pdf/kinetic.pdf) · [編集用原稿](papers/kinetic.typ) · [日本語解説と検証手順](records/kinetic/README.md) · [Lean の対応表](records/kinetic/claims.tsv) · [点ごとの判定](examples/kinetic.py) |
 
 ## 証明を調べる
 
-各原稿の末尾に主要定理とファイルの対応を記載しています。[形式化のソース](proofs/formal)を共通に使い、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
+[形式化の共通ソース](proofs/formal)は、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。第44稿と各稿の独立例は `verify_example.py` で対象のファイル名を拡張子なしで指定します。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
 
 初回の依存取得にはネットワークが必要です。取得済みの同じリビジョンのプロジェクトを環境変数 `MATHLIB_PROJECT` に指定すれば、取得を省けます。
 
@@ -76,11 +79,12 @@ cd research
 python3 verify.py pressure --list
 python3 verify.py pressure
 python3 verify.py ledger --keep
+python3 -B verify_example.py kinetic
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
 
-`--keep` は再検査済みのコンパイル結果を数値例用に保持します。`check_records.py` は保存した証明ファイルの指紋と定理名を照合します。`python3 verify.py all` でこのディレクトリに収めた全形式化をまとめて再検査します。各回の詳細なログは `build/` 内の新しいディレクトリに保存されます。`--list` は検査対象とソース指紋の確認用です。`--record` はカーネル再検査との一致を確認した後に検査結果の要約を保存します。既存の検査記録と照合する際は、対象ファイルと監査プログラムから再計算した指紋を確認してください。
+`--keep` は再検査済みのコンパイル結果を数値例用に保持します。`check_records.py` は保存した証明ファイルの指紋と定理名を照合します。`python3 verify.py all` で `proofs/formal` 内の全形式化をまとめて再検査します。各回の詳細なログは `build/` 内の新しいディレクトリに保存されます。`--list` は検査対象とソース指紋の確認用です。`--record` はカーネル再検査との一致を確認した後に検査結果の要約を保存します。既存の検査記録と照合する際は、対象ファイルと監査プログラムから再計算した指紋を確認してください。
 
 既定の検査はローカルのコンパイル結果を用いず、`--trust=0 -DwarningAsError=true` で作り直します。定理の依存公理には `propext`、`Classical.choice`、`Quot.sound` だけを認めます。明示的に命名した定理・補題の数と、コンパイラが生成したものを含むカーネル内の定理数は異なります。実行専用の宣言は再検査の対象外です。定理の省略、再検査と監査の件数不一致、ローカルで追加した公理があれば検査は失敗します。
 
@@ -90,14 +94,14 @@ python3 examples/check_ledger.py build/ledger-cases
 
 [全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 4,039 モジュールについて定理の依存公理を調べ、全件をカーネルで再検査しました。既存の 4,010 モジュールは指紋の一致した検査済みのコンパイル結果を利用し、追加した 29 モジュールは新たにビルドしました。ソースで命名した定理・補題は 24,129 件、コンパイラ生成分を含めたカーネルの検査対象は 42,749 件です。複数のモジュールで生成された同じ定理は、型と証明項などの一致を確かめ、重複する 307 件を除いています。
 
-第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
+第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)、[第44稿の新規99件](records/kinetic/README.md#検証手順と限界)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
 
 `check_records.py` は論文別の監査記録 47 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 
 ```sh
 cd research
 python3 -B check_records.py
-python3 -B -W error -m unittest test_records test_general_records examples.test_evolve
+python3 -B -W error -m unittest test_records test_general_records examples.test_evolve examples.test_kinetic
 python3 -B verify.py all --keep
 python3 -B verify.py all --reuse
 ```

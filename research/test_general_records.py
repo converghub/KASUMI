@@ -1,12 +1,14 @@
-"""Link the theorem indices and standalone kernel receipts of WPs 42 and 43 to local sources."""
+"""Link the theorem indices and standalone kernel receipts of WPs 42 to 44 to local sources."""
 import csv
 import re
 import unittest
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from verify import HERE, PIN, PROOFS, SOURCES, closure, digest, paths
+from verify_example import main as verify_example, sources
 
 
 def index(filename):
@@ -18,7 +20,26 @@ def anchors(path):
     return re.findall(r"^#print axioms (\S+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
 
 
-class ArticleChecks:
+class AuditReceipt:
+    def check_audit(self, filename, names, root):
+        lines = filename.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), 7)
+        self.assertEqual(lines[0], "source-sha256 " + digest(names, root))
+        self.assertTrue(lines[1].startswith("Lean (version 4.19.0,"))
+        self.assertEqual(lines[2], "mathlib " + PIN)
+        count = sum(len(anchors(root / "formal" / (name + ".lean"))) for name in names)
+        self.assertEqual(lines[3], "Named source theorems " + str(count))
+        self.assertEqual(set(re.findall(r"[\w.]+", lines[4])),
+                         {"AXIOMS", "propext", "Quot.sound", "Classical.choice"})
+        stats = re.fullmatch(r"AUDIT modules=(\d+) safe=(\d+) theorems=(\d+) "
+                             r"skipped_nonproofs=\d+ identical_theorem_copies=\d+", lines[5])
+        self.assertIsNotNone(stats)
+        self.assertEqual(int(stats[1]), len(names))
+        self.assertTrue(0 < count <= int(stats[3]) <= int(stats[2]))
+        self.assertEqual(lines[6], "KERNEL " + lines[5][6:])
+
+
+class ArticleChecks(AuditReceipt):
     @property
     def records(self):
         return HERE / "records" / self.article
@@ -58,23 +79,6 @@ class ArticleChecks:
                 names = sorted(local + ["CheckedExample"])
                 self.check_audit(folder / (app + ".txt"), names, root)
 
-    def check_audit(self, filename, names, root):
-        lines = filename.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(lines), 7)
-        self.assertEqual(lines[0], "source-sha256 " + digest(names, root))
-        self.assertTrue(lines[1].startswith("Lean (version 4.19.0,"))
-        self.assertEqual(lines[2], "mathlib " + PIN)
-        count = sum(len(anchors(root / "formal" / (name + ".lean"))) for name in names)
-        self.assertEqual(lines[3], "Named source theorems " + str(count))
-        self.assertEqual(set(re.findall(r"[\w.]+", lines[4])),
-                         {"AXIOMS", "propext", "Quot.sound", "Classical.choice"})
-        stats = re.fullmatch(r"AUDIT modules=(\d+) safe=(\d+) theorems=(\d+) "
-                             r"skipped_nonproofs=\d+ identical_theorem_copies=\d+", lines[5])
-        self.assertIsNotNone(stats)
-        self.assertEqual(int(stats[1]), len(names))
-        self.assertTrue(0 < count <= int(stats[3]) <= int(stats[2]))
-        self.assertEqual(lines[6], "KERNEL " + lines[5][6:])
-
 
 class GeneralRecords(ArticleChecks, unittest.TestCase):
     article = "general"
@@ -100,6 +104,82 @@ class EvolveRecords(ArticleChecks, unittest.TestCase):
             self.assertIn("evolve_grid", names)
             self.assertEqual(key, digest(names, root))
             self.check_audit(self.records / "grid-audit.txt", names, root)
+
+
+class KineticRecords(AuditReceipt, unittest.TestCase):
+    records = HERE / "records" / "kinetic"
+
+    def test_exact_coverage(self):
+        names = anchors(HERE / "examples" / "kinetic.lean")
+        self.assertTrue(names)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertCountEqual(index(self.records / "claims.tsv"), [("kinetic", n) for n in names])
+
+    def test_imported_example(self):
+        # Determine the expected closure independently from the WP 43 source.
+        files = HERE / "examples"
+        feedback = (files / "evolve_feedback.lean").read_bytes()
+        entry = (files / "kinetic.lean").read_bytes()
+        imports = re.findall(r"^import (\S+)$", entry.decode(), re.MULTILINE)
+        self.assertEqual([n for n in imports if not n.startswith("Mathlib.")], ["evolve_feedback"])
+        local, _ = closure(re.findall(r"^import (\S+)$", feedback.decode(), re.MULTILINE))
+        expected = {"kinetic": entry, "evolve_feedback": feedback}
+        self.assertEqual(sources("kinetic"), (local, digest(local), expected))
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "formal").mkdir()
+            for path in paths(local):
+                copyfile(PROOFS / path, root / path)
+            (root / "formal" / "CheckedExample.lean").write_bytes(entry)
+            (root / "formal" / "evolve_feedback.lean").write_bytes(feedback)
+            names = sorted(local + ["CheckedExample", "evolve_feedback"])
+            self.check_audit(self.records / "audit.txt", names, root)
+
+
+class ExampleImports(unittest.TestCase):
+    def test_reject_changed_dependency_and_stale_result(self):
+        with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
+            files = Path(tmp) / "examples"
+            files.mkdir()
+            copyfile(HERE / "verify.py", Path(tmp) / "verify.py")
+            (files / "entry.lean").write_text("import helper\n")
+            helper = files / "helper.lean"
+            helper.write_text("import EvolveMotion3D\n")
+
+            def replay(*args, cwd, **kwargs):
+                # Simulate the interval between the snapshot and the receipt check.
+                result = cwd / "records" / "example" / "audit.txt"
+                result.write_text("source-sha256 stale\n")
+                if change:
+                    helper.write_text("-- changed during replay\n")
+
+            for change, message in [(False, "replayed sources differ"), (True, "source changed")]:
+                with patch("sys.argv", ["verify_example.py", "entry"]), \
+                        patch("verify_example.subprocess.run", replay), \
+                        self.assertRaisesRegex(RuntimeError, message):
+                    verify_example()
+
+    def test_transitive_changes_and_collisions(self):
+        with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
+            files = Path(tmp) / "examples"
+            files.mkdir()
+            (files / "entry.lean").write_text("import first\nimport shared\n")
+            (files / "first.lean").write_text("import shared\n")
+            shared = files / "shared.lean"
+            shared.write_text("import EvolveMotion3D\n")
+            before = sources("entry")
+            self.assertEqual(set(before[2]), {"entry", "first", "shared"})
+            self.assertEqual(before[0], closure(["EvolveMotion3D"])[0])
+            shared.write_text("import EvolveMotion3D\n-- changed\n")
+            self.assertNotEqual(sources("entry"), before)
+            shared.write_text("import entry\n")
+            with self.assertRaisesRegex(ValueError, "cyclic example import"):
+                sources("entry")
+            for module in ("CheckedExample", "EvolveMotion3D"):
+                shared.write_text(f"import {module}\n")
+                (files / (module + ".lean")).write_text("")
+                with self.assertRaisesRegex(ValueError, "module name collision"):
+                    sources("entry")
 
 
 if __name__ == "__main__":

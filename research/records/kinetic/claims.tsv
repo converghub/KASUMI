@@ -1,0 +1,100 @@
+theorem	module	declaration
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.along
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.flow_zero
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.field_zero
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.flow_rate
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.follow_cont
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.follow_change
+2. Transport along characteristics	kinetic	Kasumi.Evolve.Feedback.Kinetic.forward
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_closed
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_minimal
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_inside
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_compact
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_ae
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_congr
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_id
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.regular_carrier
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.observed_subset
+2. Recovering the support	kinetic	Kasumi.Evolve.Feedback.Kinetic.same_image
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.recover
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.launch
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.adjoint
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.adjoint_flux
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.invariant
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.measured_graph
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.particle
+2. The backward equation	kinetic	Kasumi.Evolve.Feedback.Kinetic.identify
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.antiderivative
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.primitives
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.placement
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.response
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.encode_lip
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.drive_lip
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.drive_cont
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.reduced_track
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.equal_primitive
+3. The two scalar equations	kinetic	Kasumi.Evolve.Feedback.Kinetic.reduced_exists
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.load_cont
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.transport_integral
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.classify
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.evolving
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.carrier_motion
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.change_load
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.resolved_solution
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.resolved_reduction
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.reduced_unique
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.rigid
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.resolved_unique
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.all_compact
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.material_resolved
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.material_unique
+3. Existence and uniqueness	kinetic	Kasumi.Evolve.Feedback.Kinetic.material_iff
+3. Recovery of the force and mechanical balances	kinetic	Kasumi.Evolve.Feedback.Kinetic.observed_force
+3. Recovery of the force and mechanical balances	kinetic	Kasumi.Evolve.Feedback.Kinetic.force_test
+3. Recovery of the force and mechanical balances	kinetic	Kasumi.Evolve.Feedback.Kinetic.material_ode
+3. Recovery of the force and mechanical balances	kinetic	Kasumi.Evolve.Feedback.Kinetic.material_equations
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.flow_space
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.probe_cover
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.scan_bound
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.state_error
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.estimate
+4. Error bounds for a sampled boundary	kinetic	Kasumi.Evolve.Feedback.Kinetic.field_certificate
+5. Polynomial certificate	kinetic	Kasumi.Evolve.Feedback.Kinetic.poly_derivative
+5. Polynomial certificate	kinetic	Kasumi.Evolve.Feedback.Kinetic.poly_clearance
+5. Polynomial certificate	kinetic	Kasumi.Evolve.Feedback.Kinetic.poly_residual
+5. Polynomial certificate	kinetic	Kasumi.Evolve.Feedback.Kinetic.poly_bound
+5. Polynomial certificate	kinetic	Kasumi.Evolve.Feedback.Kinetic.polynomial_certificate
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.box_data
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.kinematics
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.bounds
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.behind
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.compact
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.touches
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.load_formula
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.same_initial
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.invisible
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.family
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.fluid_neighborhood
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.common_volume
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.terminal_gap
+6. Weak solutions with an isolated point	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.obstruction
+7. Sharp terminal error	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.visible
+7. Sharp terminal error	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.bulk_coordinate
+7. Sharp terminal error	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.isolated_tip
+7. Sharp terminal error	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.shape_gap
+7. Sharp terminal error	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.sharp
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.tip_lipschitz
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.impulse_bound
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.path_lipschitz
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.tagged_distance
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.front
+6. Lipschitz continuity in time	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.time_regular
+7. Exclusion by the support law	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.box_supported
+7. Exclusion by the support law	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.box_carrier
+7. Exclusion by the support law	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.measured_region
+7. Exclusion by the support law	kinetic	Kasumi.Evolve.Feedback.Kinetic.Ghost.excluded
+4. Reconstruction from a finite cloud	kinetic	Kasumi.Evolve.Feedback.Kinetic.finite_cloud
+4. Reconstruction from a finite cloud	kinetic	Kasumi.Evolve.Feedback.Kinetic.cloud_front
+5. Certified query for a moving box	kinetic	Kasumi.Evolve.Feedback.Kinetic.inverse_exact
+5. Certified query for a moving box	kinetic	Kasumi.Evolve.Feedback.Kinetic.inverse_error
+5. Certified query for a moving box	kinetic	Kasumi.Evolve.Feedback.Kinetic.query
