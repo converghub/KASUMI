@@ -351,6 +351,58 @@ class TransportReportRecords(GraphArticle, unittest.TestCase):
     new_count = 865
 
 
+class SelectionReportRecords(GraphArticle, unittest.TestCase):
+    entry = "selection_report"
+    graph = {
+        "seed_curve": (),
+        "carrier": (),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "selection_law": ("seed_curve", "ignition"),
+        "selection_classify": ("selection_law",),
+        "selection_curve": ("selection_law",),
+        "smooth_wait": (),
+        "transport_bound": ("trigger", "carrier"),
+        "transport_limit": ("transport_bound", "ignition"),
+        "transport_selector": ("smooth_wait", "transport_limit"),
+        "selection_weak": ("ignition",),
+        "selection_paste": ("selection_classify", "selection_curve", "transport_selector",
+                               "selection_weak"),
+        "selection_uniform": ("selection_paste",),
+        "general_link": (),
+        "positive_slide": ("general_link", "carrier"),
+        "evolve_shear": (),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "onset_entropy": ("onset_base",),
+        "selection_entropy": ("onset_entropy",),
+        "selection_weak_entropy": ("selection_entropy", "selection_weak"),
+        "selection_rows": ("selection_uniform", "selection_weak_entropy"),
+        "selection_weak_sign": ("selection_weak_entropy",),
+        "onset_readout": ("onset_entropy",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        "selection_mixed": ("selection_rows", "selection_weak_sign", "onset_slab"),
+        "transport_scale": ("transport_limit",),
+        "transport_transition": ("transport_scale",),
+        "transport_plateau": ("transport_transition",),
+        "transport_envelope": ("transport_plateau",),
+        "transport_components": ("ignition_cells", "transport_envelope"),
+        "transport_crease": ("transport_components", "onset_bounds"),
+        entry: ("selection_mixed", "transport_crease"),
+    }
+    reused = {
+        "carrier", "trigger", "ignition", "smooth_wait", "transport_bound", "transport_limit",
+        "transport_selector", "general_link", "positive_slide", "evolve_shear", "ignition_fit",
+        "contact_values", "ignition_cells", "onset_base", "onset_entropy", "onset_readout",
+        "onset_bounds", "onset_slab", "transport_scale", "transport_transition",
+        "transport_plateau", "transport_envelope", "transport_components", "transport_crease",
+    }
+    new_count = 412
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
