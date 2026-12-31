@@ -14,6 +14,8 @@
 
 [第46稿](records/exchange/README.md)では、三相の力学を固定し、同じ連続な熱交換則と初期・壁条件で異なる二解が51式をすべて満たす例を示します。指定した交換則の範囲で、全候補に共通するエネルギーと交換率の最良の上下限を求めました。一意解がある場合でも、残差が小さいままエネルギー誤差が大きくなる例を `python3 -B examples/exchange.py 1/4000000` で試せます。
 
+[第47稿](records/validation/README.md)では、参照解を使わずに、計算した場の近くに解が一つだけあることを保証する[十分条件](examples/validation.lean#L1060)を証明しました。衝撃波の位置ずれを体積で見積もり、場の誤差と5種類の加熱、空間・時間・反復停止の誤差を同じ解について評価します。適用には、更新の安定性と各方程式の残差などを候補の範囲全体で確かめる必要があります。
+
 ## 加熱の分離を実際に試す
 
 [第42稿](records/general/README.md)では、[動く複数の曲面に対する成分別17式と熱収支](examples/general_mask.lean#L980)を証明しました。[全11成分を結んだ三次元解](examples/general_link.lean#L754)でも、6種類の合算流束が時空全体で一致したまま、流体と固体の発熱の配分が変わります。[日英デモ](examples/general.html)では、追加測定の時刻・位置・精度を変え、判別できない二つの解と最良の誤差上限を確認できます。[計算ツール](examples/general_report.py)は、測定表から報告総和に一致する推定値と、各項の最悪誤差を検査するLean証明を出力します。観測区間が真値を含むことは入力条件です。
@@ -72,10 +74,11 @@
 | 44 | 積分に寄与しない一点が力と運動を変えるとき、何を境界とすれば解が一意に決まるか | [英語論文](output/pdf/kinetic.pdf) · [編集用原稿](papers/kinetic.typ) · [日本語解説と検証手順](records/kinetic/README.md) · [Lean の対応表](records/kinetic/claims.tsv) · [点ごとの判定](examples/kinetic.py) |
 | 45 | 無圧せん断流の収支から、各相の運動と領域のずれをどこまで決められるか | [英語論文](output/pdf/euler.pdf) · [編集用原稿](papers/euler.typ) · [日本語解説と検証手順](records/euler/README.md) · [Lean の対応表](records/euler/claims.tsv) |
 | 46 | 固気液の51式で、同じ条件から複数の解が生じるときにも熱交換の範囲を保証できるか | [英語論文](output/pdf/exchange.pdf) · [編集用原稿](papers/exchange.typ) · [日本語解説と検証手順](records/exchange/README.md) · [Lean の対応表](records/exchange/claims.tsv) · [有理数計算例](examples/exchange.py) |
+| 47 | 界面の位置がずれるとき、近くに解があることと場・加熱の誤差をどう保証するか | [英語論文](output/pdf/validation.pdf) · [編集用原稿](papers/validation.typ) · [日本語解説と検証手順](records/validation/README.md) · [Lean の対応表](records/validation/claims.tsv) |
 
 ## 証明を調べる
 
-[形式化の共通ソース](proofs/formal)は、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。第44〜46稿と各稿の独立例は `verify_example.py` で対象のファイル名を拡張子なしで指定します。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
+[形式化の共通ソース](proofs/formal)は、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。第44〜47稿と各稿の独立例は `verify_example.py` で対象のファイル名を拡張子なしで指定します。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
 
 初回の依存取得にはネットワークが必要です。取得済みの同じリビジョンのプロジェクトを環境変数 `MATHLIB_PROJECT` に指定すれば、取得を省けます。
 
@@ -88,6 +91,7 @@ python3 verify.py ledger --keep
 python3 -B verify_example.py kinetic
 python3 -B verify_example.py euler
 python3 -B verify_example.py exchange
+python3 -B verify_example.py validation
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
@@ -102,7 +106,7 @@ python3 examples/check_ledger.py build/ledger-cases
 
 [全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 4,039 モジュールについて定理の依存公理を調べ、全件をカーネルで再検査しました。既存の 4,010 モジュールは指紋の一致した検査済みのコンパイル結果を利用し、追加した 29 モジュールは新たにビルドしました。ソースで命名した定理・補題は 24,129 件、コンパイラ生成分を含めたカーネルの検査対象は 42,749 件です。複数のモジュールで生成された同じ定理は、型と証明項などの一致を確かめ、重複する 307 件を除いています。
 
-第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)、[第44稿の新規99件](records/kinetic/README.md#検証手順と限界)、[第45稿の新規106件](records/euler/README.md#検証手順と限界)、[第46稿の新規114件](records/exchange/README.md#検証手順と限界)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
+第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)、[第44稿の新規99件](records/kinetic/README.md#検証手順と限界)、[第45稿の新規106件](records/euler/README.md#検証手順と限界)、[第46稿の新規114件](records/exchange/README.md#検証手順と限界)、[第47稿の新規254件](records/validation/README.md#検証手順と限界)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
 
 `check_records.py` は論文別の監査記録 47 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 

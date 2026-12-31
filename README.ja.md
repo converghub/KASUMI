@@ -24,6 +24,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第45稿](research/records/euler/README.md)は、三次元の無圧せん断流で質量・運動量の収支とエネルギー不等式から各相の運動を復元し、領域のずれを含む運動量の誤差を評価します。[第46稿](research/records/exchange/README.md)は、力学を固定した三相の51式で、同じ熱交換則と初期・壁条件を満たす二解を構成します。指定した交換則の範囲で、全候補に共通するエネルギーと交換率の限界を証明しました。[計算例](research/examples/exchange.py)では残差と誤差を有理数で比べられます。
 
+[第47稿](research/records/validation/README.md)では、参照解を使わずに、計算した場の近くに解が一つだけあることを保証する[十分条件](research/examples/validation.lean#L1060)を証明しました。衝撃波の位置ずれを体積で見積もり、場の誤差と5種類の加熱、空間・時間・反復停止の誤差を同じ解について評価します。適用には、更新の安定性と各方程式の残差などを候補の範囲全体で確かめる必要があります。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。

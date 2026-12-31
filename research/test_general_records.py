@@ -1,4 +1,4 @@
-"""Link the theorem indices and standalone kernel receipts of WPs 42 to 46 to local sources."""
+"""Link the theorem indices and standalone kernel receipts of WPs 42 onward to local sources."""
 import csv
 import re
 import unittest
@@ -164,6 +164,80 @@ class EulerRecords(StandaloneArticle, unittest.TestCase):
 
 class ExchangeRecords(StandaloneArticle, unittest.TestCase):
     chain = ("exchange",)
+
+
+class GraphArticle(AuditReceipt):
+    """Check every edge of the local example graph and its topological replay order."""
+
+    @property
+    def records(self):
+        return HERE / "records" / self.entry
+
+    def test_exact_coverage(self):
+        owned = []
+        for module in self.graph:
+            src = HERE / "examples" / (module + ".lean")
+            names = anchors(src)
+            self.assertTrue(names)
+            self.assertEqual(len(names), len(set(names)))
+            declared = re.findall(r"^(?:theorem|lemma) (\S+)", src.read_text(), re.MULTILINE)
+            self.assertCountEqual(declared, [n.rsplit(".", 1)[-1] for n in names])
+            if module not in self.reused:
+                owned.extend((module, name) for name in names)
+        self.assertTrue(owned)
+        self.assertLessEqual(self.reused, set(self.graph) - {self.entry})
+        self.assertCountEqual(index(self.records / "claims.tsv"), owned)
+        self.assertEqual(len(owned), self.new_count)
+        src = (HERE / "papers" / (self.entry + ".typ")).read_text()
+        cites = re.findall(r"^#verified\(([^)]*)\)", src, re.MULTILINE)
+        self.assertTrue(cites)
+        short = {name.rsplit(".", 1)[-1] for _, name in owned}
+        for line in cites:
+            names = re.findall(r'"([^"]+)"', line)
+            self.assertTrue(names)
+            self.assertLessEqual(set(names), short)
+
+    def test_imported_examples(self):
+        files = {p.stem: p for p in (HERE / "examples").glob("*.lean")}
+        expected = {}
+        imports = set()
+        for name, dependencies in self.graph.items():
+            data = files[name].read_bytes()
+            deps = re.findall(r"^import (\S+)$", data.decode(), re.MULTILINE)
+            self.assertEqual([d for d in deps if d in files], list(dependencies), name)
+            self.assertLessEqual(set(dependencies), set(expected), name)
+            imports.update(d for d in deps if d not in files)
+            expected[name] = data
+        formal, _ = closure(imports)
+        found = sources(self.entry)
+        self.assertEqual(found, (formal, digest(formal), expected))
+        self.assertEqual(list(found[2]), list(expected))
+        self.assertEqual(list(expected)[-1], self.entry)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "formal").mkdir()
+            for path in paths(formal):
+                copyfile(PROOFS / path, root / path)
+            names = list(formal)
+            for name, data in expected.items():
+                module = "CheckedExample" if name == self.entry else name
+                (root / "formal" / (module + ".lean")).write_bytes(data)
+                names.append(module)
+            self.check_audit(self.records / "audit.txt", sorted(names), root)
+
+
+class ValidationRecords(GraphArticle, unittest.TestCase):
+    entry = "validation"
+    graph = {
+        "balance_rows": (),
+        "heat_rows": ("balance_rows",),
+        "moving_error": (),
+        "heat_error": (),
+        "general_mask": (),
+        entry: ("balance_rows", "heat_rows", "moving_error", "heat_error", "general_mask"),
+    }
+    reused = {"general_mask"}
+    new_count = 254
 
 
 class ExampleImports(unittest.TestCase):

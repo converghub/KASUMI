@@ -1,0 +1,255 @@
+theorem	module	declaration
+2. A contracting block and a return condition	validation	Kasumi.Validation.invariant
+2. A contracting block and a return condition	validation	Kasumi.Validation.distance
+2. A contracting block and a return condition	validation	Kasumi.Validation.unique_iterate
+2. A contracting block and a return condition	validation	Kasumi.Validation.return_fixed
+2. A contracting block and a return condition	validation	Kasumi.Validation.block_solution
+3. How to verify the block estimates	validation	Kasumi.Validation.advance
+3. How to verify the block estimates	validation	Kasumi.Validation.center_mem
+3. How to verify the block estimates	validation	Kasumi.Validation.lift_stage
+3. How to verify the block estimates	validation	Kasumi.Validation.lift_drift
+3. How to verify the block estimates	validation	Kasumi.Validation.lift_gain
+3. How to verify the block estimates	validation	Kasumi.Validation.stage_certificate
+3. How to verify the block estimates	validation	Kasumi.Validation.individual
+3. How to verify the block estimates	validation	Kasumi.Validation.correction_dist
+3. How to verify the block estimates	validation	Kasumi.Validation.correction_fix
+3. How to verify the block estimates	validation	Kasumi.Validation.differential_gain
+3. How to verify the block estimates	validation	Kasumi.Validation.newton_block
+3. How to verify the block estimates	validation	Kasumi.Validation.newton_root
+3. How to verify the block estimates	validation	Kasumi.Validation.two_gain
+3. How to verify the block estimates	validation	Kasumi.Validation.alternate_block
+3. How to verify the block estimates	validation	Kasumi.Validation.return_example
+2. A contracting block and a return condition	validation	Kasumi.Validation.no_return
+5. From an update to a solution of the balances	validation	Kasumi.Validation.detect_support
+5. From an update to a solution of the balances	validation	Kasumi.Validation.detect_cell
+5. From an update to a solution of the balances	validation	Kasumi.Validation.detect_atom
+5. From an update to a solution of the balances	validation	Kasumi.Validation.captured
+5. From an update to a solution of the balances	validation	Kasumi.Validation.fixed_sites
+5. From an update to a solution of the balances	validation	Kasumi.Validation.split_residual
+5. From an update to a solution of the balances	validation	Kasumi.Validation.exact_of_zero
+5. From an update to a solution of the balances	validation	Kasumi.Validation.exact_iff
+5. From an update to a solution of the balances	validation	Kasumi.Validation.residual_zero
+5. From an update to a solution of the balances	validation	Kasumi.Validation.consistency
+5. From an update to a solution of the balances	validation	Kasumi.Validation.existence
+5. From an update to a solution of the balances	validation	Kasumi.Validation.enclose
+5. From an update to a solution of the balances	validation	Kasumi.Validation.wellposed_ball
+5. From an update to a solution of the balances	validation	Kasumi.Validation.unparametrized
+5. From an update to a solution of the balances	validation	Kasumi.Validation.changed_input
+2. A contracting block and a return condition	validation	Kasumi.Validation.after_blocks
+2. A contracting block and a return condition	validation	Kasumi.Validation.finite_solve
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.time_chart
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.space_chart
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.place_diff
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.continuity_row
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.unpack
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.placement
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.compatible_gradient
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.moves
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.transported
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.realize
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.positive_and_conserved
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.parcel
+6. Keeping a deforming solid in the physical cell	validation	Kasumi.Validation.Material.solid_exists
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.pull_value
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.shared_iff
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.narrower
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.tied
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.cancellation
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.sorted_same
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.sorted_iff
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.sorted_projection
+8. Projection weights and shared uncertainties	validation	Kasumi.Validation.opposing
+10. A norm for the reconstructed state	validation	Kasumi.Validation.Moving.lp_from_moment
+10. A norm for the reconstructed state	validation	Kasumi.Validation.Moving.finite_budget
+10. A norm for the reconstructed state	validation	Kasumi.Validation.Moving.state_measurable
+10. A norm for the reconstructed state	validation	Kasumi.Validation.Moving.Stable.lp
+13. What the combined theorem certifies	validation	Kasumi.Validation.same_imbalance
+13. What the combined theorem certifies	validation	Kasumi.Validation.nominal_reading
+13. What the combined theorem certifies	validation	Kasumi.Validation.report
+13. What the combined theorem certifies	validation	Kasumi.Validation.validate
+13. What the combined theorem certifies	validation	Kasumi.Validation.validate_lp
+4. The equations being tested	balance_rows	Kasumi.Validation.bulk_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.trace_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.wave_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.material_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.face_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_body
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_body_off
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_face
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_face_off
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_bound_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.rows_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.site_iff
+4. The equations being tested	balance_rows	Kasumi.Validation.solve
+4. The equations being tested	balance_rows	Kasumi.Validation.body_ae
+4. The equations being tested	balance_rows	Kasumi.Validation.face_ae
+4. The equations being tested	balance_rows	Kasumi.Validation.encode
+4. The equations being tested	balance_rows	Kasumi.Validation.solution_iff
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.projection_sub
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.projection_bound
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.corner_inside
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.corner_value
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.projection_corners
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.projection_iff
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.conservation_value
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.pair_correction
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.body_work
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.body_projection
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.through_projection
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.wave_projection
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.traction_remainder
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.normal_power
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.material_projection
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.face_projection
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.body_estimate
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.face_estimate
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.body_radius_bound
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.face_radius_bound
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.body_integrable
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.face_integrable
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.tested_action
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.imbalance_exact
+7. The heat of a field that fails the equations	heat_rows	Kasumi.Validation.projected_ledger
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.weighted_difference
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.estimates_close
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.tested_enclosure
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.absolute_budget
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.corrected_accuracy
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.corner_enclosed
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.body_corner
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.face_corner
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.estimate_corner
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.estimate_iff
+8. Projection weights and shared uncertainties	heat_rows	Kasumi.Validation.estimate_range
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.moment_le
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.label_error
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.label_bound
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.assemble_eq
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.assemble_error
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.cells_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.lower_meas
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.fibre_iff
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.change_volume
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.agree_off
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Tracks.locate
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Tracks.volume_le
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.cube_cost
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.from_markers
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.slice_cont
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.transverse_cont
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.slice_swap
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.slice_change
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Tracks.at_time
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.first_change
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.locate
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.label
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.pull_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.measure_le
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.slice_le
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.switch_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.covered
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Represents.cover
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.observe
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.assemble_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.field_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Aligned.instant
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Chart.center
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Controlled.tracks
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Stable.aligned
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.FieldControl.center
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.FieldControl.error
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Stable.field_bound
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.Stable.instant
+9. Tracking jumps through intersecting graphs	moving_error	Kasumi.Validation.Moving.sublevel_shift
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.shift_nested
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.step_distance
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.step_moment
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.strip_meas
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.shift_volume
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.strip_volume
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.shift_tracked
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.shift_mismatch
+10. A norm for the reconstructed state	moving_error	Kasumi.Validation.Moving.sharp
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.exact_value
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.nonnegative
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.symm
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.loosen
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.chain
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.add
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.neg
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.sub
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.half
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Gap.mul
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.sum_gap
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.shifted
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.integral_gap
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.identity_law
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.mask_law
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.pull_integral
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.chart_gap
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.exact_gate
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.unknown_gate
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_shear
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_current
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_compression
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.visc_mask
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_visc
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_drag
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_body
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.body_finite
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.shock_product
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.press_product
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.slip_product
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.caloric_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.mode_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.mass_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_shock
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_press
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_slip
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.local_sheet
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.sheet_finite
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.mask_represents
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.readable_of_regular
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.integrated
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.reading_exact
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.assemble_total
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.assemble_flow
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.component_balance
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.component_sign
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Channels.component
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Channels.boundary
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Channels.eight
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Channels.total
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.imbalance_eq
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.consistency
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.certify
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.shear_preserving
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.offset_preserving
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.half_preserving
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.represents
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.offset_distance
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.face_distance
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.area_lower
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.area_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.quotient_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.normal_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.speed_bound
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.signal_frame
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.CellBounds.combine
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.slope_value
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.slope_error
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.sample_eq
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.inputs
+11. From primitive errors to tested heating	heat_error	Kasumi.Validation.Heat.Graph.moving_certificate
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.feasible_iff
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.projection
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.update_sum
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.projection_iff
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.corners
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.in_strip
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.enclose
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.reading_corners
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.ends
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.Strip.minimax
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.permits
+12. Using the sum to tighten all eight intervals	heat_error	Kasumi.Validation.Heat.optimized
