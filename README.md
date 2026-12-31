@@ -38,6 +38,8 @@ The [curved three-phase example](kasumi-cae/README.md#三相衝撃と測定の�
 
 [WP 52](research/records/power_report/README.md) recovers energy and exchange power from a noisy terminal entropy field in a moving-shock family. Returning one data-consistent solution doubles both sharp tolerances. A [rational test](research/examples/power.py) decides whether the terminal budget covers all earlier times and produces a counterexample when it fails.
 
+[WP 53](research/records/wave_report/README.md) gives simultaneous bounds on eight heat entries and eleven bulk constituents from one signal in a moving-shock family. It also finds a physical plane minimizing the worst misclassified space-time volume over all measurable predictions. A [rational solver](research/examples/wave.py) covers every time slice.
+
 ## Which heat measurements distinguish two flows?
 
 [WP 24](research/output/pdf/coupled.pdf) derives five heating terms on moving domains and constructs sheared shocks that agree on every heat integral and any finite set of shock heat measurements. The incident vorticity at the midpoint can still take any value. In the [offline experiments](research/examples/coupled.html), vary the shear, add a thermometer, or connect all six phases by heat exchange. The [Lean proofs](research/proofs/formal/CoupledExchange.lean) specify the boundary fluxes needed for this family. The [interval solver](research/examples/coupled.py) and [Lean certificate generator](research/examples/coupled_certificate.py) bound the worst component error for a supplied total and bounds. [Reproduction notes in Japanese](research/records/coupled/README.md) explain the assumptions and the limits of these examples.
