@@ -1,0 +1,491 @@
+theorem	module	declaration
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.quadratic_diff
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.gradient_quadratic
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Field.total_rate
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Field.advect_power
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Field.traction_power
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Field.transport
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Point.deformation_rate
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Point.residual
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Point.defect_zero
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Point.heat
+2 Lemma 1. Seventeen residuals	GeneralBulk	Kasumi.General.Bulk.Point.laws_of_heat
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.matrix_expansion
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.gradient_apply
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.total_flux
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.stress_power
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.deformation_diff
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.stored_rate
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.kinetic_rate
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.total_diff
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.column_diff
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.evolution_diff
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.evolution_rate
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.column_power
+2 Lemma 1. Seventeen residuals	GeneralBulkFlux	Kasumi.General.Bulk.Field.piola_transport
+3 Thermal gains in cells and across cuts	GeneralNetwork	Kasumi.General.cancel_pairs
+3 Thermal gains in cells and across cuts	GeneralNetwork	Kasumi.General.drag_formula
+3 Thermal gains in cells and across cuts	GeneralNetwork	Kasumi.General.dragAt_nonneg
+3 Thermal gains in cells and across cuts	GeneralNetwork	Kasumi.General.loss_nonneg
+3 Thermal gains in cells and across cuts	GeneralNetwork	Kasumi.General.local_heat
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.mechanical
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.mass
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.momentum
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.energy
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.conserved_power
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.shock_nonneg
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.slip_nonneg
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.capillary_reversible
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.friction_power
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.heat
+3 Thermal gains in cells and across cuts	GeneralFace	Kasumi.General.Face.Pair.shock_power
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_mass
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_traction
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_momentum
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_thermal
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_energy
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_piola
+3 Thermal gains in cells and across cuts	GeneralTrace	Kasumi.General.normal_evolution
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.transverse
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.normal_zero
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.identity
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.required
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.weight_pos
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.slip_measure
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.locked_velocity
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.solid_fluid_source
+4 Lemma 2. Slip and deformation sources	GeneralContact	Kasumi.General.Contact.restriction
+5 Geometry and distributional equations	GeneralCut	Kasumi.General.Test.product
+5 Geometry and distributional equations	GeneralCut	Kasumi.General.dx_cont
+5 Geometry and distributional equations	GeneralCut	Kasumi.General.weight_limit
+5 Geometry and distributional equations	GeneralCut	Kasumi.General.diffuse_variation
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.trace_cont
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.scalar_trace
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.diffuse
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.variation
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.realization
+5 Geometry and distributional equations	GeneralGraph	Kasumi.General.MovingGraph.normal_speed
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.slope_cont
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.density_meas
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.jac_sq
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.jac_pos
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.unit
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.conormal
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.cover
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.cells_open
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.pull_integrable
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.cancel_weight
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.density_finite
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.edge_finite
+5 Geometry and distributional equations	GeneralGraphDensity	Kasumi.General.MovingGraph.edge_integral
+5 Geometry and distributional equations	GeneralDistribution	Kasumi.General.product_integral
+5 Geometry and distributional equations	GeneralDistribution	Kasumi.General.divergence_integral
+5 Geometry and distributional equations	GeneralDistribution	Kasumi.General.surface_integral
+5 Geometry and distributional equations	GeneralDistribution	Kasumi.General.distribute
+5 Geometry and distributional equations	GeneralDistribution	Kasumi.General.weak_equation
+5 Geometry and distributional equations	GeneralSystem	Kasumi.General.sum_smooth
+5 Geometry and distributional equations	GeneralSystem	Kasumi.General.sum_rate
+5 Geometry and distributional equations	GeneralSystem	Kasumi.General.sum_jump
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.weak_sum
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.mass_law
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.momentum_law
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.energy_law
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.transported
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.piola_law
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.deformation_law
+5 Geometry and distributional equations	GeneralWeak	Kasumi.General.heat_law
+5 Geometry and distributional equations	GeneralConservative	Kasumi.General.compatible_overlay
+5 Geometry and distributional equations	GeneralConservative	Kasumi.General.silent_sheet
+5 Geometry and distributional equations	GeneralConservative	Kasumi.General.weak_system
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.split_action
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.bulk_integrals
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.surface_integrals
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.five_heat
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.eight_balance
+6 Theorem 1. Tested balance	GeneralHeat	Kasumi.General.physical_sign
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.equation_count
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.work_row
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.coefficient_work
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.Point.defect_work
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.work_sub
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.work_bound
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.upper_iff
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.extreme_pair
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.guarantee_iff
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.minimax_iff
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.unique_minimax
+7 Theorem 2. Tested residual and convergence of measurements	GeneralBulkBounds	Kasumi.General.Bulk.Point.residual_box
+7 Theorem 2. Tested residual and convergence of measurements	GeneralDefect	Kasumi.General.bulk_error
+7 Theorem 2. Tested residual and convergence of measurements	GeneralDefect	Kasumi.General.face_error
+7 Theorem 2. Tested residual and convergence of measurements	GeneralDefect	Kasumi.General.reconstruction_law
+7 Theorem 2. Tested residual and convergence of measurements	GeneralDefect	Kasumi.General.imbalance_identity
+7 Theorem 2. Tested residual and convergence of measurements	GeneralAllowance	Kasumi.General.allowances
+7 Theorem 2. Tested residual and convergence of measurements	GeneralAllowance	Kasumi.General.weighted_bound
+7 Theorem 2. Tested residual and convergence of measurements	GeneralAllowance	Kasumi.General.tested_bound
+7 Theorem 2. Tested residual and convergence of measurements	GeneralCompact	Kasumi.General.Limit.extract
+7 Theorem 2. Tested residual and convergence of measurements	GeneralCompact	Kasumi.General.Limit.identify
+7 Theorem 2. Tested residual and convergence of measurements	GeneralLimit	Kasumi.General.Limit.total_limit
+7 Theorem 2. Tested residual and convergence of measurements	GeneralLimit	Kasumi.General.Limit.subsequence
+7 Theorem 2. Tested residual and convergence of measurements	GeneralLimit	Kasumi.General.Limit.convergence
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.grad
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.viscous
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.compression
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.curl
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.orientation
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.positive
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.continuity
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.impulse
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.piola
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.rate
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.kinematics
+8 Lemma 3. Equality of currents	GeneralShear	Kasumi.General.Shear.laws
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.velocity_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.deform_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.stress
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.stress_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.mass_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.momentum_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.thermal_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.total_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.column_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.evolution_c1
+8 Lemma 3. Equality of currents	GeneralShearField	Kasumi.General.Shear.regular
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.laws
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.fluid_loss
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.solid_loss
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.identical
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.fluid_interval
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.joint_range
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.simultaneous
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.lower
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.no_uniform_bound
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.at_mach
+8 Lemma 3. Equality of currents	GeneralHidden	Kasumi.General.Hidden.optimal
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.pressure_eq
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.temperature_eq
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.sound_eq
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.state
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.entropy_rate
+8 Lemma 3. Equality of currents	GeneralHiddenCaloric	Kasumi.General.Hidden.liquid_mach
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.liquid_iff
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.fixed_material
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.same_viscosity
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_laws
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_positive
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_orientation
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_compression
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_viscous
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_fluid
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.mix_solid
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.factors
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.scalar_same
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.pair_const
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.pair_mass
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.pair_column
+8 Lemma 3. Equality of currents	GeneralHiddenFamily	Kasumi.General.Hidden.pair_evolution
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.velocity_line
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.deform_line
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.mass_line
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.mass_visible
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.column_line
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.column_visible
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.evolution_visible
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.traction_mid
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.traction_quad
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.momentum_quad
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.momentum_visible
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.thermal_visible
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.stored_quad
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.kinetic_quad
+8 Lemma 3. Equality of currents	GeneralHiddenFlux	Kasumi.General.Hidden.total_visible
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.line_const
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Line.quad
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Line.mul
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Quad.add
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Quad.sub
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Quad.mul_const
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.quad_sum
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Quad.paired
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.Quad.product
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.PairedValue.add
+8 Lemma 3. Equality of currents	GeneralHiddenMoments	Kasumi.General.Hidden.paired_sum
+8 Lemma 3. Equality of currents	GeneralHiddenReading	Kasumi.General.Hidden.same
+8 Lemma 3. Equality of currents	GeneralHiddenReading	Kasumi.General.Hidden.level_eq
+8 Lemma 3. Equality of currents	GeneralHiddenReading	Kasumi.General.Hidden.mean_eq
+8 Lemma 3. Equality of currents	GeneralHiddenReading	Kasumi.General.Hidden.same_iff
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.position
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.normalized
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.rotation
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.prescribed
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.realized
+9 Gas shock, Mach numbers and vorticity	GeneralShock	Kasumi.General.Shock.arbitrary_gap
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.stationary
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.longitudinal
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.continuity
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.impulse
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.thermal
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.trace_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.compression
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.viscous
+9 Gas shock, Mach numbers and vorticity	GeneralShockBulk	Kasumi.General.Shock.laws
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.density_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.velocity_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.stress
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.mass_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.momentum_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.thermal_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.total_c1
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.column_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.evolution_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockField	Kasumi.General.Shock.regular
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.level_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.slope_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.weight
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.plane_normal
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.plane_speed
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.plane_surface
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.current_regular
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.point_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.interior
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.face_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.solution
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.shock
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.press
+9 Gas shock, Mach numbers and vorticity	GeneralShockFlow	Kasumi.General.Shock.positive
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.compression_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.visc_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.drag_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.slip_zero
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.plane_integrable
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.shock_continuous
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.finite
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.detected
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.work
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.loss_integral
+9 Gas shock, Mach numbers and vorticity	GeneralShockIntegral	Kasumi.General.Shock.balance
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.eos
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.transport
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.traction
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.momentum
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.energy
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.mass_flux
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.entropy_jump
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.entropy_production
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.wave
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.transmission
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.heating
+9 Gas shock, Mach numbers and vorticity	GeneralShockJump	Kasumi.General.Shock.isentropic
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.pressure_identity
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.sound_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.upstream
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.normal_mach
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.downstream
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.trailing_speed
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.acoustic
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.lab
+9 Gas shock, Mach numbers and vorticity	GeneralShockMach	Kasumi.General.Shock.curl_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.Q_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.compressive
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.R_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.R_lt
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.ratio
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.up_eq
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.down_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.entropy_gain
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.entropy_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.loss_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockStrength	Kasumi.General.Shock.Strength.work_pos
+9 Gas shock, Mach numbers and vorticity	GeneralShockTest	Kasumi.General.Shock.compatible
+9 Gas shock, Mach numbers and vorticity	GeneralShockTest	Kasumi.General.Shock.admissible
+9 Gas shock, Mach numbers and vorticity	GeneralShockTest	Kasumi.General.Shock.system
+9 Gas shock, Mach numbers and vorticity	GeneralShockTest	Kasumi.General.Shock.weight_integral
+9 Gas shock, Mach numbers and vorticity	GeneralShockTest	Kasumi.General.Shock.localized
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.caloric
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.drift_heat
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.finite
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.admissible
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.fluid_heat
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.solid_heat
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.detected_drag
+10 Theorem 3. Positive ambiguity	GeneralSlide	Kasumi.General.Slide.detected_slip
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.momentum_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.thermal_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.impulse
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.thermal
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.laws
+10 Theorem 3. Positive ambiguity	GeneralSlideBulk	Kasumi.General.Slide.positive
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.distance_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.drift_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.speed_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.energy_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.velocity_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.stress
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.mass_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.momentum_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.thermal_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.total_c1
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.column_zero
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.evolution_zero
+10 Theorem 3. Positive ambiguity	GeneralSlideField	Kasumi.General.Slide.regular
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.current_regular
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.point_eq
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.friction_power
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.interior
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.face_eq
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.solution
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.compatible
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.slip
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.shock
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.press
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.compression
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.visc
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.drag
+10 Theorem 3. Positive ambiguity	GeneralSlideFlow	Kasumi.General.Slide.drag_pos
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.movement
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.traction
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.energy
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.material
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.transmission
+10 Theorem 3. Positive ambiguity	GeneralSlideJump	Kasumi.General.Slide.friction
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.coordinate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.distance_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.drift_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.velocity_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.energy_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.grad
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.newton
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.fourier
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.point_viscous
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.point_compression
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.mass_rate
+10 Theorem 3. Positive ambiguity	GeneralSlideRates	Kasumi.General.Slide.continuity
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.shared_face
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_regular
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_compatible
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.join_left
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.join_right
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_interior
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_solution
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_bulk
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_surface
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_finite
+10 Theorem 3. Positive ambiguity	GeneralJoin	Kasumi.General.joined_admissible
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.open_region
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.present
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.admissible
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.channels
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.sample
+10 Theorem 3. Positive ambiguity	GeneralActive	Kasumi.General.Active.all_positive
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.square
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.level
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.reading
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.indistinguishable
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.allocation
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.realized
+10 Theorem 3. Positive ambiguity	GeneralFibre	Kasumi.General.Active.continuum
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_left
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_right
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_interior
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_regular
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_solution
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_visc
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_drag
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_compression
+11 A lower bound over arbitrary backgrounds	GeneralOverlay	Kasumi.General.overlay_sheets
+11 A lower bound over arbitrary backgrounds	GeneralAmbiguity	Kasumi.General.overlay_finite
+11 A lower bound over arbitrary backgrounds	GeneralAmbiguity	Kasumi.General.offset_integral
+11 A lower bound over arbitrary backgrounds	GeneralAmbiguity	Kasumi.General.overlay_fluid
+11 A lower bound over arbitrary backgrounds	GeneralAmbiguity	Kasumi.General.overlay_solid
+11 A lower bound over arbitrary backgrounds	GeneralAmbiguity	Kasumi.General.overlay_equal
+11 A lower bound over arbitrary backgrounds	GeneralRadius	Kasumi.General.window_nn
+11 A lower bound over arbitrary backgrounds	GeneralRadius	Kasumi.General.locked
+11 A lower bound over arbitrary backgrounds	GeneralRadius	Kasumi.General.component_error
+11 A lower bound over arbitrary backgrounds	GeneralRadius	Kasumi.General.radial_minimax
+11 A lower bound over arbitrary backgrounds	GeneralObstruction	Kasumi.General.matched_materials
+11 A lower bound over arbitrary backgrounds	GeneralObstruction	Kasumi.General.admissible_overlay
+11 A lower bound over arbitrary backgrounds	GeneralObstruction	Kasumi.General.witnesses
+11 A lower bound over arbitrary backgrounds	GeneralObstruction	Kasumi.General.estimate_limit
+11 A lower bound over arbitrary backgrounds	GeneralObstruction	Kasumi.General.impossibility
+11 Theorem 4. The cost of losing a phase label	GeneralSensor	Kasumi.General.Active.feasible
+11 Theorem 4. The cost of losing a phase label	GeneralSensor	Kasumi.General.Active.accuracy
+11 Theorem 4. The cost of losing a phase label	GeneralSensor	Kasumi.General.Active.distance
+11 Theorem 4. The cost of losing a phase label	GeneralSensor	Kasumi.General.Active.minimax
+12 Theorem 5. One report and measurement bounds	GeneralRecovery	Kasumi.General.Recovery.sum_sup_le
+12 Theorem 5. One report and measurement bounds	GeneralRecovery	Kasumi.General.Recovery.fit_sum
+12 Theorem 5. One report and measurement bounds	GeneralRecovery	Kasumi.General.Recovery.intervals
+12 Theorem 5. One report and measurement bounds	GeneralRecovery	Kasumi.General.Recovery.sharp
+12 Theorem 5. One report and measurement bounds	GeneralRecoveryGuard	Kasumi.General.Recovery.clip_iff
+12 Theorem 5. One report and measurement bounds	GeneralRecoveryGuard	Kasumi.General.Recovery.guarded_iff
+12 Theorem 5. One report and measurement bounds	GeneralDual	Kasumi.General.Measurement.rearrange
+12 Theorem 5. One report and measurement bounds	GeneralDual	Kasumi.General.Measurement.scalar
+12 Theorem 5. One report and measurement bounds	GeneralDual	Kasumi.General.Measurement.certificate
+12 Theorem 5. One report and measurement bounds	GeneralDual	Kasumi.General.Measurement.read_coordinate
+12 Theorem 5. One report and measurement bounds	GeneralDual	Kasumi.General.Measurement.bounds
+12 Theorem 5. One report and measurement bounds	GeneralCertification	Kasumi.General.readings
+12 Theorem 5. One report and measurement bounds	GeneralCertification	Kasumi.General.separation_iff
+12 Theorem 5. One report and measurement bounds	GeneralCertification	Kasumi.General.protect_experiments
+12 Theorem 5. One report and measurement bounds	GeneralCertification	Kasumi.General.measured
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.zero_sections
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.zero_universal
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.noisy_universal_of_budget
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.noisy_sections_of_universal
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.universal_of_budget
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.sections_of_universal
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.noisy_pair_obstruction
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.noisy_subset_obstruction
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.noisy_budget_of_sections
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.pair_obstruction
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.subset_obstruction
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.budget_of_sections
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.budget_iff
+13 Theorem 6. Universal tolerances	GeneralRecoveryBudget	Kasumi.General.Recovery.sections_iff
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.zero_budget
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.noisy_narrow
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.narrow
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.compare_sum
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.active_set
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.noisy_protect_with_floor
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.noisy_protect
+13 Theorem 6. Universal tolerances	GeneralRecoveryProtect	Kasumi.General.Recovery.protect
+13 Theorem 6. Universal tolerances	GeneralRecoveryNoisy	Kasumi.General.Recovery.noisy_floor_required
+13 Theorem 6. Universal tolerances	GeneralRecoveryNoisy	Kasumi.General.Recovery.noisy_universal_iff
+13 Theorem 6. Universal tolerances	GeneralRecoveryNoisy	Kasumi.General.Recovery.noisy_sections_iff
+13 Theorem 6. Universal tolerances	GeneralRecoveryNoisy	Kasumi.General.Recovery.noisy_budget_iff
+14 A threshold test and the equal-width law	GeneralRecoveryPrice	Kasumi.General.Recovery.average_total
+14 A threshold test and the equal-width law	GeneralRecoveryPrice	Kasumi.General.Recovery.average_diagonal
+14 A threshold test and the equal-width law	GeneralRecoveryPrice	Kasumi.General.Recovery.factor_ge_one
+14 A threshold test and the equal-width law	GeneralRecoveryPrice	Kasumi.General.Recovery.preserve
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_nonneg
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_free
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_diameter
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_total
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_free_iff
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_lower
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.spike_iff
+14 A threshold test and the equal-width law	GeneralRecoveryExtreme	Kasumi.General.Recovery.factor_eight
+14 A threshold test and the equal-width law	GeneralSweep	Kasumi.General.Recovery.heaviest
+14 A threshold test and the equal-width law	GeneralSweep	Kasumi.General.Recovery.sweep_iff
+14 A threshold test and the equal-width law	GeneralSweep	Kasumi.General.Recovery.sweep_exact
+14 A threshold test and the equal-width law	GeneralSweep	Kasumi.General.Recovery.full_test
+14 A threshold test and the equal-width law	GeneralUniform	Kasumi.General.Recovery.endpoints
+14 A threshold test and the equal-width law	GeneralUniform	Kasumi.General.Recovery.free_three
+14 A threshold test and the equal-width law	GeneralUniform	Kasumi.General.Recovery.has_signed
+14 A threshold test and the equal-width law	GeneralUniform	Kasumi.General.Recovery.uniform_eight
+14 A threshold test and the equal-width law	GeneralUniform	Kasumi.General.Recovery.sharp_eight
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.entry_test
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.subset_bound
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.level_outside
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.level_value
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.outside_pos
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.scan_iff
+15 Theorem 7. Report-specific optimum	GeneralSlab	Kasumi.General.Recovery.Slab.sharp_iff
+15 Theorem 7. Report-specific optimum	GeneralSlabCenter	Kasumi.General.Recovery.Slab.worst_bound
+15 Theorem 7. Report-specific optimum	GeneralSlabCenter	Kasumi.General.Recovery.Slab.worst_attained
+15 Theorem 7. Report-specific optimum	GeneralSlabCenter	Kasumi.General.Recovery.Slab.entries_iff
+15 Theorem 7. Report-specific optimum	GeneralSlabCenter	Kasumi.General.Recovery.Slab.reconstruct_iff
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.consistent_iff
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.fixed_sum
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.marginal
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.marginal_iff
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.width
+15 Theorem 7. Report-specific optimum	GeneralSlabRange	Kasumi.General.Recovery.Slab.attained_iff

@@ -16,6 +16,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [曲面連成の例題](kasumi-cae/README.md#三相衝撃と測定の復元)では、せん断のある流れと衝撃波、表面張力、固体の変形を扱います。熱積分2件と比較計算3件を保存し、観測表だけから5種類の加熱と空間・時間・反復の誤差を復元できます。[第40稿](research/records/hull/README.md)では保存した値の誤差上限と、同じ測定では区別できない解から求まる下限を示します。[第41稿](research/records/adaptive/README.md)では、全格子の出力を知った場合と同じ最悪誤差に5回の測定で届く条件を証明しました。対象は[所定の解族](research/records/realization/README.md)です。読み込んだ任意の形状に対する場全体の誤差は未保証です。
 
+[第42稿](research/records/general/README.md)では、[複数の移動面を含む成分別の弱形式](research/examples/general_mask.lean#L980)を証明しました。[全11成分を軸方向の抗力で結んだ解](research/examples/general_link.lean#L754)でも、合算流束が時空全体で一致したまま流体と固体の発熱配分が変わります。[日英デモ](research/examples/general.html)で測定点の位置や精度を変えると、区別できない二つの解と最良の誤差上限が分かります。[復元ツール](research/examples/general_report.py)は入力区間と総和の不確かさを使い、合計を守る推定値と誤差上限のLean証明を生成します。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。

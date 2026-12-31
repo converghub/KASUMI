@@ -1,0 +1,195 @@
+"""Generate a Lean certificate for the box and total shown by general_report.
+
+All Lean literals are constructed from parsed Fractions, booleans and integer
+indices. No file names, sensor labels or input expressions are interpolated.
+"""
+from fractions import Fraction as Q
+
+if __package__:
+    from . import general
+else:
+    import general
+
+
+def vector(numbers):
+    return "![\n    " + ",\n    ".join(str(Q(x)) for x in numbers) + "]"
+
+
+def index(i):
+    return "(Fin.succ " * i + "0" + ")" * i
+
+
+def negative(dim, total, delta, lo, hi, indented):
+    """A consistent observation can still demand a negative sum of heats."""
+    return f"""import GeneralSlab
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+
+noncomputable section
+namespace Kasumi.General.Report
+open Recovery.Slab
+abbrev Idx := Fin {dim}
+def total : ℝ := {total}
+def noise : ℝ := {delta}
+def lower : Idx → ℝ := {vector(lo)}
+def upper : Idx → ℝ := {vector(hi)}
+
+theorem consistent : Consistent lower upper total noise := by
+  have order (i : Idx) : lower i ≤ upper i := by
+    {indented}norm_num [lower, upper]
+  refine ⟨order, ?_⟩
+  norm_num [Idx, lower, upper, total, noise, Fin.sum_univ_succ]
+
+theorem impossible (b : Idx → ℝ) :
+    ¬Recover (fun _ => True) lower upper total noise b := by
+  obtain ⟨⟨x,hx,_⟩,_⟩ := (attained_iff (0 : Idx)).mp consistent
+  rintro ⟨a,hs,h⟩
+  have nn : 0 ≤ total := hs ▸ Finset.sum_nonneg (fun i _ => (h x hx i).2 trivial)
+  norm_num [total] at nn
+
+end Kasumi.General.Report
+#print axioms Kasumi.General.Report.consistent
+#print axioms Kasumi.General.Report.impossible"""
+
+
+def render(record):
+    box, result = record["report"], record["result"]
+    mask = box["guard"]
+    indices = general._indices(mask)
+    dim = len(indices)
+    total = general._number(box["total"])
+    delta = general._nonnegative(box.get("delta", 0))
+    lo = general._vector(box["lo"], indices)
+    hi = general._vector(box["hi"], indices)
+    lo = [max(Q(0), v) if sign else v for v, sign in zip(lo, mask)]
+    flags = "![" + ", ".join("true" if p else "false" for p in mask) + "]"
+    choose = "fin_cases i <;> " if dim > 1 else "fin_cases i\n  "
+    indented = choose.replace("\n", "\n  ")
+    # Sharp_iff assumes a signed entry. With a fully nonnegative vector
+    # derive the same necessary inequalities from the general center test.
+    if all(mask):
+        derive = """  have cost : Common (Outside pos) (low lower upper total noise)
+      (high lower upper total noise) total b := by
+    obtain ⟨pairs, hl, hu⟩ := (reconstruct_iff consistent pos _).mp h
+    have each (i : Idx) := (entry_test pos (low lower upper total noise)
+      (high lower upper total noise) i b
+      (fun hi => (nonnegative i hi).trans (le_max_left _ _)) (width consistent i)).mp (pairs i)
+    refine ⟨each, ?_, ?_⟩
+    · rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hu
+      rw [div_le_iff₀ (show 0 < (Fintype.card Idx : ℝ) by simp [Idx])]
+      linarith only [hu]
+    intro s hs
+    rcases s.eq_empty_or_nonempty with hz|hn
+    · rw [hz, Finset.card_empty, Nat.cast_zero, div_zero]
+      exact (div_nonneg (sub_nonneg.mpr (width consistent 0)) zero_le_two).trans (each 0)
+    rw [div_le_iff₀ (Nat.cast_pos.mpr (Finset.card_pos.mpr hn) : (0 : ℝ) < s.card)]
+    linarith only [(subset_bound (high lower upper total noise) b hs).trans hl]"""
+    else:
+        derive = f"""  have free : ∃ j, ¬pos j := ⟨{index(mask.index(False))}, by unfold pos; decide⟩
+  have cost := (sharp_iff consistent nonnegative free b).mp h"""
+    if all(mask) and total < 0:
+        return negative(dim, total, delta, lo, hi, indented)
+    bind = result["binding"]
+    if bind["kind"] == "coordinate":
+        witness = f"""  have h := cost.1 {index(bind['index'])}
+  simp only [left, right, Matrix.cons_val_zero, Matrix.cons_val_succ] at h
+  norm_num [radius] at h ⊢
+  exact h"""
+    elif bind["kind"] == "upper_sum":
+        witness = """  have h := cost.2.1
+  norm_num [left, total, radius, Idx, Fin.sum_univ_succ] at h ⊢
+  exact h"""
+    else:
+        chosen = set(bind["indices"])
+        bits = "![" + ", ".join("true" if i in chosen else "false" for i in indices) + "]"
+        witness = f"""  let take : Idx → Bool := {bits}
+  let s := Finset.univ.filter (fun i => take i = true)
+  have out : Outside pos s := by
+    intro i
+    unfold pos
+    {indented}decide
+  have h := cost.2.2 s out
+  have count : s.card = {len(chosen)} := by decide
+  rw [count] at h
+  unfold s at h
+  rw [Finset.sum_filter] at h
+  norm_num [take, right, total, radius, Idx, Fin.sum_univ_succ] at h ⊢
+  exact h"""
+    declarations = ["sums", "order", "consistent", "nonnegative", "endpoints",
+                    "achieves", "balanced", "optimal_lower", "optimal"]
+    body = f"""import GeneralSlab
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
+
+/- Generated by general_report.py. Index order follows the report.
+The signed box and total slab are the input hypotheses. -/
+noncomputable section
+namespace Kasumi.General.Report
+open Recovery.Slab
+set_option maxHeartbeats 1800000
+
+abbrev Idx := Fin {dim}
+def pos (i : Idx) : Prop := ({flags} : Idx → Bool) i = true
+def total : ℝ := {total}
+def noise : ℝ := {delta}
+def radius : ℝ := {Q(result['sharp'])}
+def lower : Idx → ℝ := {vector(lo)}
+def upper : Idx → ℝ := {vector(hi)}
+def left : Idx → ℝ := {vector(result['low'])}
+def right : Idx → ℝ := {vector(result['high'])}
+def estimate : Idx → ℝ := {vector(result['center'])}
+def error : Idx → ℝ := {vector(result['worst'])}
+
+theorem sums : (∑ i, lower i) = ({sum(lo)} : ℝ) ∧ (∑ i, upper i) = ({sum(hi)} : ℝ) := by
+  norm_num [Idx, lower, upper, Fin.sum_univ_succ]
+
+theorem order (i : Idx) : lower i ≤ upper i := by
+  {choose}norm_num [lower, upper]
+
+theorem consistent : Consistent lower upper total noise := by
+  refine ⟨order, ?_⟩
+  rw [sums.1, sums.2]
+  norm_num [total, noise]
+
+theorem nonnegative (i : Idx) : pos i → 0 ≤ lower i := by
+  {choose}norm_num [pos, lower]
+
+theorem endpoints (i : Idx) :
+    low lower upper total noise i = left i ∧ high lower upper total noise i = right i := by
+  rw [low, high, sums.1, sums.2]
+  {choose}norm_num [total, noise, lower, upper, left, right, min_def, max_def]
+
+theorem achieves (i : Idx) :
+    (∀ x, Member lower upper total noise x → |estimate i - x i| ≤ error i) ∧
+    (∃ x, Member lower upper total noise x ∧ |estimate i - x i| = error i) := by
+  have e : worst lower upper total noise estimate i = error i := by
+    rw [worst, (endpoints i).1, (endpoints i).2]
+    {indented}norm_num [left, right, estimate, error, max_def]
+  rw [← e]
+  exact ⟨fun _ hx => worst_bound estimate i hx, worst_attained consistent estimate i⟩
+
+theorem balanced :
+    (∑ i, estimate i) = total ∧ ∀ i, error i ≤ radius ∧ (pos i → 0 ≤ estimate i) := by
+  constructor
+  · norm_num [Idx, estimate, total, Fin.sum_univ_succ]
+  intro i
+  {choose}norm_num [estimate, error, radius, pos]
+
+theorem optimal_lower (b : ℝ) (h : Recover pos lower upper total noise (fun _ => b)) :
+    radius ≤ b := by
+{derive}
+  rw [show low lower upper total noise = left from funext fun i => (endpoints i).1,\n      show high lower upper total noise = right from funext fun i => (endpoints i).2] at cost
+{witness}
+
+theorem optimal (b : ℝ) :
+    Recover pos lower upper total noise (fun _ => b) ↔ radius ≤ b := by
+  refine ⟨optimal_lower b, fun h => ⟨estimate, balanced.1, ?_⟩⟩
+  exact fun x hx i => ⟨((achieves i).1 x hx).trans ((balanced.2 i).1.trans h), (balanced.2 i).2⟩
+
+end Kasumi.General.Report
+"""
+    return body + "".join(f"#print axioms Kasumi.General.Report.{n}\n" for n in declarations).rstrip()

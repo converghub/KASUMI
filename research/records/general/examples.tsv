@@ -1,0 +1,177 @@
+theorem	module	declaration
+16 CAE certificate	general_arc	Kasumi.General.Report.sums
+16 CAE certificate	general_arc	Kasumi.General.Report.order
+16 CAE certificate	general_arc	Kasumi.General.Report.consistent
+16 CAE certificate	general_arc	Kasumi.General.Report.nonnegative
+16 CAE certificate	general_arc	Kasumi.General.Report.endpoints
+16 CAE certificate	general_arc	Kasumi.General.Report.achieves
+16 CAE certificate	general_arc	Kasumi.General.Report.balanced
+16 CAE certificate	general_arc	Kasumi.General.Report.optimal_lower
+16 CAE certificate	general_arc	Kasumi.General.Report.optimal
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.positive
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.viscous
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.impulse_change
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.thermal_change
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.impulse_c1
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.heating_c1
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.thermal_c1
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.total_change
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.total_c1
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.impulse
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.rate
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.laws
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.reaction
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.drag_work
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.mean
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.net
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.exchange_heat
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.gas_solid_exchange
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.liquid_solid_exchange
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.shift
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.mass_weight
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.same
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.at_point
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.inside
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.densities
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.sheets
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.regular
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.finite
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.thermodynamics
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.admissible
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.weak
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.weight_test
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.tested_add
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.shift_heat
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.drag_lower
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.surface
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.equal
+18 Theorem 8. Interacting carriers	general_drag	Kasumi.General.Layered.indistinguishable
+19 Arbitrary background	general_drag	Kasumi.General.Layered.interval
+19 Active drag work	general_drag	Kasumi.General.Layered.off_axis
+19 Active drag work	general_drag	Kasumi.General.Layered.active_window
+19 Active drag work	general_drag	Kasumi.General.Layered.pair_integral
+19 Positive ambiguity with interacting carriers	general_drag	Kasumi.General.Layered.continuum
+19 Theorem 9. Arbitrary sensor arrays	general_drag	Kasumi.General.Layered.survey
+19 Theorem 9. Arbitrary sensor arrays	general_drag	Kasumi.General.Layered.survey_on_flows
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.pair_paired
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.network_action
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.action_add
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.work_add
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.force_cancel
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.supply_cancel
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.network_squares
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.drag_add
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.power_nonneg
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.power_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.power_pos
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.momentum_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.thermal_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.total_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.trace_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.viscous_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.field_axial
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.field_power
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.field_smooth
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.smooth_impulse
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.smooth_thermal
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.smooth_energy
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.field_diff
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.field_div
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.shifted_laws
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.flat_sub
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.flat_mul
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.flat_const
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.flat_sum
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.load_flat
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.loss_flat
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.source_flat
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.static_channels
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.compatible
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.layers_initial
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.point_eq
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.interior
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.regular
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.face
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.surface
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.visc
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.drag
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.finite
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.solution
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.weak
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.drag_heat
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.heat
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.momentum_sum
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.total_sum
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.thermal_sum
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.snapshot
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.fixed
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.outflow
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.edge
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.connected
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.detected
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.moments
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.common
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.separated
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.active
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.event
+20 Lemma 4. Axial coupling	general_link	Kasumi.General.Axial.receiver_flux
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.ledger
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.equal_data
+21 Theorem 10. Connected ambiguity	general_link	Kasumi.General.Axial.continuum
+21 Theorem 11. Any extra report	general_link	Kasumi.General.Axial.criterion
+21 Theorem 11. Any extra report	general_link	Kasumi.General.Axial.recovery
+21 Theorem 11. Any extra report	general_link	Kasumi.General.Axial.aggregate
+21 Theorem 11. Any extra report	general_link	Kasumi.General.Axial.reading
+21 Theorem 11. Any extra report	general_link	Kasumi.General.Axial.probe
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.smooth
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.rate
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.normal
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.jump
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.balance
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.share_sum
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.conservative
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.heat_eq
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.system
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.select
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.volume_single
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.face_single
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.selected
+22 Theorem 12. Selected equations	general_mask	Kasumi.General.Window.constituent
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.split
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.median
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.upper
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.sharp
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.optimal
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.radius
+23 Theorem 13. Exchange radius	general_mask	Kasumi.General.Window.single_phase
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.subtract
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.bound
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.actual
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.bulk_bound
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.sheet_bound
+23 Theorem 14. Tested residual	general_mask	Kasumi.General.Window.certificate
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.cells
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.cover
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.node
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.sheet
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.oneSmooth
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.jump_eq
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.sites
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.spatial_ae
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.normals
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.oneRate
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.regular
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.product
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.plateau
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.partition
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.scalar
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.finite_gauss
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.variation
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.realization
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.speed
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.edge
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.invariant
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.norm
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.motion
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.local_to_weak
+24 Theorem 15. Finite arrangements	general_mask	Kasumi.General.Arrangement.coupled
