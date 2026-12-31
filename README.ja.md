@@ -30,6 +30,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第49稿](research/records/drive_report/README.md)では、平面衝撃波の読みから、波の強さと加熱量を同時に推定します。三次元の箱で圧力分布を推定する例では、流れとして実現できる一つの解を選ぶと、最小の最悪二乗誤差が14/3から49/8に増えます。[有理数で計算](research/examples/drive_window.py)し、上下限を検査できます。
 
+[第50稿](research/records/transport_report/README.md)では、移動衝撃波を含む流れで、液体と固体のエネルギー・熱移動率を一つの物理解でどこまで再現できるかを証明しました。熱交換則が特異な場合、残差ゼロでも数値セル境界に残る角のため、誤差ゼロを保証できません。[有理数の判定器](research/examples/transport.py)で、指定した許容値が両方とも十分かを検査できます。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。

@@ -309,6 +309,48 @@ class DriveReportRecords(GraphArticle, unittest.TestCase):
     new_count = 340
 
 
+class TransportReportRecords(GraphArticle, unittest.TestCase):
+    entry = "transport_report"
+    graph = {
+        "carrier": (),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "transport_bound": ("trigger", "carrier"),
+        "transport_limit": ("transport_bound", "ignition"),
+        "transport_scale": ("transport_limit",),
+        "transport_transition": ("transport_scale",),
+        "transport_plateau": ("transport_transition",),
+        "transport_envelope": ("transport_plateau",),
+        "transport_components": ("ignition_cells", "transport_envelope"),
+        "transport_onset": ("transport_limit",),
+        "smooth_wait": (),
+        "transport_selector": ("smooth_wait", "transport_limit"),
+        "transport_shadow": ("transport_components", "transport_onset", "transport_selector"),
+        "general_link": (),
+        "positive_slide": ("general_link", "carrier"),
+        "evolve_shear": (),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "onset_entropy": ("onset_base",),
+        "onset_readout": ("onset_entropy",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        "transport_grid": ("transport_envelope",),
+        "transport_pair": ("transport_components", "onset_slab", "transport_grid"),
+        "transport_signed": ("transport_shadow", "transport_pair"),
+        "transport_crease": ("transport_components", "onset_bounds"),
+        entry: ("transport_signed", "transport_crease"),
+    }
+    reused = {
+        "carrier", "trigger", "ignition", "ignition_fit", "contact_values", "ignition_cells",
+        "general_link", "positive_slide", "evolve_shear", "onset_base", "onset_entropy",
+        "onset_readout", "onset_bounds", "onset_slab",
+    }
+    new_count = 865
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
