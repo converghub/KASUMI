@@ -24,6 +24,8 @@
 
 [第51稿](records/selection_report/README.md)では、力学場を固定した移動衝撃波の中で、連続な温度をもつ分布解をすべて分類しました。熱交換則を少しずつ変え、各段階で解を一意にしても、極限ではその全てが現れます。第50稿で滑らかな解が再現できなかった角も、この極限に含まれます。
 
+[第52稿](records/power_report/README.md)では、移動衝撃波を含む流れの終端のエントロピー場から、途中の熱移動率と比内部エネルギーの誤差をどこまで抑えられるかを証明しました。観測と一致する一つの解を返すには、個別に推定した場合のちょうど2倍の許容値が必要です。[判定器](examples/power.py)は終端だけの検査で足りるかを調べ、不十分なら見落とす時刻を返します。
+
 ## 加熱の分離を実際に試す
 
 [第42稿](records/general/README.md)では、[動く複数の曲面に対する成分別17式と熱収支](examples/general_mask.lean#L980)を証明しました。[全11成分を結んだ三次元解](examples/general_link.lean#L754)でも、6種類の合算流束が時空全体で一致したまま、流体と固体の発熱の配分が変わります。[日英デモ](examples/general.html)では、追加測定の時刻・位置・精度を変え、判別できない二つの解と最良の誤差上限を確認できます。[計算ツール](examples/general_report.py)は、測定表から報告総和に一致する推定値と、各項の最悪誤差を検査するLean証明を出力します。観測区間が真値を含むことは入力条件です。
@@ -87,10 +89,11 @@
 | 49 | 圧力を最も正確に推定する方法と、一つの衝撃波を選ぶ方法で誤差はどう変わるか | [英語論文](output/pdf/drive_report.pdf) · [編集用原稿](papers/drive_report.typ) · [日本語解説と検証手順](records/drive_report/README.md) · [Lean の対応表](records/drive_report/claims.tsv) · [強さと熱](examples/drive.py) · [圧力](examples/drive_window.py) |
 | 50 | 数値セルが衝撃波を横切るとき、液体と固体の熱量と熱移動率を同じ物理解でどこまで再現できるか | [英語論文](output/pdf/transport_report.pdf) · [編集用原稿](papers/transport_report.typ) · [日本語解説と検証手順](records/transport_report/README.md) · [Lean の対応表](records/transport_report/claims.tsv) · [許容値の計算](examples/transport.py) |
 | 51 | 温度に対する応答をリプシッツ連続な関数で近似すれば解は一つに決まるか。移動衝撃波の下でどこまで異なる熱履歴を選べるか | [英語論文](output/pdf/selection_report.pdf) · [編集用原稿](papers/selection_report.typ) · [日本語解説と検証手順](records/selection_report/README.md) · [Lean の対応表](records/selection_report/claims.tsv) |
+| 52 | 一つの物理解を返すにはどれだけの誤差を許す必要があるか。終端だけを検査すると何を見落とすか | [英語論文](output/pdf/power_report.pdf) · [編集用原稿](papers/power_report.typ) · [日本語解説と検証手順](records/power_report/README.md) · [Lean の対応表](records/power_report/claims.tsv) · [終端と最大誤差の判定](examples/power.py) |
 
 ## 証明を調べる
 
-[形式化の共通ソース](proofs/formal)は、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。第44〜51稿と各稿の独立例は `verify_example.py` で対象のファイル名を拡張子なしで指定します。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
+[形式化の共通ソース](proofs/formal)は、[記録](records)の単位ごとに `roots.txt` からローカル依存をたどります。第44〜52稿と各稿の独立例は `verify_example.py` で対象のファイル名を拡張子なしで指定します。Lean の環境は 4.19.0、mathlib は `c44e0c8ee63ca166450922a373c7409c5d26b00b` です。Python 3.10 以上、Git、Lean のツールチェインと Lake を使用します。
 
 初回の依存取得にはネットワークが必要です。取得済みの同じリビジョンのプロジェクトを環境変数 `MATHLIB_PROJECT` に指定すれば、取得を省けます。
 
@@ -108,6 +111,7 @@ python3 -B verify_example.py onset
 python3 -B verify_example.py drive_report
 python3 -B verify_example.py transport_report
 python3 -B verify_example.py selection_report
+python3 -B verify_example.py power_report
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
@@ -122,14 +126,14 @@ python3 examples/check_ledger.py build/ledger-cases
 
 [全体の監査記録](records/all/audit.txt)では、`proofs/formal` の全 4,039 モジュールについて定理の依存公理を調べ、全件をカーネルで再検査しました。既存の 4,010 モジュールは指紋の一致した検査済みのコンパイル結果を利用し、追加した 29 モジュールは新たにビルドしました。ソースで命名した定理・補題は 24,129 件、コンパイラ生成分を含めたカーネルの検査対象は 42,749 件です。複数のモジュールで生成された同じ定理は、型と証明項などの一致を確かめ、重複する 307 件を除いています。
 
-第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)、[第44稿の新規99件](records/kinetic/README.md#検証手順と限界)、[第45稿の新規106件](records/euler/README.md#検証手順と限界)、[第46稿の新規114件](records/exchange/README.md#検証手順と限界)、[第47稿の新規254件](records/validation/README.md#検証手順と限界)、[第48稿の新規529件](records/onset/README.md#検証手順と限界)、[第49稿の新規340件](records/drive_report/README.md#検証手順と限界)、[第50稿の新規865件](records/transport_report/README.md#検証手順と限界)、[第51稿の新規412件](records/selection_report/README.md#検証手順と限界)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
+第25〜43稿で追加した 2,079 モジュールの命名済み定理・補題 12,870 件は、各稿の `claims.tsv` からたどれます。[第24稿の8項の個別証明](records/coupled/README.md#機械検査と研究上の位置付け)や[第42稿の追加の解族と測定例](records/general/README.md#形式証明の再実行)、[第43稿の格子・運動と生成証明](records/evolve/README.md#形式証明の再実行)、[第44稿の新規99件](records/kinetic/README.md#検証手順と限界)、[第45稿の新規106件](records/euler/README.md#検証手順と限界)、[第46稿の新規114件](records/exchange/README.md#検証手順と限界)、[第47稿の新規254件](records/validation/README.md#検証手順と限界)、[第48稿の新規529件](records/onset/README.md#検証手順と限界)、[第49稿の新規340件](records/drive_report/README.md#検証手順と限界)、[第50稿の新規865件](records/transport_report/README.md#検証手順と限界)、[第51稿の新規412件](records/selection_report/README.md#検証手順と限界)、[第52稿の新規541件](records/power_report/README.md#検証手順と限界)は別集計です。各稿でファイルを共有するため、全体の件数は論文別の定理数の単純な合計とは異なります。
 
 `check_records.py` は論文別の監査記録 47 組がカバーするファイルの和集合と全ソースが一致することを確認し、全体の指紋、明示した定理名の数、依存公理、監査とカーネルの件数を照合します。ファイルの照合だけでは証明を再実行しません。
 
 ```sh
 cd research
 python3 -B check_records.py
-python3 -B -W error -m unittest test_records test_general_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport
+python3 -B -W error -m unittest test_records test_general_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport examples.test_power
 python3 -B verify.py all --keep
 python3 -B verify.py all --reuse
 ```

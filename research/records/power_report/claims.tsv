@@ -1,0 +1,542 @@
+theorem	module	declaration
+4. The two radii	power_gap	Kasumi.Onset.Power.square
+4. The two radii	power_gap	Kasumi.Onset.Power.high_reading
+4. The two radii	power_gap	Kasumi.Onset.Power.high_spec
+4. The two radii	power_gap	Kasumi.Onset.Power.gap_range
+4. The two radii	power_gap	Kasumi.Onset.Power.gap_le_iff
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.increasing
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.signal_derivative
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.numerator_gain
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.denominator_gain
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.tangent_gain
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.tangent_increasing
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.convex_signal
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.signal_zero
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.shift_gain
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.move_left
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.rescale
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.clip
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.sharp
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.attained
+5. Which two values are hardest to distinguish?	power_gap	Kasumi.Onset.Power.diameter
+4. The two radii	power_gap	Kasumi.Onset.Power.ceiling
+4. The two radii	power_gap	Kasumi.Onset.Power.zero_error
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.gap_anti
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.square_open
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.increment_bound
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.split_energy
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.scaled_bound
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.high_limit
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.energy_rate
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.positive_rate
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.transition
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.zero_rate
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.ratio
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.compare_increments
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.increment_pair
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.reciprocal
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.gap_tight
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.weighted_tight
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_range
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_pos
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.rate_pos
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.weight_pos
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_step
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_strict
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_lag
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.clock_derivative
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.rate_derivative
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.rate_drop
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.weighted_clock
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.turn_pos
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.turn_square
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.universal_value
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.universal_pos
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.factor
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.corr_deriv
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.rate_clock
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.uniform_clock
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.best_uniform
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.clock_box
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.peak
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.peak_eventually
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.peak_rate
+13. Small errors and the terminal layer	power_gap	Kasumi.Onset.Power.high_mono
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.gap_floor
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.boundary_price
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.decline_clock
+4. The two radii	power_gap	Kasumi.Onset.Power.endpoint
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.necessary
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.peak_iff
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.unit_le_turn
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.full_iff
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.early
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.all_noise
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.unit_peak
+15. A reciprocal inequality for the gap	power_gap	Kasumi.Onset.Power.endpoint_le
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.decline_pos
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.critical_formula
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.critical_range
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.threshold_pos
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.threshold_necessary
+14. When does the terminal tolerance suffice?	power_gap	Kasumi.Onset.Power.threshold_iff
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.signal_gap
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.threshold_value
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.unit_cost_lower
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.decline_bound
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.late_window
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.late
+14. When does the terminal tolerance suffice?	power_late	Kasumi.Onset.Power.strict_late
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.crest_sq
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.crest_pos
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.crest_small
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.crest_clock
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.rate_up
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.rate_down
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.before_crest
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.after_crest
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.critical_small
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.scale_range
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.room
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.cubic_identity
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.chord_up
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.increment_bound_pos
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.term_anti
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.margin_anti
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.margin_strict
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.margin_start
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.margin_cont
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.entropy_bound
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.endpoint_eq
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.entropy_cubic
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.checked_gap
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.checked_cost
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.amplitude_rule
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.zero_allowed
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.compact_allowed
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.greatest
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.cutoff_bounds
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.cutoff_range
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.allowed_iff
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.amplitude_iff
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.noise_iff
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.all_times
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.noise_mono
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.noise_positive
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.cutoff_positive
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.noise_greatest
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.noise_range
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.short_noise
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.long_noise
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.weight_eval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.lag_eval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.ratio_eval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.quartic_eval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.test_eval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.test_nonneg
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.weight_degree
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.lag_degree
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.ratio_degree
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.quartic_degree
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.test_degree
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.sample_interval
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.sample_count
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.test_right
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.sign_test
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.passes_iff
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.finite_iff
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.finite_signal
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.lag_split
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.scale_split
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.margin_split
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.divided_right
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.divided_right_pos
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.divided_cont
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.divided_closed
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.touches
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.sample_touch
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.interior_margin
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.cutoff_certificate
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.gap_positive
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.endpoint_positive
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.price_strict
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.strict_clock
+14. When does the terminal tolerance suffice?	power_threshold	Kasumi.Onset.Power.short_unique
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.entropy_cubic_lt
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.strict_cost
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.cutoff_iff_tight
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.earlier_tie
+17. At most twenty-four test points	power_threshold	Kasumi.Onset.Power.earlier_long
+16. One scalar threshold for every window	power_threshold	Kasumi.Onset.Power.limit_unique
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.tail_formula
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.tail_mem
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.tail_decay
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_exact
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_range
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_decay
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.product_base
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.loss_range
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.loss_step
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.loss_weight
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.budget_mem
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.stake_mem
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.stake_late
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.long_start
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.long_unit
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.long_greatest
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.long_range
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scale_identity
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.normalized_identity
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.normalized
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.leading_upper
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.leading_lower
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.lag_range
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.lag_identity
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.sharp_secant
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.correction
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scale_decay
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.secular
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.remainder_upper
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.strain_upper
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.strain_floor
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.turn_small
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.time_small
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.time_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.critical_decay
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.small_rate
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.candidate_cap
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.core_cover
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scale_core
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.secular_core
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.strain_lower
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.stake_tail
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.core_slack
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.tail_slack
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.slack
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_pos
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_eq
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_lower
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.core_bound
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_cap
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_upper
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.cubic_rate
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.cubic_range
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.cubic_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.log_loss
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.signal_loss
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.loss_square
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.cubic_square
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.fourth_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.sixth_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.quadratic_squeeze
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.scaled_limit
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.cubic_limit
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.sixth_limit
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.critical_error
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.critical_power
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.local_fourth
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.local_limit
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.separation
+18. How the threshold decays over long times	power_threshold_long	Kasumi.Onset.Power.separation_limit
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_deriv
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_steep
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_up
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_left
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_right
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_root
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.ridge_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.area_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.sectionWeight_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.shape_deriv
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.multiplier_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.multiplier_lower
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.adjusted_deriv
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.adjusted_down
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.adjusted_up
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.shape_strict
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_point
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_range
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_down
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_area
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_ridge
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_weight
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.stake_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.price_pos
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_shape
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.price_least
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.price_exact
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.station_time
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.unique_price
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.septic_square
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.septic_formula
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.exact_sixth
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.price_growth
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_exists
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_crest
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_equation
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_bound
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_core
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_budget
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_stake
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_local
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_price
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_phase
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.phase_inverse
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_time
+19. The limiting time of an earlier maximum	power_threshold_constant	Kasumi.Onset.Power.tied_limit
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_neg
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_zero
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_pos
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_mul
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_sq
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tri_ne
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.same_sign
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.poly_cont
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.punctured
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.quiet_add
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.quiet_sub
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.quiet_congr
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.quiet_global
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.last_chain
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.inverse_factor
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.normal_pair
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.reverse_step
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.vanishing_step
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.next_chain
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.regular
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.factor_identity
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.log_factor
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.root_regular
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.root_pole
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.chain_root
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tails_off
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.chain_shift
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tails_right
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.tails_left
+20. A signed sum at distinct real roots	power_decide_index	Kasumi.Onset.Power.Decision.query_sum
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_nil
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_single
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_weighted
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.head_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_head
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_append
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_zeros
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_pad
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.pad_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_combine
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_plus
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_minus
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_times
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.derive_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_derive
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.strip_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.strip_head
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.poly_strip
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.reduction_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.cancel_head
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.quotient
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.weight_pos
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.next_length
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.next_formula
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.steps_chain
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.signed_chain
+20. A signed sum at distinct real roots	power_decide_arithmetic	Kasumi.Onset.Power.Decision.endpoint_score
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.rat_value
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.rational_sign
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.exact_sign
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.push_eq
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.horner
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.read_sign
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.right_step
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.left_step
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.inward_sign
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.query_correct
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.tri_nonnegative
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.tri_vanishes
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.tri_slack
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.tri_loss
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.nonneg_at_roots
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.nonzero_at_roots
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.tests_iff
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.touches_iff
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.on_interval_iff
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.common_stays
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.coprime_test
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.count_roots
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.no_roots
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.simple_crossing
+21. Detecting a contact without rounding roots	power_decide_sign	Kasumi.Onset.Power.Decision.rapid_iff
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.crest_point
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.clock_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.rate_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.critical_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.thermal_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.late_iff
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.time_weight
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.lag_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.ratio_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.block_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.record_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.site_eq
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.tests_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.touches_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.pass_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.contact_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.pass_cutoff
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.contact_cutoff
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.valid_real
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.no_answer
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.measured
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.terminal_exact
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.terminal_negative
+21. Detecting a contact without rounding roots	power_decide	Kasumi.Onset.Power.Decision.boundary_exact
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.bracket_start
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.bracket_step
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.bracket_correct
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.bracket_outcomes
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.floor
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.offset_range
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.offset_signal
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.growth
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.offset_real
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.series_real
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.series_error
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.center_error
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.grid_pos
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.round_box
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.depth_width
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.amplitude_width
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.available
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.verify
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.solve_cut
+22. A rational enclosure for the noise threshold	power_decide_solver	Kasumi.Onset.Power.Decision.solve_resolves
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.root_between
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.roots_around
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.stationary_pair
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.ballot_spec
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.joint_count
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.joint_iff
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.read_positive
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.hit_iff
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.throughout_pos
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.nonpositive_iff
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.joint_interior
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.reachable_iff
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.floor_half
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.separation_drop
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.cut_right
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.witness_iff
+23. Finding a rational counterexample	power_decide_search	Kasumi.Onset.Power.Decision.witness_sound
+21. Detecting a contact without rounding roots	power_decide_peak	Kasumi.Onset.Power.Decision.clipped_signal
+21. Detecting a contact without rounding roots	power_decide_peak	Kasumi.Onset.Power.Decision.canonical
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.exceeds_gap
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.first_nonneg
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.first_inside
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.first_peak
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.sextic_formula
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.capacity_sign
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.excess_sign
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.capacity_bound
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.price_test
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.beats_iff
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.beats_bound
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.winning_iff
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.winning_sound
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.endpoint_cost
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.endpoint_nonneg
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.rejected_valid
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.counter_iff
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.counter_measured
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.counter_exact
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.capacity_ceiling
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.saturated_reading
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.full_peak_iff
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.global_ceiling
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.full_peak_exact
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.small_cost
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.search_error
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.window_start
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.window_step
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.window_correct
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.max_available
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.max_measured
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.max_exact
+24. An upper bound and a time to inspect	power_decide_peak	Kasumi.Onset.Power.Decision.max_error
+6. How to use an almost-everywhere record	power_fields	Kasumi.Onset.Power.transfer_mono
+7. Simultaneous reconstruction of all fields	power_fields	Kasumi.Onset.Power.transfer_error
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.label_range
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.center_weight
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.along_amp
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.local_amp
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.local_speed
+6. How to use an almost-everywhere record	power_fields	Kasumi.Onset.Power.local_terminal
+6. How to use an almost-everywhere record	power_fields	Kasumi.Onset.Power.track_range
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.rate_nonnegative
+6. How to use an almost-everywhere record	power_fields	Kasumi.Onset.Power.source_exact
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.weak_track
+2. A heat exchange across a moving shock	power_fields	Kasumi.Onset.Power.represents
+3. The measurement and the noise	power_fields	Kasumi.Onset.Power.projected_total
+3. The measurement and the noise	power_fields	Kasumi.Onset.Power.observation
+3. The measurement and the noise	power_fields	Kasumi.Onset.Power.reliable
+3. The measurement and the noise	power_fields	Kasumi.Onset.Power.recover_congr
+3. The measurement and the noise	power_fields	Kasumi.Onset.Power.estimate_congr
+6. How to use an almost-everywhere record	power_fields	Kasumi.Onset.Power.data_bound
+7. Simultaneous reconstruction of all fields	power_fields	Kasumi.Onset.Power.exchange_bound
+7. Simultaneous reconstruction of all fields	power_fields	Kasumi.Onset.Power.increment_bound_all
+7. Simultaneous reconstruction of all fields	power_fields	Kasumi.Onset.Power.joint_recovery
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.unit_ratio
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.rescaled_reading
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.terminal_line
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.terminal_power
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.indistinguishable
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.extreme_pair
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.time_lower
+4. The two radii	power_fields	Kasumi.Onset.Power.time_iff
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.time_slice
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.energy_lower
+8. A lower bound for the whole spatial record	power_fields	Kasumi.Onset.Power.joint_iff
+9. A single solution fitting the data	power_consistency	Kasumi.Onset.Power.model_geo
+9. A single solution fitting the data	power_consistency	Kasumi.Onset.Power.choose_consistent
+9. A single solution fitting the data	power_consistency	Kasumi.Onset.Power.same_data
+9. A single solution fitting the data	power_consistency	Kasumi.Onset.Power.consistent_bound
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.central_line
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.central_source
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.mask_smooth
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.mask_range
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.mask_left
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.mask_hit
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_range
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_history
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_left
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_hit
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_terminal
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.adjacent_choice
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.adjacent_gap
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.within_gap
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.blend_matches
+10. A fixed record with a transverse jump	power_consistency	Kasumi.Onset.Power.cut_middle
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.space_continuous
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.cut_continuous
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.extend_left
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.extend_right
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.pinned
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.against_history
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.right_edge
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.forced_band
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.consistent_lower
+11. The sharp price of consistency	power_consistency	Kasumi.Onset.Power.consistent_iff
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.starts_capped
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.initial_power_limit
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.left_strict
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.waits_near_zero
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.no_wait
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.output_comparison
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.early_loss
+12. What if the output can disregard the record?	power_consistency	Kasumi.Onset.Power.physical_factor
+14. When does the terminal tolerance suffice?	power_report	Kasumi.Onset.Power.final_iff
+16. One scalar threshold for every window	power_report	Kasumi.Onset.Power.noise_test
+21. Detecting a contact without rounding roots	power_report	Kasumi.Onset.Power.decision_correct
+24. An upper bound and a time to inspect	power_report	Kasumi.Onset.Power.impossible_at_counter
+22. A rational enclosure for the noise threshold	power_report	Kasumi.Onset.Power.cutoff_check
+24. An upper bound and a time to inspect	power_report	Kasumi.Onset.Power.guaranteed_window
