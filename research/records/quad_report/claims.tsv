@@ -1,0 +1,756 @@
+theorem	module	declaration
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.step_pos
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.edge_zero
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.edge_last
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.edge_succ
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.edge_mono
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.strip_mem
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.strip_index
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.strip_sub
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_subset
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cells_cover
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cells_disjoint
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.center_mem
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.center_axis
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.center_dist
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.box_measurable
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_measurable
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.box_in_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.box_volume
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.box_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.weight_pos
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_volume
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_finite
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_real
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cells_weight
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.piecewise
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.pieces_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.pieces_univ
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.midpoint_const
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.cell_error
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.envelope
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.weighted
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.constant_bound
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.axis_weighted
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.lipschitz
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.lipschitz_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.lipschitz_univ
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.residual_weighted
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.surcharge
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.center_cast
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.weight_cast
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.midpoint_cast
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.bound_cast
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.rational_ball
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.rational_univ
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.count_pos
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.count_iff
+21. Integrals without the wave symmetries	quad_cube	Kasumi.Quadrature.count_spec
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_smooth
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_deriv
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_range
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_bound
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_vanish
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.clip_bound
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.clip_slope
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.clipped_cubic
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.rate_eq
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.cubic_envelope
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.cubic_slope
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.rate_bound
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.rate_slope
+5. A test that sees the bulk and the front	quad_window_factor	Kasumi.Drive.Window.bump_slope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.product_form
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.test_smooth
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.test_dx
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.spatial_bound
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.test_bound
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.test_origin
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.supported
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.admissible
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.difference
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.factor_slope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.spatial_slope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.test_slope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.envelope_small
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.envelope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.time_slope_small
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.time_slope
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.cast_bump
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.cast_rate
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.cast_test
+5. A test that sees the bulk and the front	quad_window	Kasumi.Drive.Window.cast_time
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.primitive_odd
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.primitive_rate
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.bump_interior
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.edge_bounds
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.trace_zero
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.trace_primitive
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.trace_integral
+6. Integrating along the moving sheet	quad_window_exact	Kasumi.Drive.Window.bump_integral
+5. A test that sees the bulk and the front	quad_window_exact	Kasumi.Drive.Window.three_factors
+5. A test that sees the bulk and the front	quad_window_exact	Kasumi.Drive.Window.four_factors
+5. A test that sees the bulk and the front	quad_window_exact	Kasumi.Drive.Window.test_integral
+7. Two symmetries remove the bulk cut	quad_window_exact	Kasumi.Drive.Window.viscosity
+7. Two symmetries remove the bulk cut	quad_window_exact	Kasumi.Drive.Window.cast_visc
+7. Two symmetries remove the bulk cut	quad_window_exact	Kasumi.Drive.Window.visc_readouts
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.local_integral
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.second_integral
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.polynomial_rate
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.exponential_rate
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.moment_zero
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.exp_integral
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.cast_exp_value
+13. From exponential errors to moment errors	quad_window_moments	Kasumi.Drive.Window.moment_nonnegative
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.face_product
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.sheet_product
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.sheet_area
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.sheet_profile
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.slip
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.shock
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.work
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.cast_area
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.surface_axis
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.slip_readout
+6. Integrating along the moving sheet	quad_window_sheet	Kasumi.Drive.Window.axis_readout
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.bulk_integrable
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.body_add
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.full_cells
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.full_body
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.reflect_volume
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.reflect_axes
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.reflect_cells
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.bump_even
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.reflect_test
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.reflect_time
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.odd_integral
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.cells_halve
+7. Two symmetries remove the bulk cut	quad_window_bulk	Kasumi.Drive.Window.even_body
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.drift_square
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.drift_integral
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.baseline_smooth
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.baseline_time
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.baseline_integral
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.crease_continuous
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.crease_integral
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.pressure_integral
+7. Two symmetries remove the bulk cut	quad_window_growth	Kasumi.Drive.Window.growth
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.shear_integral
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.independent_continuous
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.independent_integral
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.profile_continuous
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.profile_square
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.profile_integral
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.reaction_continuous
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.reaction_integral
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.speed_eq
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.drag_formula
+7. Two symmetries remove the bulk cut	quad_window_drag	Kasumi.Drive.Window.drag
+8. Three moment inputs and their exact rank	quad_window_ledger	Kasumi.Drive.Window.cast_values
+4. A balance with five physical entries	quad_window_ledger	Kasumi.Drive.Window.canonical
+4. A balance with five physical entries	quad_window_ledger	Kasumi.Drive.Window.closed
+7. Two symmetries remove the bulk cut	quad_window_ledger	Kasumi.Drive.Window.closed_growth
+6. Integrating along the moving sheet	quad_window_ledger	Kasumi.Drive.Window.closed_work
+20. Work, outflow and the proof of Theorem 1	quad_window_ledger	Kasumi.Drive.Window.closed_outflow
+8. Three moment inputs and their exact rank	quad_window_ledger	Kasumi.Drive.Window.values_difference
+8. Three moment inputs and their exact rank	quad_window_ledger	Kasumi.Drive.Window.changes_sum
+8. Three moment inputs and their exact rank	quad_window_ledger	Kasumi.Drive.Window.common_drift
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.quantum_pos
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.quantum_succ
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.quantum_order
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.down_one
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.down_le
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.down_error
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.down_spec
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.down_half
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.unpack_zero
+12. An integer exponential evaluator	quad_numeric_common	Kasumi.Quadrature.Numeric.unpack_square
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.factorial_bound
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.sufficient_cap
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.seek_spec
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.degree_spec
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.seek_le
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.degree_le
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.unit_tail
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.horner_one
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.horner_bounds
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.unit_spec
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.fixed_step
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.fixed_eq
+12. An integer exponential evaluator	quad_numeric_series	Kasumi.Quadrature.Numeric.unit_fixed
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.spread_step
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.spread_nonneg
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.square_error
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.rising_spec
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.exp_one_cap
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.exp_cap
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.inverse_error
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.signed_error
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.work_error
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.fixedRise_eq
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.batch_eq
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.batch_spec
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.interval_eq
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.interval_spec
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.halves_iff
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.halves_cap
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.cutoff
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.exponential_spec
+12. An integer exponential evaluator	quad_numeric_exp	Kasumi.Quadrature.Numeric.exponential_zero
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.ball_real
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.openBall_real
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.tail_integral
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.dist_tail
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.moment
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.cell_moment
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.affine_int
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.affine_value
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.integrated_envelope
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.sharp_weighted
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.sharp
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.lipschitz_int
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.sharp_ball
+21. Integrals without the wave symmetries	quad_cube_optimal	Kasumi.Quadrature.sharp_univ
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_le
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_le_dist
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.le_tent
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_nonneg
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_query
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_sub
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_lip
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_cont
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tail_lb
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tail_int
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.tent_lb
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.midpoint_valid
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.minimax_lb
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.Optimal.minimax_iff
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharpBound_cast
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharpCount_pos
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharpCount_iff
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharpCount_spec
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharp_rational
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.sharp_rational_univ
+22. The optimal error for noisy point queries	quad_cube_optimal	Kasumi.Quadrature.feasible_iff
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.proj_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.proj_cell
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.proj_center
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.proj_box
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.snap_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.address_iff
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.snap_iff
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.column_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.column_eq
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.stair_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.stair_eq
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.stair_iff
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.ins_same
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.proj_ins
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.lower_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.changed_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.fibre
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.fibre_volume
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.volume_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.stair_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.slice_set
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.slice_volume
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.column_slice
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.piece_eq
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.piece_int
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.trace_int
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_value
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.height_cell
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.height_error
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.changed_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.decision_error
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.region_meas
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.charge_cell
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.region_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.charge_bound
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_weighted
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.snapped_value
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.ordinary_weighted
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_uniform
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.local_lip
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_lipschitz
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_univ
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.planar_exact
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.edge_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.depth_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutRule_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.meanDist_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutBound_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutWeighted_cast
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_rational_weighted
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_rational
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutCount_pos
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cut_decomp
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutCount_iff
+24. Cutting cells along a moving graph	quad_cube_graph	Kasumi.Quadrature.Graph.cutCount_spec
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.radius_spec
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.cell_inside
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.const_int
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.inner_int
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.inner_value
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.correction_int
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.correction_value
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.density_int
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.density_value
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.pointwise
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.upper
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.mixed_tail
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.tent_truncated
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.witness_cont
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.witness_lip
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.witness_range
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.witness_zero
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.witness_lb
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.attained
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.opposite
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.lower
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.minimax_iff
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.scalar_iff
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.lower_identity
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.lower_volume
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.graph_affine
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.bounded_minimax
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.clip_lip
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.clip_abs
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.clip_range
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.clip_decision
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.target_clip
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.height_attained
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.height_lower
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.height_minimax_iff
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.cost_full
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.cost_noise
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.rule_noise
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.rule_full
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.radius_cast
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.rule_cast
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.cost_cast
+23. An amplitude bound changes the weights	quad_cube_bounded	Kasumi.Quadrature.Bounded.scalar_rational
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.heightRule_cast
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.heightCost_cast
+25. Optimal integration from height measurements	quad_cube_bounded	Kasumi.Quadrature.Graph.height_rational
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.proj_zero
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.face_eq
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.sample_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.body_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.window_zero
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.face_zero
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.dx_zero
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.test_dx
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.drag_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.energy_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.shock_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.slip_value
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.canonical
+4. A balance with five physical entries	quad_identity	Kasumi.Drive.Measurement.closed
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.magnitude
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.scalar
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.rational
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.constant
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.same
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.neg
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.add
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.sub
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.mul
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.sq
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.coord
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.absolute
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.atan
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Spread.exp
+27. Choosing a finite integration grid	quad_sensitivity	Kasumi.Drive.Measurement.Trial.speed_cast
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.pressure_cast
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.material_cast
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.above
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.cap
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.radius
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.value
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.slope
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Regular.field
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.speed_spec
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.gas_spec
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.production_eq
+4. A balance with five physical entries	quad_sensitivity	Kasumi.Drive.Measurement.Trial.content_eq
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Spread.coefficient
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Spread.production_bound
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Spread.content_bound
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Spread.heat_bound
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Spread.slip_bound
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.lift_dist
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.profile
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.drift
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.bend
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.gate
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.testTime
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.faceGate
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Trial.values
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.CompactSlope.nonneg
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.CompactSlope.rate
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.shock
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.slip
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.testSlope
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.drag
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.temp
+26. Evaluating the branch samples	quad_sensitivity	Kasumi.Drive.Measurement.Regular.positive
+24. Cutting cells along a moving graph	quad_account	Kasumi.Drive.Measurement.Trial.height_cont
+24. Cutting cells along a moving graph	quad_account	Kasumi.Drive.Measurement.Trial.height_lip
+24. Cutting cells along a moving graph	quad_account	Kasumi.Drive.Measurement.Trial.height_match
+24. Cutting cells along a moving graph	quad_account	Kasumi.Drive.Measurement.cube_bound
+24. Cutting cells along a moving graph	quad_account	Kasumi.Drive.Measurement.cut_bound
+27. Choosing a finite integration grid	quad_account	Kasumi.Drive.Measurement.five_errors
+27. Choosing a finite integration grid	quad_account	Kasumi.Drive.Measurement.totals_cast
+27. Choosing a finite integration grid	quad_account	Kasumi.Drive.Measurement.coefficients_cast
+27. Choosing a finite integration grid	quad_account	Kasumi.Drive.Measurement.propagate
+19. Checking an arbitrary candidate	quad_account	Kasumi.Drive.Measurement.tested
+19. Checking an arbitrary candidate	quad_account	Kasumi.Drive.Measurement.close_enough
+19. Checking an arbitrary candidate	quad_account	Kasumi.Drive.Measurement.assessed
+19. Checking an arbitrary candidate	quad_account	Kasumi.Drive.Measurement.specified
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.guard_sufficient
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.unit_cast
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.unit_pos
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.spend
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.choose
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.amp_cast
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.moment_rate
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.integral_spec
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.exact_zero
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.quantum_le
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.preview_spec
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.product_error
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.product_spec
+13. From exponential errors to moment errors	quad_moment	Kasumi.Drive.Measurement.product_zero
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddSum_zero
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddSum_step
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddTerm_deriv
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.odd_deriv
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.odd_remainder
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddTail_step
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddTail_diff
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddHorner_error
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddTail_bound
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.odd_eval_spec
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.fixed_odd_step
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.fixed_odd_eq
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.oddEval_eq
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.reference_spec
+26. Evaluating the branch samples	quad_numeric_odd	Kasumi.Quadrature.Numeric.residual_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.turn_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.turn_first
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.turn_second
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.turn_last
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.crop_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.four_quanta
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.reduced_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.intervalAngle_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.angle_spec
+26. Evaluating the branch samples	quad_numeric_angle	Kasumi.Quadrature.Numeric.angle_zero
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.trim_cast
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.trim_safe
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.frozen
+5. A test that sees the bulk and the front	quad_samples	Kasumi.Drive.Measurement.quartic_matches
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.touch_value
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.tag_mem
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.profile_tag
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.offset_tag
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.bend_tag
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.read_gate
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.read_trace
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.tag_shock
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.tag_slip
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.tag_drag
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.tag_temp
+27. Choosing a finite integration grid	quad_samples	Kasumi.Drive.Measurement.precision_of_spread
+27. Choosing a finite integration grid	quad_samples	Kasumi.Drive.Measurement.contrast_of_spread
+5. A test that sees the bulk and the front	quad_samples	Kasumi.Drive.Measurement.Trial.window_spec
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.samples_valid
+26. Evaluating the branch samples	quad_samples	Kasumi.Drive.Measurement.Regular.all_values
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.linear
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.scale_sharp
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.scale_cut
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.pieces
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.split_total
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.needed_pos
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Trial.needed_iff
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Regular.mesh_nonneg
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Regular.accuracy_iff
+27. Choosing a finite integration grid	quad_plan	Kasumi.Drive.Measurement.Regular.finite_grid
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.change_eq
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.pair_sub
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.adjoint
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.pair_cast
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.exposure_cast
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.changes_cast
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.column_cast
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.row_cast
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.back_cast
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.box_cast
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.support
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.corner_mem
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.support_eq
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.best
+9. The largest simultaneous integration error	quad_dual	Kasumi.Drive.Measurement.Dual.report_iff
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.formula
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.whole
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.trace_positive
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.multiplier_positive
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.temporal_positive
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.high_positive
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.temporal_test
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.kernel
+8. Three moment inputs and their exact rank	quad_dual	Kasumi.Drive.Measurement.Dual.injective
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.ceilRatio_iff
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.sufficient_reduced
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.extra_iff
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.term_floor
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.dominates_trans
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.candidate_spec
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.candidate_le
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.offer_spec
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.search_spec
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.winner_spec
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.winner_degree
+12. An integer exponential evaluator	quad_numeric_plan	Kasumi.Quadrature.Numeric.winner_iff
+13. From exponential errors to moment errors	quad_numeric	Kasumi.Quadrature.Numeric.bitCount_iff
+13. From exponential errors to moment errors	quad_numeric	Kasumi.Quadrature.Numeric.strictBitCount_iff
+13. From exponential errors to moment errors	quad_numeric	Kasumi.Quadrature.Numeric.pointwise
+13. From exponential errors to moment errors	quad_numeric	Kasumi.Quadrature.Numeric.strict_pointwise
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.grid_exp_spec
+26. Evaluating the branch samples	quad_numeric	Kasumi.Quadrature.Numeric.grid_angle_spec
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_zero
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_one
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_down
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_neg
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_interval_exp
+26. Evaluating the branch samples	quad_numeric	Kasumi.Quadrature.Numeric.mesh_interval_angle
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.mesh_exp
+26. Evaluating the branch samples	quad_numeric	Kasumi.Quadrature.Numeric.mesh_angle
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.positive_direction
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.exponential_nonnegative
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.grid_cost_iff
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.winner_example
+12. An integer exponential evaluator	quad_numeric	Kasumi.Quadrature.Numeric.grid_example
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.integrable_bump
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.ex
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.minimum
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.gram
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.psd
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.lower_zero
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.upper_zero
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.twice
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.lower_enclosure
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.lower_spec
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.upper_enclosure
+14. Keeping the physical entries nonnegative	quad_gram	Kasumi.Drive.Measurement.Gram.time_spec
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Trial.active_nonneg
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Trial.radii_nonneg
+13. From exponential errors to moment errors	quad_fast	Kasumi.Drive.Measurement.Trial.evaluated
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.difference
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.individual
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.weighted
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.cost_formula
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.magnitude_corner
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.upper
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.joint_corner
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.least
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.hom
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Dual.sum_tighter
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.summed_eq
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.summed_cast
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.optimal
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.price_nonneg
+10. Minimum bit allocation	quad_fast	Kasumi.Drive.Measurement.Trial.uniform
+10. Minimum bit allocation	quad_fast	Kasumi.Drive.Measurement.Trial.uniform_iff
+10. Minimum bit allocation	quad_fast	Kasumi.Drive.Measurement.Trial.uniform_spec
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.loss_nonneg
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.sum_bound
+11. Skipping whole levels of the greedy path	quad_fast	Kasumi.Drive.Measurement.Trial.component_eq
+11. Skipping whole levels of the greedy path	quad_fast	Kasumi.Drive.Measurement.Trial.skip_eq
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.adjust_spec
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.adjust_cast
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.compute_eq
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.error_eq
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.error_spec
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.work_cast
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.target_total
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.net_eq
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.weights_total
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.price_total
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Trial.total_saving
+9. The largest simultaneous integration error	quad_fast	Kasumi.Drive.Measurement.Trial.zero_total
+4. A balance with five physical entries	quad_fast	Kasumi.Drive.Measurement.Trial.work_price
+4. A balance with five physical entries	quad_fast	Kasumi.Drive.Measurement.Regular.materialize
+4. A balance with five physical entries	quad_fast	Kasumi.Drive.Measurement.Regular.ledger
+4. A balance with five physical entries	quad_fast	Kasumi.Drive.Measurement.Regular.functional
+4. A balance with five physical entries	quad_fast	Kasumi.Drive.Measurement.Regular.total
+1. Why compute the entries separately?	quad_fast	Kasumi.Drive.Measurement.Regular.net_exact
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Regular.work
+20. Work, outflow and the proof of Theorem 1	quad_fast	Kasumi.Drive.Measurement.Regular.outward
+1. Why compute the entries separately?	quad_fast	Kasumi.Drive.Measurement.Regular.outward_exact
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Gram.physical_moments
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Gram.drag_floor
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Gram.values_positive
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Trial.center_positive
+14. Keeping the physical entries nonnegative	quad_fast	Kasumi.Drive.Measurement.Trial.exact_positive
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.term_nonneg
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.term_le_cost
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.loss_anti
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.loss_half
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.inc_same
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.inc_other
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.inc_sum
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.inc_term
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.inc_cost
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.materialize
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.pick_some
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.pick_max
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.pick_first
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.advance_eq
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.walk_succ
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.greedy_zero
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.greedy_succ
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.step_sum
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.step_cost
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.step_le
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.step_balanced
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.greedy_spent
+10. Minimum bit allocation	quad_allocate_greedy	Kasumi.Quadrature.Allocation.greedy_balanced
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.scalar_bound
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.supporting
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.dec_inc
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.dec_sum
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.dec_cost
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.transfer
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.necessary
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.price_nonneg
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.price_bound
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.balanced_min
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.balanced_iff
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.greedy_min
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.greedy_anti
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.price_anti
+10. Minimum bit allocation	quad_allocate_price	Kasumi.Quadrature.Allocation.marginal
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_iff
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_term
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_zero_le
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_increment
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_budget
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.index_le
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_limit
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_prefix
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.level_eq
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.index_lower
+11. Skipping whole levels of the greedy path	quad_allocate_threshold	Kasumi.Quadrature.Allocation.index_upper
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.uniform_lt
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.finish_spec
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_spec
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_lt
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_min
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_greedy
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_le
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_bracket
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_iff
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.greedy_lt_iff
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_optimal
+11. Skipping whole levels of the greedy path	quad_allocate	Kasumi.Quadrature.Allocation.choose_zero
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Trial.half
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.individual
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.sum_bound
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.adequate
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.combined
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.split
+18. Selecting the radius before iteration	quad_solve	Kasumi.Drive.Measurement.Regular.complete
+5. A test that sees the bulk and the front	quad_solve	Kasumi.Drive.Measurement.Scene.enclosure
+5. A test that sees the bulk and the front	quad_solve	Kasumi.Drive.Measurement.Scene.bounded
+5. A test that sees the bulk and the front	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.regular
+5. A test that sees the bulk and the front	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.domain
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.cover
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.residual
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.inverse_spec
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.on_field
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.remaining
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.from_signal
+19. Checking an arbitrary candidate	quad_solve	Kasumi.Drive.Measurement.Scene.Physical.solve
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.factors_nonneg
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.cost_eq
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.feasible
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.minimal
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.against_uniform
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.goal_weights
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.goal_cost
+10. Minimum bit allocation	quad_solve	Kasumi.Drive.Measurement.Trial.goal_choice
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.span_exponent
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.roof_pos
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.roof_bounds
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.cap_pos
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.cap_le
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.heat_ratio
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.response_bounds
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.parts
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.checked
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.root_spec
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.bracketed
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.width
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.cap_bounds
+15. Bracketing the excess above sonic strength	quad_start	Kasumi.Drive.Refinement.warmup
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.reduced_eq
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.heatSlope_derivative
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.reduced_derivative
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.slope_mono
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.reduced_anti
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.slope_pos
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.increasing
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.degree_two
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.minorant_derivative
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.minorant_mono
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.gap_lower
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.gap_upper
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.rounding
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.slope_cast
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.next_cast
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.quadratic
+16. A uniform Newton inequality	quad_newton	Kasumi.Drive.Refinement.iterate_bound
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.fraction_pos
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.fraction_succ
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.raise_bounds
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.track_bounds
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.count_iff
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.value_spec
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.upper_le
+17. Directed rounding and a finite count	quad_refine	Kasumi.Drive.Refinement.rate_interval
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.change_pos
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.enough
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.precision_pos
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.design_spec
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.thermal
+2. What the measurement determines	quad_packet	Kasumi.Drive.Measurement.Scene.admitted_compatible
+2. What the measurement determines	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.realization
+2. What the measurement determines	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.possible
+2. What the measurement determines	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.unique_strength
+3. A common guarantee for heat and bulk fields	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.simultaneous
+3. A common guarantee for heat and bulk fields	quad_packet	Kasumi.Drive.Measurement.Packet.norm
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Trial.get_vector
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Trial.packet_values
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Trial.packet_bars
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.track_answer
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.budget
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.covers
+18. Selecting the radius before iteration	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.within
+19. Checking an arbitrary candidate	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.nonnegative
+19. Checking an arbitrary candidate	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.margin_eq
+19. Checking an arbitrary candidate	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.discounted_budget
+19. Checking an arbitrary candidate	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.discounted_cover
+19. Checking an arbitrary candidate	quad_packet	Kasumi.Drive.Measurement.Scene.valid_trial
+3. A common guarantee for heat and bulk fields	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.planned
+3. A common guarantee for heat and bulk fields	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.accepted
+3. A common guarantee for heat and bulk fields	quad_packet	Kasumi.Drive.Measurement.Scene.Physical.adaptive_valid
+20. Work, outflow and the proof of Theorem 1	quad_report	Kasumi.Drive.Measurement.Scene.Physical.net_bound
+14. Keeping the physical entries nonnegative	quad_report	Kasumi.Drive.Measurement.Scene.Physical.packet_signs
+20. Work, outflow and the proof of Theorem 1	quad_report	Kasumi.Drive.Measurement.Scene.Physical.reversible_bound
+20. Work, outflow and the proof of Theorem 1	quad_report	Kasumi.Drive.Measurement.Scene.Physical.outgoing_bound
+20. Work, outflow and the proof of Theorem 1	quad_report	Kasumi.Drive.Measurement.Scene.Physical.transit
+20. Work, outflow and the proof of Theorem 1	quad_report	Kasumi.Drive.Measurement.Scene.sum_recovery
+1. Why compute the entries separately?	quad_report	Kasumi.Drive.Measurement.Scene.Physical.end_to_end
