@@ -477,6 +477,68 @@ class PowerReportRecords(GraphArticle, unittest.TestCase):
     new_count = 541
 
 
+class WaveReportRecords(GraphArticle, unittest.TestCase):
+    entry = "wave_report"
+    graph = {
+        "general_link": (),
+        "carrier": (),
+        "positive_slide": ("general_link", "carrier"),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "evolve_shear": (),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "moving_error": (),
+        "drive_regular": ("onset_base", "moving_error"),
+        "drive_field": ("drive_regular",),
+        "drive": (),
+        "drive_pressure": ("drive_field", "drive"),
+        "drive_joint": ("drive",),
+        "drive_cert": ("drive_joint",),
+        "balance_rows": (),
+        "heat_rows": ("balance_rows",),
+        "heat_error": (),
+        "general_mask": (),
+        "validation": ("balance_rows", "heat_rows", "moving_error", "heat_error", "general_mask"),
+        "onset_entropy": ("onset_base",),
+        "onset_readout": ("onset_entropy",),
+        "onset_noise": ("onset_readout",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        "onset": ("onset_noise", "onset_slab"),
+        "drive_solution": ("drive_pressure", "drive_cert", "validation", "drive", "onset"),
+        "drive_motion": ("drive_solution",),
+        "wave_heat_window": ("drive_motion",),
+        "wave_heat_profile": ("wave_heat_window",),
+        "wave_heat_bulk": ("wave_heat_profile",),
+        "wave_heat_closed": ("wave_heat_bulk",),
+        "wave_heat": ("wave_heat_closed",),
+        "wave_heat_rational": ("wave_heat",),
+        "wave_volume": ("drive_pressure", "wave_heat_rational"),
+        "wave_bound_algebra": ("drive_motion",),
+        "wave_bound_gas": ("wave_bound_algebra",),
+        "wave_bound_carriers": ("wave_bound_gas",),
+        "wave_bound_network": ("wave_bound_carriers",),
+        "wave_bound": ("wave_bound_network",),
+        "wave_bound_delta": ("wave_bound",),
+        "wave_bound_spread": ("wave_bound_delta",),
+        "wave_fields": ("wave_heat_rational", "wave_bound_spread", "wave_volume"),
+        "wave_align": ("wave_volume", "wave_fields"),
+        entry: ("wave_align", "wave_fields"),
+    }
+    reused = {
+        "general_link", "carrier", "positive_slide", "trigger", "ignition", "evolve_shear",
+        "ignition_fit", "contact_values", "ignition_cells", "onset_base", "moving_error",
+        "drive_regular", "drive_field", "drive", "drive_pressure", "drive_joint", "drive_cert",
+        "balance_rows", "heat_rows", "heat_error", "general_mask", "validation", "onset_entropy",
+        "onset_readout", "onset_noise", "onset_bounds", "onset_slab", "onset", "drive_solution",
+        "drive_motion",
+    }
+    new_count = 481
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):

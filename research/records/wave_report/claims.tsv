@@ -1,0 +1,482 @@
+theorem	module	declaration
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.const
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.number
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.weaken
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.congr
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.joinL
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.joinR
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.zero
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.branch
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.whenTrue
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.neg
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.add
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.sub
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.prod
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.pi
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.sum
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.mul
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.sq
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.expSeries_ge
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.splitExp_ge
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.roundedExp_ge
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.exp_diff
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.log_diff
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.atan_diff
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.idStrength
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.reciprocal
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.exponential
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.logarithm
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Good.atan
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Cube.point
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.strength
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.unitCap
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.zeroCap
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Point.frame
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Point.distance
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Material.joinL
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Material.joinR
+9. A rational budget for the entire bulk state	wave_bound_algebra	Kasumi.Drive.Bound.Material.adjust
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.ratio_diff
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.densityScale
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.speed_identity
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.velocityScale
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.max_half
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.pressure_high
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.down_high
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.up_low
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.pressureScale
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.down_identity
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.down_diff
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.energyScale
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.entropy_identity
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.secant_factor
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.entropy_diff
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.entropyScale
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.phase
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.profile
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.inverse
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.material
+10. How the state estimate stays finite	wave_bound_gas	Kasumi.Drive.Bound.Gas.entropy_good
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.offset
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.drift
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.motion
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.thermal
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.viscosity
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.stress
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.material
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.input
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Sheets.transfer
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.modulus
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.slope
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.parameter
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.deformation
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.contraction
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.stored
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.viscosity
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.stress
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Shears.material
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.gate_diff
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.gate_shift
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.beta
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.amp
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.speed
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.path
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.power
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.path_positive
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.complement
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.increment
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.increment_nonneg
+10. How the state estimate stays finite	wave_bound_carriers	Kasumi.Drive.Bound.Heating.supply
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.card
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.first
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.second
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.power_identity
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.load_identity
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Good.count
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Good.difference
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.stream_good
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.stream_nonneg
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.slip
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.relative
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.absolute
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.load_good
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.heat
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Network.source_good
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.slide_eq
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.shear_eq
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.gas_eq
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.sliding
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.shear
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.caloric
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.lower
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.energy
+10. How the state estimate stays finite	wave_bound_network	Kasumi.Drive.Bound.Thermal.entropy
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.seed
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.seed_input
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.seed_transfer
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.material
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.input
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.transfer
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.state
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.in_strengths
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.gain_nonneg
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.jump_nonneg
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.state_rate
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.state_spread
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.controls
+9. A rational budget for the entire bulk state	wave_bound	Kasumi.Drive.Bound.cube_controls
+10. How the state estimate stays finite	wave_bound	Kasumi.Drive.Bound.rounded_controls
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.nonneg
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.constant
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.same
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.widen
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.maxL
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.maxR
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.symm
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.congr
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.neg
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.whenTrue
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.branch
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.add
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.sub
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.prod
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.pi
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.of_abs
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.abs_bound
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.factor
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.scale
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.mul
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Delta.logarithm
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.of_point
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.square_bound
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.ratio_gap
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.normal_gap
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.pressure_gap
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.energy_gap
+11. A smaller price for switching sides	wave_bound_delta	Kasumi.Drive.Bound.Spread.Excess.entropy_gap
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.excess
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.stream
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.speed_gap
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.load
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.power_factor
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.power
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.source
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.offset
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.density
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.velocity
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.pressure_gap
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.slide_energy
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.caloric_gap
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.energy
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.entropy
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.seed_flux
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.seed_viscosity
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.deformation
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.stored
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.seed_pair
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.corrected_stress
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.seed_stress
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.seed_input
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.flux
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.viscosity
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.stress
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.input
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.Event.transfer
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.side_zero
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.bulk_gap
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.Spread.side_bound
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.refined_le
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.refined_controls
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.refined_cube_controls
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.uniform_cube_controls
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.zero_phase_values
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.zero_phase_controls
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.transverse_values
+11. A smaller price for switching sides	wave_bound_spread	Kasumi.Drive.Bound.transverse_controls
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.window
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.layers
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.visc_density
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.visc_eq
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.visc
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.sheet_identities
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.surfaces
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.slip_density
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.shock_density
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.support
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.projected_phase
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.exp_bound
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.inverse_slope
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.amplitude_bound
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.amplitude_slope
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.amplitude_eq
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.heat_bound
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.heat_slope
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.compression
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.work_eq
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.press_law
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.reversible_eq
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.point_continuous
+7. Identities before taking absolute values	wave_heat_profile	Kasumi.Drive.Heating.shock_law
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.slip_rate
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.shock_control
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.shock_rate
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.work_difference
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.multiplier_bounds
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.work_nonneg
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.work_bound
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.work_slope
+8. Explicit bounds for all eight entries	wave_heat_profile	Kasumi.Drive.Heating.work_rate
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.weighted
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.area_nonneg
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.area_finite
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.linear_volume
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.budget_one
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.integral_difference
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.pair_controls
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.controls_weighted
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.assemble_moment
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.cell_measurable
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.assemble_integral
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.varies_constant
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.varies_congr
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.controlled_congr
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.controlled_sub
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.controlled_neg
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.weighted_body
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.density_continuous
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.moving_body
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.project
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.point_smooth
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.sheet_integral
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.weighted_sheet
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.moving_sheet
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.controlled_sum
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.thermal_smooth
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.drag_smooth
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.term
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.growth
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.outflow
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.drag
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.envelope
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.value_nonneg
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.derivative_nonneg
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.translate
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.derivative
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.translation
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.product_bound
+6. A fixed test and a moving sheet	wave_heat_window	Kasumi.Drive.Heating.integrated_sheet_rate
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.seed_speeds
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.complete_graph
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.sum_speeds
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.sum_squares
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.power
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.drag_density
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.scale_eq
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.scale_bounds
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.scale_slope
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.scale_contrast
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.offset_bounds
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.offset_slope
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.offset_jump
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.square_change
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.network_change
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.drag_control
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.drag_rate
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.gas_energy
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.slider_energy
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.shear_energy
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.shear_sum
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.energy_density
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.energy_on_cell
+7. Identities before taking absolute values	wave_heat_bulk	Kasumi.Drive.Heating.growth_eq
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.arctan_slope
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.gas_bound
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.gas_slope
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.advected_slope
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.energy_control
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.derivative_support
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.energy_continuous
+8. Explicit bounds for all eight entries	wave_heat_bulk	Kasumi.Drive.Heating.growth_rate
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_mechanics
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_bulk
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_face_heat
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_sheets
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.pair_energy
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.thermal_site
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_current
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_term
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_reversible
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.same_eight
+5. Why ambiguous ignition can leave no trace	wave_heat_closed	Kasumi.Drive.Heating.invariant
+4. Eight entries of the thermal balance	wave_heat	Kasumi.Drive.Heating.difference
+8. Explicit bounds for all eight entries	wave_heat	Kasumi.Drive.Heating.eight_rate
+8. Explicit bounds for all eight entries	wave_heat	Kasumi.Drive.Heating.eight_stable
+4. Eight entries of the thermal balance	wave_heat	Kasumi.Drive.Heating.balanced
+4. Eight entries of the thermal balance	wave_heat	Kasumi.Drive.Heating.ledger_change
+4. Eight entries of the thermal balance	wave_heat	Kasumi.Drive.Heating.total_change
+4. Eight entries of the thermal balance	wave_heat	Kasumi.Drive.Heating.outflow_change
+8. Explicit bounds for all eight entries	wave_heat	Kasumi.Drive.Heating.report
+2. One observation of a coupled flow	wave_heat	Kasumi.Drive.Heating.closed_signal
+2. One observation of a coupled flow	wave_heat	Kasumi.Drive.Heating.inverse_error
+2. One observation of a coupled flow	wave_heat	Kasumi.Drive.Heating.residual_report
+3. What the certificate covers	wave_heat	Kasumi.Drive.Heating.readings
+3. What the certificate covers	wave_heat	Kasumi.Drive.Heating.run
+6. A fixed test and a moving sheet	wave_heat_rational	Kasumi.Drive.Heating.coordinate_bound
+6. A fixed test and a moving sheet	wave_heat_rational	Kasumi.Drive.Heating.support_box
+6. A fixed test and a moving sheet	wave_heat_rational	Kasumi.Drive.Heating.footprint_box
+6. A fixed test and a moving sheet	wave_heat_rational	Kasumi.Drive.Heating.cube_volume
+6. A fixed test and a moving sheet	wave_heat_rational	Kasumi.Drive.Heating.area_box
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.exp_majorant
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.gains_majorized
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.estimate_cast
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.exp_cap
+8. Explicit bounds for all eight entries	wave_heat_rational	Kasumi.Drive.Heating.rational_bound
+8. Explicit bounds for all eight entries	wave_heat_rational	Kasumi.Drive.Heating.residual_cast
+8. Explicit bounds for all eight entries	wave_heat_rational	Kasumi.Drive.Heating.rational_error
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.amplification_pos
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.tolerance_pos
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.solve_inside
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.solve_distance
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.solve_sum
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.solve_spec
+19. Finite allocation of a common tolerance	wave_heat_rational	Kasumi.Drive.Heating.rational_inputs
+20. A terminating scalar solver	wave_heat_rational	Kasumi.Drive.Heating.finite
+8. Explicit bounds for all eight entries	wave_heat_rational	Kasumi.Drive.Heating.with_quadrature
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.neg_clipped
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.clipped_mono
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.clipped_continuous
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.primitive
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.linear_part
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.ramp_integral
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.signed_integral
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.to_box
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.measurable_box
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.cross
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.clipped_difference
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.square_volume
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.slice_integral
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.volume_box
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_meas
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_flip
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.mismatch
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_slice
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_section
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_section_abs
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_empty
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_volume
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.clipped_dist
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.area_mono
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.area_distance
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.area_continuous
+12. Exact volume swept inside a box	wave_volume	Kasumi.Drive.Wave.sweep_volume_abs
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.interval_ends
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.interval_contains
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.reach_bounds
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.reach_nonneg
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.sharp_reach
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.attained_right
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.clipped_scale
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.attained
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.section_bound
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.reach_section
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.section_iff
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.total_nonnegative
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.instant_nonnegative
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.total_iff
+14. Every time slice with one number	wave_volume	Kasumi.Drive.Wave.instant_iff
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.at_time_iff
+13. An open sonic endpoint	wave_volume	Kasumi.Drive.Wave.sonic_example
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.majorize
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.volume_upper
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.slice_upper
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.swept_bound
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.section_size
+15. From a side error to a field error	wave_volume	Kasumi.Drive.Wave.section_bound_exact
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.nonneg
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.spacetime
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.each_time
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.full
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.quality_transfer
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.observe
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.radius_nonnegative
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.admissible
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.integrated
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Pair.spatially
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_ramp
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_area
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_clipped
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_maximum
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_total
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_instant
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_fixed
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_whole
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_each
+13. An open sonic endpoint	wave_fields	Kasumi.Drive.Wave.cast_at
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.pair
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.score
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.rated
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Score.space_time
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Score.arbitrary_time
+15. From a side error to a field error	wave_fields	Kasumi.Drive.Wave.Score.specified_time
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.ramp_range
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.area_small
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.area_range
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.inverse_left
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.area_strict
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.inverse_right
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.target_range
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_area
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_interval
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_interior
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_admissible
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_cost
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.cast_speed
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.cast_align
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.cast_optimal
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.before_measurable
+12. Exact volume swept inside a box	wave_align	Kasumi.Drive.Wave.loss_exact
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.triangle
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.extends_to_closure
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.lower_cost
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.reaches
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.optimum
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.aligned_unique
+16. The best measurable prediction	wave_align	Kasumi.Drive.Wave.optimal_for
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.data
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.admissible_alignment
+13. An open sonic endpoint	wave_align	Kasumi.Drive.Wave.interval_closure
+13. An open sonic endpoint	wave_align	Kasumi.Drive.Wave.centered
+13. An open sonic endpoint	wave_align	Kasumi.Drive.Wave.upstream
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.harmonic
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.harmonic_loss
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.midpoint_loss
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.center_ratio
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.factor_limit
+18. Why the harmonic mean appears	wave_align	Kasumi.Drive.Wave.example_cost
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.upstream_region
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.fits_field
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.protects_iff
+17. An optimal plane that fits the data	wave_align	Kasumi.Drive.Wave.physical_optimum
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.area_abs
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.clipped_abs
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.integrated_rate
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.all_slices_rate
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.composed_bound
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.contract_price
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.cost_mono
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.cast_price
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.limit_pos
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.limit_le
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.control_cost
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.meets
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.deliver
+11. A smaller price for switching sides	wave_report	Kasumi.Drive.Wave.modulus_positive
+11. A smaller price for switching sides	wave_report	Kasumi.Drive.Wave.jump_bounds
+20. A terminating scalar solver	wave_report	Kasumi.Drive.Wave.Settings.combined
+20. A terminating scalar solver	wave_report	Kasumi.Drive.Wave.Settings.residual
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.amount_pos
+19. Finite allocation of a common tolerance	wave_report	Kasumi.Drive.Wave.amount_le
+20. A terminating scalar solver	wave_report	Kasumi.Drive.Wave.run_strength
+3. What the certificate covers	wave_report	Kasumi.Drive.Wave.allocated
+3. What the certificate covers	wave_report	Kasumi.Drive.Wave.Settings.prescribed
+3. What the certificate covers	wave_report	Kasumi.Drive.Wave.Settings.finite
