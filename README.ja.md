@@ -18,6 +18,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第42稿](research/records/general/README.md)では、[複数の移動面を含む成分別の弱形式](research/examples/general_mask.lean#L980)を証明しました。[全11成分を軸方向の抗力で結んだ解](research/examples/general_link.lean#L754)でも、合算流束が時空全体で一致したまま流体と固体の発熱配分が変わります。[日英デモ](research/examples/general.html)で測定点の位置や精度を変えると、区別できない二つの解と最良の誤差上限が分かります。[復元ツール](research/examples/general_report.py)は入力区間と総和の不確かさを使い、合計を守る推定値と誤差上限のLean証明を生成します。
 
+[第43稿](research/records/evolve/README.md)では、三成分の熱交換モデルで同じ初期値と境界値から複数の解が生じる例と、解が一意になる必要十分条件を示しました。[格子計算ツール](research/examples/evolve.py)と[検査コマンド](research/verify_evolve.py)で、せん断する領域の全点について熱エネルギーと交換率の誤差上限を確認できます。[界面に応じて速度が変わる別の運動則](research/examples/evolve_feedback.lean#L596)では、所定の初期境界の族に対し、位置・速度・界面の誤差を無次元で1/2000以内に抑えました。一般のCAE出力には別の検証が必要です。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。
