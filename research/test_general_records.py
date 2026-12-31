@@ -240,6 +240,30 @@ class ValidationRecords(GraphArticle, unittest.TestCase):
     new_count = 254
 
 
+class OnsetRecords(GraphArticle, unittest.TestCase):
+    entry = "onset"
+    graph = {
+        "general_link": (),
+        "carrier": (),
+        "positive_slide": ("general_link", "carrier"),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "evolve_shear": (),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "onset_entropy": ("onset_base",),
+        "onset_readout": ("onset_entropy",),
+        "onset_noise": ("onset_readout",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        entry: ("onset_noise", "onset_slab"),
+    }
+    reused = {"general_link", "evolve_shear"}
+    new_count = 529
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):

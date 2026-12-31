@@ -28,6 +28,8 @@ The [curved three-phase example](kasumi-cae/README.md#三相衝撃と測定の�
 
 [WP 47](research/records/validation/README.md) proves [sufficient conditions](research/examples/validation.lean#L1060) for a locally unique solution near a computed field. Bounds for displaced jumps, bulk field errors, five heating terms and three numerical differences apply to the same solution. The proof requires stability and equation estimates throughout a parameter ball.
 
+[WP 48](research/records/onset/README.md) exhibits two solutions with the same initial and lateral data and five heat integrals, positive temperatures and strictly positive entropy production. In this family with prescribed mechanics, a terminal entropy field determines the thermal history. We prove the [optimal worst-case error](research/examples/onset.lean#L370) for noisy observations.
+
 ## Which heat measurements distinguish two flows?
 
 [WP 24](research/output/pdf/coupled.pdf) derives five heating terms on moving domains and constructs sheared shocks that agree on every heat integral and any finite set of shock heat measurements. The incident vorticity at the midpoint can still take any value. In the [offline experiments](research/examples/coupled.html), vary the shear, add a thermometer, or connect all six phases by heat exchange. The [Lean proofs](research/proofs/formal/CoupledExchange.lean) specify the boundary fluxes needed for this family. The [interval solver](research/examples/coupled.py) and [Lean certificate generator](research/examples/coupled_certificate.py) bound the worst component error for a supplied total and bounds. [Reproduction notes in Japanese](research/records/coupled/README.md) explain the assumptions and the limits of these examples.
