@@ -1,0 +1,341 @@
+theorem	module	declaration
+2. The model and the measured quantity	drive	Kasumi.Drive.pressure_of_strength
+2. The model and the measured quantity	drive	Kasumi.Drive.heat_of_strength
+2. The model and the measured quantity	drive	Kasumi.Drive.pressure_one
+2. The model and the measured quantity	drive	Kasumi.Drive.heat_one
+2. The model and the measured quantity	drive	Kasumi.Drive.response_one
+3. Existence and identifiability	drive	Kasumi.Drive.heat_nonneg
+3. Existence and identifiability	drive	Kasumi.Drive.heat_pos
+3. Existence and identifiability	drive	Kasumi.Drive.pressure_derivative
+3. Existence and identifiability	drive	Kasumi.Drive.heat_derivative
+3. Existence and identifiability	drive	Kasumi.Drive.heat_slope_bounds
+3. Existence and identifiability	drive	Kasumi.Drive.response_derivative
+3. Existence and identifiability	drive	Kasumi.Drive.heat_secant
+3. Existence and identifiability	drive	Kasumi.Drive.heat_strict
+3. Existence and identifiability	drive	Kasumi.Drive.jump
+3. Existence and identifiability	drive	Kasumi.Drive.secant
+3. Existence and identifiability	drive	Kasumi.Drive.strict
+3. Existence and identifiability	drive	Kasumi.Drive.response_gt
+3. Existence and identifiability	drive	Kasumi.Drive.root
+3. Existence and identifiability	drive	Kasumi.Drive.root_iff
+3. Existence and identifiability	drive	Kasumi.Drive.response_change
+3. Existence and identifiability	drive	Kasumi.Drive.residual_bound
+4. Interval data including the sonic limit	drive	Kasumi.Drive.recover_spec
+4. Interval data including the sonic limit	drive	Kasumi.Drive.recover_floor
+4. Interval data including the sonic limit	drive	Kasumi.Drive.recover_clipped
+4. Interval data including the sonic limit	drive	Kasumi.Drive.coefficient_mono
+4. Interval data including the sonic limit	drive	Kasumi.Drive.candidates_iff
+4. Interval data including the sonic limit	drive	Kasumi.Drive.feasible_iff
+4. Interval data including the sonic limit	drive	Kasumi.Drive.corners
+4. Interval data including the sonic limit	drive	Kasumi.Drive.attained
+4. Interval data including the sonic limit	drive	Kasumi.Drive.open_corner
+4. Interval data including the sonic limit	drive	Kasumi.Drive.closed_range
+4. Interval data including the sonic limit	drive	Kasumi.Drive.corner_order
+4. Interval data including the sonic limit	drive	Kasumi.Drive.image_limits
+4. Interval data including the sonic limit	drive	Kasumi.Drive.heat_limits
+4. Interval data including the sonic limit	drive	Kasumi.Drive.front_limits
+4. Interval data including the sonic limit	drive	Kasumi.Drive.endpoints
+4. Interval data including the sonic limit	drive	Kasumi.Drive.midpoint
+4. Interval data including the sonic limit	drive	Kasumi.Drive.minimax
+4. Interval data including the sonic limit	drive	Kasumi.Drive.unique_center
+4. Interval data including the sonic limit	drive	Kasumi.Drive.mach_minimax
+4. Interval data including the sonic limit	drive	Kasumi.Drive.heat_minimax
+4. Interval data including the sonic limit	drive	Kasumi.Drive.front_minimax
+7. A finite certificate from rational data	drive	Kasumi.Drive.heat_cast
+7. A finite certificate from rational data	drive	Kasumi.Drive.trial_cast
+7. A finite certificate from rational data	drive	Kasumi.Drive.center_cast
+7. A finite certificate from rational data	drive	Kasumi.Drive.initial
+7. A finite certificate from rational data	drive	Kasumi.Drive.halve_preserves
+7. A finite certificate from rational data	drive	Kasumi.Drive.bisect_spec
+7. A finite certificate from rational data	drive	Kasumi.Drive.halve_width
+7. A finite certificate from rational data	drive	Kasumi.Drive.bisect_width
+7. A finite certificate from rational data	drive	Kasumi.Drive.bisect_error
+7. A finite certificate from rational data	drive	Kasumi.Drive.finite_tolerance
+7. A finite certificate from rational data	drive	Kasumi.Drive.band_spec
+7. A finite certificate from rational data	drive	Kasumi.Drive.heat_in
+7. A finite certificate from rational data	drive	Kasumi.Drive.front_in
+7. A finite certificate from rational data	drive	Kasumi.Drive.bisect_bands
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.curvature_rate
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.weight_rate
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.weight_pos
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.slope_factor
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.curvature_pos
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.decay_pos
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.slope_increasing
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.weight_decreasing
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.strictly_below
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.point_mem
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.point_interior
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.slope_compare
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.cubic_below
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.penalty_strict
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.penalty_root
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.threshold_eq
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.threshold_error
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.threshold_bounds
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.threshold_unit
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.extent_of_response
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.contained
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.positive_width
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.heat_closure
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.crossing_negative
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.crossing_positive
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.crossing_strict
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.crossing_exists
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.crossing_bounds
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.fit_bounds
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.fit_at_root
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.fitted_minimum
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.fitted_center
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.joint
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.factor_heat
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.scaling
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.scaled_zero
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.scaled_continuous
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.near_sonic
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.recover_response
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.exact_pair
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.two_obstructions
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.crossing_diagonal
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.near_diagonal
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.attain_rate
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.front_cover
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.criterion
+5. One wave for both strength and heat	drive_joint	Kasumi.Drive.least_rate
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.rates_exact
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.rate_extrema
+6. All intermediate error rates occur	drive_joint	Kasumi.Drive.sharp
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.chord_heat
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.heat_increment_mono
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.heat_increment
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.fit_above
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.inner_extent
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.outer_distances
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.feasible_estimate
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.necessary_rate
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.point_mono
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.point_cast
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.crossing_cast
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.rate_step
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.rate_bisect_spec
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.rate_width
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.retained_cast
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.retained_spec
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.make_joint_spec
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.issue_spec
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.slope_cap_pos
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.recover_upper
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.near_spec
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.gap_spec
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.spread_iff
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.heat_fraction
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.retained_cubic
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.loss_bound
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.rate_span
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.point_spread
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.unscaled_widths
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.bisect_top
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.spans_nonneg
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.total_width
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.separated
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.budget_rate
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.budget_mach
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.issue_widths
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.enough_steps
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.precision_of_widths
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.spread_of_issue
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.finite_joint
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.solve_iff
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.solve_joint
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.witness_spec
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.issue_witness
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.close_brackets
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.close_heat
+8. Choosing the number of steps	drive_cert	Kasumi.Drive.precision_spec
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.heat_cube
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.reduced_lower
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.sonic_loss
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.loss_floor
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.bisect_sonic
+7. A finite certificate from rational data	drive_cert	Kasumi.Drive.loss_sharp
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.wave_Q
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.branch
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.Material.stress
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.Material.addEnergy
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.coordinate
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.strength
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.distance
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.Material.adjusted
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.compressionRatio
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.densityScale
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.velocityScale
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.energyScale
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.transverse
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.gasMaterial
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.gasEntropy
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.slideMaterial
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.shearMaterial
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.slideEnergy
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.gateWeight
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.amplitude
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.ignitionRate
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.ignitionEnergy
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.ignitionSupply
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.seedMaterial
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.seedInput
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.seedTransfer
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.networkSpeed
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.networkLoad
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.networkSource
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.fullMaterial
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.fullInput
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.fullTransfer
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.caloric
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.fullEntropy
+10. Full-state error on a moving partition	drive_regular	Kasumi.Drive.Regular.bulkC1
+10. Full-state error on a moving partition	drive_field	Kasumi.Drive.compact_sides
+10. Full-state error on a moving partition	drive_field	Kasumi.Drive.field_bounds
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.gas_pressure
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.profile_measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.front_null
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.actual_value
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.actual_ae
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.Rect.area_nonneg
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.Rect.box_iff
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.Rect.measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.Rect.volume_eq
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.Rect.finite
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.strip_measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.downstream_measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.strip_box
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.downstream_box
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.disjoint_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.clipped_real
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.cost_nonneg
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.profile_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.actual_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.clipped_lengths
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.cost_bound
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.secant
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.pressure_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.proxy_bound
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.half_distance
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.lower_bound
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.mean_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.observed_measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.ordered
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.actual_moment
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.center_measurable
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.center_error
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.minimax
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.box_minimax
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.radius_eq
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.radius_continuous
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.pair_closure
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.radius_optimal
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.radius_attained
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.response_minimax
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.lp_eq
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.lp_le
+11. Optimal pressure on a three-dimensional box	drive_pressure	Kasumi.Drive.Pressure.response_lp_minimax
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.ordered_sum
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.moment_split
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_continuous
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_nonneg
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_symm
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_zero
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_eq
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_actual
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.discrepancy_split
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.balance_of_diagonal
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.balance_exists
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.endpoint_bound
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.balance_interval
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.upper_continues
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.fit_endpoints
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.balance_gap
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.fit_minimax
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.fit_achieves
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.fit_price
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.fit_L1
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.response_balance
+12. Restricting the display to a physical wave	drive_pressure_fit	Kasumi.Drive.Pressure.response_fit_lp_minimax
+13. A strict gap in squared error	drive_pressure_fit	Kasumi.Drive.Pressure.Example.candidates_eq
+13. A strict gap in squared error	drive_pressure_fit	Kasumi.Drive.Pressure.Example.prices
+13. A strict gap in squared error	drive_pressure_fit	Kasumi.Drive.Pressure.Example.strict_L2
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.lower_pos
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.slope_order
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.upper_pos
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.ratio_range
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.step_order
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.step_gain
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.step_change
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.fixed_response
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.Window.interval
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.Window.pos
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.Window.block
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.canonical
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.complete_family
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.gas_eq
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.shock_eq
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.channels
+2. The model and the measured quantity	drive_solution	Kasumi.Drive.measured
+3. Existence and identifiability	drive_solution	Kasumi.Drive.observed_iff
+3. Existence and identifiability	drive_solution	Kasumi.Drive.identify
+3. Existence and identifiability	drive_solution	Kasumi.Drive.possible_mach
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.sites_domain
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.sites_visible
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.Window.super
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.extra_reading
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.test_iff
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.constraints
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.consistent
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.validated
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.response_lip
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.run_radius
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.run_steps
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.cap_eq
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.center_inside
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.run_error
+9. A validated solution for one exact reading	drive_solution	Kasumi.Drive.run_spec
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.compact_footprint
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.stable_plane
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.spatial
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.band_iff
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.swept_volume
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.swept_slice
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.classify
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.classified
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.classified_slice
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.same_bulk
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.same_eulerian
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.controls
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.in_domain
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.observe_controls
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.on_region
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.on_section
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.section_volume
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.material_continuous
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.region_measurable
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.section_measurable
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.off_band
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.region_accuracy
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.section_accuracy
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.field_report
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.accuracy_transfer
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.report_transfer
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.family_report
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.all_readings
+10. Full-state error on a moving partition	drive_motion	Kasumi.Drive.run_realized
+14. Checking finite pressure estimates	drive_report	Kasumi.Drive.Pressure.nested
+14. Checking finite pressure estimates	drive_report	Kasumi.Drive.Pressure.radius_bracket
+14. Checking finite pressure estimates	drive_report	Kasumi.Drive.Pressure.candidate_bracket
+14. Checking finite pressure estimates	drive_report	Kasumi.Drive.Pressure.pressure_report
+7. A finite certificate from rational data	drive_report	Kasumi.Drive.Pressure.accepts_iff
+7. A finite certificate from rational data	drive_report	Kasumi.Drive.Pressure.combine
+8. Choosing the number of steps	drive_report	Kasumi.Drive.Pressure.finite_envelopes
+4. Interval data including the sonic limit	drive_report	Kasumi.Drive.reading_set
+9. A validated solution for one exact reading	drive_report	Kasumi.Drive.budget_identity
+9. A validated solution for one exact reading	drive_report	Kasumi.Drive.active_budget
+5. One wave for both strength and heat	drive_report	Kasumi.Drive.fitted_pair
+10. Full-state error on a moving partition	drive_report	Kasumi.Drive.uncertain_region

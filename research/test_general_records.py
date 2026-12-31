@@ -264,6 +264,51 @@ class OnsetRecords(GraphArticle, unittest.TestCase):
     new_count = 529
 
 
+class DriveReportRecords(GraphArticle, unittest.TestCase):
+    entry = "drive_report"
+    graph = {
+        "general_link": (),
+        "carrier": (),
+        "positive_slide": ("general_link", "carrier"),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "evolve_shear": (),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "moving_error": (),
+        "drive_regular": ("onset_base", "moving_error"),
+        "drive_field": ("drive_regular",),
+        "drive": (),
+        "drive_pressure": ("drive_field", "drive"),
+        "drive_pressure_fit": ("drive_pressure",),
+        "drive_joint": ("drive",),
+        "drive_cert": ("drive_joint",),
+        "balance_rows": (),
+        "heat_rows": ("balance_rows",),
+        "heat_error": (),
+        "general_mask": (),
+        "validation": ("balance_rows", "heat_rows", "moving_error", "heat_error", "general_mask"),
+        "onset_entropy": ("onset_base",),
+        "onset_readout": ("onset_entropy",),
+        "onset_noise": ("onset_readout",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        "onset": ("onset_noise", "onset_slab"),
+        "drive_solution": ("drive_pressure", "drive_cert", "validation", "drive", "onset"),
+        "drive_motion": ("drive_solution",),
+        entry: ("drive_pressure_fit", "drive_motion"),
+    }
+    reused = {
+        "general_link", "carrier", "positive_slide", "trigger", "ignition", "evolve_shear",
+        "ignition_fit", "contact_values", "ignition_cells", "onset_base", "moving_error",
+        "balance_rows", "heat_rows", "heat_error", "general_mask", "validation", "onset_entropy",
+        "onset_readout", "onset_noise", "onset_bounds", "onset_slab", "onset",
+    }
+    new_count = 340
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
