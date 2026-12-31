@@ -38,6 +38,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第53稿](research/records/wave_report/README.md)では、三次元の移動衝撃波の強度を一つの信号から復元し、熱収支8項と11成分の状態場に同時に誤差上限を与えました。衝撃波の前後を取り違える時空体積の最小値も求め、実験室マッハ数が0なら調和平均の強度が最適になることを示しました。[有理数の計算器](research/examples/wave.py)で各時刻の上限も計算できます。
 
+[第54稿](research/records/quad_report/README.md)の[計算器](research/examples/quad.py)は、移動衝撃波の観測から5種類の加熱と3つの差の積分値を求め、波の強度を含めた合計誤差と、各時刻の場の誤差を保証します。非負の発熱量を保つ丸め方と、別の積分法で動く界面の位置誤差を計上する方法も示しました。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。
