@@ -28,6 +28,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第48稿](research/records/onset/README.md)では、同じ初期・側面データ、正の温度とエントロピー生成、5種類の加熱がそろっても、固体から液体へ移る熱量を一意に決められない例を証明しました。力学を指定したこの解族では、終端のエントロピー密度を空間全体で測れば過去の各相を復元でき、観測誤差に応じた[最小の最悪誤差](research/examples/onset.lean#L370)も求まります。
 
+[第49稿](research/records/drive_report/README.md)では、平面衝撃波の読みから、波の強さと加熱量を同時に推定します。三次元の箱で圧力分布を推定する例では、流れとして実現できる一つの解を選ぶと、最小の最悪二乗誤差が14/3から49/8に増えます。[有理数で計算](research/examples/drive_window.py)し、上下限を検査できます。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。
