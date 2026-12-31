@@ -1,7 +1,7 @@
 // A measurement import may describe a different experiment. Imported
 // inversions have their own duration, mesh and result. They never reuse
 // the original material, reported heats, field samples or slider preview.
-import { boundText, el, fmt, h, request } from './util.js';
+import { boundText, el, fmt, h, request, checkedFile, saveFile } from './util.js';
 
 const labels = {
   shock: '衝撃加熱',
@@ -48,25 +48,6 @@ const action = (text, fn) => {
   b.onclick = fn;
   return b;
 };
-// Hand the checked bytes to the browser so there is no second fetch
-// between checking the response and starting the download.
-async function checkedFile(r, archive) {
-  const type = archive ? 'application/zip' : 'text/csv';
-  const label = archive ? 'ZIP' : 'CSV';
-  if (r.status !== 200) throw Error(label + ' の取得に失敗しました（HTTP ' + r.status + '）。');
-  if (r.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== type)
-    throw Error('応答が ' + label + ' 形式ではありません。');
-  const data = await r.blob();
-  if (!data.size) throw Error(label + ' が空です。');
-  return data;
-}
-function save(data, filename) {
-  const a = el('a');
-  a.href = URL.createObjectURL(data);
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
 const badge = (k, s) => box('surveyKey', el('span', k), el('b', s));
 
 function bars(data) {
@@ -284,7 +265,7 @@ export function surveyView(out, arc, params, id) {
       if (response.status === 404 && button !== download && currentView()) response = await get();
       const data = await checkedFile(response, archive);
       if (!currentView()) return;
-      save(data, name);
+      saveFile(data, name);
       saveNotice.textContent = '';
     } catch (err) {
       if (!currentView()) return;

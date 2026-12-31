@@ -1,5 +1,6 @@
 import {
   $,
+  boundText,
   show,
   setText,
   setPressed,
@@ -14,6 +15,8 @@ import {
 import { plane, skin, drawPlane, drawOrbit, backdrop } from './scene.js';
 
 import { syncImpact } from './impact.js';
+import { volume, drawCoupled } from './coupled_scene.js';
+import { syncGrid } from './coupled.js';
 
 const camera = () => ({ zoom: 1, dx: 0, dy: 0, yaw: -0.63, pitch: 0.36 });
 
@@ -24,7 +27,19 @@ export class Viewer {
     this.read = 0;
     this.dim = new ResizeObserver(() => this.render());
     this.dim.observe(this.canvas);
+    this.canvas.addEventListener('encounter', ({ detail }) => {
+      if (this.data?.coupled !== detail.grid) return;
+      this.pause();
+      clearTimeout(this.debounce);
+      this.index = detail.i;
+      this.camera = camera();
+      setPressed('orbit', true);
+      $('field').value = 'overview';
+      this.canvas.scrollIntoView({ block: 'center' });
+      this.fetch();
+    });
     $('field').onchange = () => this.fetch();
+    $('gain').onchange = () => this.render();
     $('followLiquid').onclick = () => {
       clearTimeout(this.debounce);
       setPressed('followLiquid', !pressed('followLiquid'));
@@ -64,6 +79,12 @@ export class Viewer {
     $('orbit').onclick = () => {
       this.pause();
       setPressed('orbit', !pressed('orbit'));
+      if (this.data?.coupled) {
+        this.camera = camera();
+        clearTimeout(this.debounce);
+        this.fetch();
+        return;
+      }
       this.reset();
       this.controls();
     };
@@ -112,7 +133,7 @@ export class Viewer {
     };
   }
   get orbit() {
-    return Boolean(this.body?.xyz) && pressed('orbit');
+    return Boolean(this.arr?.volume) || (Boolean(this.body?.xyz) && pressed('orbit'));
   }
   reset() {
     this.camera = camera();
@@ -136,12 +157,14 @@ export class Viewer {
     this.clear();
     this.row = row;
     this.data = data;
-    this.dimensionless = Boolean(data.impact || data.arc);
+    this.dimensionless = Boolean(data.impact || data.arc || data.coupled);
     this.index = -1;
     this.camera = camera();
     $('axis').value = 'z';
     setPressed('followLiquid', false);
-    $('slice').max = this.dimensionless ? 1000000000 : 1000;
+    $('slice').max = data.impact || data.arc ? 1000000000 : 1000;
+    setPressed('orbit', Boolean(data.coupled));
+    $('gain').value = '1';
     $('slice').value = $('slice').max / 2;
     $('field').replaceChildren();
     for (const [k, label] of data.fields) option($('field'), label, k);
@@ -168,13 +191,21 @@ export class Viewer {
   }
   controls() {
     const orbit = this.orbit;
-    show('field', !orbit);
+    const grid = Boolean(this.data?.coupled);
+    show('field', grid || !orbit);
+    show('deformation', grid && orbit);
     show('followLiquid', Boolean(this.data?.impact) && !orbit);
     show('planeBox', this.data?.dim === 3 && !orbit);
-    show('lines', this.arr?.velocity != null && !orbit);
+    show('lines', (this.arr?.velocity != null && !orbit) || (grid && orbit));
     show('mesh', Boolean(this.body?.edges) || orbit);
-    show('orbit', Boolean(this.body?.xyz));
-    setText('orbit', orbit ? '断面へ戻る' : '物体表面');
+    show('orbit', grid || Boolean(this.body?.xyz));
+    setText('orbit', grid ? (orbit ? '断面表示' : '立体表示') : orbit ? '断面へ戻る' : '物体表面');
+    this.canvas.setAttribute(
+      'aria-label',
+      orbit
+        ? '三次元の計算結果。ドラッグで回転、スクロールで拡大'
+        : '計算した物理量の表示。ドラッグで移動、スクロールで拡大',
+    );
     $('display').classList.toggle(
       'tall',
       orbit ||
@@ -209,7 +240,10 @@ export class Viewer {
     const token = ++this.read;
     if (!this.row) return;
     if (!this.playing) {
-      setText('notice', '断面を読込み中');
+      setText(
+        'notice',
+        this.data.coupled && pressed('orbit') ? '三相格子を読込み中' : '断面を読込み中',
+      );
       show('notice');
     }
     const field = $('field').value,
@@ -223,9 +257,14 @@ export class Viewer {
     const track = this.data.impact && axis === 'x' && pressed('followLiquid');
     if (track) q.set('track', 'liquid');
     try {
-      const bytes = await request(this.row.id + '/plane?' + q, undefined, true);
+      const solid = Boolean(this.data.coupled) && pressed('orbit');
+      const bytes = await request(
+        this.row.id + (solid ? '/volume?' : '/plane?') + q,
+        undefined,
+        true,
+      );
       if (token !== this.read) return;
-      this.arr = plane(bytes);
+      this.arr = solid ? volume(bytes) : plane(bytes);
       this.meta = this.data.fields.find((a) => a[0] === field);
       this.axis = axis;
       const m = this.arr.m;
@@ -255,6 +294,7 @@ export class Viewer {
             (this.index < 0 ? ' · 全解像度' : ''),
         );
         if (this.data.impact) syncImpact(i);
+        if (this.data.coupled) syncGrid(this.data.coupled, i, field);
       }
       show('notice', false);
       this.render();
@@ -267,11 +307,25 @@ export class Viewer {
     const r = this.pick?.(x, y);
     show('probe', Boolean(r));
     if (!r) return;
-    const [, name, unit] = this.orbit ? ['', '表面静圧', 'Pa'] : this.meta;
+    const [, name, unit] =
+      this.arr.volume || this.data?.coupled
+        ? this.meta[0] === 'overview'
+          ? ['', '速さ', '']
+          : this.meta
+        : this.orbit
+          ? ['', '表面静圧', 'Pa']
+          : this.meta;
     let text =
       r.position +
       '\n' +
-      (Number.isFinite(r.value) ? name + '   ' + fmt(r.value) + units(unit) : '領域外・未補間');
+      (Number.isFinite(r.value)
+        ? name +
+          '   ' +
+          (this.data.coupled && this.meta[0].endsWith('_bound')
+            ? boundText(r.value, true)
+            : fmt(r.value)) +
+          units(unit)
+        : '領域外・未補間');
     if (r.component?.every(Number.isFinite))
       text +=
         '\n' +
@@ -289,11 +343,14 @@ export class Viewer {
     show('probe', false);
     if (!this.arr) return;
     const o = this.orbit;
-    const palette = o ? this.body.palette : this.arr.palette;
+    const grid = this.arr.volume;
+    const overview = grid && this.meta[0] === 'overview';
+    const palette = o && !grid ? this.body.palette : this.arr.palette;
     const v = {
       ...this.camera,
       dimensionless: this.dimensionless,
       mesh: pressed('mesh'),
+      amplify: Number($('gain').value),
       lines: pressed('lines'),
     };
     if (palette.empty) {
@@ -302,19 +359,39 @@ export class Viewer {
       this.pick = null;
     } else {
       show('notice', false);
-      this.pick = o
-        ? drawOrbit(env, this.body, v)
-        : drawPlane(env, this.arr, v, this.body, this.row.case.parameters.case === 'wedge');
+      this.pick = grid
+        ? drawCoupled(env, this.arr, v)
+        : o
+          ? drawOrbit(env, this.body, v)
+          : drawPlane(env, this.arr, v, this.body, this.row.case.parameters.case === 'wedge');
+    }
+    show('phases', Boolean(overview));
+    show('legend', !overview);
+    if (overview) {
+      setText('unit', '三相の運動');
+      $('phases').children[3].hidden = !v.lines;
+      setText(
+        'phaseNote',
+        (this.data.coupled.four ? '波面は4点平均 · ' : '') +
+          (v.amplify === 1 ? '実寸' : '変位のみ ' + v.amplify + ' 倍') +
+          ' · ドラッグで回転',
+      );
+      return;
     }
     $('scale').style.background = palette.gradient;
-    setText('unit', o ? '表面静圧 Pa' : this.meta[1] + units(this.meta[2]));
-    setText('min', fmt(palette.lo, 4));
-    setText('max', fmt(palette.hi, 4));
+    const name = this.meta[0] === 'overview' ? '速さ' : this.meta[1];
+    setText('unit', o && !grid ? '表面静圧 Pa' : name + units(this.meta[2]));
+    const certified = this.data.coupled && this.meta[0].endsWith('_bound');
+    setText('min', certified ? boundText(palette.lo, false, 5) : fmt(palette.lo, 4));
+    setText('max', certified ? boundText(palette.hi, true, 5) : fmt(palette.hi, 4));
     setText(
       'tip',
-      o
-        ? 'ドラッグで回転 · スクロールで拡大'
-        : (this.arr.m.dim === 3 && v.lines ? '面内流線  ·  ' : '') + '数値は表示点  ·  スクロールで拡大',
+      grid
+        ? '奥行き方向で絶対値が最大のセル · ドラッグで回転'
+        : o
+          ? 'ドラッグで回転 · スクロールで拡大'
+          : (this.arr.m.dim === 3 && v.lines ? '面内流線  ·  ' : '') +
+            '数値は表示点  ·  スクロールで拡大',
     );
   }
 }

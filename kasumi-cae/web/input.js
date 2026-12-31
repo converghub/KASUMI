@@ -21,7 +21,9 @@ export function choice(k, v, options, unit) {
     const n = gridLevels[v - 1];
     return n + ' × ' + n;
   }
-  return typeof options === 'object' ? options[v] : String(v) + (unit && unit !== '1' ? ' ' + unit : '');
+  return typeof options === 'object'
+    ? options[v]
+    : String(v) + (unit && unit !== '1' ? ' ' + unit : '');
 }
 
 export function visible(key, k, p) {
@@ -65,7 +67,8 @@ export function visible(key, k, p) {
 }
 
 export function labelFor(k, defaultLabel, p) {
-  if (k === 'height' && p.shape) return ['round', 'annular'].includes(p.shape) ? '管内径' : '流路高さ';
+  if (k === 'height' && p.shape)
+    return ['round', 'annular'].includes(p.shape) ? '管内径' : '流路高さ';
   if (k === 'size')
     return ['circle', 'sphere'].includes(p.shape)
       ? '直径'
@@ -84,8 +87,86 @@ function presetValues(model, j) {
 
 function selectFile(shape) {
   const ext = shape === 'solid' ? '.step,.stp,.stl,.obj' : '.csv,.txt,.dat';
-  const help = shape === 'solid' ? '単一の閉じた立体 · 24 MiB 以下' : '外周順に x,y の2列 · 3〜500点';
+  const help =
+    shape === 'solid' ? '単一の閉じた立体 · 24 MiB 以下' : '外周順に x,y の2列 · 3〜500点';
   return { ext, help: help + '。中心を外接箱の中央に移し、最大幅に合わせます。' };
+}
+
+// Input geometry before voxel sampling, seen from the front.
+function tank(c, x, y, scale, p) {
+  const n = p.grid;
+  if (!Number.isInteger(n) || n < 6 || n > 24) return;
+  const width = 2 * scale,
+    level = y - (scale * Math.round(p.fill * n)) / n;
+  c.save();
+  c.beginPath();
+  c.rect(x, y - scale, width, scale);
+  c.clip();
+  c.fillStyle = '#f0f6f7';
+  c.fillRect(x, y - scale, width, scale);
+  c.fillStyle = '#c1e8f2';
+  c.fillRect(x, level, width, y - level);
+  c.beginPath();
+  for (let i = 1; i < 2 * n; i++) {
+    c.moveTo(x + (i * scale) / n, y);
+    c.lineTo(x + (i * scale) / n, y - scale);
+    if (i >= n) continue;
+    c.moveTo(x, y - (i * scale) / n);
+    c.lineTo(x + width, y - (i * scale) / n);
+  }
+  c.strokeStyle = '#116c8419';
+  c.stroke();
+  c.strokeStyle = '#2a9dc1';
+  c.beginPath();
+  c.moveTo(x, level);
+  c.lineTo(x + width, level);
+  c.stroke();
+  const X = x + scale * 1.55,
+    Y = y - scale * 0.75;
+  if (p.swirl) {
+    c.beginPath();
+    for (let i = 0; i < 64; i++) {
+      const angle = Math.sign(p.swirl) * i * 0.17,
+        r = (i * scale * 0.17) / 64;
+      c.lineTo(X + r * Math.cos(angle), Y - r * Math.sin(angle));
+    }
+    c.strokeStyle = '#138579';
+    c.lineWidth = 1.5;
+    c.stroke();
+  }
+  c.beginPath();
+  for (let i = 0; i <= 32; i++) {
+    const a = i / 32;
+    if (y - scale * a > level) continue;
+    c.lineTo(x + scale * (1.875 - p.bend * (a - 0.75) ** 2), y - scale * a);
+  }
+  for (const i of [0.12, 0.26]) {
+    const a = y - (1 - i) * scale;
+    c.moveTo(x + width, a);
+    c.lineTo(x + scale * 1.78, a);
+    c.lineTo(x + scale * 1.78 + 4, a - 3);
+    c.moveTo(x + scale * 1.78, a);
+    c.lineTo(x + scale * 1.78 + 4, a + 3);
+  }
+  c.strokeStyle = '#bb6e1b';
+  c.lineWidth = 1.6;
+  c.stroke();
+  c.restore();
+}
+
+function dragLimit(p, k) {
+  // Leave a row of fluid cell centres between the body and the wall.
+  const a = (p.angle * Math.PI) / 180,
+    b = (p.pitch * Math.PI) / 180;
+  const u = Math.abs(Math.cos(b)) * p.size + Math.abs(Math.sin(b)) * p.span;
+  const size =
+    p.shape !== 'cuboid'
+      ? p.size
+      : k === 'cx'
+        ? Math.abs(Math.cos(a)) * u + Math.abs(Math.sin(a)) * p.thickness
+        : Math.abs(Math.sin(a)) * u + Math.abs(Math.cos(a)) * p.thickness;
+  const limit = (size + 1 / p.grid) / 2 + 0.0001;
+  return Number.isFinite(limit) ? Math.max(limit, 0.05) : 0.05;
 }
 
 export class Inspector {
@@ -127,7 +208,7 @@ export class Inspector {
       b.setAttribute('aria-pressed', String(active));
     });
     setText('modelTitle', m.title);
-    setText('inputUnits', ['impact', 'arc'].includes(id) ? '無次元' : 'SI');
+    setText('inputUnits', ['impact', 'arc', 'coupled'].includes(id) ? '無次元' : 'SI');
     setText(
       'studyLabel',
       id === 'arc'
@@ -163,6 +244,7 @@ export class Inspector {
           '数値計算',
           '入射と渦',
           '物性の識別',
+          '気体の入射波と渦',
         ].includes(group);
         const list = el('div', null, 'group');
         detail.append(h('summary', group, el('span')), list);
@@ -176,7 +258,8 @@ export class Inspector {
       if (k === 'mesh') gridLevels.forEach((n, i) => option(ctrl, n + ' × ' + n, i + 1));
       else if (sel) {
         for (const [value, title] of Object.entries(lo)) option(ctrl, title, value);
-        if (k === 'shape' || Object.values(lo).some((v) => v.length > 10)) lab.classList.add('wide');
+        if (k === 'shape' || Object.values(lo).some((v) => v.length > 10))
+          lab.classList.add('wide');
       } else {
         Object.assign(ctrl, {
           type: 'number',
@@ -233,7 +316,10 @@ export class Inspector {
     if (!['profile', 'solid'].includes(this.p.shape)) return;
     const { ext, help } = selectFile(this.p.shape),
       ctrl = el('input');
-    const text = el('span', this.reuse ? '保存した ' + this.reuse.case.geometry + ' を再使用' : help);
+    const text = el(
+      'span',
+      this.reuse ? '保存した ' + this.reuse.case.geometry + ' を再使用' : help,
+    );
     ctrl.type = 'file';
     ctrl.accept = ext;
     const label = h('label', ext.replaceAll(',', ' · '), ctrl, text);
@@ -291,7 +377,8 @@ export class Inspector {
     const p = this.p;
     for (const [k, { lab, ctrl, label }] of this.fields) {
       lab.hidden = !visible(this.id, k, p);
-      ctrl.disabled = lab.hidden || (p.heating === 'developed' && ['generation', 'viscous'].includes(k));
+      ctrl.disabled =
+        lab.hidden || (p.heating === 'developed' && ['generation', 'viscous'].includes(k));
       lab.firstChild.textContent = labelFor(k, label, p);
       lab.classList.toggle('edited', p[k] !== this.start[k]);
     }
@@ -368,13 +455,16 @@ export class Inspector {
     this.figure.hidden = !isBody(p);
     if (this.figure.hidden || !canvas.clientWidth) return;
     const { c, w, h } = ctx2d(canvas);
-    const scale = Math.min((w - 28) / p.length, (h - 20) / p.height);
+    const coupled = this.id === 'coupled';
+    const length = coupled ? 2 : p.length,
+      height = coupled ? 1 : p.height;
+    const scale = Math.min((w - 28) / length, (h - 20) / height);
     if (!(scale > 0) || !Number.isFinite(scale)) return;
-    const W = p.length * scale,
-      H = p.height * scale,
+    const W = length * scale,
+      H = height * scale,
       x = (w - W) / 2,
       y = (h + H) / 2;
-    this.mapping = { x, y, scale };
+    this.mapping = { x, y, scale, length, height, coupled };
     const d = modelDim(this.id, p);
     const proxy = p.shape === 'solid' || (p.shape === 'profile' && !this.points);
     this.figure.lastChild.textContent =
@@ -385,16 +475,18 @@ export class Inspector {
     c.strokeRect(x, y - H, W, H);
     c.strokeStyle = '#589c9d';
     c.lineWidth = 1;
-    for (let i = 1; i <= 3; i++) {
-      const cy = y - (i * H) / 4;
-      c.beginPath();
-      c.moveTo(2, cy);
-      c.lineTo(x - 1, cy);
-      c.lineTo(x - 5, cy - 3);
-      c.moveTo(x - 1, cy);
-      c.lineTo(x - 5, cy + 3);
-      c.stroke();
-    }
+    if (coupled) tank(c, x, y, scale, p);
+    else
+      for (let i = 1; i <= 3; i++) {
+        const cy = y - (i * H) / 4;
+        c.beginPath();
+        c.moveTo(2, cy);
+        c.lineTo(x - 1, cy);
+        c.lineTo(x - 5, cy - 3);
+        c.moveTo(x - 1, cy);
+        c.lineTo(x - 5, cy + 3);
+        c.stroke();
+      }
     if (!Number.isFinite(p.size) || p.size <= 0) return;
     c.save();
     c.translate(x + p.cx * scale, y - p.cy * scale);
@@ -416,7 +508,8 @@ export class Inspector {
     } else {
       const t = (p.thickness * scale) / 2;
       const a = (p.pitch * Math.PI) / 180;
-      const s = d === 2 ? r : Math.abs(Math.cos(a)) * r + (Math.abs(Math.sin(a)) * p.span * scale) / 2;
+      const s =
+        d === 2 ? r : Math.abs(Math.cos(a)) * r + (Math.abs(Math.sin(a)) * p.span * scale) / 2;
       c.rect(-s, -t, 2 * s, 2 * t);
     }
     c.fill();
@@ -424,16 +517,21 @@ export class Inspector {
     c.restore();
     c.fillStyle = '#144451';
     c.font = '10px system-ui';
-    c.fillText('x →   ' + fmt(p.length, 4) + ' m', x, Math.min(h - 2, y + 12));
+    const caption = coupled
+      ? 'x →  2   水位  ' + fmt(Math.round(p.fill * p.grid) / p.grid, 4)
+      : 'x →   ' + fmt(p.length, 4) + ' m';
+    c.fillText(caption, x, Math.min(h - 2, y + 12));
   }
   drag(canvas) {
     const move = (e) => {
       if (!canvas.hasPointerCapture(e.pointerId) || !this.mapping) return;
-      const { x, y, scale } = this.mapping,
+      const { x, y, scale, length, height, coupled } = this.mapping,
         p = this.p;
+      const a = coupled ? Math.min(length / 2, dragLimit(p, 'cx')) : 0;
+      const b = coupled ? Math.min(height / 2, dragLimit(p, 'cy')) : 0;
       for (const [k, v] of [
-        ['cx', clamp((e.offsetX - x) / scale, 0, p.length)],
-        ['cy', clamp((y - e.offsetY) / scale, 0, p.height)],
+        ['cx', clamp((e.offsetX - x) / scale, a, length - a)],
+        ['cy', clamp((y - e.offsetY) / scale, b, height - b)],
       ]) {
         p[k] = Number(v.toPrecision(6));
         this.fields.get(k).ctrl.value = p[k];

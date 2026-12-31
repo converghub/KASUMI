@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "model": "coupled",
+  "label": "水面をまたぐ弾性体と気体渦",
+  "parameters": {
+    "shape": "sphere",
+    "size": 0.46,
+    "thickness": 0.35,
+    "span": 0.42,
+    "angle": 0.0,
+    "pitch": 0.0,
+    "cx": 1.29,
+    "cy": 0.44,
+    "cz": 0.5,
+    "fill": 0.5,
+    "density": 2,
+    "modulus": 6,
+    "slip": 0.125,
+    "drag": 0.25,
+    "shock_mach": 1.025,
+    "swirl": 0.02,
+    "bend": 0.0625,
+    "grid": 12,
+    "steps": 96,
+    "iterations": 20,
+    "digits": 10,
+    "load_rule": "center"
+  },
+  "geometry": null,
+  "study": null
+}

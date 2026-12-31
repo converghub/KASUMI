@@ -14,9 +14,15 @@ from math import isfinite
 from pathlib import Path
 from time import perf_counter
 
-from solvers import arc, impact, shock, steady, water
+from solvers import arc, coupled, impact, shock, steady, water
 
-UNSTEADY = {"water": water, "shock": shock, "impact": impact, "arc": arc}
+UNSTEADY = {
+    "water": water,
+    "shock": shock,
+    "impact": impact,
+    "arc": arc,
+    "coupled": coupled,
+}
 
 ROOT = Path(__file__).resolve().parent
 SPECS = {
@@ -48,6 +54,7 @@ def source_info():
         *ROOT.glob("*.py"),
         *ROOT.glob("solvers/*.py"),
         *ROOT.glob("solvers/*.mm"),
+        *ROOT.glob("solvers/*.cpp"),
         *ROOT.glob("solvers/*.hpp"),
         ROOT / "Makefile",
         ROOT / "requirements.txt",
@@ -216,6 +223,9 @@ def environment(key):
             f: digest(ROOT / "build" / "water" / f)
             for f in ("solver", "transport.metallib")
         }
+    if key == "coupled":
+        native = ROOT / "build" / "grid-moments.dylib"
+        info["binaries"] = {native.name: digest(native)} if native.is_file() else {}
     return info
 
 
@@ -266,7 +276,7 @@ def verify(folder):
     if {p.name: digest(p) for p in datafiles(folder)} != receipt["files"]:
         raise ValueError("記録後に結果ファイルが変更されたか、不足しています。")
     case = load(folder / "case.json")
-    read_geometry(folder, case)
+    suffix, payload = read_geometry(folder, case)
     report = load(folder / "report.json")
     if (
         summary(report) != report["quality"]
@@ -290,6 +300,37 @@ def verify(folder):
         & receipt["files"].keys()
     ):
         raise ValueError("円弧界面の記録と解析の種類が一致しません。")
+    if case["model"] == "coupled":
+        from solvers.coupled_report import replay as replay_coupled
+
+        params = checked("coupled", case["parameters"])
+        file = geometry(params, suffix, payload)
+        if file:
+            params["_geometry"] = str(folder / file)
+        files = {
+            "case.json",
+            "report.json",
+            "metrics.csv",
+            "checks.csv",
+            "coupled-grid.txt",
+            "coupled-ledger.json",
+            "coupled.vtk",
+            "coupled-heat.csv",
+            "coupled-motion.csv",
+            *(name for name, _ in report["frames"]),
+        }
+        if file:
+            files.add(file)
+        if report["coupled"].get("encounter") is not None:
+            files.add("coupled-contact.npz")
+        if files != receipt["files"].keys():
+            raise ValueError("三相格子の記録ファイルの一覧が一致しません。")
+        duration = report.get("elapsed")
+        if type(duration) not in (float, int) or not isfinite(duration) or duration < 0:
+            raise ValueError("三相格子の計算時間が不正です。")
+        replay_coupled(params, folder, report)
+    elif "coupled" in report or any(f.startswith("coupled") for f in receipt["files"]):
+        raise ValueError("三相格子の記録と解析の種類が一致しません。")
     if steady_case:
         from solvers.certify import displayed, replay
         from solvers.recovery import axes
@@ -345,6 +386,7 @@ def verify(folder):
         graph=steady_case,
         **({"impact": True} if case["model"] == "impact" else {}),
         **({"arc": True} if case["model"] == "arc" else {}),
+        **({"coupled": True} if case["model"] == "coupled" else {}),
         same_sources=receipt.get("sources") == source_info(),
         **summary(report),
     )

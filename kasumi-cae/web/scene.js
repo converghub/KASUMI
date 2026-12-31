@@ -17,7 +17,7 @@ const signed = ['#2454a6', '#258bc0', '#89cfde', '#e4ede7', '#f9c183', '#e2734d'
 const heat = ['#182c60', '#504894', '#9b448e', '#db5273', '#f78950', '#ffd16e', '#fff2be'];
 const water = ['#152f42', '#194f6b', '#267da0', '#32a3bf', '#56d0d5', '#b4f1dc'];
 
-function colors(field, values, limits) {
+export function colors(field, values, limits) {
   let lo = Infinity,
     hi = -Infinity;
   for (const s of values)
@@ -26,9 +26,20 @@ function colors(field, values, limits) {
       if (s > hi) hi = s;
     }
   const diverge =
-    lo < 0 &&
-    hi > 0 &&
-    ['vorticity', 'curl_x', 'pressure', 'normal', 'nonhydrostatic', 'ux', 'uy', 'uz'].includes(field);
+    (/^error_/.test(field) && (lo < 0 || hi > 0)) ||
+    (lo < 0 &&
+      hi > 0 &&
+      [
+        'dilatation',
+        'vorticity',
+        'curl_x',
+        'pressure',
+        'normal',
+        'nonhydrostatic',
+        'ux',
+        'uy',
+        'uz',
+      ].includes(field));
   if (diverge) {
     hi = Math.max(-lo, hi);
     lo = -hi;
@@ -62,7 +73,8 @@ function colors(field, values, limits) {
     for (let b = 0; b < 3; b++) lut[i * 4 + b] = rgb[j][b] + (a - j) * (rgb[j + 1][b] - rgb[j][b]);
     lut[i * 4 + 3] = 255;
   }
-  const map = (value) => (hi === lo ? 128 : clamp(Math.round(((value - lo) / (hi - lo)) * 255), 0, 255));
+  const map = (value) =>
+    hi === lo ? 128 : clamp(Math.round(((value - lo) / (hi - lo)) * 255), 0, 255);
   return { lo, hi, empty, lut, map, gradient: 'linear-gradient(90deg,' + palette.join(',') + ')' };
 }
 
@@ -204,7 +216,8 @@ function drawColumns(c, a, mapX, start, end, top, height) {
   const sum = new Float64Array(4 * a.h);
   let edge = 0;
   for (let i = 0; i < a.w; i++) {
-    const next = i === a.w - 1 ? width : Math.min(width, mapX((a.x[i] + a.x[i + 1]) / 2) * d - offset);
+    const next =
+      i === a.w - 1 ? width : Math.min(width, mapX((a.x[i] + a.x[i + 1]) / 2) * d - offset);
     while (edge < next) {
       const j = Math.floor(edge),
         stop = Math.min(j + 1, next),
@@ -235,7 +248,9 @@ function streamlines(c, arr, box, w, h) {
   const { x, y, W, H } = box;
   const speed = Math.max(
     1e-12,
-    ...[U, V].map((a) => a.reduce((v, m) => (Number.isFinite(m) ? Math.max(v, Math.abs(m)) : v), 0)),
+    ...[U, V].map((a) =>
+      a.reduce((v, m) => (Number.isFinite(m) ? Math.max(v, Math.abs(m)) : v), 0),
+    ),
   );
   const cell = 11,
     nx = Math.ceil(w / cell),
@@ -298,8 +313,9 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   const dx = a.x.at(-1) - a.x[0],
     dy = a.y.at(-1) - a.y[0];
   const scale =
-    (a.m.dim === 1 ? (w - left - right) / dx : Math.min((w - left - right) / dx, (h - up - down) / dy)) *
-    v.zoom;
+    (a.m.dim === 1
+      ? (w - left - right) / dx
+      : Math.min((w - left - right) / dx, (h - up - down) / dy)) * v.zoom;
   const W = dx * scale,
     H = a.m.dim === 1 ? Math.min(100, h / 2) : dy * scale;
   const x = (w - W + left - right) / 2 + v.dx,
@@ -322,7 +338,15 @@ export function drawPlane({ c, w, h }, a, v, surface, isWedge) {
   if (a.m.arc) {
     drawSection(c, a, x, y, W, H, w, h);
   } else if (a.pixels) {
-    drawColumns(c, a, mapX, Math.max(left - 2, x), Math.min(w - right + 2, x + W), y - sy / 2, H + sy);
+    drawColumns(
+      c,
+      a,
+      mapX,
+      Math.max(left - 2, x),
+      Math.min(w - right + 2, x + W),
+      y - sy / 2,
+      H + sy,
+    );
   } else {
     const sx = W / (a.w - 1);
     c.drawImage(a.img, x - sx / 2, y - sy / 2, W + sx, H + sy);
@@ -517,6 +541,8 @@ export function drawOrbit({ c, w, h }, s, v) {
   }
   return (px, py) => {
     const idx = Math.floor(py * d) * width + Math.floor(px * d);
-    return Number.isFinite(depth[idx]) ? { position: '表面 · 三角形内補間', value: values[idx] } : null;
+    return Number.isFinite(depth[idx])
+      ? { position: '表面 · 三角形内補間', value: values[idx] }
+      : null;
   };
 }

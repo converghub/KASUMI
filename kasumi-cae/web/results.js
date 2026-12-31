@@ -7,13 +7,27 @@ import { balanceView, inferenceView, errorView, sensorView } from './impact.js';
 import { arcView, arcBounds } from './arc.js';
 import { surveyView } from './survey.js';
 
+import { attachGrid, gridDetail } from './coupled.js';
+
 const names = {
+  coupled: ['total', 'heat_bound', 'stopped', 'net_error'],
   arc: ['total', 'work', 'total_radius', 'entropy'],
   impact: ['total', 'shock', 'error', 'analytic_cap'],
   aero: ['cd', 'cl', 'tap', 'fx', 'fy', 'fz', 'cells'],
   pipe: ['dp', 'flow', 'pump', 'dp_gap', 'darcy'],
   thermal: ['heat', 'tout', 'max_P2', 'qvisc', 'dp', 'flow', 'cells'],
-  shock: ['heat', 'beta', 'p2', 'T2', 'shock_speed', 'p_peak', 'front', 'interaction', 'load', 'steps'],
+  shock: [
+    'heat',
+    'beta',
+    'p2',
+    'T2',
+    'shock_speed',
+    'p_peak',
+    'front',
+    'interaction',
+    'load',
+    'steps',
+  ],
   water: ['wall_peak', 'peak_time', 'level_peak', 'probe_peak', 'wall', 'steps'],
 };
 function reading(value, label, prec) {
@@ -52,7 +66,9 @@ function table(headers, rows) {
 function measures(metrics) {
   return table(
     [['項目'], ['値', true]],
-    metrics.map((row) => h('tr', el('td', row[1], 'metricName'), numeric(row[3], row[2], 10, row[1]))),
+    metrics.map((row) =>
+      h('tr', el('td', row[1], 'metricName'), numeric(row[3], row[2], 10, row[1])),
+    ),
   );
 }
 
@@ -72,9 +88,11 @@ function checks(data) {
   const q = data.quality;
   const intro = q.passed
     ? 'この例に設定した全検査を通過しました。'
-    : data.arc
-      ? '未達の検査があります。固体の材料安定性を保証する時間と観測時間を確認してください。'
-      : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
+    : data.coupled
+      ? '未達の検査があります。反復数、時間分割、微小変形の範囲を確認してください。'
+      : data.arc
+        ? '未達の検査があります。固体の材料安定性を保証する時間と観測時間を確認してください。'
+        : '未達の検査があります。境界条件と格子を見直し、再計算してください。';
   $('panel').append(
     el('p', intro + ' 設計への適用可否は、実験・格子依存性も含めて判断してください。'),
     table([['検査項目'], ['計算値', true], ['基準', true], ['判定']], rows),
@@ -109,7 +127,9 @@ function bounds(data, model) {
       ),
       measures(
         data.metrics.filter((a) =>
-          /heat|edge|merge|flux|blend|coupling|cold|projection|stage|discrete|interaction/.test(a[0]),
+          /heat|edge|merge|flux|blend|coupling|cold|projection|stage|discrete|interaction/.test(
+            a[0],
+          ),
         ),
       ),
     );
@@ -171,7 +191,10 @@ function bounds(data, model) {
           'p',
           '符号は適用値から理想値を引いた向きです。最初の2行は保存した面流量、3行目は二次要素の厳密な面積分を基準にします。区間は外側へ、上限は切り上げて表示します。',
         ),
-        table([['方向と評価段階'], ['無次元の区間', true], ['符号'], ['絶対誤差の上限', true]], rows),
+        table(
+          [['方向と評価段階'], ['無次元の区間', true], ['符号'], ['絶対誤差の上限', true]],
+          rows,
+        ),
       );
       out.append(
         el('h3', '理想補正による移流反力の寄与'),
@@ -349,6 +372,7 @@ export class Results {
             ' ファイルが記録と一致' +
             (result.graph ? ' · 2種類の圧力補正を再検査済み' : '') +
             (result.impact || result.arc ? ' · 区間と全時刻の場を再計算済み' : '') +
+            (result.coupled ? ' · 三相格子と収支と保存場をCAEで再計算済み' : '') +
             (result.same_sources ? '' : ' · 計算時からソースに変更あり'),
         );
       } catch (err) {
@@ -369,13 +393,18 @@ export class Results {
       const m = data.metrics.find((r) => r[0] === id);
       if (!m || seen.has(id)) continue;
       const [, name, unit, value] = m;
-      const box = h('div', el('span', name), h('strong', reading(value, name, 6), el('small', unit)));
+      const box = h(
+        'div',
+        el('span', name),
+        h('strong', reading(value, name, 6), el('small', unit)),
+      );
       box.className = 'measure';
       box.title = name + '　' + value + units(unit);
       $('summary').append(box);
       seen.add(id);
       if (seen.size === 4) break;
     }
+    attachGrid(data);
     const q = data.quality;
     setText('badge', q.passed ? q.count + ' 件達成' : q.missed.length + ' 件未達');
     $('badge').className = q.passed ? 'ok' : 'warn';
@@ -383,9 +412,14 @@ export class Results {
     setText('verified', '');
     $('verify').disabled = false;
     for (const b of this.buttons) {
+      if (['coupled', 'encounter'].includes(b.dataset.tab)) b.hidden = !data.coupled;
       if (b.dataset.tab === 'arc') b.hidden = !data.arc;
       if (b.dataset.tab === 'survey') b.hidden = !data.arc?.survey;
       if (['impact', 'inference', 'sensors'].includes(b.dataset.tab)) b.hidden = !data.impact;
+    }
+    if (data.coupled) {
+      this.select(data.quality.passed ? 'coupled' : 'checks');
+      return;
     }
     const tab =
       data.arc && data.quality.passed
@@ -418,14 +452,16 @@ export class Results {
     if (key === 'inference') inferenceView(out, data.impact, this.row.case.parameters);
     if (key === 'metrics') out.append(measures(data.metrics));
     if (key === 'checks') checks(data);
-    if (key === 'bound') bounds(data, model);
+    if (data.coupled && ['coupled', 'bound', 'encounter'].includes(key))
+      gridDetail(out, data.coupled, this.row.id, key);
+    else if (key === 'bound') bounds(data, model);
     if (key === 'scope') {
       out.append(el('p', data.scope, 'scope'), h('ul', ...data.notes.map((n) => el('li', n))));
       if (data.reference) out.append(el('p', '参照先　' + data.reference));
       out.append(
         el(
           'p',
-          (data.arc || data.impact
+          (data.arc || data.impact || data.coupled
             ? '色とカーソル値は表示用に倍精度で標本化しています。'
             : '色とカーソル値は表示用の単精度データです。') +
             '各断面・時刻で凡例を更新します。元の場と条件は結果一式に含まれます。',

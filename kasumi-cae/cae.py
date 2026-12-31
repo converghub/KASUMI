@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 import traceback
 from pathlib import Path
@@ -100,6 +101,21 @@ def main():
         "verify", help="check saved files and applicable projection certificates"
     )
     a.add_argument("directory", type=Path)
+    a.add_argument(
+        "--lean",
+        action="store_true",
+        help="also run the Lean grid replay and small kernel fixture (coupled only)",
+    )
+    a.add_argument(
+        "--fresh",
+        action="store_true",
+        help="rebuild the entire Lean proof closure with --lean",
+    )
+    a.add_argument(
+        "--benchmark",
+        action="store_true",
+        help="with --lean, also verify the published sphere, initial vortex, rays and rotation",
+    )
     a = sub.add_parser(
         "worker", help="internal child process for the local application"
     )
@@ -157,7 +173,37 @@ def main():
         if args.action == "run":
             return run(args)
         if args.action == "verify":
+            if args.fresh and not args.lean:
+                raise ValueError("--fresh は --lean と一緒に指定してください。")
+            if args.benchmark and not args.lean:
+                raise ValueError("--benchmark は --lean と一緒に指定してください。")
+            saved = pr.load(args.directory / "receipt.json") if args.lean else None
             status = pr.verify(args.directory)
+            if args.lean:
+                if not status.get("coupled"):
+                    raise ValueError("--lean の対象は三相連成の計算です。")
+                reader = pr.ROOT.parent / "research" / "replay_grid.py"
+                path = args.directory / "coupled-grid.txt"
+                if path.is_symlink() or pr.digest(path) != saved["files"][path.name]:
+                    raise ValueError("Lean 検査の前に格子記録が変更されました。")
+                command = [sys.executable, "-B", str(reader)]
+                if args.fresh:
+                    command.append("--fresh")
+                if args.benchmark:
+                    command.append("--benchmark")
+                result = subprocess.run(
+                    [*command, str(path.resolve())], check=False, stdout=sys.stderr
+                )
+                if (
+                    result.returncode
+                    or pr.load(args.directory / "receipt.json") != saved
+                    or {p.name: pr.digest(p) for p in pr.datafiles(args.directory)}
+                    != saved["files"]
+                ):
+                    raise ValueError("Lean の格子記録検査に失敗しました。")
+                status["lean_grid"] = True
+                if args.benchmark:
+                    status["lean_benchmark"] = True
             print(json.dumps(status, ensure_ascii=False))
             return int(not status["passed"])
         if args.action == "worker":

@@ -1,9 +1,9 @@
-"""Binary VTK output for nonuniform travelling-wave samples."""
+"""Binary VTK output for rectilinear samples."""
 
 import numpy as np
 
 
-def write_vtk(stream, fields, schema, title):
+def write_vtk(stream, fields, schema, title, *, vector_name="velocity_plus"):
     """Legacy binary rectilinear output, shared by writer and replay."""
 
     def line(s):
@@ -26,5 +26,5 @@ def write_vtk(stream, fields, schema, title):
         line(f"SCALARS {key} double 1")
         line("LOOKUP_TABLE default")
         numbers(fields[key])
-    line("VECTORS velocity_plus double")
+    line(f"VECTORS {vector_name} double")
     numbers(np.stack([fields["u" + k] for k in "xyz"], axis=-1))
