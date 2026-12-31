@@ -1,4 +1,4 @@
-"""Link the theorem indices and standalone kernel receipts of WPs 42 to 44 to local sources."""
+"""Link the theorem indices and standalone kernel receipts of WPs 42 to 46 to local sources."""
 import csv
 import re
 import unittest
@@ -106,34 +106,64 @@ class EvolveRecords(ArticleChecks, unittest.TestCase):
             self.check_audit(self.records / "grid-audit.txt", names, root)
 
 
-class KineticRecords(AuditReceipt, unittest.TestCase):
-    records = HERE / "records" / "kinetic"
+class StandaloneArticle(AuditReceipt):
+    """Check the entry and its exact chain of local example imports."""
+
+    @property
+    def records(self):
+        return HERE / "records" / self.chain[0]
 
     def test_exact_coverage(self):
-        names = anchors(HERE / "examples" / "kinetic.lean")
+        article = self.chain[0]
+        entry = HERE / "examples" / (article + ".lean")
+        names = anchors(entry)
         self.assertTrue(names)
         self.assertEqual(len(names), len(set(names)))
-        self.assertCountEqual(index(self.records / "claims.tsv"), [("kinetic", n) for n in names])
+        self.assertCountEqual(index(self.records / "claims.tsv"), [(article, n) for n in names])
+        declared = re.findall(r"^(?:theorem|lemma) (\S+)", entry.read_text(), re.MULTILINE)
+        self.assertCountEqual(declared, [n.rsplit(".", 1)[-1] for n in names])
 
     def test_imported_example(self):
-        # Determine the expected closure independently from the WP 43 source.
+        # Read each link independently of verify_example.sources. Only the
+        # entry point is renamed in the isolated project used for replay.
         files = HERE / "examples"
-        feedback = (files / "evolve_feedback.lean").read_bytes()
-        entry = (files / "kinetic.lean").read_bytes()
-        imports = re.findall(r"^import (\S+)$", entry.decode(), re.MULTILINE)
-        self.assertEqual([n for n in imports if not n.startswith("Mathlib.")], ["evolve_feedback"])
-        local, _ = closure(re.findall(r"^import (\S+)$", feedback.decode(), re.MULTILINE))
-        expected = {"kinetic": entry, "evolve_feedback": feedback}
-        self.assertEqual(sources("kinetic"), (local, digest(local), expected))
+        expected = {}
+        for i, name in enumerate(self.chain):
+            data = (files / (name + ".lean")).read_bytes()
+            expected[name] = data
+            imports = re.findall(r"^import (\S+)$", data.decode(), re.MULTILINE)
+            if i + 1 < len(self.chain):
+                local = [n for n in imports if not n.startswith("Mathlib.")]
+                self.assertEqual(local, [self.chain[i + 1]])
+            else:
+                formal, _ = closure(imports)
+
+        entry = self.chain[0]
+        found = sources(entry)
+        self.assertEqual(found, (formal, digest(formal), expected))
+        self.assertEqual(list(found[2]), list(reversed(self.chain)))
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "formal").mkdir()
-            for path in paths(local):
+            for path in paths(formal):
                 copyfile(PROOFS / path, root / path)
-            (root / "formal" / "CheckedExample.lean").write_bytes(entry)
-            (root / "formal" / "evolve_feedback.lean").write_bytes(feedback)
-            names = sorted(local + ["CheckedExample", "evolve_feedback"])
+            for name, data in expected.items():
+                module = "CheckedExample" if name == entry else name
+                (root / "formal" / (module + ".lean")).write_bytes(data)
+            names = sorted(formal + ["CheckedExample", *self.chain[1:]])
             self.check_audit(self.records / "audit.txt", names, root)
+
+
+class KineticRecords(StandaloneArticle, unittest.TestCase):
+    chain = ("kinetic", "evolve_feedback")
+
+
+class EulerRecords(StandaloneArticle, unittest.TestCase):
+    chain = ("euler", "kinetic", "evolve_feedback")
+
+
+class ExchangeRecords(StandaloneArticle, unittest.TestCase):
+    chain = ("exchange",)
 
 
 class ExampleImports(unittest.TestCase):

@@ -1,0 +1,107 @@
+theorem	module	declaration
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.momentTest_smooth
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.momentTest_flux
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.moment_identity
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.mass_of_kinetic
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.momentum_of_kinetic
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.local_energy
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.global_energy
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.euler_of_kinetic
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.smooth_layer
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.layer_chart
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.slab_inclusion
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.slab_smooth
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.slab_constant
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.slab_rate
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.transported_slab
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.transport_support
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.moments_zero
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.relax
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.start_compact
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.layer_bound
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.profile_bound
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.axial_c1
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.lateral_c1
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.energyTest_c1
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.axial_rate
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.lateral_rate
+2. Weak balances	euler	Kasumi.Evolve.Feedback.Euler.energyTest_rate
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.rel_eq
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.rel_nonneg
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.kinetic_int
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.h_int
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.slice_int
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.rel_int
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.integral_four
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.rel_expand
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.coupling_bound
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.cancellation
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.rates
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.exchange_formula
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.exchange_le
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.relative_budget
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.absorb
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.seed_bound
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.smooth_estimate
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.layer_cont
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.compare_layers
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.transfer_estimate
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.arbitrary_scale
+3. Relative energy	euler	Kasumi.Evolve.Feedback.Euler.stability
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.relative_form
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.kinetic_separates
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.vanishing
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.mass_congr
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.canonical
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.carrier_eq
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.kinetic_iff
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.energy_equality
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.mass_preserved
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.measured
+4. Rigidity and transport	euler	Kasumi.Evolve.Feedback.Euler.raw_family
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.readings_lip
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.dynamics_lip
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.readings_cont
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.evaluated_cont
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.dynamics_time
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.phases
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.reduce_system
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.lift_weak
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.close_law
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.interacting_exists
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.interacting_unique
+5. Interacting phases	euler	Kasumi.Evolve.Feedback.Euler.wellposed
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.dragForce_error
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_controller
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_balance
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_pairing
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_momentum
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_work
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.dragHeat_nonneg
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.drag_pair_error
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.dragHeat_error
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.sample_gain
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.sample_residual
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.drag_residual
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_deriv
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_cont
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.signal_load
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.drag_sub
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_scalar
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_one
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_rate
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_error
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.weighted_component
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.discrepancy_bound
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.field_norm
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.all_space
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.from_state
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.feedback_certificate
+8. Stiff drag	euler	Kasumi.Evolve.Feedback.Euler.drag_certificate
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.phase_power
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.net_power
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.phase_energy
+6. Drag and work	euler	Kasumi.Evolve.Feedback.Euler.energy_ledger
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.cube_cover
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.cube_volume
+7. Field error	euler	Kasumi.Evolve.Feedback.Euler.finite_loss

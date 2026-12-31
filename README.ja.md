@@ -22,6 +22,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 [第44稿](research/records/kinetic/README.md)では、体積ゼロの点を一つ加えるだけで、境界との距離から決まる力が変わり、同じ初期状態から異なる運動が生じる例を示しました。三次元の無圧モデルで、物質のある領域の境界を使うと[形状と速度が一意に決まります](research/examples/kinetic.lean#L547)。[箱の照会ツール](research/examples/kinetic.py)は位置と速度の誤差上限を1/23,000,000とし、内外を保証できない点では判定を保留します。
 
+[第45稿](research/records/euler/README.md)は、三次元の無圧せん断流で質量・運動量の収支とエネルギー不等式から各相の運動を復元し、領域のずれを含む運動量の誤差を評価します。[第46稿](research/records/exchange/README.md)は、力学を固定した三相の51式で、同じ熱交換則と初期・壁条件を満たす二解を構成します。指定した交換則の範囲で、全候補に共通するエネルギーと交換率の限界を証明しました。[計算例](research/examples/exchange.py)では残差と誤差を有理数で比べられます。
+
 ## 5種類の熱を測れば、渦の強さが分かるか
 
 [第24稿](research/records/coupled/README.md)では、5種類の積算熱も有限個の測定点での衝撃波加熱も一致するのに、中央の上流渦度を任意に変えられる解を[Leanで構成](research/proofs/formal/CoupledExchange.lean#L286)しました。[日英デモ](research/examples/coupled.html)を保存してブラウザで開き、波数を変える、温度計を加える、6相間の熱交換を強める、の三つを試せます。[計算ツール](research/examples/coupled.py)と[証明の生成ツール](research/examples/coupled_certificate.py)は、与えた総和と上下限のもとでの最良誤差を求めます。個々のCAE計算で上下限を保証できるかは別途確かめる必要があります。
