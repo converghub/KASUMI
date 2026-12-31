@@ -403,6 +403,80 @@ class SelectionReportRecords(GraphArticle, unittest.TestCase):
     new_count = 412
 
 
+class PowerReportRecords(GraphArticle, unittest.TestCase):
+    entry = "power_report"
+    graph = {
+        "general_link": (),
+        "carrier": (),
+        "positive_slide": ("general_link", "carrier"),
+        "trigger": (),
+        "ignition": ("carrier", "trigger"),
+        "evolve_shear": (),
+        "ignition_fit": ("ignition",),
+        "contact_values": (),
+        "ignition_cells": ("ignition_fit", "contact_values"),
+        "onset_base": ("positive_slide", "ignition", "evolve_shear", "ignition_cells"),
+        "onset_entropy": ("onset_base",),
+        "onset_readout": ("onset_entropy",),
+        "onset_noise": ("onset_readout",),
+        "onset_bounds": ("onset_base",),
+        "onset_slab": ("onset_readout", "onset_bounds", "onset_entropy"),
+        "onset": ("onset_noise", "onset_slab"),
+        "power_gap": ("onset_noise",),
+        "seed_curve": (),
+        "selection_law": ("seed_curve", "ignition"),
+        "selection_classify": ("selection_law",),
+        "selection_curve": ("selection_law",),
+        "smooth_wait": (),
+        "transport_bound": ("trigger", "carrier"),
+        "transport_limit": ("transport_bound", "ignition"),
+        "transport_selector": ("smooth_wait", "transport_limit"),
+        "selection_weak": ("ignition",),
+        "selection_paste": ("selection_classify", "selection_curve", "transport_selector",
+                               "selection_weak"),
+        "selection_uniform": ("selection_paste",),
+        "selection_entropy": ("onset_entropy",),
+        "selection_weak_entropy": ("selection_entropy", "selection_weak"),
+        "selection_rows": ("selection_uniform", "selection_weak_entropy"),
+        "selection_weak_sign": ("selection_weak_entropy",),
+        "selection_mixed": ("selection_rows", "selection_weak_sign", "onset_slab"),
+        "transport_scale": ("transport_limit",),
+        "transport_transition": ("transport_scale",),
+        "transport_plateau": ("transport_transition",),
+        "transport_envelope": ("transport_plateau",),
+        "transport_components": ("ignition_cells", "transport_envelope"),
+        "transport_crease": ("transport_components", "onset_bounds"),
+        "selection_report": ("selection_mixed", "transport_crease"),
+        "power_fields": ("onset", "power_gap", "selection_report"),
+        "power_consistency": ("power_fields",),
+        "power_late": ("power_gap",),
+        "power_threshold": ("power_late",),
+        "power_decide_index": (),
+        "power_decide_arithmetic": ("power_decide_index",),
+        "power_decide_sign": ("power_decide_arithmetic",),
+        "power_decide": ("power_threshold", "power_decide_sign"),
+        "power_decide_search": ("power_decide",),
+        "power_decide_peak": ("power_decide_search",),
+        "power_decide_solver": ("power_decide",),
+        "power_threshold_long": ("power_threshold",),
+        "power_threshold_constant": ("power_threshold_long",),
+        entry: ("power_consistency", "power_decide_peak", "power_decide_solver",
+                   "power_threshold_constant"),
+    }
+    reused = {
+        "general_link", "carrier", "positive_slide", "trigger", "ignition", "evolve_shear",
+        "ignition_fit", "contact_values", "ignition_cells", "onset_base", "onset_entropy",
+        "onset_readout", "onset_noise", "onset_bounds", "onset_slab", "onset", "seed_curve",
+        "selection_law", "selection_classify", "selection_curve", "smooth_wait",
+        "transport_bound", "transport_limit", "transport_selector", "selection_weak",
+        "selection_paste", "selection_uniform", "selection_entropy", "selection_weak_entropy",
+        "selection_rows", "selection_weak_sign", "selection_mixed", "transport_scale",
+        "transport_transition", "transport_plateau", "transport_envelope", "transport_components",
+        "transport_crease", "selection_report",
+    }
+    new_count = 541
+
+
 class ExampleImports(unittest.TestCase):
     def test_reject_changed_dependency_and_stale_result(self):
         with TemporaryDirectory() as tmp, patch("verify_example.HERE", Path(tmp)):
