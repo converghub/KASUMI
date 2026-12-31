@@ -1,0 +1,866 @@
+theorem	module	declaration
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.slope_pos
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.slope_mono
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_rate
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_c1
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_strict
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_nonpos
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_nonneg
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_zero
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_nonpos
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_nonneg
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_cont
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_phase
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_lift
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_strict
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_zero
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_rate
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_deriv
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.shape_slope
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.barrier
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.Budget.nonneg
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.phase_trace
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_small
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lower
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.upper
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.bracket
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.span_mono
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.gain_scale
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.deficit
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.excess
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.excess_le
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.linear
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.gain_mono
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.contained
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.clock_rise
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.active_slope
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.shifted
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.shift_reaches
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.attain
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.exact_span
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.least
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.sharp_gain
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.optimal
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.singular
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.spent_budget
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.spent_le
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.integrated
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_here
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_time
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_deriv
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_cont
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_value
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_clock
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.input_eq
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.input_cont
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.defect_cont
+3. Two measurements of the transfer	transport_bound	Kasumi.TransportBound.arc_trace
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.lift_amp
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.trajectory
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.tube_rows
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.cost_bound
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.gain_nonneg
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.certify
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.all_rows
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.arc_tube
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.local_rows
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_c1
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_wall
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_size
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_initial
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_peak
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_rate
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_solution
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.offset_positive
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.necessary
+10. Regularization and a sharp linear estimate	transport_bound	Kasumi.TransportBound.optimal_rows
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.shape_bounds
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.active_root
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.phase_le
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.phase_ge
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.slope_lb
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.upper_growth
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.ordered
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.room
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.nonneg
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.no_drain
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.lower
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.correct
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.upper
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.strip
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.advance
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.low_gap
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.high_gap
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.Frame.upper_radius
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.root_range
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.pos_range
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.root_c1
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.pos_c1
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.choose_c1
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.choose_range
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.choose_loss
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.radius_mono
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.start_mono
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.delay_cost
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.Frame.immediate
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.Frame.shadow
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.endpoint_c1
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.endpoint_eq
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.selector_c1
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.projected
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.arc_shadow
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.uniform_shadow
+6. A smooth delay with a power guarantee	transport_limit	Kasumi.TransportLimit.inside
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.global_rows
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.exact_global
+5. Reconstructing a single history	transport_limit	Kasumi.TransportLimit.tube_rows_fit
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_c1
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_wall
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_initial
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_range
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_rate
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_terminal
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.pulse_solution
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.unavoidable
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.covers_upper
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.covers_optimal
+7. Simultaneous sharpness	transport_limit	Kasumi.TransportLimit.covers_zero
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.weight_rate
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ceiling_rate
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.weight_pos
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.weight_ge
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ceiling_pos
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ceiling_le
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.shape_gap
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.segment_barrier
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.frame
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.amp_bound
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.scaled_amp
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.scaled_speed
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.first
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.early
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.initial_scale
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.dissipation
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.late
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.excess
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.small_cube
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.small_fourth
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.cube_scale
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.Trial.shadow
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.shear_trial
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.line_error
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.full_slab
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.in_tube
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.sufficient
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ramp_rate
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ramp_c1
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ramp_bounds
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ramp_ceiling
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.ramp_gain
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.seed_c1
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_c1
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_zero
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.seed_range
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_range
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.seed_rate
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_defect
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_error
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_terminal
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.kick_within
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.fitted_upper
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.necessary
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.cube_root
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.small_scale
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.upper_bound
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.lower_bound
+9. Exact initial values change the exponent	transport_onset	Kasumi.TransportOnset.optimal_exponent
+2. A material tube in three dimensions	transport_scale	Kasumi.TransportScale.amplitude_nonneg
+2. A material tube in three dimensions	transport_scale	Kasumi.TransportScale.amplitude_small
+2. A material tube in three dimensions	transport_scale	Kasumi.TransportScale.amplitude_cont
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.mobility_pos
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.mobility_cont
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_rate
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_c1
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_zero
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_mono
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_nonneg
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.elapsed_bound
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.best_ge
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.ratio
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.rational
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.mobility_split
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.primitive_rate
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.closed_form
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.rescale
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.scaled_zero
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.scaled_regular
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.asymptotic
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.start_change
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.lift_change
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.span_phase
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.shape_lag
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.slope_floor
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.rate_cap
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.sandwich
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.Path.error_nonneg
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.Path.rough
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.Path.small_phase
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.Path.weighted
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.variable_bound
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.Path.finite_bound
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.factor_cont
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.factor_zero
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.factor_bound
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.level_range
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.amp_level
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.line_path
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.line_bound
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.tube_upper
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.slab_upper
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.displaced_c1
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.probe_c1
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.probe_zero
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.displaced_rate
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.displaced_range
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.displaced_small
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.probe_defect
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.probe_error
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.probe_peak
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.calibration
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.tube_lower
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.sandwich_price
+11. How error grows near singular exchange	transport_scale	Kasumi.TransportScale.optimal
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.root_small
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.amp_min
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.amp_max
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.elapsed_lower
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.elapsed_upper
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.best_lower
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.margin_nonneg
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.multiplier_nonneg
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.threshold
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.floor
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.forcing
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.coarse
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.outside
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.weighted
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.rearrange
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.phase_cost
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.precise
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.modest
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.shape_range
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.raw
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.TraceBounds.broad
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.all_rows
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.controls
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.upper
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.upper_precise
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.witness
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.probe_bound
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.loss_range
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.loss_scale
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.root_residual
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.speed_square
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.forward_rest
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.forward_probe
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.delayed_history
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.delayed_forward
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.delayed_error
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.delayed_gap
+10. Regularization and a sharp linear estimate	transport_transition	Kasumi.TransportTransition.ordered_energies
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.restrict
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.forward_witness
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.positive_gap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.linear_gap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.quadratic_gap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.stopped
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.stopped_gap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.stopped_rows
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.saturation_floor
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.saturation_cap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.comparable
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.physical_lower
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.physical_upper
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.physical_price
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.carried_c1
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.carried_rate
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.drop_c1
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.drop_zero
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.drop_error
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.drop_terminal
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.large_gap
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.cold_not_positive
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.raw_lower
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.all_tolerances
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.monotone_price
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.low_zero
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.high_zero
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.low_cont
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.high_cont
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.root_sq
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.normalize
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.upper_reduction
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.allocation
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.forward_linear
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.joint_bounds
+11. How error grows near singular exchange	transport_transition	Kasumi.TransportTransition.joint_limit
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.speed_level
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.speed_cont
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.speed_range
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.amplitude_rate
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.amplitude_zero
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.amplitude_one
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.exact_zero
+2. A material tube in three dimensions	transport_plateau	Kasumi.TransportPlateau.exact_one
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.exact_rate
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.center_clock
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.flow_lip
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.flow_lipschitz
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.flow_bound
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.flow_cont
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.picard
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.exists_ode
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.exists_law
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.central
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.compare
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.no_cross
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.flow_order
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.order
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.law_order
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.law_unique
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.sensitivity
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.end_cont
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.end_time
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.exact_small
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.exact_law
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.center_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.end_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.center_mono
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.center_le
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_nonneg
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_one
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_bound
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.active_of_bound
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shape_sq
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shape_gap
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.weighted_gap
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shape_transfer
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_rate
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.rise_mono
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_speed
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_rate
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_amp
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_cap
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_high
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_low
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.line_deficit
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_rate
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_one
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_law
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_exact
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_mono
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.floor_iff
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.directed_cont
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.directed_picard
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_law
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_flow_order
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_order
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_sensitivity
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_cont
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_mono
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_nonneg
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_upper
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.centre_level
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.centre_path
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.centre_speed
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.peak_level
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.maximum_speed
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.directed_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.pos_stopped
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shoot
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shoot_pos
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.Trial.tol
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.Trial.range
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.Trial.cap
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.DirectedTrial.range
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.phase_c1
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.weight_range
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.lift_scale
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_value
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_cont
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_end
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_zero
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_wall
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_rate
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_input
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shape_bound
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.center_bound
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.active_seven
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.high_forcing
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.weight_lower
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.input_scaled
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_input_le
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.embed_residual
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shoot_residual
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.read_trial
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.read_directed
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shoot_wall
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.shoot_forward
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.arc_end
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.terminal_raw
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.terminal_forward
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.fixed_subset
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_interval
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_interval
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.stopped_iff
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.signed_floor_iff
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_member
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_member
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_upper
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_upper
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_iff
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_iff
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_price
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_price
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.end_lower
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.end_strict
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.threshold_unique
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.phase_test
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.raw_plateau
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.forward_plateau
+12. Which centre values can be reached?	transport_plateau	Kasumi.TransportPlateau.both_nonempty
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.growth_pos
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clip_short
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clip_mono
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clip_exact
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.magnitude
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.source_nonneg
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.drift
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.source_diff
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.perturb
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.rate_lip
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.rate_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.ode_data
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_law
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_est
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.stability
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_label
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.parameter_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.comparison
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_zero
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_level
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_box
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_rate
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_source
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_deriv
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_zero
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_order
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.directed_mono
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.lower_box
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.lower_wall
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.source_order
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_top
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.time_speed
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.target_bound
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.high_source
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.low_source
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.high_mono
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.low_mono
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.match_range
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.denom_bounds
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.denom_pos
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clock_zero
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clock_one
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clock_box
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clock_lower
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.clock_deriv
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.time_label
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.same_target
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.time_speed_match
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.time_source
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.time_upper
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.top_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.top_tol
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.bottom_tol
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.deviation_cont
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.radius_max
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.radius_iff
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.bottom_le
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.le_top
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.radius_zero
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.normalized_rate
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_upper
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.profile_lower
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.tube_bound
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.upper_rows
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.row_point
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.nonnegative
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.terminal_label
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.mask_c1
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.mask_sign
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.mask_pos
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.bump_c1
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.bump_self
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.bump_sign
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.supported
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.exists_mesh
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.coeff_c1
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.positive
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.unit
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.localize
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.constant
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.le_mean
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.mean_le
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.mean_error
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.mean_eq
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.interpolate
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.wall
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.modulus_nonneg
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.sample_lip
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.sample_error
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_zero
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_at
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_wall
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_box
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.rate_nonneg
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_deriv
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.field_c1
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.field_zero
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.field_rate
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.field_forward
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.cost_pos
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.sheet_error
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.rate_error
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.Mesh.residual
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.realize
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.family_test
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.bottom_family
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.top_family
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.positive_identity
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.clipped_value
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.taper_center
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.taper_lip
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.taper_order
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.taper_family
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.forward_family
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.deviation_tol
+14. Realizing the envelope with smooth fields	transport_envelope	Kasumi.TransportEnvelope.lower_test
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.lower_rows
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.uniform_iff
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.least_radius
+13. A maximum over one material parameter	transport_envelope	Kasumi.TransportEnvelope.prices
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.midpoint
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.down_le
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.le_up
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sqDown_nonneg
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sqDown_sq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sqUp_sq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sqrt_interval
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.active_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.cut_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.positive_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.active_sign
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.root_bracket
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.shape_bracket
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.speed_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.speed_nonneg
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.speed_bracket
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.dynamics_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.slopes_bound
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.derivative_lower
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.derivative_upper
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.crude
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.segment
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.step_encloses
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_cast
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_box
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_order
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.evolve_encloses
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.terminal_encloses
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.target_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.exactQ_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.trim_eq
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.trim_mono
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_encloses
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.ordered
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.target_variation
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.between_nodes
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sweep_lo
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sweep_hi
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.covers
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.scan_lo
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.scan_hi
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.certified
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sensitivity_pos
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.local_pos
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.denominator_gap
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.speed_unit
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.speed_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.widen_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.root_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.root_bound
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.root_margin
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.shape_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.up_slope_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.slope_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.rounding_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.step_margin
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.step_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.allowance_nonneg
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_step
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.grow
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.evolve_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.terminal_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.max_diff
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.trim_diff
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.node_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.sweep_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.certified_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.diagonal_width
+17. A rational enclosure for the optimum	transport_grid	Kasumi.TransportGrid.arbitrarily_narrow
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.root_regularization
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.source_regularization
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.profile_parameters
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.parameter_cost
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.box_params
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.nominal
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.target_order
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.mixed_node_encloses
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.mixed_encloses
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.global_nonneg
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.endpoint_gap
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.mixed_node_width
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.mixed_width
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.rational_box
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.rational_regular
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.growth_control
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.narrow_parameters
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.diagonal_cost
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.mixed_diagonal
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.real_precision
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.denominator_pos
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.adaptive_width
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.eventual_width
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.before_limit
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.valid_regular
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.solve_valid
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.solve_correct
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.solve_none
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.solve_midpoint
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.find_violation
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.rows_of_enclosure
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.exact_data_rows
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.interval_data_rows
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.solve_rows
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.arc_path
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_deficit
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.positive_excess
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_end
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.at_one
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_floor
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_small
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.forward_deficit
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.forward_zero
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.forward_small
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.zero_label
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.forward_ceiling
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.forward_cap_iff
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.source_limited
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_large_bound
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.signed_large
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.tube_compact
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.wall_of_zero
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.point_strict
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.strict_field
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.threshold_sq
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.closed_signed
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.closed_forward
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.closed_correct
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.compute_valid
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.compute_correct
+18. Uncertain coefficients and finite stopping	transport_grid	Kasumi.TransportGrid.compute_rows
+15. Separate energy fields at positive regularization	transport_grid	Kasumi.TransportGrid.capped_nonattainment
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.progress_pos
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.progress_bound
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.progress_recovered
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.partial_stop
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.interior_floor
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.small_excess
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.center_gap
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.interior_maximizer
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.centre_control
+16. When checking the centre misses the error	transport_grid	Kasumi.TransportGrid.missed_by_centre
+6. A smooth delay with a power guarantee	smooth_wait	Kasumi.Selection.smooth_selection
+6. A smooth delay with a power guarantee	smooth_wait	Kasumi.Selection.smooth_delay
+6. A smooth delay with a power guarantee	smooth_wait	Kasumi.Selection.approximate
+6. A smooth delay with a power guarantee	transport_selector	Kasumi.TransportSelector.local_choice
+6. A smooth delay with a power guarantee	transport_selector	Kasumi.TransportSelector.selectOn
+6. A smooth delay with a power guarantee	transport_selector	Kasumi.TransportSelector.selectVariable
+6. A smooth delay with a power guarantee	transport_selector	Kasumi.TransportSelector.selectBelow
+6. A smooth delay with a power guarantee	transport_selector	Kasumi.TransportSelector.shift_cost
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.larger_before
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.closed_comparison
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Traces.continuous
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Traces.upper
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Traces.lower
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Traces.estimate
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.on_cut
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.cut_upgrade
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.cut_ae
+4. Comparison on a closed cover	transport_components	Kasumi.ComponentControl.cut_fill
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.member
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.exchange_mix
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.arc_exchange
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.exchange_cont
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.rewrite_hybrid
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.as_offset
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.cold_offset
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.offset_c1
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.progress_rate
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.energy_split
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.energy_defect
+3. Two measurements of the transfer	transport_components	Kasumi.ComponentControl.Inputs.defect_bound
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Check.cap
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Check.increasing
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Check.traces
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Check.estimate
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.Check.energies
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.split_budget
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.adjusted_cont
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.progress_diagonal
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.input_diagonal
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.flux_diagonal
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.split_inputs
+9. Exact initial values change the exponent	transport_components	Kasumi.ComponentControl.split_trial
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.sharp_iff
+15. Separate energy fields at positive regularization	transport_components	Kasumi.ComponentControl.optimal
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.nonnegative
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.ordered
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.saturated
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.strict_wall
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.ramp_smooth
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.ramp_rate
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.ramp_defect
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.attain_wall
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.attainable_iff
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.local_power
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.actual
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.Check.applied
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.guarantee_iff
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.least_guarantee
+15. Separate energy fields at positive regularization	transport_pair	Kasumi.ComponentControl.smaller_fails
+19. Decisions that can be reproduced	transport_pair	Kasumi.ComponentControl.compute_guarantee
+19. Decisions that can be reproduced	transport_pair	Kasumi.ComponentControl.computed_shock
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.segment
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.above_root
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.below_root
+2. A material tube in three dimensions	transport_shadow	Kasumi.ThermalShadow.charge_rate
+2. A material tube in three dimensions	transport_shadow	Kasumi.ThermalShadow.charge_range
+2. A material tube in three dimensions	transport_shadow	Kasumi.ThermalShadow.rate_range
+2. A material tube in three dimensions	transport_shadow	Kasumi.ThermalShadow.increasing
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.active
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.diff
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.mean_rate
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.mean_same
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.mean_diff
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.PairTrace.spread
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.PairTrace.offset_bound
+4. Comparison on a closed cover	transport_shadow	Kasumi.ThermalShadow.PairTrace.bottom
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.peak
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.active_band
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.toward_final
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.reverse_low
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.forward_gain
+5. Reconstructing a single history	transport_shadow	Kasumi.ThermalShadow.PairTrace.reverse_high
+6. A smooth delay with a power guarantee	transport_shadow	Kasumi.ThermalShadow.PairTrace.project_error
+6. A smooth delay with a power guarantee	transport_shadow	Kasumi.ThermalShadow.PairTrace.combined
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.scale_charge
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.scale_rate
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.PairTrace.starting
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.PairTrace.initial_estimate
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.PairTrace.later
+9. Exact initial values change the exponent	transport_shadow	Kasumi.ThermalShadow.PairTrace.precise
+3. Two measurements of the transfer	transport_signed	Kasumi.ThermalShadow.Fits.energies
+3. Two measurements of the transfer	transport_signed	Kasumi.ThermalShadow.signed_traces
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.glue_on
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.labels_closed
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.label_mem
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.terminal_measurement
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.root_room
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.root_subadd
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.PairTrace.power
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.end_charge
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.select_one
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.supply
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.recover
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.fresh
+6. A smooth delay with a power guarantee	transport_signed	Kasumi.ThermalShadow.exact_start
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.short
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.factor
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.caloric
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.enlarge
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.prescribed
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.supply_at
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.compare
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.peak_in
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.pulse_peak
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.envelopes
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.same_exchange
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.lower_energy
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.lower_power
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.realize
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.upper
+8. An exact residual and a missing limit	transport_signed	Kasumi.ThermalShadow.positive_tolerance
+7. Simultaneous sharpness	transport_signed	Kasumi.ThermalShadow.budget_iff
+9. Exact initial values change the exponent	transport_signed	Kasumi.ThermalShadow.fresh_upper
+9. Exact initial values change the exponent	transport_signed	Kasumi.ThermalShadow.fresh_lower
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.side_measurable
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.side_cover
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.side_agrees
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.delay_c1
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.history
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.panel_agrees
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_zero
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_vector
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_coord
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_inside
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_rate
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.crease_cont
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.transverse_rates
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.crossing_rates
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.singular
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.no_smooth
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.divide_cover
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.trial_panel
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.trial_crease
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.trial_wall
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.trial_initial
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.layers_checked
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.trial_checked
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.no_extension
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.example_pair
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.physical_smooth
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.identify
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.no_identical
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.no_essential
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_seen
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.cross_live
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.front_failure
+8. An exact residual and a missing limit	transport_crease	Kasumi.ThermalCrease.liquid_obstruction
+8. An exact residual and a missing limit	transport_report	Kasumi.ThermalShadow.exact_trace
+8. An exact residual and a missing limit	transport_report	Kasumi.ThermalShadow.exchange_injective
+8. An exact residual and a missing limit	transport_report	Kasumi.ThermalShadow.exact_intersection
+2. A material tube in three dimensions	transport_report	Kasumi.ThermalShadow.physical_class
+8. An exact residual and a missing limit	transport_report	Kasumi.ThermalShadow.nonzero
+7. Simultaneous sharpness	transport_report	Kasumi.ThermalShadow.uniform_iff
+9. Exact initial values change the exponent	transport_report	Kasumi.ThermalShadow.exact_bounds
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.energy_check
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.power_sq
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.power_check
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.outside
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.allowed_real
+19. Decisions that can be reproduced	transport_report	Kasumi.ThermalShadow.decide_shock
