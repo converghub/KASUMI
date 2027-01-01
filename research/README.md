@@ -26,6 +26,8 @@
 
 ## 三次元の自由界面と変形固体
 
+**通常の物質質量だけで解が成立する条件を証明しました。** [水面の反転と5つの加熱量を比較](records/free_result/duo.html)できます。[第29〜35節](records/free_result/README.md#追加慣性を外せる条件と水面の反転)では、固定した滑らかな変位表現で、初期圧縮マッハ数を指定した近傍の全ての荷重に解がある条件を示しました。二自由度の数値例では追加慣性ゼロを含む4条件を独立検査しました。
+
 **連続時間の解が続く条件を正則化モデルで証明しました。** [水中の球と水面の応答](records/free_result/medium.html)では、球のせん断剛性だけを変え、同じ水面上の点と5つの加熱項を追えます。[第23〜28節の解説](records/free_result/README.md#正則化した連続体の加速と継続)に、一般の許容初期状態での局所解、三角行列の形の変形勾配を保つ場合の全時間解、数値結果を囲む条件をまとめました。空間微分を制御するため、通常の慣性にヒルベルト空間の内積を加えています。
 
 **固体の剛性だけを変えると、固体と接していない水面の変位も変わりました。** [三次元の計算を再生する](records/free_result/sweep.html)と、渦、入口での圧縮、5種類の発熱と計算誤差を同時に確認できます。[第17〜22節の解説](records/free_result/README.md#共有四面体格子で固体を加速させる)では、更新順を指定した有限格子の解の存在・一意性と全材料点での補間誤差を扱います。
@@ -34,7 +36,7 @@
 
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全28ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L74) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全35ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L77) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 

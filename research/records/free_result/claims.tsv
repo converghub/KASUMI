@@ -850,3 +850,89 @@ theorem	module	declaration
 28. Time enclosure	medium_steps	Kasumi.FreeBoundary.Medium.water_signal
 25. Continuation	free_result	Kasumi.FreeBoundary.continuous_motion
 25. Continuation	free_result	Kasumi.FreeBoundary.global_interfaces
+29. Ordinary mass	medium_observe	Kasumi.FreeBoundary.Medium.visible_of_mass_floor
+29. Ordinary mass	medium_observe	Kasumi.FreeBoundary.Medium.mass_floor_of_visible
+29. Ordinary mass	medium_trace	Kasumi.FreeBoundary.Medium.mass_trace_bound
+29. Ordinary mass	medium_trace	Kasumi.FreeBoundary.Medium.card_mul_mass_floor_le
+29. Ordinary mass	medium_trace	Kasumi.FreeBoundary.Medium.finite_of_mass_floor
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.op_apply
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.mass_formula
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.baseline_form
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.swap
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.positive_form
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.coercive
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.metric_rate
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.solve_work
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.solve_unique
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.solve_bound
+29. Ordinary mass	medium_metric	Kasumi.FreeBoundary.Medium.baseline_inverse
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.bare_iff
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.physical_zero
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.physical_mass
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.shifted
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.inverse_shift
+29. Ordinary mass	medium_physical	Kasumi.FreeBoundary.Medium.inverse_delta
+31. Vanishing added mass	medium_neighborhood	Kasumi.FreeBoundary.Medium.compact_lip
+31. Vanishing added mass	medium_limit	Kasumi.FreeBoundary.Medium.inverse_contract
+31. Vanishing added mass	medium_limit	Kasumi.FreeBoundary.Medium.field_shift
+31. Vanishing added mass	medium_limit	Kasumi.FreeBoundary.Medium.shifted_lip
+31. Vanishing added mass	medium_limit	Kasumi.FreeBoundary.Medium.bound_scale
+31. Vanishing added mass	medium_limit	Kasumi.FreeBoundary.Medium.trajectory_limit
+29. Ordinary mass	medium_range	Kasumi.FreeBoundary.Medium.ordinary_form
+29. Ordinary mass	medium_range	Kasumi.FreeBoundary.Medium.ordinary_integral
+29. Ordinary mass	medium_range	Kasumi.FreeBoundary.Medium.ordinary_swap
+29. Ordinary mass	medium_range	Kasumi.FreeBoundary.Medium.floor_of_all_loads
+29. Ordinary mass	medium_range	Kasumi.FreeBoundary.Medium.all_loads_iff
+30. Prescribed compression	medium_mach	Kasumi.FreeBoundary.Medium.ordinary_iff
+30. Prescribed compression	medium_mach	Kasumi.FreeBoundary.Medium.prescribed
+30. Prescribed compression	medium_mach	Kasumi.FreeBoundary.Medium.launch_mach
+30. Prescribed compression	medium_mach	Kasumi.FreeBoundary.Medium.launch_difference
+30. Prescribed compression	medium_mach	Kasumi.FreeBoundary.Medium.launch_ball_iff
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.vec2_zero
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.vec2_one
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.vec2_work
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.duo_value
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.duo_grad
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.duo_simple
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.duo_triangular
+32. Two modes	medium_duo	Kasumi.FreeBoundary.Medium.duo_surface
+32. Two modes	medium_duo_mass	Kasumi.FreeBoundary.Medium.duo_visible
+32. Two modes	medium_duo_mass	Kasumi.FreeBoundary.Medium.duo_mass
+32. Two modes	medium_duo_sign	Kasumi.FreeBoundary.Medium.interior_ratio
+32. Two modes	medium_duo_inverse	Kasumi.FreeBoundary.Medium.det_pos
+32. Two modes	medium_duo_inverse	Kasumi.FreeBoundary.Medium.invert2_eq
+32. Two modes	medium_duo_inverse	Kasumi.FreeBoundary.Medium.initial_center
+32. Two modes	medium_duo_inverse	Kasumi.FreeBoundary.Medium.initial_edge
+32. Two modes	medium_duo_work	Kasumi.FreeBoundary.Medium.duo_piola
+32. Two modes	medium_duo_work	Kasumi.FreeBoundary.Medium.duo_test
+32. Two modes	medium_duo_work	Kasumi.FreeBoundary.Medium.duo_work
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.readout_eq
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.twin_applied
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.twin_stress
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.twin_field
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.twin_start
+32. Two modes	medium_duo_law	Kasumi.FreeBoundary.Medium.twin_energy
+33. Reversal and heating	medium_duo_signal	Kasumi.FreeBoundary.Medium.response
+33. Reversal and heating	medium_duo_signal	Kasumi.FreeBoundary.Medium.response_pos
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.translation_row
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.translation_positive
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.initial_readout_zero
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.zero_accel_response
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.center_tie
+33. Reversal and heating	medium_duo_center	Kasumi.FreeBoundary.Medium.inclusion_motion
+33. Reversal and heating	medium_duo_motion	Kasumi.FreeBoundary.Medium.departing
+33. Reversal and heating	medium_duo_motion	Kasumi.FreeBoundary.Medium.five_forever
+33. Reversal and heating	medium_duo_motion	Kasumi.FreeBoundary.Medium.edge_shock
+34. Time enclosures	medium_steps	Kasumi.FreeBoundary.Medium.swept_bound
+34. Time enclosures	medium_duo_panel	Kasumi.FreeBoundary.Medium.gram_forcing
+34. Time enclosures	medium_duo_panel	Kasumi.FreeBoundary.Medium.compression_forms
+34. Time enclosures	medium_duo_panel	Kasumi.FreeBoundary.Medium.packed_eq
+34. Time enclosures	medium_duo_panel	Kasumi.FreeBoundary.Medium.packed_enclosure
+34. Time enclosures	medium_duo_panel	Kasumi.FreeBoundary.Medium.all_heights
+34. Time enclosures	medium_duo_floors	Kasumi.FreeBoundary.Medium.shock_floor
+34. Time enclosures	medium_duo_floors	Kasumi.FreeBoundary.Medium.accrual
+34. Time enclosures	medium_duo_floors	Kasumi.FreeBoundary.Medium.speed_sample
+34. Time enclosures	medium_duo_floors	Kasumi.FreeBoundary.Medium.five_floors
+34. Time enclosures	medium_duo_bounds	Kasumi.FreeBoundary.Medium.heat_enclosure
+31. Vanishing added mass	free_result	Kasumi.FreeBoundary.ordinary_regime
+33. Reversal and heating	free_result	Kasumi.FreeBoundary.physical_release

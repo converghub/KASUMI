@@ -38,9 +38,9 @@ theorem reduced (y : State ℝ) :
   have hv : y ∈ valid (lakeSystem b g) := shear_valid _ (mode_simple y.1) b.region
   have hm := (acceleration_iff (lakeSystem b g) y hv _).mpr rfl 1
   rw [applied_scalar] at hm
-  change massForm (shearKernel profile profile_smooth) b _ 1 +
+  change bilinear (baseline (shearKernel profile profile_smooth) b) _ 1 +
     work (shearKernel profile profile_smooth) b y.1 1 = _ at hm
-  rw [mode_mass,mode_work] at hm
+  rw [baseline_form,mode_mass,mode_work] at hm
   simp only [RCLike.inner_apply,star_trivial,mul_one,one_mul] at hm
   simp only [field,changes_scalar,oscillator,Prod.mk.injEq,true_and,and_true]
   exact (eq_div_iff (momentM_pos b).ne').mpr (eq_sub_of_add_eq hm)
@@ -76,9 +76,9 @@ theorem reduced_energy (q v : ℝ) (z : Book) :
     calc
       _ = massOp L b v (v • (1:ℝ)) := by rw [smul_eq_mul,mul_one]
       _ = _ := by rw [map_smul,hw,smul_eq_mul]; ring
-  change massForm L b v v / 2 + stored L b q =
+  change bilinear (baseline L b) v v / 2 + stored L b q =
     momentM b * v^2 / 2 + stored L b 0 + _ + _
-  rw [ha]
+  rw [baseline_form,ha]
   linarith only [hp]
 
 end Kasumi.FreeBoundary.Medium

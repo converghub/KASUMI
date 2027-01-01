@@ -3,7 +3,7 @@
   id: "Continuum mechanics",
   title: "Motion and stability of elastic interfaces",
   short: "Moving interfaces and deformable solids",
-  date: "1 January 2027",
+  date: "2 January 2027",
 )
 #let sc(n, title) = linebreak-section(str(n), title)
 #let verified(..names) = block(above:8pt,below:7pt,breakable:false,[
@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion and solve a moving mesh with shock loading. Sections 23–28 derive a separate continuum law with regularized inertia, an exact continuation criterion and a global solution for triangular deformations.]
+#lead[Main result.][We characterize straight motion, solve a shock-loaded mesh and test when ordinary mass suffices in a continuum model. Sections 29–35 show why adding inertia can reverse an observable and resolve five losses in a sheared body.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -569,9 +569,9 @@ $ u_i (q,X) = ⟨ e_i (X),q ⟩, quad chi_q (X)=X+u(q,X), quad F_q = I+nabla_X u
 The configuration domain consists of $q$ with $J_q = det F_q >0$ at every $X in K$. This is open by compactness. The representation allows infinitely many modes. The functionals for displacement and gradient are inner products with $e_i$ and $partial_j e_i$ respectively. Their range and the kinetic cost depend on the choice of $e_i$ and $H$. We do not assume that every displacement is represented or that the representation is faithful.
 
 #lead[Mass form.][
-$ M(v,w)=⟨ v,w ⟩ + integral_K u(v,X) dot u(w,X) dif m(X). $
-The extra inner product changes the inertial law. It gives $M(v,v) >= norm(v)^2$. The integral of rank-one operators is bounded. Lax–Milgram gives a unique inverse with operator norm at most one.]
-#verified("mass_energy", "mass_coercive", "inverse_work", "inverse_bound")
+$ M(v,w)=alpha ⟨ v,w ⟩ + integral_K u(v,X) dot u(w,X) dif m(X). $
+Require $alpha>=0$ and $M(v,v)>=kappa norm(v)^2$ for some $kappa>0$. The form is bounded. Lax–Milgram gives an inverse of norm at most $1/kappa$. For $alpha=1$ take $kappa=1$.]
+#verified("mass_formula", "coercive", "solve_work", "solve_bound")
 
 == Why the extra term matters
 For an arbitrarily small $a>0$ try the transverse test field
@@ -613,7 +613,7 @@ There are $0 < b <= T$, a solution on $[0,b)$, a limit $q(t) arrow.r a$ in $H$ a
 
 == Proof
 Compactness in the labels makes the local Lipschitz constants uniform under integration, including the switch at zero compression. Invert $M$ and apply local Banach-space existence and uniqueness. Write $C$ for the integral of the inlet ceiling of Section 19 over the inlet measure. With $E_0=M(v_0,v_0)/2+W(q_0)$ we have
-$ norm(v) <= V = sqrt(2(E_0+T C)), quad Q <= E_0 + T C. $
+$ norm(v) <= V = sqrt(2(E_0+T C)/kappa), quad Q <= E_0 + T C. $
 Bounded velocity gives the limiting placement. If its determinant stays positive, the stress remains bounded near the limit. The probes are bounded in the labels, so the loads and rates are bounded even in infinite dimension. Acceleration and all accounts now have bounded rates. Their limits allow a local restart. Conversely, a solution through a collapse would agree before $b$ and inherit the zero determinant by continuity.
 #verified("field_lip", "ports_bounded", "continue_path", "control")
 
@@ -626,7 +626,7 @@ If $e_i (X)$ depends only on coordinates with index below $i$, the gradient is t
 #sc(26, [From a weak residual to a field bound])
 Write $x=(q,v,z)$ with the seven accumulated entries in $z$. Use a maximum norm across blocks and accounts. A continuous trial $y$ with right derivative $d$ can be checked without knowing an exact trajectory. At each instant require the kinematic and account residuals to be at most $epsilon$ in norm, and require
 $ abs(M(d_v,w)+cal(P)(y_q,w)-⟨ L-c sum_i D_i,w ⟩)
-    <= epsilon norm(w) quad (forall w in H). $
+    <= kappa epsilon norm(w) quad (forall w in H). $
 Loads and rates use the trial state. Testing with the acceleration error and using coercivity gives $norm(d-f(y))<=epsilon$ for the state field $f$.
 #verified("defect_bound", "approximate")
 
@@ -644,7 +644,7 @@ A common bound $A$ for the three evaluation vectors and their nine derivatives g
 #verified("all_labels", "moving_front", "signed_account")
 
 #sc(27, [Can shear alone start the motion?])
-Use the reference cube $[-1,1]^3$ with water below $X_1=0$ and a solid ball of radius $1/4$ centered at $(-1/2,-1/2,0)$. The gas, water and solid densities are $1,2,3$. Set $p=1$ and use unit solid rigidity. Choose $H=RR$ with a single transverse mode
+Use the reference cube $[-1,1]^3$ with water below $X_1=0$ and a solid ball of radius $1/4$ centered at $(-1/2,-1/2,0)$. The gas, water and solid densities are $1,2,3$. Set $p=1$ and use unit solid rigidity. Set $alpha=1$ and $H=RR$ with a single transverse mode
 $ chi_q (X)=(X_0, X_1+q(1+X_0^2), X_2), quad q(0)=1, quad v(0)=0 . $
 The unit determinant eliminates the volumetric stress in the test along this mode. This is a *prestrained* initial condition. The water surface is already curved at release. The whole body, including its outer boundary, is free to move within this family. Section 25 applies for all forward times.
 
@@ -685,3 +685,185 @@ Shock heat lies in $[2.258,2.292] times 10^(-9)$ at 512 steps. The signed balanc
 A second integrator (DOP853) gave values inside all 153 reported state intervals on the finest run. An independent rational replay checked all 512 boxes. It recomputed the moment brackets with a different series for $pi$ and used rational bounds on every square root.
 
 #block(above:10pt)[#mini[Run #mono("python -m solvers.medium") in the CAE directory. Lean verifies reduction to integral coefficients and the real enclosure theorem. Evaluation of the moments and all integer panel checks take place outside Lean. No convergence to an unregularized flow is inferred.]]
+
+#let longref(no, body) = block(above: 10pt, below: 5pt, width: 100%,
+  grid(columns:(26pt,1fr), [#head("[" + str(no) + "]")], [#body]))
+#sc(29, [When does ordinary mass suffice?])
+#set text(size:12.4pt)
+#set par(leading:10.4pt,spacing:11pt)
+Write $G(v,w)=integral_K u(v,X) dot u(w,X) dif m(X)$, so that $M=G+alpha I$ in operator notation. Call the modes *visible* when $u(v,X)=0$ for all $X in K$ implies $v=0$. Keep the three evaluation maps of Section 23 fixed.
+
+#lead[Equivalence.][The following statements are equivalent for this Hilbert space.
++ For each $z in H$ there is some $a in H$ with $G(a,w)=⟨z,w⟩$ for every $w in H$.
++ There is a constant $kappa>0$ with $G(v,v)>=kappa norm(v)^2$ for every $v$.
++ The space is finite dimensional and the modes are visible.]
+#verified("all_loads_iff", "bare_iff", "physical_mass")
+
+== From solvability to a uniform bound
+Identify $H$ with its dual. The first condition and the open mapping theorem give a preimage $a$ of $v$ with $norm(a)<=C norm(v)$ for one $C>0$. No linear selection is needed. Positivity gives
+$ 0 <= G(C v-a,C v-a)
+  = C^2 G(v,v)-2C norm(v)^2 + ⟨v,a⟩ . $
+Thus $kappa=1/C$ works. The converse follows by coercivity.
+#verified("floor_of_all_loads", "solve_work")
+
+== Why the dimension enters
+Apply Bessel's inequality separately to each $e_i (X)$, then integrate. Any $n$ orthonormal directions $v_j$ on which the bound holds satisfy
+$ n kappa <= sum_(j=1)^n G(v_j,v_j) <= integral_K sum_i norm(e_i (X))^2 dif m(X) < infinity . $
+The last integral stays fixed when the orthonormal family changes. Thus the bound forces finite dimension and also visibility. Conversely, mass detects a continuous field that is nonzero at even one label, since $K$ is the closure of its interior and mass dominates volume. Minimize on the finite-dimensional unit sphere, treating the zero space separately.
+#verified("card_mul_mass_floor_le", "finite_of_mass_floor", "mass_floor_of_visible")
+
+For a sequence of subspaces of one fixed representation the best possible lower bound is at most the integral divided by the dimension. Increasing the number of directions therefore prevents a positive uniform estimate in the fixed $H$ norm. A changing evaluation map or a different state norm requires a separate argument.
+
+#longref(11)[#mini[Moeller and Ullrich, #link("https://doi.org/10.1007/s43670-021-00013-3")[sampling in spaces with finite kernel trace], §4. Finite trace and Hilbert–Schmidt embedding are classical. Here the estimate limits the dynamics driven by the probes of Section 30.]]
+
+#sc(30, [A test at any fixed compression Mach])
+Fix a valid initial displacement $q$, an arbitrary initial velocity $v$, the four dissipation laws and their gain. Set $alpha=0$ directly in the tested equation. This prescription makes sense even when the mass operator has no bounded inverse. A solution must have an acceleration in $H$ at time zero.
+
+== A family of experiments
+For any prescribed $cal(M)>1$ take a unit point measure and a constant probe $d in H$. Use a constant wind for the entire trajectory, chosen separately in each experiment,
+$ r_0 = 2(cal(M)^2-1)/(3 cal(M)), quad U_d = r_0 + ⟨d,v⟩ . $
+At release the relative closing speed is $r_0>0$. The positive root of $2m^2-3r_0 m-2=0$ is $cal(M)$. Thus the initial shock-relative Mach number is identical across probes. Later values depend on motion.
+#verified("prescribed", "launch_mach", "launch_difference")
+
+#lead[Local criterion.][Choose any center $d_0$ and any radius $epsilon>0$. Every probe in this open ball admits an ordinary-mass trajectory on some positive interval exactly when the modes are visible and finite dimensional. Lifetimes may differ.]
+#verified("launch_ball_iff")
+
+== Proof and interpretation
+Suppose the experiments have solutions. Given $z in H$, take $s=epsilon/(1+norm(z))$ and subtract the initial momentum tests at $d_0$ and $d_0+s z$. Stress and all four drag forces cancel. With $p="push"(r_0)>0$ this leaves
+$ G(a_1-a_0,w)=p s ⟨ z,w ⟩ . $
+Division by $p s$ gives an acceleration for any load. Section 29 applies. Conversely, with a positive mass bound the local result of Section 25 applies for every inlet.
+
+== What the negative result rules out
+For infinite-dimensional $H$ there is therefore a failing probe in *every* open ball, even at prescribed compression Mach. The experiment permits arbitrary generalized probes with adjusted wind. This conclusion does not assert failure for a fixed physical pressure distribution, for weaker acceleration spaces, or for all infinite-dimensional continuum equations.
+
+#lead[Quantifiers.][A probe is a bounded linear observation of the generalized velocity. At fixed wind, changing that observation would usually change the relative compression. This argument varies wind and probe together. In particular, the conclusion gives no criterion for solvability when the probes must arise from a specified surface normal.]
+
+#sc(31, [Removing a small added inertia])
+In the visible finite-dimensional regime, the same solution concept now covers ordinary mass, arbitrary inlet measures of Section 24 and positive shifts of the mass. The zero-shift equation is tested with the integral alone.
+
+#lead[Persistence.][Take any trajectory $y$ of the ordinary law through $T >= 0$ with positive determinant. For some $C,rho>0$, each added weight $0<=r<=rho$ admits a trajectory $x_r$ from the same state through $T$, unique on that interval, with
+$ sup_(0<=t<=T) norm(x_r (t)-y(t)) <= C r . $
+This includes velocity and all seven accounts. One more constant bounds both spatial fields and both gradients uniformly in every material label.]
+#verified("ordinary_iff", "trajectory_limit", "ordinary_regime", "all_labels")
+
+== No growth of the local Lipschitz constant
+Let $a=M^(-1) z$ and $d=(M+r I)^(-1)z$ for any coercive base mass with lower bound $kappa$. Subtraction gives
+$ d-a=-(M+r I)^(-1) r a, quad norm(d-a)<= r norm(a)/kappa . $
+Also $0<=M(a-d,a-d)=r⟨ d,a-d ⟩$. Hence $norm(d)<=norm(a)$, including $r=0$. Apply this to a difference of two net forces. Only the acceleration component of the state field changes, so any Lipschitz bound in the maximum norm still works.
+#verified("inverse_delta", "inverse_contract", "shifted_lip")
+
+== Uniformity along the path
+Compactness gives a neighborhood of the image of $y$ with a common radius $R>0$ and Lipschitz constant $k$. A compact cover of pairs handles the diagonal by local estimates and separated pairs by continuity of the distance ratio. Let $A$ bound the original acceleration on the path. The residual of $y$ for the shifted equation is at most $r A/kappa$. Use Section 26 with zero initial mismatch. Take
+$ C=max(1,(A/kappa)(exp(k T)-1)/k), quad rho=R/C, $
+with the continuous value at $k=0$. Section 29 precludes reading this as a bound independent of resolution for one fixed infinite family.
+#verified("compact_lip", "field_shift", "bound_scale")
+
+#sc(32, [Translation coupled to a shear mode])
+Release the same prestrained solid as in Section 27. Allow translation $a$ as well as shear amplitude $b$. With $z=X_0$ the vertical displacement is
+$ a+b f(z), quad f(z)=1+z^2, quad (a,b)(0)=(0,1). $
+The initial velocity is zero. At $z=0,1$ the two heights determine both amplitudes, hence the modes are visible. The triangular map transports the gas–liquid boundary for all forward times. The three phases still share the map.
+#verified("duo_visible", "duo_triangular", "duo_surface")
+
+== The full mass matrix
+Let $m_i=integral_K f^i dif m$ for $i=0,1,2$. For $alpha>=0$ set
+$ M_alpha=mat(m_0+alpha,m_1; m_1,m_2+alpha), quad D=det M_alpha>0 . $
+The translation does no elastic work. With $A,B$ from Section 28, stored energy above the pressure constant is $A b^2/2+B b^4/4$. For velocity $V=(x,y)$ the kinetic term is $V^T M_alpha V/2$. Omitting the cross term changes the acceleration.
+#verified("duo_mass", "det_pos", "duo_work", "twin_energy")
+
+== Observations and loads
+Use unit point measures, zero inlet wind and gain one. Take rows
+$ C=mat(1,1; 1,2; 1,5/4; 0,1), quad C^T C=mat(3,17/4;17/4,121/16) . $
+They sample vertical velocity at the center, edge, initial center label of the solid and the difference between edge and center. The last is a relative velocity between two labels. All four readings come from two coordinates. The edge also drives the local compression law. With $u=x+2y$ and $c=1+max(Q,0)$,
+$ M_alpha dot(V) = "push"(-u) vec(1,2) - c C^T C V - vec(0,A b+B b^3) . $
+Accumulate $c (C V)_i^2$ and $"heat"(-u)$, plus the two work accounts. These observations differ from Section 27. In Sections 32–35 only the added inertia varies.
+#verified("twin_field", "gram_forcing", "packed_eq")
+
+== Mass and numerical error
+The shift affects the two diagonal entries equally. It also changes the work needed to start translation. In the following comparison the interval integrator encloses the solution for each specified weight individually. Section 31 addresses the distinct question of the difference between two solutions at different weights.
+
+#sc(33, [Which way does the water move?])
+#lead[Direction at release.][Put $alpha_"c" = m_1-m_0$. The edge descends for every added weight. For all sufficiently small positive times the center rises if $alpha<=alpha_"c"$ and descends if $alpha>alpha_"c"$. The equality case has zero initial central acceleration.]
+#verified("initial_center", "initial_edge", "center_tie", "departing")
+
+Writing $K=A+B>0$, inversion of the full mass matrix at rest gives
+$ dot(x)(0)=m_1 K/D, quad dot(y)(0)=-(m_0+alpha)K/D . $
+A positive-volume set has $1<f<2$, so $m_0<m_1<2m_0$. Adding the accelerations at weights $1$ and $2$ gives the two signs. A nonzero acceleration at rest fixes the signs of velocity and displacement change just after release. In particular, ordinary mass gives opposite motions.
+#verified("interior_ratio", "twin_start", "response", "physical_release")
+
+== A vanishing initial signal
+For the reading $x+s y$ the exceptional condition is $m_1=s(m_0+alpha)$. Then the first momentum row becomes
+$ (m_0+alpha)(dot(x)+s dot(y)) = "push"(-u)-c(3x+17y/4). $
+If $s<17/12$, the initial derivative of the last parenthesis is $(17/4-3s) dot(y)(0)<0$. The right side is therefore strictly positive just after release. This covers both $s=1$ and $s=5/4$, including their exceptional weights.
+#verified("zero_accel_response", "inclusion_motion", "translation_positive")
+
+== Positivity persists for the cumulative quantities
+All four readings are nonzero and the edge compresses on a common open interval after release. Hence all five accumulated losses are strictly positive at every $t>0$, by strict growth first and monotonicity thereafter. The local compressive traces obey the jump and strict entropy conditions. The proof allows instantaneous rates to drop to zero later. Only the initial short interval carries the sign conclusion without further calculation.
+#verified("five_forever", "edge_shock", "ledger")
+
+#let profileplot(title, middle, edge, scale) = block(width: 216pt, height: 88pt, [
+  #place(top + left, dx:0pt, dy:0pt, text(size:10pt,weight:"bold",fill:teal,title))
+  #place(top + left, dx:0pt,dy:19pt,line(length:208pt,stroke:0.4pt+rule))
+  #place(top + left, dx:0pt,dy:40pt,line(length:208pt,stroke:0.65pt+grey))
+  #place(top + left, dx:0pt,dy:74pt,line(length:208pt,stroke:0.4pt+rule))
+  #for j in range(80) {
+    let point(i) = (i*2.6pt,40pt-32pt*(middle+(edge - middle)*calc.pow((i - 40)/40,2))/scale)
+    place(top + left,line(start:point(j),end:point(j+1),stroke:1.4pt+teal))
+  }
+  #for x in (0,104,208) {
+    let y = if x == 104 {middle} else {edge}
+    place(top + left,dx:x*1pt-2pt,dy:38pt-32pt*y/scale,
+      circle(radius:2pt, fill:if y < 0 {rust} else {teal}))
+  }
+])
+#block(above:12pt, grid(columns:(1fr,1fr),column-gutter:16pt,
+  profileplot([Ordinary mass],2.142774,-4.169553,4.2),
+  profileplot([Added weight 5],-0.028348,-0.650324,0.66)))
+#caption[Figure 3.][Change of height against $z in [-1,1]$ at $t=1/4$. The dark line is zero. Each panel has its own vertical scale. The edge drops by about 0.00417 on the left and 0.00065 on the right. Curves use the quadratic profile and rounded endpoint estimates.]
+
+#sc(34, [A time certificate for five losses])
+Evaluate the reduced right side by multiplying the adjugate of $M_alpha$ into the fixed matrix $C^T C$ before substituting intervals for $x,y$. This preserves cancellations. All eleven real components agree with the tested dynamics. First enclose entire swept steps by Section 28. A common constraint on every derivative box then holds at *all* intermediate times.
+#verified("packed_enclosure", "swept_bound", "heat_enclosure")
+
+== Quantitative lower bounds
+Let $k_i>=0$ bound $abs((C dot(V))_i)$ from below on $[0,T]$ and require $dot(u)<=-k_2$ (rows numbered from one). The mean value theorem, zero initial velocity and $c>=1$ give
+$ Q_i (t)>=k_i^2 t^3/3, quad Q_"sh"(t)>= k_2^3 t^4/16 . $
+Indeed, for $r>=0$ the Mach relation gives $"heat"(r)=(3/4)m^2 r^3/(m^2+2)>=r^3/4$ where $m>=1$. For ordinary mass the 512 boxes certify $k=(0.05024,0.09102,0.01389,0.14406)$. With $alpha=1$, the acceleration at the solid label is below $-0.00123$ on the first panel and above $0.00035$ on the last. Continuity rules out a positive lower bound on its magnitude over the full interval.
+#verified("speed_sample", "shock_floor", "five_floors")
+
+== A tighter endpoint without energy cancellation
+In all four runs the certified edge acceleration is negative and total heat is nonnegative. Use the smooth branch $r=-u$, $c=1+Q$ along the path. For each component $g$ on a panel with local time $s in [0,h]$, evaluate
+$ g(0)+h g'(0)+h^2 g''(0)/2 + h^3 [l,u_3]/6, $
+where $l<=g'''(s)<=u_3$ on the open panel. To prove inclusion, replace $0$ by $s$, $h$ by $h-s$ and the interval by either endpoint $j$. The derivative is $(h-s)^2(g'''(s)-j)/2$. Its sign proves the bound, including a one-sided extension at zero.
+
+In the implementation, apply the chain rule to the state field $F$ along each solution. First use $F$ and $D F F$ at the left endpoint. Bound $D^2 F[F,F]+D F(D F F)$ on the entire swept box. The extension to the smooth branch is only needed on the true path. Boxes can straddle the switching set. The box calculations need no simultaneous intermediate time for all components.
+
+#mini[The separate Lean check of #mono("duo_taylor.lean") proves this scalar rule. Differentiating the specific branch, bounding its derivatives and evaluating the panels remain external checks.]
+#longref(12)[#mini[Neher, Jackson and Nedialkov, #link("https://www.cs.toronto.edu/pub/reports/na/Taylor_Models_ODES_2006.pdf")[On Taylor Model Based Integration of ODEs]. Taylor enclosures have a substantial prior literature. Here each scalar remainder uses the previously certified swept box.]]
+
+#sc(35, [Can the smallest heat be resolved?])
+#lead[Four runs.][At each of 16 positive observation times $t=j/64$ through $1/4$, every one of the five lower endpoints exceeds twice the upper bound on the absolute energy discrepancy. This compares separate interval evaluations. The scalar balance alone cannot determine five unknown losses.]
+
+Use the cube and ball moments in Section 28. With $V=pi/48$ one gets $m_0=12+V$, $m_1=16+101V/80$, $m_2=112/5+2879V/1792$. The threshold is $4+21V/80 approx 4.01718058$.
+#table(columns:(.6fr,.8fr,1.7fr,1.7fr),align:center,inset:4pt,
+  [*Weight*],[*Steps*],[*Center height*],[*Edge height*],
+  [0],[512],[$[1.00214277,1.00214278]$],[$[1.99583044,1.99583045]$],
+  [1],[512],[$[1.00048215,1.00048216]$],[$[1.99846775,1.99846776]$],
+  [4],[1024],[$[1.00000929,1.00000930]$],[$[1.99927262,1.99927263]$],
+  [5],[512],[$[0.99997165,0.99997166]$],[$[1.99934967,1.99934968]$])
+#caption[Table 9.][Outward bounds at $t=1/4$ in dimensionless units. Initial heights are 1 and 2. At weight 4, 512 steps failed the first observation's center-loss test. Doubling the panel count resolved it. The failed comparison is also tested.]
+
+== Ordinary mass at the final time
+The full surface error radius is below $9.756 times 10^(-11)$ and the velocity radius below $4.192 times 10^(-10)$ about internal midpoint estimates. The signed energy discrepancy uses $Delta E + Q + R - I$. Its absolute bound falls from $5.208 times 10^(-4)$ to $6.651 times 10^(-10)$ on the same 512 panels. Shock heat lies in $[5.403028,5.403033] times 10^(-7)$. The energy identity is never used to tighten a state box.
+#verified("all_heights", "signed_account")
+
+#table(columns:(1.2fr,1.5fr,1.2fr,1.5fr),align:(left,right,left,right),inset:3.8pt,
+  [*Quantity*],[*Interval*],[*Quantity*],[*Interval*],
+  [Center],[$[23.70953,23.70955]$],[Edge],[$[89.13241,89.13245]$],
+  [Solid label],[$[1.66917,1.66919]$],[Difference],[$[204.77910,204.77912]$],
+  [Shock],[$[0.54030,0.54031]$],[Closure],[$[-0.000666,0.000663]$])
+#caption[Table 10.][All entries in units of $10^(-6)$. Closure is the signed discrepancy. It is excluded from the sum of irreversible losses.]
+
+== Reproducibility and scope
+The solver uses outward intervals at 112 fractional bits. A second implementation integrates the ball slices independently and checks the refined recurrence using 192 fractional bits and normalized power series. These checks do not bound spatial modeling error, identify physical losses from measurements or propagate an interior shock through a vortex.
+
+#longref(13)[#mini[Chiodaroli and Kreml, #link("https://arxiv.org/abs/1704.01747")[Non-uniqueness of admissible weak solutions to the Riemann problem for the isentropic Euler equations]. Their multidimensional Euler examples illustrate why a uniqueness statement depends on the choice of equation and solution class. They concern a different system.]]

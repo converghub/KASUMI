@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[追加慣性と水面の動きを比較](research/records/free_result/duo.html)できます。並進とせん断を許すと、通常の質量だけでは水面の中央が上がり、両端が下がります。追加慣性がある値を超えると中央も下がります。[証明と再現手順](research/records/free_result/README.md#追加慣性を外せる条件と水面の反転)では、解の存在条件と、4条件・64観測での5項の区間評価を扱います。
+
 [水中の球と水面の応答](research/records/free_result/medium.html)では、球の剛性だけを変えて水面を比較できます。[第23〜28節](research/records/free_result/README.md#正則化した連続体の加速と継続)で、正則化した連続体の解が続く条件を証明しました。実証例では変形を1つの振幅に制限し、時間を512分割した計算を独立に検査しています。
 
 [三次元の水槽で固体の反作用を見る](research/records/free_result/sweep.html)と、固体の剛性や初期渦を変えたときの水面変位、5種類の発熱、計算誤差と時間刻みの影響を比較できます。[証明と再現手順](research/records/free_result/README.md#共有四面体格子で固体を加速させる)は更新順を固定した四面体格子を対象にしています。

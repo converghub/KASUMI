@@ -1,5 +1,4 @@
 import medium_system
-import medium_inertia
 import medium_potential
 import medium_tube
 
@@ -14,19 +13,21 @@ variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable (S : System H)
 
 /-- A material test equation. No acceleration operator is assumed. -/
-def Weak (q v : H) (T : ℝ) (x : ℝ → State H) : Prop :=
+def TestMotion (mass : H → H → ℝ) (q v : H) (T : ℝ) (x : ℝ → State H) : Prop :=
   x 0 = start q v ∧ ∀ t ∈ Icc 0 T,
     (x t).1 ∈ Good S.L S.b.region ∧
     HasDerivAt (fun s => (x s).1) (x t).2.1 t ∧
     (∃ a : H, HasDerivAt (fun s => (x s).2.1) a t ∧ ∀ w : H,
-      massForm S.L S.b a w + work S.L S.b (x t).1 w =
+      mass a w + work S.L S.b (x t).1 w =
         ⟪applied S (x t).2.1 (x t).2.2,w⟫) ∧
     HasDerivAt (fun s => (x s).2.2) (changes S (x t).2.1 (x t).2.2) t
+
+def Weak := TestMotion S (bilinear S.inertia)
 
 variable [CompleteSpace H]
 
 def acceleration (y : State H) :=
-  inverseMass S.L S.b (applied S y.2.1 y.2.2 - stress S.L S.b y.1)
+  solveMass S.inertia (applied S y.2.1 y.2.2 - stress S.L S.b y.1)
 
 def field (y : State H) : State H :=
   (y.2.1, acceleration S y, changes S y.2.1 y.2.2)
@@ -35,22 +36,22 @@ theorem field_lip (y : State H) (hy : y ∈ valid S) : NearLip (field S) y := by
   have hs := (stress_lip S.L S.b (q:=y.1) hy).comp
     (smooth_lip (f:=fun z : State H => z.1) (x:=y) contDiff_fst.contDiffAt)
   have ha : NearLip (acceleration S) y :=
-    (smooth_lip (f:=⇑(inverseMass S.L S.b))
-      (inverseMass S.L S.b).contDiff.contDiffAt).comp ((applied_lip S y).sub hs)
+    (smooth_lip (f:=⇑(solveMass S.inertia))
+      (solveMass S.inertia).contDiff.contDiffAt).comp ((applied_lip S y).sub hs)
   exact (smooth_lip (f:=fun z : State H => z.2.1) (contDiff_fst.comp contDiff_snd).contDiffAt).pair
     (ha.pair (changes_lip S y))
 
 theorem acceleration_iff (y : State H) (hy : y ∈ valid S) (a : H) :
-    (∀ w, massForm S.L S.b a w + work S.L S.b y.1 w = ⟪applied S y.2.1 y.2.2,w⟫) ↔
+    (∀ w, bilinear S.inertia a w + work S.L S.b y.1 w = ⟪applied S y.2.1 y.2.2,w⟫) ↔
       a = acceleration S y := by
   constructor
   · intro h
-    apply inverse_unique
+    apply solve_unique
     intro w
     rw [inner_sub_left,stress_work S.L S.b hy]
     exact eq_sub_of_add_eq (h w)
   · rintro rfl w
-    rw [acceleration,inverse_work,inner_sub_left,stress_work S.L S.b hy,sub_add_cancel]
+    rw [acceleration,solve_work,inner_sub_left,stress_work S.L S.b hy,sub_add_cancel]
 
 variable {S} {q v : H} {T t : ℝ} {x y : ℝ → State H}
 

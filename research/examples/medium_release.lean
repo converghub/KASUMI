@@ -15,8 +15,8 @@ theorem quiet_force (S : System H) (hw : ∀ a, S.inlet.wind a = 0) :
 theorem shear_acceleration (S : System H) {q : H} {d : Vec → ℝ}
     (hs : simple S.L q d) (hw : ∀ a, S.inlet.wind a = 0)
     (ha : 0 < S.b.shear {x | d x ≠ 0}) {a : H}
-    (hf : ∀ w, massForm S.L S.b a w + work S.L S.b q w = ⟪applied S 0 0,w⟫) :
-    massForm S.L S.b a q < 0 := by
+    (hf : ∀ w, bilinear S.inertia a w + work S.L S.b q w = ⟪applied S 0 0,w⟫) :
+    bilinear S.inertia a q < 0 := by
   have he := hf q
   rw [quiet_force S hw,inner_zero_left,work,shear_work S.L S.b hs] at he
   linarith only [he,shear_positive S.L S.b hs ha]
@@ -33,7 +33,7 @@ def sensor (c : ℝ) : Port ℝ where
   regular := contDiff_const
 
 def driven (b : Body) (f : ℝ → ℝ) (hf : ContDiff ℝ 2 f) (g : ℝ≥0) : System ℝ :=
-  ⟨shearKernel f hf, b, sensor 1, (fun i => sensor (i.val+1)), g, g.coe_nonneg⟩
+  ⟨shearKernel f hf, b, sensor 1, (fun i => sensor (i.val+1)), g, g.coe_nonneg, baseline _ _⟩
 
 theorem unit_mass (L : Kernel ℝ) (b : Body) (a : ℝ) :
     massForm L b a 1 = a * massForm L b 1 1 := by
@@ -57,7 +57,8 @@ theorem start_falls (hp : 0 < b.shear {x | deriv f (x 0) ≠ 0}) {x : ℝ → St
   rw [hx.1] at he
   have hm := shear_acceleration (driven b f hf g) (simple_profile f hf)
     (fun _ => rfl) hp (a:=a) he
-  rw [unit_mass] at hm
+  change bilinear (baseline (shearKernel f hf) b) a 1 < 0 at hm
+  rw [baseline_form,unit_mass] at hm
   refine ⟨a,?_,hd⟩
   by_contra! h
   exact not_le.mpr hm (mul_nonneg h ((sq_nonneg _).trans (mass_lower _ _ _)))
