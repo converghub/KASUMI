@@ -16,13 +16,13 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. After an instability test and a sharp cell estimate, Sections 17–22 prove solvability of a moving mesh with shock loading and five heat channels.]
+#lead[Main result.][We characterize straight motion and solve a moving mesh with shock loading. Sections 23–28 derive a separate continuum law with regularized inertia, an exact continuation criterion and a global solution for triangular deformations.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
 
 == What can vary
-The internal partition can be any measurable one. The outer region is compact and equals the closure of its interior. The load is uniform, the pressure law is common to all three materials and a single motion transports them. The solid supports shear in the equations. Its shear stress vanishes almost everywhere with respect to the shear measure along the constructed straight paths.
+The internal partition can be any measurable one. The outer region is compact and equals the closure of its interior. For straight motion, the load is uniform and one pressure law applies to all three materials. The solid supports shear in the equations. Its shear stress vanishes almost everywhere with respect to the shear measure along the constructed straight paths.
 
 #verified("coasting_iff", "must_change", "flow_iff", "interface_certificate")
 #mini[Research preprint. AI assisted the mathematics, implementation and exposition. No priority claim.]
@@ -557,3 +557,131 @@ Shared nodes carry one velocity. The two interface channels measure tangential d
 #ref(9)[For continuum results, Kampschulte et al. construct #link("https://arxiv.org/abs/2304.11809")[weak solutions allowing contact] under different constitutive laws. For the full Euler equations Klingenberg et al. show #link("https://arxiv.org/abs/1912.13074")[nonuniqueness with shocks] for multidimensional Riemann data. Neither result decides uniqueness of a continuum limit of the present mesh.]
 
 #mini[Reproduce Tables 5–6 with #mono("python -m solvers.sweep --controls --refine") and Table 7 with #mono("python -m tests.study_sweep") in the CAE directory. The Lean record checks the supplied integer bounds for all six steps and forty comparisons. The study and time refinement are numerical checks.]
+
+#sc(23, [Which inertia controls a material point?])
+#set text(size:12.3pt)
+#set par(leading:9.6pt,spacing:11pt)
+Use the compact reference region $K subset RR^3$ and measurable partition of Section 2. Let $m$ be the reference mass, with the liquid and solid excesses, and $mu$ the rigidity-weighted volume on the solid. They play different roles. A liquid label carries inertia even where $mu$ vanishes.
+
+== Admissible motions
+Choose a real Hilbert space $H$ and three $C^2$ maps $e_i: RR^3 arrow.r H$. For $q,v in H$ define
+$ u_i (q,X) = ⟨ e_i (X),q ⟩, quad chi_q (X)=X+u(q,X), quad F_q = I+nabla_X u(q,X). $
+The configuration domain consists of $q$ with $J_q = det F_q >0$ at every $X in K$. This is open by compactness. The representation allows infinitely many modes. The functionals for displacement and gradient are inner products with $e_i$ and $partial_j e_i$ respectively. Their range and the kinetic cost depend on the choice of $e_i$ and $H$. We do not assume that every displacement is represented or that the representation is faithful.
+
+#lead[Mass form.][
+$ M(v,w)=⟨ v,w ⟩ + integral_K u(v,X) dot u(w,X) dif m(X). $
+The extra inner product changes the inertial law. It gives $M(v,v) >= norm(v)^2$. The integral of rank-one operators is bounded. Lax–Milgram gives a unique inverse with operator norm at most one.]
+#verified("mass_energy", "mass_coercive", "inverse_work", "inverse_bound")
+
+== Why the extra term matters
+For an arbitrarily small $a>0$ try the transverse test field
+$ u_1 (X)=a sin(n(X_0-P_0)), quad u_0=u_2=0. $
+Its ordinary kinetic cost is at most $a^2 m(K)/2$. Its shear at $P$ is $a n$, with $J=1$ everywhere. Moving the same ripple to component zero and choosing $n=-2/a$ gives $J(P)=-1$. No fixed mass-norm representer for the point derivative works on all these fields. This obstruction concerns estimates on test fields. It does not establish failure of the unregularized dynamics.
+#verified("small_inversion", "shear_below_energy", "no_mass_representer")
+
+== A separate obstruction to uniqueness
+The earlier thermal model in #mono("continuum_barrier.lean") allows $w'=2 A' sqrt(w)$ with a prescribed nonnegative onset $A$. Both $w=0$ and $w=A^2$ solve it from the same zero data. They even agree on all eight aggregate readings in the constructed example. The present force law is locally Lipschitz and omits this exchange rule. Its uniqueness conclusion cannot cover that larger class.
+
+#block(above: 10pt, grid(columns:(28pt,1fr), [#head("[10]")], [Liu and Younes, #link("https://arxiv.org/abs/2501.04031")[A continuous scale space of diffeomorphisms], also use Hilbert spaces of vector fields. Their deformation matching problem differs from the reference-coordinate acceleration law here.]))
+
+#sc(24, [An equation tested against material fields])
+Let $s=op("tr")(F^T F)$ and $J=det F$. The pressure term includes the fixed external pressure potential. The energy and its work against $w in H$ are
+$ W(q)=integral_K p(J^(-1)+J) dif X + integral_K s(s-3J^(2/3))/3 dif mu, $
+$ cal(P)(q,w) = integral_K P_p : nabla u(w) dif X + integral_K P_s : nabla u(w) dif mu. $
+Here $P_p,P_s$ are the respective derivatives with respect to $F$. Both terms in $W$ are nonnegative. Differentiating under the integrals gives $dot(W)=cal(P)(q,v)$ when $dot(q)=v$. The stress representative $G$ satisfies $⟨ G(q),w ⟩=cal(P)(q,w)$.
+#verified("density_rate", "stress_work", "stored_rate", "stored_nonneg")
+
+== Loading and losses
+Each observation uses a $C^1$ vector $b(X) in H$ and a finite measure supported on a compact set. Write $l_b (v)=⟨ b(X),v ⟩$. For the inlet let $r=U-l_b (v)$ with prescribed $C^1$ wind $U$. Integrate the push, shock heat, reversible part and supply of Section 18. The load is $L(v)=integral "push"(r)b dif nu$. The inlet is a local receiver law with no upper speed cutoff. If $r<=0$, the receiver is inactive. At positive $r$ the shock-relative upstream Mach number is
+$ (3r + sqrt(9r^2+16))/4 > 1 . $
+This parameter does not specify the Mach field in the interior.
+
+For four further observations integrate $l_i (v)b_i$ to obtain $D_i (v)$, and $l_i (v)^2$ to obtain $d_i (v)$. Let $Q$ be the sum of the five accumulated losses and $c=1+g max(Q,0)$ with $g>=0$. Starting all accounts at zero, solve
+$ M(dot(v),w)+cal(P)(q,w)=⟨ L(v)-c sum_i D_i (v),w ⟩ quad (forall w in H), $
+$ dot(Q)_i = c d_i (v), quad dot(Q)_"sh" = integral "heat"(r) dif nu . $
+Accumulate recoverable compression $R$ and supplied work $I$ separately. The five rates are nonnegative. This choice couples the total loss back to motion. No temperature equation is postulated. Testing by $v$ gives the exact identity
+$ [M(v,v)/2 + W(q)]_0^t + Q(t) + R(t) = I(t). $
+#verified("weak_iff", "applied_power", "conserved", "ledger")
+
+#mini[All phases use one placement. The momentum balance uses the selected test space. The inlet traces impose no interior wave propagation or independent gas and liquid velocities.]
+
+#sc(25, [The precise obstruction to continuation])
+#lead[Theorem.][For any positive initial determinant and any velocity in $H$, the tested equation has a local solution. Solutions agree wherever their forward time intervals overlap. Failure of existence through a finite $T>=0$ is equivalent to the following event.]
+
+There are $0 < b <= T$, a solution on $[0,b)$, a limit $q(t) arrow.r a$ in $H$ as $t arrow.r b^(-)$, and at least one *fixed label* $P in K$ with $J_a (P)=0$. This is a criterion along a trajectory. It does not predict collapse from initial geometry alone. The result imposes no smallness assumption on initial velocity, and gives no uniform lower bound on lifetime as velocity grows.
+#verified("continuous_motion", "collapse_iff", "continue_placement")
+
+== Proof
+Compactness in the labels makes the local Lipschitz constants uniform under integration, including the switch at zero compression. Invert $M$ and apply local Banach-space existence and uniqueness. Write $C$ for the integral of the inlet ceiling of Section 19 over the inlet measure. With $E_0=M(v_0,v_0)/2+W(q_0)$ we have
+$ norm(v) <= V = sqrt(2(E_0+T C)), quad Q <= E_0 + T C. $
+Bounded velocity gives the limiting placement. If its determinant stays positive, the stress remains bounded near the limit. The probes are bounded in the labels, so the loads and rates are bounded even in infinite dimension. Acceleration and all accounts now have bounded rates. Their limits allow a local restart. Conversely, a solution through a collapse would agree before $b$ and inherit the zero determinant by continuity.
+#verified("field_lip", "ports_bounded", "continue_path", "control")
+
+== Two useful consequences
+It suffices that the closed ball of radius $V T$ about $q_0$ lie in the configuration domain. Positive determinant alone does not exclude overlap. A strictly positive initial lower bound on the ratio of image distance to reference distance persists locally, even for a nonconvex body.
+
+If $e_i (X)$ depends only on coordinates with index below $i$, the gradient is triangular with diagonal one. Recovery of labels in coordinate order proves injectivity for all amplitudes. A single trajectory exists for all forward times and transports common phase boundaries exactly. Indeed, compactness gives the image of each closure. For disjoint labels, intersecting two closures gives the common boundary, and injectivity permits intersection before mapping.
+#verified("horizon", "stable_separation", "global_interfaces")
+
+#sc(26, [From a weak residual to a field bound])
+Write $x=(q,v,z)$ with the seven accumulated entries in $z$. Use a maximum norm across blocks and accounts. A continuous trial $y$ with right derivative $d$ can be checked without knowing an exact trajectory. At each instant require the kinematic and account residuals to be at most $epsilon$ in norm, and require
+$ abs(M(d_v,w)+cal(P)(y_q,w)-⟨ L-c sum_i D_i,w ⟩)
+    <= epsilon norm(w) quad (forall w in H). $
+Loads and rates use the trial state. Testing with the acceleration error and using coercivity gives $norm(d-f(y))<=epsilon$ for the state field $f$.
+#verified("defect_bound", "approximate")
+
+== What a finite test can miss
+With an orthonormal family, the squared dual residual is the sum of the observed squares plus the squared norm in the orthogonal complement. A bound on this last term is necessary in general. To see why, choose a vector orthogonal to all test directions and apply the inverse mass operator to it. Scale this change of acceleration without changing any of the tested inner products. In infinite dimension any finite set of test directions can give zero residuals, even with exact kinematics and accounts, while the error in the derivative is arbitrarily large.
+#verified("projected_norm", "defect_of_projection", "insufficient_tests")
+
+== Existence and error on the same interval
+Suppose the initial mismatch is at most $delta$, and $f$ has Lipschitz constant $k$ on a valid set containing every closed radius-$r$ ball about $y(t)$. Put
+$ B(t)=delta exp(k t) + epsilon (exp(k t)-1)/k, quad B(t) = delta + epsilon t " if " k=0 . $
+If $B(T)<=r$ with $r>0$, there exists a unique solution through $T$ and $norm(x(t)-y(t))<=B(t)$. The proof first retracts onto the moving balls. Radial retraction costs a factor of two in the Lipschitz estimate for the auxiliary field. It never increases distance to the center, so the comparison retains the original exponent $k$.
+#verified("tube_path", "tube_bound", "certified")
+
+A common bound $A$ for the three evaluation vectors and their nine derivatives gives $A B(t)$ for placement, velocity and both spatial gradients at every label, in component maximum norms. With injective placements the same distance reaches a corresponding point on the other common boundary. A signed energy discrepancy is recorded separately. It cannot identify the cause of heating.
+#verified("all_labels", "moving_front", "signed_account")
+
+#sc(27, [Can shear alone start the motion?])
+Use the reference cube $[-1,1]^3$ with water below $X_1=0$ and a solid ball of radius $1/4$ centered at $(-1/2,-1/2,0)$. The gas, water and solid densities are $1,2,3$. Set $p=1$ and use unit solid rigidity. Choose $H=RR$ with a single transverse mode
+$ chi_q (X)=(X_0, X_1+q(1+X_0^2), X_2), quad q(0)=1, quad v(0)=0 . $
+The unit determinant eliminates the volumetric stress in the test along this mode. This is a *prestrained* initial condition. The water surface is already curved at release. The whole body, including its outer boundary, is free to move within this family. Section 25 applies for all forward times.
+
+== A strict comparison
+For simple shear of slope $d$, the stress work in the displacement direction is
+$ integral_K (2 + 4 d^2/3)d^2 dif mu. $
+Here $d=2X_0$ initially. The expression is positive since the slope is nonzero on an open part of the solid. With zero incident speed, the applied force vanishes at rest. Consequently $M(dot(v)(0),1)<0$. The amplitude starts falling. Setting only rigidity to zero leaves the same configuration stationary at all times.
+#verified("shear_work", "immersed", "start_falls", "no_motion")
+
+#lead[Interface signal.][For all sufficiently small positive times the entire common boundary trace $(z,q(t)(1+z^2),0)$, $abs(z)<=1$, lies strictly below its stationary counterpart. Both solutions have unit determinant.]
+#verified("bent_surface", "water_signal", "triangular_volume")
+
+== What causes the five positive entries?
+Use unit point measures with inlet reading $v$ and four readings $i v$ for $i=1,2,3,4$. The respective damping rates are $c i^2 v^2$. These are proportional channels, so the experiment does not identify four independent physical mechanisms. The fifth rate comes from compression at $r=-v>0$. Its local piston traces satisfy the jump and entropy tests with Mach greater than one. The normal in the one-dimensional piston problem is a local coordinate. It is not mapped to the normal of the curved water surface. There is no proof of vortex interaction here. The moving-mode calculation and the mesh experiment of Section 21 are separate. Even at zero wind its supply rate is $r(1-"push"(r))/2$ on this branch.
+#verified("release", "active_shock", "sensor_loss")
+
+#sc(28, [Enclosing the water surface in time])
+For $f=1+X_0^2$ define $M=1+integral f^2 dif m$, $A=integral 8X_0^2 dif mu$ and $B=integral (64/3)X_0^4 dif mu$. The spatial equation reduces exactly to
+$ dot(q)=v, quad M dot(v) = "push"(-v)-30c v-A q-B q^3 . $
+Subtracting the pressure constant leaves mechanical energy $M v^2/2+A q^2/2+B q^4/4$. Include all seven accounts when advancing this equation.
+#verified("mode_mass", "mode_work", "reduced", "reduced_energy")
+
+== Proof of the time step
+For every starting state in $X$, enclose all rates on an open set $U ⊇ X$ in a closed convex set $D$. Check $X+s D ⊆ U$ for $0<=s<=h$ and $X+h D ⊆ V$. At a first exit, the average rate up to that time still lies in $D$. This places the endpoint inside $U$, a contradiction. Iteration proves membership in the final box. An amplitude radius $rho$ gives $2rho$ for the placement and shear errors throughout the cube.
+#verified("step_enclosure", "validated_motion", "surface_error")
+
+== Numerical replay at time $1/2$
+Take $g=1$. The half-cube of water adds one mass unit per volume, then the ball adds one more. The ball has volume $pi/48$, with coordinate moments $21/80$ and $731/8960$ of orders two and four. Thus $M=117/5+2879pi/(48 ⋅ 1792)$, $A=7pi/160$, $B=731pi/20160$. Python uses outward rounding in units of $2^(-112)$.
+#table(columns:(.8fr,1.7fr,1.1fr,1.1fr),align:center,inset:5pt,
+  [*Steps*],[*Central height*],[*Position*],[*Velocity*],
+  [32],[$[0.998858,0.998971]$],[$1.127 times 10^(-4)$],[$1.496 times 10^(-4)$],
+  [128],[$[0.998900,0.998929]$],[$2.809 times 10^(-5)$],[$3.730 times 10^(-5)$],
+  [512],[$[0.998911,0.998919]$],[$7.019 times 10^(-6)$],[$9.321 times 10^(-6)$])
+#caption[Table 8.][Conservative displays of endpoint intervals and maximum errors about the unrounded midpoint estimates, in dimensionless units. The full field uses a single mode.]
+
+Shock heat lies in $[2.258,2.292] times 10^(-9)$ at 512 steps. The signed balance interval extends to about $± 5.33 times 10^(-6)$. Its width precludes recovering this heat from a net imbalance. The inlet law supplies the separate estimate.
+
+A second integrator (DOP853) gave values inside all 153 reported state intervals on the finest run. An independent rational replay checked all 512 boxes. It recomputed the moment brackets with a different series for $pi$ and used rational bounds on every square root.
+
+#block(above:10pt)[#mini[Run #mono("python -m solvers.medium") in the CAE directory. Lean verifies reduction to integral coefficients and the real enclosure theorem. Evaluation of the moments and all integer panel checks take place outside Lean. No convergence to an unregularized flow is inferred.]]

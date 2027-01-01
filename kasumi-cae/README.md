@@ -49,6 +49,21 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 連続時間で球の弾性と水面の動きを比べる
+
+[水中の球の断面を開く](../research/records/free_result/medium.html)と、時刻と奥行きを変えられます。初めから変形のある水槽について、剛性があるときとないときで中央の水面の高さを比較します。局所的な圧縮による加熱と4つのモデル散逸、可逆圧縮、供給仕事、収支差を表示します。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.medium --out build/lake
+build/runtime/bin/python -B -m tests.check_medium build/lake
+open build/lake/medium.html
+```
+
+`medium.json` に整数単位の区間、`panels.jsonl` に512ステップの区間と終点を保存します。独立検査には後者も必要です。出力先は専用のフォルダを指定してください。既存の同名ファイルを更新します。
+
+この研究用CLIは三次元物質領域の変形を1つの振幅に制限します。[正則化した連続体の定理と検証範囲](../research/records/free_result/README.md#正則化した連続体の加速と継続)を参照してください。四面体計算とは異なる実証例です。表示した幅にはこのモデルを選んだことによる誤差を含みません。
+
 ## 四面体で固体の反作用を調べる
 
 [三次元の実行例](../research/records/free_result/sweep.html)を手元で開くか、次を `kasumi-cae` で実行する。出力先には新しいフォルダ名を指定する。

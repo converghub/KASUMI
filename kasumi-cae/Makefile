@@ -51,6 +51,10 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m solvers.medium --out build/lake-replay
+	$(PY) -W error -m tests.check_medium build/lake-replay
+	cmp build/lake-replay/medium.json ../research/records/free_result/medium.json
+	cmp build/lake-replay/medium.html ../research/records/free_result/medium.html
 	$(PY) -W error -m solvers.sweep_lean --view ../research/records/free_result/sweep.html < ../research/records/free_result/sweep.json | cmp - ../research/examples/sweep_record.lean
 	$(PY) -W error -m solvers.material | $(PY) -W error -m solvers.material_lean | cmp - ../research/examples/material_record.lean
 	$(PY) -W error -m solvers.material_cells_lean | cmp - ../research/examples/material_measurements.lean
