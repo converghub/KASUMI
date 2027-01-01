@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][For every continuously differentiable initial velocity field we give a necessary and sufficient test for straight motion over a positive time interval. For a smaller class of velocities we prove uniqueness among motions that can accelerate. The time interval is sharp.]
+#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. For two approaching cubes, the precise endpoint depends on how one treats surface contact.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -131,7 +131,100 @@ For the cell $[0,1/8]$, point P has $y=1/16$. At the final time the position err
 #ref(1)[Breit, Kampschulte and Schwarzacher obtain existence up to collision for a viscous compressible fluid and a viscoelastic solid. #link("https://arxiv.org/abs/2108.03042")[arXiv 2108.03042].]
 #ref(2)[Kampschulte, Muha and Trifunović construct global weak solutions allowing contact and a defect measure. #link("https://arxiv.org/abs/2304.11809")[arXiv 2304.11809].]
 
-#lead[Verification.][Lean 4.19.0 replayed 46 modules, including 229 named results in the new sources. The index and the independent replay receipt are in #mono("records/free_result").]
+#lead[Verification.][Lean 4.19.0 replayed 76 modules with 501 named theorems. The article indexes 340 of them. The index and the independent replay receipt are in #mono("records/free_result").]
 The common material map here excludes slip and phase change. The model leaves shear-driven solid motion, shock interaction, thermal coupling and continuation with contact forces unresolved.
 
 #mini[Reproduction from the research directory · #mono("python3 -B verify_example.py free_result")]
+
+#set par(leading:10.8pt,spacing:12pt)
+#sc(7, [A sharp interval for a single velocity])
+In this section an #emph[evolution] satisfies Section 2, has initial velocity $u$ and has jointly continuous placement and velocity in time and label. We call it #emph[admissible] if every pair of coincident labels carries the same velocity. This extra condition allows coincident labels in principle. It makes no assumption on acceleration.
+
+Let $K$ be nonempty, $u in C^1 (RR^3,RR^3)$ and $A=D u$. Impose the following local hypotheses. The neighbourhoods need not be connected.
+
+#block(inset:8pt,fill:tint)[
+  Near $K$, the characteristic polynomial of $A$ is $(z-c)^3$. \
+  Near the closure of the solid, $A=c I_3$.
+]
+
+#lead[Theorem 3.][Fix $T>=0$. An admissible evolution exists on $[0,T]$ precisely under the following two conditions.
+$ 1+c T > 0, quad Y-X != t (u(X)-u(Y)) $
+The second test ranges over distinct $X,Y in K$ and $0 <= t <= T$. On this interval #emph[every] evolution with these initial data has $chi=X+t u(X)$ and $v=u(X)$ on $K$.]
+#verified("local_existence", "rigidity", "lifespan", "unique", "well_posed_iff")
+
+#proof[Write $Phi_t (X)=X+t u(X)$. If both conditions hold, Section 4 gives an evolution and $Phi_t$ is injective. For necessity compare the candidate with this prediction. The times when both fields match on $K$ form a closed set containing zero. At such a time $a$, recovery of the spatial derivative gives $J=lambda^3$ almost everywhere. Positivity forces $lambda>0$. If two predicted positions agree, the single velocity condition gives equal initial velocities, hence equal labels. Section 8 now propagates agreement to the right. Continuous induction gives agreement through $T$. For any competitor one can instead use injectivity of the prediction at each earlier time. This argument even reaches a first collision when injectivity holds only before the endpoint.]
+
+The neighbourhood conditions are stronger than the almost-everywhere test of Section 4. They allow the use of a comparison field on trajectories that have not yet been identified. The result does not assume the drift identity in Section 5.
+
+== Which interfaces are determined?
+Agreement is pointwise on every occupied label. For measurable $B subset K$, its volume scales by $lambda^3$. For arbitrary subsets of $K$, intersections of their boundaries are carried to intersections of the transported boundaries. These are topological boundaries. No normal trace is prescribed on a rough phase mask.
+#verified("closed_times", "injective", "restart", "phases")
+
+#sc(8, [Why acceleration cannot avoid contact])
+At a time of agreement with positive scale and injective $Phi_a$, the map $(t,X) mapsto (t,Phi_t (X))$ has invertible derivative on the compact slice. A neighbourhood of this slice admits a common inverse. Extend the recovered velocity by a smooth cutoff to a $C^1$ field $w$ with $w(t,Phi_t (X))=u(X)$ locally.
+#verified("compact_inverse", "chart", "open_chart", "field_laws", "tube")
+
+Straight trajectories give $partial_t w+D w thin w=0$. The identity
+$ (I_3+s D w)(I_3+t A)=I_3+(t+s) A $
+at corresponding points implies $"div" w=3 h$ and, near solid particles, $D w=h I_3$. The inverse is open locally. Compactness and continuity put the actual particles in the same neighbourhoods for a short time. This step uses both neighbourhood hypotheses of Section 7.
+
+== A comparison estimate on actual trajectories
+In the next formulas evaluate $w$ at $(t,chi(t,X))$. Put $H_w=integral abs(v-w)^2/2 thin d m$ and $R=H_w+E+V$, with $E,V$ from Sections 2 and 3. All three terms are nonnegative. Differentiate the cross term and the square of the test velocity by separating the time parameter of each test from the time of the evolution. Before estimating, the comparison reads
+$ R=W-integral v dot w thin d m+ integral abs(w)^2/2 thin d m-2 P_0/lambda^3 . $
+The pressure contribution combines with the derivative of the last term. For the solid use #box[$P:F=4e$]. The balance laws give
+$ R' <= 4h E - 3h V +
+  integral (w-v) dot D w (v-w) thin d m. $
+#verified("momentum_test", "relative_rate", "elastic_power", "pressure_power", "work_rate")
+
+On a compact time interval with these field identities, take $L$ to bound both $4 abs(h)$ and six times the spatial operator norm of $D w$ on occupied trajectories. The latter uses the maximum norm on coordinates. Then $R'<= L R$. Integration gives
+$ R(t) <= exp(L(t-a)) R(a) . $
+#verified("split", "comparison_bound", "stability", "recover_velocity", "recover_path")
+
+At agreement the initial discrepancy for this estimate is zero. The volume and elastic terms vanish by recovery of the deformation gradient. Continuity and the mass support give $v=w$ at every particle. The material derivative of $w$ is now zero along those trajectories. Thus velocity stays fixed and positions stay on the predicted paths. This proves the continuation step. The constant above can depend on the competing trajectory.
+
+#sc(9, [Two different answers at first contact])
+Use two cubes of half-width one centred at $-2 e_1$ and $2 e_1$ in the same material region, with arbitrary measurable phases. Set $p=1$, $c=0$ and take unit shear stiffness. On neighbourhoods of the left and right cubes set $u=U e_1$ and $u=-U e_1$, respectively, with $U>=0$. A smooth transition fits in the gap.
+
+#lead[Sharp endpoints.][A single velocity is possible exactly for $T U<1$. If the two interiors must remain disjoint but their surfaces may touch with different velocities, the criterion is $T U<=1$. For this second test, when $U>0$ and $T>1/U$, require a space-time $C^1$ placement near both face centres at contact.]
+#verified("until_contact", "two_velocities", "touch_interval", "contact_alternatives")
+
+#proof[For $U>0$ separation holds before $a=1/U$. By Section 7 all evolutions agree through $a$. The labels $plus.minus e_1$ then reach the origin with opposite velocities. For the interior test, the occupied space-time slab up to contact uniquely determines the derivative of the continuation at each face centre $X$. It sends $(r,Z)$ to $(r,Z+r u(X))$. A local inverse therefore assigns the origin a label $X-(t-a)u(X)+o(t-a)$ in each cube. For small positive $t-a$, the ball of radius $(t-a)U$ about the linear prediction lies inside that cube. Continuity of the inverse puts a whole neighbourhood of the origin in both images. Conversely translation has disjoint interiors up to and including contact.]
+#verified("face_derivative", "entry_curve", "enter", "inward", "overlap", "separate_interiors")
+
+== The role of Mach number
+The initial fluid densities are 1 and 2. From $p(rho)=(rho/rho_0)^2$ the initial sound speed is $sqrt(2/rho_0)$. For any chosen fluid take $U=M sqrt(2/rho_0)$ with arbitrary $M>=0$. The two initial Mach numbers for the common speed are $U/sqrt(2)$ in gas and $U$ in water. No shock forms inside these translating cubes.
+#verified("fluid_mass", "pressure_eq", "sound_spec", "mach_interval", "phase_ratios")
+
+#tight[
+#table(columns: (1.2fr,1fr,1.1fr,1.5fr,1.6fr),align:center,stroke:none,inset:6pt,
+  fill:(x,y)=>if y==0 {tint},
+  [Speed $U$],[Time $T$],[Gap],[One velocity],[Disjoint interiors],
+  [3],[$1/4$],[$1/2$],[Yes],[Yes],
+  [3],[$1/3$],[0],[No],[Yes],
+  [3],[$1/2$],[Undefined],[No],[No],
+)
+]
+#caption[Table 1.][All tests cover the closed interval from zero. The balances alone allow crossing. These criteria leave impulsive contact and constitutive impact laws open.]
+
+#sc(10, [Two successive shears on one grid])
+Let $g(r)=max(r,0)^2$ and
+$ u(X)=c X+(g(X_2),g(X_3),0). $
+The gradient is triangular. Put the closed solid in $X_2<0$, $X_3<0$. The shift identity of Section 5 fails for the drift at $(0,0,1)$. Successive recovery of coordinates 3, 2 and 1 proves injectivity whenever $lambda>0$.
+#verified("no_launch", "separated", "collapse_barrier", "shear_interval", "shear_admissible")
+
+#lead[All evolutions with these data.][Existence is equivalent to $1+c T>0$. All evolutions have the same placement and velocity on occupied labels. Even a competitor allowing multiple velocities would have to agree at the first zero of $lambda$, contradicting $J>0$ almost everywhere.]
+
+== A bound from four samples
+Interpolate the two nonlinear terms independently on intervals of widths $r_2,r_3$. Allow absolute error at most $eta$ in each of the four end values. In the maximum norm the velocity error at any occupied label is bounded by
+$ R_"grid" = max(r_2^2,r_3^2)/4 + eta . $
+The position error is at most $t R_"grid"$. The weights are nonnegative and sum to one. With exact samples both bounds are attained at the two midpoints for intervals on the nonnegative half-line.
+#verified("transverse_norm", "pointwise_sharp", "nodal_bound", "double_shear_certificate")
+
+In the cube $[-1,1]^3$ put the solid in $[-3/4,-1/4]^3$ and water in $X_1<=0$ outside it. Set $c=1$, $t=1/2$ and $r_2=r_3=1/8$. At the transported water surface label $(0,1/16,1/16)$ the errors are $1/256$ in velocity and $1/512$ in position. The solid volume factor is $27/8$. The CAE example uses 4,096 hexahedra.
+
+== From solver output back to Lean
+The program emits the sampled velocity $(1/128,9/128,1/16)$ and position $(1/256,25/256,3/32)$. The generated proposition checks these fractions, the time, cell width, dilation, volume factor, attained errors and both bounds for every label in matching cells. It uses the same material problem. The proof covers real interpolation arithmetic. File conversion, display rounding and time stepping remain outside the theorem.
+#verified("readout", "checked_sample")
+
+#ref(3)[Klingenberg, Kreml, Mácha and Markfelder show nonuniqueness for multidimensional full Euler Riemann problems with shocks. #link("https://arxiv.org/abs/1912.13074")[arXiv 1912.13074]. The solution concept differs from the material model here.]
+#mini[Examples from the CAE directory · #mono("python -m solvers.horizon_shear --help") #linebreak()Contact test · #mono("python -m solvers.horizon --help")]

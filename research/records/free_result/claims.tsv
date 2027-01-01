@@ -228,3 +228,114 @@ theorem	module	declaration
 6. Grid and synthesis	free_result	Kasumi.FreeBoundary.must_change
 6. Grid and synthesis	free_result	Kasumi.FreeBoundary.flight_iff
 6. Grid and synthesis	free_result	Kasumi.FreeBoundary.interface_certificate
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.Data.compatible
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.Match.gradient
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.Match.positive
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.Match.stored
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.Match.volume
+7. Lifespan	horizon_start	Kasumi.FreeBoundary.Horizon.closed_times
+8. Relative energy	horizon_energy	Kasumi.FreeBoundary.Horizon.space_time_split
+8. Relative energy	horizon_energy	Kasumi.FreeBoundary.Horizon.time_slice
+8. Relative energy	horizon_energy	Kasumi.FreeBoundary.Horizon.material_test
+8. Relative energy	horizon_energy	Kasumi.FreeBoundary.Horizon.momentum_test
+8. Relative energy	horizon_energy	Kasumi.FreeBoundary.Horizon.relative_rate
+8. Relative energy	horizon_work	Kasumi.FreeBoundary.Horizon.normD_cont
+8. Relative energy	horizon_distance	Kasumi.FreeBoundary.Horizon.split
+8. Relative energy	horizon_distance	Kasumi.FreeBoundary.Horizon.zero_iff
+8. Relative energy	horizon_distance	Kasumi.FreeBoundary.Horizon.comparison_bound
+8. Relative energy	horizon_transport	Kasumi.FreeBoundary.Horizon.elastic_power
+8. Relative energy	horizon_transport	Kasumi.FreeBoundary.Horizon.pressure_power
+8. Relative energy	horizon_transport	Kasumi.FreeBoundary.Horizon.transport_point
+8. Relative energy	horizon_transport	Kasumi.FreeBoundary.Horizon.transport_integral
+8. Relative energy	horizon_transport	Kasumi.FreeBoundary.Horizon.work_rate
+8. Relative energy	horizon_stability	Kasumi.FreeBoundary.Horizon.stability
+8. Relative energy	horizon_stability	Kasumi.FreeBoundary.Horizon.recover_velocity
+7. Lifespan	horizon_inverse	Kasumi.FreeBoundary.Horizon.sweep_c1
+7. Lifespan	horizon_inverse	Kasumi.FreeBoundary.Horizon.sweep_regular
+7. Lifespan	horizon_inverse	Kasumi.FreeBoundary.Horizon.open_chart
+7. Lifespan	horizon_inverse	Kasumi.FreeBoundary.Horizon.compact_inverse
+7. Lifespan	horizon_inverse	Kasumi.FreeBoundary.Horizon.chart
+7. Lifespan	horizon_gradient	Kasumi.FreeBoundary.Horizon.placement_det
+7. Lifespan	horizon_gradient	Kasumi.FreeBoundary.Horizon.chart_spectrum
+7. Lifespan	horizon_gradient	Kasumi.FreeBoundary.Horizon.chart_spherical
+7. Lifespan	horizon_gradient	Kasumi.FreeBoundary.Horizon.material_const
+7. Lifespan	horizon_gradient	Kasumi.FreeBoundary.Horizon.field_laws
+7. Lifespan	horizon_tube	Kasumi.FreeBoundary.Horizon.compact_time
+7. Lifespan	horizon_tube	Kasumi.FreeBoundary.Horizon.near_field_laws
+7. Lifespan	horizon_tube	Kasumi.FreeBoundary.Horizon.tube
+7. Lifespan	horizon_restart	Kasumi.FreeBoundary.Horizon.constant_on
+7. Lifespan	horizon_restart	Kasumi.FreeBoundary.Horizon.recover_path
+7. Lifespan	horizon_restart	Kasumi.FreeBoundary.Horizon.restart
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.single_of_inj
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.Match.injective
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.rigidity
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.launch
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.Admissible.exact
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.Admissible.injective
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.lifespan
+7. Lifespan	horizon_criterion	Kasumi.FreeBoundary.Horizon.unique
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.components
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.smooth
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.gradient
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.data
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.position
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.injective
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.separated
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.not_shift
+10. Double shear	horizon_shear	Kasumi.FreeBoundary.Horizon.Shear.no_launch
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.local_existence
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.image_eq
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.phases
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.collapse_barrier
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.shear_interval
+7. Lifespan	horizon_domains	Kasumi.FreeBoundary.Horizon.shear_admissible
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.transverse_norm
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.profile_error
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.pointwise_error
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.pointwise_bound
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.pointwise_sharp
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.sampled_bound
+10. Double shear	horizon_grid	Kasumi.FreeBoundary.Horizon.Shear.nodal_bound
+10. Double shear	horizon_demo	Kasumi.FreeBoundary.Horizon.submerged
+10. Double shear	horizon_demo	Kasumi.FreeBoundary.Horizon.in_box
+10. Double shear	horizon_demo	Kasumi.FreeBoundary.Horizon.interface
+10. Double shear	horizon_demo	Kasumi.FreeBoundary.Horizon.sharp_demo
+9. Contact	horizon_entry	Kasumi.FreeBoundary.Horizon.entry_curve
+9. Contact	horizon_entry	Kasumi.FreeBoundary.Horizon.entry_image
+9. Contact	horizon_entry	Kasumi.FreeBoundary.Horizon.enter
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.norm_e
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.faces
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.nonempty
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.gap
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.left
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.right
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.speed
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.flat
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.data
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.impact
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.before
+9. Contact	horizon_contact	Kasumi.FreeBoundary.Horizon.Boxes.separated_iff
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.face_derivative
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.inward
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.until_contact
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.two_velocities
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.interior_after
+9. Contact	horizon_overlap	Kasumi.FreeBoundary.Horizon.Boxes.overlap
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.interval
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.fluid_mass
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.pressure_eq
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.compression_eq
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.pressure_rate
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.reference_rate
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.sound_spec
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.fluid_sounds
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.initial_ratio
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.mach_interval
+9. Contact	horizon_mach	Kasumi.FreeBoundary.Horizon.Boxes.phase_ratios
+9. Contact	horizon_touch	Kasumi.FreeBoundary.Horizon.Boxes.separate_interiors
+9. Contact	horizon_touch	Kasumi.FreeBoundary.Horizon.Boxes.touch_interval
+7. Lifespan	free_result	Kasumi.FreeBoundary.well_posed_iff
+9. Contact	free_result	Kasumi.FreeBoundary.contact_alternatives
+10. Double shear	free_result	Kasumi.FreeBoundary.double_shear_certificate
+10. Double shear	horizon_readout	Kasumi.FreeBoundary.Horizon.readout
+10. Double shear	horizon_snapshot	Kasumi.FreeBoundary.Horizon.checked_sample
