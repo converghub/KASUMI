@@ -49,6 +49,36 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 材料則の安定性とセル内の誤差を調べる
+
+[4つの試験を図で操作する](../research/records/free_result/material.html) · [数式と先行研究の比較](../research/records/free_result/README.md#伸長による不安定化と誤差保証)
+
+既存の材料則の検査と、候補の材料則での誤差保証を別のコマンドで実行する。いずれも研究用で、通常の流体解析に用いる材料則は変わらない。実行場所は `kasumi-cae` で、`make setup` の後に使える。
+
+```sh
+build/runtime/bin/python -m solvers.material --axial 6 --lateral 1 --step 1/8 --probe 1/16 --noise 4/9
+build/runtime/bin/python -m solvers.material_cells
+```
+
+* `material` の `minimum` が正なら軸対称伸長で強楕円性がある。軸方向が横の2倍でゼロになり、超えると負になる。軸伸長と横伸長、剛性と圧力係数が入力に従うのは `material` 欄。法線力差は単純せん断の較正値である。`benchmark` 欄は固定の材料と予伸長を使い、格子幅・測定条件・周波数を変えられる。上の条件では二つの測定区間が一点で接し、識別できない。
+* `material_cells` は改良した4次同次の弾性則を使い、セル内の速度・変形勾配・体積比の重み付き二乗誤差積分を評価する。`lower` はエネルギー積分の下限、`error_bound` が誤差積分の上限である。観測条件の矛盾を二つの必要条件で検査する。通過しても場の存在は保証しない。
+* 既定例の `demo.samples` は比較用の既知データ。自分の格子では、[各項目の定義](solvers/material_cells.py)に合わせたJSON配列を `--stdin` で渡す。各数値は文字列で、`W,A,J` は速度3成分・変形勾配9成分・行列式の積分。平均値を使う場合は基準体積 `m` を掛ける。基準勾配 `F` は正の有理数 `j` で `j³ = det F` を満たすものに限る。Lean の一般定理は実数を扱う。
+* 測定された積分値と全エネルギー上界が実際に正しいことを前提とする。数値解だけから真の積分値が得られるとは限らない。計算値をそのまま真値の観測として流用すると連続体の保証にはならない。
+
+次の手順は、規定例から入力ファイルを取り出して再計算し、同じ入力からLeanの定理を生成する。
+
+```sh
+build/runtime/bin/python -m solvers.material_cells |
+  build/runtime/bin/python -c 'import json,sys; print(json.dumps([c["input"] for c in json.load(sys.stdin)["cells"]]))' > build/material-input.json
+build/runtime/bin/python -m solvers.material_cells --stdin < build/material-input.json
+build/runtime/bin/python -m solvers.material_cells_lean --stdin < build/material-input.json |
+  cmp - ../research/examples/material_measurements.lean
+build/runtime/bin/python -m solvers.material |
+  build/runtime/bin/python -m solvers.material_lean | cmp - ../research/examples/material_record.lean
+```
+
+任意入力を監査する場合は、生成した出力を `research/examples` に既存ファイルと重ならない新しい名前で保存する。例えば `my_cells.lean` なら `research` から `python3 -B verify_example.py my_cells` を実行する。入力を変えた結果で既定のLeanファイルを上書きすると、固定の試験条件に対する統合証明が成立しなくなる。生成だけでは検証は終わらない。統合監査の対象はリポジトリ内の規定例である。
+
 ## 三相の接触時刻と水面の位置誤差を調べる
 
 [手元で開く解析画面](../research/records/free_result/horizon.html)では、時刻と断面を変えて、二方向にせん断を受ける水面と固体の膨張を確認できる。初期座標 $(0,1/16,1/16)$ の水面上の点が、速度誤差上限 $1/256$ と位置誤差上限 $1/512$ の両方に達する。
