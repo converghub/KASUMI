@@ -16,6 +16,8 @@ Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the
 
 ## Separate heating from numerical error
 
+[Follow a shock through water and gas](research/records/reaction_result/echo.html) with and without a heat-driven stress source inside a solid. The [paper](research/output/pdf/reaction_result.pdf#page=48) derives the front from the jump conditions, bounds displacement errors at every material label and compares five heat contributions in a planar column.
+
 [Try a surface reading](research/records/reaction_result/thermal.html#order) in a planar three-layer release. Allowing heat to do additional pressure work reverses the ordering of two surface positions. The [paper](research/output/pdf/reaction_result.pdf#page=45) derives a uniform separation and bounds errors in the motion and five heat channels for this reduced model.
 
 The [curved three-phase example](kasumi-cae/README.md#三相衝撃と測定の復元) combines a sheared shock, surface tension and solid deformation. Export two integrated heats and three comparison runs. From their CSV alone, recover five physical heats and the signed space, time and iteration errors of this comparison method. [WP 40](research/output/pdf/hull.pdf) bounds each estimate after export and gives lower bounds from indistinguishable experiments. [WP 41](research/output/pdf/adaptive.pdf) determines when five measurements achieve the same worst-case error as a complete table of grids. These results concern a [specified class of solutions](research/output/pdf/realization.pdf). They give no general field-error bound for imported geometries.

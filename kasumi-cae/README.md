@@ -72,6 +72,27 @@ build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case
 
 `reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
 
+## 固体から衝撃波への反作用を計算する
+
+[駆動あり・なしを断面で比較](../research/records/reaction_result/echo.html) · [誤差上限と前提](../research/records/reaction_result/README.md#固体からの波が衝撃波を動かす) · [変形格子](../research/records/reaction_result/echo.vtk)
+
+固体内部の応力源を熱で駆動し、水面、衝撃波、固体の接触面が動く様子を比較します。入射波は時間とともに変化する折れ線で、既定値は 2 から 9/4 まで増加します。初期の固体は圧縮され、水と気体は法線方向に静止し、水に横速度を与えます。衝撃波は一つで、三層の境界は平面です。以下を `kasumi-cae` 内で実行します。
+
+```sh
+make setup
+build/runtime/bin/python -B -W error -m solvers.elastic_echo --cells 400 --gain 1 --beta 1 > build/echo.json
+build/runtime/bin/python -B -W error ../research/records/reaction_result/echo_view.py build/echo.json > build/echo.html
+build/runtime/bin/python -B -W error -m solvers.elastic_vtk --cells 400 --step 400 --gain 1 --beta 1 > build/echo.vtk
+open build/echo.html
+```
+
+- `--wave '3,2,3,2'` のように2〜3の有理数をコンマで区切ると、時刻0〜1の等分点での入射条件を変えられます。両端の外は一定に保ちます。格子点と折れ点が一致する必要はありません。JSONとVTKの両コマンドに同じ条件を渡してください。非常に長い分数を組み合わせると区間演算の整数桁数上限に達して計算が停止する場合があります。
+- `--gain` は熱を応力源に戻す強さ、`--beta` は温度がせん断緩和を変える強さです。0〜1の数または分数を渡せます。比較側は常に駆動率0で、熱結合係数を共有します。
+- `--cells` は10〜2040の10の倍数です。時間刻みと各相のせん断特性線の格子幅はともに分割数の逆数です。VTKの `--step` は1から分割数までの整数で、既定は最終時刻です。
+- `--cells 30 --wave '3,2,3,2'` では、駆動による波が衝撃波に追いつく時刻は0.74、場所は気体中です。表示の「04B」では、同じ計算の衝撃発熱差に[定理39](../research/examples/echo_gain.lean)を適用した結果を確認できます。元の直接差は「05」に残しています。
+- `frames` は時刻ごとの位置・発熱・駆動仕事・残留熱、`change` は終端の符号付き差の区間、`reconstruction` は時刻間も含む復元誤差の上限です。`front` は質量座標で、実位置は水中でそのまま、気体内で `2*front-0.5` です。各ステップ末尾の `thermalSlab` は直前の1ステップを覆います。
+- ParaViewで `echo.vtk` を開くと、層方向の解を押し出した六面体格子を表示できます。法線速度・圧力・横速度はセル中心の標本です。衝撃波をまたぐ可能性がある標本では両側を含む区間を出します。任意形状の三次元流れにこの誤差評価を適用することはできません。
+
 ## 圧力仕事と水面の高低を調べる
 
 [水面の読みを入力する](../research/records/reaction_result/thermal.html#order)と、圧力仕事を含む計算で直接波・分裂波のどちらが候補として残るかを確かめられます。値と絶対誤差は無次元です。どちらも除外される場合や両候補が残る場合も表示します。画面を使うにはHTMLを手元に保存し、ブラウザーで開いてください。

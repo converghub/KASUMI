@@ -22,13 +22,21 @@ import bath_return
 import bath_reverse
 import bath_guarantee
 import bath_window
+import echo_defect
+import echo_gain
+import echo_place
+import echo_displacement
+import echo_ledger
+import echo_capture
+import echo_curl
+import echo_local
 
 /-! The continuum equation is tested both at a fixed configuration and
 on an initial time interval. A separate longitudinal weak formulation
 continues through two transmissions. A second experiment releases a
 compressed solid and follows the resulting rarefaction and gas shock. A slipping interface transmits a shear pulse driven by the
 same contact pressure. A second shear law includes gas inertia and
-thermal feedback. A relative normal mode extracts mechanical work from the same reservoir. The separate finite grid has an inlet and
+thermal feedback. A relative normal mode extracts mechanical work from the same reservoir. A second column ties the return wave to a moving shock and an internal generator. The separate finite grid has an inlet and
 thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
@@ -309,6 +317,72 @@ theorem reversed_observation {y β γ : ℝ} (hy : y ∈ Icc 0.6 0.601) (hβ : �
 
 end Bath
 
+namespace Echo
+open Bath Antiplane Set
+
+/-- The same history closes the mechanical drive, the moving shock,
+the water curl and all five heat sources. Uniqueness is for the
+characteristic solution and single compression front on the slab. -/
+theorem coupled_column (d : Program) (c : Release.Branch) {β : ℝ} (hβ : β ∈ slab) :
+    ∃ w u, Experiment d c β w u ∧
+    (∀ z v, Experiment d c β z v → w = z ∧ Coincide u v) ∧
+    (∃ D b, Tracks (signal d w) (front (signal d w)) D b) ∧
+    (∀ s D b, Tracks (signal d w) s D b → EqOn s (front (signal d w)) slab) ∧
+    (∀ t, ∀ ht : t ∈ slab,
+      let k := rateK β (input d w) packet u
+      (∀ R : ℝ → ℝ, Monotone (fun x => R x - x) →
+        StrictMono (fun x => R x + motion d w t x)) ∧
+      w ⟨t,ht⟩ ∈ Icc (0.00133*t) 0.12 ∧
+      mass u t = 8/15 ∧
+      w ⟨t,ht⟩ + spent d w t = shock (signal d w) t + dragH u t +
+        fluidH k u t + solidH k u t + slipH (mix c) u t ∧
+      axial d w t - axial d w 0 + storeE u t - 32/315 + w ⟨t,ht⟩ = supply d w t) ∧
+    (let a := signal d w
+     let X := front a (1/16)
+     let J := 1-squeeze (a.a (foot a 1 (1/16)))
+     let s := -2*probeCurl (waterV u (1/16)) (-X)
+     HasDerivAt (crossVelocity u) s X ∧ 1/8 ≤ s ∧
+     HasDerivWithinAt (spatialVelocity a u) s (Ici X) X ∧
+     HasDerivWithinAt (spatialVelocity a u) (s/J) (Iic X) X ∧ s < s/J) ∧
+    (let k := rateK β (input d w) packet u
+     0 < shock (signal d w) 1 ∧ 0 < dragH u 1 ∧ 0 < fluidH k u 1 ∧
+     0 < solidH k u 1 ∧ 0 < slipH (mix c) u 1) ∧
+    (∀ t ∈ slab, let Δ := front (signal d w) t - front d.base t
+      shock (signal d w) t - shock d.base t ∈ Icc (0.01*Δ) (0.109*Δ)) ∧
+    (0 < d.gain → ∀ t ∈ slab, front d.base t < front (signal d w) t ↔ clock d.base 1 lag < t) ∧
+    d.gain*0.00000000011 ≤ shock (signal d w) 1 - shock d.base 1 ∧
+    d.gain*0.000000011 ≤ front (signal d w) 1 - front d.base 1 ∧
+    d.gain*0.00000074 ≤ move (signal d w) 1 (1/2) - move d.base 1 (1/2) ∧
+    d.gain*0.000014 ≤ move (signal d w) 1 0 - move d.base 1 0 := by
+  obtain ⟨w,u,h⟩ := run_exists d (mix_range c) hβ (packet_fits _)
+  exact ⟨w,u,h,fun _ _ hv => run_unique (mix_range c) hβ (packet_fits _) h hv,
+    ⟨_,_,front_tracks _⟩,fun _ _ _ hs => (capture _ hs).1,
+    fun _ ht => ⟨ordered_reference d w ht,temperature hβ h ht,five h ht⟩,
+    dynamic_curl _ hβ h.rays,hot hβ h,fun _ ht => heat_per_advance d w ht,
+    fun hg _ ht => onset hβ h hg ht,terminal_gain hβ h,advanced_front hβ h,surface_gain hβ h⟩
+
+/-- A single pair of residual bounds controls the shear rays, the whole
+material displacement field, front, heat and work rate on the slab. -/
+theorem column_error {d : Program} {b β e r : ℝ} {g : Profile} {w : History} {u : Flow}
+    (hb : b ∈ slab) (hβ : β ∈ slab) (hg : Initial b g)
+    (h : Run d b β g w u) (z : History) (v : Block)
+    (he : dist v (step β (input_cont d z) hg v) ≤ e)
+    (hr : ∀ t : slab, |z t - heatIn (input d z) g (safe v) t| ≤ r) :
+    let D := 32*(r+12*e)/25
+    dist w z ≤ D ∧ Near u (safe v) (D/64 + 2*e) ∧
+    ∀ t ∈ slab, |front (signal d w) t-front (signal d z) t| ≤ D/3 ∧
+      |shock (signal d w) t-shock (signal d z) t| ≤ 0.07*D ∧
+      |power d w t-power d z t| ≤ 0.05*D ∧
+      ∀ x ∈ Icc (-1/2:ℝ) 1, |motion d w t x - motion d z t x| ≤ d.gain*D*t^2/32 := by
+  obtain ⟨hw,hu,hf⟩ := residual hb hβ hg h z v he hr
+  refine ⟨hw,hu,fun t ht => ?_⟩
+  obtain ⟨h₁,h₂,h₃⟩ := hf t ht
+  exact ⟨h₁,h₂,h₃,fun _ hx => (motion_time_error d w z ht hx.2).trans
+    (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hw d.enabled.1) (sq_nonneg t)) (by norm_num))⟩
+
+end Echo
+
 namespace Reaction.Coupling
 open Grid
 variable {I R C : Type} [Fintype I] [Fintype R] [Fintype C] (a : Coupling I R C)
@@ -368,3 +442,5 @@ end
 #print axioms Kasumi.Bath.reversed_observation
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run
+#print axioms Kasumi.Echo.coupled_column
+#print axioms Kasumi.Echo.column_error

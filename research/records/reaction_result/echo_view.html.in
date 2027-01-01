@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固体の熱駆動と衝撃波の伝播 | KASUMI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f38;--muted:#51696f;--edge:#d8e2e2;--teal:#00685d;--pale:#e5f5ed;--night:#102f3b;--fire:#a44217;--wave:#ffa560;--mint:#75e9c1;--rule:#ffffff34;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;font:14px/1.65 system-ui,"Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#f0f4f3}
+main{width:min(1200px,95%);margin:auto;padding:23px 0}
+header,.row,.choices,.slider,.legend,.line,.tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.line{justify-content:space-between}
+header{margin:0 0 19px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:.02em;line-height:1.4;font-weight:750}
+h2{font-size:18px;line-height:1.45}
+h3{font-size:14px}
+.brand{color:var(--teal);display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.18em;font-size:12px;margin-bottom:7px}
+.brand svg{width:32px;stroke:currentColor;stroke-linecap:round;fill:none;stroke-width:2.5}
+.sub,footer,.note,figcaption{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+section{border:1px solid var(--edge);background:white;border-radius:13px;padding:20px 23px;min-width:0}
+button,input{font:inherit;border-radius:7px;cursor:pointer;font-weight:600}
+button{background:white;border:1px solid var(--edge);color:var(--ink);padding:6px 12px;min-height:36px}
+button:hover{background:#e1f0eb}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1c91ba;outline-offset:3px}
+.choices{background:white;border:1px solid var(--edge);border-radius:10px;padding:4px;gap:2px}
+.choices button{border:none}
+.choices [aria-pressed=true],#play{background:var(--teal);color:white}
+#play:hover{background:#035249}
+code,output{font:13px/1.55 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kicker{color:var(--teal);font-size:12px;letter-spacing:.08em;font-weight:700;margin-bottom:4px}
+.dark{background:var(--night);color:white;border-color:var(--night)}
+.dark .kicker{color:var(--mint)}
+.dark .note,.dark figcaption{color:#bbd1d9}
+.dark code{color:#c0ede8}
+.summary{border:1px solid var(--rule);padding:4px 11px;border-radius:7px;font-size:13px;color:#ffe6cf}
+.summary::before{display:inline-block;content:"";background:var(--wave);width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.stage{padding:0;overflow:hidden}
+.stage .dark{padding:19px 23px 15px}
+.field{position:relative;margin:41px 12px 53px;height:95px;background:#0a222c;box-shadow:inset 0 0 0 1px var(--rule)}
+.layer,.marker,.rule,.label{position:absolute;top:0;height:100%}
+.layer{display:flex;justify-content:center;align-items:center;font-weight:700;letter-spacing:.15em;color:white;font-size:16px;text-shadow:0 0 8px #091f32}
+.layer span{position:relative;z-index:1;padding:0 3px;border-radius:5px;background:#102f3b66}
+.solid{background:repeating-linear-gradient(-45deg,transparent 0 7px,#ffffff1b 7px 9px),#566675}
+.water{background:linear-gradient(#187ba3,#185676);border-left:2px solid #cff4ff}
+.gas{background:radial-gradient(#ffffff25 .8px,transparent 1px) 0 0/10px 10px,#1c4152;border-left:2px solid #cff4ff}
+.marker{border-left:2px solid var(--wave);box-shadow:0 0 15px 2px #ff993b9c;top:-7px;height:calc(100% + 14px)}
+.label{height:auto;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:var(--wave);top:-32px}
+#driveLine{border-left:2px dashed var(--mint);box-shadow:none}
+#driveName{color:var(--mint);top:auto;bottom:-32px}
+.rule{border-left:1px solid var(--rule);pointer-events:none;height:calc(100% + 31px)}
+.rule code{position:absolute;white-space:nowrap;transform:translateX(-50%);bottom:-22px;color:#d7e6ea;font-size:12px}
+.controls{padding:14px 23px 16px}
+.slider{gap:6px;flex-wrap:nowrap}
+.slider button{min-width:33px;padding:6px 9px;font-size:13px}
+.slider input{flex:1;min-width:25px;accent-color:var(--teal);height:26px;cursor:ew-resize}
+output{color:var(--teal);font-size:15px;font-weight:700;min-width:90px;text-align:right}
+.tags{gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags button{font-size:12px;border-radius:99px;min-height:31px;padding:3px 12px}
+.tags .sub{margin-left:auto}
+.line{border-bottom:1px solid var(--edge);padding:7px 0;gap:5px}
+.line:last-child{border:none}
+.line code{font-weight:600}
+.heat{margin:13px 0 10px}
+.heat .line{border:0;padding:5px 0}
+.track{height:6px;border-radius:9px;background:#e9eeef;overflow:hidden;margin:0 0 4px}
+.track i{display:block;height:100%;border-radius:9px;background:#288f93}
+.heat .term:first-child i{background:#d85f29}
+.accent{color:var(--fire)}
+.budget{background:var(--pale);color:#004c46;padding:4px 12px;border-radius:8px}
+.budget .line{border-color:#0b6e5b24}
+.note{margin-top:9px}
+#path{display:block;width:100%;height:152px;cursor:crosshair;touch-action:pan-x}
+.map{margin:17px 0 12px 34px;position:relative}
+.map span{position:absolute;left:-34px;font:12px var(--mono);transform:translateY(-50%);color:#cee3eb}
+.legend{font-size:12px;column-gap:19px;margin:11px 0 7px}
+.legend span::before{display:inline-block;content:"";width:21px;vertical-align:3px;border-top:2px solid var(--color);margin-right:5px}
+.legend span:first-child::before{border-top-style:dashed}
+#positions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;margin-top:12px}
+#positions .line{display:block;border-top:1px solid var(--rule);border-bottom:0;font-size:13px}
+#positions code{display:block}
+#delta{margin-top:10px}
+#delta .line{font-size:13px;padding:8px 0}
+#delta code{font-size:13px}
+#delta .line:last-child{border-top:1px solid var(--ink)}
+.span{grid-column:1/-1}
+.measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:27px;margin-top:12px}
+.measures h3{color:var(--teal)}
+footer{padding:15px 0}
+#certificate{border-top:3px solid var(--teal)}
+#certificate h3{color:var(--ink)}
+#certificate .measures{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#certificate .line{gap:5px}
+#certificate code{font-weight:600}
+#onsetBox{overflow-wrap:anywhere;background:var(--pale);padding:12px 15px;border-radius:9px;margin-top:12px}
+#onsetBox .note{color:#235b54}
+#visit{margin-top:9px;font-size:13px;color:var(--teal)}
+#shockBound{font-size:14px;color:var(--teal)}
+@media(max-width:900px){#certificate .measures{grid-template-columns:100%}}
+@media(max-width:540px){#certificate .line{display:block}#certificate code{display:block;margin-top:4px}}
+.heat-diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(304px,.43fr);gap:26px;margin-top:14px}
+.diffrow{display:grid;align-items:center;grid-template-columns:122px 75px minmax(0,1fr) 172px;gap:10px;border-top:1px solid var(--edge);padding:9px 0}
+.diffrow code{text-align:right;color:var(--ink);font-weight:600}
+.diff-axis{border:none;padding-top:0;color:var(--muted);font-size:12px}
+.diff-axis>span:nth-child(3){display:flex;justify-content:space-between;font-family:var(--mono)}
+.diff-axis>span:last-child{text-align:right}
+.up{color:var(--fire)}.down{color:var(--teal)}.zero,.uncertain{color:#565f75}
+.badge{justify-self:start;border:1px solid currentColor;text-align:center;line-height:1.7;font-weight:600;font-size:12px;border-radius:5px;padding:0 6px;white-space:nowrap}
+.whisker{height:22px;position:relative;background:linear-gradient(to right,#e1e9eb 1px,transparent 1px) 0 0/25% 100%;border-right:1px solid #e1e9eb}
+.whisker::after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#5a7383}
+.whisker i,.whisker b{position:absolute;top:6px;height:10px;background:currentColor}
+.whisker b{top:4px;height:14px;border:1px solid currentColor;background:repeating-linear-gradient(45deg,currentColor,currentColor 2px,white 2px,white 4px)}
+.thermal-diff{padding:15px 17px;border-radius:9px;background:#f0f5f4}
+.thermal-diff code{display:block;margin-top:9px;font-size:13px;font-weight:700}
+@media(max-width:1020px){.heat-diff{grid-template-columns:100%;gap:12px}}
+@media(max-width:610px){
+  .diffrow{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:12px 0}
+  .diffrow .badge{justify-self:end}.whisker,.diffrow code{grid-column:1/-1}
+  .diff-axis{padding-top:0}
+  .diff-axis>span:nth-child(2){display:none}
+  .diff-axis>span:nth-child(3){grid-area:2 / 1 / 3 / 3}
+  .thermal-diff{padding:12px}.thermal-diff code{font-size:12px}
+}
+@media(max-width:1030px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}section,.stage .dark,.controls{padding:16px}#positions code,#delta code{font-size:12px}}
+@media(max-width:900px){.layout{grid-template-columns:100%}.measures{grid-template-columns:100%;gap:18px}.choices{margin-top:4px}header{align-items:flex-start}#positions code,#delta code{font-size:13px}}
+@media(max-width:540px){
+main{width:94%;padding-top:16px}
+section,.stage .dark,.controls{padding:15px}
+h2{font-size:16px}.field{height:81px}.layer{font-size:13px}.choices{width:100%}.choices button{flex:1}
+.slider{flex-wrap:wrap}.slider input{order:5;flex:auto;width:100%;margin:2px 0}
+output{margin-left:auto}.tags{margin-top:4px}.tags button{padding:3px 9px}
+.tags .sub{display:none}.tags{gap:4px}
+#positions{grid-template-columns:100%}
+#positions .line{display:flex;flex-wrap:wrap}
+#delta .line{display:block}#delta code{display:block}
+.line code{font-size:12px}
+}
+@media(max-width:375px){.heat .line,.budget .line{display:block}.heat code,.budget code{display:block;text-align:right}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="brand"><svg viewBox="0 0 38 25" aria-hidden="true">
+      <path d="M2 15 C12 -8 26 32 36 9 M2 22 C12 -1 26 39 36 16 M2 8 C12 -15 26 25 36 2"/>
+    </svg>KASUMI　/　固気液連成</div>
+    <h1>固体の熱駆動と衝撃波の伝播</h1>
+    <p class="sub">固体内で熱の一部を仕事に変えると、衝撃波と水面の動きがどう変わるかを比較します。</p>
+  </div>
+  <div class="choices" role="group" aria-label="固体内の熱駆動を切り替える">
+    <button data-run="active" aria-pressed="true">駆動あり</button>
+    <button data-run="passive" aria-pressed="false">駆動なし</button>
+  </div>
+</header>
+<noscript>グラフと区間値を見るには JavaScript を有効にしてください。</noscript>
+<div class="layout">
+<section class="stage">
+ <div class="dark">
+  <div class="row"><div><div class="kicker">01　実空間</div><h2>三層の縦断面</h2></div><span class="summary" id="phase"></span></div>
+  <figure>
+    <div class="field" id="field" role="img" aria-label="固体内の駆動面、固液界面、水面、衝撃波を実空間に表示">
+      <div id="solid" class="layer solid"><span>固体</span></div><div id="water" class="layer water"><span>水</span></div><div id="gas" class="layer gas"><span>気体</span></div>
+      <div class="rule" style="left:0%"><code>−0.5</code></div>
+      <div class="rule" style="left:25%"><code>0</code></div>
+      <div class="rule" style="left:50%"><code>0.5</code></div>
+      <div class="rule" style="left:75%"><code>1</code></div>
+      <div class="rule" style="left:100%"><code>1.5</code></div>
+      <div class="marker" id="driveLine"></div><div class="label" id="driveName"></div>
+      <div class="marker" id="frontLine"></div><div class="label" id="frontName">衝撃波 →</div>
+    </div>
+    <figcaption>横軸は無次元位置です。白線は固液界面と水面を示し、固体の左端は移動します。</figcaption>
+  </figure>
+ </div>
+ <div class="controls">
+  <div class="slider">
+    <button id="play">▶ 再生</button>
+    <button id="prev" aria-label="1ステップ戻る">−</button><button id="next" aria-label="1ステップ進む">＋</button>
+    <input type="range" id="time" min="0" step="1" aria-label="時刻">
+    <output id="readout" for="time"></output>
+  </div>
+  <div class="tags">
+    <button data-jump="0">初期</button><button data-jump="curl">渦度計測時</button><button data-jump="impact">水面到達時</button><button data-jump="1">終端</button>
+    <span class="sub" id="step"></span>
+  </div>
+  <p class="note">計測と到達のボタンでは、指定時刻に最も近い計算点を表示します。</p>
+ </div>
+</section>
+<section>
+ <div class="row"><div><div class="kicker">02　熱収支</div><h2>五つの発熱と熱の使い道</h2></div><span id="heatTime" class="sub"></span></div>
+ <div class="heat" id="heat"></div>
+ <div class="budget">
+   <div class="line">駆動に使った仕事<code id="spent"></code></div>
+   <div class="line"><strong>残った熱</strong><code id="thermal"></code></div>
+ </div>
+ <p class="note">累積発熱の合計から駆動仕事を引くと残った熱になります。棒は両条件の全時刻で最大の項を基準にしています。</p>
+</section>
+<section class="dark">
+ <div class="kicker">03　時空間図</div><h2>界面と衝撃波の軌跡</h2>
+ <div class="legend"><span style="--color:var(--mint)" id="driveKey"></span><span style="--color:#cceefa">固液界面・水面</span><span style="--color:var(--wave)">衝撃波</span></div>
+ <figure>
+  <div class="map">
+   <span style="top:0">0</span><span style="top:50%">0.5</span><span style="top:100%">1</span>
+   <svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="位置を横軸、時刻を縦軸とした各面の軌跡" id="path">
+    <g id="tracks"></g>
+    <path d="M0 0H600" id="cursor" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+   </svg>
+  </div>
+  <figcaption>左から右へ位置 −0.5 〜 1.5。時間は下へ進みます。図を押して白い横線を動かすと、断面と区間値が連動します。</figcaption>
+ </figure>
+ <div id="positions"></div>
+</section>
+<section>
+ <div class="kicker">04A　両条件の比較</div><h2>熱駆動による変化</h2>
+ <p class="note">指定の駆動率での値から駆動なしの値を引いた区間です。位置と発熱は終端 <span style="white-space:nowrap">t = 1</span> で比較します。</p>
+ <div id="delta"></div>
+ <p class="note">正の位置差は右への移動、負の時間差は水面に早く届いたことを示します。両条件を独立に引くため、ゼロを含む区間から差の符号は決められません。</p>
+</section>
+<section class="span" id="certificate">
+ <div class="row"><div><div class="kicker">04B　入射波と駆動の到達</div><h2>衝撃波にいつ差が出るか</h2></div><span id="nodeCount" class="sub"></span></div>
+ <div class="measures">
+  <div>
+   <div class="line">入射波の指定値<code id="wave"></code></div>
+   <p class="note">入射波の引数を 0 から 1 まで等分し、指定値を順に直線で結びます。</p>
+   <div id="onsetBox">
+    <h3 id="onsetTitle"></h3>
+    <p class="note" id="onsetText"></p>
+    <button id="visit" hidden>境界直後の計算点を断面で見る ↑</button>
+   </div>
+  </div>
+  <div>
+   <h3>定理を使った衝撃発熱差　t = 1</h3>
+   <div class="line">前進量 ΔS × 10⁶<code id="shockAdvance"></code></div>
+   <div class="line">衝撃発熱差 × 10⁹<code id="shockBound"></code></div>
+   <p class="note">ΔS は質量座標での衝撃波の位置差です。両条件で衝撃波が気体中を進むとき、断面図に示す実空間での位置差はその 2 倍です。</p>
+   <p class="note">衝撃発熱差は 0.01 ΔS 以上、0.109 ΔS 以下です。Lean で証明したこの範囲と、両条件の発熱を直接引いた区間が重なる部分を表示します。数値区間の計算は Python で行い、形式検証の対象外です。</p>
+  </div>
+ </div>
+</section>
+<section class="span">
+ <div class="row"><div><div class="kicker">05　熱収支の比較　/　t = 1</div><h2>駆動で変わる五つの発熱</h2></div><strong id="directions"></strong></div>
+ <p class="note">指定の駆動率での累積量から駆動なしの累積量を引きます。増減の判定には定理を適用する前の数値区間を使います。以下の五つの発熱差は 10 億倍で示します。</p>
+ <div class="heat-diff">
+  <figure>
+   <div id="heatChanges">
+    <div class="diffrow diff-axis"><span>発熱の種類</span><span>増減</span><span><span id="minHeat"></span><span>0</span><span id="maxHeat"></span></span><span>差 × 10⁹</span></div>
+   </div>
+   <figcaption>左は減少、右は増加です。斜線は差の区間を示し、区間がゼロを含む場合は増減を判定しません。</figcaption>
+  </figure>
+  <aside class="thermal-diff">
+   <div class="row"><h3>残った熱の差</h3><span id="thermalSign" class="badge"></span></div>
+   <code id="thermalChange"></code>
+   <p class="note">この値は元の尺度で表示しています。五つの発熱の差の合計から、駆動に使った仕事の差を引いた量です。</p>
+   <p class="note">衝撃波の発熱は両条件の区間を引き算します。他の四つは速度差の輸送方程式も解き、二通りの計算で得た区間が重なる範囲を求めます。この計算は Python で実行し、Lean では未検証です。</p>
+  </aside>
+ </div>
+</section>
+<section class="span">
+ <div class="row"><div><div class="kicker">06　選択した条件での計測</div><h2>衝撃波の両側と全体収支</h2></div><strong id="case"></strong></div>
+ <div class="measures">
+   <div>
+    <h3>横速度の空間勾配　<span style="white-space:nowrap">t = 1/16</span></h3>
+    <div class="line">上流側<code id="ahead"></code></div>
+    <div class="line">圧縮側<code id="behind"></code></div>
+    <div class="line">駆動率 / 熱結合係数<code id="params"></code></div>
+    <p class="note">このモデルでは勾配が渦度の成分に対応します。水の圧縮で粒子間の距離が縮み、同じ速度差でも勾配が大きくなります。</p>
+   </div>
+   <div>
+    <h3>水面への到達とエネルギーの照合</h3>
+    <div class="line">到達時刻<code id="impact"></code></div>
+    <div class="line">法線収支の残差　t = 1<code id="normal"></code></div>
+    <div class="line">全体収支の残差　t = 1<code id="residual"></code></div>
+    <p class="note">全体収支の残差は、法線・せん断のエネルギー変化と残った熱の合計から外部仕事を引いた値です。残差の区間幅は場全体の誤差上限を示しません。</p>
+   </div>
+ </div>
+</section>
+</div>
+<footer>
+ 全量は無次元です。断面と軌跡は区間の中点、数値の角括弧は外向きに丸めた下限と上限を示します。<br>
+ 対象は線形せん断波と単一の平面衝撃波を含む三層モデルです。任意の曲面や渦の三次元運動は含みません。
+ Lean で検証したのはモデルの定理です。Python による数値区間の算出と表示は形式検証の対象外です。
+</footer>
+</main>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("records").textContent);
+const n = data.cells, slider = el("time");
+const labels = {left:"固体左端",driver:"駆動面",contact:"固液界面",surface:"水面",front:"衝撃波"};
+const terms = {shock:"衝撃波",drag:"気液間の抵抗",fluid:"気体と水の緩和",solid:"固体の緩和",slip:"固液間のすべり"};
+const modes = [...document.querySelectorAll("[data-run]")];
+if (data.active.gain === "0") modes[0].textContent = "指定条件";
+let run, animation = null;
+let maximum = 0;
+for (const mode of modes) {
+  for (const frame of data[mode.dataset.run].frames) {
+    for (const value of Object.values(frame.heat)) maximum = Math.max(maximum, value.mid);
+  }
+}
+function line(parent, title, id) {
+  const row = document.createElement("div");
+  row.className = "line";
+  row.textContent = title;
+  const value = document.createElement("code");
+  value.id = id;
+  row.append(value);
+  parent.append(row);
+  return value;
+}
+for (const [key,title] of Object.entries(terms)) {
+  const term = document.createElement("div");
+  term.className = "term";
+  line(term, title, "heat-"+key);
+  const track = document.createElement("div");
+  track.className = "track";
+  const bar = document.createElement("i");
+  bar.id = "bar-"+key;
+  track.append(bar);
+  term.append(track);
+  el("heat").append(term);
+}
+for (const [key,title] of Object.entries(labels)) line(el("positions"), title, "pos-"+key);
+const extras = {shock:"衝撃波による発熱の差", impact:"到達時刻の差"};
+for (const key of ["front","surface","contact","driver","left","shock","impact"]) {
+  const value = line(el("delta"), extras[key] || labels[key]+"の位置差", "change-"+key);
+  value.textContent = data.changes[key].text;
+}
+function plotHeatChanges({heat,axis,thermal}) {
+  const names = {up:"増加",down:"減少",zero:"変化なし",uncertain:"判定保留"};
+  function badge(tag,change) {
+    tag.textContent = names[change.direction];
+    tag.classList.add("badge",change.direction);
+  }
+  function band(track,tag,lo,hi) {
+    const part = document.createElement(tag);
+    part.style.left = (50+50*lo)+"%";
+    part.style.width = (50*(hi-lo))+"%";
+    track.append(part);
+  }
+  const counts = {up:0,down:0,zero:0,uncertain:0};
+  el("minHeat").textContent = "−"+axis;
+  el("maxHeat").textContent = "+"+axis;
+  for (const [key,title] of Object.entries(terms)) {
+    const change = heat[key];
+    counts[change.direction]++;
+    const row = document.createElement("div");
+    row.className = "diffrow";
+    const label = document.createElement("span");
+    label.textContent = title;
+    const sign = document.createElement("span");
+    badge(sign,change);
+    const track = document.createElement("div");
+    track.className = "whisker "+change.direction;
+    track.setAttribute("aria-hidden","true");
+    band(track,"i",Math.min(0,change.upper),Math.max(0,change.lower));
+    band(track,"b",change.lower,change.upper);
+    const value = document.createElement("code");
+    value.id = "diff-"+key;
+    value.textContent = change.text;
+    row.append(label,sign,track,value);
+    el("heatChanges").append(row);
+  }
+  el("directions").textContent = Object.keys(counts).filter(k=>counts[k]).map(k=>names[k]+" "+counts[k]+" 項").join("　");
+  badge(el("thermalSign"),thermal);
+  el("thermalChange").textContent = thermal.text;
+}
+plotHeatChanges(data.heatChanges);
+function showCertificate(cert) {
+  el("wave").textContent = cert.wave.join(", ");
+  el("nodeCount").textContent = cert.nodes+" 時点の区間を照合";
+  el("shockAdvance").textContent = cert.advance.text;
+  el("shockBound").textContent = cert.heat.text;
+  if (!cert.onset) {
+    el("onsetTitle").textContent = "駆動率は 0";
+    el("onsetText").textContent = "駆動なしと同じ条件です。全時刻で衝撃波の位置と累積発熱は一致します。";
+    return;
+  }
+  el("onsetTitle").textContent = "境界時刻 t = "+cert.onset+"　／　"+cert.phase;
+  el("onsetText").textContent = "このときの質量座標は "+cert.label+" です。境界時刻を含めてここまでは、衝撃波の位置と累積発熱が駆動なしと一致します。境界を過ぎると、どの時刻でも衝撃波は駆動なしより先を進み、衝撃波による累積発熱も大きくなります。";
+  el("visit").hidden = false;
+  el("visit").onclick = () => {
+    seek(cert.nextNode);
+    slider.focus({preventScroll:true});
+    el("field").scrollIntoView({block:"center"});
+  };
+}
+showCertificate(data.certificate);
+slider.max = n;
+slider.value = n;
+const x = v => (v + .5) / 2;
+function layer(id, left, right) {
+  el(id).style.left = 100*x(left)+"%";
+  el(id).style.width = 50*(right-left)+"%";
+}
+function render(i) {
+  slider.value = Math.min(n, Math.max(0, i));
+  const j = Number(slider.value);
+  const t = j / n;
+  const frame = run.frames[j];
+  const stamp = (10000*j%n === 0 ? "t = " : "t ≈ ")+t.toFixed(4);
+  el("readout").textContent = stamp;
+  slider.setAttribute("aria-valuetext", stamp);
+  el("heatTime").textContent = stamp;
+  el("step").textContent = j+" / "+n;
+  el("cursor").setAttribute("transform", "translate(0 "+150*t+")");
+  layer("solid", frame.left.mid, frame.contact.mid);
+  layer("water", frame.contact.mid, frame.surface.mid);
+  layer("gas", frame.surface.mid, 1.5);
+  for (const id of ["Line","Name"]) {
+    el("drive"+id).style.left = 100*x(frame.driver.mid)+"%";
+    el("front"+id).style.left = 100*x(frame.front.mid)+"%";
+  }
+  el("phase").textContent = j === 0 ? "衝撃波の発生" : ["水中を伝播","水面到達の区間内","気体中を伝播"][1+frame.phase];
+  for (const key of Object.keys(labels)) el("pos-"+key).textContent = frame[key].text;
+  for (const key of ["spent","thermal"]) el(key).textContent = frame[key].text;
+  for (const key of Object.keys(terms)) {
+    const amount = frame.heat[key];
+    el("heat-"+key).textContent = amount.text;
+    el("bar-"+key).style.width = (maximum ? 100*amount.mid/maximum : 0)+"%";
+  }
+}
+function trajectories() {
+  const g = el("tracks");
+  g.replaceChildren();
+  function path(d, fill, stroke = "none", width = 0, dash = "") {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d",d);
+    p.setAttribute("fill",fill);
+    p.setAttribute("stroke",stroke);
+    p.setAttribute("stroke-width",width);
+    p.setAttribute("vector-effect","non-scaling-stroke");
+    if (dash) p.setAttribute("stroke-dasharray",dash);
+    g.append(p);
+  }
+  const points = key => run.frames.map((f,i) => 600*x(f[key].mid)+" "+150*i/n);
+  path("M0 0H600V150H0Z","#0a222c");
+  for (const [key,fill] of [["left","#526476"],["contact","#15587b"],["surface","#1c4152"]]) {
+    path("M"+points(key).join("L")+"H600V0Z", fill);
+  }
+  path("M150 0V150M300 0V150M450 0V150M0 75H600","none","#ffffff30",1);
+  for (const key of ["contact","surface"]) path("M"+points(key).join("L"),"none","#cceefa",1.5);
+  path("M"+points("driver").join("L"),"none","#75e9c1",2,"4 4");
+  path("M"+points("front").join("L"),"none","#ffa560",2.5);
+}
+function choose(mode) {
+  run = data[mode.dataset.run];
+  for (const item of modes) item.setAttribute("aria-pressed", item === mode);
+  el("driveName").textContent = el("driveKey").textContent = run.gain !== "0" ? "熱駆動面" : "駆動なし";
+  el("case").textContent = mode.textContent;
+  el("params").textContent = run.gain+" / "+data.beta;
+  for (const key of ["ahead","behind"]) el(key).textContent = run.curl[key].text;
+  for (const key of ["impact","normal","residual"]) el(key).textContent = run[key].text;
+  trajectories();
+  render(Number(slider.value));
+}
+function stop() {
+  if (animation !== null) cancelAnimationFrame(animation);
+  animation = null;
+  el("play").textContent = "▶ 再生";
+}
+function seek(i) {
+  stop();
+  render(i);
+}
+el("play").onclick = () => {
+  if (animation !== null) return stop();
+  const i = Number(slider.value);
+  const start = performance.now() - 12000*(i === n ? 0 : i/n);
+  el("play").textContent = "Ⅱ 停止";
+  function advance(now) {
+    const next = Math.floor(n*(now-start)/12000);
+    if (next !== Number(slider.value)) render(next);
+    if (next < n) animation = requestAnimationFrame(advance);
+    else stop();
+  }
+  animation = requestAnimationFrame(advance);
+};
+el("prev").onclick = () => seek(Number(slider.value)-1);
+el("next").onclick = () => seek(Number(slider.value)+1);
+slider.oninput = () => seek(Number(slider.value));
+for (const mode of modes) mode.onclick = () => {stop(); choose(mode);};
+for (const button of document.querySelectorAll("[data-jump]")) {
+  button.onclick = () => {
+    const mark = button.dataset.jump;
+    const t = mark === "impact" ? run.impact.mid : mark === "curl" ? 1/16 : Number(mark);
+    seek(Math.round(t*n));
+  };
+}
+const map = el("path");
+function scrub(e) {
+  const rect = map.getBoundingClientRect();
+  seek(Math.round((e.clientY-rect.top)*n/rect.height));
+}
+map.onpointerdown = e => {map.setPointerCapture(e.pointerId); scrub(e);};
+map.onpointermove = e => {if (map.hasPointerCapture(e.pointerId)) scrub(e);};
+document.addEventListener("visibilitychange", () => {if (document.hidden) stop();});
+choose(modes[0]);
+</script>
+</body>
+</html>

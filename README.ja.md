@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[熱で駆動する固体と衝撃波の断面](research/records/reaction_result/echo.html)では、内側の応力を切り替えると、水面までの到達時刻と5種類の発熱がどう変わるかを比較できます。[証明と数値例](research/records/reaction_result/README.md#固体からの波が衝撃波を動かす)は平面三層の連成モデルを対象にしています。
+
 [水面の読みから波の候補を調べる](research/records/reaction_result/thermal.html#order)実験を追加しました。平面三層のモデルでは、熱を圧力仕事に変えると直接波と分裂波で水面の高低が逆転します。[証明の範囲と5項の発熱の誤差評価](research/records/reaction_result/README.md#圧力仕事で水面の高低が逆転する)を掲載しています。
 
 [曲面連成の例題](kasumi-cae/README.md#三相衝撃と測定の復元)では、せん断のある流れと衝撃波、表面張力、固体の変形を扱います。熱積分2件と比較計算3件を保存し、観測表だけから5種類の加熱と空間・時間・反復の誤差を復元できます。[第40稿](research/records/hull/README.md)では保存した値の誤差上限と、同じ測定では区別できない解から求まる下限を示します。[第41稿](research/records/adaptive/README.md)では、全格子の出力を知った場合と同じ最悪誤差に5回の測定で届く条件を証明しました。対象は[所定の解族](research/records/realization/README.md)です。読み込んだ任意の形状に対する場全体の誤差は未保証です。
