@@ -5,10 +5,15 @@ import reaction_feedback
 import reaction_contrast
 import traction_perturb
 import traction_range
+import transmission_example
+import transmission_position
+import transmission_shear
+import orbit_fields
 
 /-! The continuum equation is tested both at a fixed configuration and
-on an initial time interval. The grid trajectory is a separate finite model
-with incidence, inlet and thermal coupling. -/
+on an initial time interval. A separate longitudinal weak formulation
+continues through two transmissions. The finite grid has an inlet and
+thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
 open MeasureTheory
@@ -51,6 +56,27 @@ theorem sample_obstruction :
     (by rw [sample_values.2.2.1]; norm_num) hT h hi hv
 
 end FreeBoundary.Traction
+
+namespace Transmission
+open Set
+
+/-- The same pair of pressures throughout the two time slabs, including
+the transmission event and the subsequent return to the waterline. -/
+theorem verified_scattering :
+    ∃! u : Run tank, WeakRun u ∧
+      u.q ∈ Icc 4.8551719021032148977037287999784197 4.8551719021032148977037287999784198 ∧
+      u.r ∈ Icc 4.88873965757150574957 4.88873965757150574958 ∧
+      (∀ x, before u (crossing u) x = after u 0 x) ∧
+      ∀ V : ℝ → ℝ,
+        (∀ t ∈ Icc 0 (crossing u), Function.Injective (layered (before u t) V t)) ∧
+        (∀ t ∈ Icc 0 (returning u),
+          Function.Injective (layered (after u t) V (crossing u+t))) := by
+  obtain ⟨u,h,_⟩ := solved tank
+  exact ⟨u,⟨h,gas_water u,water_solid u,positions_meet u,fun V =>
+    ⟨fun _ ht => layered_injective (injective_before u ht) V _,
+     fun _ ht => layered_injective (injective_after u ht) V _⟩⟩,fun v _ => run_unique v u⟩
+
+end Transmission
 
 namespace Reaction.Coupling
 open Grid
@@ -99,5 +125,6 @@ end Kasumi
 end
 #print axioms Kasumi.FreeBoundary.Motion.frozen_response
 #print axioms Kasumi.FreeBoundary.Traction.sample_obstruction
+#print axioms Kasumi.Transmission.verified_scattering
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

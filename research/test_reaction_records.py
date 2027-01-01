@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 334
+    new_count = 484
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -114,6 +114,31 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "traction_sample": ("traction_line", "traction_evolution"),
         "traction_witness": ("traction_sample",),
         "traction_range": ("traction_witness",),
+        "transmission_law": ("free_elastic",),
+        "transmission_jump": ("transmission_law",),
+        "transmission_match": ("transmission_jump",),
+        "transmission_front": ("transmission_match",),
+        "transmission_test": ("transmission_front",),
+        "transmission_run": ("transmission_test",),
+        "transmission_join": ("transmission_run",),
+        "transmission_inverse": ("transmission_join",),
+        "transmission_check": ("transmission_inverse",),
+        "transmission_example": ("transmission_check",),
+        "transmission_map": ("transmission_join",),
+        "transmission_particle": ("transmission_map",),
+        "transmission_bound": ("transmission_particle",),
+        "transmission_field": ("transmission_bound",),
+        "transmission_position": ("transmission_field",),
+        "transmission_interface": ("transmission_particle",),
+        "transmission_shear": ("transmission_interface", "free_pde"),
+        "orbit_distance": ("reaction_feedback",),
+        "orbit_work": ("orbit_distance",),
+        "orbit_error": ("orbit_work",),
+        "enclose_force": ("reaction_feedback",),
+        "enclose_heat": ("reaction_feedback",),
+        "orbit_step": ("orbit_error", "enclose_force", "enclose_heat"),
+        "orbit_path": ("orbit_step",),
+        "orbit_fields": ("orbit_path",),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -122,6 +147,10 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "reaction_contrast",
             "traction_perturb",
             "traction_range",
+            "transmission_example",
+            "transmission_position",
+            "transmission_shear",
+            "orbit_fields",
         ),
     }
 
@@ -148,10 +177,17 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "sample_obstruction",
             "quadratic_classification",
             "quadratic_unique",
+            "two_shocks",
+            "verified_scattering",
+            "weak_across",
+            "whole_field",
+            "placement_bound",
+            "certified_trajectory",
+            "gas_curl",
         ):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
-        self.assertEqual(figures, ["1", "2", "3"])
+        self.assertEqual(figures, ["1", "2", "3", "4", "5"])
 
     def test_continuum_sample(self):
         root = Path(__file__).resolve().parent
@@ -296,3 +332,87 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             strict=True,
         ):
             self.assertGreater(first["heat_rate"][key], lower)
+
+    def run_record(self, module, name, *args):
+        cae = Path(__file__).resolve().parents[1] / "kasumi-cae"
+        result = subprocess.check_output(
+            [sys.executable, "-B", "-W", "error", "-m", f"solvers.{module}", *args],
+            cwd=cae,
+        )
+        self.assertEqual((self.records / name).read_bytes(), result)
+        return json.loads(result)
+
+    def test_transmission_case(self):
+        report = self.run_record("transmission", "transmission.json")
+        self.assertEqual(report["p"], "4")
+        for file in ("transmission_example", "reaction_result"):
+            lean = (self.records.parents[1] / "examples" / f"{file}.lean").read_text()
+            for key in ("q", "r"):
+                endpoints = " ".join(report[key])
+                self.assertIn(f"u.{key} ∈ Icc {endpoints}", lean)
+                signs = report["residuals"][key]
+                self.assertLess(Fraction(signs["lower"][1]), 0)
+                self.assertGreater(Fraction(signs["upper"][0]), 0)
+        self.assertLess(Fraction(report["tau"][1]), Fraction(report["T"][0]))
+        self.assertGreater(Fraction(report["total_loss"][0]), 0)
+        for wave in report["waves"].values():
+            self.assertGreater(Fraction(wave["loss_rate"][0]), 0)
+
+    def test_continuum_reconstruction(self):
+        fields = self.run_record("transmission_fields", "transmission-fields.json")
+        inputs = json.loads((self.records / "transmission.json").read_text())
+        self.assertEqual(fields["domain"], [-1, 2])
+        self.assertEqual(fields["phases"][0]["time"][1], inputs["tau"])
+        self.assertEqual(fields["phases"][1]["time"], [inputs["tau"], inputs["T"]])
+        self.assertEqual(
+            fields["states"]["water_q"]["pressure"][0],
+            fields["states"]["gas_q"]["pressure"][0],
+        )
+        for key, limit in {
+            "pressure": "1.07e-18",
+            "velocity": "2.66e-19",
+            "stretch": "1.14e-19",
+            "momentum": "4.53e-19",
+            "energy": "4.43e-19",
+        }.items():
+            self.assertTrue(0 < Fraction(fields["l1_upper"][key]) < Fraction(limit))
+        self.assertTrue(0 < Fraction(fields["placement_upper"]) < Fraction("2.07e-19"))
+
+    def test_bound_from_initial_state(self):
+        report = self.run_record(
+            "reaction_orbit",
+            "orbit.json",
+            str(self.records),
+            "--case",
+            "examples/receiver",
+        )
+        doc = json.loads((self.records / "summary.json").read_text())
+        self.assertEqual(report["trajectory_sha256"], doc["trajectory_sha256"])
+        self.assertEqual((report["steps"], report["gain"], report["tick"]), (36, 8, 24))
+        history = json.loads((self.records / "history.json").read_text())
+        for i, (trial, check) in enumerate(
+            zip(history, report["history"], strict=True), 1
+        ):
+            self.assertEqual(check["step"], i)
+            self.assertGreaterEqual(check["midpoint_velocity_upper"], trial["radius"])
+            for key in ("surface", "jump", "gas_curl", "volume_min"):
+                lo, hi = check["fields"][key]
+                self.assertLessEqual(lo, trial[key])
+                self.assertLessEqual(trial[key], hi)
+            for key, val in zip(
+                ("shock", "drag", "fluid", "solid", "slip"), trial["heat"], strict=True
+            ):
+                lo, hi = check["heat"][key]
+                self.assertTrue(0 < lo <= val <= hi)
+        self.assertEqual(report["heat"], report["history"][-1]["heat"])
+        self.assertLess(report["maxima"]["endpoint_velocity_upper"], 6.75e-8)
+        self.assertLess(report["maxima"]["cell_heat_error_upper"], 1.03e-8)
+        for key, bound in {
+            "surface": 1.13e-8,
+            "fluid_pressure": 2.87e-7,
+            "gas_curl": 5.61e-6,
+            "jump": 7.13e-8,
+            "volume_min": 4.77e-8,
+        }.items():
+            self.assertLess(report["field_errors"][key], bound)
+            self.assertGreater(report["fields"][key][0], 0)

@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Scope.][In the continuum problem we characterize when the current stresses determine a unique square-integrable acceleration. Sections 12 to 15 give an interface obstruction and an exact existence interval for a family of initial data. In the finite grid we solve for all velocities together. Over one step the stiffness change affects water motion, gas rotation, pressure at a moving receiver and five heating rates.]
+#lead[Scope.][We test continuum acceleration, establish an obstruction to smooth starts and solve a planar transmission problem through two impacts (Sections 12–19). A separate three-dimensional tank calculation tracks five heat sources. Its error certificate follows the full discrete trajectory from the initial state (Sections 20–21).]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 88 modules with 717 named source theorems, including 334 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 113 modules with 867 named source theorems, including 484 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -340,3 +340,200 @@ On the same cube, a $C^2$ drift of this class may be nonuniform in the fluid. Ad
 #tight[
 #ref(4)[D. Coutand and S. Shkoller. #link("https://arxiv.org/abs/math/0407365")[On the motion of an elastic solid inside of an incompressible viscous fluid], Section 5. Stress compatibility in a different viscous system. Our exclusion leaves open solutions with weaker regularity or separate phase maps.]
 ]
+
+#sc(16,[Compression at a material interface])
+A shock arriving from a fluid can accelerate an initially quiescent solid. To follow an actual transmission, take an infinite planar column with material coordinate $X$. All amounts are per unit reference area. The pressure at rest is one. In this section $rho>0$ is the reference density and $0 ≤ mu ≤ 3/4$ is the shear modulus. For $F="diag"(J,1,1)$ the three-dimensional energy of Section 2 and its axial compressive stress reduce to
+$ W_mu (J) &= 1/J + mu/3 (J^2-1)^2, \
+  P_mu (J) &= 1/J^2 + (4 mu)/3 J(1-J^2). $
+For $0<x≤y≤1$, $P_mu (x)-P_mu (y) ≥ y-x$. The pressure law covers $[1,infinity)$, so each material $a$ has a unique continuous inverse $J_a (p)$ on this branch. The normal equations in material coordinates are
+$ partial_t J - partial_X u = 0, quad partial_t (rho u) + partial_X p = 0. $
+
+== What is determined by a pressure rise?
+For $1≤p<q$, set $x=J_a (p)$ and $y=J_a (q)$. The positive velocity jump $D_a$ and speed magnitude $s_a$ follow by eliminating one unknown from $s_a (x-y)=D_a$ and $rho_a s_a D_a = q-p$.
+$ D_a (p,q) = sqrt(((q-p)(x-y))/rho_a), quad s_a (p,q) = (D_a (p,q))/(x-y). $
+The irreversible loss of mechanical energy per reference volume swept is
+$ L_a (p,q) &= (p+q)/2 (x-y) - (W_mu (y)-W_mu (x)) \
+  &= (x-y)^3 (1/(2x^2 y^2) - mu/3 (x+y)) > 0. $
+In particular $s_a L_a$ is a positive production rate. The material at the undisturbed side need not be at unit pressure.
+
+#lead[Theorem 9.][Let both density and modulus be nondecreasing from $a$ to $b$, at least one strictly. For any incident pressure $p>1$ behind a right-going shock from rest, the pair of outgoing compressive shocks satisfying the two jump equations with shared pressure and normal velocity is unique and exists.]
+
+Indeed, $D_b (1,p)<D_a (1,p)$. The sum $D_a (p,q)+D_b (1,q)$ is continuous, strictly increasing from $D_b (1,p)$ and unbounded. Its unique intersection with $D_a (1,p)$ gives $q>p$. Increasing the receiving modulus at fixed density raises $q$ and lowers the contact velocity. Uniqueness here compares outgoing two-shock fans.
+
+#verified("reduction", "stiffness", "rankine_hugoniot", "dissipates", "two_shocks")
+#verified("match_unique", "resolve", "stronger_reflection")
+
+#sc(17,[A wave enters water and reaches a solid])
+The gas occupies $X<0$, water $0<X<1$ and solid $X>1$. The reference densities are $1,2,2$ and the moduli are $0,0,1/2$. At time zero the incident shock has just reached the water. Its trailing gas has pressure $p=4$, velocity $D_g (1,p)$ and stretch $J_g (p)$. Both receiving materials are at rest. The incoming gas is already compressed.
+
+#let tx = json("../records/reaction_result/transmission.json")
+#let value(t) = float(t.first())
+#let crossing = value(tx.tau)
+#let stop = value(tx.T)
+#let sg = value(tx.waves.gas_reflected.speed)
+#let ss = value(tx.waves.solid_transmitted.speed)
+#block(width:100%,height:180pt,above:9pt,below:2pt)[
+  #let xp(x) = 322pt + x * 72pt
+  #let yp(t) = 148pt - t/stop*127pt
+  #let seg(x,t,y,u,c,thick:1.6pt) = place(top+left,line(
+    start:(xp(x),yp(t)),end:(xp(y),yp(u)),stroke:thick+c))
+  #let tag(x,t,txt,clr:ink) = place(top+left,dx:xp(x),dy:yp(t),text(fill:clr,size:9.6pt,txt))
+  #for (a,b,name,shade) in ((-3.8,0,"Gas",rgb("#f3f5f6")),(0,1,"Water",tint),(1,1.74,"Solid",rgb("#f9f2ed"))) {
+    place(top+left,dx:xp(a),dy:yp(stop),rect(width:xp(b)-xp(a),height:127pt,fill:shade,stroke:none))
+    place(top+left,dx:xp(a),dy:4pt,box(width:xp(b)-xp(a),align(center,label(name))))
+  }
+  #for (t,txt) in ((0,"0"),(crossing,"0.532"),(stop,"0.837")) {
+    seg(-3.8,t,1.74,t,rule,thick:.5pt)
+    tag(-4.36,t+.031,txt,clr:grey)
+  }
+  #for x in (0,1) { seg(x,0,x,stop,grey,thick:.8pt) }
+  #seg(0,0,-sg*stop,stop,rust)
+  #seg(0,0,1,crossing,teal)
+  #seg(1,crossing,0,stop,rust)
+  #seg(1,crossing,1+ss*(stop - crossing),stop,teal)
+  #for (x,t) in ((0,0),(1,crossing),(0,stop)) {
+    place(top+left,dx:xp(x)-3pt,dy:yp(t)-3pt,circle(radius:3pt,fill:ink))
+  }
+  #tag(-3.5,.31,[Incident gas  ·  $p$])
+  #tag(-1.57,.66,[Reflected gas  ·  $q$],clr:rust)
+  #tag(.13,.61,[$q$],clr:teal)
+  #tag(.74,.77,[$r$],clr:rust)
+  #tag(1.12,.78,[$r$],clr:teal)
+  #tag(.65,.20,[$1$])
+  #tag(1.31,.2,[$1$])
+  #tag(-3.8,-.066,[Time increases upwards],clr:grey)
+  #tag(-1.57,-.066,[Material label $X$],clr:grey)
+  #tag(-.03,-.066,[$0$])
+  #tag(.97,-.066,[$1$])
+]
+#caption[Figure 4.][Shock paths from the computed speeds. Rust indicates reflection and teal transmission. The two vertical lines are material boundaries. Their positions in physical space change.]
+
+The first match gives $q$ in gas and water. At $tau=1/(s_w (1,q))$ the water shock strikes the solid. The second match uses the *same* incident water state and gives pressure $r$ in the water next to the moving solid. The construction ends at $T=tau+1/(s_w (q,r))$ when the second reflected wave arrives at the gas contact.
+
+#lead[Certified pressures.][The two root intervals have widths $10^(-34)$ and $10^(-20)$. Lean checks both endpoints as rational numbers. It bounds each inverse stretch by substituting into $P_mu$, then each square root by squaring with signs checked. The second comparison uses the entire first interval.]
+
+#table(columns:(1.52fr,1fr,1fr),align:(left,right,right),
+  [Contact],[Pressure],[Normal velocity],
+  [Gas and water],[$4.8551719021$],[$1.0260509578$],
+  [Water and solid after impact],[$4.8887396576$],[$1.0209327677$],
+)
+#caption[Table 3.][Rounded values. The contacts in physical space are at $u_w t$ and $1+u_s max(t-tau,0)$.]
+
+The reflected gas shock persists through both time intervals. The other three waves contribute only during their respective intervals. Integrating their positive mechanical losses gives $0.58494225186$ per unit area through $T≈0.83724524$. This single dissipation has no five-way decomposition in the inviscid column.
+
+#verified("gas_water", "water_solid", "verified_scattering", "contact_paths", "heat_budget")
+
+
+#sc(18,[Weak balance through a change of waves])
+Write $U=(J,rho u,E)$ with $E=W_mu (J)+rho u^2/2$ and $G=(-u,p,p u)$. Brackets mean right trace minus left trace. A moving compression at $z(t)$ satisfies
+$ dot(z) [U] = [G] + (0,0,k), quad k=abs(dot(z)) L. $
+A material contact has $dot(z)=0$ in label space, shared normal velocity and pressure, and $k=0$. Particle velocity may jump at compression. A classical acceleration field would omit this singular part of the momentum balance.
+
+#lead[Theorem 10.][For two successive changes of material satisfying Theorem 9 and any positive intervening thickness, the ordered construction satisfies the tested balances up to the first return. Each traveling shock dissipates strictly positive mechanical energy. The placement is continuous and strictly increasing in the material label.]
+
+Choose a compactly supported $C^1$ test $phi$ and a right endpoint $B$ beyond its support. Subtract the time-independent far-left state. For any linear combination of the three components the remaining pairing is
+$ M_phi (t)= sum_j [U]_j integral_(z_j (t))^B phi(X) dif X. $
+On each time interval its derivative is the sum of flux jumps integrated against $phi'$ from each front to $B$, minus the third component of the test applied to $sum_j k_j phi(z_j)$. Integrate in time. At impact, all terms at the common location telescope. Both the initial trace and the crossing trace agree for every component. No extra impulse enters at the event.
+
+== Recovering motion and rotation
+Write $R(x)=max(x,0)$. The absolute normal placement is
+$ P(t,X)=J_0 X + u_0 t + sum_j [J]_j R(X-z_j (t)). $
+Subscripts zero denote the far left. After impact the local clock restarts at zero, so we add $u_0 tau$ back. On each open region $partial_t P=u$ and $partial_X P=J$. Ordered jumps and positive stretch imply strict increase even with coincident fronts.
+
+For a transverse speed $V(X)$ consider $(P,Y+t V,Z)$. The map is injective. The determinant stays $J$. In a fluid, or where $V'=0$ in the solid, the normal force and stored energy are unchanged. The transverse momentum and additional kinetic energy are constant on each label. The local vorticity component $V'/J$ increases in magnitude under compression when $V'≠0$. This shear is transported passively. The result does not address vortex feedback on the shocks.
+
+#verified("weak_interval", "weak_across", "loss_sign", "crossing_trace", "solved")
+#verified("increasing", "actual_motion", "layered_gradient", "normal_response", "curl_gain")
+
+#sc(19,[Field error without a sampled reference])
+Each state and front in Figure 4 is enclosed in rational intervals. Compare the exact solution with the reconstruction using midpoints of the *printed* intervals and affine front trajectories between endpoints. In each time interval, use the same fraction of elapsed traversal time for both fields. This comparison aligns the two interaction events.
+
+#lead[Theorem 11.][Let the true scalar field be $c+sum_j h_j bold(1)_(X>z_j)$ and its reconstruction have coefficients $tilde(c),tilde(h)_j,tilde(z)_j$. Suppose their absolute differences are bounded by $delta,E_j,D_j$, respectively. On any material window of length $ell$, the spatial $L^1$ error is at most
+$ ell delta + sum_j (ell E_j + abs(tilde(h)_j) D_j). $]
+
+The difference of two step indicators is confined to a band of length $abs(z_j-tilde(z)_j)$. Use the two adjoining state radii for $E_j$ and the maximum endpoint radius for $D_j$. The endpoint bound holds throughout each affine trajectory. Integrating stretch from the waterline gives a pointwise placement bound after adding the waterline position radius.
+
+#table(columns:(1.7fr,1fr,1fr),align:(left,left,right),
+  [Quantity],[Norm on $[-1,2]$],[Upper bound],
+  [Normal pressure],[$L^1$],[$1.07 times 10^(-18)$],
+  [Normal velocity],[$L^1$],[$2.66 times 10^(-19)$],
+  [Stretch],[$L^1$],[$1.14 times 10^(-19)$],
+  [Normal momentum],[$L^1$],[$4.53 times 10^(-19)$],
+  [Mechanical energy],[$L^1$],[$4.43 times 10^(-19)$],
+  [Normal placement],[Uniform],[$2.07 times 10^(-19)$],
+)
+#caption[Table 4.][Bounds at every matched progress value in the two intervals of the pressure-four example. Unit reference area. The numerical example sets $V=0$.]
+
+The field check uses the planar constitutive law and the two outgoing shocks at each impact. It requires neither a finer numerical solution nor a sampled exact field. The numbers measure reconstruction error in this family. No bound transfers from this table to the finite tank of Section 9. Lean checks the root intervals and reconstruction inequalities. The evaluation of the remaining interval endpoints runs in Python.
+
+#verified("field_exact", "band_size", "whole_field", "affine_radius", "placement_bound")
+#tight[
+#ref(5)[P. T. Barton et al. #link("https://doi.org/10.1016/j.jcp.2009.06.014")[Exact and approximate solutions of Riemann problems in non-linear elasticity] (2009).]
+#ref(6)[P. T. Barton, B. Obadia and D. Drikakis. #link("https://doi.org/10.1016/j.jcp.2011.07.008")[A conservative level-set based method for compressible solid/fluid problems on fixed grids] (2011). Both studies predate this verification and address broader wave structures.]
+]
+
+#sc(20,[A bound from the original grid state])
+Return to the finite receiver in Sections 6–11. The comparison path uses the original assembled coefficients, exact real arithmetic and the unrounded thermal law. Let $Delta$ denote exact minus recorded. For mass matrix $M$, incidence $B$, quadratic stiffnesses $k_j$ and smallest mass $m_∗>0$, propagate an upper bound $e$ on
+$ sqrt(sum_i M_i (Delta v_i)^2 + sum_j k_j (B Delta x)_j^2). $
+Displacement modes invisible to the stiffness are controlled separately. A nonzero quartic coefficient $q_j$ requires $k_j>0$ here. This holds on all 134 quartic rows of the tank.
+
+== One update with thermal feedback
+Use recorded midpoint $tilde(w)$ and rounded cell heat for the trial residual $R$. In row $j$ let $s=(B tilde(x))_j$, $z=(B tilde(w))_j$, $t=s+h z$ and $delta=e/sqrt(k_j)$ when $k_j>0$. Let $d^-$ and $d^+$ be the damping values at the two propagated cell heat endpoints. Bound the force discrepancy at *fixed* row speed by the linear spring change and a remainder of magnitude at most
+$ A_j = 3 q_j (max(abs(s),abs(t))+delta)^2 delta +
+ abs(z) max(abs(tilde(d)-d^-),abs(tilde(d)-d^+)). $
+The first term vanishes on linear rows. The second includes the discrepancy from rounding even when the trial damping lies outside the exact damping interval.
+
+#lead[Theorem 12.][With componentwise absolute values on $B$, a sufficient update is
+$ e' ≥ e + (norm(R)_2 + h norm(abs(B)^T A)_2)/sqrt(m_∗). $
+The endpoint velocity error is at most $e'/sqrt(m_∗)$ on every face. Each midpoint error is at most $b=(e+e')/(2 sqrt(m_∗))$. Add $h b$ to the displacement radius.]
+
+Subtract the two momentum equations and test with the difference of midpoint velocities. Reflection about the midpoint gives the difference of kinetic squares. The linear spring terms telescope. The remaining dependence on midpoint speed is monotone at fixed exact starting strain and temperature. Cauchy–Schwarz bounds the two forcing terms. This avoids multiplying the previous error by a factor determined by the largest linear stiffness.
+
+Use $z ± b sum_i abs(B_(j i))$ for each row. Monotonicity encloses inlet heating. Viscous rates use bounds on damping and squared speed, with zero as the minimum square on intervals containing zero. Nonnegative cell shares propagate the temperature intervals. The same induction encloses every partial sum for all five heat channels.
+
+#verified("spring_work", "increment", "force_error", "step_interval", "certified_trajectory")
+
+#sc(21,[What the full run certifies])
+The 36 steps cover time 1.5. The initial data are the recorded lattice state, with zero error relative to that state. At every step the integer check recomputes the residual and all thermal intervals. It propagates the influence of earlier errors on stiffness and damping.
+
+#let orbit = json("../records/reaction_result/orbit.json")
+#block(width:100%,height:146pt,above:6pt,below:3pt)[
+  #let xp(i) = 28pt + i * 11pt
+  #let yp(x) = 119pt - 13.5pt*x
+  #for v in (0,2,4,6) {
+    place(top+left,dx:10pt,dy:yp(v) - 5pt,mini(str(v)))
+    place(top+left,dx:xp(0),dy:yp(v),line(length:396pt,stroke:.5pt+rule))
+  }
+  #for i in (0,6,12,18,24,30,36) {
+    place(top+left,dx:xp(i) - 8pt,dy:126pt,box(width:16pt,align(center,mini(str(i)))))
+  }
+  #for (key,color) in (("endpoint_velocity_upper",rust),("displacement_upper",teal),("cell_heat_error_upper",ink)) {
+    let values = (0,) + orbit.history.map(r => r.at(key)*1e8)
+    for i in range(1,37) {
+      place(top+left,line(start:(xp(i - 1),yp(values.at(i - 1))),end:(xp(i),yp(values.at(i))),stroke:1.8pt+color))
+    }
+    place(top+left,dx:xp(36) - 2.5pt,dy:yp(values.last()) - 2.5pt,circle(radius:2.5pt,fill:color))
+  }
+  #place(top+left,dx:10pt,dy:3pt,text(size:9pt)[Error bound in units of $10^(-8)$])
+  #for (x,name,c) in ((163pt,"Face velocity",rust),(251pt,"Displacement",teal),(346pt,"Cell heat",ink)) {
+    place(top+left,dx:x,dy:6.5pt,line(length:11pt,stroke:1.8pt+c))
+    place(top+left,dx:x+14pt,dy:2pt,text(size:9pt,fill:c,name))
+  }
+]
+#caption[Figure 5.][Uniform upper bounds against the exact discrete path by step. All quantities are nondimensional. The horizontal axis counts steps. The height of a curve bounds the error and does not estimate its sign.]
+
+#table(columns:(1.4fr,1fr,1fr),align:(left,right,right),
+  [Cumulative heat],[Lower bound],[Upper bound],
+  [Shock],[$2.63708 times 10^(-5)$],[$2.63710 times 10^(-5)$],
+  [Gas–liquid drag],[$7.45171 times 10^(-5)$],[$7.45182 times 10^(-5)$],
+  [Fluid viscosity],[$1.12354 times 10^(-4)$],[$1.12359 times 10^(-4)$],
+  [Solid viscosity],[$5.11643 times 10^(-7)$],[$5.11869 times 10^(-7)$],
+  [Solid slip],[$1.10614 times 10^(-5)$],[$1.10618 times 10^(-5)$],
+)
+#caption[Table 5.][Through the last step, summed over the tank and rounded outwards. Each channel has a strictly positive lower bound. Numerical residual work and recorded heat-update defects remain separate.]
+
+The error in water-face displacement is below $1.13 times 10^(-8)$ using the gravity rows. The fluid pressure bound is $2.87 times 10^(-7)$, the gas curl magnitude bound $5.61 times 10^(-6)$ and the inlet pressure jump bound $7.13 times 10^(-8)$. The minimum linearized volume ratio exceeds 0.92975. This last check does not establish geometric injectivity of a three-dimensional moving mesh.
+
+The inlet is a local gas shock law coupled to a nonlinear solid and a moving water surface. The two transmitted shocks in Figure 4 belong to a different continuum problem. Connecting the two would require a consistent interior shock model, an admissible class of general motions and control of discretization errors.
+
+#verified("surface", "volume_pressure", "gas_curl", "inlet_jump", "extrema_interval")

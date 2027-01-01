@@ -61,6 +61,7 @@ out=$(mktemp -d build/receiver.XXXXXXXX)
 build/runtime/bin/python -B -m solvers.receiver "$out/run" --compare
 build/runtime/bin/python -B -m solvers.reaction_history "$out/run" --case examples/receiver
 build/runtime/bin/python -B -m solvers.reaction_refinement "$out/run" --bits 96 --edges-only
+build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case examples/receiver
 ```
 
 `fields.vtk` は ParaView などで開ける。基準セル中心の速度、圧力、水面変位、5種類の累積熱、最終1段の速度誤差上限を含む。`summary.json` に全段の総エネルギー上限と、同じ状態から1段だけ剛性を変えたときの差の下限を保存する。再検算は `trajectory.gz` と比較用の `witness.npz` を読む。初期状態から別々に走らせた4つの対照計算は参考値である。
@@ -68,6 +69,18 @@ build/runtime/bin/python -B -m solvers.reaction_refinement "$out/run" --bits 96 
 `--case` は `coupled` の入力ディレクトリを指定できる。外部CADを使う場合は元の入力ディレクトリを再検算にも渡す。時間刻みの追加比較は球と直方体に限る。`--periods` は無次元時間0.5の区間数、`--gain` は熱による減衰の増加係数。移動受け面では既存の照射条件 `bend` と `load_rule` を使わず、反復は独自の停止判定を使うため `digits` も適用しない。`iterations` は各 Newton 反復内の CG 上限となる。
 
 [計算値と保証範囲](../research/records/reaction_result/README.md) · [論文](../research/output/pdf/reaction_result.pdf)
+
+`reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
+
+## 平面衝撃波が水を通って固体に当たる例
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.transmission --pressure 4
+build/runtime/bin/python -B -W error -m solvers.transmission_fields
+build/runtime/bin/python -B -W error -m solvers.transmission_fields --point 2 1/2 3/4
+```
+
+`kasumi-cae` から実行する。[平面問題の解説と数値](../research/records/reaction_result/README.md#固体に当たって戻る衝撃波)に物性と初期状態を記した。第1コマンドは1を超える入射圧力を受け取り、反射と透過を有理数の区間で解く。後の2コマンドは入射圧力4専用。点の指定は順に通過区間（1は固体到達前、2は水面への帰着まで）、区間内の進行率、物質座標。波面位置が確定しないときは、取り得る複数の状態を含む区間を返す。平面解の散逸と、三次元水槽で求める5種類の熱は別の量である。
 
 ## 固体の初速度を検査する
 
