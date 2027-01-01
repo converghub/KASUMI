@@ -5,10 +5,14 @@ import horizon_touch
 import material_replay
 import material_sharp
 import material_floor
+import sweep_cap
+import sweep_record
+import sweep_injection
 
 /-! Launch, uniqueness, first contact and two sharp reconstructions for
 the same three-dimensional material balance. The last part studies the
-constitutive law, compatible prestrains, forcing and a separate repair. -/
+constitutive law, compatible prestrains, forcing and a separate repair.
+The final theorem couples the repaired material to an ordered moving mesh. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -160,6 +164,23 @@ theorem sharp_material_bound {μ : Measure Vec} [IsProbabilityMeasure μ] {s : S
   rintro _ ⟨d,_,hd,rfl⟩
   exact observed_bound hd
 
+/-- For every oriented initial mesh, all velocities and every fixed finite
+schedule. The determinant floor uses the prescribed loads alone in addition
+to the initial state. A verified enclosure chain can be supplied afterwards. -/
+theorem coupled_schedule {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    {M : Sweep.Mesh ι κ} {q : ι → ℝ} (hv : Sweep.Valid M q) (v : ι → ℝ)
+    (cs : List (Sweep.Stage ι)) :
+    let s := Sweep.start q v
+    let A := Sweep.total M s + (cs.map Sweep.limit).sum
+    (∃! t, Sweep.Run M cs s t) ∧
+    ∀ t, Sweep.Run M cs s t →
+      Sweep.Certified M (Sweep.total M s) t ∧
+      (∀ i, 0 < A ∧ M.p i/A ≤ jac (Sweep.gradient M t.q i)) ∧
+      (∀ X Y, s ∈ X → Sweep.Tube M cs X Y → t ∈ Y) := by
+  have hs := Sweep.initial hv v
+  exact ⟨Sweep.scheduled hs cs,fun _ h =>
+    ⟨Sweep.budget hs h,Sweep.uniform_floor hv h,fun _ _ hx hc => Sweep.run_mem h hs hx hc⟩⟩
+
 end Kasumi.FreeBoundary
 end
 #print axioms Kasumi.FreeBoundary.must_change
@@ -172,3 +193,4 @@ end
 #print axioms Kasumi.FreeBoundary.unresolved_shapes
 #print axioms Kasumi.FreeBoundary.forced_response
 #print axioms Kasumi.FreeBoundary.sharp_material_bound
+#print axioms Kasumi.FreeBoundary.coupled_schedule

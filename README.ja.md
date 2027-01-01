@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[三次元の水槽で固体の反作用を見る](research/records/free_result/sweep.html)と、固体の剛性や初期渦を変えたときの水面変位、5種類の発熱、計算誤差と時間刻みの影響を比較できます。[証明と再現手順](research/records/free_result/README.md#共有四面体格子で固体を加速させる)は更新順を固定した四面体格子を対象にしています。
+
 [熱で駆動する固体と衝撃波の断面](research/records/reaction_result/echo.html)では、内側の応力を切り替えると、水面までの到達時刻と5種類の発熱がどう変わるかを比較できます。[証明と数値例](research/records/reaction_result/README.md#固体からの波が衝撃波を動かす)は平面三層の連成モデルを対象にしています。
 
 [水面の読みから波の候補を調べる](research/records/reaction_result/thermal.html#order)実験を追加しました。平面三層のモデルでは、熱を圧力仕事に変えると直接波と分裂波で水面の高低が逆転します。[証明の範囲と5項の発熱の誤差評価](research/records/reaction_result/README.md#圧力仕事で水面の高低が逆転する)を掲載しています。

@@ -1,5 +1,6 @@
 """Verify the complete moving-boundary proof graph and the material reconstruction."""
 
+import json
 import unittest
 from fractions import Fraction as Q
 from hashlib import sha256
@@ -20,8 +21,10 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "traction_scale",
         "traction_frozen",
         "traction_frame",
+        "reaction_load",
+        "reaction_shock",
     }
-    new_count = 541
+    new_count = 648
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -152,6 +155,23 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "material_attain": ("material_cell",),
         "material_sharp": ("material_measurements", "material_attain"),
         "material_floor": ("material_cell",),
+        "sweep_line": ("material_compatible",),
+        "sweep_interval": ("sweep_line",),
+        "sweep_secant": ("sweep_interval",),
+        "sweep_formula": ("sweep_line",),
+        "reaction_load": (),
+        "reaction_shock": ("reaction_load",),
+        "sweep_heat": ("reaction_shock",),
+        "sweep_operator": ("sweep_secant", "sweep_formula", "sweep_heat"),
+        "sweep_solve": ("sweep_operator",),
+        "sweep_mesh": ("sweep_interval", "sweep_heat"),
+        "sweep_ledger": ("sweep_heat",),
+        "sweep_stage": ("sweep_solve", "sweep_mesh", "sweep_ledger"),
+        "sweep_run": ("sweep_stage",),
+        "sweep_cap": ("sweep_run",),
+        "sweep_field": ("sweep_run",),
+        "sweep_record": ("sweep_field",),
+        "sweep_injection": ("sweep_mesh",),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -160,8 +180,94 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "material_replay",
             "material_sharp",
             "material_floor",
+            "sweep_cap",
+            "sweep_record",
+            "sweep_injection",
         ),
     }
+
+    def test_sweep_intervals(self):
+        # Read endpoints independently of the simulation and its interval class.
+        record = json.loads((self.records / "sweep.json").read_text())
+        fields = json.loads((self.records / "sweep-fields.json").read_text())
+        frame = record["frames"][-1]
+        self.assertEqual(fields["bits"], record["bits"])
+        scale = 1 << record["bits"]
+        for name, count in [
+            ("q", 3 * record["nodes"]),
+            ("v", 3 * record["nodes"]),
+            ("J", record["elements"]),
+        ]:
+            pairs = fields[name]
+            self.assertEqual(len(pairs), count)
+            self.assertTrue(
+                all(type(a) is int and type(b) is int and a <= b for a, b in pairs)
+            )
+            self.assertEqual(
+                max((b - a + 1) // 2 for a, b in pairs), frame[f"max_{name}_radius"]
+            )
+        self.assertEqual(min(a for a, _ in fields["J"]), frame["min_J"])
+        self.assertEqual(max(b for _, b in fields["J"]), frame["max_J"])
+        self.assertTrue(0 < frame["min_J"] and frame["row_upper"] < scale)
+        initial = record["frames"][0]["energy"]
+        for i, row in enumerate(record["frames"][1:], 1):
+            self.assertEqual(row["step"], i)
+            self.assertTrue(all(0 < a <= b for a, b in row["heat"]))
+            self.assertEqual(len(row["heat"]), 5)
+            residual = [
+                row["energy"][j]
+                - initial[1 - j]
+                + sum(x[j] for x in row["heat"])
+                + row["rev"][j]
+                - row["input"][1 - j]
+                for j in (0, 1)
+            ]
+            self.assertEqual(residual, row["closure"])
+            self.assertLessEqual(residual[0], 0)
+            self.assertGreaterEqual(residual[1], 0)
+        self.assertEqual(
+            set(record["controls"]),
+            {"no_swirl", "no_shear", "no_feedback", "stationary_inlet"},
+        )
+        for ctl in record["controls"].values():
+            tests = ctl["witness"]
+            items = [
+                tests[k] for k in ("gas", "water", "solid", "surface", "mach")
+            ] + tests["heat"]
+            self.assertEqual(len(items), 10)
+            for item in items:
+                a, b = item["main"]
+                c, d = item["control"]
+                self.assertEqual(max(c - b, a - d), item["gap"])
+                self.assertGreater(item["gap"], 0)
+            for key in ("water", "gas", "solid", "surface"):
+                w = tests[key]
+                self.assertEqual(
+                    w["main"], fields["q" if key == "surface" else "v"][w["index"]]
+                )
+            for i, item in enumerate(tests["heat"]):
+                self.assertEqual(item["main"], frame["heat"][i])
+                self.assertEqual(item["control"], ctl["final"]["heat"][i])
+        self.assertGreater(record["refinement"]["difference"]["v"][0], scale // 1000)
+
+    def test_sweep_study(self):
+        data = json.loads((self.records / "sweep-study.json").read_text())
+        rows = data["study"]
+        self.assertEqual(
+            [(r["parameters"]["grid"], r["denominator"]) for r in rows],
+            [(4, 64), (4, 128), (8, 64), (8, 128)],
+        )
+        for r in rows:
+            self.assertEqual(r["gain"], "0")
+            self.assertEqual(Q(r["steps"], r["denominator"]), Q(3, 32))
+            witness = r["witness"]["away"]
+            self.assertGreater(witness["gap"], 0)
+            a, b = witness["main"]
+            c, d = witness["control"]
+            self.assertEqual(max(c - b, a - d), witness["gap"])
+            for model in ("soft", "stiff"):
+                self.assertLess(r[model]["row_upper"], 1 << data["bits"])
+                self.assertGreater(r[model]["min_J"], 0)
 
     def test_reconstruction(self):
         rows = list(grid.nodes())

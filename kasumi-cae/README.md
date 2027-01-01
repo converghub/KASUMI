@@ -49,6 +49,24 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 四面体で固体の反作用を調べる
+
+[三次元の実行例](../research/records/free_result/sweep.html)を手元で開くか、次を `kasumi-cae` で実行する。出力先には新しいフォルダ名を指定する。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.sweep --out build/tank-sweep --controls --refine
+open build/tank-sweep/sweep.html
+build/runtime/bin/python -B -m solvers.sweep --case examples/receiver --speed 2 --steps 2 --denominator 128 --out build/tank-fast
+```
+
+* `--case` は既存の `coupled` の入力フォルダか `case.json`。球、回転した直方体、検査済みの単一立体ファイルを扱う。STEP、閉じたSTL・OBJは保存時の名前とハッシュを照合し、セル中心で相を決める。薄い部分、接触、分裂・合体を解像できない。規定の格子は高さ方向に4分割で球指定が8セルの立方体になる。
+* 形状、格子、密度、剛性、抵抗、初期渦を読み込む。物性と初期渦の十進数は有理数に変換する。圧縮の入力は `--speed` で与える上流音速に対する入射速度で、局所的な衝撃波マッハ数とは異なる。時間刻みは `--denominator` の逆数、回数は `--steps`、全域の発熱による減衰の変化は `--gain` で指定する。従来の `shock_mach`、`bend`、`load_rule` と反復制御は使わない。
+* `--controls` ではせん断剛性、初期渦、熱の帰還、入射速度を一つずつゼロにする。`--refine` では時間刻みだけを半減して終時刻をそろえる。どちらも任意指定で、同時使用できる。
+* `sweep.json` は収支・上限・比較点、`fields.json` は終時刻の全変位・速度・体積比の上下端を含む。各整数端点を $2^{112}$ で割る。HTML は表示用で、各発熱源を対象材料の隣接要素に配分している。精度を検査するときは整数端点を使う。
+
+[Leanで証明した範囲と再現手順](../research/records/free_result/README.md#共有四面体格子で固体を加速させる)を参照。これはCLIから使う研究用ソルバーで、誤差は同じ格子・手順の厳密な離散解との比較。気体の入口に局所的な圧縮波を置き、内部の衝撃面や界面の破断は追わない。
+
 ## 材料則の安定性とセル内の誤差を調べる
 
 [4つの試験を図で操作する](../research/records/free_result/material.html) · [数式と先行研究の比較](../research/records/free_result/README.md#伸長による不安定化と誤差保証)
