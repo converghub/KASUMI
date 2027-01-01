@@ -203,15 +203,22 @@ def check_survey_export(page, csv, report):
     assert rec.value.path().read_bytes() == expected
 
     attempts = []
-    record = attempts.append
+
+    def record(event):
+        attempts.append(event)
+
     page.on("download", record)
+
+    def deliver(data):
+        return lambda route: route.fulfill(**data)
+
     # Reject an unexpected response, a non-CSV and a different result.
     for url, reply, notice in (
         ("**/recovery.csv", {"status": 204}, "HTTP 204"),
         ("**/recovery.csv", {"content_type": "application/zip", "body": "x"}, "形式"),
         ("**/survey", {"json": {**report, "time": "2"}}, "一致"),
     ):
-        page.route(url, lambda route, *, data=reply: route.fulfill(**data), times=1)
+        page.route(url, deliver(reply), times=1)
         button.click()
         page.locator(".surveySave", has_text=notice).wait_for()
         assert button.is_enabled()
@@ -334,16 +341,23 @@ def test_survey(page, out, submit):
     # An edit while the fresh CSV is in flight must cancel this save too.
     def edit_before_delivery(route):
         response = route.fetch()
+        payload = response.body()
+        assert response.ok and b"iteration," in payload
         one(".surveyTarget input").first.fill("17")
-        route.fulfill(response=response)
+        route.fulfill(response=response, body=payload)
 
     unexpected = []
-    watch = unexpected.append
+
+    def watch(event):
+        unexpected.append(event)
+
     page.on("download", watch)
     page.route("**/recovery.csv", edit_before_delivery, times=1)
-    with page.expect_response("**/recovery.csv") as attempt:
+    with page.expect_request_finished(
+        lambda req: req.url.endswith("/recovery.csv")
+    ) as attempt:
         one(".surveyCards button").click()
-    attempt.value.finished()
+    assert attempt.value.response().ok
     assert one(".surveyCards button").is_disabled()
     one(".surveyEdit textarea").fill("not a CSV")
     assert one(".surveyCards button").is_disabled()

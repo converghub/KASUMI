@@ -179,6 +179,7 @@ nav {
   overflow-x: auto;
 }
 nav button {
+  transition: none;
   flex: none;
   padding: 10px 15px;
   font-size: 13px;

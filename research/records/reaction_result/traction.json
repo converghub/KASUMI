@@ -1,0 +1,34 @@
+{
+  "status": "incompatible",
+  "signed_increment": "9/64",
+  "allowance": "5/256",
+  "excess": "31/256",
+  "lower_bound": "31/32",
+  "upper_bound": "41/32",
+  "signed_interval": [
+    "31/32",
+    "41/32"
+  ],
+  "input": {
+    "y0": "0",
+    "h": "1/8",
+    "ux0": "0",
+    "ux_y": "9/64",
+    "uy0": "0",
+    "uy_x": "0",
+    "epsilon": "1/1024",
+    "Kx": "2",
+    "Ky": "0"
+  },
+  "face": "固液境界",
+  "target": "|∂y ux(p) + ∂x uy(p)|",
+  "interval_scope": "signed_interval は初速度の微分和の有符号区間。上下限はその絶対値。測定と変動条件だけから得た範囲です。",
+  "assumptions": [
+    "共通物質写像の Motion.Balance が正の時間区間で成立。圧力は 1/J²、外圧は 1/(1+ct)⁶。固体底面にも同じ外圧を課し、接線外力や粘性応力は含みません。",
+    "KASUMI threePhase の立方体 [-1,1]³ で、固体 y≤0、水 0<y≤1/2、気体 y>1/2。",
+    "初期配置は恒等写像。初速度は C¹ で、初期の正の時間区間で物質の位置が時空間に C² 延長できる解を対象とします。",
+    "p=(0,y0,0)。ux0 と uy0 は p、ux_y は p+h e_y、uy_x は p+h e_x の初速度成分です。各測定の絶対誤差は epsilon 以下です。",
+    "0≤s≤h で |∂y ux(p+s e_y)−∂y ux(p)| ≤ Kx s、|∂x uy(p+s e_x)−∂x uy(p)| ≤ Ky s。"
+  ],
+  "interpretation": "上の仮定の下で下限が正となり、対象の解に必要なせん断微分和ゼロと矛盾します。"
+}

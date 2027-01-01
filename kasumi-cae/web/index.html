@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="thermo.css" />
     <link rel="stylesheet" href="survey.css" />
     <link rel="stylesheet" href="flux.css" />
+    <link rel="stylesheet" href="coupled.css" />
+    <link rel="stylesheet" href="encounter.css" />
     <script type="module" src="lab.js"></script>
     <script type="module" src="thermo.js"></script>
     <script type="module" src="flux.js"></script>
@@ -83,6 +85,7 @@
         </div>
         <div id="series" hidden></div>
         <article id="readings" hidden>
+          <div id="stageView">
           <section class="display" id="display">
             <div class="toolbar">
               <select id="field" aria-label="表示する物理量"></select>
@@ -101,6 +104,12 @@
               ></label>
               <button id="followLiquid" aria-pressed="false" title="各時刻で液層中央に最も近い YZ 断面を選びます" hidden>液層を追跡</button>
               <button id="orbit" aria-pressed="false" hidden>物体表面</button>
+              <label id="deformation" hidden title="表示する変位だけに掛けます。速度や誤差には掛けません。">
+                変位表示<select id="gain" aria-label="表示上の変位倍率">
+                  <option value="1">実寸</option><option value="5">5 倍</option>
+                  <option value="10">10 倍</option><option value="20">20 倍</option>
+                </select>
+              </label>
               <span class="fill"></span>
               <button id="lines" aria-pressed="true">流線</button>
               <button id="mesh" aria-pressed="false">格子</button>
@@ -122,7 +131,11 @@
               <output id="probe" hidden></output>
               <div id="notice" hidden></div>
             </div>
-            <div class="legend">
+            <div id="phases" hidden>
+              <span>水面</span><span>変形固体</span><span>入射波面</span><span>流線</span>
+              <small id="phaseNote"></small>
+            </div>
+            <div class="legend" id="legend">
               <span id="unit"></span><span id="min"></span>
               <div id="scale"></div>
               <span id="max"></span><span class="fill"></span><span id="tip"></span>
@@ -133,9 +146,13 @@
               ><button id="last">最終場</button>
             </div>
           </section>
+          <section id="liveGrid" aria-label="時刻別の加熱と数値差" hidden></section>
+          </div>
           <div id="summary"></div>
           <div class="lower">
             <div class="tabs" id="tabs" aria-label="出力項目">
+              <button data-tab="coupled" hidden>収支と区間</button>
+              <button data-tab="encounter" hidden>同時判定</button>
               <button data-tab="arc" hidden>五項の収支</button>
               <button data-tab="survey" hidden>八項の復元</button>
               <button data-tab="impact" hidden>波と収支</button>

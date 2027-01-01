@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-SCRIPT_SHA256' data:; style-src 'sha256-STYLE_SHA256'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>水面・弾性体と入射衝撃波 | KASUMI CAE</title>
+    <style>/* STYLE */</style>
+  </head>
+  <body>
+    <header>
+      <div class="container banner">
+        <strong data-icon="coupled">KASUMI <span>CAE</span></strong>
+        <span>三相連成の記録</span>
+        <span id="model"></span>
+      </div>
+    </header>
+    <p id="status" role="status">保存した格子を展開しています。JavaScript が使えるブラウザでご覧ください。</p>
+    <main class="container" id="app" hidden>
+      <div class="heading">
+        <h1>水面・弾性体と入射衝撃波</h1>
+        <span id="parameters"></span>
+        <a href="#method" id="quality"></a>
+      </div>
+      <p class="scope">
+        数値はすべて無次元です。入射波は初期条件から指定します。誤差保証の対象は同じ格子の時間連続解で、連続体の空間離散化誤差は含みません。
+      </p>
+      <div class="layout">
+        <section id="scene" aria-label="三次元の時間変化">
+          <div class="toolbar">
+            <select id="field" aria-label="表示する場"></select>
+            <button id="overview" aria-pressed="true">全体像</button>
+            <label>変位<select id="gain" aria-label="表示変位の倍率">
+              <option value="1">実寸</option>
+              <option value="5">5 倍</option>
+              <option value="20">20 倍</option>
+              <option value="0">変位なし</option>
+            </select></label>
+            <button id="lines" aria-pressed="true">流線</button>
+            <button id="mesh" aria-pressed="false">格子</button>
+            <button id="fit" data-icon="reset" aria-label="視点を戻す" title="視点を戻す"></button>
+          </div>
+          <div class="plot">
+            <canvas id="viewport" tabindex="0" aria-label="ドラッグまたは矢印キーで回転。ダブルクリックで視点を戻す"></canvas>
+            <div id="probe" hidden></div>
+          </div>
+          <div class="scale">
+            <div id="phases">
+              <span>水面</span>
+              <span>粘弾性固体</span>
+              <span id="incident">入射衝撃波</span>
+              <span id="flow">気体・水の流線</span>
+            </div>
+            <div id="legend" hidden><span id="low"></span><i id="gradient"></i><span id="high"></span></div>
+            <div id="hint"></div>
+          </div>
+          <div class="timeline">
+            <button id="play" aria-pressed="false">再生</button>
+            <input id="frame" type="range" min="0" step="1" aria-label="保存時刻" />
+            <div><output id="time"></output><small id="step"></small></div>
+            <button id="last" title="終端へ移動">終端</button>
+          </div>
+          <div class="motion">
+            <div>水面の最大変位<b id="surface"></b></div>
+            <button data-field="strain" title="垂直ひずみノルムの最大値">固体の最大ひずみ<b id="strain"></b></button>
+            <button data-field="vorticity" title="気体の渦度の最大値">気体の最大渦度<b id="curl"></b></button>
+            <div title="入射圧が作用する気体と固体の共有面数">入射圧の作用面<b id="contacts"></b></div>
+          </div>
+        </section>
+        <section class="ledger" aria-label="全領域の累積収支">
+          <div class="head"><h2>物理加熱 <small>全領域の累積量</small></h2><small>概算と保証区間</small></div>
+          <div id="heat"></div>
+          <div class="total"><span>加熱合計</span><b id="sum"></b><output id="total"></output></div>
+          <div class="head"><h2>数値差 <small>停止値 − 物理加熱</small></h2><small>左が負・右が正</small></div>
+          <div id="errors"></div>
+          <div class="note" id="uncertain"></div>
+          <div id="bounds">
+            <button data-field="velocity_bound">面速度の誤差上限<b id="velocity"></b></button>
+            <button data-field="displacement_bound">面変位の誤差上限<b id="displacement"></b></button>
+          </div>
+        </section>
+      </div>
+      <div class="balance">
+        <div>物理加熱の推定値<b id="center"></b></div>
+        <div>推定値の誤差上限<b id="radius"></b></div>
+        <div>反復を止めたときの読み値<b id="stopped"></b></div>
+        <div>停止値の総誤差上限<b id="net"></b></div>
+      </div>
+      <div id="encounter"></div>
+      <section id="method">
+        <h2>収支の読み方</h2>
+        <p class="equation">停止値 ＝ 物理加熱の合計 ＋ 面積積分差 ＋ 時間離散化差 ＋ 反復停止差</p>
+        <p>各項を選ぶと分布を確認できます。加熱の棒は合計に対する割合、数値差の棒はその時刻で絶対値が最大の差に対する割合です。区間の両端は外向きに丸めています。熱と数値差の色はセルへの配分で、保証区間は全領域の積分に適用します。</p>
+        <p>時刻スライダーで動く図は反復停止時の格子解です。到達時の図には、別に保存した補正後の場を使います。色域は時刻ごとに調整します。変位倍率は形状表示だけに使います。固体ひずみは垂直ひずみノルムの最大値、渦度の数値は気体での最大値です。渦度の分布は全相を含みます。面の誤差上限は法線方向の全自由度に対する値です。色で見る場合は各セルを囲む6面の最大値です。</p>
+        <h2>検証範囲</h2>
+        <p id="scope"></p>
+        <p id="missed"></p>
+        <ul id="notes"></ul>
+        <p id="sources"></p>
+        <p>適用する一般定理 <code id="theorem"></code></p>
+        <p>格子記録の SHA-256 <code id="digest"></code></p>
+      </section>
+    </main>
+    <script id="record" type="application/json">/* RECORD */</script>
+    <script type="module">/* SCRIPT */</script>
+  </body>
+</html>

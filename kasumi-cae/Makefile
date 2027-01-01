@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := all
-.PHONY: all setup water app run check studies study-water study-shock
+.PHONY: all setup water moments app run check studies study-water study-shock
 .PHONY: check-evidence check-records check-simplex check-shock-lean study-steady study-local study-cad study-edges study-outlet
 PY = build/runtime/bin/python
 ARCHIVE = ../research/records/force-write
@@ -13,7 +13,11 @@ export PYTHONDONTWRITEBYTECODE := 1
 export VECLIB_MAXIMUM_THREADS := 1
 export OPENBLAS_NUM_THREADS := 1
 export OMP_NUM_THREADS := 1
-all: setup water
+all: setup water moments
+moments: build/grid-moments.dylib
+build/grid-moments.dylib: solvers/coupled_moments.cpp
+	mkdir -p build
+	xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -dynamiclib -mmacosx-version-min=14.0 $< -o $@
 setup: build/runtime/.ready
 build/runtime/.ready: requirements.txt
 	@mkdir -p build
@@ -66,6 +70,15 @@ check-simplex: setup
 check-shock-lean: setup
 	test -n "$(MATHLIB_PROJECT)"
 	cd "$(MATHLIB_PROJECT)" && lake env "$(CURDIR)/$(PY)" "$(CURDIR)/tests/test_shock.py" --lean
+
+.PHONY: check-coupled check-coupled-lean
+check-coupled check-coupled-lean: setup moments
+	@set -eu; out=$(mktemp -d build/coupled.XXXXXXXX); \
+	echo "Three-phase case, independent comparison and viewer in $out"; \
+	$(PY) -W error cae.py run --case examples/coupled/case.json --out "$out/run"; \
+	$(PY) -W error cae.py verify $(if $(filter check-coupled-lean,$@),--lean --benchmark) "$out/run"; \
+	$(PY) -W error tests/study_coupled.py "$out/run" --json "$out/comparison.json"; \
+	$(PY) -W error playback.py "$out/run" "$out/view.html"
 
 # These studies keep their engineering targets. Exit 1 records missed targets.
 studies:

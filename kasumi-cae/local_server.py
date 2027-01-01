@@ -32,7 +32,54 @@ def packet(metadata, parts):
     )
 
 
-def picture(folder, report, q):
+def _volume(data, report, field, frame, *, instant=None):
+    import numpy as np
+
+    if "coupled" not in report:
+        raise ValueError("三相格子の計算を選択してください。")
+    n = report["coupled"]["n"]
+    if type(n) is not int or not 6 <= n <= 24:
+        raise ValueError("三相格子の分割数が不正です。")
+    cells, vertices = (n, n, 2 * n), (n + 1, n + 1, 2 * n + 1)
+    parts = []
+    for key, expected in (
+        ("material", cells),
+        ("ux", cells),
+        ("uy", cells),
+        ("uz", cells),
+        ("dx", vertices),
+        ("dy", vertices),
+        ("dz", vertices),
+        ("front", (n, n)),
+        (field, cells),
+    ):
+        values = data[key]
+        if values.shape != expected or not np.isfinite(values).all():
+            raise ValueError("三相格子の保存データと形状が一致しません。")
+        parts.append(values)
+    return packet(
+        {
+            "n": n,
+            "time": report["frames"][frame][1] if instant is None else instant,
+            "field": field,
+            "dtype": "float64",
+        },
+        parts,
+    )
+
+
+def contact_volume(folder, report):
+    import numpy as np
+
+    site = report.get("coupled", {}).get("encounter")
+    target = folder / "coupled-contact.npz"
+    if not site or not target.is_file() or target.is_symlink():
+        raise ValueError("波面の到達時刻に対応する場がありません。")
+    with np.load(target, allow_pickle=False) as data:
+        return _volume(data, report, "overview", None, instant=site["time"])
+
+
+def picture(folder, report, q, *, volume=False):
     import numpy as np
 
     field = q["field"]
@@ -45,6 +92,8 @@ def picture(folder, report, q):
     if not re.fullmatch("[A-Za-z0-9_-]+[.]npz", file) or (folder / file).is_symlink():
         raise ValueError("出力データ形式が違います。")
     with np.load(folder / file, allow_pickle=False) as data:
+        if volume:
+            return _volume(data, report, field, frame)
         names = "xyz" if report["dim"] == 3 else "xy"
         plane = q.get("axis", "z")
         if plane not in ("x", "y", "z") or (len(names) == 2 and plane != "z"):
@@ -61,6 +110,8 @@ def picture(folder, report, q):
             # A material interface and its right trace can be one binary64
             # step apart. A Float32 cast can also erase a finite field.
             info.update(dtype="float64", rectilinear=True)
+        if "coupled" in report:
+            info.update(dtype="float64", coupled=True)
         inputs = [field]
         if all("u" + c in data for c in pair) and report["dim"] > 1:
             inputs += ["u" + c for c in pair]
@@ -356,11 +407,27 @@ class Handler(BaseHTTPRequestHandler):
             report = pr.load(folder / "report.json")
             if view == "result":
                 return self.send(dict(report, hasSkin=(folder / "skin.npz").is_file()))
-            if view == "plane":
+            if view == "contact":
+                return self.send(
+                    contact_volume(folder, report), "application/octet-stream"
+                )
+            if view in {"plane", "volume"}:
                 q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=6).items()}
-                return self.send(picture(folder, report, q), "application/octet-stream")
+                return self.send(
+                    picture(folder, report, q, volume=view == "volume"),
+                    "application/octet-stream",
+                )
             if view == "skin" and (folder / "skin.npz").is_file():
                 return self.send(skin(folder), "application/octet-stream")
+            if "coupled" in report and view in {
+                "coupled-heat.csv",
+                "coupled-motion.csv",
+            }:
+                file = folder / view
+                receipt = pr.load(folder / "receipt.json")
+                if file.is_symlink() or pr.digest(file) != receipt["files"].get(view):
+                    raise ValueError("保存後に三相格子のCSVが変更されています。")
+                return self.deliver_csv(file.read_bytes(), view)
             if "arc" in report and view in {
                 "arc-thermal.csv",
                 "arc-mixed.csv",

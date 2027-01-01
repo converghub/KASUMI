@@ -2,6 +2,38 @@
 
 三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** 第15〜20稿では、実際の計算コードから読み戻した値も検査します。各証明の仮定と検査対象は論文ごとに示しています。
 
+## 固体の加速、界面の初期条件と水面への反作用
+
+**衝撃波を横切る渦度が、加熱によってどれだけ変化するかを計算できます。** [熱の反作用を比較する画面](records/reaction_result/thermal.html)と[変形後の三次元格子](records/reaction_result/thermal.vtk)では、気体・水・固体の三層が運動量を受け渡し、5項の発熱が共通の緩和率を変えます。指定した初期波と時刻1/16では、熱の反作用を有効にすると衝撃波の両側で渦度の絶対値が必ず増えることをLeanで証明しました。[証明の条件と数値の読み方](records/reaction_result/README.md#加熱は渦度をどう変えるか)を併記しています。法線方向の波を指定した場合の結果です。
+
+**水のせん断が固体を加速し、反射波が戻る薄層解で、衝撃波を横切る渦度の跳びと5項の散逸を証明しました。** [同じ解の比較](records/reaction_result/README.md#衝撃波が渦度を横切るときの5項の収支)では、指定した初期波を128分割以上で補間すると、直接波と分裂波全域の差を5項ごとに誤差込みで判定できます。[ブラウザー用の三次元表示](records/reaction_result/antiplane.html)、[変形格子の表示データ](records/reaction_result/antiplane.vtk)と[区間計算](records/reaction_result/antiplane.json)を収録しています。横2方向に一様な異方性モデルでの結果です。
+
+**同じ初期値から異なる水面が生じる固気液連成の平面弱解を構成しました。** 圧縮した固体の波の分かれ方で水の渦度、衝撃波到達時刻、気液界面の運動、力学的散逸が変わります。[水面の共通予測と観測による判定](records/reaction_result/README.md#圧縮固体の波と水面からの判定)では、この解族の最小最悪誤差をLeanで証明し、CAEに接続しました。
+
+**気体の衝撃波が水を通って固体を動かし、反射波が気液界面に戻るまでの平面弱解を構成しました。** 接触速度と二つの圧縮波は各界面で一意に定まり、固体の剛性を高めると接触圧が上がり速度が下がります。[再現例](records/reaction_result/README.md#固体に当たって戻る衝撃波)では両界面の圧力区間の端点までLeanで検査しました。場の誤差は通過率をそろえて評価します。
+
+**三次元の水槽では元の初期状態から全36段の誤差を伝播し、5種類の累積発熱すべての下限が正です。** [全段の区間](records/reaction_result/orbit.json)は同じ格子と時間刻みの厳密離散軌道を対象にしています。平面波の連続体解と水槽は別のモデルです。
+
+**任意の初速度から滑らかに始まる解を保証することはできません。** 共通物質写像のモデルで、幾何条件を満たす曲面ごとに初期応力の変化率に必要な条件を導きました。有限個の格子点すべてと界面全体で初速度が一致する2つの初期値のうち、一方だけが滑らかに始まる解を持つ例を構成しました。三相立方体の二次せん断を含む初速族では存在期間と一意性を証明し、[四つの速度測定による適合性検査](records/reaction_result/README.md#参照解を用いない初速度の検査)を CAE に実装しました。
+
+**変形固体の非対角せん断弾性だけを切り替え、気体の回転・水面変位・入口圧力・5種類の発熱率が変化することを三次元の同じ計算から検査しました。** 時刻1の位置・速度・熱を固定して、4種類の時間刻みでそれぞれ1段を比較しました。入口圧力差は刻みとともに急減します。連続体では、固定した配置で二乗可積分な加速度場が一意に存在する必要十分条件を示しました。一般の時間発展と連続体の全時空誤差は未証明です。
+
+[論文 全40ページ](output/pdf/reaction_result.pdf) · [日本語の解説と再現手順](records/reaction_result/README.md) · [Lean の統合定理](examples/reaction_result.lean) · [三次元の場](records/reaction_result/fields.vtk) · [36段の検算結果](records/reaction_result/summary.json)
+
+## 三次元の自由界面と変形固体
+
+任意の可測な相配置を扱う共通圧力のモデルで、**全粒子が初速を保つ解が短時間存在するための必要十分条件**を任意の連続微分可能な初期速度について証明しました。水面が曲がる非一様な速度分布の一群では、加速も許した比較対象の中で一意性を示しました。固体は膨張・圧縮します。せん断応力を伴う固体の一般運動と接触後の連成は未解決です。
+
+[統合報告 全6ページ](output/pdf/free_result.pdf) · [日本語の説明とVTKの再現](records/free_result/README.md) · [同じ水面上の点で誤差上限に達する証明](examples/free_result.lean#L43) · [Leanの検査記録](records/free_result/audit.txt)
+
+## 連続体の存在・一意性と、格子からの誤差保証
+
+**同じ初期・境界条件と8項の収支でも、解が二つ存在し得ます。** 三相の連成式について、指定した候補の範囲で解の存在・一意性・全解の誤差上限を特徴付ける条件を証明しました。力学を固定した非線形の三相熱交換では、初期値と交換則から解を構成し、壁条件の必要十分性まで証明しました。
+
+[統合報告 全6ページ](output/pdf/continuum_result.pdf) · [日本語の説明と適用条件](records/continuum_result/README.md) · [Lean の宣言一覧](records/continuum_result/claims.tsv) · [三次元水槽の再現手順](records/grid_solution/README.md)
+
+三次元水槽の96ステップで格子上の8項の区間を確認できます。一般の自由界面・変形固体まで含む連続体の場全体に数値上限を付けるには、候補の被覆と界面の移動、加熱の再構成について追加の評価が必要です。格子で確かめた範囲は `python3 -B examples/continuum_budget.py` で表示できます。
+
 ## 三次元の場に誤差上限を付ける
 
 [第43稿](records/evolve/README.md)では、三相の熱交換則から、解が一意になる初期値の必要十分条件を導きました。[材料格子の例](records/evolve/grid.csv)を `python3 -B verify_evolve.py records/evolve/grid.csv` で検査すると、せん断で移動するセルの内部まで全成分のエネルギーと交換率の誤差を抑える証明を生成し、Leanで再検査します。準備は[証明を調べる](#証明を調べる)を参照してください。
@@ -120,6 +152,7 @@ python3 -B verify_example.py selection_report
 python3 -B verify_example.py power_report
 python3 -B verify_example.py wave_report
 python3 -B verify_example.py quad_report
+python3 -B verify_example.py free_result
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
@@ -141,7 +174,7 @@ python3 examples/check_ledger.py build/ledger-cases
 ```sh
 cd research
 python3 -B check_records.py
-python3 -B -W error -m unittest test_records test_general_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport examples.test_power examples.test_wave examples.test_quad
+python3 -B -W error -m unittest test_records test_general_records test_continuum_records test_free_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport examples.test_power examples.test_wave examples.test_quad
 python3 -B verify.py all --keep
 python3 -B verify.py all --reuse
 ```

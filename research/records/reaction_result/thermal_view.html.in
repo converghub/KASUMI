@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱で変わる界面の運動 | KASUMI</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152d3d;--sub:#4d6574;--bd:#d6e0e4;--pos:#007467;--neg:#a84916;--plain:#f4f7f9}
+body{margin:0;background:#eff3f5;color:var(--ink);font:14px/1.6 system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+main,header>div{width:min(1170px,94%);margin:auto}
+header{background:#113346;color:#fff;padding:25px 0 28px}
+header>div,.row,.fieldhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,3vw,31px);line-height:1.45;letter-spacing:.03em;margin:6px 0}
+.brand{font-size:12px;font-weight:700;letter-spacing:.17em;color:#84e4ca}
+header p{color:#d4e6ed}
+.model{padding-left:17px;border-left:2px solid #63d8b8;line-height:1.95;font-size:13px}
+main{padding:20px 0 36px;display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:18px}
+section{background:white;border:1px solid var(--bd);border-radius:13px;padding:20px 23px;min-width:0}
+h2{font-size:18px}
+.small,figcaption,footer,.desc{color:var(--sub);font-size:13px}
+.kicker{color:var(--pos);font-size:12px;font-weight:700;letter-spacing:.06em}
+code{font:13px/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.all{grid-column:1/-1}
+.desc{margin-top:5px}
+#heat{margin:13px 0}
+.term{display:grid;grid-template-columns:125px 1fr 150px;align-items:center;gap:11px;border-bottom:1px solid #e6ecee;min-height:42px}
+.term code{text-align:right;font-weight:600}
+.axis{font-size:12px;min-height:26px;border-bottom:none;color:var(--sub)}
+.axis .track{background:none}
+.axis .track span{position:absolute;top:0;transform:translateX(-50%)}
+.track{position:relative;height:22px;background:linear-gradient(to right,#dbe4e9 1px,transparent 1px) 0 0 / 25% 100%;border-right:1px solid #dbe4e9}
+.track i{position:absolute;top:5px;height:12px;background:currentColor;opacity:.83}
+.track b{position:absolute;top:3px;height:16px;background:repeating-linear-gradient(45deg,currentColor,currentColor 2px,#fff 2px,#fff 4px);border:1px solid currentColor}
+.track::before{content:"";position:absolute;top:0;left:25%;width:1px;height:100%;background:#67838f}
+.axis .track::before{display:none}
+.track em{background:#637581;position:absolute;width:8px;height:8px;left:calc(25% - 4px);top:7px;border-radius:100%}
+.inc{color:var(--pos)}.dec{color:var(--neg)}
+.tabs{display:flex;background:#edf2f4;border-radius:7px;padding:3px;gap:3px}
+button,select{font:inherit;font-size:13px;color:#365060;padding:5px 12px;cursor:pointer;border:none;background:transparent;border-radius:5px}
+button:hover{background:#dde8ec}
+button[aria-pressed=true]{background:#17465c;color:white;font-weight:600}
+select{border:1px solid #bfced6;color:var(--ink);min-height:37px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2889cd;outline-offset:3px}
+#contacts{margin:10px 0}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid #e6ecee;padding:8px 0;min-height:42px}
+.crow code{font-size:14px}
+.crow:last-child{margin-top:7px;background:var(--plain);border:none;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0}
+figure{padding:12px 15px 14px;border-radius:9px;background:var(--plain);min-width:0}
+.fieldhead{gap:7px;color:var(--series)}
+.fieldhead span{font-size:12px}
+svg{width:100%;display:block;cursor:crosshair;overflow:visible;touch-action:pan-y}
+figcaption{padding-top:8px;border-top:1px solid var(--bd)}
+figcaption code{display:block;overflow-wrap:anywhere;color:var(--ink);font-size:13px}
+.slider{display:flex;align-items:center;gap:15px;margin-top:14px;font-size:13px}
+input{flex:1 1 0;min-width:30px;accent-color:#096a65;cursor:ew-resize}
+output{min-width:95px;color:var(--pos);font-weight:700;text-align:right}
+summary{cursor:pointer;color:#154c65;font-size:14px;font-weight:600}
+details{margin-top:14px;border-top:1px solid var(--bd);padding-top:14px}
+table{border-collapse:collapse;width:100%;margin:5px 0;text-align:right}
+td,th{padding:7px 0;border-bottom:1px solid #e3e9ec}
+th{font-size:13px;font-weight:500}
+th:first-child{text-align:left}
+#budget tr:nth-child(3) th,#budget tr:nth-child(3) td{background:#e9f6f2}
+footer{text-align:center}
+.front{margin-top:17px;border:1px solid #ebd7ce;background:#fffaf6;border-radius:10px;padding:16px 18px}
+.front h2{font-size:17px}
+#curlcase{background:white;border-color:#dccdc7;color:#87301d}
+.sides,#location{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.sides>div{background:white;padding:11px 15px;border-left:3px solid #b9422e;font-weight:600}
+.sides span{font-weight:400;font-size:12px;color:var(--sub)}
+.sides code,#location code{display:block;overflow-wrap:anywhere}
+.sides code{font-size:clamp(14px,1.55vw,19px);color:#802f20}
+#location{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;color:var(--sub)}
+#location code{color:var(--ink)}
+.jump{display:flex;gap:7px;flex-wrap:wrap}
+.jump button{background:white;border:1px solid #dccdc7}
+.jump button:hover{background:#f6e2d7}
+.front p{font-size:13px;color:var(--sub)}
+.front details p{margin-top:8px}
+.front h3{margin:18px 0 4px;font-size:15px}
+#methods{background:white;border-radius:6px;margin:10px 0}
+#methods th,#methods td{padding:6px 9px}
+#methods td:last-child{color:#802f20;font-weight:600}
+@media(max-width:900px){
+  #methods,#methods tbody{display:block}
+  #methods thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #methods tr{display:block;padding:5px 10px;border-bottom:1px solid var(--bd)}
+  #methods th,#methods td{display:block;border:0;padding:2px 0}
+  #methods th{font-weight:600}
+  #methods td{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
+  #methods td::before{color:var(--sub);font-weight:400;font-size:12px}
+  #methods td:nth-child(2)::before{content:"熱帰還あり"}
+  #methods td:nth-child(3)::before{content:"緩和率固定"}
+  #methods td:nth-child(4)::before{content:"差 × 10⁷"}
+}
+@media(max-width:860px){#location{grid-template-columns:1fr}#location>div{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}}
+@media(max-width:700px){.front{padding:14px 12px}.sides{grid-template-columns:1fr}.sides>div{padding:10px}.sides code{font-size:13px}.front .row{gap:7px}#location>div{gap:0}.jump button{font-size:12px}}
+@media(max-width:1060px){main{grid-template-columns:1fr}.grid{gap:8px}figure{padding:10px}figcaption code{font-size:12px}}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.model{border:0;padding:0}.fieldhead{font-size:15px}svg{max-height:255px}figcaption code{font-size:13px}}
+@media(max-width:620px){
+  main,header>div{width:94%}header{padding:17px 5px}main{padding:12px 0;gap:12px}
+  header p,.model{font-size:12px}section{padding:15px 13px}h2{font-size:17px}
+  .term{grid-template-columns:1fr auto;gap:0 6px;padding:6px 0}.track{grid-area:2/1/3/3;margin:3px 12px 0}
+  .axis{min-height:0;padding:0}.axis>span,.axis code{display:none}
+  .axis .track{margin-top:0}
+  .row{gap:8px}.tabs{gap:1px}button{padding:6px 9px}.slider{gap:5px}.slider label{font-size:12px;white-space:nowrap}
+  output{min-width:78px}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr auto;padding:6px 0;border-bottom:1px solid #e3e9ec}
+  th,td{display:block;padding:1px 0;border:none}th{grid-column:1/-1;font-weight:600}td{grid-column:1/-1}
+  td::before{float:left;font-size:12px;color:var(--sub)}td:nth-child(2)::before{content:"β = 1"}td:nth-child(3)::before{content:"β = 0"}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .crow code{font-size:13px}.crow{font-size:13px}
+}
+@media(max-width:680px){#solidview text{font-size:24px} #slipread code{font-size:12px} #slipread span{margin-right:0!important}}
+</style>
+<header><div>
+<div><div class="brand">KASUMI　 /　 固気液連成解析</div>
+<h1>熱で変わる界面の運動</h1>
+<p>蓄えた熱でせん断応力の緩和が速くなる場合と、緩和率を固定した場合を比較します。</p></div>
+<div class="model">平面三層　気体・水・固体　｜　各層 <span id="count"></span> 分割<br>熱帰還あり β = 1　／　緩和率固定 β = 0<br>差は熱帰還ありから固定時の値を引いたものです。<br>すべての量は無次元です。</div>
+</div></header>
+<main>
+<section>
+<div class="row"><h2>累積加熱の変化</h2><span class="kicker">t = 1　／　差 × 10⁶</span></div>
+<p class="desc">気体・水と固体の緩和による発熱は増え、両界面での発熱は減ります。</p>
+<div id="heat"></div>
+<p class="small">斜線が差の区間です。法線方向の衝撃波は両条件で共通です。差の方程式を直接計算したため、個別の加熱量の区間が重なっていても増減を判定できます。</p>
+</section>
+<section>
+<div class="row"><h2>熱と界面の運動</h2>
+<div class="tabs" id="time" role="group" aria-label="界面の観測時刻">
+<button data-key="1/2" aria-pressed="false">t = 1/2</button>
+<button data-key="1" aria-pressed="true">t = 1</button></div></div>
+<p class="desc">横速度とせん断応力　／　差 × 10⁶</p>
+<div id="contacts" aria-live="polite"></div>
+<p id="trend" class="small"></p>
+</section>
+<section class="all" id="mesh">
+<div class="row"><h2>三層の変形　<span class="kicker">熱帰還あり　t = 1/16</span></h2>
+<div class="tabs" id="scale" role="group" aria-label="横変位の表示倍率"><button data-key="1" aria-pressed="true">横変位 × 1</button><button data-key="12" aria-pressed="false">× 12</button></div></div>
+<svg viewBox="0 0 960 236" style="width:100%;display:block;max-height:310px" id="solidview" role="img" aria-label="計算した格子の斜投影。左から気体、水、固体。赤線は水中の衝撃波、紫線は固体の波面。"></svg>
+<div class="row"><div class="tabs" id="joint" role="group" aria-label="横変位を読む界面"><button data-key="0" aria-pressed="true">気液面</button><button data-key="1" aria-pressed="false">液固面</button></div><div id="slipread" aria-live="polite"></div></div>
+<p class="desc">各層の横速度を時刻 1/16 まで積分した、<span id="nc"></span> セルの斜投影です。濃い輪郭が選択した界面です。横変位は区間の中点で描き、表示倍率を変えても数値は実寸のままです。横 2 方向には一様です。</p>
+</section>
+<section class="all">
+<div class="row"><div><h2>各層の断面　<span class="kicker">t = 1/16</span></h2></div>
+<div class="row"><div class="tabs" id="mode" role="group" aria-label="断面の計算条件">
+<button data-key="hot" aria-pressed="true">熱帰還あり</button>
+<button data-key="frozen" aria-pressed="false">緩和率固定</button>
+<button data-key="hot_minus_frozen" aria-pressed="false">差</button></div>
+<select id="field" aria-label="表示する量"><option value="velocity">横速度</option><option value="traction">せん断応力</option></select>
+</div></div>
+<p class="desc">各層で左端を 0、右端を 1 とする正規化座標 y を使います。縦軸の尺度は層ごとに異なります。実線は区間の中点、帯は上下限を結んだものです。</p>
+<div class="slider"><label for="node">格子点を選択</label><input type="range" min="0" step="1" id="node"><output for="node" id="position"></output></div>
+<div class="grid" id="plots"></div>
+<p class="small">図を押すかスライダーを動かすと、3 層の同じ正規化座標で元データの区間を読めます。格子点間の線は表示用の補間です。</p>
+<div class="front">
+<div class="row">
+  <h2>衝撃波の両側の渦度 <span aria-label="オメガ ゼット">ω<sub>z</sub></span></h2>
+  <select id="curlcase" aria-label="断面と渦度の計算条件">
+    <option value="hot">熱帰還あり</option><option value="frozen">緩和率固定</option>
+    <option value="hot_minus_frozen">差　熱帰還あり − 固定</option>
+  </select>
+</div>
+<div class="sides" aria-live="polite">
+  <div>上流　<span>波面の左側</span><code id="upstream"></code></div>
+  <div>下流　<span>波面の右側</span><code id="downstream"></code></div>
+</div>
+<p class="small">水の図の赤線は波面です。両側の値は波面での片側極限です。<strong id="curltrend"></strong></p>
+<div id="location"></div>
+<div class="row">
+  <div class="small">波面を挟む格子点の値を断面図に表示</div>
+  <div class="jump"><button id="before">左隣</button><button id="after">右隣</button></div>
+</div>
+<h3>上流の渦度を 2 通りの方法で計算</h3>
+<p>水の 5 点の横速度から計算すると、熱帰還による差の区間がゼロを含みます。緩和率の履歴を使うと、差の上限も負だと分かります。上流の表示値には両区間の共通部分を使っています。</p>
+<table id="methods">
+<thead><tr><th scope="col">計算法</th><th scope="col">熱帰還あり　β = 1</th><th scope="col">緩和率固定　β = 0</th><th scope="col">差 × 10⁷</th></tr></thead>
+<tbody></tbody></table>
+<p><strong>熱帰還で負の渦度の絶対値がわずかに増えます。</strong> この初期波と時刻で β を 0 から 1 に変えたとき、両側とも増加量は 5 × 10⁻⁷ 未満です。差の欄では 2 条件の変化量を直接計算したため、個別の区間が重なっていても増減を判定できます。</p>
+<details><summary>渦度の式と Lean が証明した範囲</summary>
+  <p>この初期波と時刻では、水の横速度 v は 0.87 ≤ y ≤ 0.925 の範囲で 4 次以下の多項式に一致します。Lean の定理 <code>exact_quartic</code> がこの一致を保証します。y が 0.87、0.88、0.89、0.90、0.91 の 5 点で横速度の区間を求め、多項式を微分して波面での傾きを囲みます。</p>
+  <p>定理 <code>measured_curl</code> は 5 点の横速度から求めた式が波面での物質座標に関する微分に一致することを示します。水の物質座標 X と正規化座標 y には y = 1 + 2X の関係があります。上流の渦度は 2 dv/dy、下流ではこれを伸長比 J で割ります。Lean の定理 <code>thermal_curl</code> は、この 2 つの片側微分と大小関係を示します。</p>
+  <p>もう一つの方法では、緩和率 k と初期波形 p を使います。D′ = 1 − 2kD、B′ = D を初期値 D(0) = B(0) = 0 から時間積分すると、上流の渦度は 2(p′(y) + B p‴(y)) です。定理 <code>memory_curl</code> はこの式を保証します。</p>
+  <p>熱帰還によって緩和率が上がると B は小さくなります。波面では p‴(y) が正なので、渦度はさらに負になります。<code>stronger_curl</code> はこの初期波の時刻 1/16 で、任意の 0 &lt; β ≤ 1 について、波面の両側で β = 0 の場合より渦度が小さいことを示します。表示した数値区間は格子計算で求めたものです。</p>
+</details>
+</div>
+</section>
+<section class="all">
+<div class="row"><h2>運動量とエネルギー収支</h2><span class="kicker">t = 1　／　無次元</span></div>
+<p class="desc">横運動量の区間は保存値 8/15 を、総収支の区間はゼロを含みます。</p>
+<table><thead><tr><th scope="col">物理量</th><th scope="col">熱帰還あり　β = 1</th><th scope="col">緩和率固定　β = 0</th></tr></thead>
+<tbody id="budget"></tbody></table>
+<p class="desc">総収支 = 法線方向の力学エネルギー変化 + 横方向の力学エネルギー変化 + 累積加熱 5 項の和 − 外部からの仕事。</p>
+<details><summary>加熱量の内訳と収支の差を確認</summary>
+<table><thead><tr><th scope="col">累積加熱</th><th scope="col">熱帰還あり　β = 1</th><th scope="col">緩和率固定　β = 0</th></tr></thead>
+<tbody id="totals"></tbody></table><p class="desc" id="change"></p>
+</details>
+</section>
+<footer class="all">平面薄層の直接波を用いた計算　 ·　数値区間の短縮表示は下限を下へ、上限を上へ丸めています。<br>熱は三層で共有し、法線方向の運動や形状への熱の反作用は含みません。</footer>
+</main>
+<script>
+"use strict";
+const data = __RECORDS__;
+const el = id => document.getElementById(id);
+const terms = {shock:"法線衝撃熱",drag:"気液抵抗",fluid:"気体と水の緩和",solid:"固体の緩和",slip:"水固すべり"};
+const faces = {gas_at_water:"気液面・気体側",water_at_gas:"気液面・水側",water_at_solid:"水固面・水側",solid_at_water:"水固面・固体側",water_solid_traction:"水固面のせん断応力"};
+const layers = {gas:["気体","#2860a2"],water:["水","#007467"],solid:["固体","#a84916"]};
+function tabs(id, update){
+  const buttons = el(id).querySelectorAll("button");
+  buttons.forEach(button=>button.onclick=()=>{
+    buttons.forEach(other=>other.setAttribute("aria-pressed",String(other === button)));
+    update(button.dataset.key);
+  });
+}
+const mesh=data.mesh;
+el("nc").textContent=mesh.count.toLocaleString("ja-JP");
+let scale=1, joint=0;
+function meshPlot(){
+  const point=([x,h],y=0,z=0)=>[25+(x+2.5)*250+93*z,202-109*(y+scale*h)-44*z].map(x=>x.toFixed(2)).join(",");
+  const face=(v,fill,c="#456575",width=1)=>'<polygon points="'+v.join(" ")+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+width+'"/>';
+  const section=(v,fill,c,w=1)=>face([point(v),point(v,1),point(v,1,1),point(v,0,1)],fill,c,w);
+  const label=(x,y,t,c)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="16" font-weight="600">'+t+'</text>';
+  let shapes="";
+  const colors=[["#c0d9f2","#e3effa"],["#81d8cc","#c5eee6"],["#e7ae80","#fae0c8"]];
+  for(const [i,part] of mesh.layers.entries()){
+    const back=part.slice().reverse();
+    shapes+=face([...part.map(p=>point(p)),...back.map(p=>point(p,1))],colors[i][0]);
+    shapes+=face([...part.map(p=>point(p,1)),...back.map(p=>point(p,1,1))],colors[i][1]);
+    for(let j=10;j<part.length-1;j+=10){
+      const p=part[j];
+      shapes+='<polyline points="'+[point(p),point(p,1),point(p,1,1)].join(" ")+'" fill="none" stroke="#143e56" stroke-opacity=".21"/>';
+    }
+    if(i===2)shapes+=section(part.at(-1),"#cf9060","#665347");
+  }
+  for(const [i,x,c] of [[1,mesh.shock,"#b12e20"],[2,mesh.front,"#69347d"]]){
+    const p=mesh.layers[i].find(v=>v[0]===x);
+    if(p) shapes+=section(p,"none",c,2.1);
+  }
+  shapes+=section(mesh.layers[joint].at(-1),"#13365215","#14394d",3);
+  el("solidview").innerHTML=shapes+label(274,158,"気体","#143c61")+label(585,155,"水","#04483e")+label(796,165,"固体","#632b08")+label(474,23,"━ 水中の衝撃波","#ad261c")+label(839,23,"━ 固体の波面","#69347d");
+  el("slipread").innerHTML=mesh.traces[joint].map((v,i)=>'<span style="display:inline-block;margin-right:14px">'+["気体","水","固体"][joint+i]+'側の横変位　<code>'+v+'</code></span>').join("");
+}
+tabs("scale",x=>{scale=+x;meshPlot()});
+tabs("joint",x=>{joint=+x;meshPlot()});
+meshPlot();
+function heat(){
+  const ticks = [-20,0,20,40,60].map((n,i)=>`<span style="left:${i*25}%">${n}</span>`).join("");
+  el("heat").innerHTML = '<div class="term axis"><span>加熱源</span><div class="track">'+ticks+'</div><code>差の区間</code></div>'+
+    Object.entries(terms).map(([key,name])=>{
+      const {value,label} = data.heat[key];
+      const [lo,hi] = value.map(v => +v*1e6);
+      const sign = lo > 0 ? "inc" : hi < 0 ? "dec" : "";
+      const bar = sign ? `<i style="left:${25+1.25*Math.min(0,hi)}%;width:${1.25*Math.max(lo,-hi)}%"></i>
+        <b style="left:${25+1.25*lo}%;width:${1.25*(hi-lo)}%"></b>` : "<em></em>";
+      return `<div class="term"><span>${name}</span><div class="track ${sign}" aria-hidden="true">${bar}</div><code class="${sign}">${label}</code></div>`;
+    }).join("");
+}
+function contacts(time){
+  el("contacts").innerHTML = Object.entries(faces).map(([key,name])=>
+    `<div class="crow"><span>${name}</span><code>${data.contacts[time][key]}</code></div>`).join("");
+  el("trend").textContent = time === "1" ? "両界面の全 4 点で横速度が増加します。水固面のせん断応力の差は負です。" :
+    "気体と固体の側では増加し、水側の 2 点では減少します。水固面のせん断応力の差は正です。";
+}
+function table(labels, group){
+  return Object.entries(labels).map(([key,name])=>{
+    const cells = ["hot","frozen"].map(mode=>{
+      const v = data.budget[mode];
+      return `<td><code>${group ? v.heat[key] : v[key]}</code></td>`;
+    }).join("");
+    return `<tr><th scope="row">${name}</th>${cells}</tr>`;
+  }).join("");
+}
+let mode = "hot", parts = [];
+const profile = data.profile;
+const n = profile.x.length-1;
+el("count").textContent=n;
+el("node").max=n;
+el("node").value=Math.floor(n/2);
+const ax = j => 14 + 272*j/n;
+const front = data.curl;
+const marker = ax(n*(Number(front.y[0])+Number(front.y[1]))/2);
+const locationLabels = {y:"正規化座標 y",X:"物質座標 X",stretch:"圧縮後の伸長比 J"};
+for (const [key,name] of Object.entries(locationLabels)){
+  const field = document.createElement("div");
+  field.textContent=name;
+  const label = document.createElement("code");
+  label.textContent=front.location[key];
+  field.append(label);
+  el("location").append(field);
+}
+function shock(){
+  return `<g id="shock" fill="#ba3523">
+    <path d="M${marker} 25V137" stroke="white" stroke-width="3.8"/>
+    <path d="M${marker} 25V137" stroke="#ba3523" stroke-width="1.8"/>
+    <path d="M${marker-4} 21h8l-4 6Z"/>
+    <text x="${marker}" y="17" font-size="12" text-anchor="middle">衝撃波</text></g>`;
+}
+el("methods").querySelector("tbody").innerHTML=
+  [["stencil","横速度の 5 点"],["memory","時間係数 B"]].map(([key,name])=>
+    `<tr><th scope="row">${name}</th>${front.methods[key].map(value=>`<td><code>${value}</code></td>`).join("")}</tr>`
+  ).join("");
+function showCurl(){
+  el("curlcase").value=mode;
+  el("curltrend").textContent=mode==="hot_minus_frozen"
+    ? "上流、下流ともに熱帰還による差は負です。"
+    : "水が圧縮される下流では、負の渦度の絶対値が大きくなります。";
+  for(const side of ["upstream","downstream"]){
+    el(side).textContent=front.values[mode][side]+(mode==="hot_minus_frozen" ? " × 10⁻⁷" : "");
+  }
+}
+function plot(){
+  const field = el("field").value;
+  showCurl();
+  el("plots").replaceChildren();
+  parts = Object.entries(layers).map(([key,[name,ink]])=>{
+    const vals = profile[mode][key][field];
+    const lo = vals.map(pair=>+pair[0]);
+    const hi = vals.map(pair=>+pair[1]);
+    const mid = lo.map((v,i)=>(v+hi[i])/2);
+    const [bottom,top] = data.limits[mode][key][field];
+    const min = +bottom, max = +top;
+    const ay = v => 28+107*(max-v)/(max-min || 1);
+    const curve = arr => arr.map((v,i)=>ax(i)+","+ay(v).toFixed(3));
+    const band = curve(lo).concat(curve(hi).reverse()).join(" ");
+    const figure = document.createElement("figure");
+    figure.style.setProperty("--series",ink);
+    figure.innerHTML = `
+      <div class="fieldhead"><strong>${name}</strong><span>${el("field").selectedOptions[0].textContent}</span></div>
+      <svg viewBox="0 0 300 179" role="img" aria-label="${name}の節点ごとの区間">
+        <path d="M14 28H286 M14 135H286 M150 28V135" stroke="#d1dde2" stroke-dasharray="3 3"/>
+        <path d="M14 ${ay(0)}H286" stroke="#9fb1ba"/>
+        <polygon points="${band}" fill="${ink}" opacity=".25"/>
+        <polyline points="${curve(mid).join(" ")}" fill="none" stroke="${ink}" stroke-width="1.9"/>
+        <g fill="#4c6270" font-size="12">
+          <text x="14" y="18">${top}</text><text x="14" y="153">${bottom}</text>
+          <text x="14" y="172">y = 0</text><text x="150" y="172" text-anchor="middle">0.5</text><text x="286" y="172" text-anchor="end">1</text>
+        </g>
+        ${key === "water" ? shock() : ""}
+        <line y1="26" y2="137" stroke="#344959" stroke-dasharray="4 3"/>
+        <circle r="4" fill="white" stroke="${ink}" stroke-width="2.3"/>
+      </svg>
+      <figcaption>下限<code></code>上限<code></code></figcaption>`;
+    el("plots").append(figure);
+    const svg = figure.querySelector("svg");
+    svg.onclick = evt => {
+      const point = new DOMPoint(evt.clientX, evt.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      el("node").value = Math.round((point.x-14)*n/272);
+      probe();
+    };
+    return j=>{
+      const line = svg.querySelector("line"), dot = svg.querySelector("circle");
+      line.setAttribute("x1",ax(j)); line.setAttribute("x2",ax(j));
+      dot.setAttribute("cx",ax(j)); dot.setAttribute("cy",ay(mid[j]));
+      figure.querySelectorAll("code").forEach((label,i)=>label.textContent=vals[j][i]);
+    };
+  });
+  probe();
+}
+function probe(){
+  const j = +el("node").value;
+  el("position").textContent = "y = "+profile.x[j];
+  el("node").setAttribute("aria-valuetext",el("position").textContent);
+  parts.forEach(select=>select(j));
+}
+heat();
+contacts("1");
+tabs("time", contacts);
+tabs("mode", key=>{mode=key;plot()});
+el("curlcase").onchange=()=>{
+  el("mode").querySelector('[data-key="'+el("curlcase").value+'"]').click();
+};
+el("field").onchange = plot;
+el("node").oninput = probe;
+for(const [key,offset] of [["before",0],["after",1]]){
+  const button = el(key);
+  const j = front.cell+offset;
+  button.textContent += "　"+profile.x[j];
+  button.onclick = ()=>{
+    el("node").value=j;
+    probe();
+    el("shock").closest("figure").scrollIntoView({block:"nearest"});
+  };
+}
+plot();
+el("budget").innerHTML=table({mass:"横運動量",energy:"横方向の力学エネルギー",balance:"総収支の残差"},false);
+el("totals").innerHTML=table(terms,true);
+el("change").textContent="熱帰還による差 × 10⁶　｜　横方向の力学エネルギー "+data.energyChange+"　／　総収支の残差 "+data.balanceChange;
+</script>
+</html>

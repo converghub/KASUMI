@@ -1,0 +1,1033 @@
+theorem	module	declaration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.pair_continuity
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.probe_rate
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.acceleration_test
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.acceleration_moment
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.inward_acceleration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.jacobian_pressure
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.probe_lower_bound
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_probe_work
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.simple_shear_response
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_forces_acceleration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_acceleration_bound
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.local_acceleration
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.tested_of_moments
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_unique
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_functional
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.representation
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_minimal
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.eu_pair
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.vector_mem
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.probe_inner
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.field_unique
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.instantaneous
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.spatial_lift
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.momentum_iff
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.lift_inner
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.material_iff
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.material_unique
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.momentum_criterion
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.finite_criterion
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.acceleration_enclosure
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.force_obstruction
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.scale_shear
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.changed_stress
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.response_difference
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.modulus_line
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.modulus_norm
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.shear_changes_response
+4. Varying the shear modulus	reaction_local	Kasumi.FreeBoundary.Motion.outside_solid
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.decay
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.strain_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_stress
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_stress1
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_stress2
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.gradient_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_s
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_1
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_2
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.active_elasticity
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.traction
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.slip_law
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_response
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.interface_power
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.transfer
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.drag_value
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.pointwise_heat
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_energy
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_energy
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.clock_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.surface_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.total_balance
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.coordinates
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.shear_inverse
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.transported
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.horizontal
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.deformation
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.unit_jacobian
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.solid_map
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.fluid_maps
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.material_rates
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.particle_rates
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_one
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_eq
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_strict
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_mono
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_nonneg
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_mono
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_continuous
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.heat_nonneg
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.heat_strict
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.closed
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.energy_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.secant_work
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.tangent
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.secant_mono
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.load_anti
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.force_mono
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.force_cont
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.flux
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.shock_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.visc_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.potential_rate
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.shear_exact
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.shift_row
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.difference
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.transpose_work
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.action_cont
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.action_line
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.stress_mono
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.strong
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.inlet_speed
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.receiver_speed
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.inlet_flux
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.receiver_flux
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.pressure_jump
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_internal
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.energy_normal
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_rh
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_admissible
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_lift
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_rev
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_heat
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_entropy
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_power
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_unique
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.inlet_trace
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.inlet_split
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.reversible_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.shockRate_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.rate_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.heating_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.heating_rows
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.input_split
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.impulse_work
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.strain_work
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.balance
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.port_balance
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.exact_balance
+8. Heat and energy	reaction_power	Kasumi.Reaction.shock_work_limit
+8. Heat and energy	reaction_power	Kasumi.Reaction.net_inlet_limit
+8. Heat and energy	reaction_power	Kasumi.Reaction.Law.net_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.supply_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.mechanics_nonneg
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.component_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.step_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.velocity_bound
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.action_norm_sq
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.action_coordinate
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_error_sq
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_error
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_unique
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.inward_action
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_of_action
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.well_posed
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.midpoint_eq
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.midpoint_iff
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.local_bound
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.norm_bound
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.fields
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.heat_mono
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.shock_anti
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.load_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.shock_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.visc_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.bracket
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Grid.row_error
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Grid.row_bracket
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.damping_mono
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.source_nonneg
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.source_sum
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.fixed_mechanics
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.fixed_cap
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_step
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_residual
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_exact
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_bound
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.advance_iff
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.trajectory
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.growth
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.warming
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.recorded_balance
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.computed_growth
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.local_bracket
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.shared_feedback
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.changed_motion
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.push_expands
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.pressure_gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.port_gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.certified
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.enclosed
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.intervention
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.port_intervention
+4. Varying the shear modulus	reaction_result	Kasumi.FreeBoundary.Motion.frozen_response
+6. Moving receiver and shock	reaction_result	Kasumi.Reaction.Coupling.active_port
+8. Heat and energy	reaction_result	Kasumi.Reaction.Coupling.coupled_run
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.stress_tangent
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.tensor_rate
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.tensor_smooth
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_gradient
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_tension
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_traction
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_momentum_iff
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.startup
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.spatial_on_body
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.momentum_transfer
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.launch_of_balance
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.parameter_increment
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.diagonal
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.moving_integral
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.dot_apply
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.dot_cont
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.scale_combine
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.scaled_deriv
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.Z_cont
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.parameter_cont
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.rescale_deriv
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.fixed_mass
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.dot_smooth
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.dot_rate
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.frame_pair
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.weighted_momentum
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.fixed_momentum
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.moving_mass
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.moving_momentum
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.frame_of_balance
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.evolution_flow
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.quiet_flight
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.drift_interval
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.evolution_unique
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.cap_rate
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.bump_rate
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.smooth
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.amplitude
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.outside
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.left
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.core
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_pair
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_smooth
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_gradient
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_trace
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_work
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.tube
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.small
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.close
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.slope_at
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.slope_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.travel
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.jac_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.spatial_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.work_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.pressure_cont
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.band_meas
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.strip_meas
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_integrable
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_bound
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_total
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.layer_estimate
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.band_total
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.trace_outer
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.extend_tangent
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.flat_outer
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_cont
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_rate
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_start
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_positive
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.local_tangent
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.local_work
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.cut_lower
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.small_tests
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.width_contradiction
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.no_positive_flux
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.compatible
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.tangent_condition
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_prism
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.prism_volume
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_slice
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_cube
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.slice_volume
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.slice_volume_real
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_volumes
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.shear_eq
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.shear_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mass_band_at
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mass_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_slab
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.inside_interval
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.core_of_interval
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_core
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_lower
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_core
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.perturbed_rate
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_smooth
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_rate
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.uniform_quiet
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_coefficients
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.contact_patch
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.bottom_patch
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.two_faces
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.balance_condition
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.face_condition
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_forbidden
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.plain
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.occupied
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.smooth_flight
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_classification
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_unique
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.evolution_geometry
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.shifted_classification
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.pair_shift
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.nonzero_normal
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.tangent_exists
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.pair_positive
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_smooth
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_rate
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_close
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.keep_readings
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.unstable_start
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.finite_samples
+14. Resolution from four readings	traction_line	Kasumi.FreeBoundary.Traction.line_error
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_error
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_lower
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_excludes
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.sample_values
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.sample_possible
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.quadratic_readings
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.component_on_ray
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.realize
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.attainable_iff
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.signed_range
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.absolute_range
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.sample_range
+14. Resolution from four readings	reaction_result	Kasumi.FreeBoundary.Traction.sample_obstruction
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.reduction
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.prestress
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.stiffness
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.falling
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.has_stretch
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.stretch_spec
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.J_base
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.J_falls
+16. Nonlinear wave curves	transmission_law	Kasumi.Transmission.J_cont
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.jump_self
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.jump_cont
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.jump_rises
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.jump_pos
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.jump_sq
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.rankine_hugoniot
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.loss_formula
+16. Nonlinear wave curves	transmission_jump	Kasumi.Transmission.dissipates
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.pressure_order
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.impedance
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.sum_rises
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.high_pressure
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.match_unique
+16. Nonlinear wave curves	transmission_match	Kasumi.Transmission.stronger_reflection
+17. Two transmissions	transmission_front	Kasumi.Transmission.contact_fit
+17. Two transmissions	transmission_front	Kasumi.Transmission.reflected_fit
+17. Two transmissions	transmission_front	Kasumi.Transmission.forward_fit
+17. Two transmissions	transmission_front	Kasumi.Transmission.moving_contact
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.probe_cont
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.flux_integral
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.front_derivative
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.weak_derivative
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.rate_cont
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.weak_interval
+18. Weak balance and particle motion	transmission_test	Kasumi.Transmission.loss_sign
+17. Two transmissions	transmission_run	Kasumi.Transmission.run_exists
+17. Two transmissions	transmission_run	Kasumi.Transmission.run_unique
+17. Two transmissions	transmission_run	Kasumi.Transmission.velocities
+17. Two transmissions	transmission_run	Kasumi.Transmission.times
+17. Two transmissions	transmission_run	Kasumi.Transmission.glued
+17. Two transmissions	transmission_run	Kasumi.Transmission.ready
+17. Two transmissions	transmission_run	Kasumi.Transmission.first_order
+17. Two transmissions	transmission_run	Kasumi.Transmission.second_order
+18. Weak balance and particle motion	transmission_join	Kasumi.Transmission.initial_trace
+18. Weak balance and particle motion	transmission_join	Kasumi.Transmission.crossing_trace
+18. Weak balance and particle motion	transmission_join	Kasumi.Transmission.weak_across
+18. Weak balance and particle motion	transmission_join	Kasumi.Transmission.heat_budget
+18. Weak balance and particle motion	transmission_join	Kasumi.Transmission.solved
+16. Nonlinear wave curves	transmission_inverse	Kasumi.Transmission.resolve
+16. Nonlinear wave curves	transmission_inverse	Kasumi.Transmission.two_shocks
+16. Nonlinear wave curves	transmission_inverse	Kasumi.Transmission.pressure_bracket
+17. Two transmissions	transmission_check	Kasumi.Transmission.enclose_J
+17. Two transmissions	transmission_check	Kasumi.Transmission.enclose_rest
+17. Two transmissions	transmission_check	Kasumi.Transmission.enclose_jump
+17. Two transmissions	transmission_check	Kasumi.Transmission.check_match
+17. Two transmissions	transmission_example	Kasumi.Transmission.gas_water
+17. Two transmissions	transmission_example	Kasumi.Transmission.water_solid
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.stretch_pos
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.ramp_width
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.width_decreases
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.margin
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.increasing
+18. Weak balance and particle motion	transmission_map	Kasumi.Transmission.place_cont
+18. Weak balance and particle motion	transmission_particle	Kasumi.Transmission.stationary_ramp
+18. Weak balance and particle motion	transmission_particle	Kasumi.Transmission.local_affine
+18. Weak balance and particle motion	transmission_particle	Kasumi.Transmission.actual_motion
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.band_size
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.ray_bound
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.add_error
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.ray_finite
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.step_error
+19. Reconstructing the fields	transmission_bound	Kasumi.Transmission.primitive_control
+19. Reconstructing the fields	transmission_field	Kasumi.Transmission.dormant
+19. Reconstructing the fields	transmission_field	Kasumi.Transmission.field_exact
+19. Reconstructing the fields	transmission_field	Kasumi.Transmission.all_steps
+19. Reconstructing the fields	transmission_field	Kasumi.Transmission.whole_field
+19. Reconstructing the fields	transmission_field	Kasumi.Transmission.affine_radius
+19. Reconstructing the fields	transmission_position	Kasumi.Transmission.ray_integral
+19. Reconstructing the fields	transmission_position	Kasumi.Transmission.sum_integral
+19. Reconstructing the fields	transmission_position	Kasumi.Transmission.diff_integral
+19. Reconstructing the fields	transmission_position	Kasumi.Transmission.placement_bound
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.positions_meet
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.injective_before
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.injective_after
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.ramp_on
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.ramp_off
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.first_position
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.second_position
+18. Weak balance and particle motion	transmission_interface	Kasumi.Transmission.contact_paths
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.layered_injective
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.layered_gradient
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.normal_response
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.transverse_time
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.curl_trace
+18. Weak balance and particle motion	transmission_shear	Kasumi.Transmission.curl_gain
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.size_nonneg
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.size_sq
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.size_pair
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.size_coordinate
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.nonneg
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.square
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.velocity_size
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.velocity
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.strain
+20. Propagating discrete error	orbit_distance	Kasumi.Reaction.Orbit.pairing
+20. Propagating discrete error	orbit_work	Kasumi.Reaction.Orbit.row_work
+20. Propagating discrete error	orbit_work	Kasumi.Reaction.Orbit.spring_work
+20. Propagating discrete error	orbit_work	Kasumi.Reaction.Orbit.kinetic_work
+20. Propagating discrete error	orbit_work	Kasumi.Reaction.Orbit.work
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.average
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.midpoint
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.midpoint_pair
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.pull_error
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.cancel
+20. Propagating discrete error	orbit_error	Kasumi.Reaction.Orbit.increment
+20. Propagating discrete error	enclose_force	Kasumi.Reaction.Law.secant_error
+20. Propagating discrete error	enclose_force	Kasumi.Reaction.Coupling.damping_error
+20. Propagating discrete error	enclose_force	Kasumi.Reaction.Coupling.force_error
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.row_interval
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.pick_mono
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.scatter_mono
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.scatter_sum
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.channel_sum
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.channel_scatter
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.channel_rows_interval
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.channel_interval
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.step_interval
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.channel_source
+20. Propagating discrete error	enclose_heat	Kasumi.Reaction.Coupling.cumulative_interval
+20. Propagating discrete error	orbit_step	Kasumi.Reaction.Orbit.cost
+20. Propagating discrete error	orbit_step	Kasumi.Reaction.Orbit.displacement
+20. Propagating discrete error	orbit_step	Kasumi.Reaction.Orbit.advance
+20. Propagating discrete error	orbit_path	Kasumi.Reaction.Orbit.initial
+20. Propagating discrete error	orbit_path	Kasumi.Reaction.Orbit.endpoint_bounds
+20. Propagating discrete error	orbit_path	Kasumi.Reaction.Orbit.certify
+20. Propagating discrete error	orbit_path	Kasumi.Reaction.Orbit.certified_trajectory
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.difference_bound
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.center_error
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.gradient_error
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.component_error
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.size_triangle
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.curl_error
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.extrema
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.extrema_interval
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.row_strain
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.surface
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.volume_pressure
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.gas_curl
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.inlet_jump
+21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.jump_error
+17. Two transmissions	reaction_result	Kasumi.Transmission.verified_scattering
+17. Two transmissions	transmission_run	Kasumi.Transmission.water_mild
+17. Two transmissions	transmission_run	Kasumi.Transmission.gas_mild
+22. A compressed solid	release_base	Kasumi.Release.start_stretch
+22. A compressed solid	release_bounds	Kasumi.Release.enclose_speed
+22. A compressed solid	release_bounds	Kasumi.Release.split_enclosure
+22. A compressed solid	release_bounds	Kasumi.Release.direct_enclosure
+22. A compressed solid	release_bounds	Kasumi.Release.split_speed
+22. A compressed solid	release_bounds	Kasumi.Release.direct_speed
+22. A compressed solid	release_bounds	Kasumi.Release.endpoint_jump
+22. A compressed solid	release_bounds	Kasumi.Release.split_sign
+22. A compressed solid	release_bounds	Kasumi.Release.direct_sign
+22. A compressed solid	release_medium	Kasumi.Release.law
+22. A compressed solid	release_medium	Kasumi.Release.load
+22. A compressed solid	release_medium	Kasumi.Release.recovered
+22. A compressed solid	release_medium	Kasumi.Release.water_J
+22. A compressed solid	release_medium	Kasumi.Release.water_jump
+22. A compressed solid	release_medium	Kasumi.Release.post
+22. A compressed solid	release_medium	Kasumi.Release.water_lax
+23. Selecting the solid wave	release_order	Kasumi.Release.secant_pos
+23. Selecting the solid wave	release_order	Kasumi.Release.S_sq
+23. Selecting the solid wave	release_order	Kasumi.Release.P_anti
+23. Selecting the solid wave	release_order	Kasumi.Release.D_falls
+23. Selecting the solid wave	release_order	Kasumi.Release.mismatch_falls
+23. Selecting the solid wave	release_order	Kasumi.Release.mismatch_split_lt
+23. Selecting the solid wave	release_rises	Kasumi.Release.secant_gap
+23. Selecting the solid wave	release_rises	Kasumi.Release.split_rises
+23. Selecting the solid wave	release_root	Kasumi.Release.zone
+23. Selecting the solid wave	release_root	Kasumi.Release.branch_neq
+23. Selecting the solid wave	release_root	Kasumi.Release.root_unique
+23. Selecting the solid wave	release_root	Kasumi.Release.bracket
+23. Selecting the solid wave	release_root	Kasumi.Release.matched
+23. Selecting the solid wave	release_root	Kasumi.Release.root_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.pressure_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.velocity_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.motion_left
+24. Scattering at the water surface	release_gas	Kasumi.Release.hi_spec
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_jump
+24. Scattering at the water surface	release_gas	Kasumi.Release.air_curve
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_match_rises
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_root
+24. Scattering at the water surface	release_gas	Kasumi.Release.lo_spec
+24. Scattering at the water surface	release_gas	Kasumi.Release.hi_anti
+24. Scattering at the water surface	release_gas	Kasumi.Release.lo_anti
+24. Scattering at the water surface	release_gas	Kasumi.Release.surface_goes_left
+24. Scattering at the water surface	release_gas	Kasumi.Release.surface_strict
+22. A compressed solid	release_wave	Kasumi.Release.solid_loss
+22. A compressed solid	release_wave	Kasumi.Release.release_positive
+22. A compressed solid	release_wave	Kasumi.Release.leading_positive
+22. A compressed solid	release_wave	Kasumi.Release.axial_fits
+22. A compressed solid	release_wave	Kasumi.Release.retreat_ok
+22. A compressed solid	release_wave	Kasumi.Release.leading_ok
+22. A compressed solid	release_wave	Kasumi.Release.back_ok
+22. A compressed solid	release_wave	Kasumi.Release.wave_speeds
+23. Selecting the solid wave	release_fan	Kasumi.Release.one_wave
+23. Selecting the solid wave	release_fan	Kasumi.Release.jump_square
+23. Selecting the solid wave	release_fan	Kasumi.Release.front_unique
+23. Selecting the solid wave	release_lax	Kasumi.Release.characteristic
+23. Selecting the solid wave	release_lax	Kasumi.Release.sound_start
+23. Selecting the solid wave	release_lax	Kasumi.Release.sound_floor
+23. Selecting the solid wave	release_lax	Kasumi.Release.direct_lax
+23. Selecting the solid wave	release_lax	Kasumi.Release.split_fails
+23. Selecting the solid wave	release_lax	Kasumi.Release.leading_lax
+23. Selecting the solid wave	release_selection	Kasumi.Release.empty_wave
+23. Selecting the solid wave	release_selection	Kasumi.Release.fan_unique
+23. Selecting the solid wave	release_selection	Kasumi.Release.water_relation
+23. Selecting the solid wave	release_selection	Kasumi.Release.solid_relation
+23. Selecting the solid wave	release_selection	Kasumi.Release.pressure_le
+23. Selecting the solid wave	release_selection	Kasumi.Release.selection
+23. Selecting the solid wave	release_solution	Kasumi.Release.seams
+23. Selecting the solid wave	release_solution	Kasumi.Release.direct_end
+23. Selecting the solid wave	release_solution	Kasumi.Release.connected
+23. Selecting the solid wave	release_solution	Kasumi.Release.compatible
+23. Selecting the solid wave	release_solution	Kasumi.Release.strict_losses
+23. Selecting the solid wave	release_solution	Kasumi.Release.arrangement
+23. Selecting the solid wave	release_solution	Kasumi.Release.common_trace
+23. Selecting the solid wave	release_solution	Kasumi.Release.evolution
+23. Selecting the solid wave	release_solution	Kasumi.Release.selected
+23. Selecting the solid wave	release_solution	Kasumi.Release.forced
+24. Scattering at the water surface	release_arrival	Kasumi.Release.water_speed_sq
+24. Scattering at the water surface	release_arrival	Kasumi.Release.arrival
+24. Scattering at the water surface	release_arrival	Kasumi.Release.hit_rises
+24. Scattering at the water surface	release_arrival	Kasumi.Release.surface_rises
+24. Scattering at the water surface	release_arrival	Kasumi.Release.time_order
+24. Scattering at the water surface	release_simple	Kasumi.Release.fluid_J
+24. Scattering at the water surface	release_simple	Kasumi.Release.ray_speed
+24. Scattering at the water surface	release_simple	Kasumi.Release.ray_order
+24. Scattering at the water surface	release_simple	Kasumi.Release.speeds_match
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_agrees
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_gradient
+24. Scattering at the water surface	release_simple	Kasumi.Release.flux_gradient
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_change
+25. Weak continuation	release_rays	Kasumi.Release.ray_product
+25. Weak continuation	release_rays	Kasumi.Release.ray_integrable
+25. Weak continuation	release_rays	Kasumi.Release.ray_balance
+25. Weak continuation	release_rarefaction	Kasumi.Release.gas_valid
+25. Weak continuation	release_rarefaction	Kasumi.Release.solid_valid
+25. Weak continuation	release_rarefaction	Kasumi.Release.endpoints
+25. Weak continuation	release_rarefaction	Kasumi.Release.connected_after
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_bound
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_law
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_start
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_profile
+25. Weak continuation	release_interaction	Kasumi.Release.previous
+25. Weak continuation	release_interaction	Kasumi.Release.impact_trace
+25. Weak continuation	release_interaction	Kasumi.Release.transmitted_order
+25. Weak continuation	release_interaction	Kasumi.Release.transmitted_balance
+25. Weak continuation	release_interaction	Kasumi.Release.zero_width
+25. Weak continuation	release_interaction	Kasumi.Release.surface_motion
+25. Weak continuation	release_interaction	Kasumi.Release.surface_reconstruction
+25. Weak continuation	release_motion	Kasumi.Release.fan_total
+25. Weak continuation	release_motion	Kasumi.Release.reconnect
+25. Weak continuation	release_motion	Kasumi.Release.gas_margin
+25. Weak continuation	release_motion	Kasumi.Release.fan_margin
+25. Weak continuation	release_motion	Kasumi.Release.monotone_after
+25. Weak continuation	release_motion	Kasumi.Release.no_collision
+25. Weak continuation	release_motion	Kasumi.Release.material_surface
+26. Sharp uncertainty	release_wedge	Kasumi.Release.wedge
+26. Sharp uncertainty	release_wedge	Kasumi.Release.wedge_integral
+26. Sharp uncertainty	release_wedge	Kasumi.Release.worst_case
+26. Sharp uncertainty	release_wedge	Kasumi.Release.midpoint
+26. Sharp uncertainty	release_wedge	Kasumi.Release.minimax
+26. Sharp uncertainty	release_cert	Kasumi.Release.jump_enclosure
+26. Sharp uncertainty	release_cert	Kasumi.Release.direct_between
+26. Sharp uncertainty	release_cert	Kasumi.Release.split_between
+26. Sharp uncertainty	release_cert	Kasumi.Release.direct_marker
+26. Sharp uncertainty	release_cert	Kasumi.Release.split_marker
+26. Sharp uncertainty	release_cert	Kasumi.Release.marker_gap
+26. Sharp uncertainty	release_decimal	Kasumi.Release.decimal_test
+26. Sharp uncertainty	release_decimal	Kasumi.Release.direct_decimal
+26. Sharp uncertainty	release_decimal	Kasumi.Release.first_decimal
+26. Sharp uncertainty	release_decimal	Kasumi.Release.last_decimal
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.gas_size
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.impact_square
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.impact_bounds
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.gas_bounds
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_enclosed
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.first_surface
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_box
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_gap
+25. Weak continuation	release_shear	Kasumi.Release.sheet_injective
+25. Weak continuation	release_shear	Kasumi.Release.water_position
+25. Weak continuation	release_shear	Kasumi.Release.contact_position
+25. Weak continuation	release_shear	Kasumi.Release.covered
+25. Weak continuation	release_shear	Kasumi.Release.compressed_water
+25. Weak continuation	release_shear	Kasumi.Release.lateral_material
+25. Weak continuation	release_shear	Kasumi.Release.water_gradient
+25. Weak continuation	release_shear	Kasumi.Release.water_curl
+25. Weak continuation	release_shear	Kasumi.Release.curl_strict
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.endpoints_order
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.same_initial_position
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.distinct_stretch
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.different_surface
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.observable
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.extremes
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.two_values
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.minimax_surface
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.prediction
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.contact_gap
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.identify_pattern
+27. A decision from a measurement	release_thermal	Kasumi.Release.water_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.release_formula
+27. A decision from a measurement	release_thermal	Kasumi.Release.direct_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.trailing_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.leading_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.emission_drop
+27. A decision from a measurement	release_thermal	Kasumi.Release.emission_gap
+27. A decision from a measurement	release_loss	Kasumi.Release.mechanical_rate
+27. A decision from a measurement	release_loss	Kasumi.Release.gas_output
+27. A decision from a measurement	release_loss	Kasumi.Release.thin_correction
+27. A decision from a measurement	release_loss	Kasumi.Release.thin_drop
+27. A decision from a measurement	release_decision	Kasumi.Release.surface_split
+27. A decision from a measurement	release_decision	Kasumi.Release.decide_surface
+27. A decision from a measurement	release_decision	Kasumi.Release.heat_uncertainty
+27. A decision from a measurement	release_decision	Kasumi.Release.component_uncertainty
+27. A decision from a measurement	release_decision	Kasumi.Release.allocation_obstruction
+27. A decision from a measurement	release_decision	Kasumi.Release.thin_positive
+27. A decision from a measurement	reaction_result	Kasumi.Release.coupled_release
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.plateau
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.bound_tracks
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.covered
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.front_supply
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.fan_supply
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.constant_work
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.axial_work
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.axial_balance
+28. A shear pulse meets the solid	shear_data	Kasumi.Antiplane.decay_range
+28. A shear pulse meets the solid	shear_data	Kasumi.Antiplane.trans_range
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.regular_of
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.regular_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.rates_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.layer_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.model_sub
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.slice
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.box_product
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.box_time
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.swap_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.plus_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.work_eq
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.positive_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.integral_error
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.work_error
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.time_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.space_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.energy_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.store_slope
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.rate_cts
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.slope_cts
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.continuous_damping
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.drag_box
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.relax_box
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.local_power
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.stored_change
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.flux_work
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.layer_balance
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.slip_cont
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.shear_balance
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.passive
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.contraction
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.travels
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.wave_pair
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.water_layer
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.solid_layer
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.boundary_trace
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.solve_wave
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.positiveSquare_rate
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.positiveSquare_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.cellPulse_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.cellPulse_zero
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_formula
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_support
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_bounds
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_mid
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_derivative
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_slope
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.pulse_mean
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.slip_moment
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.pulse_square_integral
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.weighted_square_integral
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.reflected_moment
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.solid_moment
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_rate
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_cont
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_zero
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.counterPair_cont
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_scale
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_flux
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_pair
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_weighted
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.pulse_area
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.pulse_weighted_area
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_moment
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.work_scale
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.water_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.no_overlap
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.work_damping
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.mirror_identity
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.fluid_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.water_drag_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.solid_terms
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.slip_term
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.square_tail
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.incident_slice
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.incident_moment
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.unreflected_moment
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.inPair_cont
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.initial_triangle
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_flux
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_weighted
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.pulse_primitive
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_cross
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.pressure_window
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.transmission_window
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.transmission_gap
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heat_changes
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.in_range
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heat_gap
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heating_positive
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.five_gaps
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.incident_box
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.water_exact
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.initial_energy
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.closed_heat
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.hermite_identity
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.hermite_error
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_smooth
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_strict
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_last
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_first
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.grid_contains
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_support
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_cell
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_error
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.cell_rate
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.slope_off
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.slope_inside
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_deriv
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_gradient
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_at_knot
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.outgoing_diff
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.wave_diff
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.fields
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.wave_unit
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.rate_difference
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.rates
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.close_data
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.heat_stability
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.grid_heats
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.grid_displacements
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.wider_grid
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.separated
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.grid_separates
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.reported_order
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.displacement_rate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.shift_layers
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.position_rate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.position_injective
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.moving_surface
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.trace_shifts
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.water_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.solid_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.initial_curl
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.solid_response
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.attenuate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.grid_water_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.grid_solid_rates
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.upstream_position
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.rising_slope
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.crossing_zone
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.shock_traces
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.shock_curl
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.stored_nonneg
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.zero_storage
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.zero_initial
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.unique
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.determined
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.five_balance
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.position_error
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.total_error
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.sampled_solution
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.common_energy
+33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_shear
+33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_sample
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.material_traces
+34. Momentum exchange at two contacts	bath_data	Kasumi.Bath.flip_twice
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_near
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_size
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.line_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_boundary
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_along
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.line_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.direct_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.run_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.run_size
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.clipped
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.capped
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.clip_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.rate_window
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.drive_size
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.energy_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.rate_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.drive_error
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.clipAt_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.read_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.read_at
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.safe_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.safe_size
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.block_near
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.energy_continuous
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.rate_continuous
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.drive_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.step_size
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.contraction
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.block_exists
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_slice
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_rate
+35. One temperature for five sources	bath_strip	Kasumi.Bath.along_square
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_swap
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_horizontal
+35. One temperature for five sources	bath_strip	Kasumi.Bath.residence
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_vertical
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.scatter_mono
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.scatter_shift
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.segment_bound
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.segment_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.outlet_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.inlet_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_forward
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_turn
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_cell
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_inlet
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.turn_law
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.contact_laws
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.six_terms
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.scatter_mass
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.scatter_energy
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.face_cont
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.mass_flux
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.energy_flux
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.reverse_work
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.reverse_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.source_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.exchange_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.negative_work
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.mass_pair
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.energy_pair
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.mass_source
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.energy_source
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.bulk_cont
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.bulk_grows
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.heat_grows
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.heat_nonneg
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.run_system
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.fixed_solves
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.response_exists
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.ray_diff
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.uniform_estimate
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.metric_estimate
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.solution_bound
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.response_unique
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_cont
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_components
+35. One temperature for five sources	bath_release	Kasumi.Bath.solid_output_pos
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_strict
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_mono
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_zero
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_one
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_pos
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_values
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_range
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_fits
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_moments
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_energy
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_momentum
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_bound
+35. One temperature for five sources	bath_release	Kasumi.Bath.unsaturated
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_order
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_cell
+35. One temperature for five sources	bath_transport	Kasumi.Bath.entrance_cont
+35. One temperature for five sources	bath_transport	Kasumi.Bath.exit_cont
+35. One temperature for five sources	bath_transport	Kasumi.Bath.entrance_total
+35. One temperature for five sources	bath_transport	Kasumi.Bath.exit_total
+35. One temperature for five sources	bath_transport	Kasumi.Bath.transport_balance
+35. One temperature for five sources	bath_balance	Kasumi.Bath.conservation
+35. One temperature for five sources	bath_balance	Kasumi.Bath.energy_falls
+35. One temperature for five sources	bath_heat	Kasumi.Bath.mix_interval
+35. One temperature for five sources	bath_heat	Kasumi.Bath.mix_range
+35. One temperature for five sources	bath_heat	Kasumi.Bath.zero_store
+35. One temperature for five sources	bath_heat	Kasumi.Bath.meter
+35. One temperature for five sources	bath_heat	Kasumi.Bath.rate_pos
+35. One temperature for five sources	bath_heat	Kasumi.Bath.temp_range
+35. One temperature for five sources	bath_heat	Kasumi.Bath.actual_rate
+35. One temperature for five sources	bath_heat	Kasumi.Bath.temp_grows
+35. One temperature for five sources	bath_heat	Kasumi.Bath.total_work
+35. One temperature for five sources	bath_heat	Kasumi.Bath.bounded_drive
+35. One temperature for five sources	bath_heat	Kasumi.Bath.foot
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.thermal_source
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.bulk_difference
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.drive_margin
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.water_jump
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.drive_lower
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.feedback_gap
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.distinct
+35. One temperature for five sources	bath_positive	Kasumi.Bath.box_strict
+35. One temperature for five sources	bath_positive	Kasumi.Bath.exit_gaps
+35. One temperature for five sources	bath_positive	Kasumi.Bath.water_gap
+35. One temperature for five sources	bath_positive	Kasumi.Bath.all_positive
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.shorten_source
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_node
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_cell
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_outlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_scatter
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_inlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_cell
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_inlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_boundary
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.jump_square_error
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.layer_error
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.heat_errors
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.path_residual
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.source_residual
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.observable_error
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.label_mem
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.unclip
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.tangent_cont
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.placement_velocity
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.moving_layers
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.motion_error
+39. Field bounds without a reference flow	bath_certificate	Kasumi.Bath.reconstruction
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_ray
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_bound
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_shrink
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.water_local
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.decayInt_zero
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.integral_rate
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.twiceClock_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.decayInt_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_cont
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.memoryB_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.time_kernel
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.clock_order
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_lt
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.memory_lt
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_bounds
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.jet_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.b_cont
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.momentC_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.momentE_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_cont
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_zero
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_path
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_average
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.pulse_secant
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.parallel_paths
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.water_drives
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.cone_step
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.cone_iterate
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.water_slope
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_sum
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_formula
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.pulse_quartic
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_smooth
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.slope_limit
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_paths
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_drives
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_iterate
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.water_linear
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.exact_quartic
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.inside_packet
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.thermal_curl
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.probe_deriv
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.measured_curl
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.probe_difference
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_cont
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_eq
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.interior_speed
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.memory_curl
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_larger
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.stronger_curl
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.grows_on
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.twice_lower
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.clock_step
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.gap_deriv
+40. What the grid resolves	reaction_result	Kasumi.Bath.coupled_thermal
+40. What the grid resolves	reaction_result	Kasumi.Bath.thermal_comparison

@@ -51,7 +51,13 @@ def sources(app):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", choices=sorted(p.stem for p in (HERE / "examples").glob("*.lean")))
-    app = parser.parse_args().app
+    parser.add_argument("--keep", action="store_true", help="retain audited modules for numerical replay")
+    opt = parser.parse_args()
+    audit(opt.app, keep=opt.keep)
+
+
+def audit(app, *, keep=False):
+    """Return the private project only after a successful replay and source check."""
     local, before, examples = sources(app)
     work = HERE / "build"
     work.mkdir(exist_ok=True)
@@ -79,13 +85,16 @@ def main():
     (project / "build" / cache.name).symlink_to(cache, target_is_directory=True)
     env = os.environ.copy()
     env["MATHLIB_PROJECT"] = str(Path(env.get("MATHLIB_PROJECT", PROOFS)).resolve())
-    subprocess.run([sys.executable, "-B", "verify.py", "example", "--record"],
-                   check=True, cwd=project, env=env)
+    cmd = [sys.executable, "-B", "verify.py", "example", "--record"]
+    if keep:
+        cmd.append("--keep")
+    subprocess.run(cmd, check=True, cwd=project, env=env)
     if sources(app) != (local, before, examples):
         raise RuntimeError("source changed during example audit")
     if (roots / "audit.txt").read_text().splitlines()[0] != "source-sha256 " + key:
         raise RuntimeError("replayed sources differ from the snapshot")
     print("Verified", app, roots / "audit.txt")
+    return project
 
 
 if __name__ == "__main__":

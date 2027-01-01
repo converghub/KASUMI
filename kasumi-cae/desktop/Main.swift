@@ -146,7 +146,7 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     }
   }
 
-  // Survey CSV and ZIP downloads use the already checked bytes from a same-origin
+  // Verified CSV and ZIP downloads use the already checked bytes from a same-origin
   // fetch. Only allow these local blobs as downloads, never as navigations.
   private func localBlob(_ url: URL) -> Bool {
     guard let session, url.scheme == "blob" else { return false }
@@ -234,7 +234,10 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     guard localBlob(url) else { return nil }
     if name == "KASUMI-survey.zip", response.mimeType == "application/zip" { return .zip }
     guard response.mimeType == "text/csv",
-      ["arc-mixed.csv", "arc-stops.csv", "arc-thermal.csv", "KASUMI-recovery.csv"].contains(name)
+      [
+        "arc-mixed.csv", "arc-stops.csv", "arc-thermal.csv", "KASUMI-recovery.csv",
+        "coupled-heat.csv", "coupled-motion.csv",
+      ].contains(name)
     else { return nil }
     return .commaSeparatedText
   }
@@ -269,10 +272,20 @@ final class Lab: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDele
     guard let folder = smoke else { return }
     attempts += 1
     if attempts > 180 {
-      fail("標準の円柱計算を表示できません。")
+      fail("指定された計算結果を表示できません。")
       return
     }
-    let ready = """
+    let coupled = CommandLine.arguments.contains("--coupled")
+    let ready = coupled ? """
+      !!(document.querySelector('#badge.ok') && document.querySelectorAll('#liveGrid .cgLine').length===8
+          && document.querySelector('#models [data-type="coupled"].on')
+          && getComputedStyle(document.querySelector('#models [data-type="coupled"].on')).backgroundColor
+             !== getComputedStyle(document.querySelector('#models [data-type="aero"]')).backgroundColor
+          && document.querySelector('#liveGrid')?.dataset.step === '96'
+          && !document.querySelector('#phases').hidden
+          && document.querySelector('#tabs [data-tab="coupled"].on')
+          && document.querySelector('#notice').hidden)
+      """ : """
       !!(document.querySelector('#badge.ok') && document.querySelectorAll('#summary strong').length===4
           && document.querySelector('#unit')?.textContent.includes('速さ') && document.querySelector('#notice').hidden)
       """

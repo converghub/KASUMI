@@ -49,6 +49,94 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 固体のせん断弾性が水面と衝撃波入口に及ぼす影響
+
+[実証例](examples/receiver/case.json)は水面をまたぐ弾性球と気体渦を置き、右壁の受け面の速度から圧力と衝撃熱を決める。固体の弾性、流体、気液界面を一緒に解き、5種類の不可逆発熱を次段の減衰に戻す。既存の三相モデルと同じ形状データを使う独立した研究用CLI。水槽内部の移動衝撃面や、自由表面の分裂・合体を扱う機能はない。
+
+```sh
+cd kasumi-cae
+make setup
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d build/receiver.XXXXXXXX)
+build/runtime/bin/python -B -m solvers.receiver "$out/run" --compare
+build/runtime/bin/python -B -m solvers.reaction_history "$out/run" --case examples/receiver
+build/runtime/bin/python -B -m solvers.reaction_refinement "$out/run" --bits 96 --edges-only
+build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case examples/receiver
+```
+
+`fields.vtk` は ParaView などで開ける。基準セル中心の速度、圧力、水面変位、5種類の累積熱、最終1段の速度誤差上限を含む。`summary.json` に全段の総エネルギー上限と、同じ状態から1段だけ剛性を変えたときの差の下限を保存する。再検算は `trajectory.gz` と比較用の `witness.npz` を読む。初期状態から別々に走らせた4つの対照計算は参考値である。
+
+`--case` は `coupled` の入力ディレクトリを指定できる。外部CADを使う場合は元の入力ディレクトリを再検算にも渡す。時間刻みの追加比較は球と直方体に限る。`--periods` は無次元時間0.5の区間数、`--gain` は熱による減衰の増加係数。移動受け面では既存の照射条件 `bend` と `load_rule` を使わず、反復は独自の停止判定を使うため `digits` も適用しない。`iterations` は各 Newton 反復内の CG 上限となる。
+
+[計算値と保証範囲](../research/records/reaction_result/README.md) · [論文](../research/output/pdf/reaction_result.pdf)
+
+`reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
+
+## 熱帰還による渦度と加熱の変化を調べる
+
+[解析画面](../research/records/reaction_result/thermal.html)はブラウザーだけで開けます。気体・水・固体の三層で熱帰還を有効にした場合と緩和率を固定した場合を比べます。「差」を選ぶと、衝撃波の上流・下流の渦度差、各層の横速度とせん断応力、時刻1までの5項の加熱差を読めます。
+
+```sh
+make setup
+build/runtime/bin/python -B -W error -m solvers.thermal_rays --cells 400 --point 1/2 1/3 --profile 1/16
+build/runtime/bin/python -B -W error -m solvers.thermal_vtk --cells 400 > thermal.vtk
+```
+
+- `--cells` は2〜2048。各層の長さと時間を同じ分割数で刻みます。`--point` は時刻・各層の左端からの正規化座標、`--profile` は断面の時刻です。いずれも0〜1の有理数です。
+- `curl` は指定した断面にかかわらず時刻1/16の水中の衝撃波で計算します。格子の5点と緩和率の履歴から求めた二通りの上流渦度を `stencil` と `memory` に記録し、共通部分を圧縮後の伸長比で割って下流へ移します。
+- [変形後の三次元格子](../research/records/reaction_result/thermal.vtk)は時刻1/16に合わせて16の倍数の分割数で出力します。両界面の横ずれと誤差半径を記録します。`vorticity_z_secant` はセル両端からの差分で、衝撃波の左右の渦度は全域の `omega_upstream` と `omega_downstream` です。
+- この例の熱帰還はせん断応力の緩和に作用します。法線の波と水面が熱に応じて変化する機能や、任意形状のモデルには適用していません。[仮定・保証範囲・再現手順](../research/records/reaction_result/README.md#加熱は渦度をどう変えるか)を参照してください。
+
+## 衝撃波と渦度を同じ格子で調べる
+
+`kasumi-cae` から実行する。初期の水の横速度を3次エルミート補間し、せん断応力による固体の加速、反射、すべりと5種類の散逸を調べる。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.antiplane --cells 128 --point 1/2 -1/15 --grid-only
+build/runtime/bin/python -B -W error -m solvers.antiplane_vtk --cells 128 --time 1/16 > antiplane.vtk
+```
+
+- `--cells` は初期波の分割数（2〜4096）。`--point` は時刻と物質座標。液固界面の座標0では両側の値を返す。`--grid-only` は指定格子のみで検査する。省略すると連続パルスの値と8〜128分割の比較も出力する。
+- `grid.heat_enclosure` は格子誤差を含む各項の区間。`direct_minus_split` の区間がゼロを含まなければ、直接波と分裂波全域で差の向きが決まる。今回の128分割では全項で判定可能。支持体抵抗と2層の応力緩和を含む異方性モデルで、水槽の気液間抵抗とは異なる。
+- [保存したVTK](../research/records/reaction_result/antiplane.vtk)をParaViewで開き、`vorticity_z` に着色すると水中の渦度が見える。表示時刻は $0<t\le1/2$。セル値は物質中心の標本、面上の散逸と時刻1の積算量は全域データに収録。横2方向に一様な層の直接波を表示する。補間誤差は固定した法線解に対するもので、表示用の直線近似や浮動小数点変換は含まない。
+
+[ブラウザー用の三次元表示](../research/records/reaction_result/antiplane.html) · [計算結果](../research/records/reaction_result/antiplane.json) · [理論と保証範囲](../research/records/reaction_result/README.md#衝撃波が渦度を横切るときの5項の収支)
+
+## 水面の観測から固体の波を識別する例
+
+`kasumi-cae` から実行する。長さ・時刻・誤差はすべて無次元で、指定する読みは時刻1の水面の座標。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.release --point 2.05
+build/runtime/bin/python -B -W error -m solvers.release --intermediate 0.6005 --surface-reading -0.52895 0.0000085
+```
+
+- `direct` は直接波、`split` は分裂波の例、`split_family` は中間伸び0.600〜0.601全域の区間。水深1の `--point` は物質座標を指定し、波面に重なると両側の候補を返す。
+- `thin_layer` は水深0.5での到達時刻、気体衝撃波、希薄波、水面位置と積算散逸。`thin_surface` は全候補への予測値と誤差上限。`--intermediate` で例示を絞っても保証範囲は保つ。
+- `--surface-reading` は水深0.5の水面位置と絶対誤差上限を受け取る。`measurement.not_excluded` は区間で排除できない候補。空なら両方に矛盾する。真の解がこの解族に含まれ、誤差が0.0000085以下と保証できるときに限り、`pattern_if_model_holds` で波の種類を判定する。上の例では `direct` となる。
+
+[モデルと保証範囲](../research/records/reaction_result/README.md#圧縮固体の波と水面からの判定) · [保存済みの比較結果](../research/records/reaction_result/release.json)
+
+## 平面衝撃波が水を通って固体に当たる例
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.transmission --pressure 4
+build/runtime/bin/python -B -W error -m solvers.transmission_fields
+build/runtime/bin/python -B -W error -m solvers.transmission_fields --point 2 1/2 3/4
+```
+
+`kasumi-cae` から実行する。[平面問題の解説と数値](../research/records/reaction_result/README.md#固体に当たって戻る衝撃波)に物性と初期状態を記した。第1コマンドは1を超える入射圧力を受け取り、反射と透過を有理数の区間で解く。後の2コマンドは入射圧力4専用。点の指定は順に通過区間（1は固体到達前、2は水面への帰着まで）、区間内の進行率、物質座標。波面位置が確定しないときは、取り得る複数の状態を含む区間を返す。平面解の散逸と、三次元水槽で求める5種類の熱は別の量である。
+
+## 固体の初速度を検査する
+
+[三相立方体の初期適合条件](../research/records/reaction_result/README.md#界面の初速度から分かること)に対して、4つの速度測定からせん断微分の和の厳密な区間を求める。対象は共通物質写像と外圧を用いる連続体モデルで、固液界面か固体底面を選べる。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.traction_check examples/traction/start.json
+```
+
+[入力](examples/traction/start.json)は整数、小数、分数を文字列で指定する。各値の誤差と速度勾配の変化の上限は別途与える。例の `signed_interval` は `["31/32", "41/32"]` でゼロを含まず、初期配置を短時間でも時空間の C² 関数に延長できる解を排除する。ゼロを含む場合は `inconclusive` と表示し、解の存在は未判定となる。固定壁や別の粘性則にはこの判定を適用できない。
+
 ## 三相衝撃と測定の復元
 
 「曲面連成」で「円弧と滑り面を横切る衝撃」を計算し、「八項の復元」を開く。**衝撃、成分間の抵抗、液体と固体それぞれの粘性、界面の滑り**による熱の5項に、比較計算の空間・時間・反復の符号付き誤差を加えた収支を調べられる。「気液固」と「曲面連成」は無次元で、形状と材料則を指定した別々の解族を使う。読み込んだ立体にこの証明をそのまま適用することはできない。
