@@ -41,7 +41,7 @@ def forward (a : Medium) (p x : ℝ) : Front :=
 theorem contact_fit (a b : Medium) (p u x : ℝ) : Fits (contact a b p u x) := by
   constructor <;> simp [contact]
 
-theorem reflected_fit (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) (u x : ℝ) :
+theorem reflected_fit (a : Medium) (hc : 4*a.mu ≤ 3) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) (u x : ℝ) :
     Fits (reflected a p q u x) := by
   obtain ⟨hs,hx,hv⟩ := rankine_hugoniot a hp h
   constructor
@@ -51,9 +51,9 @@ theorem reflected_fit (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) (u x :
     linarith only [hv]
   · simp only [reflected,energy,stretch,loss]
     linear_combination (p+q)/2 * hx + (u - jump a p q/2) * (-hv)
-  · exact (mul_pos hs (dissipates a hp h)).le
+  · exact (mul_pos hs (dissipates a hc hp h)).le
 
-theorem forward_fit (a : Medium) {p : ℝ} (hp : 1 < p) (x : ℝ) :
+theorem forward_fit (a : Medium) (hc : 4*a.mu ≤ 3) {p : ℝ} (hp : 1 < p) (x : ℝ) :
     Fits (forward a p x) := by
   obtain ⟨hs,hx,hv⟩ := rankine_hugoniot a le_rfl hp
   constructor
@@ -63,7 +63,7 @@ theorem forward_fit (a : Medium) {p : ℝ} (hp : 1 < p) (x : ℝ) :
     linarith only [hv]
   · simp only [forward,energy,stretch,loss]
     linear_combination (1+p)/2 * hx + jump a 1 p/2 * hv
-  · exact (mul_pos hs (dissipates a le_rfl hp)).le
+  · exact (mul_pos hs (dissipates a hc le_rfl hp)).le
 
 theorem moving_contact {a b : Medium} {p q : ℝ} (h : Matched a b p q) (x : ℝ) :
     (reflected a p q (jump a 1 p) x).r = (contact a b q (jump b 1 q) x).l ∧

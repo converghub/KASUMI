@@ -52,10 +52,10 @@ theorem heat_budget :
     released u = crossing u * (A+B) + returning u * (A+C+D) ∧
       0 < A ∧ 0 < B ∧ 0 < C ∧ 0 < D := by
   have hq := d.incident.trans u.first.1
-  have h (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (he : p < q) :=
-    mul_pos (rankine_hugoniot a hp he).1 (dissipates a hp he)
-  refine ⟨?_,h _ d.incident.le u.first.1,h _ le_rfl hq,h _ hq.le u.second.1,
-    h _ le_rfl (hq.trans u.second.1)⟩
+  have h (a : Medium) (hc : 4*a.mu ≤ 3) {p q : ℝ} (hp : 1 ≤ p) (he : p < q) :=
+    mul_pos (rankine_hugoniot a hp he).1 (dissipates a hc hp he)
+  refine ⟨?_,h _ (gas_mild d) d.incident.le u.first.1,h _ (water_mild d) le_rfl hq,
+    h _ (water_mild d) hq.le u.second.1,h _ d.mild le_rfl (hq.trans u.second.1)⟩
   simp [released,heatRate,early,late,gasFront,waterline,reflected,contact,forward,add_assoc]
 
 /-- The data and both output states are fixed by the two incident

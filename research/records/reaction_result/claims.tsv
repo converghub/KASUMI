@@ -483,3 +483,180 @@ theorem	module	declaration
 21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.inlet_jump
 21. Receiver diagnostics	orbit_fields	Kasumi.Reaction.Orbit.jump_error
 17. Two transmissions	reaction_result	Kasumi.Transmission.verified_scattering
+17. Two transmissions	transmission_run	Kasumi.Transmission.water_mild
+17. Two transmissions	transmission_run	Kasumi.Transmission.gas_mild
+22. A compressed solid	release_base	Kasumi.Release.start_stretch
+22. A compressed solid	release_bounds	Kasumi.Release.enclose_speed
+22. A compressed solid	release_bounds	Kasumi.Release.split_enclosure
+22. A compressed solid	release_bounds	Kasumi.Release.direct_enclosure
+22. A compressed solid	release_bounds	Kasumi.Release.split_speed
+22. A compressed solid	release_bounds	Kasumi.Release.direct_speed
+22. A compressed solid	release_bounds	Kasumi.Release.endpoint_jump
+22. A compressed solid	release_bounds	Kasumi.Release.split_sign
+22. A compressed solid	release_bounds	Kasumi.Release.direct_sign
+22. A compressed solid	release_medium	Kasumi.Release.law
+22. A compressed solid	release_medium	Kasumi.Release.load
+22. A compressed solid	release_medium	Kasumi.Release.recovered
+22. A compressed solid	release_medium	Kasumi.Release.water_J
+22. A compressed solid	release_medium	Kasumi.Release.water_jump
+22. A compressed solid	release_medium	Kasumi.Release.post
+22. A compressed solid	release_medium	Kasumi.Release.water_lax
+23. Selecting the solid wave	release_order	Kasumi.Release.secant_pos
+23. Selecting the solid wave	release_order	Kasumi.Release.S_sq
+23. Selecting the solid wave	release_order	Kasumi.Release.P_anti
+23. Selecting the solid wave	release_order	Kasumi.Release.D_falls
+23. Selecting the solid wave	release_order	Kasumi.Release.mismatch_falls
+23. Selecting the solid wave	release_order	Kasumi.Release.mismatch_split_lt
+23. Selecting the solid wave	release_rises	Kasumi.Release.secant_gap
+23. Selecting the solid wave	release_rises	Kasumi.Release.split_rises
+23. Selecting the solid wave	release_root	Kasumi.Release.zone
+23. Selecting the solid wave	release_root	Kasumi.Release.branch_neq
+23. Selecting the solid wave	release_root	Kasumi.Release.root_unique
+23. Selecting the solid wave	release_root	Kasumi.Release.bracket
+23. Selecting the solid wave	release_root	Kasumi.Release.matched
+23. Selecting the solid wave	release_root	Kasumi.Release.root_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.pressure_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.velocity_strict
+23. Selecting the solid wave	release_root	Kasumi.Release.motion_left
+24. Scattering at the water surface	release_gas	Kasumi.Release.hi_spec
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_jump
+24. Scattering at the water surface	release_gas	Kasumi.Release.air_curve
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_match_rises
+24. Scattering at the water surface	release_gas	Kasumi.Release.gas_root
+24. Scattering at the water surface	release_gas	Kasumi.Release.lo_spec
+24. Scattering at the water surface	release_gas	Kasumi.Release.hi_anti
+24. Scattering at the water surface	release_gas	Kasumi.Release.lo_anti
+24. Scattering at the water surface	release_gas	Kasumi.Release.surface_goes_left
+24. Scattering at the water surface	release_gas	Kasumi.Release.surface_strict
+22. A compressed solid	release_wave	Kasumi.Release.solid_loss
+22. A compressed solid	release_wave	Kasumi.Release.release_positive
+22. A compressed solid	release_wave	Kasumi.Release.leading_positive
+22. A compressed solid	release_wave	Kasumi.Release.axial_fits
+22. A compressed solid	release_wave	Kasumi.Release.retreat_ok
+22. A compressed solid	release_wave	Kasumi.Release.leading_ok
+22. A compressed solid	release_wave	Kasumi.Release.back_ok
+22. A compressed solid	release_wave	Kasumi.Release.wave_speeds
+23. Selecting the solid wave	release_fan	Kasumi.Release.one_wave
+23. Selecting the solid wave	release_fan	Kasumi.Release.jump_square
+23. Selecting the solid wave	release_fan	Kasumi.Release.front_unique
+23. Selecting the solid wave	release_lax	Kasumi.Release.characteristic
+23. Selecting the solid wave	release_lax	Kasumi.Release.sound_start
+23. Selecting the solid wave	release_lax	Kasumi.Release.sound_floor
+23. Selecting the solid wave	release_lax	Kasumi.Release.direct_lax
+23. Selecting the solid wave	release_lax	Kasumi.Release.split_fails
+23. Selecting the solid wave	release_lax	Kasumi.Release.leading_lax
+23. Selecting the solid wave	release_selection	Kasumi.Release.empty_wave
+23. Selecting the solid wave	release_selection	Kasumi.Release.fan_unique
+23. Selecting the solid wave	release_selection	Kasumi.Release.water_relation
+23. Selecting the solid wave	release_selection	Kasumi.Release.solid_relation
+23. Selecting the solid wave	release_selection	Kasumi.Release.pressure_le
+23. Selecting the solid wave	release_selection	Kasumi.Release.selection
+23. Selecting the solid wave	release_solution	Kasumi.Release.seams
+23. Selecting the solid wave	release_solution	Kasumi.Release.direct_end
+23. Selecting the solid wave	release_solution	Kasumi.Release.connected
+23. Selecting the solid wave	release_solution	Kasumi.Release.compatible
+23. Selecting the solid wave	release_solution	Kasumi.Release.strict_losses
+23. Selecting the solid wave	release_solution	Kasumi.Release.arrangement
+23. Selecting the solid wave	release_solution	Kasumi.Release.common_trace
+23. Selecting the solid wave	release_solution	Kasumi.Release.evolution
+23. Selecting the solid wave	release_solution	Kasumi.Release.selected
+23. Selecting the solid wave	release_solution	Kasumi.Release.forced
+24. Scattering at the water surface	release_arrival	Kasumi.Release.water_speed_sq
+24. Scattering at the water surface	release_arrival	Kasumi.Release.arrival
+24. Scattering at the water surface	release_arrival	Kasumi.Release.hit_rises
+24. Scattering at the water surface	release_arrival	Kasumi.Release.surface_rises
+24. Scattering at the water surface	release_arrival	Kasumi.Release.time_order
+24. Scattering at the water surface	release_simple	Kasumi.Release.fluid_J
+24. Scattering at the water surface	release_simple	Kasumi.Release.ray_speed
+24. Scattering at the water surface	release_simple	Kasumi.Release.ray_order
+24. Scattering at the water surface	release_simple	Kasumi.Release.speeds_match
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_agrees
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_gradient
+24. Scattering at the water surface	release_simple	Kasumi.Release.flux_gradient
+24. Scattering at the water surface	release_simple	Kasumi.Release.density_change
+25. Weak continuation	release_rays	Kasumi.Release.ray_product
+25. Weak continuation	release_rays	Kasumi.Release.ray_integrable
+25. Weak continuation	release_rays	Kasumi.Release.ray_balance
+25. Weak continuation	release_rarefaction	Kasumi.Release.gas_valid
+25. Weak continuation	release_rarefaction	Kasumi.Release.solid_valid
+25. Weak continuation	release_rarefaction	Kasumi.Release.endpoints
+25. Weak continuation	release_rarefaction	Kasumi.Release.connected_after
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_bound
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_law
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_start
+25. Weak continuation	release_rarefaction	Kasumi.Release.fan_profile
+25. Weak continuation	release_interaction	Kasumi.Release.previous
+25. Weak continuation	release_interaction	Kasumi.Release.impact_trace
+25. Weak continuation	release_interaction	Kasumi.Release.transmitted_order
+25. Weak continuation	release_interaction	Kasumi.Release.transmitted_balance
+25. Weak continuation	release_interaction	Kasumi.Release.zero_width
+25. Weak continuation	release_interaction	Kasumi.Release.surface_motion
+25. Weak continuation	release_interaction	Kasumi.Release.surface_reconstruction
+25. Weak continuation	release_motion	Kasumi.Release.fan_total
+25. Weak continuation	release_motion	Kasumi.Release.reconnect
+25. Weak continuation	release_motion	Kasumi.Release.gas_margin
+25. Weak continuation	release_motion	Kasumi.Release.fan_margin
+25. Weak continuation	release_motion	Kasumi.Release.monotone_after
+25. Weak continuation	release_motion	Kasumi.Release.no_collision
+25. Weak continuation	release_motion	Kasumi.Release.material_surface
+26. Sharp uncertainty	release_wedge	Kasumi.Release.wedge
+26. Sharp uncertainty	release_wedge	Kasumi.Release.wedge_integral
+26. Sharp uncertainty	release_wedge	Kasumi.Release.worst_case
+26. Sharp uncertainty	release_wedge	Kasumi.Release.midpoint
+26. Sharp uncertainty	release_wedge	Kasumi.Release.minimax
+26. Sharp uncertainty	release_cert	Kasumi.Release.jump_enclosure
+26. Sharp uncertainty	release_cert	Kasumi.Release.direct_between
+26. Sharp uncertainty	release_cert	Kasumi.Release.split_between
+26. Sharp uncertainty	release_cert	Kasumi.Release.direct_marker
+26. Sharp uncertainty	release_cert	Kasumi.Release.split_marker
+26. Sharp uncertainty	release_cert	Kasumi.Release.marker_gap
+26. Sharp uncertainty	release_decimal	Kasumi.Release.decimal_test
+26. Sharp uncertainty	release_decimal	Kasumi.Release.direct_decimal
+26. Sharp uncertainty	release_decimal	Kasumi.Release.first_decimal
+26. Sharp uncertainty	release_decimal	Kasumi.Release.last_decimal
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.gas_size
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.impact_square
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.impact_bounds
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.gas_bounds
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_enclosed
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.first_surface
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_box
+26. Sharp uncertainty	release_surface_box	Kasumi.Release.surface_gap
+25. Weak continuation	release_shear	Kasumi.Release.sheet_injective
+25. Weak continuation	release_shear	Kasumi.Release.water_position
+25. Weak continuation	release_shear	Kasumi.Release.contact_position
+25. Weak continuation	release_shear	Kasumi.Release.covered
+25. Weak continuation	release_shear	Kasumi.Release.compressed_water
+25. Weak continuation	release_shear	Kasumi.Release.lateral_material
+25. Weak continuation	release_shear	Kasumi.Release.water_gradient
+25. Weak continuation	release_shear	Kasumi.Release.water_curl
+25. Weak continuation	release_shear	Kasumi.Release.curl_strict
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.endpoints_order
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.same_initial_position
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.distinct_stretch
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.different_surface
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.observable
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.extremes
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.two_values
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.minimax_surface
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.prediction
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.contact_gap
+26. Sharp uncertainty	release_guarantee	Kasumi.Release.identify_pattern
+27. A decision from a measurement	release_thermal	Kasumi.Release.water_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.release_formula
+27. A decision from a measurement	release_thermal	Kasumi.Release.direct_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.trailing_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.leading_output
+27. A decision from a measurement	release_thermal	Kasumi.Release.emission_drop
+27. A decision from a measurement	release_thermal	Kasumi.Release.emission_gap
+27. A decision from a measurement	release_loss	Kasumi.Release.mechanical_rate
+27. A decision from a measurement	release_loss	Kasumi.Release.gas_output
+27. A decision from a measurement	release_loss	Kasumi.Release.thin_correction
+27. A decision from a measurement	release_loss	Kasumi.Release.thin_drop
+27. A decision from a measurement	release_decision	Kasumi.Release.surface_split
+27. A decision from a measurement	release_decision	Kasumi.Release.decide_surface
+27. A decision from a measurement	release_decision	Kasumi.Release.heat_uncertainty
+27. A decision from a measurement	release_decision	Kasumi.Release.component_uncertainty
+27. A decision from a measurement	release_decision	Kasumi.Release.allocation_obstruction
+27. A decision from a measurement	release_decision	Kasumi.Release.thin_positive
+27. A decision from a measurement	reaction_result	Kasumi.Release.coupled_release

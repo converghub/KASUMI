@@ -15,6 +15,13 @@ structure Problem where
   ws : Harder water solid
   incident : 1 < p
   thickness : 0 < L
+  mild : 4*solid.mu ≤ 3
+
+theorem water_mild (d : Problem) : 4*d.water.mu ≤ 3 := by
+  linarith only [d.ws.shear,d.mild]
+
+theorem gas_mild (d : Problem) : 4*d.gas.mu ≤ 3 := by
+  linarith only [d.gw.shear,water_mild d]
 
 structure Run (d : Problem) where
   q : ℝ
@@ -92,12 +99,12 @@ theorem glued :
 
 theorem ready : (∀ f ∈ early u, Fits f) ∧ (∀ f ∈ late u, Fits f) := by
   have hq := d.incident.trans u.first.1
-  have hg := reflected_fit d.gas d.incident.le u.first.1 (jump d.gas 1 d.p)
-  have hw := reflected_fit d.water hq.le u.second.1 (surfaceVelocity u)
+  have hg := reflected_fit d.gas (gas_mild d) d.incident.le u.first.1 (jump d.gas 1 d.p)
+  have hw := reflected_fit d.water (water_mild d) hq.le u.second.1 (surfaceVelocity u)
   simp only [early,late,List.forall_mem_cons,List.not_mem_nil,false_implies,forall_const,
     and_true,gasFront,waterline]
-  exact ⟨⟨hg 0,contact_fit ..,forward_fit _ hq _,contact_fit ..,fun _ => trivial⟩,
-    hg _,contact_fit ..,hw _,contact_fit ..,forward_fit _ (hq.trans u.second.1) _,fun _ => trivial⟩
+  exact ⟨⟨hg 0,contact_fit ..,forward_fit _ (water_mild d) hq _,contact_fit ..,fun _ => trivial⟩,
+    hg _,contact_fit ..,hw _,contact_fit ..,forward_fit _ d.mild (hq.trans u.second.1) _,fun _ => trivial⟩
 
 theorem first_order {t : ℝ} (ht : 0 ≤ t) (hu : t ≤ crossing u) :
     ordered t (point (gasFront u) t) (early u) := by
@@ -123,6 +130,8 @@ theorem second_order {t : ℝ} (ht : 0 ≤ t) (hu : t ≤ returning u) :
 
 end Kasumi.Transmission
 end
+#print axioms Kasumi.Transmission.water_mild
+#print axioms Kasumi.Transmission.gas_mild
 #print axioms Kasumi.Transmission.run_exists
 #print axioms Kasumi.Transmission.run_unique
 #print axioms Kasumi.Transmission.velocities

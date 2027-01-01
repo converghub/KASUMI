@@ -9,10 +9,12 @@ import transmission_example
 import transmission_position
 import transmission_shear
 import orbit_fields
+import release_decision
 
 /-! The continuum equation is tested both at a fixed configuration and
 on an initial time interval. A separate longitudinal weak formulation
-continues through two transmissions. The finite grid has an inlet and
+continues through two transmissions. A second experiment releases a
+compressed solid and follows the resulting rarefaction and gas shock. The finite grid has an inlet and
 thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
@@ -78,6 +80,35 @@ theorem verified_scattering :
 
 end Transmission
 
+namespace Release
+open Transmission Set
+
+/-- The same initial data generate an ordered family of dissipative
+responses. The strict Lax solver selects one first interaction. -/
+theorem coupled_release :
+    Scattering (contactP direct) (contactU direct) [back direct] [retreat direct] ∧
+    (∀ p u l r, Scattering p u l r →
+      p = contactP direct ∧ u = contactU direct ∧ l = [back direct] ∧ r = [retreat direct]) ∧
+    StrictMono observe ∧
+    ∀ b : Branch,
+      Evolution (-1) (pattern b (-1)) ∧
+      (∀ V F, weighted V F (pattern b edge) 0 = weighted V F (start edge) 0) ∧
+      (∀ X, trajectory b 0 X = X + (x-1)*ramp X 0) ∧
+      (∀ V, ∀ t ∈ Icc (0:ℝ) 1, Function.Injective (layered (trajectory b t) V t)) ∧
+      (∀ X, newPlace b 0 X = place gasState (pattern b edge) (hit b) X) ∧
+      (∀ w z, ∀ s ∈ Icc 0 (1-hit b),
+        (∫ τ in (0:ℝ)..hit b, rate w z (pattern b edge) τ) +
+        (∫ τ in (0:ℝ)..s, rate w z (gasWaves b edge) τ + fanRate b edge w z τ) +
+        (∫ τ in hit b..(hit b+s), rate w z (solidWaves b) τ) =
+          afterPair b w z s - pairing w z (start edge) 0) ∧
+      0 < thinHeat b ∧ |(-0.5289589847)-observe b| ≤ 0.0000090746 := by
+  exact ⟨selected,fun _ _ _ _ => forced,observable,fun b =>
+    ⟨evolution b le_rfl,common_trace b edge,same_initial_position b,
+      fun V _ ht => no_collision b V ht,reconnect b,fun w z _ => transmitted_balance b w z,
+      thin_positive b,prediction.1 b⟩⟩
+
+end Release
+
 namespace Reaction.Coupling
 open Grid
 variable {I R C : Type} [Fintype I] [Fintype R] [Fintype C] (a : Coupling I R C)
@@ -126,5 +157,6 @@ end
 #print axioms Kasumi.FreeBoundary.Motion.frozen_response
 #print axioms Kasumi.FreeBoundary.Traction.sample_obstruction
 #print axioms Kasumi.Transmission.verified_scattering
+#print axioms Kasumi.Release.coupled_release
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

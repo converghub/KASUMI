@@ -16,6 +16,7 @@ def tank : Problem where
   ws := ⟨le_rfl,by norm_num,Or.inr (by norm_num)⟩
   incident := by norm_num
   thickness := by norm_num
+  mild := by norm_num
 
 set_option maxHeartbeats 2000000 in
 theorem gas_water (u : Run tank) :

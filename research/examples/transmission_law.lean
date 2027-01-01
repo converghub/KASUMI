@@ -3,7 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-! Longitudinal restriction of the objective elastic model. Reference
 pressure is one. J is the normal stretch, rho the reference density.
-The range of mu guarantees heating for every strict compression. -/
+The inverse pressure law extends up to mu = 3. Only the subrange
+4 mu ≤ 3 is used for unconditional dissipation under compression. -/
 noncomputable section
 namespace Kasumi.Transmission
 open Coupled Set
@@ -13,7 +14,7 @@ structure Medium where
   mu : ℝ
   density : 0 < rho
   rigidity : 0 ≤ mu
-  cap : 4 * mu ≤ 3
+  cap : mu ≤ 3
 
 def axial (x : ℝ) : Mat := ![![x,0,0],![0,1,0],![0,0,1]]
 
@@ -51,7 +52,17 @@ theorem stiffness (a : Medium) {x y : ℝ} (hx : x ∈ Ioc (0:ℝ) 1)
     field_simp
     ring
   rw [hf]
-  exact le_mul_of_one_le_right (sub_nonneg.mpr h) (by linarith only [h₁,h₂,hk,a.cap])
+  apply le_mul_of_one_le_right (sub_nonneg.mpr h)
+  rcases le_total 1 (x^2+x*y+y^2) with hs | hs
+  · linarith only [h₁,h₂,mul_le_mul_of_nonneg_left hs hm]
+  have hp : 3*(x*y) ≤ 1 := by nlinarith only [sq_nonneg (x-y),hs]
+  have hf₁ : 3 ≤ 1/(x^2*y) := by
+    rw [le_div_iff₀ (by positivity)]
+    linarith only [hp,mul_le_mul_of_nonneg_right hx.2 (mul_pos hx' hy').le]
+  have hf₂ : 3 ≤ 1/(x*y^2) := by
+    rw [le_div_iff₀ (by positivity)]
+    linarith only [hp,mul_le_mul_of_nonneg_right hy.2 (mul_pos hx' hy').le]
+  linarith only [hf₁,hf₂,hk,a.cap]
 
 theorem falling (a : Medium) : StrictAntiOn (pressure a) (Ioc 0 1) := by
   intro x hx y hy h

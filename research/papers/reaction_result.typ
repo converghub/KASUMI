@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Scope.][We test continuum acceleration, establish an obstruction to smooth starts and solve a planar transmission problem through two impacts (Sections 12–19). A separate three-dimensional tank calculation tracks five heat sources. Its error certificate follows the full discrete trajectory from the initial state (Sections 20–21).]
+#lead[Scope.][We test continuum acceleration, solve two wave interactions and bound all five heat sources in a separate three-dimensional grid calculation. Sections 22–27 show how a compressed solid can produce different water levels from identical initial data and when one measurement identifies the wave pattern.]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 113 modules with 867 named source theorems, including 484 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 140 modules with 1044 named source theorems, including 661 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -537,3 +537,160 @@ The error in water-face displacement is below $1.13 times 10^(-8)$ using the gra
 The inlet is a local gas shock law coupled to a nonlinear solid and a moving water surface. The two transmitted shocks in Figure 4 belong to a different continuum problem. Connecting the two would require a consistent interior shock model, an admissible class of general motions and control of discretization errors.
 
 #verified("surface", "volume_pressure", "gas_curl", "inlet_jump", "extrema_interval")
+
+
+#sc(22,[One compressed solid, many release waves])
+Use the same energy as in Section 16 with a stiffer solid. The gas, water and solid have reference densities $1,4,2$ and shear moduli $0,0,3$. The gas ends at $X=g<0$ and the solid begins at $X=0$. Both fluids have $J=p=1$ and $u=0$. The solid has $J=x=0.68$, $u=U=0.54$. Its pressure law and positive secant speed are
+$ P(a) = 1/a^2 + 4a(1-a^2), quad
+  S(a,b)^2 = (P(a)-P(b))/(2(b-a)). $
+For $a=b$ use the continuous extension. The stiffness inequality still holds through $mu=3$. Indeed, the negative elastic contribution to the secant can occur only for $a^2+a b+b^2<1$. Then $3a b<1$ and both reciprocal terms $1/(a^2 b),1/(a b^2)$ exceed three. The unconditional sign argument for the loss in Section 16 required the smaller modulus.
+
+#lead[Theorem 13.][For every $y in [0.600,0.601] union {x}$ there is an ordered solution of the longitudinal jump balances with the prescribed initial trace. Every traveling jump dissipates strictly. At unit water depth these solutions persist through time one.]
+
+Let $z$ denote the stretch of the solid at its water contact. Write $j(z)=1/sqrt(P(z))$ and $D(z)=sqrt((P(z)-1)(1-j(z))/4)$. The reflected water shock gives contact velocity $-D(z)$. A solid particle first crosses a compression from $x$ to $y$ when $y<x$, then a release to $z$. The single release uses $y=x$. Matching velocities gives
+$ F(y,z)= U+(x-y) S(x,y)+(y-z) S(y,z)+D(z)=0. $
+On $0.978 ≤ z ≤ 0.982$ the two endpoint signs are strictly positive and negative, respectively. The drop $(z-y) S(y,z)$ increases strictly by squaring, and $D$ decreases. This proves existence and uniqueness of $z$ *given* $y$. For a solid front from $a$ to $b$, the loss per unit swept volume is
+$ (a-b)^3 (1/(2a^2 b^2)-(a+b)). $
+Both factors are negative for the release. Both are positive for the leading compression. Multiplication by the corresponding positive speed gives the rate.
+
+#verified("root_unique", "release_positive", "leading_positive", "axial_fits", "evolution")
+
+#table(columns:(1.24fr,1.07fr,1fr,1fr),align:(left,right,right,right),
+  [Solid pattern],[Stretch $z$],[Pressure],[Velocity],
+  [Direct],[$0.980262731$],[$1.19392894$],[$-0.06412355$],
+  [Split, $y=0.600$],[$0.980250833$],[$1.19404381$],[$-0.06415919$],
+  [Split, $y=0.601$],[$0.980251486$],[$1.19403751$],[$-0.06415723$],
+)
+#caption[Table 6.][Rounded contact traces common to both water depths up to the second interaction. The sign of velocity places the contact to the left of its initial position.]
+
+#sc(23,[What selects a wave pattern?])
+The speed intervals put the split release below $2.04$ and its leading front above $2.06$. The direct release lies below $2.03$. Each solution has the same initial placement $X+(x-1) max(X,0)$, velocity and materials. The coincident jumps at time zero telescope against every spatial probe.
+
+== A pressure difference with a definite sign
+Let $A=x-y$, $B=z-y$, $C=z-x$ and $a=S(x,y)$, $b=S(y,z)$, $d=S(x,z)$. Secants of the same pressure law give $B b^2=A a^2+C d^2$ and
+$ (B b-A a)^2-(C d)^2 = A B(a-b)^2. $
+For split waves the right side and both unsquared drops are strictly positive. Therefore $F(y,z)<F(x,z)$. Within the split interval the residual also increases strictly with $y$. One can compare two arguments $u<v$ using the identity for $s_i=S(i,q)$ and $q>v$,
+$ ((q-u)s_u-(q-v)s_v)(s_u+s_v)=(v-u)(S(u,v)^2+s_u s_v). $
+The matched $z$ increases strictly across the ordered set of branches. Contact pressure decreases, while contact velocity increases. Against any split solution the direct solution has pressure lower by more than $0.00010855$ and velocity higher by more than $0.00003367$.
+
+#lead[Theorem 14.][At the initial water–solid contact, take any ordered finite shock list from the same origin on each side, in the left water and right solid characteristic families. Match velocity and pressure $p≥1$. Strict Lax inequalities select precisely the direct pair.]
+
+For a given family the speed must lie between the right and left characteristic values. Two consecutive speeds would be in decreasing order. The water and solid jump equations then force opposite orderings of interface velocity for any two distinct trial pressures. The direct pair passes both tests. The trailing split wave has $S(y,z)<sqrt(-P'(y)/2)$, violating the incoming condition. The result does not classify fans containing smooth waves or prescribe a viscous limit.
+
+#verified("split_rises", "root_strict", "contact_gap", "one_wave", "selected", "forced")
+#verified("characteristic", "water_lax", "direct_lax", "leading_lax", "split_fails")
+
+#tight[
+#ref(7)[B. T. Hayes and P. G. LeFloch. #link("https://doi.org/10.1137/S0036141097319826")[Nonclassical shocks and kinetic relations. Strictly hyperbolic systems]. A single entropy constraint can leave several wave patterns. The authors study an additional kinetic relation.]
+#ref(8)[P. G. LeFloch. #link("https://arxiv.org/abs/1002.2950")[Kinetic relations for undercompressive shock waves]. The choice of small-scale physics can matter for selection. The present calculation quantifies one particular fluid–solid example.]
+]
+
+#sc(24,[The water shock reaches the gas])
+Move the initial gas contact to $g=-0.5$, with the same solid and fluid data for every branch. Let $p=P(z)$ and $v=D(z)/(1-j(z))$. The leftward water shock arrives at time $t_∗=0.5/v in (0.5,0.75)$. Measure elapsed time by $s=t-t_∗$. The gas receives a shock and a continuous rarefaction returns into the water.
+
+#let releases = json("../records/reaction_result/release.json")
+#let thin = releases.direct.thin_layer
+#let hit = value(thin.impact_time)
+#block(width:100%,height:198pt,above:8pt,below:3pt)[
+  #let xp(x) = 371pt + x * 300pt
+  #let yp(t) = 170pt - t*146pt
+  #let seg(x,t,y,u,c,thick:1.6pt) = place(top+left,line(
+    start:(xp(x),yp(t)),end:(xp(y),yp(u)),stroke:thick+c))
+  #let tag(x,t,txt,clr:ink) = place(top+left,dx:xp(x),dy:yp(t),text(fill:clr,size:9.6pt,txt))
+  #for (a,b,name,shade) in ((-1.14,-.5,"Gas",rgb("#f3f5f6")),(-.5,0,"Water",tint),(0,.25,"Solid",rgb("#f9f2ed"))) {
+    place(top+left,dx:xp(a),dy:yp(1),rect(width:xp(b)-xp(a),height:146pt,fill:shade,stroke:none))
+    place(top+left,dx:xp(a),dy:4pt,box(width:xp(b)-xp(a),align(center,label(name))))
+  }
+  #for (t,txt) in ((0,"0"),(hit,"0.661"),(1,"1")) {
+    seg(-1.14,t,.25,t,rule,thick:.5pt)
+    tag(-1.236,t+.025,txt,clr:grey)
+  }
+  #for x in (-.5,0) { seg(x,0,x,1,grey,thick:.8pt) }
+  #seg(0,0,-.5,hit,teal)
+  #seg(-.5,hit,value(thin.gas_shock.X),1,rust)
+  #let a = value(thin.rarefaction.left_X)
+  #let b = value(thin.rarefaction.right_X)
+  #for n in range(6) { seg(-.5,hit,a+(b - a)*n/5,1,teal,thick:.48pt) }
+  #seg(0,0,.25,.25/value(releases.direct.waves.release.speed),rust)
+  #place(top+left,dx:xp(-.5)-3pt,dy:yp(hit)-3pt,circle(radius:3pt,fill:ink))
+  #tag(-1.073,.74,[Gas shock],clr:rust)
+  #tag(-.49,.935,[Fan],clr:teal)
+  #tag(-.455,.24,[Water shock],clr:teal)
+  #tag(.043,.42,[Release],clr:rust)
+  #tag(-.56,-.064,[$-0.5$])
+  #tag(-.009,-.064,[$0$])
+  #tag(-1.135,-.064,[Time increases upwards],clr:grey)
+  #tag(-.367,-.064,[Material label $X$],clr:grey)
+]
+#caption[Figure 6.][Thin layer, direct release. The water fan is narrow at this scale. The vertical interfaces mark fixed material labels. The solid shock exits the displayed window.]
+
+Use $h=p^(1/4)$, $lambda=sqrt(2)$ and $C=-D(z)-lambda h$. The fan is parametrized by $k$ increasing from $l$ to $h$. At material coordinate $X=g+c(k)s$,
+$ c(k)=k^3/lambda, quad J=k^(-2), quad p_w=k^4, quad u=C+lambda k. $
+Let $G(k)=sqrt((k^4-1)(1-k^(-2)))$ denote the gas velocity drop. The unique $1<l<h$ satisfies $G(l)+lambda l=D(z)+lambda h$. The left side increases strictly. Its value at one lies below the target and $G(h)=2D(z)$ puts its value at $h$ above. The interface moves at $-G(l)$. The largest ray speed stays below one, so the fan cannot reach the solid by time one.
+
+== A change in water vorticity
+With transverse velocity $V(X)$ in the fluids and constant transverse velocity in the solid, the layered motion in Section 18 preserves the normal response. For $0<t≤0.5$ the labels $-0.5t<X<0$ are already in compressed water. At the same label the spatial derivative of transverse velocity is $V'(X)/j(z)$. Its magnitude is larger for smaller $y$ wherever $V'(X)≠0$. The normal pressure does not respond to this transported shear.
+
+#verified("arrival", "gas_root", "endpoints", "fan_bound", "transmitted_order")
+#verified("compressed_water", "water_gradient", "water_curl", "curl_strict")
+
+#sc(25,[Conservation across an expanding fan])
+Use the conserved vector and flux from Section 18. Along a water ray write $u=C+lambda k$. The states and fluxes are
+$ A(k)&=(k^(-2),4u,k^2+2u^2), \
+  B(k)&=(-u,k^4,k^4 u). $
+Differentiation gives $B'(k)=c(k) A'(k)$ in all three components. For any spatial probe $phi$ as in Section 18, supplement the discrete jumps in its pairing by
+$ M_"fan"(s)=integral_l^h A'(k) (integral_(g+c(k)s)^R phi(X) dif X) dif k. $
+Here $R$ is the right endpoint of the test. This expression reconstructs the water state because the integral of $A'$ from $l$ to any intermediate ray equals its state difference. The corresponding statement holds for $B'$.
+
+#lead[Theorem 15.][Each branch satisfies the tested longitudinal balances through time one in the thin layer. At the second interaction, the tested states agree for every probe. The two formulas for placement agree at that instant for every material label.]
+
+#proof[Differentiate the inner pairing for a fixed ray, then integrate in time. Continuity on the compact rectangle permits exchange of the two integrals. The rate contribution is $-integral_l^h B'(k) phi(g+c(k)s) dif k$, with no loss term. At $s=0$ all rays start at $g$. Their total state jump equals $A(h)-A(l)$ and closes the chain between the new gas contact and the incident water state. The surviving solid fronts retain their original clock. Summing the three integrated balances eliminates the intermediate trace.]
+
+== An injective placement
+Integrate stretch by replacing each half-line indicator with $max(X-z,0)$. For labels $X<Y$, the gas contribution to their distance is at least $l^(-2)(Y-X)$. The fan can decrease that distance by at most $(l^(-2)-h^(-2))(Y-X)$. The resulting lower bound is the base stretch $h^(-2)$ needed on the left of the ordered solid fronts. Applying the positive width estimate of Section 18 proves strict increase. Thus the layered placement remains injective for any transverse translation depending on the material label.
+
+#verified("fan_profile", "speeds_match", "ray_balance", "impact_trace", "transmitted_balance")
+#verified("reconnect", "fan_margin", "monotone_after", "no_collision", "material_surface")
+
+#sc(26,[What one prediction can guarantee])
+The direct and split patterns have distinct fields on a set of positive measure. Estimates for the two experiments below refer to their respective exact solutions. The uncertainty is present with exact input data, before choosing a grid or rounding any number.
+
+== Unit water depth
+On the interval $2.04t<X≤2.06t$ at $0<t≤1$, the stretch in each solution equals its branch parameter $y$. Thus the direct value is $0.68$, and the smallest split value is $0.60$. Any integrable prediction $v(X)$ incurs, for at least one of those two solutions, an $L^1$ error on the interval of at least
+$ 1/2 (0.68-0.60)(2.06-2.04)t=0.0008t. $
+Indeed, sum the two errors and integrate the triangle inequality. The constant $v=0.64$ attains this worst error over every branch. On a larger domain the same argument supplies a lower bound only.
+
+== Half a unit of water
+Let $m(y)$ be the reconstructed surface position at time one. The exact expression is $g-G(l)(1-t_∗)$. For a larger branch parameter the water pressure is lower, the shock arrives later and the surface speed has smaller magnitude. The position increases strictly with $y$.
+
+#lead[Theorem 16.][Among all common real predictions, the exact smallest worst absolute error is $(m(x)-m(0.6))/2$. The midpoint attains it. The following decimal prediction and its bound are checked over the entire family by the Lean kernel.
+$ hat(m)=-0.5289589847, quad abs(hat(m)-m(y)) ≤ 0.0000090746. $]
+
+For every real prediction some branch incurs an error of at least $0.0000090744$. These two bounds follow from the enclosures
+$ -0.5289680593 ≤ m(0.6) &≤ -0.5289680591, \
+  -0.5289499103 ≤ m(x) &≤ -0.5289499101. $
+The proof first encloses the three contact stretches $z$ at $y=0.600,0.601,0.680$ in intervals of width $10^(-24)$ by rational squaring. It then encloses the gas match and the arrival time. The predicted centre need not represent a solution.
+
+#verified("distinct_stretch", "minimax", "different_surface", "minimax_surface", "prediction")
+#verified("direct_decimal", "first_decimal", "last_decimal", "first_surface", "surface_box")
+
+#sc(27,[One measurement and five heat channels])
+#lead[Reading the surface.][Assume a member of the half-depth family generated a reading $d$ at time one with $abs(d-m(y))≤epsilon≤0.0000085$. Then the direct wave occurred exactly when $d > -0.5289585$. The comparison distinguishes the patterns. A noisy reading need not determine the intermediate stretch.]
+
+The greatest position for split solutions is at $y=0.601$, bounded above by $-0.5289670634$. A lower bound on the reading for the direct wave is $-0.5289584103$. Even at the allowed error, a split reading is at most $-0.5289585634$. The solver checks consistency with enclosing intervals before applying the threshold. If a measurement misses both intervals, it reports no candidate.
+
+#table(columns:(1.25fr,1fr,1.2fr,1.15fr),align:(left,right,right,right),
+  [Solid pattern],[Arrival],[Water surface],[Total loss],
+  [Direct],[$0.66130978$],[$-0.528949910$],[$0.02937419$],
+  [Split, $y=0.600$],[$0.66128557$],[$-0.528968059$],[$0.01708290$],
+  [Split, $y=0.601$],[$0.66128690$],[$-0.528967064$],[$0.01752287$],
+)
+#caption[Table 7.][Thin layer at time one. Rounded from the outward interval calculation. The Lean enclosures in Section 26 are independent of the Python arithmetic.]
+
+== An error floor before thermal allocation
+Sum the loss rates of the solid fronts over unit time, the incoming water shock over $t_∗$ and the gas shock over $1-t_∗$. The total loss per reference area in the direct solution exceeds that in every split solution by more than $0.006$. Consequently any single prediction misses at least one total by more than $0.003$.
+
+Suppose five cumulative amounts sum to this loss in each solution. If a single vector predicted every amount in both solutions within $0.0006$, summing the ten errors would bound the difference by $0.006$, a contradiction. Even for a fixed solution, nonnegativity and the sum alone permit placing the whole loss in different channels. Such allocations demonstrate missing information. They do not supply constitutive laws for drag, viscous flow, solid damping or slip in the inviscid model. The separately resolved five rates in Section 21 belong to the discrete tank.
+
+#verified("decide_surface", "thin_drop", "heat_uncertainty", "component_uncertainty")
+#verified("allocation_obstruction", "coupled_release")

@@ -72,6 +72,21 @@ build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case
 
 `reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
 
+## 水面の観測から固体の波を識別する例
+
+`kasumi-cae` から実行する。長さ・時刻・誤差はすべて無次元で、指定する読みは時刻1の水面の座標。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.release --point 2.05
+build/runtime/bin/python -B -W error -m solvers.release --intermediate 0.6005 --surface-reading -0.52895 0.0000085
+```
+
+- `direct` は直接波、`split` は分裂波の例、`split_family` は中間伸び0.600〜0.601全域の区間。水深1の `--point` は物質座標を指定し、波面に重なると両側の候補を返す。
+- `thin_layer` は水深0.5での到達時刻、気体衝撃波、希薄波、水面位置と積算散逸。`thin_surface` は全候補への予測値と誤差上限。`--intermediate` で例示を絞っても保証範囲は保つ。
+- `--surface-reading` は水深0.5の水面位置と絶対誤差上限を受け取る。`measurement.not_excluded` は区間で排除できない候補。空なら両方に矛盾する。真の解がこの解族に含まれ、誤差が0.0000085以下と保証できるときに限り、`pattern_if_model_holds` で波の種類を判定する。上の例では `direct` となる。
+
+[モデルと保証範囲](../research/records/reaction_result/README.md#圧縮固体の波と水面からの判定) · [保存済みの比較結果](../research/records/reaction_result/release.json)
+
 ## 平面衝撃波が水を通って固体に当たる例
 
 ```sh

@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 484
+    new_count = 661
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -139,6 +139,43 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "orbit_step": ("orbit_error", "enclose_force", "enclose_heat"),
         "orbit_path": ("orbit_step",),
         "orbit_fields": ("orbit_path",),
+        "release_base": (),
+        "release_bounds": ("release_base",),
+        "release_medium": ("transmission_front", "release_bounds"),
+        "release_order": ("release_base",),
+        "release_rises": ("release_order", "release_bounds"),
+        "release_root": ("release_medium", "release_rises"),
+        "release_gas": ("release_root",),
+        "release_wave": ("release_root", "transmission_shear"),
+        "release_fan": ("transmission_run",),
+        "release_lax": ("release_bounds",),
+        "release_selection": ("release_medium", "release_fan", "release_lax"),
+        "release_solution": ("release_wave", "release_selection"),
+        "release_arrival": ("release_gas", "release_solution"),
+        "release_simple": ("release_medium", "transmission_test"),
+        "release_rays": ("transmission_test",),
+        "release_rarefaction": (
+            "release_solution",
+            "release_gas",
+            "release_simple",
+            "release_rays",
+        ),
+        "release_interaction": ("release_arrival", "release_rarefaction"),
+        "release_motion": ("release_interaction",),
+        "release_wedge": ("release_solution",),
+        "release_cert": ("release_order", "release_bounds"),
+        "release_decimal": ("release_root", "release_cert"),
+        "release_surface_box": ("release_arrival", "release_decimal", "release_simple"),
+        "release_shear": ("release_solution", "release_arrival"),
+        "release_guarantee": (
+            "release_motion",
+            "release_wedge",
+            "release_surface_box",
+            "release_shear",
+        ),
+        "release_thermal": ("release_root",),
+        "release_loss": ("release_interaction", "release_thermal"),
+        "release_decision": ("release_guarantee", "release_loss"),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -151,6 +188,7 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "transmission_position",
             "transmission_shear",
             "orbit_fields",
+            "release_decision",
         ),
     }
 
@@ -184,10 +222,17 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "placement_bound",
             "certified_trajectory",
             "gas_curl",
+            "coupled_release",
+            "forced",
+            "transmitted_balance",
+            "no_collision",
+            "minimax_surface",
+            "decide_surface",
+            "component_uncertainty",
         ):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
-        self.assertEqual(figures, ["1", "2", "3", "4", "5"])
+        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6"])
 
     def test_continuum_sample(self):
         root = Path(__file__).resolve().parent
@@ -341,6 +386,62 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         )
         self.assertEqual((self.records / name).read_bytes(), result)
         return json.loads(result)
+
+    def test_release_case(self):
+        report = self.run_record("release", "release.json", "--point", "2.05")
+        root = self.records.parents[1]
+        intervals = (root / "examples/release_decimal.lean").read_text()
+        decision = (root / "examples/release_decision.lean").read_text()
+        guarantee = (root / "examples/release_guarantee.lean").read_text()
+        self.assertEqual(report["T"], "1")
+        self.assertEqual(Fraction(report["point"]), Fraction("2.05"))
+        branches = [report["direct"], *report["split"]]
+        self.assertEqual(
+            [Fraction(v["y"]) for v in branches],
+            [Fraction(s) for s in ("0.68", "0.6", "0.601")],
+        )
+        for key, branch in zip(("direct", "first", "last"), branches, strict=True):
+            proof = intervals.split(f"theorem {key}_decimal", 1)[1].split(":= by", 1)[0]
+            self.assertIn("Icc " + " ".join(branch["z"]), proof)
+            self.assertLess(Fraction(branch["residuals"]["upper"][1]), 0)
+            self.assertGreater(Fraction(branch["residuals"]["lower"][0]), 0)
+            self.assertEqual(branch["waves"]["release"]["strict_lax"], key == "direct")
+            self.assertTrue(branch["waves"]["water"]["strict_lax"])
+            self.assertTrue(
+                all(Fraction(q["loss_rate"][0]) > 0 for q in branch["waves"].values())
+            )
+            self.assertEqual(len(branch["point_states"]), 1)
+            self.assertEqual(
+                Fraction(branch["point_states"][0]["J"][0]), Fraction(branch["y"])
+            )
+            thin = branch["thin_layer"]
+            self.assertLess(Fraction(thin["residuals"]["lower"][1]), 0)
+            self.assertGreater(Fraction(thin["residuals"]["upper"][0]), 0)
+            self.assertLess(Fraction(thin["rarefaction"]["right_X"][1]), 0)
+            self.assertGreater(Fraction(thin["gas_shock"]["loss_rate"][0]), 0)
+        surface = report["thin_surface"]
+        self.assertIn(surface["prediction"], guarantee)
+        self.assertIn("0.0000090746", guarantee)
+        self.assertIn("0.0000090744", guarantee)
+        self.assertLessEqual(
+            Fraction(surface["worst_error_upper"]), Fraction("0.0000090746")
+        )
+        self.assertGreaterEqual(
+            Fraction(surface["minimax_radius"][0]), Fraction("0.0000090744")
+        )
+        self.assertIn("ε ≤ 0.0000085", decision)
+        self.assertIn("-0.5289585 < u", decision)
+        self.assertLessEqual(
+            Fraction(surface["split_enclosure"][1]), Fraction("-0.5289670634")
+        )
+        self.assertGreaterEqual(
+            Fraction(surface["direct_enclosure"][0]), Fraction("-0.5289499103")
+        )
+        self.assertGreater(
+            Fraction(report["direct"]["thin_layer"]["total_loss"][0])
+            - Fraction(report["split_family"]["thin_layer"]["total_loss"][1]),
+            Fraction("0.006"),
+        )
 
     def test_transmission_case(self):
         report = self.run_record("transmission", "transmission.json")

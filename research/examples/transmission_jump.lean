@@ -65,7 +65,7 @@ theorem loss_formula (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) :
   field_simp
   ring
 
-theorem dissipates (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) :
+theorem dissipates (a : Medium) (hc : 4*a.mu ≤ 3) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) :
     0 < loss a p q := by
   rw [loss_formula a hp (hp.trans h.le)]
   have hj := J_falls a hp (hp.trans h.le) h
@@ -79,7 +79,7 @@ theorem dissipates (a : Medium) {p q : ℝ} (hp : 1 ≤ p) (h : p < q) :
           (pow_le_one₀ hy.le hy') (sq_nonneg _) (by norm_num)
       _ = 2 := by norm_num
   have hv := mul_lt_mul_of_pos_right (show J a p + J a q < 2 by linarith) (by norm_num : (0:ℝ) < 3)
-  have hw := mul_le_mul_of_nonneg_right a.cap (add_nonneg hx.le hy.le)
+  have hw := mul_le_mul_of_nonneg_right hc (add_nonneg hx.le hy.le)
   exact mul_pos (pow_pos (sub_pos.mpr hj) 3) (by linarith only [hu,hv,hw])
 
 end Kasumi.Transmission
