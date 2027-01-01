@@ -1,0 +1,197 @@
+theorem	module	declaration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.pair_continuity
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.probe_rate
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.acceleration_test
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.acceleration_moment
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.inward_acceleration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.jacobian_pressure
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.probe_lower_bound
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_probe_work
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.simple_shear_response
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_forces_acceleration
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.shear_acceleration_bound
+2. The weak equation	reaction_acceleration	Kasumi.FreeBoundary.Motion.local_acceleration
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.tested_of_moments
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_unique
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_functional
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.representation
+3. Instantaneous existence and uniqueness	reaction_riesz	Kasumi.Reaction.moment_minimal
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.eu_pair
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.vector_mem
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.probe_inner
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.field_unique
+3. Instantaneous existence and uniqueness	reaction_response	Kasumi.FreeBoundary.Motion.instantaneous
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.spatial_lift
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.momentum_iff
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.lift_inner
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.material_iff
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.material_unique
+3. Instantaneous existence and uniqueness	reaction_material	Kasumi.FreeBoundary.Motion.momentum_criterion
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.finite_criterion
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.acceleration_enclosure
+3. Instantaneous existence and uniqueness	reaction_limit	Kasumi.FreeBoundary.Motion.force_obstruction
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.scale_shear
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.changed_stress
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.response_difference
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.modulus_line
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.modulus_norm
+4. Varying the shear modulus	reaction_modulus	Kasumi.FreeBoundary.Motion.shear_changes_response
+4. Varying the shear modulus	reaction_local	Kasumi.FreeBoundary.Motion.outside_solid
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.decay
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.strain_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_space
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_stress
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_stress1
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_stress2
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.gradient_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.first_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.second_force
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_s
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_1
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.momentum_2
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.active_elasticity
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.traction
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.slip_law
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_response
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.interface_power
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.transfer
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.drag_value
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.pointwise_heat
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_energy
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_energy
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.clock_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.solid_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.fluid_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.surface_thermal_rate
+5. Tangential stress transfer	reaction_layer	Kasumi.Reaction.Layer.total_balance
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.coordinates
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.shear_inverse
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.transported
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.horizontal
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.deformation
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.unit_jacobian
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.solid_map
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.fluid_maps
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.material_rates
+5. Tangential stress transfer	reaction_map	Kasumi.Reaction.Layer.particle_rates
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_one
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_eq
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_strict
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.mach_mono
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_nonneg
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_mono
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.push_continuous
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.heat_nonneg
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.heat_strict
+6. Moving receiver and shock	reaction_load	Kasumi.Reaction.closed
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.energy_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.secant_work
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.tangent
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.secant_mono
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.load_anti
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.force_mono
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.force_cont
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.flux
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.shock_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.visc_nonneg
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.Law.potential_rate
+7. Nonlinear midpoint	reaction_row	Kasumi.Reaction.shear_exact
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.shift_row
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.difference
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.transpose_work
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.action_cont
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.action_line
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.stress_mono
+7. Nonlinear midpoint	reaction_operator	Kasumi.Reaction.Grid.strong
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.inlet_speed
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.receiver_speed
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.inlet_flux
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.receiver_flux
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.pressure_jump
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_internal
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.energy_normal
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_rh
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_admissible
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_lift
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_rev
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_heat
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_entropy
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_power
+6. Moving receiver and shock	reaction_shock	Kasumi.Reaction.piston_unique
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.inlet_trace
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.inlet_split
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Law.reversible_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.shockRate_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.rate_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.heating_nonneg
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.heating_rows
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.input_split
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.impulse_work
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.strain_work
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.balance
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.port_balance
+8. Heat and energy	reaction_balance	Kasumi.Reaction.Grid.exact_balance
+8. Heat and energy	reaction_power	Kasumi.Reaction.shock_work_limit
+8. Heat and energy	reaction_power	Kasumi.Reaction.net_inlet_limit
+8. Heat and energy	reaction_power	Kasumi.Reaction.Law.net_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.supply_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.mechanics_nonneg
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.component_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.step_bound
+8. Heat and energy	reaction_power	Kasumi.Reaction.Grid.velocity_bound
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.action_norm_sq
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.action_coordinate
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_error_sq
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_error
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_unique
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.inward_action
+7. Nonlinear midpoint	reaction_minimum	Kasumi.Reaction.root_of_action
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.well_posed
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.midpoint_eq
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.midpoint_iff
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.local_bound
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.norm_bound
+7. Nonlinear midpoint	reaction_solve	Kasumi.Reaction.Grid.fields
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.heat_mono
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.shock_anti
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.load_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.shock_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.visc_interval
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Law.bracket
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Grid.row_error
+9. Comparison at one start	reaction_bracket	Kasumi.Reaction.Grid.row_bracket
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.damping_mono
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.source_nonneg
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.source_sum
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.fixed_mechanics
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.fixed_cap
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_step
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_residual
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_exact
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.energy_bound
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.advance_iff
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.trajectory
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.growth
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.warming
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.recorded_balance
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.computed_growth
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.local_bracket
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.shared_feedback
+8. Heat and energy	reaction_feedback	Kasumi.Reaction.Coupling.changed_motion
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.push_expands
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.pressure_gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.port_gap
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.certified
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.enclosed
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.intervention
+9. Comparison at one start	reaction_contrast	Kasumi.Reaction.Grid.port_intervention
+4. Varying the shear modulus	reaction_result	Kasumi.FreeBoundary.Motion.frozen_response
+6. Moving receiver and shock	reaction_result	Kasumi.Reaction.Coupling.active_port
+8. Heat and energy	reaction_result	Kasumi.Reaction.Coupling.coupled_run

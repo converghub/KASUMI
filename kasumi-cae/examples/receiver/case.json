@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "model": "coupled",
+  "label": "水面を横切る弾性球と速度応答型の衝撃波入口",
+  "parameters": {
+    "shape": "sphere",
+    "size": 0.46,
+    "thickness": 0.35,
+    "span": 0.42,
+    "angle": 0.0,
+    "pitch": 0.0,
+    "cx": 1.29,
+    "cy": 0.44,
+    "cz": 0.5,
+    "fill": 0.5,
+    "density": 2,
+    "modulus": 6,
+    "slip": 0.125,
+    "drag": 0.25,
+    "shock_mach": 1.08,
+    "swirl": 0.08,
+    "bend": 0.0,
+    "grid": 12,
+    "steps": 12,
+    "iterations": 100,
+    "digits": 10,
+    "load_rule": "center"
+  },
+  "geometry": null,
+  "study": null
+}

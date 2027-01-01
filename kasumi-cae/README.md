@@ -49,6 +49,26 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 固体のせん断弾性が水面と衝撃波入口に及ぼす影響
+
+[実証例](examples/receiver/case.json)は水面をまたぐ弾性球と気体渦を置き、右壁の受け面の速度から圧力と衝撃熱を決める。固体の弾性、流体、気液界面を一緒に解き、5種類の不可逆発熱を次段の減衰に戻す。既存の三相モデルと同じ形状データを使う独立した研究用CLI。水槽内部の移動衝撃面や、自由表面の分裂・合体を扱う機能はない。
+
+```sh
+cd kasumi-cae
+make setup
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+out=$(mktemp -d build/receiver.XXXXXXXX)
+build/runtime/bin/python -B -m solvers.receiver "$out/run" --compare
+build/runtime/bin/python -B -m solvers.reaction_history "$out/run" --case examples/receiver
+build/runtime/bin/python -B -m solvers.reaction_refinement "$out/run" --bits 96 --edges-only
+```
+
+`fields.vtk` は ParaView などで開ける。基準セル中心の速度、圧力、水面変位、5種類の累積熱、最終1段の速度誤差上限を含む。`summary.json` に全段の総エネルギー上限と、同じ状態から1段だけ剛性を変えたときの差の下限を保存する。再検算は `trajectory.gz` と比較用の `witness.npz` を読む。初期状態から別々に走らせた4つの対照計算は参考値である。
+
+`--case` は `coupled` の入力ディレクトリを指定できる。外部CADを使う場合は元の入力ディレクトリを再検算にも渡す。時間刻みの追加比較は球と直方体に限る。`--periods` は無次元時間0.5の区間数、`--gain` は熱による減衰の増加係数。移動受け面では既存の照射条件 `bend` と `load_rule` を使わず、反復は独自の停止判定を使うため `digits` も適用しない。`iterations` は各 Newton 反復内の CG 上限となる。
+
+[計算値と保証範囲](../research/records/reaction_result/README.md) · [論文](../research/output/pdf/reaction_result.pdf)
+
 ## 三相衝撃と測定の復元
 
 「曲面連成」で「円弧と滑り面を横切る衝撃」を計算し、「八項の復元」を開く。**衝撃、成分間の抵抗、液体と固体それぞれの粘性、界面の滑り**による熱の5項に、比較計算の空間・時間・反復の符号付き誤差を加えた収支を調べられる。「気液固」と「曲面連成」は無次元で、形状と材料則を指定した別々の解族を使う。読み込んだ立体にこの証明をそのまま適用することはできない。

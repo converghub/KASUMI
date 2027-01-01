@@ -1,0 +1,345 @@
+{
+  "step_index": 24,
+  "start_time": 1.0,
+  "trajectory_sha256": "c9efa825dafe9a6c8d7580b7cd280d23f85ccffb37220fa97ce0d2da86e9b55c",
+  "levels": [
+    {
+      "factor": 1,
+      "tick": 24,
+      "h": 0.041666666666666664,
+      "pressure_jump_max": [
+        1.4223444731580693e-08,
+        1.6006036689040024e-08
+      ],
+      "comparison": {
+        "radius_upper": [
+          4.1076948320358116e-10,
+          4.0727456548432236e-10
+        ],
+        "faces": {
+          "gas": {
+            "index": 1553,
+            "midpoint": 0.00019199975718134412,
+            "velocity": 0.00038399951436268823,
+            "displacement": 7.999989882556004e-06,
+            "acceleration": 0.009215988344704518
+          },
+          "water": {
+            "index": 4433,
+            "midpoint": 0.00035686994447228825,
+            "velocity": 0.0007137398889445765,
+            "displacement": 1.4869581019678678e-05,
+            "acceleration": 0.017129757334669836
+          },
+          "solid": {
+            "index": 1531,
+            "midpoint": 0.0016180410598745367,
+            "velocity": 0.0032360821197490734,
+            "displacement": 6.741837749477236e-05,
+            "acceleration": 0.07766597087397777
+          },
+          "surface": {
+            "index": 4764,
+            "midpoint": 0.00028241604336568015,
+            "velocity": 0.0005648320867313603,
+            "displacement": 1.1767335140236673e-05,
+            "acceleration": 0.013555970081552649
+          },
+          "port": {
+            "index": 9678,
+            "midpoint": 1.305447863745457e-08,
+            "velocity": 2.610895727490914e-08,
+            "displacement": 5.439366098939404e-10,
+            "acceleration": 6.266149745978194e-07,
+            "compressive": true,
+            "pressure_jump": 1.305447863745457e-08,
+            "shock_flux": 3.5295838133944987e-11
+          }
+        },
+        "gas_curl": {
+          "cell": 1048,
+          "axis": 2,
+          "lower": 0.0007282149694680891
+        },
+        "rotation": {
+          "vertex": [
+            19,
+            9,
+            6
+          ],
+          "gas": true,
+          "elastic": [
+            -0.08062148166742306,
+            -0.08062142740925203
+          ],
+          "zero_mu": [
+            -0.08062136690223244,
+            -0.08062131310787
+          ],
+          "lower": 6.0507019602811e-08
+        },
+        "heat_rate": {
+          "shock": 4.983493449434839e-13,
+          "drag": 3.959705892388048e-08,
+          "fluid": 2.058744328593153e-07,
+          "solid": 1.5381358845532782e-07,
+          "slip": 1.0478977011276815e-06
+        }
+      }
+    },
+    {
+      "factor": 2,
+      "tick": 48,
+      "h": 0.020833333333333332,
+      "pressure_jump_max": [
+        0.0,
+        4.761394359736792e-10
+      ],
+      "comparison": {
+        "radius_upper": [
+          2.0144352484427148e-10,
+          1.9738438380485464e-10
+        ],
+        "faces": {
+          "gas": {
+            "index": 1553,
+            "midpoint": 3.882377357883975e-05,
+            "velocity": 7.76475471576795e-05,
+            "displacement": 8.088286162258281e-07,
+            "acceleration": 0.003727082263568616
+          },
+          "water": {
+            "index": 4433,
+            "midpoint": 0.00010559185419340515,
+            "velocity": 0.0002111837083868103,
+            "displacement": 2.1998302956959405e-06,
+            "acceleration": 0.010136818002566895
+          },
+          "solid": {
+            "index": 1531,
+            "midpoint": 0.0011802374042272975,
+            "velocity": 0.002360474808454595,
+            "displacement": 2.4588279254735366e-05,
+            "acceleration": 0.11330279080582056
+          },
+          "surface": {
+            "index": 4764,
+            "midpoint": 7.172844060194343e-05,
+            "velocity": 0.00014345688120388685,
+            "displacement": 1.4943425125404882e-06,
+            "acceleration": 0.00688593029778657
+          },
+          "port": {
+            "index": 9678,
+            "midpoint": 0.0,
+            "velocity": 0.0,
+            "displacement": 0.0,
+            "acceleration": 0.0,
+            "compressive": true,
+            "pressure_jump": 0.0,
+            "shock_flux": 0.0
+          }
+        },
+        "gas_curl": {
+          "cell": 1046,
+          "axis": 2,
+          "lower": 0.0001948723122365609
+        },
+        "rotation": {
+          "vertex": [
+            19,
+            9,
+            6
+          ],
+          "gas": true,
+          "elastic": [
+            -0.08624167606354435,
+            -0.08624164810437371
+          ],
+          "zero_mu": [
+            -0.0862416921715072,
+            -0.08624166477568003
+          ],
+          "lower": 0.0
+        },
+        "heat_rate": {
+          "shock": 0.0,
+          "drag": 2.1814800913656247e-08,
+          "fluid": 8.597703569980458e-08,
+          "solid": 3.488183623953436e-08,
+          "slip": 6.436249241202147e-07
+        }
+      }
+    },
+    {
+      "factor": 4,
+      "tick": 96,
+      "h": 0.010416666666666666,
+      "pressure_jump_max": [
+        0.0,
+        3.4570737690963674e-10
+      ],
+      "comparison": {
+        "radius_upper": [
+          1.579435693689062e-10,
+          1.5937769554394383e-10
+        ],
+        "faces": {
+          "gas": {
+            "index": 1553,
+            "midpoint": 6.751644015439058e-06,
+            "velocity": 1.3503288030878116e-05,
+            "displacement": 7.032962516082351e-08,
+            "acceleration": 0.001296315650964299
+          },
+          "water": {
+            "index": 1190,
+            "midpoint": 1.9394515312869305e-05,
+            "velocity": 3.878903062573861e-05,
+            "displacement": 2.020262011757219e-07,
+            "acceleration": 0.0037237469400709065
+          },
+          "solid": {
+            "index": 1531,
+            "midpoint": 0.0008351612196762102,
+            "velocity": 0.0016703224393524205,
+            "displacement": 8.699596038293856e-06,
+            "acceleration": 0.16035095417783235
+          },
+          "surface": {
+            "index": 3975,
+            "midpoint": 1.321566023905642e-05,
+            "velocity": 2.6431320478112843e-05,
+            "displacement": 1.3766312749017105e-07,
+            "acceleration": 0.002537406765898833
+          },
+          "port": {
+            "index": 9648,
+            "midpoint": 0.0,
+            "velocity": 0.0,
+            "displacement": 0.0,
+            "acceleration": 0.0,
+            "compressive": true,
+            "pressure_jump": 0.0,
+            "shock_flux": 0.0
+          }
+        },
+        "gas_curl": {
+          "cell": 1046,
+          "axis": 2,
+          "lower": 5.132297053552557e-05
+        },
+        "rotation": {
+          "vertex": [
+            19,
+            9,
+            6
+          ],
+          "gas": true,
+          "elastic": [
+            -0.08922488068761834,
+            -0.08922485843313223
+          ],
+          "zero_mu": [
+            -0.08922488151559045,
+            -0.08922485905902679
+          ],
+          "lower": 0.0
+        },
+        "heat_rate": {
+          "shock": 0.0,
+          "drag": 1.0733493819054924e-08,
+          "fluid": 3.8632727266626664e-08,
+          "solid": 3.5703700760049574e-09,
+          "slip": 3.578577072948179e-07
+        }
+      }
+    },
+    {
+      "factor": 8,
+      "tick": 192,
+      "h": 0.005208333333333333,
+      "pressure_jump_max": [
+        0.0,
+        3.20566546192325e-10
+      ],
+      "comparison": {
+        "radius_upper": [
+          1.464526425226864e-10,
+          1.4779928517150521e-10
+        ],
+        "faces": {
+          "gas": {
+            "index": 1553,
+            "midpoint": 1.2707909869132024e-06,
+            "velocity": 2.5415819738264044e-06,
+            "displacement": 6.618703056839596e-09,
+            "acceleration": 0.0004879837389746697
+          },
+          "water": {
+            "index": 4429,
+            "midpoint": 2.8807885124333593e-06,
+            "velocity": 5.7615770248667185e-06,
+            "displacement": 1.5004106835590413e-08,
+            "acceleration": 0.00110622278877441
+          },
+          "solid": {
+            "index": 1531,
+            "midpoint": 0.000510672894476178,
+            "velocity": 0.001021345788952356,
+            "displacement": 2.6597546587300937e-06,
+            "acceleration": 0.19609839147885236
+          },
+          "surface": {
+            "index": 3975,
+            "midpoint": 1.9746716739828157e-06,
+            "velocity": 3.949343347965631e-06,
+            "displacement": 1.0284748301993831e-08,
+            "acceleration": 0.0007582739228094012
+          },
+          "port": {
+            "index": 9648,
+            "midpoint": 0.0,
+            "velocity": 0.0,
+            "displacement": 0.0,
+            "acceleration": 0.0,
+            "compressive": true,
+            "pressure_jump": 0.0,
+            "shock_flux": 0.0
+          }
+        },
+        "gas_curl": {
+          "cell": 1046,
+          "axis": 2,
+          "lower": 1.3194822164252607e-05
+        },
+        "rotation": {
+          "vertex": [
+            19,
+            9,
+            6
+          ],
+          "gas": true,
+          "elastic": [
+            -0.09077059327790032,
+            -0.090770572539134
+          ],
+          "zero_mu": [
+            -0.09077059337400124,
+            -0.09077057244453988
+          ],
+          "lower": 0.0
+        },
+        "heat_rate": {
+          "shock": 0.0,
+          "drag": 5.1767414545317405e-09,
+          "fluid": 1.9816447265340784e-08,
+          "solid": 2.978624362008349e-08,
+          "slip": 1.899534296296994e-07
+        }
+      }
+    }
+  ],
+  "bits": 40,
+  "removed": "mu"
+}
