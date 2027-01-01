@@ -51,6 +51,8 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m solvers.horizon_shear --rate 1 --time 1/2 --cells 16 | $(PY) -W error -m solvers.horizon_lean | cmp - ../research/examples/horizon_snapshot.lean
+	$(PY) -W error ../research/records/free_result/horizon_view.py | cmp - ../research/records/free_result/horizon.html
 	$(PY) -W error tests/encode_thermo.py
 	$(PY) -W error tests/encode_flux.py
 	$(PY) -W error tests/encode_hull.py

@@ -1,7 +1,9 @@
 """Verify the complete moving-boundary proof graph and the material reconstruction."""
+
 import unittest
 from fractions import Fraction as Q
 from hashlib import sha256
+from typing import ClassVar
 
 from examples import free_surface as grid
 from test_general_records import GraphArticle
@@ -9,45 +11,104 @@ from test_general_records import GraphArticle
 
 class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
     entry = "free_result"
-    reused = set()
-    new_count = 229
-    graph = {
+    reused: ClassVar[set[str]] = {
+        "traction_chain",
+        "reaction_acceleration",
+        "reaction_riesz",
+        "reaction_response",
+        "reaction_material",
+        "traction_scale",
+        "traction_frozen",
+        "traction_frame",
+    }
+    new_count = 340
+    graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
         "free_tests": (),
         "free_virial": (),
-        "free_pde": ('free_body', 'free_elastic', 'free_tests', 'free_virial'),
-        "free_dilation": ('free_pde',),
-        "free_balance": ('free_pde',),
-        "free_labels": ('free_pde',),
-        "free_kinetic": ('free_pde',),
-        "free_rigidity": ('free_dilation', 'free_balance', 'free_labels', 'free_kinetic'),
-        "free_transport": ('free_rigidity',),
-        "free_profile": ('free_transport',),
-        "free_flight": ('free_profile',),
-        "free_launch": ('free_flight',),
-        "free_sufficient": ('free_launch',),
-        "free_spectrum": ('free_launch',),
-        "free_bound": ('free_virial',),
-        "free_transfer": ('free_launch', 'free_bound'),
-        "free_map": ('free_profile',),
-        "free_jac": ('free_flight', 'free_map'),
-        "free_necessity": ('free_jac',),
-        "free_criterion": ('free_sufficient', 'free_spectrum', 'free_transfer', 'free_necessity'),
-        "free_launch_time": ('free_criterion',),
-        "free_frontier": ('free_launch',),
-        "free_geometry": ('free_launch_time', 'free_frontier'),
-        "free_relative": ('free_profile',),
-        "free_estimate": ('free_relative',),
-        "free_corrected": ('free_estimate', 'free_bound', 'free_flight'),
-        "free_path": ('free_profile',),
-        "free_bootstrap": ('free_corrected', 'free_map', 'free_path'),
-        "free_lifespan": ('free_transport',),
-        "free_motion": ('free_bootstrap', 'free_jac', 'free_lifespan'),
-        "free_grid": ('free_motion',),
-        "free_contact": ('free_transport',),
-        "free_benchmark": ('free_grid', 'free_contact'),
-        "free_result": ('free_geometry', 'free_benchmark'),
+        "free_pde": ("free_body", "free_elastic", "free_tests", "free_virial"),
+        "free_dilation": ("free_pde",),
+        "free_balance": ("free_pde",),
+        "free_labels": ("free_pde",),
+        "free_kinetic": ("free_pde",),
+        "free_rigidity": (
+            "free_dilation",
+            "free_balance",
+            "free_labels",
+            "free_kinetic",
+        ),
+        "free_transport": ("free_rigidity",),
+        "free_profile": ("free_transport",),
+        "free_flight": ("free_profile",),
+        "free_launch": ("free_flight",),
+        "free_sufficient": ("free_launch",),
+        "free_spectrum": ("free_launch",),
+        "free_bound": ("free_virial",),
+        "free_transfer": ("free_launch", "free_bound"),
+        "free_map": ("free_profile",),
+        "free_jac": ("free_flight", "free_map"),
+        "free_necessity": ("free_jac",),
+        "free_criterion": (
+            "free_sufficient",
+            "free_spectrum",
+            "free_transfer",
+            "free_necessity",
+        ),
+        "free_launch_time": ("free_criterion",),
+        "free_frontier": ("free_launch",),
+        "free_geometry": ("free_launch_time", "free_frontier"),
+        "free_relative": ("free_profile",),
+        "free_estimate": ("free_relative",),
+        "free_corrected": ("free_estimate", "free_bound", "free_flight"),
+        "free_path": ("free_profile",),
+        "free_bootstrap": ("free_corrected", "free_map", "free_path"),
+        "free_lifespan": ("free_transport",),
+        "free_motion": ("free_bootstrap", "free_jac", "free_lifespan"),
+        "free_grid": ("free_motion",),
+        "free_contact": ("free_transport",),
+        "free_benchmark": ("free_grid", "free_contact"),
+        "traction_chain": ("free_pde",),
+        "reaction_acceleration": ("free_balance", "free_map"),
+        "reaction_riesz": (),
+        "reaction_response": ("reaction_acceleration", "reaction_riesz"),
+        "reaction_material": ("reaction_response",),
+        "traction_scale": ("traction_chain", "reaction_material"),
+        "traction_frozen": ("reaction_material",),
+        "traction_frame": ("traction_scale", "traction_frozen", "free_motion"),
+        "horizon_start": ("free_geometry", "traction_frame"),
+        "horizon_energy": ("traction_frame",),
+        "horizon_work": ("horizon_energy",),
+        "horizon_distance": ("horizon_start", "horizon_work"),
+        "horizon_transport": ("horizon_work",),
+        "horizon_stability": ("horizon_distance", "horizon_transport"),
+        "horizon_inverse": ("free_geometry",),
+        "horizon_gradient": ("free_geometry",),
+        "horizon_tube": (
+            "horizon_start",
+            "horizon_work",
+            "horizon_inverse",
+            "horizon_gradient",
+        ),
+        "horizon_restart": ("horizon_stability", "horizon_tube"),
+        "horizon_criterion": ("horizon_restart",),
+        "horizon_shear": ("horizon_start", "free_grid"),
+        "horizon_domains": ("horizon_criterion", "horizon_shear"),
+        "horizon_grid": ("horizon_criterion", "horizon_shear"),
+        "horizon_demo": ("horizon_domains", "horizon_grid", "free_contact"),
+        "horizon_readout": ("horizon_demo",),
+        "horizon_snapshot": ("horizon_readout",),
+        "horizon_entry": ("horizon_start",),
+        "horizon_contact": ("horizon_start",),
+        "horizon_overlap": ("horizon_entry", "horizon_contact", "horizon_criterion"),
+        "horizon_mach": ("horizon_criterion", "horizon_contact"),
+        "horizon_touch": ("horizon_overlap", "horizon_mach"),
+        "free_result": (
+            "free_geometry",
+            "free_benchmark",
+            "horizon_snapshot",
+            "horizon_touch",
+        ),
     }
 
     def test_reconstruction(self):
@@ -61,11 +122,18 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         self.assertEqual(grid.sample(Q(-1, 2), Q(-1, 2), Q(0))[3], 2)
         for p, u, label, _, _, dx, du in rows:
             x, y, z = label
-            reference = (x + y*y if y > 0 else x, y, z)
-            self.assertEqual(du, max(abs(a-b) for a, b in zip(u, reference, strict=True)))
-            self.assertEqual(dx, max(abs(a-b-c/2) for a, b, c in
-                                     zip(p, label, reference, strict=True)))
-            self.assertEqual((dx, du), maximum if y > 0 and (16*y) % 2 else (0, 0))
+            reference = (x + y * y if y > 0 else x, y, z)
+            self.assertEqual(
+                du, max(abs(a - b) for a, b in zip(u, reference, strict=True))
+            )
+            self.assertEqual(
+                dx,
+                max(
+                    abs(a - b - c / 2)
+                    for a, b, c in zip(p, label, reference, strict=True)
+                ),
+            )
+            self.assertEqual((dx, du), maximum if y > 0 and (16 * y) % 2 else (0, 0))
 
     def test_vtk_receipt(self):
         expected = (self.records / "benchmark.sha256").read_text().split()[0]

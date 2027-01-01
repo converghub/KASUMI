@@ -49,6 +49,21 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 三相の接触時刻と水面の位置誤差を調べる
+
+[手元で開く解析画面](../research/records/free_result/horizon.html)では、時刻と断面を変えて、二方向にせん断を受ける水面と固体の膨張を確認できる。初期座標 $(0,1/16,1/16)$ の水面上の点が、速度誤差上限 $1/256$ と位置誤差上限 $1/512$ の両方に達する。
+
+```sh
+make setup
+build/runtime/bin/python -m solvers.horizon_shear --rate 1 --time 1/2 --cells 16 --vtk shear.vtu
+build/runtime/bin/python -m solvers.horizon --mach 3 --sound 1 --time 1/4 --vtk boxes.vtu
+build/runtime/bin/python -m solvers.horizon --mach 3 --sound 1 --time 1/3
+```
+
+二箱の初速は指定したマッハ数と基準速度の積。例では液体の初期音速を使う。速さ3では時刻 $1/3$ に接触するため、速度を一つに限る条件はそこで破れる。表面の接触だけを許す場合はその時刻を含められる。接触を越えて続ける候補については、両面の中心で時空間の連続微分可能性を仮定した。衝突後の応答は計算しない。
+
+[証明の条件と再生成手順](../research/records/free_result/README.md)に従って、二重せん断の JSON を `python -m solvers.horizon_lean` に渡すと Lean の検査対象を生成できる。`make check-records` が規定例と解析画面を再生成して照合する。Lean のカーネルによる検査は `research` で `python3 -B verify_example.py free_result` を実行する。誤差保証は物質座標での実数補間に対するもの。VTU の丸めは対象外で、既存の出力ファイルは上書きしない。
+
 ## 固体のせん断弾性が水面と衝撃波入口に及ぼす影響
 
 [実証例](examples/receiver/case.json)は水面をまたぐ弾性球と気体渦を置き、右壁の受け面の速度から圧力と衝撃熱を決める。固体の弾性、流体、気液界面を一緒に解き、5種類の不可逆発熱を次段の減衰に戻す。既存の三相モデルと同じ形状データを使う独立した研究用CLI。水槽内部の移動衝撃面や、自由表面の分裂・合体を扱う機能はない。

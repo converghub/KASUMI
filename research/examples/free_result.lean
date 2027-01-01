@@ -1,9 +1,10 @@
 import free_geometry
 import free_benchmark
+import horizon_snapshot
+import horizon_touch
 
-/-! Three questions about the same material balance. Initial velocities are
-tested for persistence, accelerating competitors are admitted for the drift
-uniqueness theorem, and one gas-water interface attains the grid bound. -/
+/-! Launch, uniqueness, first contact and two sharp reconstructions for
+the same three-dimensional material balance. Competitors may accelerate. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -58,8 +59,53 @@ theorem interface_certificate :
     (right_mem_Icc.mpr (by norm_num)) (by norm_num [dilation]) ha hb).2.1]
   exact mem_image_of_mem _ (Benchmark.waterline (by norm_num [abs_le]))
 
+open Horizon Traction
+
+/-- A launch test and a sharp time interval. Uniqueness on occupied labels
+also holds against competitors without the single-velocity condition. -/
+theorem well_posed_iff (hd : Data b c v) (hb : b.region.Nonempty) (ht : 0 ≤ T) :
+    (∃ m, Admissible m b c T v ∧
+      ∀ n, Evolution n b c T v → ∀ s ∈ Icc 0 T,
+        EqOn (m.pos s) (n.pos s) b.region ∧ EqOn (m.vel s) (n.vel s) b.region) ↔
+    0 < dilation c T ∧ Separated v b T := by
+  constructor
+  · rintro ⟨m,hm,_⟩
+    exact (lifespan hd hb ht).mp ⟨m,hm⟩
+  · intro he
+    obtain ⟨m,hm⟩ := (lifespan hd hb ht).mpr he
+    exact ⟨m,hm,fun _ hn _ hs => Horizon.unique hd hb hm hn hs⟩
+
+/-- The two endpoint conventions give different answers on the same data.
+The local material balances alone still allow interpenetration. -/
+theorem contact_alternatives {water object : Set Vec} (hw : MeasurableSet water)
+    (ho : MeasurableSet object) {M C : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M) (hC : 0 < C) :
+    let B := Boxes.body water object hw ho
+    let U := M*C
+    Evolution (coast (Boxes.v U)) B 0 T (Boxes.v U) ∧
+    ((∃ m, Admissible m B 0 T (Boxes.v U)) ↔ T*U < 1) ∧
+    ((∃ m, Boxes.Nonpenetrating m B T U) ↔ T*U ≤ 1) :=
+  ⟨launch (Boxes.data hw ho _) (by simp [dilation]),Boxes.interval hw ho hT hM hC,
+    Boxes.touch_interval hw ho hT (mul_nonneg hM hC.le)⟩
+
+/-- The two transverse reconstructions reach the bound at a moving
+gas-liquid interface, irrespective of which evolution is selected. -/
+theorem double_shear_certificate :
+    (∃ m, Evolution m testBody 1 (1/2) (Shear.v 1)) ∧
+    ∀ m, Evolution m testBody 1 (1/2) (Shear.v 1) →
+      let x := sample 0
+      let g := Shear.reconstruct 0 (1/8) 0 (1/8) 1
+      m.pos (1/2) x ∈ frontier (m.pos (1/2) '' testBody.liquid) ∩
+        frontier (m.pos (1/2) '' testBody.gas) ∧
+      volume (m.pos (1/2) '' testBody.solid) = ENNReal.ofReal (27/8) * volume testBody.solid ∧
+      ‖g.pos (1/2) x - m.pos (1/2) x‖ = 1/512 ∧
+      ‖g.vel (1/2) x - m.vel (1/2) x‖ = 1/256 :=
+  ⟨⟨_,launch (Shear.data submerged 1) (by norm_num [dilation])⟩,fun _ h => sharp_demo h⟩
+
 end Kasumi.FreeBoundary
 end
 #print axioms Kasumi.FreeBoundary.must_change
 #print axioms Kasumi.FreeBoundary.flight_iff
 #print axioms Kasumi.FreeBoundary.interface_certificate
+#print axioms Kasumi.FreeBoundary.well_posed_iff
+#print axioms Kasumi.FreeBoundary.contact_alternatives
+#print axioms Kasumi.FreeBoundary.double_shear_certificate
