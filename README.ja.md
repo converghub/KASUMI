@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[水中の球と水面の応答](research/records/free_result/medium.html)では、球の剛性だけを変えて水面を比較できます。[第23〜28節](research/records/free_result/README.md#正則化した連続体の加速と継続)で、正則化した連続体の解が続く条件を証明しました。実証例では変形を1つの振幅に制限し、時間を512分割した計算を独立に検査しています。
+
 [三次元の水槽で固体の反作用を見る](research/records/free_result/sweep.html)と、固体の剛性や初期渦を変えたときの水面変位、5種類の発熱、計算誤差と時間刻みの影響を比較できます。[証明と再現手順](research/records/free_result/README.md#共有四面体格子で固体を加速させる)は更新順を固定した四面体格子を対象にしています。
 
 [熱で駆動する固体と衝撃波の断面](research/records/reaction_result/echo.html)では、内側の応力を切り替えると、水面までの到達時刻と5種類の発熱がどう変わるかを比較できます。[証明と数値例](research/records/reaction_result/README.md#固体からの波が衝撃波を動かす)は平面三層の連成モデルを対象にしています。

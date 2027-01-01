@@ -8,11 +8,11 @@ import material_floor
 import sweep_cap
 import sweep_record
 import sweep_injection
+import medium_steps
 
-/-! Launch, uniqueness, first contact and two sharp reconstructions for
-the same three-dimensional material balance. The last part studies the
-constitutive law, compatible prestrains, forcing and a separate repair.
-The final theorem couples the repaired material to an ordered moving mesh. -/
+/-! Launch, contact and reconstruction for three-dimensional bodies.
+The finite mesh and the continuum have separate evolution laws.
+The final results treat acceleration with regularized inertia. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -181,6 +181,42 @@ theorem coupled_schedule {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq 
   exact ⟨Sweep.scheduled hs cs,fun _ h =>
     ⟨Sweep.budget hs h,Sweep.uniform_floor hv h,fun _ _ hx hc => Sweep.run_mem h hs hx hc⟩⟩
 
+section
+open Medium
+variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- In the regularized material model the exact continuation obstruction
+is a vanishing determinant at one limiting label. Global injectivity is
+a separate geometric property. -/
+theorem continuous_motion (S : Medium.System H) {q : H} (hq : q ∈ Good S.L S.b.region)
+    (v : H) {T : ℝ} (hT : 0 ≤ T) :
+    (∃ t > (0:ℝ), ∃ x, Medium.Weak S q v t x) ∧
+    ((∃ x, Medium.Weak S q v T x) ↔ ¬ Collapse S q v T) ∧
+    (∀ x, Medium.Weak S q v T x →
+      (∀ y, Medium.Weak S q v T y → EqOn x y (Icc 0 T)) ∧
+      ∀ t ∈ Icc 0 T, Sweep.Balanced (Medium.energy S (start q v)) (Medium.energy S (x t))
+        (account (x t).2.2 0) ∧ Sweep.Nonnegative (account (x t).2.2 0) ∧
+        (x t).1 ∈ Metric.closedBall q (Medium.speed S q v T * T)) := by
+  refine ⟨local_existence S hq v,?_,fun x hx =>
+    ⟨fun _ hy => Medium.unique hx hy,fun _ ht =>
+      ⟨(ledger hx ht).1,(ledger hx ht).2,reach hx ht le_rfl⟩⟩⟩
+  rw [← collapse_iff S hq v hT,not_not]
+
+theorem global_interfaces (S : Medium.System H) (h : Triangular S.L) (q v : H) :
+    ∃ x, ∀ t : ℝ, 0 ≤ t →
+      Medium.Weak S q v t x ∧
+      (∀ y, Medium.Weak S q v t y → EqOn x y (Icc 0 t)) ∧
+      Function.Injective (place S.L (x t).1) ∧
+      ∀ A D : Set Vec, A ⊆ S.b.region → D ⊆ S.b.region → Disjoint A D →
+        frontier (place S.L (x t).1 '' A) ∩ frontier (place S.L (x t).1 '' D) =
+          place S.L (x t).1 '' (frontier A ∩ frontier D) := by
+  obtain ⟨x,hx⟩ := global_path S h q v
+  refine ⟨x,fun t ht => ⟨hx t ht,fun _ hy => Medium.unique (hx t ht) hy,
+    triangular_injective S.L h _,fun _ _ ha hd hs => ?_⟩⟩
+  exact disjoint_front S.L S.b.compact (triangular_injective S.L h _).injOn ha hd hs
+
+end
+
 end Kasumi.FreeBoundary
 end
 #print axioms Kasumi.FreeBoundary.must_change
@@ -194,3 +230,5 @@ end
 #print axioms Kasumi.FreeBoundary.forced_response
 #print axioms Kasumi.FreeBoundary.sharp_material_bound
 #print axioms Kasumi.FreeBoundary.coupled_schedule
+#print axioms Kasumi.FreeBoundary.continuous_motion
+#print axioms Kasumi.FreeBoundary.global_interfaces

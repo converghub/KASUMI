@@ -16,6 +16,8 @@ Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the
 
 ## Separate heating from numerical error
 
+[Release a sheared solid under water](research/records/free_result/medium.html) and compare the surface with a zero-rigidity control. [Sections 23–28](research/output/pdf/free_result.pdf#page=23) prove a continuation criterion for a continuum with regularized inertia. The example tracks one mode through 512 time intervals with an independent rational check.
+
 [Explore a deforming three-dimensional tank](research/records/free_result/sweep.html) with a rotating gas, a moving water surface and a compressive inlet. Switch off solid shear or thermal feedback and compare five losses and time-step sensitivity. [Sections 17–22](research/output/pdf/free_result.pdf#page=17) prove existence, uniqueness and field enclosures for the prescribed discrete updates.
 
 [Follow a shock through water and gas](research/records/reaction_result/echo.html) with and without a heat-driven stress source inside a solid. The [paper](research/output/pdf/reaction_result.pdf#page=48) derives the front from the jump conditions, bounds displacement errors at every material label and compares five heat contributions in a planar column.

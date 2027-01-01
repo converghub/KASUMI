@@ -647,3 +647,206 @@ theorem	module	declaration
 20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.separation
 20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.no_overlap
 19. Heat and motion	free_result	Kasumi.FreeBoundary.coupled_schedule
+25. Continuation	medium_ode	Kasumi.FreeBoundary.Medium.local_path
+25. Continuation	medium_ode	Kasumi.FreeBoundary.Medium.path_unique
+25. Continuation	medium_ode	Kasumi.FreeBoundary.Medium.path_error
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.cap_fixed
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.cap_dist
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.radial_scalar
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.cap_lip
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.cap_solution
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.tube_path
+26. Field bounds	medium_tube	Kasumi.FreeBoundary.Medium.tube_bound
+28. Time enclosure	medium_step	Kasumi.FreeBoundary.Medium.step_average
+28. Time enclosure	medium_step	Kasumi.FreeBoundary.Medium.step_enclosure
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.shock_nonneg
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.rev_nonneg
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.loss_nonneg
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.integrable
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.test
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.drag_work
+24. Material equation	medium_port	Kasumi.FreeBoundary.Medium.Port.load_work
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.smooth_lip
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.at_continuous
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.comp
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.pair
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.const
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.add
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.sub
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.mul
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.smul
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.posPart
+24. Material equation	medium_local	Kasumi.FreeBoundary.Medium.NearLip.sum
+24. Material equation	medium_integral	Kasumi.FreeBoundary.Medium.uniform_lip
+24. Material equation	medium_integral	Kasumi.FreeBoundary.Medium.integral_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.mach_smooth
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.push_local
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.shock_local
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.rev_local
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.velocity_smooth
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.relative_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.rev_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.shock_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.input_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.loss_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.load_lip
+24. Material equation	medium_port_lip	Kasumi.FreeBoundary.Medium.Port.drag_lip
+25. Continuation	medium_cap	Kasumi.FreeBoundary.Medium.Port.input_le
+25. Continuation	medium_cap	Kasumi.FreeBoundary.Medium.Port.cap_nonneg
+25. Continuation	medium_cap	Kasumi.FreeBoundary.Medium.cap_path
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.grad_displ
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.spatial_place
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.smooth_basis
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.smooth_matrix
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.smooth_vol
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.all_open
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.open_good
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.rest_good
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.grad_rate
+23. Regularized inertia	medium_map	Kasumi.FreeBoundary.Medium.place_rate
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.open_valid
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.near_four
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.heat_lip
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.first_rate
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.second_rate
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.heat_rate
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.factor_positive
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.factor_lip
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.changes_lip
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.applied_lip
+24. Material equation	medium_system	Kasumi.FreeBoundary.Medium.applied_power
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_energy
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_symm
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_lower
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.continuous_density
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.density_apply
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_integrable
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.massOp_apply
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_coercive
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.inverse_work
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.inverse_unique
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.inverse_bound
+23. Regularized inertia	medium_inertia	Kasumi.FreeBoundary.Medium.mass_rate
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.cube_regular
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.reaction_work
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.density_rate
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.smooth_cof
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.smooth_inner
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.smooth_reaction
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.smooth_density
+24. Material equation	medium_stress	Kasumi.FreeBoundary.Medium.density_nonnegative
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.stored_nonneg
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.stored_lip
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.stress_lip
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.integrated_reaction
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.stress_work
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.integrated_rate
+24. Material equation	medium_potential	Kasumi.FreeBoundary.Medium.stored_rate
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.field_lip
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.acceleration_iff
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.weak_iff
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.local_existence
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.unique
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.kinematic
+24. Material equation	medium_balance	Kasumi.FreeBoundary.Medium.restrict_time
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.grows
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.losses
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.work_ceiling
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.stationary
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.conserved
+25. Continuation	medium_energy	Kasumi.FreeBoundary.Medium.ledger
+25. Continuation	medium_bounded	Kasumi.FreeBoundary.Medium.Port.observation_bound
+25. Continuation	medium_bounded	Kasumi.FreeBoundary.Medium.Port.inlet_bounds
+25. Continuation	medium_bounded	Kasumi.FreeBoundary.Medium.Port.drag_bounds
+25. Continuation	medium_bounded	Kasumi.FreeBoundary.Medium.ports_bounded
+25. Continuation	medium_extend	Kasumi.FreeBoundary.Medium.deriv_limit
+25. Continuation	medium_extend	Kasumi.FreeBoundary.Medium.splice_path
+25. Continuation	medium_extend	Kasumi.FreeBoundary.Medium.continue_path
+25. Continuation	medium_control	Kasumi.FreeBoundary.Medium.control
+25. Continuation	medium_control	Kasumi.FreeBoundary.Medium.reach
+25. Continuation	medium_control	Kasumi.FreeBoundary.Medium.bounded_left
+25. Continuation	medium_control	Kasumi.FreeBoundary.Medium.continue_placement
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.bound_exists
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.displ
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.grad
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.place
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.derivative
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.separation
+23. Regularized inertia	medium_geometry	Kasumi.FreeBoundary.Medium.Bound.injective
+23. Regularized inertia	medium_interface	Kasumi.FreeBoundary.Medium.interface_image
+23. Regularized inertia	medium_interface	Kasumi.FreeBoundary.Medium.disjoint_front
+23. Regularized inertia	medium_interface	Kasumi.FreeBoundary.Medium.stable_separation
+23. Regularized inertia	medium_interface	Kasumi.FreeBoundary.Medium.stable_injection
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.shear_volume
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.shear_valid
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.shear_point
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.shear_work
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.shear_positive
+27. Elastic release	medium_shear	Kasumi.FreeBoundary.Medium.simple_profile
+25. Continuation	medium_triangular	Kasumi.FreeBoundary.Medium.triangular_basis
+25. Continuation	medium_triangular	Kasumi.FreeBoundary.Medium.triangular_volume
+25. Continuation	medium_triangular	Kasumi.FreeBoundary.Medium.triangular_injective
+25. Continuation	medium_triangular	Kasumi.FreeBoundary.Medium.shear_triangular
+25. Continuation	medium_collapse	Kasumi.FreeBoundary.Medium.collapse_iff
+25. Continuation	medium_collapse	Kasumi.FreeBoundary.Medium.horizon
+25. Continuation	medium_collapse	Kasumi.FreeBoundary.Medium.triangular_horizon
+25. Continuation	medium_collapse	Kasumi.FreeBoundary.Medium.global_path
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.quiet_force
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.shear_acceleration
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.unit_mass
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.sensor_loss
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.sensor_shock
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.start_falls
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.below_zero
+27. Elastic release	medium_release	Kasumi.FreeBoundary.Medium.hot
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.surface_line
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.shoreline
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.profile_smooth
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.profile_deriv
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.immersed
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.surface_height
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.curvature
+27. Elastic release	medium_lake	Kasumi.FreeBoundary.Medium.bent_surface
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.momentM_pos
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.momentA_nonneg
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.momentB_nonneg
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.mode_mass
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.mode_simple
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.mode_point
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.mode_work
+28. Time enclosure	medium_modes	Kasumi.FreeBoundary.Medium.lake_stiffness
+27. Elastic release	medium_emission	Kasumi.FreeBoundary.Medium.unloaded
+27. Elastic release	medium_emission	Kasumi.FreeBoundary.Medium.no_motion
+27. Elastic release	medium_emission	Kasumi.FreeBoundary.Medium.rises
+27. Elastic release	medium_emission	Kasumi.FreeBoundary.Medium.release
+27. Elastic release	medium_emission	Kasumi.FreeBoundary.Medium.active_shock
+28. Time enclosure	medium_reduction	Kasumi.FreeBoundary.Medium.applied_scalar
+28. Time enclosure	medium_reduction	Kasumi.FreeBoundary.Medium.changes_scalar
+28. Time enclosure	medium_reduction	Kasumi.FreeBoundary.Medium.reduced
+28. Time enclosure	medium_reduction	Kasumi.FreeBoundary.Medium.reduced_law
+28. Time enclosure	medium_reduction	Kasumi.FreeBoundary.Medium.reduced_energy
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.projected_norm
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.defect_bound
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.approximate
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.residual_test
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.defect_of_projection
+26. Field bounds	medium_residual	Kasumi.FreeBoundary.Medium.insufficient_tests
+26. Field bounds	medium_certificate	Kasumi.FreeBoundary.Medium.signed_account
+26. Field bounds	medium_certificate	Kasumi.FreeBoundary.Medium.all_labels
+26. Field bounds	medium_certificate	Kasumi.FreeBoundary.Medium.moving_front
+26. Field bounds	medium_certificate	Kasumi.FreeBoundary.Medium.certified
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.smooth_ripple
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.grad_ripple
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.ripple_size
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.ripple_energy
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.small_inversion
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.small_shear
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.shear_below_energy
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.no_mass_bound
+23. Regularized inertia	medium_mass	Kasumi.FreeBoundary.Medium.no_mass_representer
+28. Time enclosure	medium_steps	Kasumi.FreeBoundary.Medium.panel_bound
+28. Time enclosure	medium_steps	Kasumi.FreeBoundary.Medium.validated_motion
+28. Time enclosure	medium_steps	Kasumi.FreeBoundary.Medium.surface_error
+28. Time enclosure	medium_steps	Kasumi.FreeBoundary.Medium.water_signal
+25. Continuation	free_result	Kasumi.FreeBoundary.continuous_motion
+25. Continuation	free_result	Kasumi.FreeBoundary.global_interfaces
