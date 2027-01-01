@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. We then derive an exact material instability threshold and a sharp error bound from cell measurements under a modified law.]
+#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. After an instability test and a sharp cell estimate, Sections 17–22 prove solvability of a moving mesh with shock loading and five heat channels.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -417,3 +417,143 @@ Only moments and the energy cap enter the enclosure. The two sample fields remai
 #ref(6)[Miroshnikov and Tzavaras give #link("https://arxiv.org/abs/1408.0820")[pre-shock convergence estimates]. Koumatos and Spirito prove #link("https://arxiv.org/abs/1707.08368")[weak–strong uniqueness under strong quasiconvexity]. Our estimate uses moments and a change of energy. It gives neither shock convergence nor general free-boundary existence.]
 
 #mini[Reproduce the tests in the CAE directory with #mono("python -m solvers.material") and #mono("python -m solvers.material_cells"). The generated Lean statements depend on the input measurements. Measurement accuracy and the Python implementation are outside the formal proof.]
+
+#set text(size:12.15pt)
+#set par(leading:9.6pt, spacing:10.5pt)
+#show math.equation: set text(size:11.35pt)
+#sc(17, [Acceleration on a shared mesh])
+The straight paths of Section 3 cannot supply an arbitrary elastic acceleration. We now let the field accelerate. We retain the modified energy of Section 14 and change the problem to a discrete evolution in three space dimensions. Nothing here passes to a continuum limit.
+
+== A geometry common to all phases
+Let $a$ index scalar motions and $i$ index elements, both finite. Given vectors $u_a, n_(i a)$, positive masses $m_a$ and base matrices $B_i$, put
+$ F_i (q) = B_i + sum_a q_a u_a n_(i a)^top, quad J_i=det F_i>0. $
+In a conforming tetrahedral mesh the vectors are coordinate directions and reference shape gradients. The same scalar $q_a$ moves every incident element, including both sides of a face. Wall constraints can be eliminated. With $I=F:F$, $j=J^(1/3)$, take
+$ W_i (F) = k_i I (I-3 j^2)/3 + p_i (J+1/J), quad k_i>=0, quad p_i>0. $
+The coefficients can absorb reference volumes. The term $p_i J$ cancels the reference pressure. Only solids need positive $k_i$. The mechanical energy $E$ adds $sum_a m_a v_a^2/2$ to the stored sum.
+
+#lead[One coordinate.][Increment $q_a$ by $x$. Each $F$ becomes $G=F+x H$, $H=u_a n_(i a)^top$. Its determinant is $J+x D$ with $D="cof"(F):H$. Thus the common positive domain is an open interval containing zero. On it the stored sum $Phi(x)$ is differentiable and convex by Theorem 6 applied along these lines.]
+#verified("gradient_move", "valid_iff", "support_line", "patch_rate", "patch_support")
+
+== Evaluating the secant at rest
+Write $r=(det G)^(1/3)$, $L=G:G$, $V=(F+G):H$. For each element use
+$ k_i (( (I+L)/3 - (j^2+r^2)/2 ) V - ((I+L)D(j+r))/(2(j^2+j r+r^2))) + p_i D(1-1/(j^3 r^3)). $
+Its product with $x$ is the energy increment. At zero it gives the projected stress. Summation yields the continuous nondecreasing secant $S(x)$ of $Phi$ based at zero, including for a node shared by any number of materials.
+#verified("force_work", "force_zero", "assembly", "secant_continuous", "secant_mono")
+
+== Relation to earlier discretizations
+#ref(7)[Demoures and Gay-Balmaz develop #link("https://arxiv.org/abs/2110.00412")[a common variational discretization for solids and barotropic fluids]. Our construction uses the rank-one structure of a shared scalar motion to treat a singular volume barrier.]
+#ref(8)[Riis et al. discuss #link("https://link.springer.com/article/10.1007/s10208-020-09489-2")[Itoh–Abe coordinate increments and scalar solves]. The following argument treats an inertial step on a restricted orientation interval with velocity-dependent compression.]
+
+#sc(18, [A moving compression receiver])
+Choose any time increment $h>0$, reference area $A>=0$ and incident speed $U in RR$. Normalize the incident density, pressure and sound speed to $1,1/2,1$, with gas exponent 2. At a trial midpoint velocity $w$ let
+$ r=max(U-w,0), quad M=(3r+sqrt(9r^2+16))/4, quad P=M r. $
+For $r>0$, the local front has speed $U-M$, downstream normal velocity $w$, density $3 M^2/(M^2+2)$ and pressure $1/2+P$. Tangential velocities are unchanged. The jump relations hold with strictly positive entropy production. For $r=0$ we apply zero additional load. No rarefaction is solved.
+#verified("compression_traces", "no_compression")
+
+#lead[Theorem 8.][For mass $m>0$ and any incoming nodal velocity $v$, the equation
+$ G(w) = 2m(w-v) + h (S(h w) - A P) = 0 $
+has exactly one solution with every $J_i$ positive. For any admissible trial,
+$ abs(w_0-w) <= abs(G(w_0))/(2m). $]
+
+#proof[Put $R(x)=h G(x/h)$. The secant is nondecreasing and the load is nonincreasing, so $R(y)-R(x)>=2m(y-x)$ for $y>=x$. This proves the error bound and uniqueness once a root exists.
+
+For existence set $d=2m h v+h^2 A P_0$, with $P_0$ the load per area at $w=0$. Monotonicity gives
+$ x R(x) >= 2m x^2-d x+h^2(Phi(x)-Phi(0)). $
+The right side is nonnegative for $Phi(x)>=Phi(0)+d^2/(8m h^2)$. Cut the interval at $abs(x) <=(abs(R(0))+1)/(2m)$ and require each determinant to be at least $min(J_i (0)/2,p_i/C)$, with $C$ strictly above this energy threshold. At a determinant cutoff, $Phi>=p_i/J_i>=C$. At a distance cutoff use strong monotonicity. Zero is interior, the two endpoints give opposite weak signs and continuity gives the root.]
+#verified("inward", "section_bounds", "signs", "solve", "interval_update")
+
+== What selects the branch
+The interval argument works even when the determinants restrict both signs of motion. In particular, one need not assume that the incident velocity points into an admissible domain for an explicit step. Strict monotonicity excludes any second admissible root for the same incoming state. Large steps can still give different physical predictions. Reversing the order of the coordinates also changes the discrete equations.
+
+#mini[Arbitrary incident Mach is a statement about $U$. A compressive shock remains supersonic relative to its upstream gas. The front is a local boundary law on the reference face. Internal fronts and an Euler mass inflow are outside these equations.]
+
+#sc(19, [A single energy account for a finite run])
+Take $q_a^+=q_a+h w$ and $v_a^+=2w-v_a$ at a node. The marked shock loss $Q_1$, reversible compression $C$ and supplied work $B$ receive the following increments, each multiplied by $h A$,
+$ P r (M^2-1)/(2(M^2+2)), quad M/2 ((3M^2)/(M^2+2)-1), quad P w+r(1+P)/2. $
+The first two sum to $r(1+P)/2$. Consequently a trial contributes exactly $w G(w)$ to the signed imbalance. At the root this contribution vanishes.
+
+== Four more channels
+For two distinct scalar velocities $u,v$ of masses $m,n$, take $d>=0$ as any function of the previous account that preserves this sign. Compute
+$ z=(u-v)/(1+(h d)/2 (1/m+1/n)), quad I=h d z, quad
+  (u^+,v^+)=(u-I/m,v+I/n). $
+Then $z$ is the midpoint contrast. The pair conserves the momentum of these two scalars and loses exactly $h d z^2$. Assign this to one channel according to the chosen edge, gas–water drag, fluid interior, solid interior or solid interface. Distinct carrier labels define the accounting. Observing total heat alone cannot recover its allocation.
+#verified("power_split", "trial_balance", "midpoint_iff", "exchange_momentum", "exchange_balance")
+
+#lead[Theorem 9.][For any initial velocities and oriented mesh, each fixed finite list of node and pair equations determines a unique run. Starting from empty accounts, at each prefix
+$ E-E_0+C+sum_(j=1)^5 Q_j=B, quad C>=0, quad Q_j>=0. $
+Write $b=2 abs(U)+1$ and $P(b)=b M(b)$ for the compression load at relative speed $b$. Before solving, each element has the bound
+$ J_i >= p_i / (E_0+sum_"nodes" h A (P(b) abs(U)+b/2)) > 0. $]
+
+#proof[Apply Theorem 8 or the pair formula and induct. For $r<=b$ bound $P times (U-r/2)+r/2$ by the stated allowance. For $r>b$, $P>=r$ and $U-r/2 < -1/2$ make the supply nonpositive. Finally apply the barrier $E >= p_i/J_i$.]
+#verified("conserve", "scheduled", "budget", "uniform_floor", "coupled_schedule")
+
+== Heat feeds back into velocity
+In the tank below, each edge uses $d=d_0(1+8 Q)$ where $Q$ is the total heat generated so far in physical volume units. Recomputing this coefficient after every transfer gives a nonlinear response. The heat dependence is spatially global and instantaneous. There is no thermal diffusion equation in this test.
+
+#sc(20, [What a grid certificate guarantees])
+== Propagation without a reference trajectory
+Start from intervals enclosing the initial state. At each node evaluate $G(w_0)$ for a *single* trial on the entire inherited state box, including every incident deformation. Check orientation at the trial. If $abs(G(w_0))<=B$, apply the same interval
+$ [w_0 - B/(2m), w_0+B/(2m)] $
+to position, velocity, the receiver and its heat entries. At a pair enclose the explicit midpoint formula on the incoming set, including dependence on accumulated heat. Check each denominator before division. The algorithm may fail to enclose a long or heavily compressed run at a given precision.
+
+#lead[Theorem 10.][If each of these images is enclosed, the final set contains the unique solution of the prescribed discrete equations. For position and velocity the largest component radius over the vertices also bounds the error of their affine interpolants at *every* point of a reference tetrahedron, including on its faces.]
+#proof[Apply the residual bound at an arbitrary member of the preceding set, use uniqueness of the pair solution, and induct over the schedule. Barycentric interpolation uses nonnegative coefficients summing to one.]
+#verified("node_window", "component_box", "advance_mem", "run_mem", "field_bound")
+
+== No overlap across distant elements
+Positive determinants alone are local. Suppose a convex reference tank is covered by finitely many closed cells. On each the common displacement $q$ is affine with linear part $H_i$. Let $L$ bound every absolute row sum of every $H_i$. Then, in the maximum norm,
+$ norm((x+q(x))-(y+q(y)))_oo >= (1-L) norm(x-y)_oo. $
+Indeed near each point, only cells containing that point can occur. The row estimate from that base point therefore holds locally. Propagate along the straight segment by continuity. This yields injectivity when $L<1$. The code bounds each changed row after every node motion.
+#verified("closed_star", "tank_bound", "separation", "no_overlap")
+
+== Which error is measured
+The interval balance tests whether zero lies in the range of the reconstructed energy account. A separate diagnostic sums bounds on $abs(w_0 G(w_0))$ at the proposed scalar roots. It measures possible work at those individual trials. Subsequent updates propagate enclosures of the exact roots. Adding the trial diagnostic to the final balance would mix different states.
+
+#mini[The theorem requires correct interval images. Python computes them with integers and outward rounding on a $2^(-112)$ lattice. Lean checks mathematical implications and selected integer comparisons. The mesh generator and interval program remain outside the kernel.]
+
+#sc(21, [A vortex, a surface and a deforming solid])
+Divide a $2 times 1 times 1$ tank into cubes of side $1/N$ and each cube into the six coordinate paths. At $N=4$ a sphere of diameter 0.6 at $(1,1/2,1/2)$ selects eight central cubes by their centers. Thus the actual solid is a block of 48 tetrahedra. Water occupies the lower half outside it, with gas above. The mesh has 225 vertices, 460 free components and 1,415 damping pairs.
+
+Use $p=1/2$ throughout, $k=6$ in the solid and zero elsewhere, and densities $1,2,2$ for gas, water and solid. Distribute each mass equally to the vertices. Divide masses and areas by the common volume $1/(6N^3)$ during updates. Report integrated energies above the rest constant. Start a compact gas rotation near $(0.2,0.7,0.5)$ with amplitude parameter 0.08. Normal wall components are fixed except at the gas receiver at $x=0$.
+
+Take $U=1/2$, $h=1/64$. Each sweep visits all active scalar components and then all pairs. Reverse each list on alternate sweeps. The four base damping rates in solver units are $N^2$ times $(1/4,1/16,1/8,1/8)$. At $t=3/32$ the gas curl magnitude exceeds 0.786 in at least one cell. The largest local compression Mach is about 1.313.
+#table(columns:(1.35fr,1fr,1.35fr,1fr),align:(left,right,left,right),inset:5pt,
+  [*Contribution*],[*Amount*],[*Check*],[*Value*],
+  [Shock],[$7.8822 times 10^(-4)$],[Minimum $J$],[0.90905],
+  [Gas–water],[$8.1607 times 10^(-7)$],[Row bound $L$],[$<0.143$],
+  [Fluid interior],[$1.7880 times 10^(-4)$],[Position radius],[$<1.70 times 10^(-31)$],
+  [Solid interior],[$8.1356 times 10^(-10)$],[Velocity radius],[$<2.27 times 10^(-29)$],
+  [Solid interface],[$6.7937 times 10^(-7)$],[Trial work sum],[$<1.58 times 10^(-32)$])
+#caption[Table 5.][Cumulative losses and checks in dimensionless units. All five lower endpoints exceed zero. The absolute closure residual is below $5.76 times 10^(-30)$. The radii apply to internal dyadic midpoints. Screen rounding is additional.]
+
+== Checking energy independently
+The initial mechanical energy above rest is 0.000068693. At the end the supplied work is 0.01447006. Subtract 0.01095877 of reversible compression and 0.00096851 of losses. The remaining 0.00254279 is the mechanical energy increment, to rounding. In the integer record each positive-time account is checked against the initial energy before display rounding.
+
+#lead[Time sensitivity.][For twelve half steps the largest absolute final differences from the original run are $4.283 times 10^(-5)$ in position and $1.729 times 10^(-3)$ in velocity. These discrepancies dwarf the interval radii. Two computations cannot establish a truncation error bound.]
+#verified("frame_1", "frame_2", "frame_3", "frame_4", "frame_5", "frame_6")
+
+#sc(22, [Does elastic shear reach the water?])
+Remove one input at a time and keep every other setting and index fixed. Compare intervals for each component at the same node in the two runs. Subtract the upper endpoint of one from the lower endpoint of the other, in both directions, and take the positive part. A positive gap witnesses a difference even for the least favorable pair of values.
+#table(columns:(1.55fr,1fr,1fr,1fr),align:(left,right,right,right),
+  [*Set to zero*],[*Water velocity*],[*Surface height*],[*Shock heat*],
+  [Shear stiffness],[$4.82 times 10^(-7)$],[$7.16 times 10^(-7)$],[$1.89 times 10^(-15)$],
+  [Initial rotation],[$7.32 times 10^(-4)$],[$1.76 times 10^(-4)$],[$2.14 times 10^(-5)$],
+  [Thermal gain],[$3.81 times 10^(-6)$],[$1.70 times 10^(-7)$],[$3.64 times 10^(-8)$],
+  [Incident speed],[$2.22 times 10^(-3)$],[$1.39 times 10^(-4)$],[$7.88 times 10^(-4)$])
+#caption[Table 6.][Conservative lower bounds on differences. The velocity component is at a water-only node. The height witness for stiffness is a three-phase point. Incident speed zero permits compression by a moving node.]
+#verified("separation_ticks", "no_shear", "no_swirl", "no_feedback", "stationary_inlet")
+
+== Excluding the global thermal path
+Repeat the stiffness comparison with thermal gain zero *in both runs*. Exclude every water surface node incident to any solid element. For each mesh compare the remaining vertical displacements at the same time $3/32$.
+#table(columns:(1.1fr,1fr,1fr,1fr),align:center,
+  [*Mesh*],[*Eligible nodes*],[$h=1/64$],[$h=1/128$],
+  [$N=4$],[36],[$1.37 times 10^(-8)$],[$1.77 times 10^(-8)$],
+  [$N=8$],[128],[$3.41 times 10^(-9)$],[$2.94 times 10^(-9)$])
+#caption[Table 7.][Lower gaps from the separate Python study. Refinement also changes the sampled shape. The results show discrete dependence, with no conclusion about a continuum signal speed.]
+
+== Limits of interpretation
+Shared nodes carry one velocity. The two interface channels measure tangential differences across neighboring layers. Interior damping acts even on rigid rotation. These are model losses. No independent identification of material heating, angular momentum law or calibration follows. The boundary traces do not solve a moving internal shock.
+
+#ref(9)[For continuum results, Kampschulte et al. construct #link("https://arxiv.org/abs/2304.11809")[weak solutions allowing contact] under different constitutive laws. For the full Euler equations Klingenberg et al. show #link("https://arxiv.org/abs/1912.13074")[nonuniqueness with shocks] for multidimensional Riemann data. Neither result decides uniqueness of a continuum limit of the present mesh.]
+
+#mini[Reproduce Tables 5–6 with #mono("python -m solvers.sweep --controls --refine") and Table 7 with #mono("python -m tests.study_sweep") in the CAE directory. The Lean record checks the supplied integer bounds for all six steps and forty comparisons. The study and time refinement are numerical checks.]

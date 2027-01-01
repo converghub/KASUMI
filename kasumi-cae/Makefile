@@ -51,6 +51,7 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m solvers.sweep_lean --view ../research/records/free_result/sweep.html < ../research/records/free_result/sweep.json | cmp - ../research/examples/sweep_record.lean
 	$(PY) -W error -m solvers.material | $(PY) -W error -m solvers.material_lean | cmp - ../research/examples/material_record.lean
 	$(PY) -W error -m solvers.material_cells_lean | cmp - ../research/examples/material_measurements.lean
 	$(PY) -W error ../research/records/free_result/material_view.py | cmp - ../research/records/free_result/material.html

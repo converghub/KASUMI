@@ -540,3 +540,110 @@ theorem	module	declaration
 12. Static layers	free_result	Kasumi.FreeBoundary.unresolved_shapes
 13. Forced motion	free_result	Kasumi.FreeBoundary.forced_response
 16. Measurements	free_result	Kasumi.FreeBoundary.sharp_material_bound
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.affine
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.positive
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.root_cube
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.root_positive
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.barrier
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.volume_rate
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.rate
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.increment
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.projected
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.stress_work
+17. Oriented mesh	sweep_line	Kasumi.FreeBoundary.Material.Sweep.support_line
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.safe_zero
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.jac_continuous
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.safe_convex
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.safe_open
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.section_frame
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.stored_nonneg
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.stored_barrier
+17. Oriented mesh	sweep_interval	Kasumi.FreeBoundary.Material.Sweep.section_bounds
+17. Oriented mesh	sweep_secant	Kasumi.FreeBoundary.Material.Sweep.patch_rate
+17. Oriented mesh	sweep_secant	Kasumi.FreeBoundary.Material.Sweep.patch_support
+17. Oriented mesh	sweep_secant	Kasumi.FreeBoundary.Material.Sweep.secant_work
+17. Oriented mesh	sweep_secant	Kasumi.FreeBoundary.Material.Sweep.secant_continuous
+17. Oriented mesh	sweep_secant	Kasumi.FreeBoundary.Material.Sweep.secant_mono
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.dyad_norm_increment
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.shear_increment
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.pressure_increment
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.force_work
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.stress_scalar
+17. Oriented mesh	sweep_formula	Kasumi.FreeBoundary.Material.Sweep.force_zero
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.empty_balance
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.empty_nonnegative
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.combine_balance
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.combine_nonnegative
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.reversible_nonneg
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.no_compression
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.compression_internal
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.compression_traces
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.power_split
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.receiver_balance
+18. Implicit receiver	sweep_heat	Kasumi.FreeBoundary.Material.Sweep.receiver_nonnegative
+18. Implicit receiver	sweep_operator	Kasumi.FreeBoundary.Material.Sweep.assembly
+18. Implicit receiver	sweep_operator	Kasumi.FreeBoundary.Material.Sweep.regular
+18. Implicit receiver	sweep_operator	Kasumi.FreeBoundary.Material.Sweep.strong
+18. Implicit receiver	sweep_operator	Kasumi.FreeBoundary.Material.Sweep.residual_estimate
+18. Implicit receiver	sweep_operator	Kasumi.FreeBoundary.Material.Sweep.trial_balance
+18. Implicit receiver	sweep_solve	Kasumi.FreeBoundary.Material.Sweep.inward
+18. Implicit receiver	sweep_solve	Kasumi.FreeBoundary.Material.Sweep.signs
+18. Implicit receiver	sweep_solve	Kasumi.FreeBoundary.Material.Sweep.reference_free
+18. Implicit receiver	sweep_solve	Kasumi.FreeBoundary.Material.Sweep.solve
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.one_change
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.gradient_move
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.valid_iff
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.stored_move
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.stored_initial
+17. Oriented mesh	sweep_mesh	Kasumi.FreeBoundary.Material.Sweep.motion_change
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.dissipation_nonnegative
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.dissipation_balance
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.factor_bound
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.midpoint_iff
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.zero_mismatch
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.mismatch_bound
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.damping_momentum
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.trial_damping
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.damping_heat
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.link_iff
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.exchange_nonnegative
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.damping_run_unique
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.exchange_sum
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.exchange_momentum
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.exchange_balance
+19. Heat and motion	sweep_ledger	Kasumi.FreeBoundary.Material.Sweep.damping_run_budget
+19. Heat and motion	sweep_stage	Kasumi.FreeBoundary.Material.Sweep.single
+19. Heat and motion	sweep_stage	Kasumi.FreeBoundary.Material.Sweep.conserve
+19. Heat and motion	sweep_run	Kasumi.FreeBoundary.Material.Sweep.scheduled
+19. Heat and motion	sweep_run	Kasumi.FreeBoundary.Material.Sweep.budget
+19. Heat and motion	sweep_run	Kasumi.FreeBoundary.Material.Sweep.initial
+19. Heat and motion	sweep_run	Kasumi.FreeBoundary.Material.Sweep.det_floor
+19. Heat and motion	sweep_run	Kasumi.FreeBoundary.Material.Sweep.interval_update
+19. Heat and motion	sweep_cap	Kasumi.FreeBoundary.Material.Sweep.supply_bound
+19. Heat and motion	sweep_cap	Kasumi.FreeBoundary.Material.Sweep.input_cap
+19. Heat and motion	sweep_cap	Kasumi.FreeBoundary.Material.Sweep.scheduled_cap
+19. Heat and motion	sweep_cap	Kasumi.FreeBoundary.Material.Sweep.uniform_floor
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.node_window
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.component_box
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.advance_mem
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.run_mem
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.interpolate_bound
+20. Certified fields	sweep_field	Kasumi.FreeBoundary.Material.Sweep.field_bound
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.separation_ticks
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_1
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_2
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_3
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_4
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_5
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.frame_6
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.no_feedback
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.no_shear
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.no_swirl
+21. Tetrahedral test	sweep_record	Kasumi.FreeBoundary.Material.Sweep.Record.stationary_inlet
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.cell_bound
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.closed_star
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.covered_continuous
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.tank_bound
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.separation
+20. Certified fields	sweep_injection	Kasumi.FreeBoundary.Material.Sweep.no_overlap
+19. Heat and motion	free_result	Kasumi.FreeBoundary.coupled_schedule

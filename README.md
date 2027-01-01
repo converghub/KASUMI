@@ -16,6 +16,8 @@ Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the
 
 ## Separate heating from numerical error
 
+[Explore a deforming three-dimensional tank](research/records/free_result/sweep.html) with a rotating gas, a moving water surface and a compressive inlet. Switch off solid shear or thermal feedback and compare five losses and time-step sensitivity. [Sections 17–22](research/output/pdf/free_result.pdf#page=17) prove existence, uniqueness and field enclosures for the prescribed discrete updates.
+
 [Follow a shock through water and gas](research/records/reaction_result/echo.html) with and without a heat-driven stress source inside a solid. The [paper](research/output/pdf/reaction_result.pdf#page=48) derives the front from the jump conditions, bounds displacement errors at every material label and compares five heat contributions in a planar column.
 
 [Try a surface reading](research/records/reaction_result/thermal.html#order) in a planar three-layer release. Allowing heat to do additional pressure work reverses the ordering of two surface positions. The [paper](research/output/pdf/reaction_result.pdf#page=45) derives a uniform separation and bounds errors in the motion and five heat channels for this reduced model.
