@@ -2,6 +2,12 @@
 
 三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** 第15〜20稿では、実際の計算コードから読み戻した値も検査します。各証明の仮定と検査対象は論文ごとに示しています。
 
+## 三次元の自由界面と変形固体
+
+任意の可測な相配置を扱う共通圧力のモデルで、**全粒子が初速を保つ解が短時間存在するための必要十分条件**を任意の連続微分可能な初期速度について証明しました。水面が曲がる非一様な速度分布の一群では、加速も許した比較対象の中で一意性を示しました。固体は膨張・圧縮します。せん断応力を伴う固体の一般運動と接触後の連成は未解決です。
+
+[統合報告 全6ページ](output/pdf/free_result.pdf) · [日本語の説明とVTKの再現](records/free_result/README.md) · [同じ水面上の点で誤差上限に達する証明](examples/free_result.lean#L43) · [Leanの検査記録](records/free_result/audit.txt)
+
 ## 連続体の存在・一意性と、格子からの誤差保証
 
 **同じ初期・境界条件と8項の収支でも、解が二つ存在し得ます。** 三相の連成式について、指定した候補の範囲で解の存在・一意性・全解の誤差上限を特徴付ける条件を証明しました。力学を固定した非線形の三相熱交換では、初期値と交換則から解を構成し、壁条件の必要十分性まで証明しました。
@@ -128,6 +134,7 @@ python3 -B verify_example.py selection_report
 python3 -B verify_example.py power_report
 python3 -B verify_example.py wave_report
 python3 -B verify_example.py quad_report
+python3 -B verify_example.py free_result
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
@@ -149,7 +156,7 @@ python3 examples/check_ledger.py build/ledger-cases
 ```sh
 cd research
 python3 -B check_records.py
-python3 -B -W error -m unittest test_records test_general_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport examples.test_power examples.test_wave examples.test_quad
+python3 -B -W error -m unittest test_records test_general_records test_continuum_records test_free_records examples.test_evolve examples.test_kinetic examples.test_exchange examples.test_onset examples.test_drive examples.test_drive_window examples.test_transport examples.test_power examples.test_wave examples.test_quad
 python3 -B verify.py all --keep
 python3 -B verify.py all --reuse
 ```

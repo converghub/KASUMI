@@ -1,0 +1,230 @@
+theorem	module	declaration
+2. Material model	free_body	Kasumi.FreeBoundary.Body.partition
+2. Material model	free_body	Kasumi.FreeBoundary.Body.mass_lower
+2. Material model	free_body	Kasumi.FreeBoundary.Body.vol_inside
+2. Material model	free_body	Kasumi.FreeBoundary.Body.mass_inside
+2. Material model	free_body	Kasumi.FreeBoundary.Body.shear_inside
+2. Material model	free_body	Kasumi.FreeBoundary.Body.detect
+2. Material model	free_elastic	Kasumi.FreeBoundary.elastic_nonneg
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_symm
+2. Material model	free_elastic	Kasumi.FreeBoundary.deviator_trace
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_deviator
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_rate
+2. Material model	free_elastic	Kasumi.FreeBoundary.elastic_potential
+2. Material model	free_elastic	Kasumi.FreeBoundary.elastic_rate
+2. Material model	free_elastic	Kasumi.FreeBoundary.motion_work
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_scale
+2. Material model	free_elastic	Kasumi.FreeBoundary.elastic_scale
+2. Material model	free_elastic	Kasumi.FreeBoundary.work_scale
+2. Material model	free_elastic	Kasumi.FreeBoundary.work_eye
+2. Material model	free_elastic	Kasumi.FreeBoundary.elastic_objective
+2. Material model	free_elastic	Kasumi.FreeBoundary.stress_symm
+2. Material model	free_elastic	Kasumi.FreeBoundary.work_skew
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_value
+2. Material model	free_elastic	Kasumi.FreeBoundary.shear_cost
+2. Material model	free_tests	Kasumi.FreeBoundary.on_compact_integrable
+2. Material model	free_tests	Kasumi.FreeBoundary.compact_rate
+2. Material model	free_tests	Kasumi.FreeBoundary.scale_rate
+2. Material model	free_tests	Kasumi.FreeBoundary.weighted_rate
+2. Material model	free_tests	Kasumi.FreeBoundary.test_rate
+2. Material model	free_tests	Kasumi.FreeBoundary.vector_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.dilation_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.rate_deriv
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.potential_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.weight_positive
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.weight_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.primitive_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.decompose
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.nonnegative
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.relative_rate
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.decreasing
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.bound
+3. Energy and rigidity	free_virial	Kasumi.FreeBoundary.Virial.zero
+2. Material model	free_pde	Kasumi.FreeBoundary.spatial_id
+2. Material model	free_pde	Kasumi.FreeBoundary.trace_eye
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_gradient
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_jac
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_ambient
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_load
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_internal
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_total
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_regular
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_momentum
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_energy
+3. Energy and rigidity	free_dilation	Kasumi.FreeBoundary.radial_solution
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.transport_id
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.tension_id
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.traction_id
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.moment_rate
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.volume_cost
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.Regular.volume_eq
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.Regular.volume_nonneg
+3. Energy and rigidity	free_balance	Kasumi.FreeBoundary.Motion.stored_nonneg
+3. Energy and rigidity	free_labels	Kasumi.FreeBoundary.Motion.label_returns
+3. Energy and rigidity	free_labels	Kasumi.FreeBoundary.Motion.label_direction
+3. Energy and rigidity	free_labels	Kasumi.FreeBoundary.Motion.match_gradient
+3. Energy and rigidity	free_labels	Kasumi.FreeBoundary.Motion.gradient_of_eq
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.sq_c1
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.sq_rate
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.sq_pos
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.sq_eq_zero
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.sq_shift
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.inertia_rate
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.Regular.excess_eq
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.Regular.excess_nonneg
+3. Energy and rigidity	free_kinetic	Kasumi.FreeBoundary.Motion.Regular.excess_zero
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.Balance.virial
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.gap_split
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.Balance.stability
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.reference_energy
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.Solution.initial_gap
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.Balance.velocity_law
+3. Energy and rigidity	free_rigidity	Kasumi.FreeBoundary.Motion.follow
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.positive_before
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.shorten
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.particle
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.gradient
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.interior_gradient
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.image
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.injective
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.shape
+3. Energy and rigidity	free_transport	Kasumi.FreeBoundary.Motion.Solution.interface
+5. Curved interfaces	free_profile	Kasumi.FreeBoundary.Drift.along
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.line_scalar
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.line_vector
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_position
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_F
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_J
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_Y
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_Z
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.shear_mem
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.quiet_ae
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.shear_gradient
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_ambient
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_stress
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_strain
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.launch_continuous
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_regular
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_momentum
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_load
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_total
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_energy
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.clock_rate
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_frame_mass
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_frame_momentum
+5. Curved interfaces	free_flight	Kasumi.FreeBoundary.Drift.flight_flow
+4. Initial data and contact	free_launch	Kasumi.FreeBoundary.coast_gradient
+4. Initial data and contact	free_sufficient	Kasumi.FreeBoundary.coast_sufficient
+4. Initial data and contact	free_spectrum	Kasumi.FreeBoundary.volume_polynomial
+4. Initial data and contact	free_spectrum	Kasumi.FreeBoundary.spectrum_three
+4. Initial data and contact	free_spectrum	Kasumi.FreeBoundary.spectrum_jac
+4. Initial data and contact	free_spectrum	Kasumi.FreeBoundary.spectrum_triangular
+3. Energy and rigidity	free_bound	Kasumi.FreeBoundary.Virial.corrected_rate
+3. Energy and rigidity	free_bound	Kasumi.FreeBoundary.Virial.corrected_bound
+3. Energy and rigidity	free_bound	Kasumi.FreeBoundary.Virial.corrected_zero
+3. Energy and rigidity	free_transfer	Kasumi.FreeBoundary.Motion.determinant_zero_gap
+3. Energy and rigidity	free_transfer	Kasumi.FreeBoundary.Motion.transfer_bound
+3. Energy and rigidity	free_transfer	Kasumi.FreeBoundary.Motion.no_transfer
+3. Energy and rigidity	free_transfer	Kasumi.FreeBoundary.Motion.straight_position
+3. Energy and rigidity	free_transfer	Kasumi.FreeBoundary.Motion.coast_transfer
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.shift_zero
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.quiet_line
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.placement_eq
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.flight_injective
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.flight_interface
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.cross_smooth
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.cross_gradient
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.transverse_quiet
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.layer_quiet
+5. Curved interfaces	free_map	Kasumi.FreeBoundary.Drift.layer_bending
+5. Curved interfaces	free_jac	Kasumi.FreeBoundary.Drift.scaled_jac
+5. Curved interfaces	free_jac	Kasumi.FreeBoundary.Drift.flight_differentiable
+5. Curved interfaces	free_jac	Kasumi.FreeBoundary.Drift.gradient_recovery
+5. Curved interfaces	free_jac	Kasumi.FreeBoundary.Drift.flight_volume
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.contract_self_zero
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.mean_stretch
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.no_shear
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.straight_stored
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.straight_necessary_at
+4. Initial data and contact	free_necessity	Kasumi.FreeBoundary.Drift.straight_necessary
+4. Initial data and contact	free_criterion	Kasumi.FreeBoundary.compatible_necessary
+4. Initial data and contact	free_criterion	Kasumi.FreeBoundary.initial_window
+4. Initial data and contact	free_criterion	Kasumi.FreeBoundary.coast_iff
+4. Initial data and contact	free_launch_time	Kasumi.FreeBoundary.separated_iff
+4. Initial data and contact	free_launch_time	Kasumi.FreeBoundary.coasting_iff
+4. Initial data and contact	free_launch_time	Kasumi.FreeBoundary.gradient_bound
+4. Initial data and contact	free_launch_time	Kasumi.FreeBoundary.separation_bound
+4. Initial data and contact	free_launch_time	Kasumi.FreeBoundary.local_coasting_iff
+4. Initial data and contact	free_frontier	Kasumi.FreeBoundary.interior_of_regular
+4. Initial data and contact	free_frontier	Kasumi.FreeBoundary.frontier_of_regular
+4. Initial data and contact	free_geometry	Kasumi.FreeBoundary.Coasting.everywhere
+4. Initial data and contact	free_geometry	Kasumi.FreeBoundary.Coasting.geometry
+4. Initial data and contact	free_geometry	Kasumi.FreeBoundary.Coasting.junction
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.continuous_pair
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.shifted_sq
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Regular.profile_continuous
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Regular.drift_continuous
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Regular.adjusted
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Regular.adjusted_nonneg
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Regular.adjusted_zero
+5. Curved interfaces	free_relative	Kasumi.FreeBoundary.Motion.Flow.zero_start
+5. Curved interfaces	free_estimate	Kasumi.FreeBoundary.Motion.norm_sq_le
+5. Curved interfaces	free_estimate	Kasumi.FreeBoundary.Motion.quadratic_le
+5. Curved interfaces	free_estimate	Kasumi.FreeBoundary.Motion.flux_difference
+5. Curved interfaces	free_estimate	Kasumi.FreeBoundary.Motion.Flow.joint_frame
+5. Curved interfaces	free_estimate	Kasumi.FreeBoundary.Motion.Flow.tangent_bound
+5. Curved interfaces	free_corrected	Kasumi.FreeBoundary.Motion.integrated_flux
+5. Curved interfaces	free_corrected	Kasumi.FreeBoundary.Motion.frame_work_zero
+5. Curved interfaces	free_corrected	Kasumi.FreeBoundary.Motion.Flow.corr_rate
+5. Curved interfaces	free_corrected	Kasumi.FreeBoundary.Motion.Flow.match_drift
+5. Curved interfaces	free_path	Kasumi.FreeBoundary.Motion.Flow.frame_rate
+5. Curved interfaces	free_path	Kasumi.FreeBoundary.Motion.Flow.fixed_value
+5. Curved interfaces	free_path	Kasumi.FreeBoundary.Motion.Flow.trace_path
+5. Curved interfaces	free_bootstrap	Kasumi.FreeBoundary.Motion.Flow.restrict_time
+5. Curved interfaces	free_bootstrap	Kasumi.FreeBoundary.Motion.Flow.before_exit
+5. Curved interfaces	free_bootstrap	Kasumi.FreeBoundary.Motion.Flow.stays
+5. Curved interfaces	free_bootstrap	Kasumi.FreeBoundary.Motion.Flow.trajectory
+3. Energy and rigidity	free_lifespan	Kasumi.FreeBoundary.Motion.Solution.collapse
+3. Energy and rigidity	free_lifespan	Kasumi.FreeBoundary.Motion.Solution.positive
+3. Energy and rigidity	free_lifespan	Kasumi.FreeBoundary.solvable_iff
+3. Energy and rigidity	free_lifespan	Kasumi.FreeBoundary.Motion.Solution.unique
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.Motion.Flow.no_collapse
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.Motion.Flow.horizon
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.Motion.Flow.placement
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.Motion.Flow.same_fields
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.Motion.Flow.transported
+5. Curved interfaces	free_motion	Kasumi.FreeBoundary.flow_iff
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.ramp_rate
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.g_smooth
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.bend_quiet
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.chord_positive
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.chord_error
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.cell_bound
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.cell_sharp
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.pointwise_error
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.pointwise_bound
+6. Grid and synthesis	free_grid	Kasumi.FreeBoundary.Grid.pointwise_sharp
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.scale_pos
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.interior_world
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.disjoint_iff
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.pair_iff
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_world
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_overlap
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_pair_iff
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_before
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_touch
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.offset_distance
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.first_contact
+4. Initial data and contact	free_contact	Kasumi.FreeBoundary.Contact.cube_example
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.sphere_closed
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.under
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.submerged
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.label
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.inclusion
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.waterline
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.exists_run
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.bent_interface
+6. Grid and synthesis	free_benchmark	Kasumi.FreeBoundary.Benchmark.measured
+6. Grid and synthesis	free_result	Kasumi.FreeBoundary.must_change
+6. Grid and synthesis	free_result	Kasumi.FreeBoundary.flight_iff
+6. Grid and synthesis	free_result	Kasumi.FreeBoundary.interface_certificate
