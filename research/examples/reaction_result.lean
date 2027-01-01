@@ -3,10 +3,12 @@ import reaction_local
 import reaction_map
 import reaction_feedback
 import reaction_contrast
+import traction_perturb
+import traction_range
 
-/-! Two different questions. The first concerns frozen configurations
-of a three-dimensional body. The second concerns the evolution of an
-arbitrary finite grid with incidence, inlet and thermal coupling. -/
+/-! The continuum equation is tested both at a fixed configuration and
+on an initial time interval. The grid trajectory is a separate finite model
+with incidence, inlet and thermal coupling. -/
 noncomputable section
 namespace Kasumi
 open MeasureTheory
@@ -29,6 +31,26 @@ theorem frozen_response (hp : Continuous (m.pos t)) (hi : m.stressFinite b c t)
     (fun f => (hz.2 f).trans (hq.2 f).symm)⟩
 
 end FreeBoundary.Motion
+
+namespace FreeBoundary.Traction
+open Coupled hiding elastic
+open Set
+
+/-- One nonempty observation class. Its exact signed range excludes the
+initial interface condition of every smooth start for every load rate. -/
+theorem sample_obstruction :
+    (∃ u : Vec → Vec, ContDiff ℝ 1 u ∧ sample.Fits 0 u) ∧
+    {s | attainable sample 0 s} = Icc (31/32) (41/32) ∧
+    ∀ (u : Vec → Vec), ContDiff ℝ 1 u → sample.Fits 0 u →
+      ∀ (m : Motion) (c T ε : ℝ), 0 < T → m.Balance threePhase c T ε →
+        EqOn (m.pos 0) id threePhase.region → EqOn (m.vel 0) u threePhase.region →
+          ¬ SmoothStart m threePhase := by
+  refine ⟨sample_possible,sample_range,?_⟩
+  intro u hu hr m c T ε hT h hi hv
+  exact reading_excludes hu hr (by simp [threePhase]) (.inl rfl)
+    (by rw [sample_values.2.2.1]; norm_num) hT h hi hv
+
+end FreeBoundary.Traction
 
 namespace Reaction.Coupling
 open Grid
@@ -76,5 +98,6 @@ end Reaction.Coupling
 end Kasumi
 end
 #print axioms Kasumi.FreeBoundary.Motion.frozen_response
+#print axioms Kasumi.FreeBoundary.Traction.sample_obstruction
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

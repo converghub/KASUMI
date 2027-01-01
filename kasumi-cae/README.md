@@ -69,6 +69,16 @@ build/runtime/bin/python -B -m solvers.reaction_refinement "$out/run" --bits 96 
 
 [計算値と保証範囲](../research/records/reaction_result/README.md) · [論文](../research/output/pdf/reaction_result.pdf)
 
+## 固体の初速度を検査する
+
+[三相立方体の初期適合条件](../research/records/reaction_result/README.md#界面の初速度から分かること)に対して、4つの速度測定からせん断微分の和の厳密な区間を求める。対象は共通物質写像と外圧を用いる連続体モデルで、固液界面か固体底面を選べる。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.traction_check examples/traction/start.json
+```
+
+[入力](examples/traction/start.json)は整数、小数、分数を文字列で指定する。各値の誤差と速度勾配の変化の上限は別途与える。例の `signed_interval` は `["31/32", "41/32"]` でゼロを含まず、初期配置を短時間でも時空間の C² 関数に延長できる解を排除する。ゼロを含む場合は `inconclusive` と表示し、解の存在は未判定となる。固定壁や別の粘性則にはこの判定を適用できない。
+
 ## 三相衝撃と測定の復元
 
 「曲面連成」で「円弧と滑り面を横切る衝撃」を計算し、「八項の復元」を開く。**衝撃、成分間の抵抗、液体と固体それぞれの粘性、界面の滑り**による熱の5項に、比較計算の空間・時間・反復の符号付き誤差を加えた収支を調べられる。「気液固」と「曲面連成」は無次元で、形状と材料則を指定した別々の解族を使う。読み込んだ立体にこの証明をそのまま適用することはできない。

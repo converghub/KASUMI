@@ -2,7 +2,11 @@
 
 import gzip
 import json
+import re
+import subprocess
+import sys
 import unittest
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from typing import ClassVar
@@ -12,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 196
+    new_count = 334
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -27,6 +31,16 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "free_transport",
         "free_profile",
         "free_map",
+        "free_relative",
+        "free_estimate",
+        "free_bound",
+        "free_flight",
+        "free_corrected",
+        "free_path",
+        "free_bootstrap",
+        "free_jac",
+        "free_lifespan",
+        "free_motion",
     }
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
@@ -67,14 +81,113 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "reaction_bracket": ("reaction_operator",),
         "reaction_feedback": ("reaction_power", "reaction_solve", "reaction_bracket"),
         "reaction_contrast": ("reaction_solve", "reaction_bracket"),
+        "traction_rate": ("free_pde",),
+        "traction_start": ("traction_rate", "reaction_material"),
+        "traction_extension": ("traction_start", "free_labels"),
+        "traction_chain": ("free_pde",),
+        "traction_scale": ("traction_chain", "reaction_material"),
+        "traction_frozen": ("reaction_material",),
+        "free_relative": ("free_profile",),
+        "free_estimate": ("free_relative",),
+        "free_bound": ("free_virial",),
+        "free_flight": ("free_profile",),
+        "free_corrected": ("free_estimate", "free_bound", "free_flight"),
+        "free_path": ("free_profile",),
+        "free_bootstrap": ("free_corrected", "free_map", "free_path"),
+        "free_jac": ("free_flight", "free_map"),
+        "free_lifespan": ("free_transport",),
+        "free_motion": ("free_bootstrap", "free_jac", "free_lifespan"),
+        "traction_frame": ("traction_scale", "traction_frozen", "free_motion"),
+        "traction_probe": ("free_pde",),
+        "traction_uniform": ("reaction_material", "traction_rate"),
+        "traction_layer": ("traction_probe", "traction_start", "traction_uniform"),
+        "traction_tangent": ("traction_probe",),
+        "traction_flux": ("traction_layer", "traction_tangent"),
+        "traction_patch": ("traction_flux",),
+        "traction_condition": ("traction_patch",),
+        "traction_slab": ("free_body",),
+        "traction_family": ("traction_rate", "traction_slab", "free_map"),
+        "traction_cube": ("traction_condition", "traction_family"),
+        "traction_evolution": ("traction_extension", "traction_frame", "traction_cube"),
+        "traction_perturb": ("traction_evolution",),
+        "traction_line": ("free_pde",),
+        "traction_sample": ("traction_line", "traction_evolution"),
+        "traction_witness": ("traction_sample",),
+        "traction_range": ("traction_witness",),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
             "reaction_map",
             "reaction_feedback",
             "reaction_contrast",
+            "traction_perturb",
+            "traction_range",
         ),
     }
+
+    def test_article_counts_and_theorem_references(self):
+        root = Path(__file__).resolve().parent
+        article = (root / "papers/reaction_result.typ").read_text()
+        notes = (self.records / "README.md").read_text()
+        audit = (self.records / "audit.txt").read_text().splitlines()
+        named = int(audit[3].split()[-1])
+        modules = int(audit[6].split()[1].split("=")[1])
+        self.assertIn(
+            f"{modules} modules with {named} named source theorems, "
+            f"including {self.new_count} in this study",
+            article,
+        )
+        self.assertIn(
+            f"{self.new_count}定理を含む{modules}モジュール、名前付きの定理{named}件",
+            notes,
+        )
+        for name in (
+            "balance_condition",
+            "unstable_start",
+            "finite_samples",
+            "sample_obstruction",
+            "quadratic_classification",
+            "quadratic_unique",
+        ):
+            self.assertIn(f'"{name}"', article)
+        figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
+        self.assertEqual(figures, ["1", "2", "3"])
+
+    def test_continuum_sample(self):
+        root = Path(__file__).resolve().parent
+        cae = root.parent / "kasumi-cae"
+        names = ("h", "ux0", "ux_y", "uy0", "uy_x", "epsilon", "Kx", "Ky")
+        inputs = json.loads((cae / "examples/traction/start.json").read_text())
+        self.assertEqual(inputs["y0"], "0")
+        lean = (root / "examples/traction_sample.lean").read_text()
+        values = re.search(r"def sample : Reading := ⟨([^⟩]+)⟩", lean)
+        self.assertIsNotNone(values)
+        self.assertEqual(
+            [Fraction(inputs[key]) for key in names],
+            [Fraction(x.strip()) for x in values[1].split(",")],
+        )
+        output = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-W",
+                "error",
+                "-m",
+                "solvers.traction_check",
+                "examples/traction/start.json",
+            ],
+            cwd=cae,
+        )
+        report = json.loads(output)
+        self.assertEqual(
+            report, json.loads((self.records / "traction.json").read_text())
+        )
+        self.assertEqual(report["input"], inputs)
+        self.assertEqual(report["status"], "incompatible")
+        self.assertEqual(report["signed_interval"], ["31/32", "41/32"])
+        self.assertEqual(
+            report["signed_interval"], [report["lower_bound"], report["upper_bound"]]
+        )
 
     def test_same_experiment(self):
         doc = json.loads((self.records / "summary.json").read_text())

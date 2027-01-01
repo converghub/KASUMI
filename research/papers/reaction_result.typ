@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Two results.][In the continuum problem we characterize when the current stresses determine a unique square-integrable acceleration. The direct effect of stiffness at fixed pressure vanishes in open fluid regions away from the solid. In the finite grid we solve for all velocities together. Over one step the stiffness change affects water motion, gas rotation, pressure at a moving receiver and five heating rates.]
+#lead[Scope.][In the continuum problem we characterize when the current stresses determine a unique square-integrable acceleration. Sections 12 to 15 give an interface obstruction and an exact existence interval for a family of initial data. In the finite grid we solve for all velocities together. Over one step the stiffness change affects water motion, gas rotation, pressure at a moving receiver and five heating rates.]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,10 +217,126 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 52 modules with 500 named source theorems, including 196 additions. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 88 modules with 717 named source theorems, including 334 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
 #ref(2)[R. A. Norton and G. R. W. Quispel. #link("https://arxiv.org/abs/1301.4717")[Discrete gradient methods for preserving a first integral of an ordinary differential equation]. Background for the secant identity.]
 #ref(3)[G. Lin, C. H. Su and G. E. Karniadakis. #link("https://www.cfm.brown.edu/faculty/gk/pnas_piston.pdf")[The stochastic piston problem]. Background on a moving piston and the distinction between local jumps and wave trajectories.]
+]
+
+#sc(12,[What a smooth start requires])
+We return to the continuum law of Section 2. The body starts at $chi(0,X)=X$ with velocity $u in C^1$. A *smooth start* means that the placement on the body agrees over some positive initial interval with a jointly $C^2$ extension. All initial values are prescribed only on the material. The mass and momentum balances and energy inequality hold on $[0,T]$ with $T>0$. The argument allows any constant energy allowance. No particle trajectory is prescribed.
+
+#lead[Theorem 5.][Let $p in K$ and $H in C^2(RR^3)$ satisfy $H(p)=0$. Write $n=nabla H(p)$ and $A=nabla u(p)$. Under the patch conditions below, every smooth start satisfies
+$ w dot S'_0 n=0 quad "for every" w dot n=0, quad S'_0=2 "dev"(A + A^T). $
+Thus the initial stress rate can exert no tangential force on this patch.]
+
+== The geometry tested at a point
+Near $p$, $H ≤ 0$ almost everywhere for the shear measure. For each $r>0$ there is a $gamma_r>0$ such that, for all sufficiently small $delta>0$,
+$ nu(B_r (p) ∩ {-delta/2 ≤ H ≤ 0}) ≥ gamma_r delta. $
+A separate bound $m({abs(H)≤5delta}) ≤ C delta$ holds for $0<delta≤1$ on the entire body. These are hypotheses on reference layers. The interface can curve, and the rest of the solid can have different geometry. The criterion has content when $n ≠ 0$. We use the maximum norm for label balls and the Euclidean product in the stress test.
+
+== Why an acceleration at time zero is insufficient
+Initially $F=I$, $J=1$, $S=0$ and the compression and exterior loads agree. The acceleration equation therefore gives $a(0,X)=0$ throughout the body by Section 3. Differentiating $S$ in time and commuting the time and label derivatives gives $S'_0$. The first nonzero term in stress can fail the momentum equation immediately. The next page proves this directly from spatial tests. We require the extension only on a short interval starting at time zero. Later shocks or loss of regularity cannot repair an obstruction already present at the start.
+
+The transfer to a smooth extension uses equality of tested momenta on the interval. Their derivatives agree even at its endpoints. Equality of placements gives equality of gradients almost everywhere by the label return argument. Continuity recovers the initial velocity gradient on the closed body.
+
+#verified("initial_momentum_iff", "tensor_rate", "launch_of_balance", "balance_condition")
+
+#sc(13,[Thin layers and small changes of initial data])
+For $w dot n=0$, $n≠0$, extend $w$ to a field $v$ tangent to every level. For fixed $l$ with $D H(p) l=1$, take
+$ v(y) = (D H(y) l)w - (D H(y) w)l. $
+Multiply it by a smooth cutoff supported within distance $3r$ of $p$ and equal to one within $2r$. Denote this localized field by $b$. Use the spatial test
+$ f(y) = g_delta (H(y)) b(y), quad
+  g_delta (s) = delta max(9-(s/delta-1)^2,0)^2. $
+
+The term differentiating $g_delta$ contributes no pressure since $D H b=0$. Its slope is nonnegative below $delta/2$ and at least one on $[-delta,delta/2]$. Also $abs(g_delta) ≤ 81delta$ and it vanishes outside $[-2delta,4delta]$.
+
+Set $delta=D t$ with $D>0$ large enough that $abs(H(chi)-H(X))≤delta/2$ uniformly. If the tested stress rate is positive at $p$, the time mean value theorem gives $S(F) : (v(chi) ⊗ nabla H(chi)) ≥ k t$ locally for some $k>0$. Here the current test matrix is held fixed during differentiation. For small $t$ the derivative term has nonnegative sign on the solid and contributes at least $gamma_r delta k t$ in the core. All other terms contain $g_delta$. Their coefficients tend to zero uniformly by compactness, initial stress balance and zero acceleration. If their magnitudes are below $e$, momentum forces
+$ gamma_r delta k t ≤ 81(2+mu) C e delta^2, $
+where $mu$ is the rigidity. Taking $e$ sufficiently small contradicts this bound. Reversing $w$ rules out a negative rate.
+
+#lead[Theorem 6.][Given any finite set of velocity sensors and any $C^1$ velocity, arbitrarily small changes in values and derivatives on $K$ can exclude every smooth start. The changes preserve every sensor reading and the velocity on the entire level $H=0$.]
+
+Choose a smooth cutoff $phi$ equal to one near $p$, with support missing every sensor except possibly $p$. Add $a phi H w$ with nonzero tangent $w$. At $p$ this changes the tested stress rate by $2a abs(w)^2 abs(n)^2$. At most one coefficient cancels the mismatch. Compactness bounds the change in velocity and derivative uniformly for small $a$. The exclusion holds for all load rates $c$.
+
+For example, start with the uniform translation of Section 15. There are two $C^2$ fields with identical point values on the grid and on the interface. One gives a motion. The other rules out a smooth start. A finite set of velocity readings alone cannot certify such existence. Additional derivative information can rule it out, as shown next.
+
+#tight[
+#head[Grid check.] For $ℓ=1/N$ take $u_x (y)=ℓ y max(0,1-(y/ℓ)^2)^3$ with other components zero. This $C^2$ field vanishes on all planes $y=k ℓ$ for integer $k$, yet $partial_y u_x (0)=ℓ$. The variation of this derivative from its base value is bounded by $9y$ for $0≤y≤ℓ$. With exact readings, the next test is inconclusive at spacing $ℓ$ and excludes a smooth start at $ℓ/16$ for $N=2,8,32,128$. These are rational regression examples. Each grid uses its own field.
+]
+
+#verified("extend_tangent", "layer_estimate", "flux_positive", "cut_lower")
+#verified("keep_readings", "unstable_start", "finite_samples")
+
+#sc(14,[What four velocity readings determine])
+Take $K=[-1,1]^3$ with solid below and including $y=0$, water above it through $y=1/2$, and gas above the water. Their volumes are $4,2,2$. The densities are $2,2,1$, with unit pressure scale and rigidity. At every point of the solid top and bottom the layer conditions hold, including at the edges. Use $H=y$ or $H=-1-y$ respectively. Both give the necessary condition
+$ s = partial_y u_x (p) + partial_x u_y (p) = 0. $
+The bottom is under the exterior pressure. There is no clamping or imposed tangential load.
+
+#lead[Theorem 7.][Measure $u_x$ at $p$ and $p+h e_y$, and $u_y$ at $p$ and $p+h e_x$. Each reading has independent error of magnitude at most $epsilon ≥ 0$. Let $D$ be the sum of the two forward differences. Along each segment the derivative differs from its base value by at most $K_x r$ or $K_y r$ at distance $r$, with $K_x,K_y ≥ 0$. For $h>0$, the set of possible $s$ over all such $C^1$ fields is exactly
+$ [(D-R)/h, (D+R)/h], quad R = 4epsilon + (K_x+K_y) h^2/2. $]
+
+For necessity, a one-dimensional derivative estimate costs $K_i h^2/2$ on each segment. For sufficiency, take $z in [-1,1]$. For each pair of readings $a,b$, choose the component profile in its own transverse coordinate
+$ a+z epsilon + (b-a-2z epsilon-z K_i h^2/2)/h r + z K_i r^2/2. $
+These two quadratics give $h s=D-z R$, including both endpoints. This construction concerns initial velocities. Only a necessary condition for evolution has been tested.
+
+#table(columns:(1fr,1fr,1fr,1fr),align:(center,center,center,center),
+  [Spacing],[Error per value],[Variation bounds],[Readings],
+  [$1/8$],[$1/1024$],[$2, 0$],[$0, 9/64, 0, 0$])
+At the origin, $D=9/64$ and $R=5/256$. The exact interval $[31/32,41/32]$ excludes zero. The initial field $(y+y^2,0,0)$ fits the data. If the interval contains zero, the test is inconclusive. The CAE check uses rational arithmetic and requires the two variation bounds as inputs.
+
+#block(width:100%,height:76pt,above:10pt,below:0pt,[
+  #set text(size:9.5pt)
+  #place(top+left,dy:1pt)[#label[Observation at three points]]
+  #place(top+left,dx:189pt,dy:1pt)[#label[Feasible shear at the origin]]
+  #place(top+left,dx:22pt,dy:22pt,line(length:33pt,angle:90deg,stroke:1pt+grey))
+  #place(top+left,dx:22pt,dy:55pt,line(length:33pt,stroke:1pt+grey))
+  #for (x,y) in ((22pt,22pt),(22pt,55pt),(55pt,55pt)){
+    place(top+left,dx:x - 2.8pt,dy:y - 2.8pt,circle(radius:2.8pt,fill:teal))
+  }
+  #place(top+left,dx:30pt,dy:18pt)[$u_x = 9/64$]
+  #place(top+left,dx:2pt,dy:35pt)[$h$]
+  #place(top+left,dx:36pt,dy:40pt)[$h$]
+  #place(top+left,dx:63pt,dy:51pt)[$u_y = 0$]
+  #place(top+left,dx:3pt,dy:64pt)[At $p$, $u_x = u_y = 0$]
+  #place(top+left,dx:165pt,dy:9pt,line(length:63pt,angle:90deg,stroke:.5pt+rule))
+  #place(top+left,dx:193pt,dy:43pt,line(length:250pt,stroke:.75pt+grey))
+  #place(top+left,dx:200pt,dy:28pt,line(length:26pt,angle:90deg,stroke:1.2pt+rust))
+  #place(top+left,dx:195pt,dy:58pt)[#text(fill:rust)[0 required]]
+  #place(top+left,dx:210pt,dy:19pt)[#mini[Interface condition]]
+  #place(top+left,dx:355pt,dy:43pt,line(length:50pt,stroke:5pt+teal))
+  #for (x,lab) in ((355pt,"31/32"),(405pt,"41/32")){
+    place(top+left,dx:x,dy:36pt,line(length:14pt,angle:90deg,stroke:1pt+teal))
+    place(top+left,dx:x - 11pt,dy:58pt,text(fill:teal,weight:"bold",lab))
+  }
+  #place(top+left,dx:346pt,dy:19pt)[#mini[Exact interval]]
+])
+#caption[Figure 3.][The two segments have equal length. The shear values consistent with the readings all lie strictly to the right of the value required for a smooth start.]
+
+#verified("three_core", "floor_core", "reading_excludes", "signed_range", "absolute_range")
+#verified("sample_obstruction", "realize", "sample_range")
+
+#sc(15,[An exact existence interval and uniqueness])
+We now require the full weak balance with zero energy allowance and jointly continuous position and velocity. The initial dilation rate $c$ is the same coefficient as in the exterior pressure $p_0/(1+c t)^6$.
+
+#lead[Theorem 8.][On the cube in Section 14 prescribe
+$ u(X)=c X + U + (alpha y + beta y^2)e_x, $
+where $U$ is any translation velocity. An evolution with a smooth start exists on $[0,T]$, $T>0$, exactly when
+$ alpha=beta=0 quad "and" quad 1+c T > 0. $
+In that case the placement is $(1+c t)X + t U$. Every competitor satisfying the full balance and joint continuity with these data has the same placement and velocity on the body. $F$ and $J$ agree almost everywhere at each time.]
+
+The top condition gives $alpha=0$. The bottom condition gives $alpha-2beta=0$. Both tests admit accelerated competitors. The positive branch follows from a wider result for measurable phases in any nonempty body of Section 2.
+
+== Recovering the moving tests from the balance
+Let $d$ be a $C^1$ drift with $d(X+a d(X))=d(X)$, zero divergence and $det(I+a nabla d)=1$ for all real $a$. Its gradient vanishes on an open neighbourhood of the closed solid. For initial velocity $c X+d(X)$, the unique motion on the body is $(1+c t)X+t d(X)$ while $1+c t>0$. The previous moving-frame argument applies directly to the original balance. Freeze the scale in a spatial momentum test and subtract the scalar mass test for its dot product with position. Vary the scale along $q(t)=(1+c t)^(-1)$ by a scalar mean value argument under the integral. The two frame identities follow without a material acceleration assumption. Transport preserves interface intersections and scales measurable volumes by $(1+c t)^3$.
+
+On the same cube, a $C^2$ drift of this class may be nonuniform in the fluid. Adding $alpha y e_x$ to its initial velocity permits an evolution on $[0,T]$ with a smooth start exactly when $alpha=0$ and $1+c T>0$. The uniqueness comparison in the compatible case only requires joint continuity and the balances.
+
+#verified("moving_mass", "moving_momentum", "evolution_unique", "evolution_geometry")
+#verified("shifted_classification", "quadratic_classification", "quadratic_unique")
+
+#tight[
+#ref(4)[D. Coutand and S. Shkoller. #link("https://arxiv.org/abs/math/0407365")[On the motion of an elastic solid inside of an incompressible viscous fluid], Section 5. Stress compatibility in a different viscous system. Our exclusion leaves open solutions with weaker regularity or separate phase maps.]
 ]

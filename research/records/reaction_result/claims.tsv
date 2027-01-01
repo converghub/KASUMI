@@ -195,3 +195,141 @@ theorem	module	declaration
 4. Varying the shear modulus	reaction_result	Kasumi.FreeBoundary.Motion.frozen_response
 6. Moving receiver and shock	reaction_result	Kasumi.Reaction.Coupling.active_port
 8. Heat and energy	reaction_result	Kasumi.Reaction.Coupling.coupled_run
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.stress_tangent
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.tensor_rate
+12. Initial compatibility	traction_rate	Kasumi.FreeBoundary.Traction.tensor_smooth
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_gradient
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_tension
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_traction
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.initial_momentum_iff
+12. Initial compatibility	traction_start	Kasumi.FreeBoundary.Traction.startup
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.spatial_on_body
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.momentum_transfer
+12. Initial compatibility	traction_extension	Kasumi.FreeBoundary.Traction.launch_of_balance
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.parameter_increment
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.diagonal
+15. A sharp interval of existence	traction_chain	Kasumi.FreeBoundary.Traction.moving_integral
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.dot_apply
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.dot_cont
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.scale_combine
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.scaled_deriv
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.Z_cont
+15. A sharp interval of existence	traction_scale	Kasumi.FreeBoundary.Traction.parameter_cont
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.rescale_deriv
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.fixed_mass
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.dot_smooth
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.dot_rate
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.frame_pair
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.weighted_momentum
+15. A sharp interval of existence	traction_frozen	Kasumi.FreeBoundary.Traction.fixed_momentum
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.moving_mass
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.moving_momentum
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.frame_of_balance
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.evolution_flow
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.quiet_flight
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.drift_interval
+15. A sharp interval of existence	traction_frame	Kasumi.FreeBoundary.Traction.evolution_unique
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.cap_rate
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.bump_rate
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.smooth
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.amplitude
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.outside
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.left
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.core
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_pair
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_smooth
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_gradient
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_trace
+12. Initial compatibility	traction_probe	Kasumi.FreeBoundary.Traction.layer_work
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.tube
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.small
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.close
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.slope_at
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.slope_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.travel
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.jac_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.spatial_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.work_cont
+12. Initial compatibility	traction_uniform	Kasumi.FreeBoundary.Traction.pressure_cont
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.band_meas
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.strip_meas
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_integrable
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_bound
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.cost_total
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.layer_estimate
+12. Initial compatibility	traction_layer	Kasumi.FreeBoundary.Traction.band_total
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.trace_outer
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.extend_tangent
+12. Initial compatibility	traction_tangent	Kasumi.FreeBoundary.Traction.flat_outer
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_cont
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_rate
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_start
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.flux_positive
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.local_tangent
+12. Initial compatibility	traction_flux	Kasumi.FreeBoundary.Traction.local_work
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.cut_lower
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.small_tests
+12. Initial compatibility	traction_patch	Kasumi.FreeBoundary.Traction.width_contradiction
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.no_positive_flux
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.compatible
+12. Initial compatibility	traction_condition	Kasumi.FreeBoundary.Traction.tangent_condition
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_prism
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.prism_volume
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_slice
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mem_cube
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.slice_volume
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.slice_volume_real
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_volumes
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.shear_eq
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.shear_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mass_band_at
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.mass_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_slab
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.inside_interval
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.core_of_interval
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.three_core
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_lower
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_band
+15. A sharp interval of existence	traction_slab	Kasumi.FreeBoundary.Traction.floor_core
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.perturbed_rate
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_smooth
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_rate
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.uniform_quiet
+15. A sharp interval of existence	traction_family	Kasumi.FreeBoundary.Traction.quadratic_coefficients
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.contact_patch
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.bottom_patch
+15. A sharp interval of existence	traction_cube	Kasumi.FreeBoundary.Traction.two_faces
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.balance_condition
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.face_condition
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_forbidden
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.plain
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.occupied
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.smooth_flight
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_classification
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.quadratic_unique
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.evolution_geometry
+15. A sharp interval of existence	traction_evolution	Kasumi.FreeBoundary.Traction.shifted_classification
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.pair_shift
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.nonzero_normal
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.tangent_exists
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.pair_positive
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_smooth
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_rate
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.vary_close
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.keep_readings
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.unstable_start
+13. Small changes to initial data	traction_perturb	Kasumi.FreeBoundary.Traction.finite_samples
+14. Resolution from four readings	traction_line	Kasumi.FreeBoundary.Traction.line_error
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_error
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_lower
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.reading_excludes
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.sample_values
+14. Resolution from four readings	traction_sample	Kasumi.FreeBoundary.Traction.sample_possible
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.quadratic_readings
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.component_on_ray
+14. Resolution from four readings	traction_witness	Kasumi.FreeBoundary.Traction.realize
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.attainable_iff
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.signed_range
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.absolute_range
+14. Resolution from four readings	traction_range	Kasumi.FreeBoundary.Traction.sample_range
+14. Resolution from four readings	reaction_result	Kasumi.FreeBoundary.Traction.sample_obstruction
