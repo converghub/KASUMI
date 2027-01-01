@@ -1,7 +1,7 @@
 #import "style.typ": *
 #show: paper.with(
   id: "Continuum mechanics",
-  title: "Which initial velocities persist?",
+  title: "Motion and stability of elastic interfaces",
   short: "Moving interfaces and deformable solids",
   date: "1 January 2027",
 )
@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. For two approaching cubes, the precise endpoint depends on how one treats surface contact.]
+#lead[Main result.][We characterize straight motion for arbitrary smooth launches. Under local conditions on the initial gradient, we also prove uniqueness among motions that can accelerate. We then derive an exact material instability threshold and a sharp error bound from cell measurements under a modified law.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -131,8 +131,8 @@ For the cell $[0,1/8]$, point P has $y=1/16$. At the final time the position err
 #ref(1)[Breit, Kampschulte and Schwarzacher obtain existence up to collision for a viscous compressible fluid and a viscoelastic solid. #link("https://arxiv.org/abs/2108.03042")[arXiv 2108.03042].]
 #ref(2)[Kampschulte, Muha and Trifunović construct global weak solutions allowing contact and a defect measure. #link("https://arxiv.org/abs/2304.11809")[arXiv 2304.11809].]
 
-#lead[Verification.][Lean 4.19.0 replayed 76 modules with 501 named theorems. The article indexes 340 of them. The index and the independent replay receipt are in #mono("records/free_result").]
-The common material map here excludes slip and phase change. The model leaves shear-driven solid motion, shock interaction, thermal coupling and continuation with contact forces unresolved.
+#lead[Verification.][Lean 4.19.0 replayed 128 modules with 876 named theorems. The article indexes 541 of them. The index and the independent replay receipt are in #mono("records/free_result").]
+The common material map here excludes slip and phase change. Sections 11–16 treat prestrain and forced motion. General shock interaction, heat feedback and continuation with contact forces remain unresolved.
 
 #mini[Reproduction from the research directory · #mono("python3 -B verify_example.py free_result")]
 
@@ -228,3 +228,192 @@ The program emits the sampled velocity $(1/128,9/128,1/16)$ and position $(1/256
 
 #ref(3)[Klingenberg, Kreml, Mácha and Markfelder show nonuniqueness for multidimensional full Euler Riemann problems with shocks. #link("https://arxiv.org/abs/1912.13074")[arXiv 1912.13074]. The solution concept differs from the material model here.]
 #mini[Examples from the CAE directory · #mono("python -m solvers.horizon_shear --help") #linebreak()Contact test · #mono("python -m solvers.horizon --help")]
+
+#set text(size:11.9pt)
+#set par(leading:8.2pt,spacing:9pt)
+#show math.equation: set text(size:11.45pt)
+#sc(11, [When the elastic law loses stability])
+The launches of Sections 1–10 can hide an unstable material response. Freeze a prestrain and test the actual energy in Section 2. This changes the initial placement. We use $W=k e(F)+p/J$ with $J=det F>0$, $k,p>0$. Let $P$ denote the derivative of this *total* stored energy, including the pressure contribution. Cauchy stress is $P F^top/J$.
+
+#lead[Theorem 4.][For $F_0="diag"(a,b,b)$, $a>=b>0$, the minimum of $D^2 W(F_0)[u ⊗ n,u ⊗ n]$ over unit vectors is
+$ m = (2k)/3 (4 b^2 - a^2). $
+The material is strongly elliptic at $F_0$ precisely when $a<2b$. A distinct positive shear with zero tangential traction exists precisely when $a>2b$. At equality the minimum is zero and the pair of nonzero shears has not yet appeared.]
+
+#proof[Here $u ⊗ n$ denotes the dyad $u n^top$. The determinant is affine on this line. Write $Z=F_0 u$ and $d=b^2 u_1 n_1+a b(u_2 n_2+u_3 n_3)$. After subtracting $m$ the second derivative on unit directions equals
+$ 2k(a^2-b^2)(u_1^2+n_1^2) + (2k)/3 (Z dot n)^2 + (2p d^2)/(a b^2)^3. $
+All three terms vanish for $u=e_2,n=e_3$. Put $F_s=F_0+s e_2 e_3^top$. Its determinant stays $a b^2$ and direct expansion gives
+$ W(F_s)-W(F_0) = k/3 s^2 (s^2+4 b^2-a^2). $
+Differentiation along this line gives the second component of $P e_3$.]
+#verified("old_rate", "acoustic_formula", "sharp_coefficient", "material_boundary")
+
+== The load that holds both branches
+When $a>2b$, let $S^2=(a^2-4 b^2)/2$. The excess above the minimum is exactly $k(s^2-S^2)^2/3$. At either minimizer the nominal force on a unit reference face is $-a b q e_3$ with
+$ q = p/(a^2 b^4) + (2 k b^2)/a . $
+The factor $a b$ converts from current to reference area. Raising the pressure coefficient does not change the threshold. The minimizing shear preserves volume.
+#verified("axial_traction", "matched_wells", "recorded_threshold")
+
+#block(width:100%,height:101pt,fill:rgb("#f4f8f7"),inset:7pt)[
+  #let x(s) = (117 + 18*s)*1pt
+  #let y(s) = 69pt - calc.pow(s*s - 16,2)/4*1pt
+  #place(line(start:(12pt,69pt),end:(222pt,69pt),stroke:.6pt+rule))
+  #for s in (-4,0,4) {
+    place(line(start:(x(s),6pt),end:(x(s),69pt),stroke:.45pt+rule))
+    place(dx:x(s)-7pt,dy:71pt,box(width:14pt,align(center,mini(str(s)))))
+    place(dx:x(s)-2.4pt,dy:y(s)-2.4pt,circle(radius:2.4pt,fill:rust))
+  }
+  #for i in range(-110,110) {
+    let a=i/20
+    let b=(i+1)/20
+    place(line(start:(x(a),y(a)),end:(x(b),y(b)),stroke:(paint:teal,thickness:1.3pt,cap:"round")))
+  }
+  #place(dx:237pt,dy:6pt,block(width:186pt)[
+    #label[Energy above the minimum]
+    #tight[At $a=6,b=1,k=2/3$, the excess is $2(s^2-16)^2/9$. The middle state lies $512/9$ above the two minima. The horizontal coordinate is shear $s$.]
+  ])
+]
+#caption[Figure 2.][These states have the same volume. Only the two minima give the pressure in Section 12.]
+
+#sc(12, [What a grid cannot distinguish])
+Take $a=6,b=1,k=2/3,p=1$. Use all of reference space with $z=X_3$, solid for $z<0$, water for $0<z<1$ and gas for $z>1$. In both fluids set $k=0$. Let $h>0$ and define
+$ w(z)=4 h "dist"(min(z,0)/h,ZZ), quad
+  chi_± (X) = (6X_1, X_2 ± w(z), min(z,z/3)). $
+Both placements are continuous bijections. They agree on the entire fluid and every plane $z=m h$ for integer $m$. In the solid the two gradients have opposite shear entries of magnitude four almost everywhere.
+
+#table(columns:(1.1fr,0.55fr,1fr,1.1fr,2.1fr),align:center,stroke:none,inset:5pt,
+  fill:(x,y)=>if y==0 {tint} else if y==2 {rgb("#f5f7f8")},
+  [*Region*],[$J$],[*Density*],[$W$],[*Cauchy diagonal*],
+  [Solid], [6], [$64/27$], [$431/2$], [$(5183/36,-1/4,-1/4)$],
+  [Water], [2], [1], [$1/2$], [$(-1/4,-1/4,-1/4)$],
+  [Gas], [2], [$1/2$], [$1/2$], [$(-1/4,-1/4,-1/4)$])
+#caption[Table 2.][Reference densities are $128/9, 2, 1$. Stress, $J$ and energy are almost-everywhere quantities. The table does not assign a gradient at the folds.]
+
+== Stationary balance
+The common nominal traction is $P e_3=-3 e_3/2$. Tangential columns of $P$ can differ. They depend only on $z$, so the integral of each entry against the matching tangential derivative of a compactly supported $C^1$ test is zero. The normal column is constant. Lean proves all nine tests for the actual placement gradients. The two stationary configurations have different prestrains. This example imposes no outer wall and tests no uniqueness claim for the initial data of Section 7.
+#verified("tent_slopes", "place_gradient", "weak_layers", "layer_balance", "recorded_fields")
+
+#lead[Sharp ambiguity.][For the two candidates, the zero estimate minimizes the maximum error in displacement. Its worst error, $2h$, occurs at each solid midpoint. The corresponding shear error is four almost everywhere in the solid, independently of mesh width. The pair itself varies with $h$.]
+
+#block(width:100%,height:83pt,fill:rgb("#f4f8f7"),inset:6pt)[
+  #for i in range(4) {
+    let a=14pt+58pt*i
+    for (c,y) in ((teal,5pt),(rust,60pt)) {
+      place(line(start:(a,32.5pt),end:(a+29pt,y),stroke:1.3pt+c))
+      place(line(start:(a+29pt,y),end:(a+58pt,32.5pt),stroke:1.3pt+c))
+    }
+  }
+  #place(line(start:(14pt,32.5pt),end:(246pt,32.5pt),stroke:.65pt+rule))
+  #for i in range(5) {
+    place(dx:11.7pt+i*58pt,dy:30.2pt,circle(radius:2.3pt,fill:ink))
+  }
+  #place(dx:262pt,dy:4pt,block(width:166pt)[
+    #label[Four solid cells]
+    #tight[Both signed shifts hit every node. At each midpoint their separation is $4h$. The uncertainty radius is half this distance.]
+  ])
+]
+
+== An additional measurement
+Translate both local shears by $d>0$. The normal component is $N(s)=8(s^2-16)/9-3/2$. Under absolute noise $eta$ the candidates are distinguishable for every reading exactly when $eta<64d/9$. At equality their intervals touch. This is a local material test. A second fluid equilibrium is not required.
+#verified("unresolved_shapes", "hidden", "gradient_cost", "readout", "probe_sign")
+
+#sc(13, [A small load can hide a fast response])
+Return to the unsheared solid stretch $(6,1,1)$ in $-2<=z<=0$. The lower end is fixed. Above $z=0$ take two stationary fluid layers with stretch $(6,1,sqrt(3/283))$. Their common pressure is now $283/108$, giving nominal traction $-283 e_3/18$. The reference density in the solid remains $128/9$.
+
+#lead[Theorem 5.][For each $C>=0$, $epsilon>0$ and positive integers $r,q$ with $q<2r$, a smooth forced shear starts from rest, keeps $abs(s)<=epsilon$ and satisfies
+$ B<=epsilon, quad C B^r < v(1,-1)^q, quad
+ B=integral_0^1 max_(z in [-2,0]) (abs(f_2)+abs(f_3)) thin d t. $
+This excludes a uniform estimate of the final centre speed by a constant times $B^(r/q)$ for this family. In particular it excludes a linear estimate.]
+
+#proof[For $n>=1$ set $x=z+1$, $E=exp(n(t-1))$ and use a second-coordinate displacement
+$ w(t,z) = t^2 E/n^2 (1-x^2)^2 cos(n x), quad s=partial_z w, quad v=partial_t w. $
+At both ends $w,v,s$ vanish. Throughout the slab $J=6$ and
+$ P e_3=(0, 8/9 s^3-128/9 s, 8/9 s^2-283/18). $
+The exact equation $(128/9) w_(t t) e_2=partial_z (P e_3)+f$ therefore requires
+$ f_2 = 128/9 (w_(t t)+w_(z z)) - 8/3 s^2 w_(z z), quad f_3 = -16/9 s w_(z z). $
+The leading oscillatory terms cancel. Keeping the normal force gives $abs(s)<=5 E/n$, $abs(f_2)+abs(f_3)<=2048 E/n$. Integrating the spatial maximum gives $B<=2048/n^2$ while $v(1,-1)=(n+2)/n^2$. Take $n>=max(1,2048/epsilon,C 2048^r+1)$.]
+#verified("momentum", "contact", "placement_match", "force_bound", "integrated", "forced_response")
+
+== What changes between runs
+The time derivative of kinetic plus stored energy equals the spatial derivative of traction power plus $f_2 v$. Both ends have zero power. The external body forces vary. The example gives no nonuniqueness for fixed forcing and no instability claim for stronger norms controlling force derivatives.
+#verified("energy_balance", "fluid_value", "recorded_pulse", "no_linear")
+
+#table(columns:(1fr,1.4fr,1.35fr,1.1fr),align:center,stroke:none,inset:5pt,fill:(x,y)=>if y==0 {tint},
+  [$n$], [*Centre speed*], [*Cap on* $B$], [*Speed / cap*],
+  [2,048], [$1025/2097152$], [$1/2048$], [$1025/1024$],
+  [8,192], [$4097/33554432$], [$1/32768$], [$4097/1024$],
+  [32,768], [$16385/536870912$], [$1/524288$], [$16385/1024$])
+#caption[Table 3.][Both columns shrink. The last column still grows without bound. The cap uses the spatial maximum of the sum of the absolute force components at each time.]
+
+#sc(14, [A change that preserves dilation work])
+Put $I=F:F$, $j^3=J>0$, $D=I-3j^2$. The determinant inequality gives $D>=0$. Compare two frame-indifferent alternatives. With a tilde for the second, define
+$ W_+ = k(D+D^2/3)+p/J, quad tilde(W)= k I D/3+p/J. $
+Both agree with Section 2 in energy on pure dilations and in energy and tangential traction on simple shear at unit stretch. On that test the old nominal normal force exceeds the respective alternatives by $4k s^2/3$ and $2k s^2/3$. The second elastic term scales as the fourth power. Its full Piola work satisfies $tilde(P):F=4k I D/3-3p/J$, as required by the dilation argument. Neither alternative is a calibrated material for a specific specimen.
+#verified("pressure_test", "quartic_rate", "quartic_virial", "quartic_frame", "quartic_test")
+
+#lead[Theorem 6.][Let $k,p>=0$. Take any $F,G$ with $det F=j^3>0$, $det G=r^3>0$. Write $H=G-F$, $delta=r^3-j^3$, $A=2I/3-j^2>=j^2$, and
+$ L(H,delta)=k(2A F:H - (2I)/(3j) delta) - p/j^6 delta. $
+Then
+$ tilde(W)(G) - tilde(W)(F) - L(H,delta)
+   >= k A norm(H)^2 + (p delta^2)/(r^3 j^6). $
+The independent volume increment matters for general pairs.]
+
+#proof[Write $M=G:G$, $B=M-3r^2$, $x=r-j$. Subtract the pressure remainder and $k A norm(H)^2$. The residual is $k$ times the following sum when $x>=0$,
+$ (D-B-3j x)^2/3 + (2 x^3 D)/(3 j) + 2 j x^3 + B x^2. $
+For $x<=0$ it is $k$ times
+$ (M-I-3x(r+j)/2)^2/3 + ((-x)^3 (3r+j))/4 + (D x^2 (2r+j))/(3j). $
+Both identities follow by expansion. All terms are nonnegative.]
+#verified("excess_nonneg", "scalar_quartic", "quartic_support", "quartic_strong")
+
+== One coherent jump in a solid
+For $H=u n^top$ with unit normal $n$, $delta$ equals the determinant derivative at either endpoint. Swap and add the two estimates. Cauchy–Schwarz gives
+$ k(j^2+r^2) norm(H) <= norm((tilde(P)(G)-tilde(P)(F)) n). $
+At $k>0$ equal tractions imply equal gradients across this jump in the same material. This argument does not identify arbitrary gradients from a single traction.
+#verified("det_line", "quartic_error", "quartic_unique", "rank_one_monotone")
+
+#sc(15, [Bounds from thirteen cell integrals])
+Use a finite measure on three-dimensional reference labels in each cell. Constants $F,j,v$ give its reconstruction, $rho>0$ is reference density, and $k,p>=0$. The unresolved fields are $G,r,w$ with $r^3=det G>0$ almost everywhere. We assume measurable components and integrable energy. Define
+$ E(G,w) = rho/2 norm(w)^2 + tilde(W)(G). $
+Observe an upper bound $U$ for $integral E$ and the integrals
+$ m=integral 1, quad V=integral w, quad R=integral G, quad Z=integral det G. $
+There are thirteen field entries in addition to the measure and the energy cap. The determinant moment is an independent input. The observable lower estimate is
+$ L_0=m E(F,v) + rho v dot (V-m v) + L(R-m F, Z-m j^3). $
+
+#lead[Theorem 7.][Set $H=G-F$, $delta=r^3-j^3$ and let
+$ Q=integral (rho/2 norm(w-v)^2 + k A norm(H)^2 + (p delta^2)/(r^3 j^6)). $
+For $m,Z>0$ the data give a two-sided enclosure
+$ rho/(2m) norm(V-m v)^2 + (k A)/m norm(R-m F)^2
+  + (p (Z-m j^3)^2)/(Z j^6) <= Q <= U-L_0. $
+The gradient coefficient remains positive wherever $k>0$.]
+
+#proof[Use Theorem 6 pointwise, complete the velocity square and integrate. This also supplies integrability of the nonnegative error. Supporting each quadratic by its tangent at its mean gives the lower bound. For the pressure term support $delta^2/r^3$ by $2d delta - d^2 r^3$ with $d=(Z-m j^3)/Z$.]
+#verified("cell_integrable", "cell_bound_from_moments", "cell_consistency", "cells_bound")
+
+== Rejecting inconsistent measurements
+In addition to the interval test, require $U>=rho norm(V)^2/(2m)+p m^2/Z$. These necessary tests reject impossible data. They do not construct compatible fields. For a fluid the velocity and compression estimates survive even when gradient control disappears.
+#verified("cell_floor", "cell_minimum")
+
+== A conditional time estimate
+Let $B(t)$ sum the upper gaps $U-L_0$ over a finite grid. Suppose $B'$ exists and is bounded above by $sum integral rho(w-v) dot a$, after all boundary and internal work has been accounted for. Assume $g>=0$ continuous with $sum integral rho norm(a)^2 <= g^2$ and integrable power and cost. Then
+$ sqrt(2 sum Q(T)) <= sqrt(2 B(0)) + integral_0^T g(t) thin d t. $
+Cauchy–Schwarz bounds the squared power by $2 B g^2$. Differentiate $sqrt(2 B+epsilon^2)$ and let $epsilon$ tend to zero. A numerical scheme must establish the work inequality separately.
+#verified("power_sq", "growth", "propagated")
+
+#sc(16, [How close is the computable bound?])
+Take one unit cell with $rho=2,k=2/3,p=1$, $F="diag"(8,1,1)$, $j=2$ and $v=0$. Use $V=0,R=F,Z=8$. In equal halves take $s=±1/8$, $G=F+s e_2 e_3^top$ and $w=2s e_2$. A single energy calculation yields
+$ E(G,w)=6337/8+(2s)^2+80/3 s^2+2/9 s^4. $
+Only moments and the energy cap enter the enclosure. The two sample fields remain available for independent comparison.
+
+#table(columns:(1.6fr,1fr,1.4fr,1fr),align:center,stroke:none,inset:6pt,
+  fill:(x,y)=>if y==0 {tint},
+  [*Energy cap* $U$],[$L_0$],[*Bound* $U-L_0$],[*Sample* $Q$],
+  [$14609281/18432$],[$6337/8$],[$8833/18432$],[$23/48$])
+#caption[Table 4.][The difference is $1/18432$. All figures are rational values of integrals. No square root is applied to the reported error.]
+
+#lead[Sharpness for these observations.][On any probability space of labels with a measurable half, keep $G=F$ everywhere. Choose $w=±sqrt(8833/18432) e_2$ on the two halves. The thirteen field integrals and total energy stay fixed. This field reaches the computed upper bound. Hence it is the greatest error compatible with these observations. The witness has no imposed evolution equation.]
+#verified("measured_0", "sample_pair", "cell_attainment", "half_sign", "sharp_material_bound")
+
+== Relation to earlier results
+#ref(4)[Mihai and Neff gave #link("https://arxiv.org/abs/1611.01772")[three-dimensional constant-stress examples]. Neff and Mihai proved #link("https://arxiv.org/abs/1608.05247")[injectivity along rank-one lines] under strict rank-one convexity. Schweickert et al. exhibit the #link("https://arxiv.org/abs/1904.11358")[limits for general deformations]. Here Sections 11–12 compute the pressure, sampling loss and distinguishing load for the law of Section 2.]
+#ref(5)[Métivier studies #link("https://arxiv.org/abs/math/0611441")[hyperbolicity and instability]. Section 13 uses an explicit boundary-compatible nonlinear force and a specified input norm.]
+#ref(6)[Miroshnikov and Tzavaras give #link("https://arxiv.org/abs/1408.0820")[pre-shock convergence estimates]. Koumatos and Spirito prove #link("https://arxiv.org/abs/1707.08368")[weak–strong uniqueness under strong quasiconvexity]. Our estimate uses moments and a change of energy. It gives neither shock convergence nor general free-boundary existence.]
+
+#mini[Reproduce the tests in the CAE directory with #mono("python -m solvers.material") and #mono("python -m solvers.material_cells"). The generated Lean statements depend on the input measurements. Measurement accuracy and the Python implementation are outside the formal proof.]

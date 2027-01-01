@@ -339,3 +339,204 @@ theorem	module	declaration
 10. Double shear	free_result	Kasumi.FreeBoundary.double_shear_certificate
 10. Double shear	horizon_readout	Kasumi.FreeBoundary.Horizon.readout
 10. Double shear	horizon_snapshot	Kasumi.FreeBoundary.Horizon.checked_sample
+11. Stability threshold	material_common	Kasumi.FreeBoundary.Material.axial_jac
+11. Stability threshold	material_common	Kasumi.FreeBoundary.Material.axial_norm
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.segment_rate
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.strain_rate_at_origin
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.slope_rate_at_origin
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.elastic_second
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.full_second
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.det_dyad
+11. Stability threshold	material_hessian	Kasumi.FreeBoundary.Material.acoustic_formula
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.row_positive
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.matrix_positive
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.row_identity
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.determinant_bound
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.triple_bound
+14. Constitutive comparison	material_volume	Kasumi.FreeBoundary.Material.excess_nonneg
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.slope_square
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.axial_slope
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.axial_extension
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.axial_contraction
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.axial_determinant_slope
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.axial_acoustic
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.acoustic_lower
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.acoustic_attainment
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.sharp_coefficient
+11. Stability threshold	material_acoustic	Kasumi.FreeBoundary.Material.elliptic_iff
+14. Constitutive comparison	material_support	Kasumi.FreeBoundary.Material.contract_remainder
+14. Constitutive comparison	material_support	Kasumi.FreeBoundary.Material.excess_remainder
+14. Constitutive comparison	material_support	Kasumi.FreeBoundary.Material.support_remainder
+14. Constitutive comparison	material_support	Kasumi.FreeBoundary.Material.support
+14. Constitutive comparison	material_support	Kasumi.FreeBoundary.Material.strong_support
+14. Constitutive comparison	material_potential	Kasumi.FreeBoundary.Material.plus_contract
+14. Constitutive comparison	material_potential	Kasumi.FreeBoundary.Material.cube_rate
+14. Constitutive comparison	material_potential	Kasumi.FreeBoundary.Material.plus_rate
+11. Stability threshold	material_stress	Kasumi.FreeBoundary.Material.work_split
+11. Stability threshold	material_stress	Kasumi.FreeBoundary.Material.old_rate
+11. Stability threshold	material_stress	Kasumi.FreeBoundary.Material.stress_form
+11. Stability threshold	material_stress	Kasumi.FreeBoundary.Material.axial_traction
+11. Stability threshold	material_stress	Kasumi.FreeBoundary.Material.axial_well
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.det_line
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.rank_one_support
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.rank_one_monotone
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.lifted_frame
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.same_dilation
+14. Constitutive comparison	material_repair	Kasumi.FreeBoundary.Material.pressure_test
+11. Stability threshold	material_transition	Kasumi.FreeBoundary.Material.branch_iff
+11. Stability threshold	material_transition	Kasumi.FreeBoundary.Material.matched_wells
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.lattice_lipschitz
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_continuous
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_flat
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_grid
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_bounds
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_peak
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_branch
+12. Static layers	material_tent	Kasumi.FreeBoundary.Material.tent_slopes
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.height_continuous
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.place_continuous
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.height_bijective
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.place_bijective
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.height_derivative
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.place_gradient
+12. Static layers	material_profile	Kasumi.FreeBoundary.Material.lift_ae
+12. Static layers	material_weak	Kasumi.FreeBoundary.Material.weak_layers
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.slab_jac
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.axial_balance
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.prescribed_iff
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.slab_energy
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.slab_stress
+12. Static layers	material_layer	Kasumi.FreeBoundary.Material.liquid_values
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.signed_error
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.minimax
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.gradient_minimax
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.probe_gap
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.probe_iff
+12. Static layers	material_minimax	Kasumi.FreeBoundary.Material.probe_sign
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.reverse_branches
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.choice_measurable
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.choice_bounded
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.choice_normal
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.layer_data
+12. Static layers	material_equilibrium	Kasumi.FreeBoundary.Material.layer_balance
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.shear_entry
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.equilibrium
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.same_grid
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.gradient_cost
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.hidden
+12. Static layers	material_identify	Kasumi.FreeBoundary.Material.readout
+13. Forced motion	material_pulse	Kasumi.FreeBoundary.Material.Pulse.centre
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.bounded_product
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.cut_bounds
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.mode_bounds
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.envelope_bounds
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.gain_bound
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.strain_bound
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.curvature_bound
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.cancelled_bound
+13. Forced motion	material_estimate	Kasumi.FreeBoundary.Material.Pulse.force_bound
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.cut_rate
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.cut_second
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.mode_rate
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.mode_second
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.gain_rate
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.gain_second
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.time_kinematic
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.time_accel
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.space_slope
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.space_curve
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.traction_value
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.momentum
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.initial
+13. Forced motion	material_motion	Kasumi.FreeBoundary.Material.Pulse.boundary
+13. Forced motion	material_force	Kasumi.FreeBoundary.Material.Pulse.time_shear
+13. Forced motion	material_force	Kasumi.FreeBoundary.Material.Pulse.space_speed
+13. Forced motion	material_force	Kasumi.FreeBoundary.Material.Pulse.density_rate
+13. Forced motion	material_force	Kasumi.FreeBoundary.Material.Pulse.energy_balance
+13. Forced motion	material_force	Kasumi.FreeBoundary.Material.Pulse.boundary_power
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.fluid_positive
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.fluid_jac
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.fluid_value
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.contact
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.layer_gradient
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.solid_gradient
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.fluid_gradient
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.placement_match
+13. Forced motion	material_faces	Kasumi.FreeBoundary.Material.Pulse.still
+13. Forced motion	material_mass	Kasumi.FreeBoundary.Material.Pulse.spatial_upper
+13. Forced motion	material_mass	Kasumi.FreeBoundary.Material.Pulse.integrated
+13. Forced motion	material_loss	Kasumi.FreeBoundary.Material.Pulse.loss
+13. Forced motion	material_loss	Kasumi.FreeBoundary.Material.Pulse.no_linear
+14. Constitutive comparison	material_quartic	Kasumi.FreeBoundary.Material.quartic_pressure
+14. Constitutive comparison	material_quartic	Kasumi.FreeBoundary.Material.scalar_quartic
+14. Constitutive comparison	material_quartic	Kasumi.FreeBoundary.Material.quartic_support
+14. Constitutive comparison	material_quartic	Kasumi.FreeBoundary.Material.quartic_lower
+14. Constitutive comparison	material_quartic	Kasumi.FreeBoundary.Material.quartic_strong
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_contract
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_rate
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_virial
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_frame
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_dilation
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_test
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.traction_work
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.traction_error
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.traction_injective
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_monotone
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_error
+14. Constitutive comparison	material_compatible	Kasumi.FreeBoundary.Material.quartic_unique
+16. Measurements	material_record	Kasumi.FreeBoundary.Material.Record.checked_material
+16. Measurements	material_replay	Kasumi.FreeBoundary.Material.recorded_threshold
+16. Measurements	material_replay	Kasumi.FreeBoundary.Material.recorded_fields
+16. Measurements	material_replay	Kasumi.FreeBoundary.Material.recorded_probe
+16. Measurements	material_replay	Kasumi.FreeBoundary.Material.recorded_pulse
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_kinetic
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_support
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_measurable
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_integrable
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_bound
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cells_bound
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_moment_const
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_moment_scale
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_moment_add
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_moment_sub
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_moment_sum
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_prediction
+15. Moment bounds	material_cell	Kasumi.FreeBoundary.Material.cell_bound_from_moments
+15. Moment bounds	material_work	Kasumi.FreeBoundary.Material.work_square
+15. Moment bounds	material_work	Kasumi.FreeBoundary.Material.work_pointwise
+15. Moment bounds	material_work	Kasumi.FreeBoundary.Material.power_bound
+15. Moment bounds	material_work	Kasumi.FreeBoundary.Material.work_bound
+15. Moment bounds	material_work	Kasumi.FreeBoundary.Material.power_sq
+15. Moment bounds	material_evolution	Kasumi.FreeBoundary.Material.growth
+15. Moment bounds	material_budget	Kasumi.FreeBoundary.Material.observable
+15. Moment bounds	material_budget	Kasumi.FreeBoundary.Material.propagated
+16. Measurements	material_reading	Kasumi.FreeBoundary.Material.test_energy
+16. Measurements	material_reading	Kasumi.FreeBoundary.Material.test_coefficients
+16. Measurements	material_reading	Kasumi.FreeBoundary.Material.moment_example
+16. Measurements	material_measurements	Kasumi.FreeBoundary.Material.measured_0
+16. Measurements	material_measurements	Kasumi.FreeBoundary.Material.measured_total
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_domain
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_velocity
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_constant
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_observation
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_fluctuation
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.sign_integrals
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.cell_attainment
+16. Measurements	material_attain	Kasumi.FreeBoundary.Material.half_sign
+16. Measurements	material_sharp	Kasumi.FreeBoundary.Material.sample_pair
+16. Measurements	material_sharp	Kasumi.FreeBoundary.Material.indistinguishable
+16. Measurements	material_sharp	Kasumi.FreeBoundary.Material.observed_bound
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_integral
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_scale
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_add
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_sum
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_ratio
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_square
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.minor_velocity
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.cell_floor
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.cell_minimum
+15. Moment bounds	material_floor	Kasumi.FreeBoundary.Material.cell_consistency
+11. Stability threshold	free_result	Kasumi.FreeBoundary.material_boundary
+12. Static layers	free_result	Kasumi.FreeBoundary.unresolved_shapes
+13. Forced motion	free_result	Kasumi.FreeBoundary.forced_response
+16. Measurements	free_result	Kasumi.FreeBoundary.sharp_material_bound

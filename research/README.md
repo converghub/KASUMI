@@ -26,9 +26,11 @@
 
 ## 三次元の自由界面と変形固体
 
+**軸方向の伸びが横方向の2倍で、現行の固体則は強楕円性を失います。** [そのとき格子に何が見えるか](records/free_result/material.html)を調べ、3次元の全方向での最小係数、追加測定の識別条件、強制運動の安定性の限界を導きました。4次同次の弾性項を持つ改良候補では、速度・変形勾配・行列式の積分値とエネルギー上限から、[セル内部の重み付き誤差を挟む定理と上限の達成例](records/free_result/README.md#伸長による不安定化と誤差保証)を証明しました。
+
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全10ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L66) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全16ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L70) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 

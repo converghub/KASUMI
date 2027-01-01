@@ -2,9 +2,13 @@ import free_geometry
 import free_benchmark
 import horizon_snapshot
 import horizon_touch
+import material_replay
+import material_sharp
+import material_floor
 
 /-! Launch, uniqueness, first contact and two sharp reconstructions for
-the same three-dimensional material balance. Competitors may accelerate. -/
+the same three-dimensional material balance. The last part studies the
+constitutive law, compatible prestrains, forcing and a separate repair. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -101,6 +105,61 @@ theorem double_shear_certificate :
       ‖g.vel (1/2) x - m.vel (1/2) x‖ = 1/256 :=
   ⟨⟨_,launch (Shear.data submerged 1) (by norm_num [dilation])⟩,fun _ h => sharp_demo h⟩
 
+open Material
+
+/-- A single ratio separates stability of the undeviated stretch
+from the onset of the pair of shears. The critical case satisfies neither. -/
+theorem material_boundary {a b k p : ℝ} (hk : 0 < k) (hp : 0 < p)
+    (hb : 0 < b) (hab : b ≤ a) :
+    (StronglyElliptic k p (axial a b 0) ↔ a < 2*b) ∧
+    ((∃ s : ℝ, 0 < s ∧ first k p (axial a b s) 1 2 = 0) ↔ 2*b < a) :=
+  ⟨elliptic_iff hk hp hb hab,branch_iff (hb.trans_le hab) hb hk p⟩
+
+/-- Same sampled placement, same local energy and stress off the folds,
+but a nonzero minimax radius at the sampled spacing. -/
+theorem unresolved_shapes :
+    let w := tent Record.step
+    Equilibrium w ∧ Equilibrium (-w) ∧
+    (∀ X : Vec, (0 ≤ X 2 ∨ ∃ m : ℤ, X 2 = m*Record.step) →
+      place w X = place (-w) X) ∧
+    (∀ est : ℝ → ℝ, ∃ z ∈ Icc (-Record.step) 0,
+      Record.position_error ≤ max |est z - w z| |est z - -(w z)|) ∧
+    (∀ᵐ X : Vec, X 2 < 0 → ∀ q, Record.gradient_error ≤
+      max |q - grad w X 1 2| |q - grad (-w) X 1 2|) := by
+  have hp : 0 < Record.step := by norm_num [Record.step]
+  obtain ⟨h₁,h₂,h₃,_,h₄⟩ := hidden hp
+  refine ⟨h₁,h₂,h₃,?_,?_⟩
+  · rw [show Record.position_error = 2*Record.step by norm_num [Record.position_error,Record.step]]
+    exact h₄
+  · exact (gradient_cost hp).mono fun _ h hx => (h hx).2
+
+open Material.Pulse
+/-- The loads in the nonlinear momentum equation are measured in the
+time integral of the spatial maximum. They are different for each pulse. -/
+theorem forced_response {r q : ℕ} (hq : q < 2*r) {C ε : ℝ} (hc : 0 ≤ C) (he : 0 < ε) :
+    ∃ n : ℝ, 1 ≤ n ∧ mass n ≤ ε ∧ C*(mass n)^r < (speed n 1 (-1))^q ∧
+      (∀ t ∈ Icc (0:ℝ) 1, ∀ z ∈ Icc (-2:ℝ) 0, |slope n t z| ≤ ε) ∧
+      (∀ z, shift n 0 z = 0 ∧ speed n 0 z = 0 ∧ slope n 0 z = 0) ∧
+      (∀ t z, z = -2 ∨ z = 0 → traction n t z = fluidTraction ∧ power n t z = 0) ∧
+      (∀ t z, ∀ i : Axis, HasDerivAt (fun x => traction n t x i)
+        ((![0,128/9 * accel n t z,0] : Vec) i - (![0,forceY n t z,forceZ n t z] : Vec) i) z) ∧
+      (∀ t z, ∃ u, HasDerivAt (power n t) u z ∧
+        HasDerivAt (fun x => energy n x z) (u + forceY n t z * speed n t z) t) := by
+  obtain ⟨n,hn,hs,hm,hl⟩ := loss hq hc he
+  exact ⟨n,hn,hm,hl,hs,initial n,fun t z hz =>
+    ⟨(Material.Pulse.contact n t z hz).1,(Material.Pulse.contact n t z hz).2.1⟩,momentum n,energy_balance n⟩
+
+/-- For the recorded cell, the computed bound is a maximum over
+all kinematic fields with those observations, even with the measure fixed. -/
+theorem sharp_material_bound {μ : Measure Vec} [IsProbabilityMeasure μ] {s : Set Vec}
+    (hs : MeasurableSet s) (hm : μ.real s = 1/2) :
+    IsGreatest {D : ℝ | ∃ c : Cell, c.μ = μ ∧ SameData c ∧
+      (∫ x, cellError c x ∂c.μ) = D} (8833/18432) := by
+  obtain ⟨c,hc,he,_,hi⟩ := indistinguishable hs hm
+  refine ⟨⟨c,hc,he,hi⟩,?_⟩
+  rintro _ ⟨d,_,hd,rfl⟩
+  exact observed_bound hd
+
 end Kasumi.FreeBoundary
 end
 #print axioms Kasumi.FreeBoundary.must_change
@@ -109,3 +168,7 @@ end
 #print axioms Kasumi.FreeBoundary.well_posed_iff
 #print axioms Kasumi.FreeBoundary.contact_alternatives
 #print axioms Kasumi.FreeBoundary.double_shear_certificate
+#print axioms Kasumi.FreeBoundary.material_boundary
+#print axioms Kasumi.FreeBoundary.unresolved_shapes
+#print axioms Kasumi.FreeBoundary.forced_response
+#print axioms Kasumi.FreeBoundary.sharp_material_bound
