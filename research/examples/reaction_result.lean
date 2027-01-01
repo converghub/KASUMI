@@ -16,13 +16,19 @@ import bath_positive
 import bath_enclose
 import bath_certificate
 import bath_lag_step
+import bath_work_step
+import bath_selection
+import bath_return
+import bath_reverse
+import bath_guarantee
+import bath_window
 
 /-! The continuum equation is tested both at a fixed configuration and
 on an initial time interval. A separate longitudinal weak formulation
 continues through two transmissions. A second experiment releases a
 compressed solid and follows the resulting rarefaction and gas shock. A slipping interface transmits a shear pulse driven by the
 same contact pressure. A second shear law includes gas inertia and
-thermal feedback. The separate finite grid has an inlet and
+thermal feedback. A relative normal mode extracts mechanical work from the same reservoir. The separate finite grid has an inlet and
 thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
@@ -196,6 +202,111 @@ theorem thermal_comparison (d : Branch) :
   exact ⟨u,v,h,hv,distinct h hv,by positivity,fun _ => feedback_gap h hv,
     fun _ hβ _ hw => stronger_curl hβ hw hv⟩
 
+/-- The base release is selected once. Both faces, all five production
+terms, the reservoir and the spatial vorticity use the same trajectory. -/
+theorem coupled_piston (d : Branch) {β : ℝ} (hβ : β ∈ slab) :
+    ∃ q u, Piston d β q u ∧
+    (∀ p v, Piston d β p v → EqOn q p slab ∧ Coincide u v) ∧
+    (∀ t ∈ slab, Function.Injective (advanced d u (shift q t) t) ∧
+      axis d (shift q t) t edge = surfaceAt d t - shift q t ∧
+      axis d (shift q t) t 0 = contactU d*t + shift q t ∧
+      mass u t = 8/15 ∧
+      remaining d q u t + kinetic q t = shockInput d t + dragH u t +
+        fluidH (relaxation d β q u) u t + solidH (relaxation d β q u) u t + slipH (mix d) u t ∧
+      (∫ s in (0:ℝ)..t, 2 * pressureInc d q u s * q s) = kinetic q t) ∧
+    (∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt (shift q) (q t) t ∧
+      HasDerivAt q (2 * pressureInc d q u t) t ∧ 0 < pressureInc d q u t ∧ 0 < q t ∧
+      0 < shift q t) ∧
+    ShiftedCurl d u (shift q (1/16)) ∧
+    deriv (sectionV u) (originX d) = probeCurl (waterV u (1/16)) (originX d) ∧
+    (∃ z, Covers d z ∧ axialChange d z + storeE u 1 - 32/315 + kinetic q 1 +
+      (shockInput d 1 + dragH u 1 + fluidH (relaxation d β q u) u 1 +
+        solidH (relaxation d β q u) u 1 + slipH (mix d) u 1 -
+        (∫ s in (0:ℝ)..1, 2 * pressureInc d q u s * q s)) = axialSupply) ∧
+    0 < shockInput d 1 ∧ 0 < dragH u 1 ∧ 0 < fluidH (relaxation d β q u) u 1 ∧
+    0 < solidH (relaxation d β q u) u 1 ∧ 0 < slipH (mix d) u 1 := by
+  obtain ⟨q,u,h⟩ := cycle_exists (mix_range d) hβ (shockInput_cont d) (packet_fits _)
+  have hs (t : ℝ) (ht : t ∈ slab) : 0 ≤ shift q t :=
+    intervalIntegral.integral_nonneg ht.1 (fun _ hx => (cycle_range h ⟨hx.1,hx.2.trans ht.2⟩).1)
+  obtain ⟨z,hz⟩ := Antiplane.covered d
+  refine ⟨q,u,h,fun _ _ => cycle_unique (mix_range d) hβ (shockInput_cont d) (packet_fits _) h,
+    ?_,fun _ ht => pressure_motion hβ h ht,shifted_curl hβ h.rays (hs _ (by norm_num [slab])),
+    measured_curl hβ h.rays,⟨z,hz,piston_energy hβ h hz⟩,all_positive hβ h.rays⟩
+  intro t ht
+  obtain ⟨hi,hf,hc⟩ := advanced_motion d u (hs t ht) ht
+  rw [contact_trace d ht] at hc
+  obtain ⟨hm,he⟩ := piston_meter h ht
+  exact ⟨hi,hf,hc,hm,he,pressure_work hβ h ht⟩
+
+theorem piston_comparison (d : Branch) {β : ℝ} (hb : β ∈ Ioc (0:ℝ) 1) :
+    ∃ q u v, Piston d β q u ∧ Experiment d β v ∧
+    (∀ t ∈ slab, coeff d β v t - relaxation d β q u t ∈
+      Icc (β * kinetic q t/128) (7*β * kinetic q t/128)) ∧
+    (0 < kinetic q 1 ∧ Near u v (kinetic q 1 / 8)) ∧
+    ShiftedCurl d u (shift q (1/16)) ∧ CurlJump d v ∧
+    ∀ H : ℝ, 0 < H →
+      let a := shift q (1/16)
+      let r := deriv (sectionV v) (originX d)
+      let s := deriv (sectionV u) (originX d)
+      0 < (-s)*4*a/(H*(H+4*a)) ∧
+        (-s)*4*a/(H*(H+4*a)) < s/(H+4*a) - r/H ∧ s/(H+4*a) < 0 := by
+  have hβ : β ∈ slab := ⟨hb.1.le,hb.2⟩
+  obtain ⟨q,u,h,_,_,_,hc,_⟩ := coupled_piston d hβ
+  obtain ⟨v,k,_,_,_,hv,_⟩ := coupled_thermal d hβ
+  exact ⟨q,u,v,h,k,fun _ ht => rate_drop hβ h k ht,work_feedback hβ h k,hc,hv,
+    fun _ hH => spatial_curl_drop hb h k hH⟩
+
+/-- The pressure closure cannot select between distinct, dissipative
+normal release branches. The observation time lies in the unit slab. -/
+theorem piston_ambiguity {β : ℝ} (hβ : β ∈ slab) :
+    let D := contactU Release.direct - contactU low
+    let t := min 1 (8*D)
+    ∃ q u p v, Piston low β q u ∧ Piston Release.direct β p v ∧
+      (∀ d : Branch, ∀ V F, Transmission.weighted V F (pattern d edge) 0 =
+        Transmission.weighted V F (start edge) 0) ∧
+      (∀ X, axis low (shift q 0) 0 X = axis Release.direct (shift p 0) 0 X) ∧
+      (∀ i, ∀ x ∈ slab, u i 0 x = v i 0 x) ∧ q 0 = 0 ∧ p 0 = 0 ∧
+      0 < t ∧ ∀ y : ℝ, 0 < D*t/4 ∧ D*t/4 ≤
+        max |y-axis Release.direct (shift p t) t 0| |y-axis low (shift q t) t 0| := by
+  obtain ⟨q,u,h,_⟩ := coupled_piston low hβ
+  obtain ⟨p,v,k,_⟩ := coupled_piston Release.direct hβ
+  have hd : low < Release.direct := show (0.6:ℝ) < 0.68 by norm_num
+  have hp := sub_pos.mpr (velocity_strict hd)
+  have ht : 0 < min 1 (8*(contactU Release.direct - contactU low)) := lt_min one_pos (by positivity)
+  refine ⟨q,u,p,v,h,k,fun d => common_trace d edge,?_,?_,?_,?_,ht,
+    contact_uncertainty hβ h k ⟨ht,le_rfl⟩⟩
+  · intro X
+    simp only [axis,shift,intervalIntegral.integral_same,same_initial_position]
+  · intro i x hx
+    rw [h.rays.initial i x hx,k.rays.initial i x hx]
+  · rw [piston_push hβ h ⟨le_rfl,zero_le_one⟩]; simp
+  · rw [piston_push hβ k ⟨le_rfl,zero_le_one⟩]; simp
+
+/-- The same two initial traces lead to opposite terminal orderings with and
+without normal work. No common prediction or reading within the indicated
+radius can cover both outputs when normal work is active, even with different gains. -/
+theorem reversed_observation {y β γ : ℝ} (hy : y ∈ Icc 0.6 0.601) (hβ : β ∈ slab) (hγ : γ ∈ slab) :
+    ∃ q u p v, Piston Release.direct β q u ∧ Piston (split y hy) γ p v ∧
+      (∀ d : Branch, ∀ V F, Transmission.weighted V F (pattern d edge) 0 =
+        Transmission.weighted V F (start edge) 0) ∧
+      (∀ X, axis Release.direct (shift q 0) 0 X = axis (split y hy) (shift p 0) 0 X) ∧
+      (∀ i, ∀ x ∈ slab, u i 0 x = v i 0 x) ∧ q 0 = 0 ∧ p 0 = 0 ∧
+      0.000014 < surfaceAt Release.direct 1 - surfaceAt (split y hy) 1 ∧
+      0.000028 < axis (split y hy) (shift p 1) 1 edge - axis Release.direct (shift q 1) 1 edge ∧
+      ∀ z : ℝ, 0.000014 <
+        max |z-axis (split y hy) (shift p 1) 1 edge| |z-axis Release.direct (shift q 1) 1 edge| := by
+  obtain ⟨q,u,h,_⟩ := coupled_piston Release.direct hβ
+  obtain ⟨p,v,k,_⟩ := coupled_piston (split y hy) hγ
+  obtain ⟨hb,ha⟩ := surface_reversal hy hβ hγ h k
+  refine ⟨q,u,p,v,h,k,fun d => common_trace d edge,?_,?_,?_,?_,hb,ha,fun z => ?_⟩
+  · intro X
+    simp only [axis,shift,intervalIntegral.integral_same,same_initial_position]
+  · intro i x hx
+    rw [h.rays.initial i x hx,k.rays.initial i x hx]
+  · rw [piston_push hβ h ⟨le_rfl,zero_le_one⟩]; simp
+  · rw [piston_push hγ k ⟨le_rfl,zero_le_one⟩]; simp
+  · exact lt_of_lt_of_le (by linarith only [ha]) (two_values z)
+
 end Bath
 
 namespace Reaction.Coupling
@@ -251,5 +362,9 @@ end
 #print axioms Kasumi.Antiplane.coupled_sample
 #print axioms Kasumi.Bath.coupled_thermal
 #print axioms Kasumi.Bath.thermal_comparison
+#print axioms Kasumi.Bath.coupled_piston
+#print axioms Kasumi.Bath.piston_comparison
+#print axioms Kasumi.Bath.piston_ambiguity
+#print axioms Kasumi.Bath.reversed_observation
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

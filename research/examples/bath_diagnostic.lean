@@ -35,8 +35,8 @@ theorem probe_deriv (f : ℝ → ℝ) (X : ℝ) :
   unfold probeCurl
   ring
 
-theorem measured_curl {d : Branch} {β : ℝ} {u : Flow}
-    (hβ : β ∈ slab) (h : Experiment d β u) :
+theorem measured_curl {d : Branch} {β : ℝ} {u : Flow} {A : ℝ → ℝ}
+    (hβ : β ∈ slab) (h : PacketRun d β A u) :
     deriv (sectionV u) (originX d) = probeCurl (waterV u (1/16)) (originX d) := by
   have hc : Continuous (fun X : ℝ => 1+2*X) := by fun_prop
   have hh : ∀ᶠ X in 𝓝 (originX d), 1+2*X ∈ Ioo (0.87:ℝ) 0.925 :=

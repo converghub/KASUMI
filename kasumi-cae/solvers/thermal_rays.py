@@ -72,15 +72,19 @@ class Axial(NamedTuple):
         return self.solid * t + self.water * water + self.gas * gas
 
 
-def _axial():
-    data = release.solve()["direct"]
+def _axial(data=None):
+    if data is None:
+        data = release.solve()["direct"]
     layer = data["thin_layer"]
     waves = data["waves"]
+    solid = _interval(waves["release"]["loss_rate"])
+    if "compression" in waves:
+        solid += _interval(waves["compression"]["loss_rate"])
     a = Axial(
         _interval(data["pressure"]),
         _interval(layer["impact_time"]),
         _interval(waves["water"]["loss_rate"]),
-        _interval(waves["release"]["loss_rate"]),
+        solid,
         _interval(layer["gas_shock"]["loss_rate"]),
         _interval(layer["total_loss"]),
         antiplane._axial_change(data),
@@ -470,8 +474,7 @@ def _profile(cells, nodes):
     return out
 
 
-def solve(cells=256, *, point=None, profile=None):
-    """Return continuum enclosures for the two thermal interventions."""
+def _validate_observation(cells, point, profile):
     if type(cells) is not int or not 2 <= cells <= 2048:
         raise ValueError("格子数は2〜2048の整数で指定してください。")
     if point is not None:
@@ -484,6 +487,12 @@ def solve(cells=256, *, point=None, profile=None):
         profile = rational(profile)
         if not 0 <= profile <= 1:
             raise ValueError("断面の時刻を0〜1で指定してください。")
+    return point, profile
+
+
+def solve(cells=256, *, point=None, profile=None):
+    """Return continuum enclosures for the two thermal interventions."""
+    point, profile = _validate_observation(cells, point, profile)
     with precision(256):
         return _solve(cells, _axial(), point, profile)
 

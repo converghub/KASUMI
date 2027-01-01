@@ -7,20 +7,20 @@ noncomputable section
 namespace Kasumi.Bath
 open Set MeasureTheory Kasumi.Antiplane
 
-variable {d : Release.Branch} {β r t : ℝ} {u : Flow} {w x : Fin 6 → ℝ}
+variable {d : Release.Branch} {β r t : ℝ} {u : Flow} {A : ℝ → ℝ} {w x : Fin 6 → ℝ}
 
-theorem weighted_paths (h : Experiment d β u) (j : Idx)
+theorem weighted_paths (h : PacketRun d β A u) (j : Idx)
     (ht : t ∈ slab) (y : Fin 6 → ℝ) (hy : ∀ i, y i ∈ Icc t 1)
     (hp : (∑ i, w i * packet j (y i-t)) = 0)
     (hf : ∀ s ∈ Icc 0 t,
-      |∑ i, w i * drive β (shockInput d) packet u j s (y i-t+s)| ≤ r) :
+      |∑ i, w i * drive β A packet u j s (y i-t+s)| ≤ r) :
     |∑ i, w i * u j t (y i)| ≤ t*r := by
   have ht₀ : (0:ℝ) ∈ slab := ⟨le_rfl,zero_le_one⟩
   have ht₁ : 0+t ≤ 1 := by simpa using ht.2
   have hx (i : Fin 6) : y i-t ∈ slab :=
     ⟨sub_nonneg.mpr (hy i).1,(sub_le_self _ ht.1).trans (hy i).2⟩
   have hj (i : Fin 6) : y i-t+t ≤ 1 := by simpa using (hy i).2
-  let F (i : Fin 6) (s : ℝ) := w i * drive β (shockInput d) packet u j (0+s) (y i-t+s)
+  let F (i : Fin 6) (s : ℝ) := w i * drive β A packet u j (0+s) (y i-t+s)
   have he (i : Fin 6) : (∫ s in (0:ℝ)..t, F i s) =
       w i * u j t (y i) - w i * packet j (y i-t) := by
     unfold F
@@ -43,18 +43,18 @@ def WeightedCone (u : Flow) (w x : Fin 6 → ℝ) (r : ℝ) : Prop :=
 
 theorem weighted_drives (hβ : β ∈ slab) (hw : WeightedCone u w x r)
     (ht : t ∈ slab) (a : ℝ) (ha : ∀ i, x i+a ∈ Icc t (1-t)) :
-    |∑ i, w i * drive β (shockInput d) packet u 2 t (x i+a)| ≤ r/8 ∧
-    |∑ i, w i * drive β (shockInput d) packet u 3 t (1-(x i+a))| ≤ r/8 := by
+    |∑ i, w i * drive β A packet u 2 t (x i+a)| ≤ r/8 ∧
+    |∑ i, w i * drive β A packet u 3 t (1-(x i+a))| ≤ r/8 := by
   obtain ⟨hp,hq⟩ := hw _ ht _ ha
   have hb {p q : ℝ} (hl : |p| ≤ r) (hr : |q| ≤ r) :
-      |coeff d β u t * (p-q)| ≤ r/8 := by
-    rw [abs_mul,abs_of_pos (rate_pos hβ d u t)]
+      |rateK β A packet u t * (p-q)| ≤ r/8 := by
+    rw [abs_mul,abs_of_nonneg (le_trans (by norm_num) (rate_window hβ A packet u t).1)]
     have hd := (abs_sub _ _).trans (add_le_add hl hr)
-    linarith only [mul_le_mul (rate_window hβ (shockInput d) packet u t).2 hd
+    linarith only [mul_le_mul (rate_window hβ A packet u t).2 hd
       (abs_nonneg _) (by norm_num)]
   have hs (p q : Fin 6 → ℝ) :
-      (∑ i, w i * (coeff d β u t * (p i-q i))) =
-        coeff d β u t * ((∑ i, w i * p i)-(∑ i, w i * q i)) := by
+      (∑ i, w i * (rateK β A packet u t * (p i-q i))) =
+        rateK β A packet u t * ((∑ i, w i * p i)-(∑ i, w i * q i)) := by
     rw [← Finset.sum_sub_distrib,Finset.mul_sum]
     exact Finset.sum_congr rfl (fun i _ => by ring)
   simp only [drive,source,show flipRay 2 = 3 from rfl,show flipRay 3 = 2 from rfl,
@@ -63,7 +63,7 @@ theorem weighted_drives (hβ : β ∈ slab) (hw : WeightedCone u w x r)
     hs (fun i => u 2 t (x i+a)) (fun i => u 3 t (1-(x i+a)))]
   exact ⟨hb hq hp,hb hp hq⟩
 
-theorem weighted_iterate (hβ : β ∈ slab) (h : Experiment d β u)
+theorem weighted_iterate (hβ : β ∈ slab) (h : PacketRun d β A u)
     (hp : ∀ a : ℝ, (∑ i, w i * pulse (x i + a)) = 0) (n : ℕ) :
     WeightedCone u w x ((∑ i, |w i|)*(1/2)^n) := by
   induction n with
@@ -98,7 +98,7 @@ theorem weighted_iterate (hβ : β ∈ slab) (h : Experiment d β u)
       · change (∑ i, w i * pulse (x i+a-t)) = 0
         simpa only [← add_sub_assoc] using hp (a-t)
       · intro s hst
-        have hd := (weighted_drives (d := d) hβ ih (hs hst) (a-t+s)
+        have hd := (weighted_drives (A := A) hβ ih (hs hst) (a-t+s)
           (fun i => by constructor <;> linarith only [(ha i).1,(ha i).2,hst.2])).1
         simpa only [← add_assoc,← add_sub_assoc] using hd
     · apply le_trans _ hb
@@ -110,12 +110,12 @@ theorem weighted_iterate (hβ : β ∈ slab) (h : Experiment d β u)
           ring
         simp only [he,hp]
       · intro s hst
-        have hd := (weighted_drives (d := d) hβ ih (hs hst) (a+t-s)
+        have hd := (weighted_drives (A := A) hβ ih (hs hst) (a+t-s)
           (fun i => by constructor <;> linarith only [(ha i).1,(ha i).2,hst.2])).2
         have he (i : Fin 6) : 1-(x i+(a+t-s)) = 1-(x i+a)-t+s := by ring
         simpa only [he] using hd
 
-theorem water_linear (hβ : β ∈ slab) (h : Experiment d β u) (w x : Fin 6 → ℝ)
+theorem water_linear (hβ : β ∈ slab) (h : PacketRun d β A u) (w x : Fin 6 → ℝ)
     (hx : ∀ i, x i ∈ Set.Icc (0.87:ℝ) 0.925)
     (hp : ∀ a : ℝ, (∑ i, w i * pulse (x i + a)) = 0) :
     (∑ i, w i * waterV u (1/16) (x i)) = 0 := by

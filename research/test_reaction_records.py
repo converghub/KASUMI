@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 1032
+    new_count = 1120
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -252,6 +252,32 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "bath_diagnostic": ("bath_crossing",),
         "bath_amplification": ("bath_cone", "bath_packet", "bath_diagnostic"),
         "bath_lag_step": ("bath_amplification",),
+        "bath_input": ("bath_response",),
+        "bath_pressure": ("bath_input", "bath_ode"),
+        "bath_stroke": ("bath_fixed",),
+        "bath_cycle": ("bath_pressure", "bath_stroke", "bath_motion"),
+        "bath_work_step": ("bath_cycle",),
+        "bath_piston": ("bath_cycle", "bath_positive"),
+        "bath_shape": ("bath_crossing",),
+        "bath_contact": ("bath_heat", "release_shear"),
+        "bath_selection": ("bath_piston", "bath_shape", "bath_contact"),
+        "bath_prefix": ("bath_input",),
+        "bath_return": ("bath_prefix", "bath_piston", "bath_amplification"),
+        "bath_opening": ("bath_selection",),
+        "bath_emission": ("bath_piston",),
+        "bath_storage": ("bath_piston",),
+        "bath_scatter": ("bath_piston",),
+        "bath_independent": ("bath_emission", "bath_storage", "bath_opening"),
+        "bath_reverse": (
+            "bath_opening",
+            "bath_emission",
+            "bath_storage",
+            "bath_scatter",
+            "bath_independent",
+            "release_decision",
+        ),
+        "bath_guarantee": ("bath_certificate", "bath_piston", "bath_shape"),
+        "bath_window": ("bath_selection",),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -271,6 +297,12 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "bath_enclose",
             "bath_certificate",
             "bath_lag_step",
+            "bath_work_step",
+            "bath_selection",
+            "bath_return",
+            "bath_reverse",
+            "bath_guarantee",
+            "bath_window",
         ),
     }
 
@@ -319,6 +351,21 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "coupled_sample",
             "coupled_thermal",
             "thermal_comparison",
+            "coupled_piston",
+            "piston_comparison",
+            "piston_ambiguity",
+            "reversed_observation",
+            "surface_reversal",
+            "independent_drives",
+            "piston_reconstruction",
+            "piston_window",
+            "reading_radius",
+            "cycle_residual",
+            "pressure_work",
+            "pressure_motion",
+            "spatial_curl_drop",
+            "contact_uncertainty",
+            "piston_work_step",
             "reconstruction",
             "contact_laws",
             "thermal_curl",
@@ -330,7 +377,9 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         ):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
-        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"])
+        self.assertEqual(
+            figures, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+        )
 
     def test_continuum_sample(self):
         root = Path(__file__).resolve().parent
@@ -572,6 +621,192 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         self.assertEqual(vtk, (self.records / "thermal.vtk").read_bytes())
         self.assertIn(b"CELLS 1202 10818\n", vtk)
         self.assertIn(b"POINTS 4820 double\n", vtk)
+
+    def test_independent_gains_and_surface_order(self):
+        report = self.run_record("thermal_order", "piston_order.json", "--cells", "400")
+        self.assertTrue(report["reversal_certified"])
+        self.assertEqual(report["gain"], ["0", "1"])
+        self.assertEqual(report["intermediate"], ["0.6", "0.601"])
+        before, after = report["without_work"], report["with_work"]
+        for row, key, lo, hi in (
+            (before, "direct_minus_split", "0.00001451", "0.00002127"),
+            (after, "split_minus_direct", "0.00019254", "0.00027463"),
+        ):
+            a, b = map(Fraction, row[key])
+            self.assertLess(Fraction(lo), a)
+            self.assertLessEqual(a, b)
+            self.assertLess(b, Fraction(hi))
+        margin = Fraction(after["half_gap_lower"])
+        self.assertGreater(margin, Fraction("0.000096273"))
+        self.assertLessEqual(
+            2 * margin, Fraction(after["split"][0]) - Fraction(after["direct"][1])
+        )
+
+    def test_surface_order_resolution(self):
+        cae = Path(__file__).resolve().parents[1] / "kasumi-cae"
+        for n, expected, lo, hi in (
+            (32, False, "-135.19", "605.44"),
+            (64, True, "45.99", "422.18"),
+        ):
+            with self.subTest(cells=n):
+                sample = json.loads(
+                    subprocess.check_output(
+                        [
+                            sys.executable,
+                            "-B",
+                            "-W",
+                            "error",
+                            "-m",
+                            "solvers.thermal_order",
+                            "--cells",
+                            str(n),
+                        ],
+                        cwd=cae,
+                    )
+                )
+                self.assertEqual(sample["reversal_certified"], expected)
+                a, b = map(Fraction, sample["with_work"]["split_minus_direct"])
+                self.assertLess(Fraction(lo), 10**6 * a)
+                self.assertLess(10**6 * b, Fraction(hi))
+                self.assertEqual(a > 0, expected)
+                self.assertGreater(b, 0)
+
+    def test_pressure_work_and_observations(self):
+        report = self.run_record(
+            "thermal_piston",
+            "piston.json",
+            "--cells",
+            "400",
+            "--point",
+            "1/2",
+            "1/3",
+            "--profile",
+            "1/16",
+        )
+        baseline = json.loads((self.records / "thermal.json").read_text())
+        curve = report["history"]
+        end = curve[-1]
+        turn = report["curl"]
+        self.assertEqual(len(curve), 401)
+        self.assertEqual(report["pressure"], baseline["pressure"])
+        self.assertEqual(report["impact_time"], baseline["impact_time"])
+        self.assertEqual(end["heat"]["shock"], baseline["hot"]["heat"]["shock"])
+        self.assertEqual(turn["origin"], baseline["curl"]["X"])
+        self.assertEqual(turn["shift"], curve[25]["shift"])
+        self.assertEqual(turn["time"], report["profile"]["time"])
+        self.assertEqual(report["profile"]["x"], baseline["profile"]["x"])
+        self.assertEqual(report["point"]["time"], "1/2")
+        self.assertEqual(report["point"]["x"], "1/3")
+        self.assertEqual(set(end["heat"]), {"shock", "drag", "fluid", "solid", "slip"})
+        for j, row in enumerate(curve):
+            self.assertEqual(Fraction(row["time"]), Fraction(j, 400))
+            for k in ("theta", "kinetic", "speed", "shift", "pressure_increment"):
+                self.assertEqual(Fraction(row[k][0]) > 0, j > 0)
+            gross = tuple(map(Fraction, row["gross"]))
+            loss = tuple(
+                sum(Fraction(pair[i]) for pair in row["heat"].values()) for i in (0, 1)
+            )
+            remaining = tuple(
+                Fraction(row["theta"][i]) + Fraction(row["kinetic"][i]) for i in (0, 1)
+            )
+            self.assertLessEqual(
+                max(loss[0], gross[0], remaining[0]),
+                min(loss[1], gross[1], remaining[1]),
+            )
+
+        # Rounded-out enclosures in Table 13 and Sections 41–44.
+        def covers(pair, minimum, maximum):
+            a, b = map(Fraction, pair)
+            self.assertLessEqual(Fraction(minimum), a)
+            self.assertLessEqual(a, b)
+            self.assertLessEqual(b, Fraction(maximum))
+
+        for key, lo, hi in (
+            ("shock", ".02937", ".02938"),
+            ("fluid", ".00182", ".00194"),
+            ("drag", ".02470", ".02506"),
+            ("solid", ".00047", ".00050"),
+            ("slip", ".02448", ".02484"),
+        ):
+            covers(end["heat"][key], lo, hi)
+        covers(end["pressure_increment"], ".00505", ".00511")
+        covers(end["theta"], ".08086", ".08165")
+        covers(end["shift"], ".00149256", ".00152111")
+        covers(report["rate_drop"], "9.948e-8", "7.1796e-7")
+        for key, maximum in (("work_balance", "4.44e-7"), ("balance", "8.03e-4")):
+            covers(report[key], "-" + maximum, maximum)
+            self.assertLessEqual(Fraction(report[key][0]), 0)
+            self.assertGreaterEqual(Fraction(report[key][1]), 0)
+        radii = report["time_radius"]
+        self.assertEqual(report["point"]["time_interval"], ["199/400", "1/2"])
+        self.assertEqual(report["profile"]["time_interval"], ["3/50", "1/16"])
+        for key, bound in (
+            ("shock", "36.77"),
+            ("drag", "174.00"),
+            ("fluid", "57.11"),
+            ("solid", "10.93"),
+            ("slip", "172.73"),
+            ("surface", "127.41"),
+            ("contact", "100.72"),
+            ("theta", "441.87"),
+            ("shift", "20.56"),
+            ("kinetic", "0.261"),
+            ("speed", "51.34"),
+            ("pressure_increment", "27.62"),
+        ):
+            self.assertLess(10**6 * Fraction(radii[key]), Fraction(bound))
+        for key in (
+            "surface",
+            "speed",
+            "shift",
+            "kinetic",
+            "gross",
+            "shock",
+            "drag",
+            "fluid",
+            "solid",
+            "slip",
+        ):
+            # Positions and all cumulative channels are monotone on every
+            # complete time strip. Check the worst printed box independently.
+            pairs = [row["heat"].get(key, row.get(key)) for row in curve]
+            if key == "surface":
+                pairs.reverse()
+            full = max(
+                Fraction(pairs[i + 1][1]) - Fraction(pairs[i][0]) for i in range(400)
+            )
+            self.assertLessEqual(full, 2 * Fraction(radii[key]))
+            self.assertLessEqual(2 * Fraction(radii[key]) - full, Fraction("1e-25"))
+        self.assertLess(Fraction(report["ray_radius"]), Fraction(".004326"))
+        self.assertLess(Fraction(report["traction_radius"]), Fraction(".008652"))
+        for side, other, bound in (
+            ("left", "upstream", "1.1278e-6"),
+            ("right", "downstream", "1.3465e-6"),
+        ):
+            # Separate trace intervals overlap. Subtracting them would
+            # lose the strict sign proved by the joint comparison.
+            a, b = map(Fraction, turn[side])
+            c, d = map(Fraction, baseline["curl"]["hot"][other])
+            self.assertLess(max(a, c), min(b, d))
+            self.assertGreater(Fraction(turn["reduction_lower"][side]), Fraction(bound))
+        vtk = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-W",
+                "error",
+                "-m",
+                "solvers.thermal_vtk",
+                "--piston",
+                "--cells",
+                "400",
+            ],
+            cwd=Path(__file__).resolve().parents[1] / "kasumi-cae",
+        )
+        self.assertEqual(vtk, (self.records / "piston.vtk").read_bytes())
+        self.assertIn(b"CELLS 1202 10818\n", vtk)
+        self.assertIn(b"POINTS 4820 double\n", vtk)
+        self.assertIn(b"pressure_increment 1 1 double", vtk)
 
     def test_sampled_shear(self):
         report = self.run_record(

@@ -12,15 +12,19 @@ open Kasumi.Antiplane
 open Kasumi.Release
 
 def mix (d : Branch) := contactP d / (1+contactP d)
+/-- Packet estimates use the uniform rate window even when the effective
+heat input deducts work from the gross shock contribution. -/
+abbrev PacketRun (d : Branch) (β : ℝ) (A : ℝ → ℝ) (u : Flow) :=
+  Response (mix d) β A packet u
 abbrev Experiment (d : Branch) (β : ℝ) (u : Flow) :=
-  Response (mix d) β (shockInput d) packet u
+  PacketRun d β (shockInput d) u
 abbrev temp (d : Branch) (u : Flow) := heatIn (shockInput d) packet u
 abbrev coeff (d : Branch) (β : ℝ) (u : Flow) := rateK β (shockInput d) packet u
 def losses (d : Branch) (β : ℝ) (u : Flow) (t : ℝ) :=
   shockInput d t + dragH u t + fluidH (coeff d β u) u t +
     solidH (coeff d β u) u t + slipH (mix d) u t
 
-variable {d : Branch} {u : Flow} {β t : ℝ}
+variable {d : Branch} {A : ℝ → ℝ} {u : Flow} {β t : ℝ}
 
 theorem mix_interval (d : Branch) : mix d ∈ Ioo (1/2:ℝ) 1 := by
   have hp : 1 < contactP d := (post (bracket d)).2.1
@@ -30,7 +34,7 @@ theorem mix_interval (d : Branch) : mix d ∈ Ioo (1/2:ℝ) 1 := by
 theorem mix_range (d : Branch) : mix d ∈ slab :=
   ⟨(by linarith only [(mix_interval d).1]),(mix_interval d).2.le⟩
 
-theorem zero_store (h : Experiment d β u) :
+theorem zero_store (h : PacketRun d β A u) :
     storeE u 0 = startE packet ∧ mass u 0 = 8/15 := by
   unfold storeE startE mass
   constructor
@@ -58,9 +62,12 @@ theorem meter (h : Experiment d β u) (ht : t ∈ slab) :
 theorem rate_pos (hβ : β ∈ slab) (d : Branch) (u : Flow) (t : ℝ) :
     0 < coeff d β u t := lt_of_lt_of_le (by norm_num) (rate_window hβ _ _ _ _).1
 
-theorem temp_range (hβ : β ∈ slab) (h : Experiment d β u) (ht : t ∈ slab) :
+/-- Gross heat uses the shock contribution even when the kinetic rate
+depends on another input. These bounds concern gross heat only. -/
+theorem temp_range (hβ : β ∈ slab) (h : PacketRun d β A u) (ht : t ∈ slab) :
     temp d u t ∈ Ico (shockInput d t) 1 := by
-  have h₁ := energy_falls h.solves (mix_range d) (fun r _ => (rate_pos hβ d u r).le)
+  have h₁ := energy_falls h.solves (mix_range d)
+    (fun r _ => le_trans (by norm_num) (rate_window hβ A packet u r).1)
     (show 0 ∈ slab from ⟨le_rfl,zero_le_one⟩) ht ht.1
   have h₂ : 0 ≤ storeE u t := Finset.sum_nonneg fun _ _ =>
     intervalIntegral.integral_nonneg zero_le_one fun _ _ => by positivity
@@ -74,10 +81,11 @@ theorem actual_rate (hβ : β ∈ slab) (h : Experiment d β u) (ht : t ∈ slab
   unfold coeff rateK clip
   rw [min_eq_right (temp_range hβ h ht).2.le,max_eq_right ha]
 
-theorem temp_grows (hβ : β ∈ slab) (h : Experiment d β u) :
+theorem temp_grows (hβ : β ∈ slab) (h : PacketRun d β A u) :
     StrictMonoOn (temp d u) slab := by
   intro s hs t ht hst
-  have hc := energy_falls h.solves (mix_range d) (fun r _ => (rate_pos hβ d u r).le)
+  have hc := energy_falls h.solves (mix_range d)
+    (fun r _ => le_trans (by norm_num) (rate_window hβ A packet u r).1)
   unfold temp heatIn
   linarith only [shockInput_strict d hst,hc hs ht hst.le]
 
@@ -87,11 +95,11 @@ theorem total_work (h : Experiment d β u) {z : Transmission.Probe} (hz : Covers
   rw [← he,temp,heatIn,packet_energy,shockInput_one]
   linarith only [axial_work hz]
 
-theorem bounded_drive (hβ : β ∈ slab) (h : Experiment d β u) :
-    Controlled (drive β (shockInput d) packet u) (1/8) :=
+theorem bounded_drive (hβ : β ∈ slab) (h : PacketRun d β A u) :
+    Controlled (drive β A packet u) (1/8) :=
   drive_size hβ _ _ (solution_bound (mix_range d) hβ (packet_fits _) h)
 
-theorem foot (hβ : β ∈ slab) (h : Experiment d β u)
+theorem foot (hβ : β ∈ slab) (h : PacketRun d β A u)
     (i : Idx) (ht : t ∈ slab) {x : ℝ} (hx : x ∈ Icc t 1) :
     |u i t x-packet i (x-t)| ≤ t/8 := by
   have ha := tube_forward (run_system h) (bounded_drive hβ h) le_rfl ht.1

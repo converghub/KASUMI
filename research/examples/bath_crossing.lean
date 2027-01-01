@@ -11,9 +11,9 @@ open Kasumi.Antiplane
 
 open Kasumi.Release Kasumi.Transmission
 
-variable {d : Branch} {β : ℝ} {u : Flow}
+variable {d : Branch} {β : ℝ} {u : Flow} {A : ℝ → ℝ}
 
-theorem exact_quartic (hβ : β ∈ slab) (h : Experiment d β u)
+theorem exact_quartic (hβ : β ∈ slab) (h : PacketRun d β A u)
     (x : ℝ) (hx : x ∈ Icc (0.87:ℝ) 0.925) :
     quartic (waterV u (1/16)) x = waterV u (1/16) x := by
   have hk : ∀ i, knots x i ∈ Icc (0.87:ℝ) 0.925 := by
@@ -56,7 +56,7 @@ def CurlJump (d : Branch) (u : Flow) : Prop :=
 
 /-- The coefficient need only be spatially uniform. No derivative
 of a numerical reconstruction enters the jump. -/
-theorem thermal_curl (hβ : β ∈ slab) (h : Experiment d β u) : CurlJump d u := by
+theorem thermal_curl (hβ : β ∈ slab) (h : PacketRun d β A u) : CurlJump d u := by
   let X := originX d
   have hx : 1+2*X ∈ Ioo (0.87:ℝ) 0.925 := inside_packet d
   have hz : X ∈ Ioo edge 0 := by

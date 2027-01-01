@@ -4,6 +4,11 @@ Extrude the three layers across two unit reference directions. Axial
 geometry uses the midpoint branch for display. The shear solution supplies
 the actual characteristic cells, end nodes and time slabs. In particular,
 the geometry integrates velocity from every slab up to the snapshot.
+
+With --piston the axial placement includes the opening mode. The field
+pressure_increment is the magnitude of the additional opposed face loads,
+separate from the base_pressure cell samples. The t1 fields are terminal
+totals or readings. Other fields are evaluated at the displayed time.
 """
 
 import argparse
@@ -13,16 +18,16 @@ from fractions import Fraction as Q
 import numpy as np
 
 from . import antiplane_vtk as vtk
-from . import release
+from . import release, thermal_piston
 from . import thermal_rays as rays
 from .impact_interval import I, precision
 
 TIME = Q(1, 16)
 
 
-def _record(row, key, box):
+def _record(row, key, box, *, center=None):
     """The radius includes conversion of the central value to binary64."""
-    value = float(box.mid)
+    value = float(box.mid if center is None else center)
     row[key] = value
     row[key + "_radius"] = vtk._upper(max(Q(value) - box.lo, box.hi - Q(value)))
     return value
@@ -63,24 +68,63 @@ class _Frame:
         return (a + c) / 2, c - a
 
 
-def snapshot(cells=400):
+def snapshot(cells=400, *, piston=False):
     if type(cells) is not int or not 16 <= cells <= 2048 or cells % 16:
         raise ValueError(
             "時刻1/16を節点に置くため、16〜2048の16の倍数を指定してください。"
         )
     with precision(256):
         frame = _Frame(cells)
-        axial = rays._axial()
+        branch = release.solve()["direct"]
+        axial = rays._axial(branch)
+        if piston:
+            report = thermal_piston._solve(cells, axial, branch, capture=frame.observe)
+            return _mesh(
+                frame, axial, report, branch, sample=report["history"][cells // 16]
+            )
         report = rays._solve(cells, axial, None, None, capture=frame.observe)
-        return _mesh(frame, axial, report, release.solve()["direct"])
+        return _mesh(frame, axial, report, branch)
 
 
-def _mesh(frame, axial, report, branch):
+def _shape(x):
+    return max(-1, min(1, 1 + 4 * x))
+
+
+def _piston_fields(info, sample, report, axial, waves, opening):
+    # Match the visible vertices exactly while covering the true position
+    # intervals, including the uncertainty in each axial wave speed.
+    solid = TIME * rays._interval(waves["release"]["speed"])
+    for key, box in (
+        ("surface_x", rays._interval(sample["surface"])),
+        ("slip_x", rays._interval(sample["contact"])),
+        ("water_shock_x", rays._interval(report["curl"]["position"])),
+        ("solid_front_x", release.J0 * solid + TIME * release.U0 + opening),
+    ):
+        _record(info, key, box, center=info[key])
+    _record(info, "base_contact_pressure", axial.pressure)
+    for side, key in (("upstream", "left"), ("downstream", "right")):
+        _record(info, "omega_" + side, rays._interval(report["curl"][key]))
+    for prefix, reading in (("", sample), ("t1_", report["history"][-1])):
+        for key, box in reading["heat"].items():
+            _record(info, prefix + key, rays._interval(box))
+        for key in ("gross", "theta", "kinetic", "pressure_increment", "rate"):
+            _record(info, prefix + key, rays._interval(reading[key]))
+        for key in ("shift", "speed"):
+            _record(info, prefix + "normal_" + key, rays._interval(reading[key]))
+    for key in ("work", "work_balance", "rate_drop"):
+        _record(info, "t1_" + key, rays._interval(report[key]))
+    _record(info, "t1_residual", rays._interval(report["balance"]))
+
+
+def _mesh(frame, axial, report, branch, *, sample=None):
     waves = branch["waves"]
     water = TIME * axial.front.mid
     solid = TIME * vtk._mid(waves["release"]["speed"])
     contact = rays._interval(branch["interface_displacement"])
     p0 = release._pressure(release.J0)
+    if sample is not None:
+        opening = rays._interval(sample["shift"])
+        speed_x = rays._interval(sample["speed"])
 
     def normal(x):
         if x <= water:
@@ -92,23 +136,32 @@ def _mesh(frame, axial, report, branch):
 
     def axis(x):
         j, u, _ = normal(x)
-        return j.mid * x + TIME * u.mid
+        base = j.mid * x + TIME * u.mid
+        return base if sample is None else base + opening.mid * _shape(x)
 
     info = {
         "time": TIME,
         "cells_per_layer": frame.n,
-        "surface_x": vtk.SURFACE,
-        "water_shock_x": water,
+        "surface_x": axis(vtk.SURFACE),
+        "water_shock_x": axis(water),
         "slip_x": axis(Q(0)),
         "solid_front_x": axis(solid),
     }
-    for side in ("upstream", "downstream"):
-        for mode, name in (("hot", "omega_"), ("hot_minus_frozen", "omega_change_")):
-            _record(info, name + side, rays._interval(report["curl"][mode][side]))
-    for key, box in report["hot"]["heat"].items():
-        _record(info, "t1_" + key, rays._interval(box))
-        _record(info, "t1_change_" + key, rays._interval(report["heat_change"][key]))
-    _record(info, "t1_residual", rays._interval(report["hot"]["balance"]))
+    if sample is not None:
+        _piston_fields(info, sample, report, axial, waves, opening)
+    else:
+        for side in ("upstream", "downstream"):
+            for mode, name in (
+                ("hot", "omega_"),
+                ("hot_minus_frozen", "omega_change_"),
+            ):
+                _record(info, name + side, rays._interval(report["curl"][mode][side]))
+        for key, box in report["hot"]["heat"].items():
+            _record(info, "t1_" + key, rays._interval(box))
+            _record(
+                info, "t1_change_" + key, rays._interval(report["heat_change"][key])
+            )
+        _record(info, "t1_residual", rays._interval(report["hot"]["balance"]))
     _record(
         info, "gas_water_power", (frame.pair(0, Q(1))[0] - frame.pair(1, Q(0))[0]) ** 2
     )
@@ -143,14 +196,16 @@ def _mesh(frame, axial, report, branch):
                 left = (previous - start) / length
                 j, u, p = normal(mid)
                 speed, stress = frame.pair(layer, (left + y) / 2)
-                row = {
-                    "material": layer + 1,
-                    "label_X": mid,
-                    "stretch": j.mid,
-                    "pressure": p.mid,
-                }
+                row = {"material": layer + 1, "label_X": mid}
+                if sample is not None:
+                    _record(row, "stretch", j + 4 * opening if layer == 1 else j)
+                    _record(row, "base_pressure", p)
+                    vx = _record(row, "velocity_x", u + speed_x * _shape(mid))
+                else:
+                    row.update(stretch=j.mid, pressure=p.mid)
+                    vx = u.mid
                 v = _record(row, "velocity_y", speed)
-                row["velocity"] = (u.mid, v, 0)
+                row["velocity"] = (vx, v, 0)
                 _record(row, "shear_stress", stress)
                 _record(row, "relaxation_density", frame.rate * stress**2 / length)
                 _record(row, "shift_left", frame.shift(layer, left))
@@ -167,9 +222,12 @@ def _mesh(frame, axial, report, branch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cells", type=int, default=400)
+    parser.add_argument(
+        "--piston", action="store_true", help="熱による両面の法線運動を含める"
+    )
     args = parser.parse_args()
     try:
-        sys.stdout.write(snapshot(args.cells))
+        sys.stdout.write(snapshot(args.cells, piston=args.piston))
     except (ValueError, ArithmeticError) as exc:
         parser.error(str(exc))
 
