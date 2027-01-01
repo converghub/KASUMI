@@ -7,12 +7,12 @@ noncomputable section
 namespace Kasumi.Bath
 open Set MeasureTheory Kasumi.Antiplane Kasumi.Release
 
-variable {d : Branch} {β t y a e : ℝ} {u : Flow} {R L : Field}
+variable {d : Branch} {A : ℝ → ℝ} {β t y a e : ℝ} {u : Flow} {R L : Field}
 
-theorem cone_ray (hβ : β ∈ slab) (h : Experiment d β u) (i : Idx)
+theorem cone_ray (hβ : β ∈ slab) (h : PacketRun d β A u) (i : Idx)
     (ht : t ∈ slab) (ha : 0 ≤ a) (hb : a+t ≤ 1) {P Q : ℝ → ℝ}
     (hp : Continuous P) (hq : Continuous Q) (h₀ : P 0 = packet i a)
-    (hd : ∀ s ∈ slab, HasDerivAt P (coeff d β u s * (Q s-P s)) s)
+    (hd : ∀ s ∈ slab, HasDerivAt P (rateK β A packet u s * (Q s-P s)) s)
     (he : ∀ s ∈ Icc 0 t, |u i s (a+s)-P s| ≤ e ∧
       |u (flipRay i) s (1-(a+s))-Q s| ≤ e) :
     |u i t (a+t)-P t| ≤ t*(e/8) := by
@@ -21,7 +21,7 @@ theorem cone_ray (hβ : β ∈ slab) (h : Experiment d β u) (i : Idx)
   have ht' : 0+t ≤ 1 := by simpa using ht.2
   have hi := (ray_slice ((run_system h).cont i) hs hx ht' hb).intervalIntegrable_of_Icc
     (μ := volume) ht.1
-  have hj : IntervalIntegrable (fun s => coeff d β u s * (Q s-P s)) volume 0 t :=
+  have hj : IntervalIntegrable (fun s => rateK β A packet u s * (Q s-P s)) volume 0 t :=
     ((h.solves.rate.mono (Icc_subset_Icc_right ht.2)).mul
       (hq.sub hp).continuousOn).intervalIntegrable_of_Icc ht.1
   have hk := intervalIntegral.integral_eq_sub_of_hasDerivAt (f := P)
@@ -32,9 +32,9 @@ theorem cone_ray (hβ : β ∈ slab) (h : Experiment d β u) (i : Idx)
     intro s hst
     obtain ⟨h₁,h₂⟩ := he s hst
     simp only [drive,source,zero_add,coeff,← mul_sub]
-    rw [sub_sub_sub_comm,abs_mul,abs_of_pos (rate_pos hβ d u s)]
+    rw [sub_sub_sub_comm,abs_mul,abs_of_pos (lt_of_lt_of_le (by norm_num) (rate_window hβ A packet u s).1)]
     have hu := (abs_sub _ _).trans (add_le_add h₂ h₁)
-    linarith only [mul_le_mul (rate_window hβ (shockInput d) packet u s).2 hu
+    linarith only [mul_le_mul (rate_window hβ A packet u s).2 hu
       (abs_nonneg _) (by norm_num)])
   rw [← (run_system h).along i 0 hs a hx t ht ht' hb,hk,h₀,h.initial i a hx,
     sub_zero,zero_add,sub_sub_sub_cancel_right] at hm
@@ -44,7 +44,7 @@ def ConeBound (u : Flow) (R L : Field) (e : ℝ) :=
   ∀ t ∈ slab, ∀ y ∈ Icc t (1-t),
     |u 2 t y-R t y| ≤ e ∧ |u 3 t (1-y)-L t y| ≤ e
 
-theorem cone_bound (hβ : β ∈ slab) (h : Experiment d β u) (hR : Cts R) (hL : Cts L) :
+theorem cone_bound (hβ : β ∈ slab) (h : PacketRun d β A u) (hR : Cts R) (hL : Cts L) :
     ∃ M : ℝ, 0 ≤ M ∧ ConeBound u R L M := by
   have hc : IsCompact (slab ×ˢ slab) := isCompact_Icc.prod isCompact_Icc
   obtain ⟨m,hm⟩ := hc.exists_bound_of_continuousOn hR.continuousOn
@@ -63,12 +63,12 @@ theorem cone_bound (hβ : β ∈ slab) (h : Experiment d β u) (hR : Cts R) (hL 
       ⟨sub_nonneg.mpr hy'.2,sub_le_self _ hy'.1⟩)
       ((hq.trans (le_abs_self _)).trans (le_max_right _ _)))⟩
 
-theorem cone_shrink (hβ : β ∈ slab) (h : Experiment d β u)
+theorem cone_shrink (hβ : β ∈ slab) (h : PacketRun d β A u)
     (hR : Cts R) (hL : Cts L) (r0 : ∀ y, R 0 y = pulse y) (l0 : ∀ y, L 0 y = pulse y)
     (r : ∀ y : ℝ, ∀ s ∈ slab, HasDerivAt (fun z => R z (y+z))
-      (coeff d β u s * (L s (y+s)-R s (y+s))) s)
+      (rateK β A packet u s * (L s (y+s)-R s (y+s))) s)
     (l : ∀ y : ℝ, ∀ s ∈ slab, HasDerivAt (fun z => L z (y-z))
-      (coeff d β u s * (R s (y-s)-L s (y-s))) s)
+      (rateK β A packet u s * (R s (y-s)-L s (y-s))) s)
     (he : 0 ≤ e) (hE : ConeBound u R L e) : ConeBound u R L (e/2) := by
   intro t ht y hy
   have hm : t*(e/8) ≤ e/2 := by
@@ -102,12 +102,12 @@ theorem cone_shrink (hβ : β ∈ slab) (h : Experiment d β u)
         exact ⟨hp.2,hp.1⟩)
     simpa only [sub_add_cancel,add_sub_cancel_right] using hd.trans hm
 
-theorem water_local (hβ : β ∈ slab) (h : Experiment d β u)
+theorem water_local (hβ : β ∈ slab) (h : PacketRun d β A u)
     (hR : Cts R) (hL : Cts L) (r0 : ∀ y, R 0 y = pulse y) (l0 : ∀ y, L 0 y = pulse y)
     (r : ∀ y : ℝ, ∀ s ∈ slab, HasDerivAt (fun z => R z (y+z))
-      (coeff d β u s * (L s (y+s)-R s (y+s))) s)
+      (rateK β A packet u s * (L s (y+s)-R s (y+s))) s)
     (l : ∀ y : ℝ, ∀ s ∈ slab, HasDerivAt (fun z => L z (y-z))
-      (coeff d β u s * (R s (y-s)-L s (y-s))) s)
+      (rateK β A packet u s * (R s (y-s)-L s (y-s))) s)
     (ht : t ∈ slab) (hy : y ∈ Icc t (1-t)) :
     u 2 t y = R t y ∧ u 3 t (1-y) = L t y := by
   obtain ⟨M,hM,h₀⟩ := cone_bound hβ h hR hL

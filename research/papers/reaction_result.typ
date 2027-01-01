@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Scope.][A compressed solid can produce different water levels from identical data. Sections 34–40 show how heating strengthens vorticity at a shock in a layered flow. The three-dimensional tank is a separate calculation.]
+#lead[Scope.][A compressed solid can produce different water levels from identical data. In layered flow, heat speeds up shear relaxation. Pressure work reduces shock vorticity and reverses the surface ordering. The tank is a separate grid study.]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 195 modules with 1415 named source theorems, including 1032 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 214 modules with 1503 named source theorems, including 1120 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -1098,6 +1098,208 @@ Across the entire slab each heated ray has an interval width below 0.00866. At t
 
 At $T$ the deformed mesh has 1,202 hexahedra. We integrate transverse velocity ranges over 25 steps. The two shift intervals are disjoint at each sliding face. The displayed chords and cell secants serve only for visualization. The one-sided vorticities above use the actual wave geometry.
 
-Lean checks the real equations and interval rules. We test the integer code and endpoints separately. Feedback into normal pressure, arbitrary geometry and the three-dimensional tank remain outside this theorem.
+Lean checks the real equations and interval rules. We test the integer code and endpoints separately. The next calculation adds a pressure load. The three-dimensional tank remains separate.
 
 #verified("clock_step", "probe_difference", "coupled_thermal", "thermal_comparison")
+
+#set text(size:12.7pt)
+#set par(leading:9.6pt,spacing:11pt)
+#sc(41,[Pressure work and the joint solution])
+Let the shared reservoir move two opposing faces. Each carries a relative mass of $1/2$. Their additional velocities are $-q,q$ and the applied loads are $-pi,pi$. Denote the opening on one side by $a(t)=integral_0^t q(s) dif s$. This is a reduced mechanical coordinate. The longitudinal release, the five loss laws and the contact scattering parameters stay as in Sections 34–35.
+
+Write $L=A+E(0)-E(t)$ for gross heat. Subtract the kinetic energy $K=q^2/2$ before computing either load or relaxation. With $C$ the projection onto $[0,1]$, set
+$ theta=L-K, quad pi=C(theta)/16, quad q'=2pi, quad q(0)=0, quad k=(1+beta C(theta))/32. $
+
+#lead[Theorem 27.][For every continuous input, gain, scattering ratio and compatible initial profile of Theorem 23, the six rays and $q$ have a unique continuous solution on the unit slab. For the packet and branch-dependent shock input of Theorem 22, the projection is inactive and all five heat inputs are positive at time one.]
+
+== Why the same heat cannot be spent twice
+#proof[Two prescribed inputs within $r$ in supremum norm give a ray difference $m≤m/2+r/16$, since the change in rate at fixed rays is at most $r/32$ and each jump is at most two. Thus $m≤r/8$. The energy difference is at most $6m$, giving a bound $7r/4$ on the temperature difference. For a trial speed $w$, solve Theorem 23 with input $A-C(w)^2/2$. This input is nonexpansive in $w$. Integrating $C(theta)/8$ gives a contraction of factor $7/32$. Its output lies in $[0,1/8]$, as does every solution.]
+
+For the packet, $L$ increases from zero and stays below one. Thus $0≤q≤t L/8$ and $127 L/128≤theta≤L$. The initial packet and the common rate window still give the strict losses. The two half masses have zero net relative momentum. Their combined power is $(-pi)(-q)+pi q=2 pi q$. Since $q(0)=0$, the pressure work $W=integral_0^t 2 pi q dif s$ equals $K$. At time one,
+$ Delta E_n+Delta E+K+(A+H_d+H_f+H_s+H_i-W)=W_n. $
+This balance charges only the relative masses for the extra work. It does not re-evaluate the full continuum kinetic energy on displaced layers.
+
+#verified("response_input", "update_contracts", "cycle_unique", "coupled_piston")
+#verified("piston_meter", "pressure_motion", "pressure_work", "piston_energy")
+
+#sc(42,[The effect on both vorticity traces])
+Compare two experiments at the same $0<beta≤1$. Let subscript zero denote the heated run with the faces held at their base positions. The other run uses the pressure law of Section 41. Each follows the same release branch. This comparison differs from the change of gain in Section 38.
+
+#lead[Theorem 28.][At every $0<t≤1$ the rate falls by a positive amount,
+$ frac(beta K(t),128) ≤ k_0 (t)-k(t) ≤ frac(7 beta K(t),128). $
+At time $T=1/16$, the magnitude of the spatial vorticity decreases strictly on both sides of the moving water shock.]
+
+#proof[Stop the input estimate at time $t$. Extend each past ray field constantly in time after $t$ to take the supremum and use only characteristics ending by $t$. Since $q$ is increasing, the past input difference is bounded by $K(t)$. Thus $abs(E(t)-E_0 (t))≤3K(t)/4$. The direct subtraction of $K(t)$ outweighs the energy variation in either direction. The bounds follow by multiplying by $beta/32$.]
+
+== Both the field and its spatial scale change
+The smaller rate increases the positive response integral $B$ in Section 38. Because $P'''(y_⋆)>0$, the two material slopes obey $s_0<s≤-1/16$. Add $a(t) max(-1,min(1,1+4X))$ to the base axial placement. A nondecreasing correction preserves strict order. The three-dimensional map including the transverse displacement stays injective. The added stretch within the water is $4a(t)$.
+
+The liquid spans $-1/2≤X≤0$. Its left and right traces move by $-a(t)$ and $a(t)$. A material shock label $X_⋆$ at the probe therefore moves from $X_⋆$ to $X_⋆+(1+4X_⋆)a(T)$. At $T$, set $a=a(T)$ and let $H$ equal one upstream and $J$ downstream. Inverting the two affine pieces gives traces $s/(H+4a)$ at the displaced shock. Both remain negative. The change towards zero satisfies
+$ 0 < frac(-4s a,H(H+4a)) < s/(H+4a) - s_0/H . $
+The first bound is the contribution from geometry alone. It survives overlap of separately calculated trace intervals. The shock label is fixed by the base release. No claim is made that this modified placement satisfies the original nonlinear normal momentum equation.
+
+#verified("input_prefix", "rate_drop", "material_curl_drop", "shifted_curl")
+#verified("spatial_curl_drop", "piston_comparison")
+
+#sc(43,[What remains ambiguous])
+== A solver error and a choice of branch
+Let a continuous trial speed in $[0,1]$ have defect $r$ in its integral equation. Let a continuous trial block have defect $e$ in the characteristic map with this trial input. Evaluate the temperature in the speed equation on the capped trial rays. Both defects must bound the whole slab.
+
+#lead[Theorem 29.][On a specified branch the speed error $d$ and capped ray error $m$ satisfy
+$ d ≤ (32r + 48e)/25, quad m ≤ (4r + 56e)/25. $
+Across admissible branches even exact solves can disagree on the solid contact position.]
+
+#proof[At fixed trial speed Theorem 26 costs at most $2e$. Changing the speed costs at most $d/8$. Thus $m≤2e+d/8$. The temperature error is bounded by $d+6m$, so $d≤r+(d+6m)/8$. Elimination gives the stated constants.]
+
+For the second assertion take the direct and lowest split branches. Their initial normal traces as measures, placements, shear packet and initial relative speeds agree. Denote the positive difference of base contact speeds by $D$. After impact, the gas and fan displacements still sum to the same base motion of the solid face. The added opening satisfies
+$ frac(127 r_s t^3,6144) ≤ a(t) ≤ t^2/16. $
+For the lower bound integrate $theta≥frac(127r_s t,128)$ twice with the mass factor. The upper bound uses $q≤t/8$. At $t=min(1,8D)$ the gap in contact positions is at least $D t/2$. Any single prediction therefore incurs error at least $D t/4$ for one branch. Imposing the strict shock rule of Theorem 14 changes the class being compared.
+
+#verified("joint_bound", "cycle_residual", "contact_trace", "stroke_lower", "shift_size")
+#verified("contact_uncertainty", "piston_ambiguity")
+
+== Relation to other moving boundaries and shocks
+#let cite-two(no,body) = block(above:6pt,below:5pt,width:100%,tight(
+  grid(columns:(25pt,1fr),[#head("["+str(no)+"]")],body)))
+#cite-two(10)[V. Mácha et al., #link("https://arxiv.org/abs/2109.11096")[arXiv:2109.11096]. Their weak existence result couples a conducting fluid to a thermoelastic shell with a moving boundary. Here only one relative coordinate exchanges work with a mixed reservoir.]
+#cite-two(11)[E. Chiodaroli and O. Kreml, #link("https://arxiv.org/abs/1704.01747")[arXiv:1704.01747]. Their nonuniqueness construction concerns multidimensional isentropic Euler flow. The ambiguity above instead follows from the two explicitly constructed solid release patterns.]
+
+#sc(44,[The pressure calculation])
+On the direct branch with $beta=1$, divide each layer and the unit time interval into 400 parts. Intersect two bounds for $L$ on each time strip, one from the ray energy and one from all five heat inputs. Deduct a bound for $K$ before advancing the rays. For $theta in [l,r]$ throughout a step of length $h$,
+$ Delta q in h [l,r]/8, quad Delta a in h q(t) + h^2 [l,r]/16 . $
+We also integrate $2 pi q$ independently using the endpoint speeds.
+
+#let piston = json("../records/reaction_result/piston.json")
+#block(width:100%,height:127pt,above:9pt,below:2pt)[
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #for (i, key) in ("shift","kinetic").enumerate() {
+    let x0 = 22pt + 231pt*i
+    let px(t) = x0 + t*187pt
+    let top = (0.0016,0.000014).at(i)
+    let py(v) = 101pt - 73pt*v/top
+    tag(x0,0pt,([Extra displacement per face × 10³],[Energy of relative motion × 10⁶]).at(i),c:ink)
+    for v in (0,0.5,1) {
+      mark(x0,py(v*top),px(1),py(v*top),rule,0.5pt)
+      tag(x0 - 17pt,py(v*top) - 5pt,str(v * (1.6,14).at(i)))
+      tag(px(v) - 2pt,106pt,str(v))
+    }
+    let hit = px(float(piston.impact_time.first()))
+    mark(hit,22pt,hit,101pt,rust,.7pt)
+    tag(hit - 9pt,12pt,[hit],c:rust)
+    for k in (0,1) {
+      let points = piston.history.enumerate().map(((j,b)) => (px(j / piston.cells),py(float(b.at(key).at(k)))))
+      for j in range(0,piston.cells,step:2) {
+        let (x,y) = points.at(j)
+        let (u,v) = points.at(j+2)
+        mark(x,y,u,v,(teal,ink).at(k),.85pt)
+      }
+    }
+  }
+]
+#caption[Figure 11.][Lower and upper bounds at alternate time nodes. The vertical mark indicates the arrival of the base water shock. Curves between nodes guide the eye.]
+
+#table(columns:(1.15fr,1fr,1.12fr,1fr),align:(left,right,left,right),
+  [At time one],[Enclosure],[At time one],[Enclosure],
+  [Shock heat],[$[.02937,.02938]$],[Fluid loss],[$[.00182,.00194]$],
+  [Gas–water drag],[$[.02470,.02506]$],[Solid loss],[$[.00047,.00050]$],
+  [Water–solid slip],[$[.02448,.02484]$],[Extra load],[$[.00505,.00511]$],
+  [Remaining heat],[$[.08086,.08165]$],[Displacement],[$[.00149,.00153]$],
+)
+#caption[Table 13.][Amounts per reference area and opening per face. All quantities are dimensionless. The work defect is within $4.44 times 10^(-7)$ and the total residual within $8.03 times 10^(-4)$. Both intervals contain zero.]
+
+== From field boxes to observable errors
+At $T$, the decrease in vorticity magnitude exceeds $1.1278 times 10^(-6)$ upstream and $1.3465 times 10^(-6)$ downstream. The kinetic cost places the rate drop at time one in $[0.9948,7.1796] times 10^(-7)$.
+
+The full space-time boxes give midpoint radii below $0.004326$ for transverse speed and $0.008652$ for traction. The velocity is a half-sum, while the stress is a difference of two rays. These radii come from interval propagation, independently of the residual theorem. Lean checks the real estimates. Separate tests cover the numerical implementation.
+
+#verified("piston_floor", "piston_step", "piston_work_step", "work_feedback")
+
+#sc(45,[A reversal of the free surface])
+Consider the direct release $D$ and any split release $S$ of Section 22. They start from the same normal traces, placement, water pulse and zero extra velocity. Allow a different relaxation gain in each run. Let $Y$ denote the axial position of the gas–water interface at time one and $Y_0$ its value with the additional masses held fixed.
+
+#lead[Theorem 30.][For all intermediate stretches in $[0.600,0.601]$ and all pairs of gains in $[0,1]^2$,
+$ Y_(0,D)-Y_(0,S)>14 times 10^(-6), quad Y_S-Y_D>28 times 10^(-6). $
+For any common prediction $z$, at least one of $abs(z-Y_S),abs(z-Y_D)$ exceeds $14 times 10^(-6)$.]
+
+== Controlling two different relaxation histories
+The base bounds give $Y_(0,D)-Y_(0,S) < 18.15 times 10^(-6)$. The shock loss rate before impact is at least $0.008$ larger on $D$. Gas impact affects at most half the elapsed interval and changes accumulated shock heat by between $-0.00064t$ and $0.00128t$. Hence
+$ A_D-A_S ≥ 0.006t, quad A ≤ 0.035t, quad L ≤ 0.137, quad K ≤ 0.00015t. $
+In particular $0.03125 ≤ k ≤ 0.03555$. Each ray is bounded by $0.625$ in magnitude. Compare to the constant solution $1/4$ of the homogeneous transport problem. The initial discrepancy is at most $1/4$ and the source magnitude at most $1.25 times 0.03555 < 0.045$. The paired jump is thus at most $0.59$ anywhere.
+
+#proof[Let $m$ be the sup distance of the two ray fields and $m(t)$ the distance on a time slice. The source difference is at most $0.072m+0.0026$ by the jump bound and $abs(Delta k)≤0.0043$. The change in scattering ratio is at most $0.00003$. Tracing through at most one scattering yields
+$ m(t)≤0.00006 + t(0.072m+0.0026) ≤ 0.00006+0.00281t, $
+where the last inequality follows by taking the supremum first. Each stored energy is at most $32/315$. Integrating $abs(a+b)/2≤2.5(a^2+b^2)/2+0.1$ over the six rays yields $abs(Delta E)≤1.11m(t)$. Subtraction now gives
+$ theta_D-theta_S ≥ 0.0026t-0.00012. $
+Integrate twice with factor $1/8$. The excess opening on $D$ is at least $0.0000466$, exceeding the base lead by more than $0.000028$. Use the triangle inequality for the final claim.]
+
+#verified("independent_drives", "branch_rays", "slice_energy", "heat_advantage")
+#verified("opening_gap", "surface_reversal", "reversed_observation")
+
+#sc(46,[Can one reading identify the wave pattern?])
+The direct wave generates more shock heat and drives a larger opening. The surface ends up further to the left. A sensor using a threshold calibrated with the work term suppressed would see the wrong ordering. We quantify the separation without evaluating the solution at a preferred gain.
+
+#let orders = json("../records/reaction_result/piston_order.json")
+#block(width:100%,height:121pt,above:10pt,below:2pt)[
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9.5pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #let px(x) = 97pt + (x + 300)*0.94pt
+  #tag(97pt,0pt,[Surface difference at time one   /   direct minus split, in millionths],c:ink)
+  #for z in (-300,-250,-200,-150,-100,-50,0,50) {
+    mark(px(z),20pt,px(z),93pt,if z == 0 { ink } else { rule },if z == 0 { 1pt } else { .5pt })
+    tag(px(z) - 8pt,98pt,str(z))
+  }
+  #for (i,v) in (orders.without_work.direct_minus_split,orders.with_work.split_minus_direct).enumerate() {
+    let (lo,hi) = if i == 0 { (float(v.first())*1e6,float(v.last())*1e6) } else { (-float(v.last())*1e6,-float(v.first())*1e6) }
+    let y = 37pt + i*39pt
+    let c = (teal,rust).at(i)
+    tag(0pt,y - 5pt,([Work off],[Work on]).at(i),c:c)
+    mark(px(lo),y,px(hi),y,c,6pt)
+    for x in (lo,hi) { mark(px(x),y - 7pt,px(x),y + 7pt,c,1.1pt) }
+    tag(if i == 0 { px(-110) } else { px(-176) },y - 6pt,
+      ([+14.51 to +21.27],[−274.63 to −192.54]).at(i),c:c)
+  }
+]
+#caption[Figure 12.][One common scale for both signs. The split stretch and both gains range over their full intervals. The two bars enclose differences of independent bounds, so their endpoints may be unattainable.]
+
+#table(columns:(1fr,1.55fr,1.55fr),align:(left,right,right),
+  [Extra work],[Direct surface],[Split surface],
+  [Off],[$[-.52894992,-.52894991]$],[$[-.52897118,-.52896442]$],
+  [On],[$[-.53047130,-.53044168]$],[$[-.53024915,-.53019667]$],
+)
+#caption[Table 14.][Outward limits from the 400-step calculation. We use both solid fronts throughout the split run, including after the water shock hits the gas.]
+
+== Resolution of the sign
+At 32 steps, the split position minus the direct position lies between $-135.19$ and $605.44$ millionths. That numerical interval includes zero. With 64 steps the interval is $[45.99,422.18]$ millionths. At 400 steps the lower bound reaches $192.54$ millionths. Refining the grid narrows the enclosure in these tests. Even at infinite resolution, uncertain parameters can leave a nonzero range.
+
+== Exclusion with a bounded reading error
+Each trial gives a closed interval. Keep a branch when its interval meets the reading interval $[z-e,z+e]$. If $2e$ is smaller than the distance between the trial intervals they cannot both survive. Theorem 30 gives a grid-independent exclusion radius of $0.000014$ for the exact families. The numerical boxes give a sufficient condition $e<0.000096273$ for the stored interval test.
+
+For example, with error $0.00009$ a reading of $-0.53045$ leaves only the direct branch. A reading of $-0.53035$ excludes both. Both readings are synthetic. An intersection alone proves neither attainability nor the validity of the reduced dynamics. The test presumes that the physical system follows one of the two specified patterns.
+
+#sc(47,[Joint errors in the field and the work])
+#lead[Theorem 31.][Keep the base release fixed. With the continuous reconstruction and the two residuals $r,e$ of Theorem 29, put
+$ D=(32r+48e)/25, quad M=(4r+56e)/25, quad B=M+D/6. $
+The additional speed and ray errors are at most $D,M$. For every material label the axial and shear position errors are at most $t D,t M$ respectively. The third coordinate is unchanged. The true pressure work differs from half the squared trial speed by at most $D$.]
+
+#proof[The work equals $K$ and both speeds lie in $[0,1]$. The shape has magnitude at most one. Integrate the velocity errors and use $abs(Delta E)≤6M$. This bounds the residual heat error by $D+6M$, load error by $(D+6M)/16$ and relaxation error by $3B/16$. Use $B≥M$ in the heat estimates of Section 39. In the order shock, drag, fluid, solid and slip, the resulting terminal bounds are
+$ 0, quad 2B, quad 5B/2, quad 5B/4, quad 2B. $
+The first zero requires the identical imposed normal input.]
+
+#verified("shifted_error", "bath_error", "piston_reconstruction")
+
+== A direct calculation between time nodes
+We also compute errors without a continuous trial. On a step $[s,t]$ each of the five cumulative heats, $L,q,a,K$ increases weakly. The surface decreases. At every intermediate time the remaining heat lies in $[L(s)-K(t), L(t)-K(s)]$. The solid contact lies in $[c t+a(s), c s+a(t)]$ for base contact speed $c<0$. These bounds require no monotonicity assumption on either the contact position or the remaining heat.
+
+#table(columns:(1.2fr,1fr,1.25fr,1fr),align:(left,right,left,right),
+  [Output],[Radius],[Output],[Radius],
+  [Shock heat],[36.77],[Surface],[127.41],
+  [Gas–water drag],[174.00],[Solid contact],[100.72],
+  [Fluid loss],[57.11],[Opening per face],[20.56],
+  [Solid loss],[10.93],[Kinetic energy],[0.261],
+  [Water–solid slip],[172.73],[Remaining heat],[441.87],
+)
+#caption[Table 15.][Maximum errors in millionths about the midpoint of each step enclosure. These cover the full unit interval for the 400-step direct run with gain one, including the step containing impact. The terminal intervals in Table 14 use the final nodes alone.]
+
+#verified("heat_grows", "piston_window", "reading_radius")
+#mini[The bounds concern the specified layered system. The three-dimensional tank uses a separate discretization. No error estimate for an arbitrary moving three-dimensional shock follows from this reduction.]

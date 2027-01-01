@@ -1,4 +1,4 @@
-"""Build the offline, interactive three-layer comparison from thermal.json."""
+"""Build the offline, interactive three-layer comparison from both thermal runs."""
 
 import json
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
@@ -122,9 +122,9 @@ def front(data):
     }
 
 
-def geometry(data):
+def geometry(data, filename="thermal.vtk"):
     """Read deformed corners and outward bounds from the archived mesh."""
-    lines = (ROOT / "thermal.vtk").read_text().splitlines()
+    lines = (ROOT / filename).read_text().splitlines()
     positions = {line: i for i, line in enumerate(lines) if line.startswith("SCALARS ")}
 
     def index(heading):
@@ -196,6 +196,119 @@ def geometry(data):
     }
 
 
+def rounded(x, places, rounding):
+    return format(
+        Decimal(x).quantize(Decimal(1).scaleb(-places), rounding=rounding), "f"
+    )
+
+
+def normal_motion(data, base):
+    """Validate the time grid before connecting the chart and the mesh."""
+    n = base["cells"]
+    profile = data["profile"]
+    rows = data["history"]
+    curl = data["curl"]
+    if (
+        data["cells"] != n
+        or data["branch"] != "direct"
+        or data["gain"] != ["1", "1"]
+        or data["pressure"] != base["pressure"]
+        or data["impact_time"] != base["impact_time"]
+        or profile["time"] != base["profile"]["time"]
+        or profile["x"] != base["profile"]["x"]
+        or curl["time"] != profile["time"]
+        or curl["origin"] != base["curl"]["X"]
+        or n % 16
+        or curl["shift"] != rows[n // 16]["shift"]
+        or len(rows) != n + 1
+    ):
+        raise ValueError("Two experiments must use the same release, mesh and probe")
+    for k in ("balance", "work_balance"):
+        a, b = map(Fraction, data[k])
+        if not a <= 0 <= b:
+            raise ValueError("Balance enclosure missed zero")
+    if not (
+        Fraction(curl["right"][1]) < Fraction(curl["left"][0]) < 0
+        and all(Fraction(x) > 0 for x in curl["reduction_lower"].values())
+        and Fraction(data["rate_drop"][0]) > 0
+        and all(Fraction(x[0]) > 0 for x in rows[-1]["heat"].values())
+    ):
+        raise ValueError("Review pressure-work results")
+    series = {}
+    for i, row in enumerate(rows):
+        if Fraction(row["time"]) != Fraction(i, n):
+            raise ValueError("Unexpected pressure observation time")
+        for key, box in (row | row["heat"]).items():
+            if key not in ("time", "heat"):
+                series.setdefault(key, []).append(box)
+
+    # Display decimals are prepared by directed rounding before JSON serialization.
+    # The browser uses binary64 only to draw indicative lines and interval bands.
+    return {
+        "series": {
+            k: {
+                "radius": rounded(data["time_radius"][k], 10, ROUND_CEILING),
+                "values": [[float(x) for x in pair] for pair in v],
+                "labels": [
+                    bounds(pair, 9 if k in ("kinetic", "shift") else 7) for pair in v
+                ],
+            }
+            for k, v in series.items()
+        },
+        "time": [r["time"] for r in rows],
+        "hit": float(data["impact_time"][0]),
+        "mesh": geometry(data, "piston.vtk"),
+        "curl": {
+            "upstream": bounds(curl["left"], 9),
+            "downstream": bounds(curl["right"], 9),
+            "position": bounds(curl["position"], 10),
+            "minimum": [
+                rounded(Decimal(curl["reduction_lower"][side]) * 10**6, 4, ROUND_FLOOR)
+                for side in ("left", "right")
+            ],
+        },
+        "totals": {
+            "仕事の積分": bounds(data["work"], 9),
+            "運動エネルギーと仕事の差": bounds(data["work_balance"], 9),
+            "全エネルギーの収支残差": bounds(data["balance"], 8),
+            "緩和率の低下量 × 10⁷": bounds(data["rate_drop"], 4, 7),
+            "横速度の誤差半径": "≤ " + rounded(data["ray_radius"], 9, ROUND_CEILING),
+            "せん断応力の誤差半径": "≤ "
+            + rounded(data["traction_radius"], 9, ROUND_CEILING),
+        },
+    }
+
+
+def surface_order(piston):
+    """Retain all archived digits for the exclusion test in the browser."""
+    data = json.loads((ROOT / "piston_order.json").read_text())
+    off, on = data["without_work"], data["with_work"]
+    a, b = map(Fraction, on["direct"])
+    c, d = map(Fraction, piston["history"][-1]["surface"])
+    if not (
+        data["cells"] == piston["cells"] == 400
+        and data["T"] == "1"
+        and data["gain"] == ["0", "1"]
+        and data["intermediate"] == ["0.6", "0.601"]
+        and data["reversal_certified"]
+        and a <= c <= d <= b < Fraction(on["split"][0])
+        and Fraction(off["split"][1]) < Fraction(off["direct"][0])
+        and 0 < 2 * Fraction(on["half_gap_lower"]) <= Fraction(on["split"][0]) - b
+    ):
+        raise ValueError("Review branch ordering and measurement ranges")
+    for source in (off, on):
+        for key in ("direct", "split"):
+            for value in source[key]:
+                if (
+                    str(Decimal(value)) != value
+                    or (Fraction(value) * 10**24).denominator != 1
+                ):
+                    raise ValueError("Expected positions at 24 decimal places or fewer")
+            source[key + "_label"] = bounds(source[key], 8)
+    data["margin"] = rounded(on["half_gap_lower"], 9, ROUND_FLOOR)
+    return data
+
+
 def extract():
     data = json.loads((ROOT / "thermal.json").read_text())
     check_signs(data)
@@ -205,6 +318,9 @@ def extract():
         raise ValueError("Expected the archived profile at t = 1/16")
     if profile["x"] != [str(Fraction(i, n)) for i in range(n + 1)]:
         raise ValueError("Expected equally spaced nodes")
+    piston = json.loads((ROOT / "piston.json").read_text())
+    pressure = normal_motion(piston, data)
+    profile["piston"] = {k: piston["profile"][k] for k in ("gas", "water", "solid")}
     modes = ("hot", "frozen")
     budget = {}
     for mode in modes:
@@ -223,12 +339,14 @@ def extract():
         "profile": profile,
         "curl": front(data),
         "mesh": geometry(data),
+        "pressure": pressure,
+        "order": surface_order(piston),
         "limits": {
             mode: {
                 key: {field: limits(vals) for field, vals in group.items()}
                 for key, group in profile[mode].items()
             }
-            for mode in (*modes, "hot_minus_frozen")
+            for mode in (*modes, "hot_minus_frozen", "piston")
         },
         "budget": budget,
         "heat": {

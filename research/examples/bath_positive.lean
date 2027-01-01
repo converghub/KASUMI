@@ -7,7 +7,7 @@ noncomputable section
 namespace Kasumi.Bath
 open Set MeasureTheory Kasumi.Antiplane Kasumi.Release
 
-variable {d : Branch} {β : ℝ} {u : Flow}
+variable {d : Branch} {β : ℝ} {u : Flow} {A : ℝ → ℝ}
 
 theorem box_strict {F : Field} (hc : Box 0 1 1 F)
     (hn : ∀ t ∈ slab, ∀ x ∈ slab, 0 ≤ F t x)
@@ -34,7 +34,7 @@ theorem box_strict {F : Field} (hc : Box 0 1 1 F)
     ⟨s,hs,intervalIntegral.integral_pos zero_lt_one (slice hc hs)
       (fun x hx => hn s hs x (Ioc_subset_Icc_self hx)) ⟨y,hy,hp⟩⟩
 
-theorem exit_gaps (hβ : β ∈ slab) (h : Experiment d β u) :
+theorem exit_gaps (hβ : β ∈ slab) (h : PacketRun d β A u) :
     3/8 ≤ u 3 (1/2) 1 - u 0 (1/2) 1 ∧ 3/8 ≤ u 2 (1/2) 1 - u 5 (1/2) 1 ∧
     3/16 < u 4 (1/2) 0 - u 5 (1/2) 1 := by
   have ht : (1/2:ℝ) ∈ slab := by norm_num [slab]
@@ -55,7 +55,7 @@ theorem exit_gaps (hβ : β ∈ slab) (h : Experiment d β u) :
   unfold turn
   linarith only [mul_le_mul_of_nonneg_left hg (mix_range d).1,(mix_interval d).1]
 
-theorem water_gap (hβ : β ∈ slab) (h : Experiment d β u) :
+theorem water_gap (hβ : β ∈ slab) (h : PacketRun d β A u) :
     7/16 ≤ u 3 (1/4) (3/4) - u 2 (1/4) (1/4) := by
   have ht : (1/4:ℝ) ∈ slab := by norm_num [slab]
   have h₂ := (abs_le.mp (foot hβ h 2 ht (x := 1/4) (by norm_num))).2
@@ -66,17 +66,19 @@ theorem water_gap (hβ : β ∈ slab) (h : Experiment d β u) :
   linarith only [h₂,h₃]
 
 
-theorem all_positive (hβ : β ∈ slab) (h : Experiment d β u) :
-    0 < shockInput d 1 ∧ 0 < dragH u 1 ∧ 0 < fluidH (coeff d β u) u 1 ∧
-    0 < solidH (coeff d β u) u 1 ∧ 0 < slipH (mix d) u 1 := by
+theorem all_positive (hβ : β ∈ slab) (h : PacketRun d β A u) :
+    0 < shockInput d 1 ∧ 0 < dragH u 1 ∧ 0 < fluidH (rateK β A packet u) u 1 ∧
+    0 < solidH (rateK β A packet u) u 1 ∧ 0 < slipH (mix d) u 1 := by
   obtain ⟨hd,hi,hs⟩ := exit_gaps hβ h
   have hw := water_gap hβ h
   have h₁ : (1:ℝ) ∈ slab := ⟨zero_le_one,le_rfl⟩
   have h₂ : (1/2:ℝ) ∈ slab := by norm_num [slab]
   have h₄ : (1/4:ℝ) ∈ slab := by norm_num [slab]
   have hv (i : Idx) := face_cont h.solves i h₁ h₁
-  have hn (i : Idx) : ∀ t ∈ slab, ∀ x ∈ slab, 0 ≤ bulk (coeff d β u) u i t x :=
-    fun t _ x _ => mul_nonneg (rate_pos hβ d u t).le (sq_nonneg _)
+  have hk (t : ℝ) : 0 < rateK β A packet u t :=
+    lt_of_lt_of_le (by norm_num) (rate_window hβ A packet u t).1
+  have hn (i : Idx) : ∀ t ∈ slab, ∀ x ∈ slab, 0 ≤ bulk (rateK β A packet u) u i t x :=
+    fun t _ x _ => mul_nonneg (hk t).le (sq_nonneg _)
   have hm : 0 < mix d*(1-mix d) := mul_pos (by linarith only [(mix_interval d).1])
     (sub_pos.mpr (mix_interval d).2)
   refine ⟨shockInput_pos d zero_lt_one,?_,?_,?_,?_⟩
@@ -87,13 +89,13 @@ theorem all_positive (hβ : β ∈ slab) (h : Experiment d β u) :
     exact div_pos (sq_pos_of_ne_zero (by linarith only [hd])) (by norm_num)
   · refine add_pos_of_nonneg_of_pos (positive_work zero_le_one zero_le_one (hn 0))
       (box_strict (bulk_cont h.solves 2 h₁) (hn 2) h₄ h₄ ?_)
-    change 0 < coeff d β u (1/4)*(u 2 (1/4) (1/4)-u 3 (1/4) (1-1/4))^2
+    change 0 < rateK β A packet u (1/4)*(u 2 (1/4) (1/4)-u 3 (1/4) (1-1/4))^2
     rw [show (1:ℝ)-1/4 = 3/4 by norm_num]
-    exact mul_pos (rate_pos hβ _ _ _) (sq_pos_of_ne_zero (by linarith only [hw]))
+    exact mul_pos (hk _) (sq_pos_of_ne_zero (by linarith only [hw]))
   · refine box_strict (bulk_cont h.solves 4 h₁) (hn 4) h₂ (show (0:ℝ) ∈ slab from ⟨le_rfl,zero_le_one⟩) ?_
-    change 0 < coeff d β u (1/2)*(u 4 (1/2) 0-u 5 (1/2) (1-0))^2
+    change 0 < rateK β A packet u (1/2)*(u 4 (1/2) 0-u 5 (1/2) (1-0))^2
     rw [sub_zero]
-    exact mul_pos (rate_pos hβ _ _ _) (sq_pos_of_ne_zero (by linarith only [hs]))
+    exact mul_pos (hk _) (sq_pos_of_ne_zero (by linarith only [hs]))
   · refine intervalIntegral.integral_pos zero_lt_one
       (continuousOn_const.mul (((hv 2).sub (hv 5)).pow 2))
       (fun _ _ => mul_nonneg hm.le (sq_nonneg _)) ⟨1/2,h₂,?_⟩

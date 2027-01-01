@@ -1031,3 +1031,91 @@ theorem	module	declaration
 39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.gap_deriv
 40. What the grid resolves	reaction_result	Kasumi.Bath.coupled_thermal
 40. What the grid resolves	reaction_result	Kasumi.Bath.thermal_comparison
+41. Pressure work and the joint solution	bath_input	Kasumi.Bath.drive_input
+41. Pressure work and the joint solution	bath_input	Kasumi.Bath.response_input
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.net_cont
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.trial_cont
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.net_diff
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.trial_diff
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.push_cont
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.push_range
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.push_error
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.predict_solves
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.predict_cont
+41. Pressure work and the joint solution	bath_pressure	Kasumi.Bath.update_contracts
+41. Pressure work and the joint solution	bath_stroke	Kasumi.Bath.stroke_primitive
+41. Pressure work and the joint solution	bath_stroke	Kasumi.Bath.stroke_bounds
+41. Pressure work and the joint solution	bath_stroke	Kasumi.Bath.stroke_lower
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.cycle_exists
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.cycle_range
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.stored_cont
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.heat_cont
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.speed_metric
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.joint_bound
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.cycle_unique
+41. Pressure work and the joint solution	bath_cycle	Kasumi.Bath.cycle_residual
+44. The pressure calculation	bath_work_step	Kasumi.Bath.speed_slice
+44. The pressure calculation	bath_work_step	Kasumi.Bath.affine_shift
+44. The pressure calculation	bath_work_step	Kasumi.Bath.piston_step
+44. The pressure calculation	bath_work_step	Kasumi.Bath.piston_work_step
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.heat_split
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_meter
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.gross_zero
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.stroke_eq
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_bounds
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_floor
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_uncapped
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_push
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.pressure_motion
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.pressure_work
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.piston_energy
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.work_input
+41. Pressure work and the joint solution	bath_piston	Kasumi.Bath.work_feedback
+42. The effect on both vorticity traces	bath_shape	Kasumi.Bath.axis_strict
+42. The effect on both vorticity traces	bath_shape	Kasumi.Bath.advanced_motion
+42. The effect on both vorticity traces	bath_shape	Kasumi.Bath.shape_traces
+42. The effect on both vorticity traces	bath_shape	Kasumi.Bath.shifted_curl
+43. What remains ambiguous	bath_contact	Kasumi.Bath.fan_at_contact
+43. What remains ambiguous	bath_contact	Kasumi.Bath.gas_at_contact
+43. What remains ambiguous	bath_contact	Kasumi.Bath.contact_trace
+43. What remains ambiguous	bath_selection	Kasumi.Bath.shift_size
+43. What remains ambiguous	bath_selection	Kasumi.Bath.contact_uncertainty
+42. The effect on both vorticity traces	bath_prefix	Kasumi.Bath.stopped_cont
+42. The effect on both vorticity traces	bath_prefix	Kasumi.Bath.stopped_bound
+42. The effect on both vorticity traces	bath_prefix	Kasumi.Bath.stopped_estimate
+42. The effect on both vorticity traces	bath_prefix	Kasumi.Bath.input_prefix
+42. The effect on both vorticity traces	bath_return	Kasumi.Bath.rate_drop
+42. The effect on both vorticity traces	bath_return	Kasumi.Bath.clock_drop
+42. The effect on both vorticity traces	bath_return	Kasumi.Bath.material_curl_drop
+42. The effect on both vorticity traces	bath_return	Kasumi.Bath.spatial_curl_drop
+41. Pressure work and the joint solution	reaction_result	Kasumi.Bath.coupled_piston
+42. The effect on both vorticity traces	reaction_result	Kasumi.Bath.piston_comparison
+43. What remains ambiguous	reaction_result	Kasumi.Bath.piston_ambiguity
+41. Pressure work and the joint solution	bath_input	Kasumi.Bath.drive_bound
+45. A reversal of the free surface	bath_opening	Kasumi.Bath.energy_packet
+45. A reversal of the free surface	bath_opening	Kasumi.Bath.opening_gap
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.direct_ceiling
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.emission_ceiling
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.impact_correction
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.input_ceiling
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.input_advantage
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.mixing_range
+45. A reversal of the free surface	bath_emission	Kasumi.Bath.mixing_close
+45. A reversal of the free surface	bath_storage	Kasumi.Bath.slice_energy
+45. A reversal of the free surface	bath_storage	Kasumi.Bath.packet_bound
+45. A reversal of the free surface	bath_scatter	Kasumi.Bath.scatter_change
+45. A reversal of the free surface	bath_scatter	Kasumi.Bath.scatter_stability
+45. A reversal of the free surface	bath_reverse	Kasumi.Bath.branch_rays
+45. A reversal of the free surface	bath_reverse	Kasumi.Bath.heat_advantage
+45. A reversal of the free surface	bath_reverse	Kasumi.Bath.surface_reversal
+45. A reversal of the free surface	reaction_result	Kasumi.Bath.reversed_observation
+45. A reversal of the free surface	bath_opening	Kasumi.Bath.gross_ceiling
+45. A reversal of the free surface	bath_opening	Kasumi.Bath.kinetic_ceiling
+45. A reversal of the free surface	bath_independent	Kasumi.Bath.release_rate
+45. A reversal of the free surface	bath_independent	Kasumi.Bath.centered_packet
+45. A reversal of the free surface	bath_independent	Kasumi.Bath.independent_drives
+47. Joint errors in the field and the work	bath_guarantee	Kasumi.Bath.shifted_error
+47. Joint errors in the field and the work	bath_guarantee	Kasumi.Bath.bath_error
+47. Joint errors in the field and the work	bath_guarantee	Kasumi.Bath.piston_reconstruction
+47. Joint errors in the field and the work	bath_window	Kasumi.Bath.piston_window
+47. Joint errors in the field and the work	bath_window	Kasumi.Bath.reading_radius

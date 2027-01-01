@@ -4,7 +4,9 @@
 
 ## 固体の加速、界面の初期条件と水面への反作用
 
-**衝撃波を横切る渦度が、加熱によってどれだけ変化するかを計算できます。** [熱の反作用を比較する画面](records/reaction_result/thermal.html)と[変形後の三次元格子](records/reaction_result/thermal.vtk)では、気体・水・固体の三層が運動量を受け渡し、5項の発熱が共通の緩和率を変えます。指定した初期波と時刻1/16では、熱の反作用を有効にすると衝撃波の両側で渦度の絶対値が必ず増えることをLeanで証明しました。[証明の条件と数値の読み方](records/reaction_result/README.md#加熱は渦度をどう変えるか)を併記しています。法線方向の波を指定した場合の結果です。
+**熱で水面と固体を動かすと、直接波と分裂波で水面の高低が逆転します。** [Leanの統合定理](examples/reaction_result.lean#L288)では、分岐ごとに異なる熱帰還係数を許しても成立します。[水面の測定値を試す](records/reaction_result/thermal.html#order)と、誤差を含めてどちらの波が候補に残るか分かります。[5項の熱・圧力仕事と位置の誤差評価](records/reaction_result/README.md#圧力仕事で水面の高低が逆転する)は平面三層の基準波に法線運動を一つ加えたモデルです。
+
+**圧力仕事を止めた比較では、衝撃波を横切る渦度が、加熱によってどれだけ変化するかを計算できます。** [熱の反作用を比較する画面](records/reaction_result/thermal.html)と[変形後の三次元格子](records/reaction_result/thermal.vtk)では、気体・水・固体の三層が運動量を受け渡し、5項の発熱が共通の緩和率を変えます。指定した初期波と時刻1/16では、熱の反作用を有効にすると衝撃波の両側で渦度の絶対値が必ず増えることをLeanで証明しました。[証明の条件と数値の読み方](records/reaction_result/README.md#加熱は渦度をどう変えるか)を併記しています。法線方向の波を指定した場合の結果です。
 
 **水のせん断が固体を加速し、反射波が戻る薄層解で、衝撃波を横切る渦度の跳びと5項の散逸を証明しました。** [同じ解の比較](records/reaction_result/README.md#衝撃波が渦度を横切るときの5項の収支)では、指定した初期波を128分割以上で補間すると、直接波と分裂波全域の差を5項ごとに誤差込みで判定できます。[ブラウザー用の三次元表示](records/reaction_result/antiplane.html)、[変形格子の表示データ](records/reaction_result/antiplane.vtk)と[区間計算](records/reaction_result/antiplane.json)を収録しています。横2方向に一様な異方性モデルでの結果です。
 
@@ -18,7 +20,7 @@
 
 **変形固体の非対角せん断弾性だけを切り替え、気体の回転・水面変位・入口圧力・5種類の発熱率が変化することを三次元の同じ計算から検査しました。** 時刻1の位置・速度・熱を固定して、4種類の時間刻みでそれぞれ1段を比較しました。入口圧力差は刻みとともに急減します。連続体では、固定した配置で二乗可積分な加速度場が一意に存在する必要十分条件を示しました。一般の時間発展と連続体の全時空誤差は未証明です。
 
-[論文 全40ページ](output/pdf/reaction_result.pdf) · [日本語の解説と再現手順](records/reaction_result/README.md) · [Lean の統合定理](examples/reaction_result.lean) · [三次元の場](records/reaction_result/fields.vtk) · [36段の検算結果](records/reaction_result/summary.json)
+[論文 全47ページ](output/pdf/reaction_result.pdf) · [日本語の解説と再現手順](records/reaction_result/README.md) · [Lean の統合定理](examples/reaction_result.lean) · [三次元の場](records/reaction_result/fields.vtk) · [36段の検算結果](records/reaction_result/summary.json)
 
 ## 三次元の自由界面と変形固体
 

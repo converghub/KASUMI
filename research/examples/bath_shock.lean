@@ -14,7 +14,7 @@ def WaterCone (u : Flow) (r : ℝ) : Prop :=
     u 2 t y-u 2 t z ∈ Icc ((z-y)/32-r) (5*(z-y)+r) ∧
     u 3 t (1-y)-u 3 t (1-z) ∈ Icc ((z-y)/32-r) (5*(z-y)+r)
 
-variable {d : Release.Branch} {β r t y z : ℝ} {u : Flow}
+variable {d : Release.Branch} {β r t y z : ℝ} {u : Flow} {A : ℝ → ℝ}
 
 theorem pulse_secant (hy : 0.8 ≤ y) (hz : z ≤ 0.99) (hyz : y ≤ z) :
     pulse y-pulse z ∈ Icc (0.075*(z-y)) (4*(z-y)) := by
@@ -36,11 +36,11 @@ theorem pulse_secant (hy : 0.8 ≤ y) (hz : z ≤ 0.99) (hyz : y ≤ z) :
   exact ⟨mul_le_mul_of_nonneg_right hm.1 (sub_nonneg.mpr hyz),
     mul_le_mul_of_nonneg_right hm.2 (sub_nonneg.mpr hyz)⟩
 
-theorem parallel_paths (h : Experiment d β u) (i : Idx)
+theorem parallel_paths (h : PacketRun d β A u) (i : Idx)
     (ht : t ∈ slab) (hy : y ∈ Icc t 1) (hz : z ∈ Icc t 1)
     (hf : ∀ s ∈ Icc 0 t,
-      |drive β (shockInput d) packet u i s (y-t+s) -
-       drive β (shockInput d) packet u i s (z-t+s)| ≤ r) :
+      |drive β A packet u i s (y-t+s) -
+       drive β A packet u i s (z-t+s)| ≤ r) :
     |(u i t y-u i t z) - (packet i (y-t)-packet i (z-t))| ≤ t*r := by
   have ht₀ : (0:ℝ) ∈ slab := ⟨le_rfl,zero_le_one⟩
   have ht₁ : 0+t ≤ 1 := by simpa using ht.2
@@ -60,26 +60,26 @@ theorem parallel_paths (h : Experiment d β u) (i : Idx)
 
 theorem water_drives (hβ : β ∈ slab) (hw : WaterCone u r)
     (ht : t ∈ Icc (0:ℝ) (1/16)) (hy : 0.8+t ≤ y) (hz : z ≤ 0.99-t) (hyz : y ≤ z) :
-    |drive β (shockInput d) packet u 2 t y -
-     drive β (shockInput d) packet u 2 t z| ≤ (5*(z-y)+r)/8 ∧
-    |drive β (shockInput d) packet u 3 t (1-y) -
-     drive β (shockInput d) packet u 3 t (1-z)| ≤ (5*(z-y)+r)/8 := by
+    |drive β A packet u 2 t y -
+     drive β A packet u 2 t z| ≤ (5*(z-y)+r)/8 ∧
+    |drive β A packet u 3 t (1-y) -
+     drive β A packet u 3 t (1-z)| ≤ (5*(z-y)+r)/8 := by
   obtain ⟨ha,hc⟩ := hw _ ht _ _ hy hz hyz
   have hb (a b : ℝ) (hl : a ∈ Icc ((z-y)/32-r) (5*(z-y)+r))
       (hr : b ∈ Icc ((z-y)/32-r) (5*(z-y)+r)) :
-      |coeff d β u t * (a-b)| ≤ (5*(z-y)+r)/8 := by
+      |rateK β A packet u t * (a-b)| ≤ (5*(z-y)+r)/8 := by
     have hd : |a-b| ≤ 2*(5*(z-y)+r) := by
       apply abs_le.mpr
       constructor <;> linarith only [hl.1,hl.2,hr.1,hr.2,hyz]
-    rw [abs_mul,abs_of_pos (rate_pos hβ d u t)]
-    linarith only [mul_le_mul (rate_window hβ (shockInput d) packet u t).2 hd
+    rw [abs_mul,abs_of_nonneg (le_trans (by norm_num) (rate_window hβ A packet u t).1)]
+    linarith only [mul_le_mul (rate_window hβ A packet u t).2 hd
       (abs_nonneg _) (by norm_num)]
   simp only [drive,source,show flipRay 2 = 3 from rfl,show flipRay 3 = 2 from rfl,
     sub_sub_cancel,← mul_sub]
   rw [sub_sub_sub_comm,sub_sub_sub_comm (u 2 t y)]
   exact ⟨hb _ _ hc ha,hb _ _ ha hc⟩
 
-theorem cone_step (hβ : β ∈ slab) (h : Experiment d β u) (hr : 0 ≤ r)
+theorem cone_step (hβ : β ∈ slab) (h : PacketRun d β A u) (hr : 0 ≤ r)
     (hw : WaterCone u r) : WaterCone u (r/2) := by
   intro t ht y z hy hz hyz
   have h₁ := ht.1
@@ -91,14 +91,14 @@ theorem cone_step (hβ : β ∈ slab) (h : Experiment d β u) (hr : 0 ≤ r)
     ⟨by linarith only [hy],by linarith only [hyz,hz,h₁]⟩
     ⟨by linarith only [hy,hyz],by linarith only [hz,h₁]⟩ (by
       intro s hh
-      have he := (water_drives (d := d) (y := y-t+s) (z := z-t+s) hβ hw (hs hh)
+      have he := (water_drives (A := A) (y := y-t+s) (z := z-t+s) hβ hw (hs hh)
         (by linarith only [hy]) (by linarith only [hz,hh.2]) (by linarith only [hyz])).1
       rwa [show z-t+s-(y-t+s)=z-y by ring] at he)
   have hb := parallel_paths (r := (5*(z-y)+r)/8) (y := 1-y) (z := 1-z) h 3 ht'
     ⟨by linarith only [hyz,hz],by linarith only [hy,h₁]⟩
     ⟨by linarith only [hz],by linarith only [hy,hyz,h₁]⟩ (by
       intro s hh
-      have he := (water_drives (d := d) (y := y+t-s) (z := z+t-s) hβ hw (hs hh)
+      have he := (water_drives (A := A) (y := y+t-s) (z := z+t-s) hβ hw (hs hh)
         (by linarith only [hy,hh.2]) (by linarith only [hz]) (by linarith only [hyz])).2
       rwa [show z+t-s-(y+t-s)=z-y by ring,show 1-(y+t-s)=1-y-t+s by ring,
         show 1-(z+t-s)=1-z-t+s by ring] at he)
@@ -118,7 +118,7 @@ theorem cone_step (hβ : β ∈ slab) (h : Experiment d β u) (hr : 0 ≤ r)
   exact ⟨est ha (by linarith only [hy]) (by linarith only [hz,h₁]) (by ring),
     est hb (by linarith only [hy,h₁]) (by linarith only [hz]) (by ring)⟩
 
-theorem cone_iterate (hβ : β ∈ slab) (h : Experiment d β u) (n : ℕ) :
+theorem cone_iterate (hβ : β ∈ slab) (h : PacketRun d β A u) (n : ℕ) :
     WaterCone u (3*(1/2)^n) := by
   induction n with
   | zero =>
@@ -135,7 +135,7 @@ theorem cone_iterate (hβ : β ∈ slab) (h : Experiment d β u) (n : ℕ) :
     rw [pow_succ,show 3*((1/2:ℝ)^n*(1/2))=3*(1/2:ℝ)^n/2 by ring]
     exact cone_step hβ h (by positivity) ih
 
-theorem water_slope (hβ : β ∈ slab) (h : Experiment d β u)
+theorem water_slope (hβ : β ∈ slab) (h : PacketRun d β A u)
     {y z : ℝ} (hy : 0.87 ≤ y) (hz : z ≤ 0.925) (hyz : y ≤ z) :
     (z-y)/32 ≤ waterV u (1/16) y - waterV u (1/16) z := by
   have hp := tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1/2:ℝ)) (by norm_num) (by norm_num)

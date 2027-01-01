@@ -113,14 +113,96 @@ footer{text-align:center}
   .crow code{font-size:13px}.crow{font-size:13px}
 }
 @media(max-width:680px){#solidview text{font-size:24px} #slipread code{font-size:12px} #slipread span{margin-right:0!important}}
+
+#pressure{border-top:4px solid #118379;scroll-margin:12px}
+#pressure h2{font-size:clamp(17px,2vw,21px)}
+.pressGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:21px;margin-top:17px}
+.pressGrid>div{min-width:0}
+#history{margin:12px 0 4px}
+#chartValue{font-weight:600;color:#085f57}
+#readouts,.auditGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--plain);border-radius:8px;gap:10px 18px;padding:13px 16px;margin-top:12px}
+#pressure code{display:block;font-size:13px;overflow-wrap:anywhere;color:var(--ink);font-weight:500}
+#readouts span,.auditGrid span{font-size:12px;color:var(--sub)}
+#share button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:6px;padding:5px 2px 6px;margin-top:3px;color:var(--ink)}
+#share button:is(:hover,[aria-pressed=true]){background:#e7f4f3}
+#share i{position:relative;height:7px;background:#edf1f4;grid-column:1/-1;border-radius:2px;overflow:hidden}
+#share b{height:100%;display:block}
+#share em{height:100%;position:absolute;top:0;background:repeating-linear-gradient(45deg,#133d54,#133d54 1px,#fff 2px,#fff 3px)}
+#pressure .slider{margin-top:2px}
+#pressure summary{margin-bottom:7px}
+#pistonEffect{font-size:14px;line-height:1.8;padding-top:10px;border-top:1px solid #e8d5c8;margin-top:10px}
+#pressure .loc{background:#edfaf6;color:#056858;border:1px solid #b8e2d8}
+.bandHeading{color:#385563;font-weight:600;letter-spacing:.04em;margin:3px 0 -7px}
+@media(max-width:930px){.pressGrid{grid-template-columns:1fr;gap:14px} #history{max-height:300px}.pressGrid>div:first-child{max-width:710px;width:100%;margin:auto}#readouts,.auditGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#readouts,.auditGrid{grid-template-columns:1fr;padding:9px 11px;gap:5px}#readouts>div,.auditGrid>div{display:flex;justify-content:space-between;align-items:center;gap:2px 9px;flex-wrap:wrap}#pressure code{font-size:12px}#share button{font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 6px}#share i{width:100%}.tabs{flex-wrap:wrap}.pressGrid figure{padding:10px}#pressure output{min-width:94px}.bandHeading{font-size:12px;margin:2px 0 -3px}}
+#order{scroll-margin:12px}
+#levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+#levels>div{padding:14px;border-radius:8px;background:var(--plain);min-width:0}
+.levelLine{display:grid;grid-template-columns:3.2em minmax(65px,1fr) auto;align-items:center;gap:9px;margin-top:10px}
+.levelLine>div{position:relative;background:#dce5e9;height:2px}
+.levelLine i{position:absolute;top:-5px;height:12px;min-width:3px;border-radius:2px}
+.levelLine .direct{background:var(--pos)}.levelLine .split{background:var(--neg)}
+.gauge{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px;align-items:center;margin:12px 0}
+.gauge label{font-size:13px;color:var(--sub)}
+.gauge input{display:block;width:100%;border:1px solid #98b2be;border-radius:5px;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);padding:7px 9px;margin-top:4px;cursor:text}
+#levelResult{font-weight:700;color:#005950;font-size:17px}
+@media(max-width:980px){#levels{grid-template-columns:1fr}}
+@media(max-width:620px){.gauge{grid-template-columns:1fr 1fr;gap:9px}.gauge>div{grid-column:1/-1}.levelLine{grid-template-columns:3.2em 1fr;gap:4px}.levelLine code{grid-column:1/-1;font-size:12px}}
 </style>
 <header><div>
 <div><div class="brand">KASUMI　 /　 固気液連成解析</div>
 <h1>熱で変わる界面の運動</h1>
-<p>蓄えた熱でせん断応力の緩和が速くなる場合と、緩和率を固定した場合を比較します。</p></div>
-<div class="model">平面三層　気体・水・固体　｜　各層 <span id="count"></span> 分割<br>熱帰還あり β = 1　／　緩和率固定 β = 0<br>差は熱帰還ありから固定時の値を引いたものです。<br>すべての量は無次元です。</div>
+<p>水面と固体を押す仕事が、衝撃波の両側の渦度をどう変えるか調べます。</p></div>
+<div class="model">平面三層　気体・水・固体　｜　各層 <span id="count"></span> 分割<br>平面衝撃波と横方向のせん断　／　無次元量<br>各数値の角括弧は下限と上限です。</div>
 </div></header>
 <main>
+<section id="pressure" class="all">
+<div class="row"><h2>熱を使って水面と固体を動かす</h2>
+<span class="kicker">直接波・圧力仕事あり　／　β = 1</span></div>
+<p class="desc">5 種類の発熱の一部を、両面を押し広げる仕事に使います。残った熱が、追加の圧力とせん断の緩和率を決めます。グラフの時刻を変えると、同じ計算の区間値を読めます。</p>
+<div class="pressGrid">
+<div>
+<figure>
+<div class="row">
+<select id="metric" aria-label="時刻歴の物理量">
+<option value="shift">片側の追加変位</option><option value="pressure_increment">追加の面圧</option><option value="speed">片側の追加速度</option>
+<option value="surface">水面の位置</option><option value="contact">固液面の位置</option>
+<option value="kinetic">追加の運動エネルギー</option><option value="gross">累積加熱の合計</option>
+<option value="theta">残った熱</option><option value="rate">せん断緩和率</option></select>
+<code id="chartValue"></code></div>
+<p class="small">全時間帯での誤差半径 ≤ <strong id="radius"></strong>　（各時間区間を包む上下限の中点を使用）</p>
+<svg id="history" viewBox="0 0 486 198" role="img" aria-label="時刻ごとの区間の中点と上下限"></svg>
+<div class="slider"><label for="instant">時刻</label><input type="range" id="instant" min="0" step="1"><output for="instant" id="instantRead"></output></div>
+</figure>
+<div class="row" style="margin-top:8px"><span class="small">橙の破線は基準衝撃波の水面到達時刻です。</span>
+<div class="jump"><button id="impact" class="loc">到達直後</button><button id="endTime">終端</button></div></div>
+</div>
+<div><div class="row"><strong>累積加熱の内訳</strong><span class="small">項目を選んで推移を表示</span></div>
+<div id="share"></div>
+<p class="small">各棒は終端の最大項を同じ尺度にしています。斜線が上下限の幅です。細い帯や斜線は数値欄で確認できます。</p>
+</div>
+</div>
+<div id="readouts" aria-live="polite"></div>
+<details id="pressureAudit"><summary>仕事と誤差の検査　／　終端と全時空間</summary>
+<p class="small">追加圧力を p、片側の速度を q とし、仕事 ∫2pq dt を運動エネルギー q²/2 とは別に積分しました。全収支には、両者の差に加えて基準の法線運動、せん断、5 項の発熱と外部仕事を含めます。緩和率は、同じ β で圧力仕事を取り出さない場合からの低下量です。</p>
+<div class="auditGrid" id="pAudit"></div>
+<p class="small" style="margin-top:9px">誤差半径は各時空間の区間の中点に対する上限です。総収支の区間幅と各物理量の誤差は別に評価しています。基準の衝撃波と散乱係数は固定し、法線方向に一つの自由度を加えました。三次元任意形状への誤差保証は含みません。</p>
+</details>
+</section>
+<section class="all" id="order">
+<div class="row"><h2>圧力仕事を加えると、水面の高低が逆転する</h2><span class="kicker">終端 t = 1　／　β 全域</span></div>
+<p class="desc">同じ初期条件から、固体の除荷が一つの波で進む場合と二つの波に分かれる場合を比較します。各図は右ほど水面が高く、横軸の縮尺は図ごとに異なります。</p>
+<div id="levels"></div>
+<div class="gauge">
+<label>水面位置の読み<input id="levelReading" maxlength="42" value="-0.53045" autocomplete="off" spellcheck="false"></label>
+<label>絶対誤差の上限<input id="levelError" maxlength="42" value="0.00009" autocomplete="off" spellcheck="false"></label>
+<div><div class="small">圧力仕事ありで除外できない候補</div><output for="levelReading levelError" id="levelResult" role="status"></output></div>
+</div>
+<p class="small">例の値は仮想の測定です。絶対誤差が <strong id="levelMargin"></strong> 未満なら両方の候補は残りません。表示は外向きに丸め、判定では保存した全桁を使います。候補が残っても実現できるとは限りません。</p>
+<details><summary>証明の範囲と区間計算の違い</summary>
+<p class="small">分裂波の中間伸びは 0.600〜0.601、熱帰還係数 β は 0〜1 です。分岐ごとに異なる β を許しても、圧力仕事なしでは直接波が 0.000014 より高く、ありでは分裂波が 0.000028 より高くなることを Lean で証明しました。上の区間は同じパラメータ範囲を 400 分割の格子で計算した結果です。波の候補はこの平面三層モデルに限ります。</p></details>
+</section>
+<div class="all bandHeading">比較実験　／　追加の圧力仕事を止めて熱帰還の有無を比べる　（差は β = 1 から β = 0 を引いた値）</div>
 <section>
 <div class="row"><h2>累積加熱の変化</h2><span class="kicker">t = 1　／　差 × 10⁶</span></div>
 <p class="desc">気体・水と固体の緩和による発熱は増え、両界面での発熱は減ります。</p>
@@ -137,16 +219,17 @@ footer{text-align:center}
 <p id="trend" class="small"></p>
 </section>
 <section class="all" id="mesh">
-<div class="row"><h2>三層の変形　<span class="kicker">熱帰還あり　t = 1/16</span></h2>
+<div class="row"><h2>三層の変形　<span class="kicker">t = 1/16</span></h2>
+<div class="tabs" id="meshCase" role="group" aria-label="三次元格子の圧力条件"><button data-key="piston" aria-pressed="true">圧力仕事あり</button><button data-key="hot" aria-pressed="false">仕事なし</button></div>
 <div class="tabs" id="scale" role="group" aria-label="横変位の表示倍率"><button data-key="1" aria-pressed="true">横変位 × 1</button><button data-key="12" aria-pressed="false">× 12</button></div></div>
 <svg viewBox="0 0 960 236" style="width:100%;display:block;max-height:310px" id="solidview" role="img" aria-label="計算した格子の斜投影。左から気体、水、固体。赤線は水中の衝撃波、紫線は固体の波面。"></svg>
 <div class="row"><div class="tabs" id="joint" role="group" aria-label="横変位を読む界面"><button data-key="0" aria-pressed="true">気液面</button><button data-key="1" aria-pressed="false">液固面</button></div><div id="slipread" aria-live="polite"></div></div>
-<p class="desc">各層の横速度を時刻 1/16 まで積分した、<span id="nc"></span> セルの斜投影です。濃い輪郭が選択した界面です。横変位は区間の中点で描き、表示倍率を変えても数値は実寸のままです。横 2 方向には一様です。</p>
+<p class="desc">どちらも β = 1 です。各層の横速度を時刻 1/16 まで積分した、<span id="nc"></span> セルの斜投影です。濃い輪郭が選択した界面です。横変位は区間の中点で描き、表示倍率を変えても数値は実寸のままです。横 2 方向には一様です。</p>
 </section>
 <section class="all">
 <div class="row"><div><h2>各層の断面　<span class="kicker">t = 1/16</span></h2></div>
 <div class="row"><div class="tabs" id="mode" role="group" aria-label="断面の計算条件">
-<button data-key="hot" aria-pressed="true">熱帰還あり</button>
+<button data-key="piston" aria-pressed="true">圧力仕事あり</button><button data-key="hot" aria-pressed="false">仕事なし</button>
 <button data-key="frozen" aria-pressed="false">緩和率固定</button>
 <button data-key="hot_minus_frozen" aria-pressed="false">差</button></div>
 <select id="field" aria-label="表示する量"><option value="velocity">横速度</option><option value="traction">せん断応力</option></select>
@@ -159,7 +242,7 @@ footer{text-align:center}
 <div class="row">
   <h2>衝撃波の両側の渦度 <span aria-label="オメガ ゼット">ω<sub>z</sub></span></h2>
   <select id="curlcase" aria-label="断面と渦度の計算条件">
-    <option value="hot">熱帰還あり</option><option value="frozen">緩和率固定</option>
+    <option value="piston">圧力仕事あり</option><option value="hot">仕事なし・熱帰還あり</option><option value="frozen">緩和率固定</option>
     <option value="hot_minus_frozen">差　熱帰還あり − 固定</option>
   </select>
 </div>
@@ -173,6 +256,12 @@ footer{text-align:center}
   <div class="small">波面を挟む格子点の値を断面図に表示</div>
   <div class="jump"><button id="before">左隣</button><button id="after">右隣</button></div>
 </div>
+<div id="pistonEffect">
+<p><strong>同じ熱帰還でも、圧力仕事を取り出すと、両側の渦度の絶対値が下がります。</strong> 仕事なしの β = 1 と比べた減少量の下限は、上流で <b id="lBound"></b> × 10⁻⁶、下流で <b id="rBound"></b> × 10⁻⁶ です。</p>
+<p>移動後の波面の位置　<code id="movedX"></code></p>
+<details><summary>区間が重なるのに差を判定できる理由</summary><p>熱から仕事を取り出すと、せん断の緩和率が下がり、材料座標での勾配 s は負のままゼロに近づきます。さらに水層が広がると、空間の勾配は s / (H + 4a) になります。a は片側の追加変位、H は上流で 1、下流で基準伸長比 J です。両効果が同じ向きに働くため、<code>spatial_curl_drop</code> は幾何変化だけから減少量の下限を与えます。</p></details>
+</div>
+<div id="baseMethods">
 <h3>上流の渦度を 2 通りの方法で計算</h3>
 <p>水の 5 点の横速度から計算すると、熱帰還による差の区間がゼロを含みます。緩和率の履歴を使うと、差の上限も負だと分かります。上流の表示値には両区間の共通部分を使っています。</p>
 <table id="methods">
@@ -186,9 +275,10 @@ footer{text-align:center}
   <p>熱帰還によって緩和率が上がると B は小さくなります。波面では p‴(y) が正なので、渦度はさらに負になります。<code>stronger_curl</code> はこの初期波の時刻 1/16 で、任意の 0 &lt; β ≤ 1 について、波面の両側で β = 0 の場合より渦度が小さいことを示します。表示した数値区間は格子計算で求めたものです。</p>
 </details>
 </div>
+</div>
 </section>
 <section class="all">
-<div class="row"><h2>運動量とエネルギー収支</h2><span class="kicker">t = 1　／　無次元</span></div>
+<div class="row"><h2>圧力仕事なしの運動量とエネルギー収支</h2><span class="kicker">t = 1　／　無次元</span></div>
 <p class="desc">横運動量の区間は保存値 8/15 を、総収支の区間はゼロを含みます。</p>
 <table><thead><tr><th scope="col">物理量</th><th scope="col">熱帰還あり　β = 1</th><th scope="col">緩和率固定　β = 0</th></tr></thead>
 <tbody id="budget"></tbody></table>
@@ -198,12 +288,48 @@ footer{text-align:center}
 <tbody id="totals"></tbody></table><p class="desc" id="change"></p>
 </details>
 </section>
-<footer class="all">平面薄層の直接波を用いた計算　 ·　数値区間の短縮表示は下限を下へ、上限を上へ丸めています。<br>熱は三層で共有し、法線方向の運動や形状への熱の反作用は含みません。</footer>
+<footer class="all">水面の高低の比較を除き、平面薄層の直接波を用いた計算　 ·　数値区間の短縮表示は下限を下へ、上限を上へ丸めています。<br>熱は三層で共有します。追加の法線運動は水面と固体を反対に動かす一つの自由度です。</footer>
 </main>
 <script>
 "use strict";
 const data = __RECORDS__;
 const el = id => document.getElementById(id);
+// The test compares closed intervals in integer units of 10^-24.
+// Only the display bars use floating point.
+function scaled(text) {
+  const m=/^([+-]?)(\d+)(?:\.(\d{1,24}))?$/.exec(text.trim().replace("−","-"));
+  if(!m) return null;
+  return (m[1]==="-" ? -1n : 1n)*BigInt(m[2]+(m[3]||"").padEnd(24,"0"));
+}
+function showLevels() {
+  const source=data.order;
+  const labels={direct:"直接波",split:"分裂波"};
+  const on=source.with_work;
+  const panel=(caseData,heading)=>{
+    const left=Math.min(+caseData.direct[0],+caseData.split[0]);
+    const right=Math.max(+caseData.direct[1],+caseData.split[1]);
+    const pos=x=>3+94*(x-left)/(right-left);
+    return '<div><b>'+heading+'</b>'+Object.keys(labels).map(key=>{
+      const [lo,hi]=caseData[key].map(Number);
+      return '<div class="levelLine"><span>'+labels[key]+'</span><div aria-hidden="true"><i class="'+key+'" style="left:'+pos(lo)+'%;width:'+(pos(hi)-pos(lo))+'%"></i></div><code>'+caseData[key+"_label"]+'</code></div>';
+    }).join("")+'</div>';
+  };
+  el("levels").innerHTML=panel(source.without_work,"仕事なし　／　直接波が高い")+panel(on,"仕事あり　／　分裂波が高い");
+  el("levelMargin").textContent=source.margin;
+  const measure=()=>{
+    const z=scaled(el("levelReading").value), e=scaled(el("levelError").value);
+    const out=el("levelResult");
+    if(z===null||e===null||e<0n) {
+      out.textContent="小数点以下24桁以内の数で、誤差は0以上にしてください";
+      return;
+    }
+    const possible=Object.keys(labels).filter(k=>z+e>=scaled(on[k][0]) && z-e<=scaled(on[k][1]));
+    out.textContent=possible.length===2?"両方とも残ります":possible.length===1?labels[possible[0]]+"のみ":"両方の区間から外れます";
+  };
+  for(const k of ["levelReading","levelError"]) el(k).oninput=measure;
+  measure();
+}
+showLevels();
 const terms = {shock:"法線衝撃熱",drag:"気液抵抗",fluid:"気体と水の緩和",solid:"固体の緩和",slip:"水固すべり"};
 const faces = {gas_at_water:"気液面・気体側",water_at_gas:"気液面・水側",water_at_solid:"水固面・水側",solid_at_water:"水固面・固体側",water_solid_traction:"水固面のせん断応力"};
 const layers = {gas:["気体","#2860a2"],water:["水","#007467"],solid:["固体","#a84916"]};
@@ -214,7 +340,87 @@ function tabs(id, update){
     update(button.dataset.key);
   });
 }
-const mesh=data.mesh;
+const pressure=data.pressure, series=pressure.series;
+const metrics=el("metric"), instant=el("instant"), chart=el("history");
+const N=pressure.time.length-1, axisStart=74, axisLength=400;
+instant.max=N; instant.value=N;
+const bars=["#a64820","#2b72a0","#038570","#674786","#226e89"];
+const shareScale=Math.max(...Object.keys(terms).map(key=>series[key].values[N][1]));
+Object.entries(terms).forEach(([key,name],i)=>{
+  metrics.add(new Option(name,key));
+  const button=document.createElement("button");
+  button.dataset.channel=key;
+  button.innerHTML='<span>'+name+'</span><code></code><i><b style="background:'+bars[i]+'"></b><em></em></i>';
+  button.onclick=()=>{metrics.value=key;drawHistory()};
+  el("share").append(button);
+});
+const readings=values=>Object.entries(values).map(([label,value])=>
+  '<div><span>'+label+'</span><code>'+value+'</code></div>').join("");
+el("pAudit").innerHTML=readings(pressure.totals);
+function readHistory(){
+  const j=+instant.value;
+  el("instantRead").textContent="t = "+pressure.time[j];
+  instant.setAttribute("aria-valuetext",el("instantRead").textContent);
+  el("chartValue").textContent=series[metrics.value].labels[j];
+  el("radius").textContent=series[metrics.value].radius;
+  const x=axisStart+axisLength*j/N;
+  el("cursor").setAttribute("x1",x);
+  el("cursor").setAttribute("x2",x);
+  el("sample").setAttribute("cx",x);
+  el("sample").setAttribute("cy",chart.heights[j]);
+  for(const button of el("share").querySelectorAll("button")){
+    const k=button.dataset.channel;
+    button.setAttribute("aria-pressed",String(metrics.value===k));
+    const [a,b]=series[k].values[j].map(x=>x*100/shareScale);
+    button.querySelector("b").style.width=a+"%";
+    button.querySelector("em").style.left=a+"%";
+    button.querySelector("em").style.width=(b-a)+"%";
+    button.querySelector("code").textContent=series[k].labels[j];
+  }
+  const fields={"水面の位置":"surface","固液面の位置":"contact","片側の追加変位":"shift",
+    "追加の面圧":"pressure_increment","残った熱":"theta","追加の運動エネルギー":"kinetic"};
+  el("readouts").innerHTML=readings(Object.fromEntries(
+    Object.entries(fields).map(([name,k])=>[name,series[k].labels[j]])));
+}
+function drawHistory(){
+  const values=series[metrics.value].values;
+  const high=Math.max(...values.map(pair=>pair[1]));
+  const low=Math.min(...values.map(pair=>pair[0]));
+  const X=t=>axisStart+t*axisLength;
+  const Y=v=>158-124*(v-low)/(high-low || 1);
+  const xy=(j,y)=>X(j/N).toFixed(2)+","+Y(y).toFixed(3);
+  chart.heights=values.map(([a,b])=>Y((a+b)/2));
+  const band=values.map((v,j)=>xy(j,v[0])).concat(values.map((v,j)=>xy(j,v[1])).reverse());
+  const curve=values.map(([a,b],j)=>xy(j,(a+b)/2));
+  const text=(x,y,t,align="middle",color="#466072")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+color+'" font-size="13">'+t+'</text>';
+  const grids=[low,(low+high)/2,high].map(v=>'<path d="M74 '+Y(v)+'h400" stroke="#ccd9df"/>'+text(66,Y(v)+4,v===0?"0":Number(v.toPrecision(3)),"end"));
+  const hit=X(pressure.hit);
+  chart.innerHTML=grids.join("") + [0,.25,.5,.75,1].map(t=>text(X(t),183,t)).join("") +
+    '<path d="M'+hit+' 24V158" stroke="#b34c23" stroke-dasharray="4 3"/>'+
+    text(hit,15,"水面到達","middle","#96431a")+
+    '<polygon points="'+band.join(" ")+'" fill="#53bdab" fill-opacity=".43"/>'+
+    '<polyline points="'+curve.join(" ")+'" fill="none" stroke="#006c5d" stroke-width="2"/>'+
+    '<line id="cursor" y1="25" y2="158" stroke="#183d54" stroke-dasharray="2 3"/>'+
+    '<circle id="sample" r="4.5" fill="#fff" stroke="#006c5d" stroke-width="2"/>';
+  chart.setAttribute("aria-label",metrics.selectedOptions[0].textContent+"の推移。実線は区間の中点、帯は上下限。");
+  readHistory();
+}
+function goToTime(j){instant.value=Math.max(0,Math.min(N,j));readHistory()}
+chart.onclick=e=>{
+  const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(chart.getScreenCTM().inverse()).x;
+  goToTime(Math.round((x-axisStart)*N/axisLength));
+};
+instant.oninput=readHistory;
+metrics.onchange=drawHistory;
+el("impact").onclick=()=>goToTime(Math.ceil(pressure.hit*N));
+el("endTime").onclick=()=>goToTime(N);
+drawHistory();
+let mesh=pressure.mesh;
+function setMesh(key){
+  mesh=key==="piston"?pressure.mesh:data.mesh;
+  el("meshCase").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===key)));
+  meshPlot();
+}
 el("nc").textContent=mesh.count.toLocaleString("ja-JP");
 let scale=1, joint=0;
 function meshPlot(){
@@ -272,7 +478,7 @@ function table(labels, group){
     return `<tr><th scope="row">${name}</th>${cells}</tr>`;
   }).join("");
 }
-let mode = "hot", parts = [];
+let mode = "piston", parts = [];
 const profile = data.profile;
 const n = profile.x.length-1;
 el("count").textContent=n;
@@ -303,6 +509,20 @@ el("methods").querySelector("tbody").innerHTML=
   ).join("");
 function showCurl(){
   el("curlcase").value=mode;
+  const coupled=mode==="piston";
+  if(coupled || mode==="hot")setMesh(mode);
+  el("baseMethods").hidden=coupled;
+  el("pistonEffect").hidden=!coupled;
+  if(coupled){
+    const c=pressure.curl;
+    el("lBound").textContent=c.minimum[0];
+    el("rBound").textContent=c.minimum[1];
+    el("upstream").textContent=c.upstream;
+    el("downstream").textContent=c.downstream;
+    el("movedX").textContent=c.position;
+    el("curltrend").textContent=" 表示の J は基準値です。";
+    return;
+  }
   el("curltrend").textContent=mode==="hot_minus_frozen"
     ? "上流、下流ともに熱帰還による差は負です。"
     : "水が圧縮される下流では、負の渦度の絶対値が大きくなります。";
@@ -368,6 +588,7 @@ heat();
 contacts("1");
 tabs("time", contacts);
 tabs("mode", key=>{mode=key;plot()});
+tabs("meshCase",key=>el("mode").querySelector('[data-key="'+key+'"]').click());
 el("curlcase").onchange=()=>{
   el("mode").querySelector('[data-key="'+el("curlcase").value+'"]').click();
 };
