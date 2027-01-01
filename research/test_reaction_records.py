@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 1120
+    new_count = 1297
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -278,6 +278,32 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         ),
         "bath_guarantee": ("bath_certificate", "bath_piston", "bath_shape"),
         "bath_window": ("bath_selection",),
+        "echo_core": ("bath_input", "bath_positive"),
+        "echo_fields": ("echo_core",),
+        "echo_clock": ("echo_core",),
+        "echo_drive": ("echo_fields", "echo_clock", "bath_cycle"),
+        "echo_shock": ("echo_core",),
+        "echo_mechanics": ("echo_fields", "echo_clock"),
+        "echo_stability": ("echo_drive", "echo_shock", "echo_mechanics"),
+        "echo_power": ("echo_stability",),
+        "echo_solve": ("echo_power",),
+        "echo_defect": ("echo_solve", "bath_certificate"),
+        "echo_jump": ("echo_shock",),
+        "echo_reservoir": ("echo_solve", "echo_jump"),
+        "echo_solid": ("echo_drive",),
+        "echo_advance": ("echo_reservoir", "echo_solid"),
+        "echo_gain": ("echo_advance",),
+        "echo_place": ("echo_solid", "echo_mechanics"),
+        "echo_displacement": ("echo_place",),
+        "echo_energy": ("echo_mechanics", "echo_drive", "echo_jump"),
+        "echo_tail": ("echo_solid",),
+        "echo_ledger": ("echo_reservoir", "echo_energy", "echo_tail"),
+        "echo_capture": ("echo_jump", "echo_clock", "echo_mechanics"),
+        "echo_trace": ("echo_mechanics", "echo_drive"),
+        "echo_curl": ("echo_trace", "echo_reservoir", "bath_diagnostic"),
+        "echo_inventory": ("echo_energy",),
+        "echo_rectangle": ("echo_mechanics",),
+        "echo_local": ("echo_inventory", "echo_rectangle"),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -303,6 +329,14 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "bath_reverse",
             "bath_guarantee",
             "bath_window",
+            "echo_defect",
+            "echo_gain",
+            "echo_place",
+            "echo_displacement",
+            "echo_ledger",
+            "echo_capture",
+            "echo_curl",
+            "echo_local",
         ),
     }
 
@@ -352,6 +386,23 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "coupled_thermal",
             "thermal_comparison",
             "coupled_piston",
+            "coupled_column",
+            "capture",
+            "specified_mach",
+            "rectangle_balance",
+            "rectangle_energy",
+            "material_law",
+            "source_balance",
+            "hot",
+            "five",
+            "advanced_front",
+            "onset",
+            "terminal_gain",
+            "heat_per_advance",
+            "surface_gain",
+            "dynamic_curl",
+            "column_error",
+            "motion_time_error",
             "piston_comparison",
             "piston_ambiguity",
             "reversed_observation",
@@ -378,7 +429,8 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
         self.assertEqual(
-            figures, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+            figures,
+            ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
         )
 
     def test_continuum_sample(self):
@@ -533,6 +585,77 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         )
         self.assertEqual((self.records / name).read_bytes(), result)
         return json.loads(result)
+
+    def test_elastic_return(self):
+        data = self.run_record("elastic_echo", "echo.json", "--cells", "400")
+        on, off = data["active"], data["passive"]
+        cert = data["shockCertificate"]
+        self.assertEqual(cert["checkedNodes"], 401)
+        self.assertEqual(cert["onset"], "121/200")
+        self.assertEqual(cert["labelAtOnset"], "81/200")
+        self.assertEqual(cert["terminalHeat"], data["change"]["heat"]["shock"])
+
+        def check(pair, left, right):
+            lo, hi = map(Fraction, pair)
+            self.assertLessEqual(Fraction(left), lo)
+            self.assertLessEqual(lo, hi)
+            self.assertLessEqual(hi, Fraction(right))
+
+        def delta(a, b):
+            return Fraction(a[0]) - Fraction(b[1]), Fraction(a[1]) - Fraction(b[0])
+
+        for name, left, right in (
+            ("shock", "20", "24.33"),
+            ("fluid", "-110.30", "-98.85"),
+            ("solid", "-80.60", "-74.31"),
+            ("drag", "6.20", "12.13"),
+            ("slip", "7.16", "13.12"),
+        ):
+            check(
+                [Fraction(x) * 10**9 for x in data["change"]["heat"][name]],
+                str(left),
+                str(right),
+            )
+        check(data["change"]["thermal"], "-.00041306", "-.00040398")
+        check(delta(on["impact"], off["impact"]), "-4.43e-8", "-3.65e-8")
+        for name, left, right in (
+            ("front", ".744e-6", ".844e-6"),
+            ("contact", "614e-6", "631e-6"),
+            ("surface", "6.76e-6", "7.37e-6"),
+        ):
+            check(delta(on["frames"][-1][name], off["frames"][-1][name]), left, right)
+        check(on["curl"]["ahead"], "3.4511", "3.4513")
+        check(on["curl"]["behind"], "4.4548", "4.4551")
+        check(on["normalResidual"], "-1.18e-5", "1.18e-5")
+        check(on["energyResidual"], "-7.86e-4", "7.86e-4")
+        for key, radius in (
+            ("axial", "1.647e-5"),
+            ("thermal", "5.270e-4"),
+            ("ray", "0.008082"),
+        ):
+            self.assertLess(Fraction(on["reconstruction"][key]), Fraction(radius))
+        viewer = subprocess.check_output(
+            [sys.executable, "-B", "-W", "error", str(self.records / "echo_view.py")]
+        )
+        self.assertEqual(viewer, (self.records / "echo.html").read_bytes())
+        vtk = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-W",
+                "error",
+                "-m",
+                "solvers.elastic_vtk",
+                "--cells",
+                "400",
+                "--step",
+                "400",
+            ],
+            cwd=Path(__file__).resolve().parents[1] / "kasumi-cae",
+        )
+        self.assertEqual(vtk, (self.records / "echo.vtk").read_bytes())
+        self.assertIn(b"CELLS 1201 10809\n", vtk)
+        self.assertIn(b"POINTS 4816 double\n", vtk)
 
     def test_thermal_case(self):
         report = self.run_record(

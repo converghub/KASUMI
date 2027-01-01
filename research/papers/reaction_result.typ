@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 214 modules with 1503 named source theorems, including 1120 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 240 modules with 1680 named source theorems, including 1297 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -1303,3 +1303,206 @@ We also compute errors without a continuous trial. On a step $[s,t]$ each of the
 
 #verified("heat_grows", "piston_window", "reading_radius")
 #mini[The bounds concern the specified layered system. The three-dimensional tank uses a separate discretization. No error estimate for an arbitrary moving three-dimensional shock follows from this reduction.]
+
+#sc(48,[A front with a returning wave])
+The shock path in Section 47 was prescribed independently of the heat reservoir. We now solve for that path. A stress source inside a solid draws work from heat. Its signal catches the shock, and the shock sends a signal back. We use a different column so that the two wave families can be followed exactly.
+
+== The material coordinate
+Per unit area, let $x$ increase with mass from solid $[-1/2,0]$ through water $[0,1/2]$ to gas $[1/2,1]$. Set $R(x)=x+max(x-1/2,0)$. This gives the gas twice the reference length per mass of water. Write $Y$ for position, $v=Y_t$, $E=R'-Y_x$ for compression. For the longitudinal #link("https://faculty.washington.edu/rjl/riemann_book/Nonlinear_elasticity.html")[elasticity system] of Ketcheson, LeVeque and del Razo, our sign convention gives
+$ E_t+v_x=0, quad v_t+p_x=0. $
+In the solid use $p=E$. Both fluids have the same law in mass units. With $h=1/8$, the branches $p=c^2 E$ and $p=E-h$ meet at $E_∗=h/(1-c^2)$. Use the softer branch up to $E_∗$. Take $c=1/2$ unless otherwise specified. This choice transmits the front through the water surface without reflection there. The material ahead has zero longitudinal velocity and compression. Nominal sound speeds in the undeformed water and gas are $c$ and $2c$. The front speeds are respectively $D$ and $2D$, so the reference factors cancel in the local Mach number.
+
+#lead[Theorem 32.][Prescribe any continuous incident invariant $a=(v+p)/h$ in $[2,4]$ as a function of $r=t-x$. Among continuous single fronts from zero, differentiable in the interior, the jump conditions uniquely determine position. They determine the speed and the returning trace at interior times.]
+
+#proof[At the front let $b=(v-p)/h$. Eliminate $v,p$ from $v=D(h+p)$ and $p=D v$. This gives
+$ D=a/(1+a), quad b=a/(1+2a), quad F(r)=integral_0^r a(z)dif z. $
+Along a candidate $S$, the derivative of $r+F(r)$ with $r=t-S(t)$ is one. Its initial value is zero. Thus $S=F(r)$ at the unique root $r+F(r)=t$. The inverse is differentiable even for merely continuous data.]
+
+#verified("incoming_identity", "unique_jump", "front_tracks", "capture", "specified_mach")
+#mini[Here $4/3≤D/c≤8/5$. At an individual jump any Mach number $M>1$ is possible by choosing $c=D/M$. That choice changes the law. It gives no arbitrary-Mach theorem for a fixed medium.]
+
+#sc(49,[Balances across a moving shock])
+Let $r_n (s)$ invert $r+n F(r)=s$ and put $B(s)=F(r_2 (s))$. The incident ray at $(t,x)$ is $a(t-x)$ and the return ray is $B'(t+x)$. Indeed $B'=a(r_2)/(1+2a(r_2))$. Along the front $r_2 (t+S)=r_1 (t)$.
+
+== Two continuous primitives
+On the compressed side and in the solid to the right of the source, use
+$ Y-R=h/2 (F(t-x)+B(t+x))-h max(0,x), $
+$ Phi=h/2 (B(t+x)-F(t-x)). $
+Both expressions vanish at the front. Continue them by zero beyond it. Differentiating on each smooth piece gives $Y_t=v$, $Phi_x=v$ and $Phi_t=-p$. In particular the normal traces match at the solid contact. No derivative of the incident invariant is needed.
+
+#lead[Theorem 33.][On any rectangle of this right-hand solution with $s≤t$ and $0≤s$, both balances of Section 48 hold in integrated form. For a spatial interval $[l,r]$, let $N$ integrate $v^2/2+W(E)$ there, $W(E)=integral_0^E p(z)dif z$. Then
+$ N(t)-N(s)+ integral_s^t (p v(r)-p v(l)) dif tau
+  +integral_s^t bold(1)_(l≤S<r) L dif tau =0, $
+where $L=D h (E_("back")-E_∗)/2>0$ uses the compression trace just behind the front.]
+
+#proof[Slice the two primitives horizontally and vertically. A fixed particle has at most one crossing, since $S$ is strictly increasing. Splitting at that point gives the two integral identities. The stiff fluid has $W=p^2/2+h^2/6$, whereas the solid has $W=p^2/2$. Cutting the energy integral at $S$ gives the loss $p v-D(v^2/2+W)=L$. The contact terms cancel. Subtract the losses to the right of the two interval endpoints.]
+
+#verified("rectangle_balance", "material_law", "front_law", "rectangle_energy")
+== An input for the thermal calculation
+The cumulative shock heat through time $t$ is
+$ A(t)=integral_0^(r_1 (t)) G(a(z)) dif z, quad G(a)=a/256 (a-a/(1+2a)-2/3). $
+Indeed $dif t=(1+a)dif r$ along the front. Each increment is assigned to the material crossed during that time.
+
+#sc(50,[Work inside the solid])
+Put the driving sheet at $x=-ℓ$ with $ℓ=1/5$. Fix a continuous base signal $2≤a_0≤3$, gain $0≤g≤1$ and a trial thermal history $w$ on $[0,1]$. Write $C(z)=min(1,max(0,z))$ for clipping. Set
+$ delta(t)=g C(t) C(w(C(t))), quad I(t)=integral_0^t delta(z)dif z. $
+Thus $I=0$ at negative arguments. The signal on the right and its primitive are
+$ a(r)=a_0 (r)+delta(r-ℓ), quad F(r)=F_0 (r)+I(r-ℓ). $
+The initially imposed wave and the incoming boundary signal remain fixed as $g$ varies. The new wave travels for time $ℓ$ before reaching water.
+
+== What can reach the sheet?
+Let $B_0$ denote the return built from $a_0$. At the sheet $t+x=t-ℓ≤4/5$. Since $r+2F(r)≥5r$ for positive $r$, its returning foot lies below $ℓ$. Therefore $B$ and $B_0$ and their derivatives agree there. The return from the original impact is present. A change to the shock has insufficient time to travel back to the sheet in this experiment.
+
+#lead[Theorem 34.][On the left of the sheet the displacement is
+$ h/2 (F_0 (t-x)+B_0 (t+x)+I(t+x+ℓ)). $
+Displacement and normal velocity agree across the sheet. The right pressure exceeds the left pressure by $h delta(t)$. If $P=h delta(t)v(t,-ℓ)$ then $0≤P≤delta/20$. The placement satisfies $Y(t,y)-Y(t,x)≥5(y-x)/8$ for $y≥x$.]
+
+#proof[At the sheet the right-going addition to $F$ equals the left-going addition to $B_0$. They contribute equally to velocity and oppositely to pressure. The invariant bounds give the power estimate. On either side the compression is at most $3/8$. Split at the sheet and use the monotonicity of $R(x)-x$ to get the placement bound.]
+
+#verified("ret_cut", "sheet_displacement", "sheet_velocity", "sheet_force", "material_lower")
+#mini[The solid has an initial wave. For the ramp of Section 54, the reference labels $-0.5$ and $-0.2$ start at positions $-0.448046875$ and $-0.1796875$.]
+
+#sc(51,[Closing the heat and work balance])
+Carry the six transverse rays and scattering laws of Section 34 to the new masses. In a layer ending at $x_e$ put $y=2(x_e-x)$. Write $u_+, u_−$ for the even ray at $y$ and odd ray at $1-y$. Transverse velocity is $u_++u_−$ and the momentum flux is $(u_− - u_+)/2$. The transverse energy per mass is $u_+^2+u_−^2$. Its integral is the same ray energy $E_T$ as in Section 35 because $abs(dif x)=dif y/2$.
+
+Use the pressure ratio $b$ of a chosen release branch solely to calibrate scattering. Define $W_d=integral_0^t P dif tau$ and drive the transverse problem with $A-W_d$. For a trial $w$, solve the rays with this input and return
+$ Psi(w)=A-W_d+E_T (0)-E_T (t). $
+At the fixed point $w=Psi(w)$ the relaxation rate is $(1+beta C(w))/32$.
+
+#lead[Theorem 35.][For any scattering ratio, gain and $beta$ in $[0,1]$ and compatible initial data of Theorem 23, the closed characteristic system has a unique solution on $[0,1]$. For the water packet of Theorem 22 and the calibrated ratio, $0.00133 t≤w(t)≤0.12$. All five terminal heats are positive. If $N$ is the total normal energy and $Q$ the net work at the left boundary, then
+$ w+W_d=A+H_d+H_f+H_s+H_i, $
+$ N(t)-N(0)+E_T (t)-32/315+w(t)=Q(t). $]
+
+#proof[For two trial histories at distance $d$, the front error is at most $d/3$. The shock heat and power change by at most $0.07d$ and $0.05d$. Thus the input change is at most $d/8$. The response estimate gives a contraction factor $7/32$. For the packet, gross heat is between $0.0014t$ and $0.12$, and at least 95 percent remains. Apply the strict shear loss estimates and the positive shock loss. Adding the two normal inventories gives $Delta N + A=Q+W_d$. Eliminate the work using the thermal equation.]
+
+#verified("feedback_contracts", "run_exists", "run_unique", "source_balance", "five", "hot")
+#mini[The heat reservoir has unit capacity and is spatially uniform. It does not resolve conduction or temperatures in individual phases.]
+
+#sc(52,[What moves when the drive is enabled])
+Compare the solution with one that has the same incoming signal, initial packet, calibration and $beta$, but no drive. Let $Delta$ denote the driven value minus its undriven counterpart. At mass labels 0 and $1/2$ we observe the solid contact and the water surface. At time one the shock is already in gas.
+
+#lead[Theorem 36.][For every base signal and calibrated packet of Sections 50–51 the terminal advances satisfy
+$ Delta S ≥ 1.1 times 10^(-8) g, quad Delta Y(1/2)≥7.4 times 10^(-7) g, $
+$ Delta Y(0) ≥ 1.4 times 10^(-5) g. $
+The outgoing shock changes even though the two runs send in the same invariant at the solid boundary.]
+
+#proof[The remaining heat gives $delta(t)≥0.00133 g t^2$. Hence $I(z)≥0.00133 g z^3/3$ on the slab. Increasing the primitive decreases each inverse clock and increases both $S$ and $B$. At time one, the unforced foot satisfies $r≥1/4$, so $r-ℓ≥1/20$. The driven clock grows by at most five times the change of its argument. Thus the foot moves earlier by at least $I(1/20)/5$. In the displacement formula the two labels gain at least $I(0.3)/16$ and $I(0.8)/16$. The nonnegative return contribution may be dropped.]
+
+#verified("driven_lower", "advanced_front", "surface_gain", "coupled_column")
+== Vorticity at the moving front
+At $t=1/16$ take $X=S(t)$, $a=a(t-X)$, $J=1-h-h(a-b)/2$ with $b=a/(1+2a)$. The water label of this front in the ray coordinates is $1-2X$. The packet cone contains a neighborhood of that label. Let $s$ denote the derivative of transverse velocity in the mass coordinate there.
+
+#lead[Theorem 37.][At this front $s≥1/8$. The one-sided spatial derivatives of transverse velocity are $s$ ahead and $s/J>s$ immediately behind.]
+
+#proof[Differentiate the packet in the cone. The axial placement has one-sided slopes 1 and $J$ with $0<J<1$. Continue the compressed-side map locally, invert it and restrict the inverse to the physical side. Apply the chain rule.]
+
+#verified("cross_probe", "compression_factor", "spatial_traces", "dynamic_curl")
+#mini[This early trace precedes the arrival of the additional normal wave in water. It tests shock compression of an existing shear gradient. It cannot establish a later change of vorticity caused by the drive.]
+
+#sc(53,[Errors at all material labels])
+Let $z$ be any continuous trial reservoir on the slab and $V$ a continuous six-ray trial. Form $a_z$ and the associated shock and sheet work by the same two clocks. Use $A_z-W_(d,z)$ to evaluate the ray map $Phi_z$ of Section 39. Cap the trial rays at unit magnitude to obtain $V_c$. Two computable residuals suffice if one encloses them over the entire domain,
+$ norm(V-Phi_z (V))_oo≤e, $
+$ norm(z-(A_z-W_(d,z)+E_T (0)-E_T (V_c)))_oo≤r. $
+
+#lead[Theorem 38.][Put $D=32(r+12e)/25$. The temperature error is at most $D$, and the uniform ray error relative to $V_c$ is at most $D/64+2e$. At every time on the slab the following errors are bounded simultaneously.]
+#table(columns:(1.4fr,1fr,1.5fr,1fr),align:(left,right,left,right),
+  [Quantity],[Bound],[Quantity],[Bound],
+  [Front label],[$D/3$],[Shock heat],[$0.07D$],
+  [Power],[$0.05D$],[Position at any $x$],[$g D t^2/32$],
+)
+#caption[Table 16.][The placement estimate covers every mass label from $-1/2$ to 1 even if only one of the two fronts has passed that label. Both runs use the same reference position.]
+
+#proof[For the exact response to $z$, the ray residual contributes at most $2e$ to the rays and $12e$ to the returned reservoir. Thus the thermal error $d$ obeys $d≤(7/32)d+12e+r$. Apply the response and clock estimates. The integral of the drive error up to $s≤t$ is at most $g d t^2/2$. In a return clock the inverse has Lipschitz constant $1/5$. Over the column the returning foot minus the delay is at most $t$, giving a return primitive error at most $g d t^2/10$. The displacement has the factor $1/16$. Taking its positive part cannot enlarge the difference. The left segment has only the integrated drive error.]
+
+#verified("residual", "move_positive_part", "motion_time_error", "column_error")
+== Direct grid reconstruction
+For each time cell, enclose the true reservoir throughout the step. Use the linear interpolant of the two recorded nodal midpoints as $z$. Every trial value is a convex combination of these midpoints. Thus their largest distance to either end of the step interval bounds the cell error. In the driven run of Section 54 the maximum over all cells is below $5.270 times 10^(-4)$. Applying the placement estimate directly to this distance bounds the axial error by $1.647 times 10^(-5)$ for every label. Here the approximate position evaluates the exact clocks of $z$. A bilinear trial of the ray nodal midpoints likewise gives a maximum error below $0.008082$ by checking all four corners against each space-time box.
+
+== What the bound does not measure
+The longitudinal stress and velocity have jumps. A small error in the arrival time can leave a full jump between point values. A uniform displacement bound alone gives no uniform control of those two fields. The numerical example below uses direct intervals instead of assuming bounds on residuals between samples.
+
+#sc(54,[Following the clocks on a grid])
+Use $a_0 (r)=2+C(r)/4$, $g=beta=1$ and the direct scattering ratio. Repeat with $g=0$. The sheet sees the same initial wave in both experiments. Each solve encloses the whole time step prior to reading a point value. The interval calculations in Sections 54–55 use Python independently of the Lean checks.
+
+== Finding the moving front
+For $0≤r≤1$, $F_0 (r)=2r+r^2/8$. Invert $r+n F_0 (r)$ using the positive root of a quadratic. For the driven clock enclose each inverse by starting with the interval from zero to the undriven root and intersecting with the image
+$ r arrow.r K_n^(-1) (s-n I(r-ℓ)), quad K_n (r)=r+n F_0 (r). $
+ Each pass retains every possible root. The implementation takes five passes. Since $r_1 (t)≤t/3$, any required drive at $r_1 (t)-ℓ$ is already known. To integrate the shock heat accurately, store only the correction to the exact unforced primitive. With $q(a)=a^2/(1+2a)$ the remaining elementary integral is
+$ integral_0^r q(a_0 (z))dif z=3r/4+r^2/16+ln(1+r/10)/2. $
+
+#table(columns:(1.6fr,1.35fr,1.35fr),align:(left,right,right),
+  [Reading],[Drive enabled],[Change],
+  [Impact time],[$[.74621120,.74621122]$],[$[-4.43,-3.65] times 10^(-8)$],
+  [Shock label],[$[.67117273,.67117284]$],[$[.744,.844] times 10^(-6)$],
+  [Water surface],[$[.53959645,.53959705]$],[$[6.76,7.37] times 10^(-6)$],
+  [Solid contact],[$[.15848840,.15850405]$],[$[614,631] times 10^(-6)$],
+)
+#caption[Table 17.][400 cells per ray. Impact solves $F(r)=1/2$, $t=r+1/2$. Positions are at time one. In gas the spatial shock position equals $2S-1/2$, so its change is twice the change of label.]
+
+At the early crossing the two spatial slopes of Theorem 37 lie in $[3.4511,3.4513]$ and $[4.4548,4.4551]$. The terminal mesh uses 1,201 hexahedra, a front cut at the midpoint estimate and separate contact vertices. Conversion radii cover the reported samples. They exclude interpolation between vertices.
+
+== Independent inventories
+On the right of the sheet, the incoming contribution to normal energy is $h^2/4$ times the integral of $a^2$ from $r_1 (t)$ to $t+ℓ$. In the outgoing integral substitute $s=r+2F(r)$. This gives $q(a)$ between $r_2 (t-ℓ)$ and $r_1 (t)$. Add the compressed material offset $h^2 S/6$ and the two squared waves on the left of the sheet. This volume calculation uses no work or heat readings.
+
+#mini[Net boundary work depends on both incoming and returning waves. It can differ even though the imposed incoming data agree.]
+
+#sc(55,[Separating five small changes in heat])
+Subtracting independent 400-cell bounds for drag gives an uncertainty of about $0.00035$. The change itself is about $9 times 10^(-9)$. To resolve it, evolve the difference of the six rays with the same boundary scattering. Denote a driven ray jump by $j$, its unforced value by $j_0$ and the rate difference by $Delta k$. Use the exact identities
+$ Delta(k j)=k_0 Delta j+j Delta k, $
+$ Delta(k j^2)=k_0 Delta j (j+j_0)+j^2 Delta k. $
+The rate difference uses the shock heat difference minus the extracted work and the shear energy difference, multiplied by $beta/32$. Factor the energy difference into a sum times a difference as well. For a whole step, the two incident feet obey $r_0-r=I(r-ℓ)/(3+(r_0+r)/8)$. This bounds the short part of the unforced shock integral present only in the control.
+
+#let echo-record = json("../records/reaction_result/echo.json")
+#block(width:100%,height:152pt,above:9pt,below:4pt)[
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9.4pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #let px(x) = 106pt + (x + 120)*2.08pt
+  #for z in (-120,-90,-60,-30,0,30) {
+    mark(px(z),19pt,px(z),132pt,if z==0 {ink} else {rule},if z==0 {1pt} else {.6pt})
+    tag(px(z) - 7pt,0pt,str(z))
+  }
+  #for (i,key) in ("fluid","solid","drag","slip","shock").enumerate() {
+    let pair = echo-record.change.heat.at(key)
+    let (lo,hi) = (float(pair.first())*1e9,float(pair.last())*1e9)
+    let y = 29pt + i*23pt
+    let c = if hi < 0 {teal} else {rust}
+    tag(0pt,y - 6pt,("Fluid relaxation","Solid relaxation","Gas–water drag","Interfacial slip","Shock heat").at(i),c:c)
+    mark(px(lo),y,px(hi),y,c,5.5pt)
+    for x in (lo,hi) { mark(px(x),y - 6pt,px(x),y + 6pt,c,1pt) }
+    tag(if hi < 0 {px(hi)+7pt} else {px(-34)},y - 6pt,
+      ("−110.30 to −98.85","−80.60 to −74.31","6.20 to 12.13","7.16 to 13.12","20.00 to 24.33").at(i),c:c)
+  }
+  #tag(106pt,139pt,[Change per unit area multiplied by a billion],c:ink)
+]
+#caption[Figure 13.][Drive enabled minus disabled at time one. The shock term uses the two clock integrals directly. The four shear terms use the difference transport. All signs agree on 80, 160, 400 and 800 cells. At 30 cells the raw shock interval includes zero.]
+
+For the difference calculation, scale the ray differences by 16 before rounding. If $U$ bounds their scaled magnitude, convex scattering gives $U≤U/8+0.12$ for the supremum since $abs(16 Delta k)≤0.06$. The source is therefore smaller than $1/4$ in magnitude. Each rectangle starts with that allowance per unit time. Three local refinements use the range of the difference source on the preceding enclosure.
+
+The sheet consumes between $0.00040386$ and $0.00041290$. Remaining heat falls by $[0.00040398,0.00041306]$. Integrating normal energy from the two ray inventories and boundary flux independently gives a normal residual containing zero with magnitude below $1.18 times 10^(-5)$. Including shear energy gives a total residual below $7.86 times 10^(-4)$ in magnitude.
+
+#mini[Section 56 proves a general sign for shock heat in this class. The four shear signs in the figure are specific to this calculation. The verification does not address arbitrary three-dimensional geometry, multiple interacting fronts or general weak-solution uniqueness.]
+
+#sc(56,[When the shock heat must increase])
+The time integral is awkward to compare directly. At the same time the driven front samples an earlier incident foot, so part of the control integral disappears. A comparison of only the two integrands would miss this subtraction.
+
+#lead[Theorem 39.][For every continuous base signal of Section 50, every calibrated packet and every $t in [0,1]$, let $Delta S$ and $Delta A$ be the changes in shock label and cumulative shock heat when enabling the drive. Then
+$ 0.010 Delta S ≤ Delta A ≤ 0.109 Delta S. $
+For positive gain, both differences are positive precisely for
+$ t>t_∗ = ℓ+F_0 (ℓ). $
+At time one $Delta A≥1.1 times 10^(-10) g$.]
+
+#proof[Let $p≤r$ be the driven and control incident feet. Then $r-p=Delta S$. The added primitive over the common portion, $I(p-ℓ)$, equals $Delta S+F_0 (r)-F_0 (p)$ and lies between three and four times $Delta S$. For $2≤x≤y≤4$ we have
+$ 0.011(y-x) ≤ G(y)-G(x) ≤ 0.029(y-x). $
+Indeed $256 G(x)=x^2-7x/6+x/(2(1+2x))$. On the missing control portion $[p,r]$, $0.007≤G(a_0)≤0.023$. Multiply, integrate and subtract. The onset follows by testing the driven clock at $r$. The extra integral is zero for $r≤ℓ$ and strictly positive thereafter by Theorem 36.]
+
+#verified("generation_slope", "net_generation", "heat_per_advance", "onset", "terminal_gain")
+== On which side of the surface?
+At onset the shock label is $F_0 (ℓ)$. The following examples interpolate the listed values at equal time intervals from zero to one and hold the two end values outside that interval.
+#table(columns:(1.5fr,.7fr,1fr,1.1fr,1.2fr),align:(left,right,right,left,right),
+  [Input],[$t_∗$],[Label],[Location],[Heat floor],
+  [$2,9/4$],[0.605],[0.405],[Water],[4.02],
+  [$5/2,5/2$],[0.700],[0.500],[Surface],[1.38],
+  [$3,2,3,2$],[0.740],[0.540],[Gas],[1.62],
+  [$3,3$],[0.800],[0.600],[Gas],[0.25],
+)
+#caption[Table 18.][30 cells, unit gains. Final shock heat differences in billionths have the stated lower bounds after intersection with Theorem 39. All four raw differences include zero. No change in shock arrival time at the surface is required when the drive catches the shock in gas.]

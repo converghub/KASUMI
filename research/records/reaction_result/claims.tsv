@@ -1119,3 +1119,180 @@ theorem	module	declaration
 47. Joint errors in the field and the work	bath_guarantee	Kasumi.Bath.piston_reconstruction
 47. Joint errors in the field and the work	bath_window	Kasumi.Bath.piston_window
 47. Joint errors in the field and the work	bath_window	Kasumi.Bath.reading_radius
+48. A front with a returning wave	echo_core	Kasumi.Echo.incoming_identity
+48. A front with a returning wave	echo_clock	Kasumi.Echo.primitive_deriv
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_deriv
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_zero
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_growth
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_strict
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_lower
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_onto
+48. A front with a returning wave	echo_clock	Kasumi.Echo.clock_foot
+48. A front with a returning wave	echo_clock	Kasumi.Echo.foot_clock
+48. A front with a returning wave	echo_clock	Kasumi.Echo.foot_mem
+48. A front with a returning wave	echo_clock	Kasumi.Echo.foot_cont
+48. A front with a returning wave	echo_clock	Kasumi.Echo.foot_deriv
+48. A front with a returning wave	echo_clock	Kasumi.Echo.front_deriv
+48. A front with a returning wave	echo_clock	Kasumi.Echo.back_deriv
+48. A front with a returning wave	echo_shock	Kasumi.Echo.echo_increment
+48. A front with a returning wave	echo_shock	Kasumi.Echo.compression_range
+48. A front with a returning wave	echo_shock	Kasumi.Echo.generation_eq
+48. A front with a returning wave	echo_shock	Kasumi.Echo.generation_range
+48. A front with a returning wave	echo_shock	Kasumi.Echo.generation_lipschitz
+48. A front with a returning wave	echo_shock	Kasumi.Echo.generation_cont
+48. A front with a returning wave	echo_jump	Kasumi.Echo.joined_law
+48. A front with a returning wave	echo_jump	Kasumi.Echo.ratio_bounds
+48. A front with a returning wave	echo_jump	Kasumi.Echo.front_jump
+48. A front with a returning wave	echo_jump	Kasumi.Echo.unique_jump
+48. A front with a returning wave	echo_jump	Kasumi.Echo.front_law
+48. A front with a returning wave	echo_jump	Kasumi.Echo.fixed_loss
+48. A front with a returning wave	echo_jump	Kasumi.Echo.specified_mach
+48. A front with a returning wave	echo_capture	Kasumi.Echo.front_tracks
+48. A front with a returning wave	echo_capture	Kasumi.Echo.tracked_clock_deriv
+48. A front with a returning wave	echo_capture	Kasumi.Echo.capture
+49. Balances across a moving shock	echo_fields	Kasumi.Echo.work_flux
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.primitive_increment
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.incident_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.return_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.front_nonnegative
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.travel_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.potential_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.move_cont
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.impulse_cont
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.travel_time
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.travel_space
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.potential_time
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.potential_space
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.local_cont
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.behind_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.ahead_front
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.back_monotone
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.map_lower
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.strict_map
+49. Balances across a moving shock	echo_mechanics	Kasumi.Echo.strict_reference
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.finite_cut
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.front_increasing
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.outside_time
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.outside_space
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.behind_integrable
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.time_integrable
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.space_integrable
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.finite_cut_minus
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.slice_continuity
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.time_flux
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.space_amount
+49. Balances across a moving shock	echo_rectangle	Kasumi.Echo.rectangle_balance
+49. Balances across a moving shock	echo_local	Kasumi.Echo.compressed_layer
+49. Balances across a moving shock	echo_local	Kasumi.Echo.material_law
+49. Balances across a moving shock	echo_local	Kasumi.Echo.rate_formula
+49. Balances across a moving shock	echo_local	Kasumi.Echo.shock_rate_cont
+49. Balances across a moving shock	echo_local	Kasumi.Echo.heat_rate_deriv
+49. Balances across a moving shock	echo_local	Kasumi.Echo.varying_slice
+49. Balances across a moving shock	echo_local	Kasumi.Echo.energy_right_cont
+49. Balances across a moving shock	echo_local	Kasumi.Echo.empty_energy
+49. Balances across a moving shock	echo_local	Kasumi.Echo.physical_space
+49. Balances across a moving shock	echo_local	Kasumi.Echo.physical_time
+49. Balances across a moving shock	echo_local	Kasumi.Echo.space_energy
+49. Balances across a moving shock	echo_local	Kasumi.Echo.past_integrable
+49. Balances across a moving shock	echo_local	Kasumi.Echo.time_energy
+49. Balances across a moving shock	echo_local	Kasumi.Echo.cut_loss
+49. Balances across a moving shock	echo_local	Kasumi.Echo.rectangle_energy
+49. Balances across a moving shock	echo_inventory	Kasumi.Echo.density_shift
+49. Balances across a moving shock	echo_inventory	Kasumi.Echo.density_coordinates
+49. Balances across a moving shock	echo_inventory	Kasumi.Echo.solid_density_cont
+49. Balances across a moving shock	echo_inventory	Kasumi.Echo.normal_inventory
+50. Work inside the solid	echo_drive	Kasumi.Echo.boost_bounds
+50. Work inside the solid	echo_drive	Kasumi.Echo.boost_cont
+50. Work inside the solid	echo_drive	Kasumi.Echo.boost_zero
+50. Work inside the solid	echo_drive	Kasumi.Echo.echo_range
+50. Work inside the solid	echo_drive	Kasumi.Echo.echo_cont
+50. Work inside the solid	echo_drive	Kasumi.Echo.power_cont
+50. Work inside the solid	echo_solid	Kasumi.Echo.sheet_zero
+50. Work inside the solid	echo_solid	Kasumi.Echo.sheet_primitive
+50. Work inside the solid	echo_solid	Kasumi.Echo.base_foot
+50. Work inside the solid	echo_solid	Kasumi.Echo.back_prefix
+50. Work inside the solid	echo_solid	Kasumi.Echo.ret_cut
+50. Work inside the solid	echo_solid	Kasumi.Echo.sheet_displacement
+50. Work inside the solid	echo_solid	Kasumi.Echo.sheet_velocity
+50. Work inside the solid	echo_solid	Kasumi.Echo.sheet_force
+50. Work inside the solid	echo_solid	Kasumi.Echo.source_balance
+50. Work inside the solid	echo_place	Kasumi.Echo.sheet_deriv
+50. Work inside the solid	echo_place	Kasumi.Echo.leftTravel_time
+50. Work inside the solid	echo_place	Kasumi.Echo.leftTravel_space
+50. Work inside the solid	echo_place	Kasumi.Echo.leftPotential_time
+50. Work inside the solid	echo_place	Kasumi.Echo.leftPotential_space
+50. Work inside the solid	echo_place	Kasumi.Echo.sheet_impulse
+50. Work inside the solid	echo_place	Kasumi.Echo.motion_left
+50. Work inside the solid	echo_place	Kasumi.Echo.left_bound
+50. Work inside the solid	echo_place	Kasumi.Echo.material_lower
+50. Work inside the solid	echo_place	Kasumi.Echo.material_order
+50. Work inside the solid	echo_place	Kasumi.Echo.ordered_reference
+50. Work inside the solid	echo_tail	Kasumi.Echo.leftBack_cont
+50. Work inside the solid	echo_tail	Kasumi.Echo.leftFlux_cont
+50. Work inside the solid	echo_tail	Kasumi.Echo.advected_integral
+50. Work inside the solid	echo_tail	Kasumi.Echo.tail_balance
+50. Work inside the solid	echo_tail	Kasumi.Echo.tail_inventory
+51. Closing the heat and work balance	echo_solve	Kasumi.Echo.shear_solves
+51. Closing the heat and work balance	echo_solve	Kasumi.Echo.feedback_contracts
+51. Closing the heat and work balance	echo_solve	Kasumi.Echo.run_exists
+51. Closing the heat and work balance	echo_solve	Kasumi.Echo.run_unique
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.boost_error
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.signal_error
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.power_range
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.power_error
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.input_cont
+51. Closing the heat and work balance	echo_power	Kasumi.Echo.input_error
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.front_window
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.shock_window
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.shock_mono
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.gross_range
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.heat_identity
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.boost_le
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.spent_nonneg
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.available
+51. Closing the heat and work balance	echo_reservoir	Kasumi.Echo.temperature
+51. Closing the heat and work balance	echo_energy	Kasumi.Echo.moving_interval
+51. Closing the heat and work balance	echo_energy	Kasumi.Echo.front_energy_rate
+51. Closing the heat and work balance	echo_energy	Kasumi.Echo.normal_rate
+51. Closing the heat and work balance	echo_energy	Kasumi.Echo.flux_continuous
+51. Closing the heat and work balance	echo_energy	Kasumi.Echo.normal_balance
+51. Closing the heat and work balance	echo_ledger	Kasumi.Echo.axial_work
+51. Closing the heat and work balance	echo_ledger	Kasumi.Echo.five
+51. Closing the heat and work balance	echo_ledger	Kasumi.Echo.hot
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.generation_form
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.generation_slope
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.net_generation
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.heat_per_advance
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.terminal_gain
+56. When the shock heat must increase	echo_gain	Kasumi.Echo.onset
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.continued_lower
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.continued_strict
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.continued_onto
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.continued_inverse_cont
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.compression_factor
+52. What moves when the drive is enabled	echo_trace	Kasumi.Echo.continued_inverse_deriv
+52. What moves when the drive is enabled	echo_curl	Kasumi.Echo.cross_probe
+52. What moves when the drive is enabled	echo_curl	Kasumi.Echo.spatial_traces
+52. What moves when the drive is enabled	echo_curl	Kasumi.Echo.dynamic_curl
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.driven_lower
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.sheet_lower
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.additional
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.earlier
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.advanced_back
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.advanced_front
+52. What moves when the drive is enabled	echo_advance	Kasumi.Echo.surface_gain
+53. Errors at all material labels	echo_defect	Kasumi.Echo.residual
+53. Errors at all material labels	echo_stability	Kasumi.Echo.primitive_error
+53. Errors at all material labels	echo_stability	Kasumi.Echo.foot_error
+53. Errors at all material labels	echo_stability	Kasumi.Echo.front_error
+53. Errors at all material labels	echo_stability	Kasumi.Echo.shock_cont
+53. Errors at all material labels	echo_stability	Kasumi.Echo.shock_error
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.travel_anti
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.move_positive_part
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.sheet_error
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.back_error
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.travel_error
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.motion_time_error
+53. Errors at all material labels	echo_displacement	Kasumi.Echo.motion_error
+52. What moves when the drive is enabled	reaction_result	Kasumi.Echo.coupled_column
+53. Errors at all material labels	reaction_result	Kasumi.Echo.column_error
