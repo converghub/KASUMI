@@ -1,6 +1,6 @@
 import medium_port_lip
 import medium_cap
-import medium_map
+import medium_metric
 
 noncomputable section
 namespace Kasumi.FreeBoundary.Medium
@@ -21,6 +21,7 @@ structure System (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] whe
   ports : Fin 4 → Port H
   gain : ℝ
   gain_nonneg : 0 ≤ gain
+  inertia : Inertia L b := baseline L b
 
 def heat (z : Book) := (∑ i, z.1 i) + z.2.1
 def start (q v : H) : State H := (q,v,0)

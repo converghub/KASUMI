@@ -8,11 +8,14 @@ import material_floor
 import sweep_cap
 import sweep_record
 import sweep_injection
-import medium_steps
+import medium_limit
+import medium_mach
+import medium_duo_motion
+import medium_duo_bounds
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
-The final results treat acceleration with regularized inertia. -/
+The final results compare ordinary and regularized inertia. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -185,7 +188,7 @@ section
 open Medium
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- In the regularized material model the exact continuation obstruction
+/-- In the coercive material model the exact continuation obstruction
 is a vanishing determinant at one limiting label. Global injectivity is
 a separate geometric property. -/
 theorem continuous_motion (S : Medium.System H) {q : H} (hq : q ∈ Good S.L S.b.region)
@@ -215,6 +218,72 @@ theorem global_interfaces (S : Medium.System H) (h : Triangular S.L) (q v : H) :
     triangular_injective S.L h _,fun _ _ ha hd hs => ?_⟩⟩
   exact disjoint_front S.L S.b.compact (triangular_injective S.L h _).injOn ha hd hs
 
+open scoped NNReal Topology
+
+/-- A full neighborhood of admissible pulses at one prescribed compression
+Mach number tests solvability for arbitrary inlets. No common existence
+time or stability estimate is imposed on the pulse experiments. -/
+theorem ordinary_regime (S : Medium.System H) {q : H} (hq : q ∈ Good S.L S.b.region)
+    (v d : H) {M ε : ℝ} (hM : 1 < M) (hε : 0 < ε) :
+    (∀ u ∈ Metric.ball d ε, ∃ T > (0:ℝ), ∃ x, OrdinaryMotion (launched S M v u) q v T x) ↔
+      ∀ p : Port H, let U := {S with inlet := p}
+        (∃ T > (0:ℝ), ∃ x, OrdinaryMotion U q v T x) ∧
+        ∀ T : ℝ, 0 ≤ T → ∀ y, OrdinaryMotion U q v T y →
+          (∀ y', OrdinaryMotion U q v T y' → EqOn y y' (Icc 0 T)) ∧
+          ∃ A > (0:ℝ), ∃ C > (0:ℝ), ∃ ρ > (0:ℝ),
+            ∀ r : ℝ≥0, (r:ℝ) ≤ ρ →
+              ∃ J : Inertia U.L U.b, J.weight = r ∧
+                ∃ x, Medium.Weak {U with inertia := J} q v T x ∧
+                  ∀ t ∈ Icc 0 T, Enclosed U (x t) (y t) A (C * (r:ℝ)) := by
+  constructor
+  · intro h
+    obtain ⟨hfd,hv⟩ := (launch_ball_iff S hq v hM d hε).mp h
+    intro p
+    let U := {S with inlet := p}
+    let Z := unweighted U hv
+    obtain ⟨t,ht,x,hx⟩ := local_existence Z hq v
+    refine ⟨⟨t,ht,x,(ordinary_iff U hv).mpr hx⟩,fun T hT y hy => ?_⟩
+    have hZ := (ordinary_iff U hv).mp hy
+    obtain ⟨A,hA⟩ := bound_exists U.L U.b.compact
+    obtain ⟨C,hC,ρ,hr,hb⟩ := trajectory_limit hT hZ
+    refine ⟨fun _ hy' => Medium.unique hZ ((ordinary_iff U hv).mp hy'),
+      A,hA.1,C,hC,ρ,hr,fun r h => ?_⟩
+    obtain ⟨w,hw,he⟩ := hb r h
+    exact ⟨addMass (physical hv) r,by simp only [addMass,physical_zero,zero_add],
+      w,hw,fun s hs => all_labels (S:=U) hA (he s hs)⟩
+  · exact fun h u _ => (h (pulse M v u)).1
+
+/-- An ordinary-mass release drives the center and edge in opposite
+directions. Every cumulative heat is strictly positive for all positive
+times even if its instantaneous rate later vanishes. -/
+theorem physical_release :
+    let I := physical duo_visible
+    let S := twin I
+    I.weight = 0 ∧ ∃ x, (∀ t : ℝ, 0 ≤ t →
+      OrdinaryMotion S (vec2 0 1) 0 t x ∧
+      (∀ y, OrdinaryMotion S (vec2 0 1) 0 t y → EqOn x y (Icc 0 t)) ∧
+      Sweep.Balanced (Medium.energy S (start (vec2 0 1) 0)) (Medium.energy S (x t))
+        (account (x t).2.2 0) ∧
+      (0 < t → Five (x t).2.2) ∧
+      ∀ z : ℝ, |z| ≤ 1 → Benchmark.point z ((x t).1 0 + profile z * (x t).1 1) ∈
+        frontier (place duoKernel (x t).1 '' lake.liquid) ∩
+        frontier (place duoKernel (x t).1 '' lake.gas)) ∧
+      ∀ᶠ t in 𝓝[>] (0:ℝ), 1 < (x t).1 0 + (x t).1 1 ∧
+        (x t).1 0 + 2 * (x t).1 1 < 2 ∧ Split I (x t) := by
+  let I := physical duo_visible
+  let S := twin I
+  have hz : I.weight = 0 := physical_zero _
+  obtain ⟨x,hx⟩ := global_path S duo_triangular (vec2 0 1) 0
+  refine ⟨hz,x,fun t ht => ⟨(ordinary_iff S duo_visible).mpr (hx t ht),
+    fun y hy => Medium.unique (hx t ht) ((ordinary_iff S duo_visible).mp hy),
+    (ledger (hx t ht) (right_mem_Icc.mpr ht)).1,fun hp => five_forever I hx hp,
+    fun z hh => duo_surface _ hh⟩,?_⟩
+  filter_upwards [departing I hx] with t h
+  have hl : I.weight ≤ mass1 lake - mass0 lake := hz.le.trans (sub_nonneg.mpr interior_ratio.1.le)
+  have hu := h.1
+  simp only [Side,if_pos hl] at hu
+  exact ⟨hu.1,h.2.1,h⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -232,3 +301,5 @@ end
 #print axioms Kasumi.FreeBoundary.coupled_schedule
 #print axioms Kasumi.FreeBoundary.continuous_motion
 #print axioms Kasumi.FreeBoundary.global_interfaces
+#print axioms Kasumi.FreeBoundary.ordinary_regime
+#print axioms Kasumi.FreeBoundary.physical_release

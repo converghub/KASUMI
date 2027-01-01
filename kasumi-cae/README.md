@@ -49,6 +49,20 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 追加慣性による水面の反転を調べる
+
+[時刻と追加慣性を切り替えて比較する](../research/records/free_result/duo.html)と、二自由度の水槽で中央と端が逆向きに動く条件と、5項の区間と収支差を確認できます。表示は無次元です。[証明の対象と検証方法](../research/records/free_result/README.md#追加慣性を外せる条件と水面の反転)に、通常の物質質量だけを使える条件を記載しました。
+
+```sh
+make setup
+build/runtime/bin/python -B -W error -m solvers.duo --alpha 0 --panels 512 --out build/duo
+build/runtime/bin/python -B -W error -m solvers.duo_precision build/duo
+build/runtime/bin/python -B -W error -m tests.check_duo_precision build/duo
+make check-records
+```
+
+出力先には専用のフォルダを指定してください。最初のコマンドで計算した `duo.json` と `panels.jsonl` を使って全ステップを囲み、`precision.json` で三次までの端点評価を行います。圧縮側にあることを証明できない計算では三次評価を停止します。`make check-records` は追加慣性0、1、4、5の4条件を独立に検査し、比較用のJSONとHTMLを再現します。4だけ1,024分割、ほかは512分割です。三次元の固気液に共通の変形を与える研究例です。
+
 ## 連続時間で球の弾性と水面の動きを比べる
 
 [水中の球の断面を開く](../research/records/free_result/medium.html)と、時刻と奥行きを変えられます。初めから変形のある水槽について、剛性があるときとないときで中央の水面の高さを比較します。局所的な圧縮による加熱と4つのモデル散逸、可逆圧縮、供給仕事、収支差を表示します。

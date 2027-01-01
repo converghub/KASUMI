@@ -9,38 +9,61 @@ open Coupled hiding elastic
 open Material MeasureTheory Set Filter
 open scoped RealInnerProductSpace Topology NNReal
 
-/-- The derivative set is allowed to include uncertainty in the three moments. -/
-def Panel (F : State ℝ → State ℝ) (h : ℝ) (X V : Set (State ℝ)) :=
-  0 ≤ h ∧ ∃ U D : Set (State ℝ), IsOpen U ∧ IsClosed D ∧ Convex ℝ D ∧
-    X ⊆ U ∧ MapsTo F U D ∧
+section
+variable {H : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
+
+/-- The derivative set is allowed to include uncertainty in the system coefficients. -/
+def PanelWith (F : State H → State H) (W : Set (State H)) (h : ℝ) (X V : Set (State H)) :=
+  0 ≤ h ∧ ∃ U D : Set (State H), IsOpen U ∧ IsClosed D ∧ Convex ℝ D ∧
+    X ⊆ U ∧ MapsTo F U D ∧ D ⊆ W ∧
     (∀ z ∈ X, ∀ s ∈ Icc 0 h, ∀ w ∈ D, z + s • w ∈ U) ∧
     ∀ z ∈ X, ∀ w ∈ D, z + h • w ∈ V
 
-inductive Panels (F : State ℝ → State ℝ) :
-    Set (State ℝ) → ℝ → Set (State ℝ) → Prop
-  | initial (X) : Panels F X 0 X
-  | next {X Y Z t h} (prev : Panels F X t Y) (box : Panel F h Y Z) :
-      Panels F X (t+h) Z
+inductive PanelsWith (F : State H → State H) (W : Set (State H)) :
+    Set (State H) → ℝ → Set (State H) → Prop
+  | initial (X) : PanelsWith F W X 0 X
+  | next {X Y Z t h} (prev : PanelsWith F W X t Y) (box : PanelWith F W h Y Z) :
+      PanelsWith F W X (t+h) Z
 
-variable {b : Body} {g : ℝ≥0} {X V : Set (State ℝ)} {T : ℝ}
+abbrev Panel (F : State H → State H) := PanelWith F univ
+abbrev Panels (F : State H → State H) := PanelsWith F univ
 
-theorem panel_bound {F : State ℝ → State ℝ} {x : ℝ → State ℝ}
+variable {X V W : Set (State H)} {T : ℝ}
+    [CompleteSpace H] {F : State H → State H} {x : ℝ → State H}
+
+/-- A common constraint on derivative boxes controls every instant,
+including the initial time whenever a positive interval is covered. -/
+theorem swept_bound
     (hx : ∀ t, 0 ≤ t → HasDerivAt x (F (x t)) t)
     (hd : ∀ t, 0 ≤ t → ContinuousAt F (x t))
-    (hs : x 0 ∈ X) (h : Panels F X T V) : 0 ≤ T ∧ x T ∈ V := by
+    (hs : x 0 ∈ X) (h : PanelsWith F W X T V) :
+    0 ≤ T ∧ x T ∈ V ∧ (0 < T → ∀ t ∈ Icc 0 T, F (x t) ∈ W) := by
   induction h with
-  | initial => exact ⟨le_rfl,hs⟩
+  | initial => exact ⟨le_rfl,hs,fun h => False.elim (lt_irrefl _ h)⟩
   | @next Y Z t h _ box ih =>
-    obtain ⟨hp,U,D,hu,hc,hv,hy,hm,hU,hV⟩ := box
+    obtain ⟨hp,U,D,hu,hc,hv,hy,hm,hw,hU,hV⟩ := box
     have ha := ih.1
     have hb : t ≤ t+h := le_add_of_nonneg_right hp
-    refine ⟨ha.trans hb, (step_enclosure (y:=x) (d:=fun s => F (x s)) hb hu hc hv
+    have he := step_enclosure (y:=x) (d:=fun s => F (x s)) hb hu hc hv
       (fun s h => hx s (ha.trans h.1))
       (fun s h => ((hd s (ha.trans h.1)).comp
         (f:=x) (hx s (ha.trans h.1)).continuousAt).continuousWithinAt)
-      (hy ih.2) (fun _ _ h => hm h) ?_ (V:=Z) ?_).2⟩
-    · simpa only [add_sub_cancel_left] using hU _ ih.2
-    · simpa only [add_sub_cancel_left] using hV _ ih.2
+      (hy ih.2.1) (fun _ _ h => hm h)
+      (by simpa only [add_sub_cancel_left] using hU _ ih.2.1)
+      (V:=Z) (by simpa only [add_sub_cancel_left] using hV _ ih.2.1)
+    refine ⟨ha.trans hb,he.2,fun _ s hs => ?_⟩
+    rcases lt_or_ge s t with hst|hst
+    · exact ih.2.2 (hs.1.trans_lt hst) _ ⟨hs.1,hst.le⟩
+    · exact hw (hm (he.1 s ⟨hst,hs.2⟩))
+
+theorem panel_bound (hx : ∀ t, 0 ≤ t → HasDerivAt x (F (x t)) t)
+    (hd : ∀ t, 0 ≤ t → ContinuousAt F (x t))
+    (hs : x 0 ∈ X) (h : Panels F X T V) : 0 ≤ T ∧ x T ∈ V :=
+  ⟨(swept_bound hx hd hs h).1,(swept_bound hx hd hs h).2.1⟩
+
+end
+
+variable {b : Body} {g : ℝ≥0} {X V : Set (State ℝ)} {T : ℝ}
 
 theorem validated_motion (x : ℝ → State ℝ) (hx : ∀ t, 0 ≤ t → Weak (lakeSystem b g) 1 0 t x)
     (hs : start (1:ℝ) 0 ∈ X)
@@ -80,6 +103,7 @@ theorem water_signal (g : ℝ≥0) :
 
 end Kasumi.FreeBoundary.Medium
 end
+#print axioms Kasumi.FreeBoundary.Medium.swept_bound
 #print axioms Kasumi.FreeBoundary.Medium.panel_bound
 #print axioms Kasumi.FreeBoundary.Medium.validated_motion
 #print axioms Kasumi.FreeBoundary.Medium.surface_error

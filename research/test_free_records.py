@@ -4,10 +4,15 @@ import json
 import unittest
 from fractions import Fraction as Q
 from hashlib import sha256
+from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 from typing import ClassVar
 
 from examples import free_surface as grid
-from test_general_records import GraphArticle
+from test_general_records import GraphArticle, anchors
+from verify import PROOFS, paths
+from verify_example import sources
 
 
 class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
@@ -24,7 +29,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 851
+    new_count = 937
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -172,41 +177,57 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "sweep_field": ("sweep_run",),
         "sweep_record": ("sweep_field",),
         "sweep_injection": ("sweep_mesh",),
-        "medium_ode": (),
-        "medium_tube": ("medium_ode",),
-        "medium_step": ("medium_tube",),
+        "medium_map": ("sweep_line", "reaction_riesz"),
+        "medium_inertia": ("medium_map",),
+        "medium_observe": ("medium_inertia",),
+        "medium_trace": ("medium_inertia",),
+        "medium_metric": ("medium_inertia",),
+        "medium_physical": ("medium_observe", "medium_trace", "medium_metric"),
         "medium_port": ("sweep_heat", "reaction_riesz", "free_body"),
         "medium_local": (),
         "medium_integral": ("medium_local",),
         "medium_port_lip": ("medium_port", "medium_integral"),
         "medium_cap": ("medium_port", "sweep_cap"),
-        "medium_map": ("sweep_line", "reaction_riesz"),
-        "medium_system": ("medium_port_lip", "medium_cap", "medium_map"),
-        "medium_inertia": ("medium_map",),
+        "medium_system": ("medium_port_lip", "medium_cap", "medium_metric"),
         "medium_stress": ("medium_map", "medium_integral"),
         "medium_potential": ("medium_stress", "free_body"),
-        "medium_balance": (
-            "medium_system",
-            "medium_inertia",
-            "medium_potential",
-            "medium_tube",
-        ),
+        "medium_ode": (),
+        "medium_tube": ("medium_ode",),
+        "medium_balance": ("medium_system", "medium_potential", "medium_tube"),
         "medium_energy": ("medium_balance",),
+        "medium_residual": ("medium_balance",),
+        "medium_geometry": ("medium_map",),
+        "medium_interface": ("medium_geometry",),
+        "medium_certificate": ("medium_energy", "medium_residual", "medium_interface"),
+        "medium_neighborhood": ("medium_local",),
+        "medium_limit": (
+            "medium_physical",
+            "medium_certificate",
+            "medium_neighborhood",
+        ),
+        "medium_range": ("medium_physical",),
+        "medium_mach": ("medium_range", "medium_balance"),
+        "medium_shear": ("medium_stress",),
+        "medium_triangular": ("medium_interface", "medium_shear"),
+        "medium_lake": ("medium_triangular", "free_benchmark"),
+        "medium_duo": ("medium_lake",),
+        "medium_duo_mass": ("medium_duo", "medium_observe", "medium_metric"),
+        "medium_duo_sign": ("medium_duo_mass",),
+        "medium_duo_inverse": ("medium_duo_sign",),
         "medium_bounded": ("medium_system",),
         "medium_extend": ("medium_tube",),
         "medium_control": ("medium_energy", "medium_bounded", "medium_extend"),
-        "medium_geometry": ("medium_map",),
-        "medium_interface": ("medium_geometry",),
-        "medium_shear": ("medium_stress",),
-        "medium_triangular": ("medium_interface", "medium_shear"),
         "medium_collapse": ("medium_control", "medium_triangular"),
         "medium_release": ("medium_collapse",),
-        "medium_lake": ("medium_triangular", "free_benchmark"),
         "medium_modes": ("medium_release", "medium_lake"),
+        "medium_duo_work": ("medium_duo", "medium_modes"),
         "medium_emission": ("medium_release",),
         "medium_reduction": ("medium_modes", "medium_emission"),
-        "medium_residual": ("medium_balance",),
-        "medium_certificate": ("medium_energy", "medium_residual", "medium_interface"),
+        "medium_duo_law": ("medium_duo_inverse", "medium_duo_work", "medium_reduction"),
+        "medium_duo_signal": ("medium_duo", "medium_release"),
+        "medium_duo_center": ("medium_duo_law", "medium_duo_signal"),
+        "medium_duo_motion": ("medium_duo_center", "medium_physical"),
+        "medium_step": ("medium_tube",),
         "medium_mass": ("free_pde",),
         "medium_steps": (
             "medium_step",
@@ -214,6 +235,9 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_certificate",
             "medium_mass",
         ),
+        "medium_duo_panel": ("medium_duo_law", "medium_steps"),
+        "medium_duo_floors": ("medium_duo_law",),
+        "medium_duo_bounds": ("medium_duo_panel", "medium_duo_floors"),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -225,9 +249,88 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "sweep_cap",
             "sweep_record",
             "sweep_injection",
-            "medium_steps",
+            "medium_limit",
+            "medium_mach",
+            "medium_duo_motion",
+            "medium_duo_bounds",
         ),
     }
+
+    def test_scalar_refinement(self):
+        # Independent of the state dimension and the material proof graph.
+        formal, _, examples = sources("duo_taylor")
+        self.assertEqual(formal, [])
+        self.assertEqual(list(examples), ["duo_taylor"])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "formal").mkdir()
+            for path in paths(formal):
+                copyfile(PROOFS / path, root / path)
+            entry = root / "formal/CheckedExample.lean"
+            entry.write_bytes(examples["duo_taylor"])
+            self.assertEqual(
+                anchors(entry),
+                [
+                    f"Kasumi.FreeBoundary.Medium.{t}"
+                    for t in ("backward_rate", "cubic_panel")
+                ],
+            )
+            self.check_audit(
+                self.records / "taylor-audit.txt", ["CheckedExample"], root
+            )
+
+    def test_duo_observations(self):
+        """Check the published resolution and the rounded intervals in Tables 9–10."""
+        runs = json.loads((self.records / "duo-study.json").read_text())
+        self.assertEqual(
+            [(r["alpha"], r["steps"]) for r in runs],
+            [(0, 512), (1, 512), (4, 1024), (5, 512)],
+        )
+        fields = ("drag", "fluid", "solid", "slip", "shock")
+        scale = 1 << 112
+        for r, (center, edge) in zip(
+            runs,
+            [
+                (100214277, 199583044),
+                (100048215, 199846775),
+                (100000929, 199927262),
+                (99997165, 199934967),
+            ],
+            strict=True,
+        ):
+            self.assertEqual((r["bits"], r["time"], r["order"]), (112, "1/4", 3))
+            self.assertEqual(len(r["frames"]), 17)
+            for f in r["frames"][1:]:
+                a, b = f["balance"]
+                self.assertLessEqual(a, 0)
+                self.assertGreaterEqual(b, 0)
+                self.assertLess(2 * max(-a, b), min(f[k][0] for k in fields))
+            final = r["frames"][-1]
+            for key, lo in (("center", center), ("edge", edge)):
+                a, b = final[key]
+                self.assertTrue(
+                    lo * scale <= a * 10**8 <= b * 10**8 <= (lo + 1) * scale
+                )
+        last = runs[0]["frames"][-1]
+        for key, (lo, hi) in zip(
+            (*fields, "balance"),
+            [
+                ("23.70953", "23.70955"),
+                ("89.13241", "89.13245"),
+                ("1.66917", "1.66919"),
+                ("204.77910", "204.77912"),
+                ("0.54030", "0.54031"),
+                ("-0.000666", "0.000663"),
+            ],
+            strict=True,
+        ):
+            a, b = last[key]
+            self.assertTrue(
+                Q(lo) * scale <= a * 10**6 <= b * 10**6 <= Q(hi) * scale, key
+            )
+        self.assertLess(last["surfaceRadius"] * 10**14, 9756 * scale)
+        self.assertLess(last["velocityRadius"] * 10**13, 4192 * scale)
+        self.assertLess(812 * max(map(abs, last["balance"])), last["shock"][0])
 
     def test_sweep_intervals(self):
         # Read endpoints independently of the simulation and its interval class.

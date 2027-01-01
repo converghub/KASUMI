@@ -14,7 +14,7 @@ def budget (S : System H) (q v : H) (T : ℝ) :=
   energy S (start q v) + T * S.inlet.cap
 
 def speed (S : System H) (q v : H) (T : ℝ) :=
-  Real.sqrt (2 * budget S q v T)
+  Real.sqrt (2 * budget S q v T / S.inertia.c)
 
 variable [CompleteSpace H] {S : System H} {q v : H} {T b t : ℝ} {x : ℝ → State H}
 
@@ -23,7 +23,7 @@ theorem control (hx : Weak S q v b x) (ht : t ∈ Icc 0 b) (hT : b ≤ T) :
   obtain ⟨hl,hs,hr⟩ := losses hx ht
   have hh : 0 ≤ heat (x t).2.2 := add_nonneg (Finset.sum_nonneg (fun i _ => hl i)) hs
   have hp := stored_nonneg S.L S.b (hx.2 t ht).1
-  have hk := mass_lower S.L S.b (x t).2.1
+  have hk := positive_form S.inertia (x t).2.1
   have hw := (work_ceiling hx ht).trans (mul_le_mul_of_nonneg_right
     (ht.2.trans hT) S.inlet.cap_nonneg)
   have h := conserved hx ht
@@ -31,8 +31,10 @@ theorem control (hx : Weak S q v b x) (ht : t ∈ Icc 0 b) (hT : b ≤ T) :
   unfold speed budget energy
   constructor
   · apply Real.le_sqrt_of_sq_le
+    apply (le_div_iff₀ S.inertia.pos).mpr
+    rw [mul_comm _ S.inertia.c]
     linarith only [hp,hk,hh,hr,hw,h]
-  · linarith only [hp,hk,hr,hw,h,sq_nonneg ‖(x t).2.1‖]
+  · linarith only [hp,hk,hr,hw,h,mul_nonneg S.inertia.pos.le (sq_nonneg ‖(x t).2.1‖)]
 
 theorem reach (hx : Weak S q v b x) (ht : t ∈ Icc 0 b) (hT : b ≤ T) :
     (x t).1 ∈ Metric.closedBall q (speed S q v T * T) := by
@@ -85,11 +87,12 @@ theorem continue_placement (S : System H) (hq : q ∈ Good S.L S.b.region) (v : 
   obtain ⟨M,hM⟩ := bounded_left hb.1 ht hl
   obtain ⟨C,hC⟩ := ports_bounded S (max (speed S q v T) (budget S q v T))
   have hf (s) (hs : s ∈ Ico 0 b) :
-      ‖field S (x s)‖ ≤ max (speed S q v T) (max (C+M) C) := by
+      ‖field S (x s)‖ ≤ max (speed S q v T) (max ((C+M)/S.inertia.c) C) := by
     obtain ⟨hv,hh⟩ := hbound s hs
     obtain ⟨hw,hz⟩ := hC _ _ (hv.trans (le_max_left ..)) (hh.trans (le_max_right ..))
-    have hacc : ‖acceleration S (x s)‖ ≤ C+M :=
-      (inverse_bound S.L S.b _).trans ((norm_sub_le ..).trans (add_le_add hw (hM s hs)))
+    have hacc : ‖acceleration S (x s)‖ ≤ (C+M)/S.inertia.c :=
+      (solve_bound S.inertia _).trans (div_le_div_of_nonneg_right
+        ((norm_sub_le ..).trans (add_le_add hw (hM s hs))) S.inertia.pos.le)
     rw [field,Prod.norm_def,Prod.norm_def]
     exact max_le_max hv (max_le_max hacc hz)
   obtain ⟨z,hz⟩ := deriv_limit (y:=x) (d:=fun s => field S (x s))

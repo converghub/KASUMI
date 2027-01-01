@@ -51,6 +51,10 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	mkdir -p build/duo-replay
+	$(PY) -W error -m tests.study_duo > build/duo-replay/duo-study.json
+	cmp build/duo-replay/duo-study.json ../research/records/free_result/duo-study.json
+	$(PY) -W error -m solvers.duo_view < build/duo-replay/duo-study.json | cmp - ../research/records/free_result/duo.html
 	$(PY) -W error -m solvers.medium --out build/lake-replay
 	$(PY) -W error -m tests.check_medium build/lake-replay
 	cmp build/lake-replay/medium.json ../research/records/free_result/medium.json

@@ -12,7 +12,7 @@ def account (z : Book) (err : ℝ) : Sweep.Ledger :=
   ⟨z.2.1,z.1 0,z.1 1,z.1 2,z.1 3,z.2.2.1,z.2.2.2,err⟩
 
 def energy (S : System H) (y : State H) :=
-  massForm S.L S.b y.2.1 y.2.1 / 2 + stored S.L S.b y.1
+  bilinear S.inertia y.2.1 y.2.1 / 2 + stored S.L S.b y.1
 
 def invariant (S : System H) (y : State H) :=
   energy S y + heat y.2.2 + y.2.2.2.2.1 - y.2.2.2.2.2
@@ -62,13 +62,13 @@ theorem stationary (hx : Weak S q v T x) (ht : t ∈ interior (Icc 0 T)) :
   have hp := stored_rate S.L S.b (q:=fun s => (x s).1) (v:=fun s => (x s).2.1) (t:=t) (by
     filter_upwards [mem_interior_iff_mem_nhds.mp ht] with s hs
     exact ⟨(hx.2 s hs).1,(hx.2 s hs).2.1,(first_rate (second_rate (hu.2 s hs).2)).continuousAt⟩)
-  have hk := mass_rate S.L S.b (first_rate (second_rate hd))
+  have hk := metric_rate S.inertia (first_rate (second_rate hd))
   have hz := second_rate (second_rate hd)
   have hc := second_rate (second_rate hz)
   refine ((((hk.add hp).add (heat_rate hz)).add (first_rate hc)).sub (second_rate hc)).congr_deriv ?_
-  change massForm S.L S.b (acceleration S (x t)) (x t).2.1 + _ +
+  change bilinear S.inertia (acceleration S (x t)) (x t).2.1 + _ +
     heat (changes S (x t).2.1 (x t).2.2) + S.inlet.rev (x t).2.1 - S.inlet.input (x t).2.1 = 0
-  rw [acceleration,inverse_work,inner_sub_left,sub_add_cancel,applied_power,sub_self]
+  rw [acceleration,solve_work,inner_sub_left,sub_add_cancel,applied_power,sub_self]
 
 theorem conserved (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
     invariant S (x t) = energy S (start q v) := by
@@ -76,7 +76,7 @@ theorem conserved (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
   have hc : ContinuousOn f (Icc 0 T) := by
     intro s hs
     have hd := ((weak_iff.mp hx).2 s hs).2
-    have hk := (mass_rate S.L S.b (first_rate (second_rate hd))).continuousAt
+    have hk := (metric_rate S.inertia (first_rate (second_rate hd))).continuousAt
     have hp : ContinuousAt (fun t => stored S.L S.b (x t).1) s := (stored_lip S.L S.b (hx.2 s hs).1).at_continuous.comp (f:=fun t => (x t).1) (first_rate hd).continuousAt
     have hz := second_rate (second_rate hd)
     have hw := second_rate (second_rate hz)
