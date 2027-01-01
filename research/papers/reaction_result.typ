@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Scope.][A compressed solid can produce different water levels from identical data. Sections 28–33 resolve five losses on each branch, track vorticity across a shock and bound errors from one sampled pulse. The three-dimensional tank is a separate calculation.]
+#lead[Scope.][A compressed solid can produce different water levels from identical data. Sections 34–40 show how heating strengthens vorticity at a shock in a layered flow. The three-dimensional tank is a separate calculation.]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 164 modules with 1210 named source theorems, including 827 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 195 modules with 1415 named source theorems, including 1032 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -901,6 +901,203 @@ At the off-grid request $t=1/2$, $X=-1/15$, the direct water velocity is about 0
 The implementation integrates axial energy from jump positions and the fan. The direct total residual lies within $1.75 times 10^(-22)$ of zero. The joint interval for all split states is wider, within $0.00371$. The Lean identities hold separately at each branch. Python, file conversion and display are outside the proof.
 
 == Scope of the computation
-The VTK file spans a unit square in the two homogeneous directions. Its 162 hexahedra resolve the fronts at $t=1/16$ and retain separate traces at slip. Their plotted chords and roundoff are outside the sampling radii. Support drag in this experiment differs physically from gas–liquid drag in the tank. An evolving curved surface, a general solid and two-way thermal feedback would require further equations and estimates.
+The VTK file spans a unit square in the two homogeneous directions. Its 162 hexahedra resolve the fronts at $t=1/16$ and retain separate traces at slip. Their plotted chords and roundoff are outside the sampling radii. Support drag in this experiment differs physically from gas–liquid drag in the tank. We next replace the support with a gas layer and let the heat change stress relaxation.
 
 #verified("total_error", "sampled_solution", "coupled_release", "coupled_shear")
+
+#sc(34,[Momentum exchange at two contacts])
+Can the gas take the momentum lost by the water, and can the resulting heat change the motion? Keep the longitudinal release of Sections 24–25. Replace the transverse law of Section 28. The gas now carries waves. The exterior exerts no shear traction. In this second experiment all three layers have a common shear impedance of two and a crossing time of one.
+
+#table(columns:(1.1fr,1.6fr,1fr,1fr,1fr,1fr),align:(left,center,right,right,right,right),
+  [Layer],[Label $X$],[$rho_0$],[$G$],[$c$],[Rays],
+  [Gas],[$[-5/2,-1/2]$],[1],[4],[2],[0, 1],
+  [Water],[$[-1/2,0]$],[4],[1],[$1/2$],[2, 3],
+  [Solid],[$[0,1]$],[2],[2],[1],[4, 5],
+)
+#caption[Table 11.][Reference density, transverse modulus, speed and characteristic indices. A shear-free cut bounds each exterior end of this subsystem. The normal wave problem extends through these cuts.]
+
+#block(width:100%,height:71pt,above:11pt,below:3pt)[
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9.2pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #for (i,name) in ("Gas","Water","Solid").enumerate() {
+    let x = i*147pt
+    place(top+left,dx:x,dy:15pt,rect(width:147pt,height:52pt,fill:(rgb("#edf2f7"),tint,rgb("#fbf1ea")).at(i)))
+    tag(x + 62pt,0pt,name,c:ink)
+    for j in (0,1) {
+      let tail = x + (if j==0 {31pt} else {116pt})
+      let tip = x + (if j==0 {116pt} else {31pt})
+      let y = 29pt + j*23pt
+      let color = if j==0 {teal} else {rust}
+      let h = if j==0 {-5pt} else {5pt}
+      tag(tail - (if j==0 {16pt} else {-5pt}),y - 6pt,[$u_(#(i*2+j))$],c:color)
+      mark(tail,y,tip,y,color,1pt)
+      for k in (-1,1) { mark(tip,y,tip+h,y + k*3pt,color,1pt) }
+    }
+  }
+  #for x in (147pt,294pt) { mark(x,15pt,x,67pt,ink,.8pt) }
+  #tag(132pt,0pt,[$kappa=1$],c:ink)
+  #tag(279pt,0pt,[$kappa=p$],c:ink)
+]
+#caption[Figure 9.][Each strip has the same crossing time. The two rays arriving at each internal face determine both departing rays. Only the outer cuts reflect a single ray.]
+
+== A common travel coordinate
+Let $y$ run from zero to one across each layer. The right-going ray uses $x=y$, the left-going ray $x=1-y$. Denote the two values at the same material label by $a,c_⋆$ and set $v=(a+c_⋆)/2$, $tau=c_⋆-a$. The six continuous fields obey, in integral form along each ray,
+$ (partial_t + partial_x) u_i = k(t) (u_(i') (t,1-x) - u_i (t,x)). $
+The prime exchanges the two rays of a layer. Wherever classical derivatives exist, this gives $rho_0 v_t=tau_X$ and $tau_t + 2 k tau = G v_X$. The modulus is a transverse material parameter. Longitudinal pressure still follows the original equation of state.
+
+== A contact sends two waves back
+Let $a$ arrive from the left and $c_⋆$ from the right. Put $b=kappa/(1+kappa)$. Return $(1-b)a+b c_⋆$ to the left and $b a+(1-b)c_⋆$ to the right. Take $kappa=1$ at the gas–water contact and $kappa=p$ at the water–solid contact, with $p$ the solved contact pressure. Both sides have the same signed traction $tau=kappa (v_R-v_L)$. The two outgoing amplitudes sum to the incoming sum. The decrease in half the sum of squares is
+$ b(1-b)(a-c_⋆)^2 = kappa (v_R-v_L)^2. $
+At either exterior cut the incident ray returns unchanged. This gives zero shear traction and zero work there.
+
+#verified("contact_laws", "scatter_mass", "scatter_energy")
+
+#sc(35,[One temperature for five sources])
+Use a reservoir of unit heat capacity per unit reference area, initially cold and instantaneously mixed. Write $A(t)$ for the cumulative longitudinal dissipation on the chosen branch. With arrival time $t_⋆$ and constant solid, water and gas front rates $r_s,r_w,r_g$ from the release,
+$ A(t)=t r_s + min(t,t_⋆)r_w + max(0,t-t_⋆)r_g. $
+The rate $r_s$ sums all solid fronts. The water shock stops at the gas. The transmitted gas shock starts at that instant.
+
+== Accounting on every time slice
+Let $M=sum_i integral_0^1 u_i dif x$ and $E=sum_i integral_0^1 u_i^2/2 dif x$. Define the reservoir temperature and the common relaxation rate by
+$ theta (t) = A(t)+E(0)-E(t), quad k(t)=(1+beta min(1,max(0,theta (t))))/32. $
+Here $0≤beta≤1$. Integrate the contact powers of Section 34 from zero to $t$ to get $H_d,H_i$ in spatial order. Integrate $k tau^2$ in normalized length and time once per layer. Add the gas and water integrals to obtain $H_f$. The solid contributes $H_s$.
+
+#lead[Theorem 22.][Give the water the transverse velocity $P(y)=8y^2(1-y)^2$. Start with zero stress and with both other layers at rest. On either type of normal branch, $M=8/15$, $E(0)=32/315$ and
+$ theta=A+H_d+H_f+H_s+H_i. $
+All five terms are strictly positive at time one. Temperature increases strictly and remains below one. The cutoff never acts.]
+
+To integrate the characteristic equations, slice each rectangle by $x-t$. The fundamental theorem on every segment and Fubini give the change between horizontal faces plus the net output at the ends. Apply this also to half the square. Paired source terms cancel in momentum and sum to $-k tau^2$ in energy. The boundary terms are the two contact powers. Adding Section 30's signed normal energy change to $E(1)-E(0)+theta (1)$ recovers the normal work supplied. With $Delta E_n$ the normal change and $W_n$ the boundary work, the combined identity is
+$ Delta E_n + E(1)-32/315 + A(1)+H_d (1)+H_f (1)+H_s (1)+H_i (1)=W_n. $
+
+At time $1/2$ both incident gaps are at least $3/8$ and the solid stress magnitude at entry exceeds $3/16$. At $t=y=1/4$ the water stress is at least $7/16$. Continuity gives positive integrals. Finally $A≤0.12$ and $E≥0$ keep the reservoir below saturation.
+
+#verified("transport_balance", "conservation", "all_positive", "meter", "total_work")
+
+#sc(36,[Existence and the effect of heating])
+#lead[Theorem 23.][Fix any continuous axial input $A$, a ratio $0≤b≤1$ at the second contact, and $0≤beta≤1$. Every continuous initial profile $g$ of maximum magnitude at most $7/8$ satisfying the scattering rule at time zero generates exactly one continuous characteristic solution on the closed unit slab. Uniqueness holds on the slab for the prescribed input.]
+
+On the space of continuous six-component fields with the uniform norm, cap a trial field at $±1$. Evaluate its source, then integrate along the characteristics from the prescribed initial values. There is at most one effective scattering in one unit of travel. At the corner the two descriptions agree by compatibility. The returned field is continuous and bounded by $7/8+1/8$.
+
+For two capped fields at distance $e$, the energy difference is at most $6e$, hence the rate difference is at most $3e/16$. The source difference is bounded by
+$ 2e/16+2(3e/16)=e/2. $
+A convex scattering cannot enlarge the maximum error. The path lengths on either side of it add to at most one. Thus the map contracts by $1/2$. Its fixed point solves the equations without the field cap. Any solution has maximum $m≤7/8+m/8$, so uniqueness covers every solution in this class.
+
+== A change inside the water
+For the packet, compare $beta=1$ and $beta=0$ at the same pressure. Freezing the rate keeps all heat terms. Along $y=t$ for $1/8≤t≤1/4$ the heated solution has $u_3 (t,1-t)-u_2 (t,t)≥7/32$. Indeed, the two feet sample $P(1-2t)$ and $P(0)$. Each ray changes by at most $t/8$.
+
+If both ray differences are uniformly bounded by $e$ there, the difference of the right-going sources is at least $7 A(1/8)/1024-e/16$. Integrating over this segment bounds the change by $2e$. Consequently
+$ e ≥ 7 A(1/8)/16448 > 0. $
+
+Use the time integral of $v$ for the transverse shift of each label. Together with the strictly ordered longitudinal placement this gives an injective three-dimensional placement. At sliding faces use the right trace for the label itself. The normal water level is unchanged by this transverse shift.
+
+#verified("contraction", "response_unique", "feedback_gap", "moving_layers")
+
+#sc(37,[Vorticity at the water shock])
+Write $T=1/16$ and $X_⋆$ for the label where the incident shock is found at that time. The arrival bracket gives $-1< X_⋆/T < -2/3$. Thus $y_⋆=1+2X_⋆$ lies strictly inside the interval $[0.87,0.925]$ in the water. All backward paths from this interval stay inside the water until the initial slice.
+
+#lead[Theorem 24.][For every gain in $[0,1]$, the current transverse velocity has one-sided derivatives $s$ and $s/J$ at the shock, where $s≤-1/16$ and the compressed stretch satisfies $0<J<1$. The downstream vorticity is strictly more negative. The five velocities at normalized labels $0.87,0.88,0.89,0.90,0.91$ determine both derivatives given the normal geometry.]
+
+== Five readings give an exact derivative
+Choose six labels $x_i$ in the interval. If $sum_i w_i P(x_i+a)=0$ for all real shifts $a$, this linear relation persists in both families of water rays while every shifted backward path stays in the layer. Indeed, a bound on the two weighted sums gives one eighth of that bound on their sources. The initial sums vanish. Iterating from $sum_i abs(w_i)$ makes the bound tend to zero.
+
+Take the five Lagrange weights for a target $y$ and add weight $-1$ at $y$. Every translate of the initial quartic satisfies this relation. Therefore so does the velocity, which is differentiable throughout the open interval. In $q=100y-87$, with $L_j$ the cardinal polynomials at zero through four,
+$ s = 200 sum_(j=0)^4 L'_j (100y_⋆-87) v(T,0.87+j/100). $
+
+== Sign and compression
+On $0.8≤y≤z≤0.99$, factoring the pulse difference gives
+$ 0.075(z-y) ≤ P(y)-P(z) ≤ 4(z-y). $
+On the shrinking interval $[0.8+t,0.99-t]$, each ray difference stays between $(z-y)/32$ and $5(z-y)$ until $T$. To see this, allow an additive error $r$ at both ends. The integrated source difference is at most $(5(z-y)+r)/128$. Substitution halves the allowance, starting from three. Taking a limit proves the claim. Finally $dif y/dif X=2$, and the two slopes of the normal placement are one and $J$.
+
+#verified("water_slope", "water_linear", "measured_curl", "thermal_curl")
+
+#sc(38,[Why the vorticity changes])
+The five-point formula can lose precision when subtracting two close vorticities. A second identity reveals the sign and gives a smaller enclosure. It only needs the relaxation history and the normal wave.
+
+#lead[Theorem 25.][Keep the same packet, contact pressure and longitudinal branch. For every $0<beta≤1$ the magnitude of each vorticity trace at $T$ is strictly larger than for $beta=0$. This holds on the direct branch and on every split branch.]
+
+== The polynomial transported in the water
+For continuous $k$, let $D,B,C,F$ start at zero and solve
+$ D'=1-2k D, quad B'=D, quad C'=B-2k C, quad F'=C. $
+The integrating factor is $exp(integral_0^t 2k(r) dif r)$. With $a=1$ for the right-going wave and $a=-1$ for the left-going wave, put
+$ R_a (t,y) = P - a D P' + B P'' - a C P''' + 192 F. $
+Differentiating on a line of speed $a$ gives $k(R_(-a)-R_a)$ because $P''''=192$. Initial values agree. On $t≤y≤1-t$ both characteristics stay inside the water. Their integral equations contract the maximum discrepancy by at least a factor of two. Thus these fields coincide with the actual rays there, including for a rate obtained from the whole three-layer solution.
+
+Averaging cancels both odd terms. The last term has no spatial derivative. At the shock the upstream trace is exactly
+$ s=2(P'(y_⋆)+B(T) P'''(y_⋆)). $
+
+== The comparison uses the actual temperature
+For positive gain, $theta (t)≥A(t)>0$ for $t>0$. Hence $k(t)>1/32$. For any $r<t$ the kernel
+$ exp(-integral_r^t 2k(z) dif z) $
+is strictly smaller than for the frozen rate. Integrating once gives a smaller $D$, and again a smaller $B$. At our label $P'''(y_⋆)=192y_⋆-96>0$. Thus $s$ decreases. Division by the common positive stretch preserves the strict inequality downstream. This argument does not order two nonzero gains.
+
+#verified("water_local", "travelling_path", "memory_curl", "memory_lt", "stronger_curl")
+
+#sc(39,[Field bounds without a reference flow])
+#lead[Theorem 26.][Let $Phi$ denote the characteristic map of Section 36, including its cap on input values. For any continuous trial field $w$ with $norm(w-Phi(w))_infinity ≤ r$, the capped reconstruction has uniform error $e=2r$ or less. This includes the two distinct traces at each contact. An alternative bound is $2(z+d)$ for a trial bounded by one with exact scattering, uniform initial error $z$ and source defect $d$ along its rays.]
+
+The first estimate follows by summing the contraction series. For the second, the maximum discrepancy $m$ satisfies $m≤z+d+m/2$. Both are continuum residuals. Sampling a defect at vertices alone would not justify either estimate.
+
+#table(columns:(2fr,1fr,2fr,1fr),align:(left,right,left,right),
+  [Observable],[Error],[Cumulative heat],[Error],
+  [Transverse speed],[$e$],[Gas–water drag],[$2e$],
+  [Shear traction],[$2e$],[Fluid relaxation],[$5e/2$],
+  [Lateral position],[$t e$],[Solid relaxation],[$5e/4$],
+  [Temperature],[$6e$],[Water–solid slip],[$2e$],
+  [Rate],[$3e/16$],[Axial input],[$0$],
+)
+#caption[Table 12.][Bounds at fixed input and initial data. Heat errors are for time one. Compute the trial temperature using the prescribed initial energy. Each jump of paired rays has magnitude at most two, and its squared value has error at most $8e$.]
+
+== Direct interval propagation on a mesh
+For the computation we enclose the entire characteristic paths instead. Take equal space and time increments $h$. Each starting cell contains the full range of the initial quartic, including its maximum when present. Enclose a time strip by the hull of that cell and its predecessor, plus $[-h/8,h/8]$. At an entrance use scattered exit ranges. Integrate the resulting source intervals. A nodal path stays in one box. An interior cell needs two, while a crossing path needs separate bounds on its two legs.
+
+For the difference of the two runs the margin is $h/4$. Write $Delta$ for the opposing ray minus the local ray. The source difference is
+$ Delta (u_1-u_0)/32 + theta_1 Delta u_1/32. $
+Here subscripts label the gain. This retains cancellation when the ranges of the individual states overlap.
+
+#verified("reconstruction", "source_residual", "advance_cell", "thermal_source")
+
+#sc(40,[What the grid resolves])
+The direct run uses 400 cells per layer, 400 steps and outward rounding. The water shock is at $X_⋆≈-0.04725471$ at $T$. The upstream vorticity for gain one lies in $[-1.917155,-1.917107]$ and the downstream value in $[-2.094819,-2.094766]$.
+
+#let bath = json("../records/reaction_result/thermal.json")
+#let heat-names2 = ("Axial shock","Gas–water drag","Fluid relaxation","Solid relaxation","Water–solid slip")
+#block(width:100%,height:145pt,above:13pt,below:3pt)[
+  #let px(x) = 184pt + x*2.35pt
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #for x in (-20,0,20,40,60) {
+    mark(px(x),20pt,px(x),123pt,if x==0 {ink} else {rule},if x==0 {1pt} else {.5pt})
+    tag(px(x) - 4pt,127pt,str(x))
+  }
+  #tag(0pt,1pt,[Source],c:ink)
+  #tag(137pt,1pt,[Thermal feedback − fixed rate],c:ink)
+  #tag(352pt,1pt,[Difference × 10⁶],c:ink)
+  #for (i,k) in channels.enumerate() {
+    let y = 30pt + i*21pt
+    let (a,b) = bath.heat_change.at(k)
+    let lo = float(a)*1e6
+    let hi = float(b)*1e6
+    let color = if i==0 {ink} else if hi < 0 {rust} else {teal}
+    tag(0pt,y - 5pt,heat-names2.at(i),c:ink)
+    mark(px(0),y,px((lo+hi)/2),y,color.lighten(62%),4pt)
+    mark(px(lo),y,px(hi),y,color,2pt)
+    for x in (lo,hi) { mark(px(x),y - 4pt,px(x),y + 4pt,color,1pt) }
+    let low = calc.floor(lo*100)/100
+    let high = calc.ceil(hi*100)/100
+    tag(352pt,y - 5pt,if i==0 {[0]} else {[#low to #high]},c:color)
+  }
+]
+#caption[Figure 10.][Cumulative heat changes at time one in millionths. End marks enclose each difference. The normal shock is shared. Both bulk terms rise while both contact terms fall.]
+
+== Resolving a much smaller effect
+The five-point interval for the upstream vorticity change includes zero. Integrate $Z=D_0-D_1$ using $Z'=2(k_1-1/32)D_1-Z/16$. For any enclosed derivative range $I$ over a step, the increments of a variable and its integral lie in $h I$ and $h$ times the starting value plus $h^2 I/2$. We use $0≤D≤t$ and the whole time strip for $k_1$. Intersect the two estimates of the same derivative. Before intersection the five-point change spans $[-131.80,120.49] times 10^(-7)$.
+
+In units of $10^(-7)$, feedback changes the signed vorticity by $[-3.955,-3.360]$ upstream and $[-4.322,-3.672]$ downstream. At time one the transverse velocity of the solid at the water rises by more than $0.00015498$. The full hot-run momentum range contains $8/15$ and the total energy residual lies inside $[-0.000800,0.000803]$ and contains zero.
+
+Across the entire slab each heated ray has an interval width below 0.00866. At the final nodes the largest width is below 0.00029. The midpoint error is at most half the corresponding width. These bounds include the range of values within a cell when the requested point lies between nodes.
+
+At $T$ the deformed mesh has 1,202 hexahedra. We integrate transverse velocity ranges over 25 steps. The two shift intervals are disjoint at each sliding face. The displayed chords and cell secants serve only for visualization. The one-sided vorticities above use the actual wave geometry.
+
+Lean checks the real equations and interval rules. We test the integer code and endpoints separately. Feedback into normal pressure, arbitrary geometry and the three-dimensional tank remain outside this theorem.
+
+#verified("clock_step", "probe_difference", "coupled_thermal", "thermal_comparison")

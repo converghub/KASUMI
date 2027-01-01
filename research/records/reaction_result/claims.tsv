@@ -826,3 +826,208 @@ theorem	module	declaration
 33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.common_energy
 33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_shear
 33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_sample
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.material_traces
+34. Momentum exchange at two contacts	bath_data	Kasumi.Bath.flip_twice
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_near
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_size
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.scatter_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.line_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_cont
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_boundary
+36. Existence and the effect of heating	bath_paths	Kasumi.Bath.run_along
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.line_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.direct_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.run_error
+36. Existence and the effect of heating	bath_path_bound	Kasumi.Bath.run_size
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.clipped
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.capped
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.clip_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.rate_window
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.drive_size
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.energy_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.rate_error
+36. Existence and the effect of heating	bath_memory	Kasumi.Bath.drive_error
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.clipAt_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.read_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.read_at
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.safe_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.safe_size
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.block_near
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.energy_continuous
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.rate_continuous
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.drive_cont
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.step_size
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.contraction
+36. Existence and the effect of heating	bath_fixed	Kasumi.Bath.block_exists
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_slice
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_rate
+35. One temperature for five sources	bath_strip	Kasumi.Bath.along_square
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_swap
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_horizontal
+35. One temperature for five sources	bath_strip	Kasumi.Bath.residence
+35. One temperature for five sources	bath_strip	Kasumi.Bath.ray_vertical
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.scatter_mono
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.scatter_shift
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.segment_bound
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.segment_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.outlet_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.inlet_margin
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_forward
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_turn
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_cell
+39. Field bounds without a reference flow	bath_tube	Kasumi.Bath.tube_inlet
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.turn_law
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.contact_laws
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.six_terms
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.scatter_mass
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.scatter_energy
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.face_cont
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.mass_flux
+34. Momentum exchange at two contacts	bath_flux	Kasumi.Bath.energy_flux
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.reverse_work
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.reverse_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.source_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.exchange_box
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.negative_work
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.mass_pair
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.energy_pair
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.mass_source
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.energy_source
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.bulk_cont
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.bulk_grows
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.heat_grows
+35. One temperature for five sources	bath_bulk	Kasumi.Bath.heat_nonneg
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.run_system
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.fixed_solves
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.response_exists
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.ray_diff
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.uniform_estimate
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.metric_estimate
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.solution_bound
+36. Existence and the effect of heating	bath_response	Kasumi.Bath.response_unique
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_cont
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_components
+35. One temperature for five sources	bath_release	Kasumi.Bath.solid_output_pos
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_strict
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_mono
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_zero
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_one
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_pos
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_values
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_range
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_fits
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_moments
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_energy
+35. One temperature for five sources	bath_release	Kasumi.Bath.packet_momentum
+35. One temperature for five sources	bath_release	Kasumi.Bath.shockInput_bound
+35. One temperature for five sources	bath_release	Kasumi.Bath.unsaturated
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_order
+35. One temperature for five sources	bath_release	Kasumi.Bath.pulse_cell
+35. One temperature for five sources	bath_transport	Kasumi.Bath.entrance_cont
+35. One temperature for five sources	bath_transport	Kasumi.Bath.exit_cont
+35. One temperature for five sources	bath_transport	Kasumi.Bath.entrance_total
+35. One temperature for five sources	bath_transport	Kasumi.Bath.exit_total
+35. One temperature for five sources	bath_transport	Kasumi.Bath.transport_balance
+35. One temperature for five sources	bath_balance	Kasumi.Bath.conservation
+35. One temperature for five sources	bath_balance	Kasumi.Bath.energy_falls
+35. One temperature for five sources	bath_heat	Kasumi.Bath.mix_interval
+35. One temperature for five sources	bath_heat	Kasumi.Bath.mix_range
+35. One temperature for five sources	bath_heat	Kasumi.Bath.zero_store
+35. One temperature for five sources	bath_heat	Kasumi.Bath.meter
+35. One temperature for five sources	bath_heat	Kasumi.Bath.rate_pos
+35. One temperature for five sources	bath_heat	Kasumi.Bath.temp_range
+35. One temperature for five sources	bath_heat	Kasumi.Bath.actual_rate
+35. One temperature for five sources	bath_heat	Kasumi.Bath.temp_grows
+35. One temperature for five sources	bath_heat	Kasumi.Bath.total_work
+35. One temperature for five sources	bath_heat	Kasumi.Bath.bounded_drive
+35. One temperature for five sources	bath_heat	Kasumi.Bath.foot
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.thermal_source
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.bulk_difference
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.drive_margin
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.water_jump
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.drive_lower
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.feedback_gap
+36. Existence and the effect of heating	bath_contrast	Kasumi.Bath.distinct
+35. One temperature for five sources	bath_positive	Kasumi.Bath.box_strict
+35. One temperature for five sources	bath_positive	Kasumi.Bath.exit_gaps
+35. One temperature for five sources	bath_positive	Kasumi.Bath.water_gap
+35. One temperature for five sources	bath_positive	Kasumi.Bath.all_positive
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.shorten_source
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_node
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_cell
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_outlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_scatter
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.advance_inlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_cell
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_inlet
+39. Field bounds without a reference flow	bath_enclose	Kasumi.Bath.refine_boundary
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.jump_square_error
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.layer_error
+39. Field bounds without a reference flow	bath_errors	Kasumi.Bath.heat_errors
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.path_residual
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.source_residual
+39. Field bounds without a reference flow	bath_residual	Kasumi.Bath.observable_error
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.label_mem
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.unclip
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.tangent_cont
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.placement_velocity
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.moving_layers
+36. Existence and the effect of heating	bath_motion	Kasumi.Bath.motion_error
+39. Field bounds without a reference flow	bath_certificate	Kasumi.Bath.reconstruction
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_ray
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_bound
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.cone_shrink
+38. Why the vorticity changes	bath_cone	Kasumi.Bath.water_local
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.decayInt_zero
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.integral_rate
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.twiceClock_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.decayInt_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_cont
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.memoryB_deriv
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.time_kernel
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.clock_order
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_lt
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.memory_lt
+38. Why the vorticity changes	bath_ode	Kasumi.Bath.lag_bounds
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.jet_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.b_cont
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.momentC_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.momentE_deriv
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_cont
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_zero
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_path
+38. Why the vorticity changes	bath_packet	Kasumi.Bath.travelling_average
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.pulse_secant
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.parallel_paths
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.water_drives
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.cone_step
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.cone_iterate
+37. Vorticity at the water shock	bath_shock	Kasumi.Bath.water_slope
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_sum
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_formula
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.pulse_quartic
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.quartic_smooth
+37. Vorticity at the water shock	bath_quartic	Kasumi.Bath.slope_limit
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_paths
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_drives
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.weighted_iterate
+37. Vorticity at the water shock	bath_linear	Kasumi.Bath.water_linear
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.exact_quartic
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.inside_packet
+37. Vorticity at the water shock	bath_crossing	Kasumi.Bath.thermal_curl
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.probe_deriv
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.measured_curl
+37. Vorticity at the water shock	bath_diagnostic	Kasumi.Bath.probe_difference
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_cont
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_eq
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.interior_speed
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.memory_curl
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.clock_larger
+38. Why the vorticity changes	bath_amplification	Kasumi.Bath.stronger_curl
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.grows_on
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.twice_lower
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.clock_step
+39. Field bounds without a reference flow	bath_lag_step	Kasumi.Bath.gap_deriv
+40. What the grid resolves	reaction_result	Kasumi.Bath.coupled_thermal
+40. What the grid resolves	reaction_result	Kasumi.Bath.thermal_comparison

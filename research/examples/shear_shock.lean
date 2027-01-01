@@ -59,24 +59,23 @@ theorem crossing_zone (b : Branch) {t : ℝ} (ht : t ∈ Ioc (0:ℝ) 0.1) :
     exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (by norm_num)
       (show 0 < decay t by unfold decay; linarith only [ht.2])) (add_pos ha hb)
 
-theorem shock_traces (b : Branch) {t X : ℝ} (ht : t ∈ Icc 0 (hit b))
-    (hx : X ∈ Ioo edge 0) (hf : X = point (back b) t) :
-    let s := dx (vf (contactP b) unitPulse) t X
-    HasDerivWithinAt (transverseAt b t) s (Iic X) X ∧
-    HasDerivWithinAt (transverseAt b t) (s/J water (contactP b)) (Ici X) X := by
+/-- The trace transfer only uses the local transverse derivative
+and the two affine pieces of the normal placement. -/
+theorem material_traces (b : Branch) {t X s : ℝ} (ht : t ∈ Icc 0 (hit b))
+    (hx : X ∈ Ioo edge 0) (hf : X = point (back b) t) {W V : ℝ → ℝ}
+    (hv : HasDerivAt W s X) (hw : ∀ Y ∈ Ioo edge 0, V Y = W Y) :
+    let U := fun y => V (Function.invFun (trajectory b t) y)
+    HasDerivWithinAt U s (Iic X) X ∧
+    HasDerivWithinAt U (s/J water (contactP b)) (Ici X) X := by
   have hp := (post (bracket b)).2
   have hj : 0 < J water (contactP b) := (stretch_spec water hp.1.le).1.1
-  have hv := (solve_wave (p := contactP b) hp pulse_smooth pulse_support).1.water.vel.space t X
   have he : trajectory b t = column b t := if_pos ht.2
   have hi : Function.Injective (column b t) :=
     (increasing (connected b edge) (time_order b ht)).injective
   have hs : column b t X = X := upstream_position b ht hf.le
   have hu (y Z : ℝ) (hz : Z ∈ Ioo edge 0) (hy : column b t Z = y) :
-      transverseAt b t y = vf (contactP b) unitPulse t Z := by
-    rw [transverseAt,he,← hy,Function.leftInverse_invFun hi Z]
-    unfold edge at hz
-    rw [lateralVelocity,if_neg (not_lt_of_ge hz.1.le),if_pos hz.2]
-    rfl
+      V (Function.invFun (trajectory b t) y) = W Z := by
+    rw [he,← hy,Function.leftInverse_invFun hi Z,hw _ hz]
   constructor
   · apply hv.hasDerivWithinAt.congr_of_eventuallyEq_of_mem _ (show X ∈ Iic X from le_refl X)
     filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds hx.1)] with y hy hy'
@@ -97,6 +96,18 @@ theorem shock_traces (b : Branch) {t X : ℝ} (ht : t ∈ Icc 0 (hit b))
     dsimp [Q]
     rw [mul_add,mul_div_cancel₀ _ hj.ne']
     linarith only [hs]
+
+theorem shock_traces (b : Branch) {t X : ℝ} (ht : t ∈ Icc 0 (hit b))
+    (hx : X ∈ Ioo edge 0) (hf : X = point (back b) t) :
+    let s := dx (vf (contactP b) unitPulse) t X
+    HasDerivWithinAt (transverseAt b t) s (Iic X) X ∧
+    HasDerivWithinAt (transverseAt b t) (s/J water (contactP b)) (Ici X) X := by
+  have hv := (solve_wave (p := contactP b) (post (bracket b)).2
+    pulse_smooth pulse_support).1.water.vel.space t X
+  apply material_traces b ht hx hf hv
+  intro Z hz
+  unfold edge at hz
+  rw [lateralVelocity,if_neg (not_lt_of_ge hz.1.le),if_pos hz.2]
 
 theorem shock_curl (b : Branch) {t : ℝ} (ht : t ∈ Ioc (0:ℝ) 0.1) :
     let X := point (back b) t
@@ -122,5 +133,6 @@ end
 #print axioms Kasumi.Antiplane.upstream_position
 #print axioms Kasumi.Antiplane.rising_slope
 #print axioms Kasumi.Antiplane.crossing_zone
+#print axioms Kasumi.Antiplane.material_traces
 #print axioms Kasumi.Antiplane.shock_traces
 #print axioms Kasumi.Antiplane.shock_curl

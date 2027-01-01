@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 827
+    new_count = 1032
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -221,6 +221,37 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "shear_shock",
             "shear_unique",
         ),
+        "bath_data": ("shear_integral",),
+        "bath_paths": ("bath_data",),
+        "bath_path_bound": ("bath_paths",),
+        "bath_memory": ("bath_path_bound",),
+        "bath_fixed": ("bath_memory",),
+        "bath_strip": ("bath_data",),
+        "bath_tube": ("bath_paths", "bath_strip"),
+        "bath_flux": ("bath_data",),
+        "bath_bulk": ("bath_flux",),
+        "bath_response": ("bath_fixed", "bath_tube", "bath_bulk"),
+        "bath_release": ("bath_memory", "bath_flux", "release_decision"),
+        "bath_transport": ("bath_strip",),
+        "bath_balance": ("bath_bulk", "bath_transport"),
+        "bath_heat": ("bath_response", "bath_release", "bath_balance", "shear_axial"),
+        "bath_contrast": ("bath_heat",),
+        "bath_positive": ("bath_heat",),
+        "bath_enclose": ("bath_tube",),
+        "bath_errors": ("bath_heat",),
+        "bath_residual": ("bath_response",),
+        "bath_motion": ("bath_residual", "shear_kinematics"),
+        "bath_certificate": ("bath_errors", "bath_motion"),
+        "bath_cone": ("bath_heat",),
+        "bath_ode": ("bath_heat",),
+        "bath_packet": ("bath_ode",),
+        "bath_shock": ("bath_heat",),
+        "bath_quartic": ("bath_shock",),
+        "bath_linear": ("bath_shock",),
+        "bath_crossing": ("bath_quartic", "bath_linear", "bath_motion", "shear_shock"),
+        "bath_diagnostic": ("bath_crossing",),
+        "bath_amplification": ("bath_cone", "bath_packet", "bath_diagnostic"),
+        "bath_lag_step": ("bath_amplification",),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -235,6 +266,11 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "orbit_fields",
             "release_decision",
             "shear_joint",
+            "bath_contrast",
+            "bath_positive",
+            "bath_enclose",
+            "bath_certificate",
+            "bath_lag_step",
         ),
     }
 
@@ -281,10 +317,20 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "closed_heat",
             "grid_separates",
             "coupled_sample",
+            "coupled_thermal",
+            "thermal_comparison",
+            "reconstruction",
+            "contact_laws",
+            "thermal_curl",
+            "measured_curl",
+            "stronger_curl",
+            "feedback_gap",
+            "clock_step",
+            "all_positive",
         ):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
-        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6", "7", "8"])
+        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"])
 
     def test_continuum_sample(self):
         root = Path(__file__).resolve().parent
@@ -438,6 +484,94 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         )
         self.assertEqual((self.records / name).read_bytes(), result)
         return json.loads(result)
+
+    def test_thermal_case(self):
+        report = self.run_record(
+            "thermal_rays",
+            "thermal.json",
+            "--cells",
+            "400",
+            "--point",
+            "1/2",
+            "1/3",
+            "--profile",
+            "1/16",
+        )
+        release = json.loads((self.records / "release.json").read_text())["direct"]
+        curl = report["curl"]
+        self.assertEqual(report["pressure"], release["pressure"])
+        self.assertEqual(report["impact_time"], release["thin_layer"]["impact_time"])
+        self.assertEqual(curl["stretch"], release["water_stretch"])
+        self.assertEqual(curl["time"], report["profile"]["time"])
+        self.assertEqual(
+            report["profile"]["x"][348:365:4],
+            [str(Fraction(i, 100)) for i in range(87, 92)],
+        )
+
+        def contains(box, value):
+            lo, hi = map(Fraction, box)
+            self.assertLessEqual(lo, value)
+            self.assertGreaterEqual(hi, value)
+
+        for mode in ("hot", "frozen"):
+            case = report[mode]
+            self.assertEqual(case["heat"]["shock"], release["thin_layer"]["total_loss"])
+            self.assertTrue(all(Fraction(v[0]) > 0 for v in case["heat"].values()))
+            contains(case["balance"], 0)
+            contains(case["mass"], Fraction(8, 15))
+            self.assertLess(Fraction(case["max_node_width"]), Fraction("2.9e-4"))
+            self.assertLess(Fraction(case["max_slab_width"]), Fraction("8.66e-3"))
+            self.assertLess(
+                Fraction(curl[mode]["downstream"][1]),
+                Fraction(curl[mode]["upstream"][0]),
+            )
+            self.assertLess(Fraction(curl[mode]["upstream"][1]), -1)
+        contains(report["balance_change"], 0)
+        contains(curl["stencil"]["hot_minus_frozen"], 0)
+        self.assertLess(Fraction(curl["memory"]["hot_minus_frozen"][1]), 0)
+        for side, lo, hi in (
+            ("upstream", "-3.955e-7", "-3.360e-7"),
+            ("downstream", "-4.322e-7", "-3.672e-7"),
+        ):
+            left, right = map(Fraction, curl["hot_minus_frozen"][side])
+            self.assertLessEqual(Fraction(lo), left)
+            self.assertLessEqual(left, right)
+            self.assertLessEqual(right, Fraction(hi))
+        for name, lo, hi in (
+            ("shock", 0, 0),
+            ("drag", "-12.86", "-11.57"),
+            ("fluid", "53.88", "58.53"),
+            ("solid", "27.47", "29.05"),
+            ("slip", "-13.73", "-12.42"),
+        ):
+            left, right = map(Fraction, report["heat_change"][name])
+            self.assertLessEqual(Fraction(lo), left * 10**6)
+            self.assertLessEqual(left, right)
+            self.assertLessEqual(right * 10**6, Fraction(hi))
+        self.assertGreater(
+            Fraction(report["hot_minus_frozen"]["1"]["solid_at_water"][0]),
+            Fraction("1.5498e-4"),
+        )
+        viewer = subprocess.check_output(
+            [sys.executable, "-B", "-W", "error", str(self.records / "thermal_view.py")]
+        )
+        self.assertEqual(viewer, (self.records / "thermal.html").read_bytes())
+        vtk = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-W",
+                "error",
+                "-m",
+                "solvers.thermal_vtk",
+                "--cells",
+                "400",
+            ],
+            cwd=Path(__file__).resolve().parents[1] / "kasumi-cae",
+        )
+        self.assertEqual(vtk, (self.records / "thermal.vtk").read_bytes())
+        self.assertIn(b"CELLS 1202 10818\n", vtk)
+        self.assertIn(b"POINTS 4820 double\n", vtk)
 
     def test_sampled_shear(self):
         report = self.run_record(

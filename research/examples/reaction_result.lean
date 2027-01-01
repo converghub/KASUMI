@@ -11,12 +11,18 @@ import transmission_shear
 import orbit_fields
 import release_decision
 import shear_joint
+import bath_contrast
+import bath_positive
+import bath_enclose
+import bath_certificate
+import bath_lag_step
 
 /-! The continuum equation is tested both at a fixed configuration and
 on an initial time interval. A separate longitudinal weak formulation
 continues through two transmissions. A second experiment releases a
 compressed solid and follows the resulting rarefaction and gas shock. A slipping interface transmits a shear pulse driven by the
-same contact pressure. The separate finite grid has an inlet and
+same contact pressure. A second shear law includes gas inertia and
+thermal feedback. The separate finite grid has an inlet and
 thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
@@ -149,6 +155,49 @@ theorem coupled_sample (b : Branch) {N : ℕ} (hn : 0 < N) :
 
 end Antiplane
 
+namespace Bath
+open Set Release Antiplane
+
+/-- A single initial value problem in each longitudinal branch. Heat,
+placement, shock vorticity and work all refer to the same solution. -/
+theorem coupled_thermal (d : Branch) {β : ℝ} (hβ : β ∈ slab) :
+    ∃ u, Experiment d β u ∧ (∀ v, Experiment d β v → Coincide u v) ∧
+    (∀ t ∈ slab, mass u t = 8/15 ∧ temp d u t = losses d β u t ∧
+      coeff d β u t = (1+β*losses d β u t)/32 ∧
+      Function.Injective (placement d u t) ∧
+      ∀ P : Coupled.Vec, P 0 = edge → placement d u t P 0 = surfaceAt d t) ∧
+    StrictMonoOn (temp d u) slab ∧ CurlJump d u ∧
+    deriv (sectionV u) (originX d) = probeCurl (waterV u (1/16)) (originX d) ∧
+    (∃ z, Covers d z ∧ axialChange d z + storeE u 1 - 32/315 + losses d β u 1 = axialSupply) ∧
+    0 < shockInput d 1 ∧ 0 < dragH u 1 ∧ 0 < fluidH (coeff d β u) u 1 ∧
+    0 < solidH (coeff d β u) u 1 ∧ 0 < slipH (mix d) u 1 := by
+  obtain ⟨u,h⟩ := response_exists (mix_range d) hβ (shockInput_cont d) (packet_fits _)
+  obtain ⟨z,hz⟩ := Antiplane.covered d
+  refine ⟨u,h,fun _ => response_unique (mix_range d) hβ (packet_fits _) h,?_,
+    temp_grows hβ h,thermal_curl hβ h,measured_curl hβ h,
+    ⟨z,hz,total_work h hz⟩,all_positive hβ h⟩
+  intro t ht
+  obtain ⟨hm,he⟩ := meter h ht
+  exact ⟨hm,he,by rw [actual_rate hβ h ht,he],moving_layers d u ht⟩
+
+theorem thermal_comparison (d : Branch) :
+    ∃ u v, Experiment d 1 u ∧ Experiment d 0 v ∧ ¬Coincide u v ∧
+      0 < 7*shockInput d (1/8)/16448 ∧
+      (∀ e, WaterClose u v e → 7*shockInput d (1/8)/16448 ≤ e) ∧
+      ∀ β ∈ Ioc (0:ℝ) 1, ∀ w, Experiment d β w →
+        let X := originX d
+        let J₁ := Transmission.J water (contactP d)
+        let s := deriv (sectionV w) X
+        let r := deriv (sectionV v) X
+        s < r ∧ s/J₁ < r/J₁ := by
+  obtain ⟨u,h,_⟩ := coupled_thermal d (β := 1) ⟨zero_le_one,le_rfl⟩
+  obtain ⟨v,hv,_⟩ := coupled_thermal d (β := 0) ⟨le_rfl,zero_le_one⟩
+  have hp := shockInput_pos d (show (0:ℝ) < 1/8 by norm_num)
+  exact ⟨u,v,h,hv,distinct h hv,by positivity,fun _ => feedback_gap h hv,
+    fun _ hβ _ hw => stronger_curl hβ hw hv⟩
+
+end Bath
+
 namespace Reaction.Coupling
 open Grid
 variable {I R C : Type} [Fintype I] [Fintype R] [Fintype C] (a : Coupling I R C)
@@ -200,5 +249,7 @@ end
 #print axioms Kasumi.Release.coupled_release
 #print axioms Kasumi.Antiplane.coupled_shear
 #print axioms Kasumi.Antiplane.coupled_sample
+#print axioms Kasumi.Bath.coupled_thermal
+#print axioms Kasumi.Bath.thermal_comparison
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

@@ -72,6 +72,21 @@ build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case
 
 `reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
 
+## 熱帰還による渦度と加熱の変化を調べる
+
+[解析画面](../research/records/reaction_result/thermal.html)はブラウザーだけで開けます。気体・水・固体の三層で熱帰還を有効にした場合と緩和率を固定した場合を比べます。「差」を選ぶと、衝撃波の上流・下流の渦度差、各層の横速度とせん断応力、時刻1までの5項の加熱差を読めます。
+
+```sh
+make setup
+build/runtime/bin/python -B -W error -m solvers.thermal_rays --cells 400 --point 1/2 1/3 --profile 1/16
+build/runtime/bin/python -B -W error -m solvers.thermal_vtk --cells 400 > thermal.vtk
+```
+
+- `--cells` は2〜2048。各層の長さと時間を同じ分割数で刻みます。`--point` は時刻・各層の左端からの正規化座標、`--profile` は断面の時刻です。いずれも0〜1の有理数です。
+- `curl` は指定した断面にかかわらず時刻1/16の水中の衝撃波で計算します。格子の5点と緩和率の履歴から求めた二通りの上流渦度を `stencil` と `memory` に記録し、共通部分を圧縮後の伸長比で割って下流へ移します。
+- [変形後の三次元格子](../research/records/reaction_result/thermal.vtk)は時刻1/16に合わせて16の倍数の分割数で出力します。両界面の横ずれと誤差半径を記録します。`vorticity_z_secant` はセル両端からの差分で、衝撃波の左右の渦度は全域の `omega_upstream` と `omega_downstream` です。
+- この例の熱帰還はせん断応力の緩和に作用します。法線の波と水面が熱に応じて変化する機能や、任意形状のモデルには適用していません。[仮定・保証範囲・再現手順](../research/records/reaction_result/README.md#加熱は渦度をどう変えるか)を参照してください。
+
 ## 衝撃波と渦度を同じ格子で調べる
 
 `kasumi-cae` から実行する。初期の水の横速度を3次エルミート補間し、せん断応力による固体の加速、反射、すべりと5種類の散逸を調べる。
