@@ -1,0 +1,115 @@
+theorem	module	declaration
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.TestSet.both
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.TestSet.keep_zero
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.TestSet.all_tests
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.closed_by_rows
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.closed_of_continuous
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.simultaneous
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.choose_ball
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.limit
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.compact_family
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.open_target
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.root_iff
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.pair_target
+2. Simultaneous residual tests	continuum_limit	Kasumi.Continuum.agreement
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.singleton_covers
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.masked
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.moving_limit
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.rows_exact
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.exists_iff
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.unique_observation
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.unique_iff
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.refinement
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.solve_refinements
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.error_iff
+2. Simultaneous residual tests	continuum_system	Kasumi.Continuum.incompatible
+2. Simultaneous residual tests	continuum_radius	Kasumi.Continuum.radius_sound
+2. Simultaneous residual tests	continuum_radius	Kasumi.Continuum.radius_iff
+2. Simultaneous residual tests	continuum_radius	Kasumi.Continuum.Table.screen
+2. Simultaneous residual tests	continuum_radius	Kasumi.Continuum.certificate
+5. From a grid to all admitted roots	continuum_transfer	Kasumi.Grid.Transfer.every
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.miss_mono
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.split
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.repeatedly
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.divergent
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.tolerance_pos
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.tolerance_mono
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.pair_exists
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.fixed_alternative
+4. Two obstructions	continuum_barrier	Kasumi.Onset.Barrier.no_recovery
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.action
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.tangent_lip
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.tangent_continuous
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.variation_track
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.scale_bound
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.frozen_diff
+3. Smooth conservative exchange	continuum_variation	Kasumi.Continuum.Param.frozen_continuous
+3. Smooth conservative exchange	continuum_dependence	Kasumi.Continuum.Param.small
+3. Smooth conservative exchange	continuum_dependence	Kasumi.Continuum.Param.time_bound
+3. Smooth conservative exchange	continuum_dependence	Kasumi.Continuum.Param.along_path
+3. Smooth conservative exchange	continuum_dependence	Kasumi.Continuum.Param.nearby
+3. Smooth conservative exchange	continuum_dependence	Kasumi.Continuum.Param.joint
+3. Smooth conservative exchange	continuum_taylor	Kasumi.Continuum.Param.graph_continuous
+3. Smooth conservative exchange	continuum_taylor	Kasumi.Continuum.Param.compact_remainder
+3. Smooth conservative exchange	continuum_taylor	Kasumi.Continuum.Param.remainder
+3. Smooth conservative exchange	continuum_flow	Kasumi.Continuum.Param.endpoint_derivative
+3. Smooth conservative exchange	continuum_flow	Kasumi.Continuum.Param.trajectories
+3. Smooth conservative exchange	continuum_flow	Kasumi.Continuum.Param.smooth_endpoint
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.domain
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.bulk_formula
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.residual_energy
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.residual_zero_iff
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.visible
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.residual_continuous
+3. Smooth conservative exchange	continuum_chamber	Kasumi.Continuum.Chamber.prescribed
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.line_smooth
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.clock_smooth
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.clock_lip
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.clock_control
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.clock_path
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.smooth_extension
+3. Smooth conservative exchange	continuum_extension	Kasumi.Continuum.Chamber.smooth_profile
+3. Smooth conservative exchange	continuum_invariant	Kasumi.Continuum.Chamber.inward_decay
+3. Smooth conservative exchange	continuum_invariant	Kasumi.Continuum.Chamber.fibre_rate
+3. Smooth conservative exchange	continuum_invariant	Kasumi.Continuum.Chamber.fibre_total
+3. Smooth conservative exchange	continuum_invariant	Kasumi.Continuum.Chamber.fibre_positive
+3. Smooth conservative exchange	continuum_invariant	Kasumi.Continuum.Chamber.invariant
+3. Smooth conservative exchange	continuum_cutoff	Kasumi.Continuum.Chamber.box_norm
+3. Smooth conservative exchange	continuum_cutoff	Kasumi.Continuum.Chamber.compact_box
+3. Smooth conservative exchange	continuum_cutoff	Kasumi.Continuum.Chamber.compact_multiplier
+3. Smooth conservative exchange	continuum_cutoff	Kasumi.Continuum.Chamber.truncate_law
+3. Smooth conservative exchange	continuum_nodes	Kasumi.Continuum.Chamber.all_rows
+3. Smooth conservative exchange	continuum_nodes	Kasumi.Continuum.Chamber.error_on_range
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.cap_exists
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.scaled_data
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.positive_total
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.trapped
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.evolve
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.range_lipschitz
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.path_agreement
+3. Smooth conservative exchange	continuum_positive	Kasumi.Continuum.Chamber.agree
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.reduced
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.required
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.sufficient
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.wall_iff
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.all_values
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.node_bound
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.representable
+3. Smooth conservative exchange	continuum_ibvp	Kasumi.Continuum.Chamber.complete
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.inside_spec
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.inside_volume
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.box_volume
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.cutoff
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.zero_exchange
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.redistribute_total
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.common_observations
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.local_exact
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.Sampled.zero
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.Sampled.accepted
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.sampling_gap
+4. Two obstructions	continuum_sampling	Kasumi.Continuum.Chamber.failure
+3. Smooth conservative exchange	continuum_result	Kasumi.Continuum.Chamber.cycle_data
+3. Smooth conservative exchange	continuum_result	Kasumi.Continuum.Chamber.cycle_solved
+4. Two obstructions	continuum_result	Kasumi.Continuum.Chamber.obstruction
+5. From a grid to all admitted roots	check_continuum	Kasumi.Grid.Transfer.outward
+5. From a grid to all admitted roots	check_continuum	Kasumi.Grid.Transfer.from_archive

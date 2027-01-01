@@ -1,0 +1,17 @@
+Verified source 253f1c97d5daf4f925fe8b51da836edcb3ab9b4fc05b6d4acdd6ef5b5f4f1c54
+Checked mesh, 9648 face coordinates, 1704 gas cells
+Rebuilt all Cartesian mass, strain, interface and surface rows
+Verified the rational sphere, initial velocity and all incident rays
+Reconstructed 96 steps at degree 10 in 225905 ms
+Archive.check passed after 319374 ms
+Gas vertex with non-real eigenpair both initially and on arrival: true
+Resolved a simultaneous encounter at t=5560/12579, 36 rational readings and 19296 face values
+16/96 · 750 rational values checked
+32/96 · 1422 rational values checked
+48/96 · 2094 rational values checked
+64/96 · 2766 rational values checked
+80/96 · 3438 rational values checked
+96/96 · 4110 rational values checked
+Checked 96 steps, 9648 faces, 23109 rows and 4110 rational outputs in 539938 ms
+Grid archive e4dff2628cdede792c938397e986f6751a28b99310fe2e84a05963ce5822af39 coupled-grid.txt
+{"files": 43, "graph": false, "coupled": true, "same_sources": true, "missed": [], "count": 6, "passed": true, "lean_grid": true, "lean_benchmark": true}

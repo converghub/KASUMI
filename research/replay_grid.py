@@ -149,7 +149,7 @@ def main():
             "shift 2\n"
             'lean --trust=0 -DwarningAsError=true -j2 "$1"\n'
             "shift\n"
-            'exec lean --trust=0 -DwarningAsError=true -j7 --run "$@"'
+            'exec lean --trust=0 -DwarningAsError=true -j7 --run -- "$@"'
         )
         subprocess.run(
             [
