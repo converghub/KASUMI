@@ -16,7 +16,7 @@ from test_general_records import GraphArticle
 
 class ReactionRecords(GraphArticle, unittest.TestCase):
     entry = "reaction_result"
-    new_count = 661
+    new_count = 827
     reused: ClassVar[set[str]] = {
         "free_body",
         "free_elastic",
@@ -176,6 +176,51 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         "release_thermal": ("release_root",),
         "release_loss": ("release_interaction", "release_thermal"),
         "release_decision": ("release_guarantee", "release_loss"),
+        "shear_axial": ("release_loss",),
+        "shear_data": (),
+        "shear_law": ("shear_data",),
+        "shear_integral": ("shear_law",),
+        "shear_energy": ("shear_integral",),
+        "shear_balance": ("shear_energy",),
+        "shear_solution": ("shear_law",),
+        "shear_pulse": ("shear_data",),
+        "shear_moments": ("shear_energy", "shear_pulse"),
+        "shear_cross": ("shear_energy", "shear_pulse"),
+        "shear_difference": (
+            "shear_balance",
+            "shear_solution",
+            "shear_moments",
+            "shear_cross",
+        ),
+        "shear_diagonal": ("shear_difference",),
+        "shear_incoming": ("shear_cross", "shear_moments"),
+        "shear_pressures": ("shear_data", "release_guarantee"),
+        "shear_gap": ("shear_difference", "shear_pressures", "release_decision"),
+        "shear_closed": ("shear_diagonal", "shear_incoming", "shear_gap"),
+        "shear_hermite": ("shear_pulse",),
+        "shear_bound": ("shear_data",),
+        "shear_grid": (
+            "shear_balance",
+            "shear_hermite",
+            "shear_bound",
+            "shear_solution",
+        ),
+        "shear_separation": ("shear_grid", "shear_gap"),
+        "shear_kinematics": (
+            "shear_solution",
+            "shear_hermite",
+            "shear_moments",
+            "release_motion",
+        ),
+        "shear_shock": ("shear_kinematics", "release_shear"),
+        "shear_unique": ("shear_balance", "shear_solution"),
+        "shear_joint": (
+            "shear_axial",
+            "shear_closed",
+            "shear_separation",
+            "shear_shock",
+            "shear_unique",
+        ),
         "reaction_result": (
             "reaction_modulus",
             "reaction_local",
@@ -189,6 +234,7 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "transmission_shear",
             "orbit_fields",
             "release_decision",
+            "shear_joint",
         ),
     }
 
@@ -229,10 +275,16 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
             "minimax_surface",
             "decide_surface",
             "component_uncertainty",
+            "coupled_shear",
+            "shock_curl",
+            "five_balance",
+            "closed_heat",
+            "grid_separates",
+            "coupled_sample",
         ):
             self.assertIn(f'"{name}"', article)
         figures = re.findall(r"#caption\[Figure (\d+)\.\]", article)
-        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(figures, ["1", "2", "3", "4", "5", "6", "7", "8"])
 
     def test_continuum_sample(self):
         root = Path(__file__).resolve().parent
@@ -386,6 +438,137 @@ class ReactionRecords(GraphArticle, unittest.TestCase):
         )
         self.assertEqual((self.records / name).read_bytes(), result)
         return json.loads(result)
+
+    def test_sampled_shear(self):
+        report = self.run_record(
+            "antiplane", "antiplane.json", "--cells", "128", "--point", "1/2", "-1/15"
+        )
+        release = json.loads((self.records / "release.json").read_text())
+        self.assertEqual(report["point"], ["1/2", "-1/15"])
+        for branch, axial in zip(
+            (report["direct"], *report["split"], report["split_family"]),
+            (release["direct"], *release["split"], release["split_family"]),
+            strict=True,
+        ):
+            self.assertEqual(branch["pressure"], axial["pressure"])
+            self.assertEqual(branch["heat"]["shock"], axial["thin_layer"]["total_loss"])
+            self.assertLess(Fraction("0.427"), Fraction(branch["T"][0]))
+            self.assertLess(Fraction(branch["T"][1]), Fraction("0.429"))
+            for balance in (
+                branch["axial_balance"],
+                branch["balance"],
+                branch["grid"]["balance"],
+            ):
+                lo, hi = map(Fraction, balance)
+                self.assertLessEqual(lo, 0)
+                self.assertGreaterEqual(hi, 0)
+                if branch is not report["split_family"]:
+                    self.assertLess(max(-lo, hi), Fraction("2e-22"))
+            for name, heat in branch["heat"].items():
+                lo, hi = map(Fraction, branch["grid"]["heat_enclosure"][name])
+                self.assertGreater(lo, 0)
+                self.assertLessEqual(lo, Fraction(heat[0]))
+                self.assertLessEqual(Fraction(heat[1]), hi)
+        proof = (self.records.parents[1] / "examples/shear_separation.lean").read_text()
+        self.assertIn("theorem grid_separates {N : ℕ} (hn : 128 ≤ N)", proof)
+        for n, bounds in report["error_bounds"].items():
+            for key, factor in (
+                ("drag", 20),
+                ("fluid", 16),
+                ("solid", 4),
+                ("slip", 12),
+            ):
+                self.assertIn(f"radius N {factor}", proof)
+                self.assertEqual(Fraction(bounds[key]), Fraction(factor, int(n) ** 4))
+            self.assertEqual(Fraction(bounds["shock"]), 0)
+        diffs = report["direct_minus_split"]
+        self.assertEqual(
+            {k for k, (a, b) in diffs["64"].items() if Fraction(a) <= 0 <= Fraction(b)},
+            {"drag", "fluid"},
+        )
+        for name, minimum in {
+            "shock": "0.01163",
+            "drag": "2.50e-7",
+            "fluid": "-7.11e-7",
+            "solid": "-1.29e-6",
+            "slip": "3.04e-6",
+        }.items():
+            a, b = map(Fraction, diffs["128"][name])
+            if Fraction(minimum) > 0:
+                self.assertGreater(a, Fraction(minimum))
+            else:
+                self.assertLess(b, Fraction(minimum))
+        state = report["direct"]
+        for key in ("velocity", "stress", "velocity_X", "acceleration"):
+            a = Fraction(state["grid"]["point_states"][0][key][0])
+            b = Fraction(state["point_states"][0][key][0])
+            self.assertNotEqual(a, b)
+            self.assertLessEqual(
+                abs(a - b), Fraction(report["error_bounds"]["128"]["fluid_" + key])
+            )
+
+    def test_offline_shear_view(self):
+        page = subprocess.check_output(
+            [sys.executable, "-B", "-W", "error", str(self.records / "shear_view.py")]
+        )
+        self.assertEqual((self.records / "antiplane.html").read_bytes(), page)
+        data = json.loads(page.split(b"const data = ", 1)[1].split(b";", 1)[0])
+        self.assertEqual(len(data["faces"]), 162)
+        self.assertEqual(len(data["fields"]["vorticity_z"]), 162)
+        self.assertEqual(
+            data["diff"],
+            json.loads((self.records / "antiplane.json").read_text())[
+                "direct_minus_split"
+            ],
+        )
+        self.assertNotIn(b"__RECORDS__", page)
+
+    def test_shear_snapshot(self):
+        cae = Path(__file__).resolve().parents[1] / "kasumi-cae"
+        data = subprocess.check_output(
+            [
+                sys.executable,
+                "-B",
+                "-W",
+                "error",
+                "-m",
+                "solvers.antiplane_vtk",
+                "--cells",
+                "128",
+                "--time",
+                "1/16",
+            ],
+            cwd=cae,
+        )
+        self.assertEqual(data, (self.records / "antiplane.vtk").read_bytes())
+        lines = data.decode("ascii").splitlines()
+        count = int(
+            next(row for row in lines if row.startswith("CELL_DATA ")).split()[1]
+        )
+
+        def scalar(name):
+            start = lines.index(f"SCALARS {name} double 1") + 2
+            return list(map(float, lines[start : start + count]))
+
+        def field(name):
+            return float(lines[lines.index(f"{name} 1 1 double") + 1])
+
+        self.assertEqual(count, 162)
+        front = field("water_shock_x")
+        self.assertGreater(field("water_shock_rate"), 0)
+        self.assertEqual(field("time"), 1 / 16)
+        k = next(i for i, x in enumerate(scalar("label_X")) if x > front)
+        curl = scalar("vorticity_z")
+        self.assertLess(curl[k], curl[k - 1])
+        self.assertLess(curl[k - 1], 0)
+        saved = json.loads((self.records / "antiplane.json").read_text())
+        for key, (lo, hi) in saved["direct"]["grid"]["heat"].items():
+            self.assertLessEqual(float(lo), field("t1_" + key))
+            self.assertLessEqual(field("t1_" + key), float(hi))
+            self.assertGreaterEqual(
+                Fraction(field("t1_" + key + "_interp_upper")),
+                Fraction(saved["error_bounds"]["128"][key]),
+            )
 
     def test_release_case(self):
         report = self.run_record("release", "release.json", "--point", "2.05")

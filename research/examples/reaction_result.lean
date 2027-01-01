@@ -10,11 +10,13 @@ import transmission_position
 import transmission_shear
 import orbit_fields
 import release_decision
+import shear_joint
 
 /-! The continuum equation is tested both at a fixed configuration and
 on an initial time interval. A separate longitudinal weak formulation
 continues through two transmissions. A second experiment releases a
-compressed solid and follows the resulting rarefaction and gas shock. The finite grid has an inlet and
+compressed solid and follows the resulting rarefaction and gas shock. A slipping interface transmits a shear pulse driven by the
+same contact pressure. The separate finite grid has an inlet and
 thermal coupling. Its error propagation starts with the original data. -/
 noncomputable section
 namespace Kasumi
@@ -109,6 +111,44 @@ theorem coupled_release :
 
 end Release
 
+namespace Antiplane
+open Release Set
+
+/-- Uniqueness is relative to a longitudinal branch and is asserted
+on the physical slabs, including the two traces of the slip surface. -/
+theorem coupled_shear (b : Branch) (f : ℝ → ℝ) (hc : ContDiff ℝ 1 f)
+    (hl : Localized f) :
+    let p := contactP b
+    let s := wave p f
+    Model p s ∧ Starts f s ∧ (∀ u, Model p u → Starts f u → Same u s) ∧
+    (∀ t ∈ Icc (0:ℝ) 1, Function.Injective (position b s t) ∧
+      ∀ X : Coupled.Vec, X 0 = edge → position b s t X 0 = surfaceAt b t) ∧
+    (∃ z, Covers b z ∧ axialChange b z + totalStored s 1 - totalStored s 0 +
+      totalHeat b s = axialSupply) := by
+  obtain ⟨h,i,hu⟩ := determined (in_range b) hc hl
+  obtain ⟨z,hz⟩ := covered b
+  exact ⟨h,i,hu,fun _ ht => ⟨position_injective b _ ht,
+    fun _ hx => moving_surface b _ ht hx⟩,z,hz,five_balance b h hz⟩
+
+/-- A pulse is sampled once. The shock and the shear use the very same
+branch. No comparison flow enters the radius in either estimate. -/
+theorem coupled_sample (b : Branch) {N : ℕ} (hn : 0 < N) :
+    let p := contactP b
+    let s := wave p (interp N)
+    let a := response p
+    0 < thinHeat b ∧ 0 < resistance a 1 ∧ 0 < fluidHeat a 1 ∧
+    0 < solidHeat a 1 ∧ 0 < friction p a 1 ∧
+    (∀ t ∈ Icc (0:ℝ) 1, ∀ X i, |position b s t X i - position b a t X i| ≤
+      2*t*(1/(N:ℝ))^4) ∧
+    |totalHeat b s - totalHeat b a| ≤ radius N 52 ∧
+    (∀ z, Covers b z → axialChange b z + totalStored s 1 - totalStored s 0 +
+      totalHeat b s = axialSupply) := by
+  obtain ⟨h,a,c,d,e⟩ := heating_positive b
+  obtain ⟨_,_,_,hb,he⟩ := sampled_solution b hn
+  exact ⟨h,a,c,d,e,fun _ ht X i => position_error b hn ht X i,he,hb⟩
+
+end Antiplane
+
 namespace Reaction.Coupling
 open Grid
 variable {I R C : Type} [Fintype I] [Fintype R] [Fintype C] (a : Coupling I R C)
@@ -158,5 +198,7 @@ end
 #print axioms Kasumi.FreeBoundary.Traction.sample_obstruction
 #print axioms Kasumi.Transmission.verified_scattering
 #print axioms Kasumi.Release.coupled_release
+#print axioms Kasumi.Antiplane.coupled_shear
+#print axioms Kasumi.Antiplane.coupled_sample
 #print axioms Kasumi.Reaction.Coupling.active_port
 #print axioms Kasumi.Reaction.Coupling.coupled_run

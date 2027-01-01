@@ -660,3 +660,169 @@ theorem	module	declaration
 27. A decision from a measurement	release_decision	Kasumi.Release.allocation_obstruction
 27. A decision from a measurement	release_decision	Kasumi.Release.thin_positive
 27. A decision from a measurement	reaction_result	Kasumi.Release.coupled_release
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.plateau
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.bound_tracks
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.covered
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.front_supply
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.fan_supply
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.constant_work
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.axial_work
+30. A single balance and uniqueness	shear_axial	Kasumi.Antiplane.axial_balance
+28. A shear pulse meets the solid	shear_data	Kasumi.Antiplane.decay_range
+28. A shear pulse meets the solid	shear_data	Kasumi.Antiplane.trans_range
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.regular_of
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.regular_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.rates_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.layer_sub
+28. A shear pulse meets the solid	shear_law	Kasumi.Antiplane.model_sub
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.slice
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.box_product
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.box_time
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.swap_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.plus_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.work_eq
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.positive_work
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.integral_error
+30. A single balance and uniqueness	shear_integral	Kasumi.Antiplane.work_error
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.time_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.space_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.energy_cont
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.store_slope
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.rate_cts
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.slope_cts
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.continuous_damping
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.drag_box
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.relax_box
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.local_power
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.stored_change
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.flux_work
+30. A single balance and uniqueness	shear_energy	Kasumi.Antiplane.layer_balance
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.slip_cont
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.shear_balance
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.passive
+30. A single balance and uniqueness	shear_balance	Kasumi.Antiplane.contraction
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.travels
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.wave_pair
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.water_layer
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.solid_layer
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.boundary_trace
+28. A shear pulse meets the solid	shear_solution	Kasumi.Antiplane.solve_wave
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.positiveSquare_rate
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.positiveSquare_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.cellPulse_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.cellPulse_zero
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_formula
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_smooth
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_support
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_bounds
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_mid
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_derivative
+31. Resolving the five losses	shear_pulse	Kasumi.Antiplane.pulse_slope
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.pulse_mean
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.slip_moment
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.pulse_square_integral
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.weighted_square_integral
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.reflected_moment
+31. Resolving the five losses	shear_moments	Kasumi.Antiplane.solid_moment
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_rate
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_cont
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.profileInt_zero
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.counterPair_cont
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_scale
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_flux
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_pair
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_weighted
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.pulse_area
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.pulse_weighted_area
+31. Resolving the five losses	shear_cross	Kasumi.Antiplane.cross_moment
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.work_scale
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.water_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.no_overlap
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.work_damping
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.mirror_identity
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.fluid_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.water_drag_change
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.solid_terms
+31. Resolving the five losses	shear_difference	Kasumi.Antiplane.slip_term
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.square_tail
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.incident_slice
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.incident_moment
+31. Resolving the five losses	shear_diagonal	Kasumi.Antiplane.unreflected_moment
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.inPair_cont
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.initial_triangle
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_flux
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_weighted
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.pulse_primitive
+31. Resolving the five losses	shear_incoming	Kasumi.Antiplane.incoming_cross
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.pressure_window
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.transmission_window
+31. Resolving the five losses	shear_pressures	Kasumi.Antiplane.transmission_gap
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heat_changes
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.in_range
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heat_gap
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.heating_positive
+31. Resolving the five losses	shear_gap	Kasumi.Antiplane.five_gaps
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.incident_box
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.water_exact
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.initial_energy
+31. Resolving the five losses	shear_closed	Kasumi.Antiplane.closed_heat
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.hermite_identity
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.hermite_error
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_smooth
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_strict
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_last
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.knot_first
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.grid_contains
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_support
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_cell
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_error
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.cell_rate
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.slope_off
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.slope_inside
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_deriv
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_gradient
+32. Bounds from sampled data	shear_hermite	Kasumi.Antiplane.interp_at_knot
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.outgoing_diff
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.wave_diff
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.fields
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.wave_unit
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.rate_difference
+32. Bounds from sampled data	shear_bound	Kasumi.Antiplane.rates
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.close_data
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.heat_stability
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.grid_heats
+32. Bounds from sampled data	shear_grid	Kasumi.Antiplane.grid_displacements
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.wider_grid
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.separated
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.grid_separates
+32. Bounds from sampled data	shear_separation	Kasumi.Antiplane.reported_order
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.displacement_rate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.shift_layers
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.position_rate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.position_injective
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.moving_surface
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.trace_shifts
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.water_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.solid_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.initial_curl
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.solid_response
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.attenuate
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.grid_water_rates
+29. Vorticity across a water shock	shear_kinematics	Kasumi.Antiplane.grid_solid_rates
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.upstream_position
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.rising_slope
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.crossing_zone
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.shock_traces
+29. Vorticity across a water shock	shear_shock	Kasumi.Antiplane.shock_curl
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.stored_nonneg
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.zero_storage
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.zero_initial
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.unique
+30. A single balance and uniqueness	shear_unique	Kasumi.Antiplane.determined
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.five_balance
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.position_error
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.total_error
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.sampled_solution
+33. A reproducible grid decision	shear_joint	Kasumi.Antiplane.common_energy
+33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_shear
+33. A reproducible grid decision	reaction_result	Kasumi.Antiplane.coupled_sample

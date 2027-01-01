@@ -4,6 +4,8 @@
 
 ## 固体の加速、界面の初期条件と水面への反作用
 
+**水のせん断が固体を加速し、反射波が戻る薄層解で、衝撃波を横切る渦度の跳びと5項の散逸を証明しました。** [同じ解の比較](records/reaction_result/README.md#衝撃波が渦度を横切るときの5項の収支)では、指定した初期波を128分割以上で補間すると、直接波と分裂波全域の差を5項ごとに誤差込みで判定できます。[ブラウザー用の三次元表示](records/reaction_result/antiplane.html)、[変形格子の表示データ](records/reaction_result/antiplane.vtk)と[区間計算](records/reaction_result/antiplane.json)を収録しています。横2方向に一様な異方性モデルでの結果です。
+
 **同じ初期値から異なる水面が生じる固気液連成の平面弱解を構成しました。** 圧縮した固体の波の分かれ方で水の渦度、衝撃波到達時刻、気液界面の運動、力学的散逸が変わります。[水面の共通予測と観測による判定](records/reaction_result/README.md#圧縮固体の波と水面からの判定)では、この解族の最小最悪誤差をLeanで証明し、CAEに接続しました。
 
 **気体の衝撃波が水を通って固体を動かし、反射波が気液界面に戻るまでの平面弱解を構成しました。** 接触速度と二つの圧縮波は各界面で一意に定まり、固体の剛性を高めると接触圧が上がり速度が下がります。[再現例](records/reaction_result/README.md#固体に当たって戻る衝撃波)では両界面の圧力区間の端点までLeanで検査しました。場の誤差は通過率をそろえて評価します。
@@ -14,7 +16,7 @@
 
 **変形固体の非対角せん断弾性だけを切り替え、気体の回転・水面変位・入口圧力・5種類の発熱率が変化することを三次元の同じ計算から検査しました。** 時刻1の位置・速度・熱を固定して、4種類の時間刻みでそれぞれ1段を比較しました。入口圧力差は刻みとともに急減します。連続体では、固定した配置で二乗可積分な加速度場が一意に存在する必要十分条件を示しました。一般の時間発展と連続体の全時空誤差は未証明です。
 
-[論文 全27ページ](output/pdf/reaction_result.pdf) · [日本語の解説と再現手順](records/reaction_result/README.md) · [Lean の統合定理](examples/reaction_result.lean) · [三次元の場](records/reaction_result/fields.vtk) · [36段の検算結果](records/reaction_result/summary.json)
+[論文 全33ページ](output/pdf/reaction_result.pdf) · [日本語の解説と再現手順](records/reaction_result/README.md) · [Lean の統合定理](examples/reaction_result.lean) · [三次元の場](records/reaction_result/fields.vtk) · [36段の検算結果](records/reaction_result/summary.json)
 
 ## 三次元の自由界面と変形固体
 

@@ -72,6 +72,21 @@ build/runtime/bin/python -B -W error -m solvers.reaction_orbit "$out/run" --case
 
 `reaction_orbit` は初期状態から同じ格子と時間刻みの厳密離散解に対する誤差を各段で伝播し、5種類の累積発熱をそれぞれ区間として返す。[36段の保存結果](../research/records/reaction_result/orbit.json)では各面の速度・変位、セル熱の誤差、体積比、水面の法線変位、流体圧力、気体渦度、入口の衝撃圧を確認できる。空間・時間の離散化誤差は含まない。
 
+## 衝撃波と渦度を同じ格子で調べる
+
+`kasumi-cae` から実行する。初期の水の横速度を3次エルミート補間し、せん断応力による固体の加速、反射、すべりと5種類の散逸を調べる。
+
+```sh
+build/runtime/bin/python -B -W error -m solvers.antiplane --cells 128 --point 1/2 -1/15 --grid-only
+build/runtime/bin/python -B -W error -m solvers.antiplane_vtk --cells 128 --time 1/16 > antiplane.vtk
+```
+
+- `--cells` は初期波の分割数（2〜4096）。`--point` は時刻と物質座標。液固界面の座標0では両側の値を返す。`--grid-only` は指定格子のみで検査する。省略すると連続パルスの値と8〜128分割の比較も出力する。
+- `grid.heat_enclosure` は格子誤差を含む各項の区間。`direct_minus_split` の区間がゼロを含まなければ、直接波と分裂波全域で差の向きが決まる。今回の128分割では全項で判定可能。支持体抵抗と2層の応力緩和を含む異方性モデルで、水槽の気液間抵抗とは異なる。
+- [保存したVTK](../research/records/reaction_result/antiplane.vtk)をParaViewで開き、`vorticity_z` に着色すると水中の渦度が見える。表示時刻は $0<t\le1/2$。セル値は物質中心の標本、面上の散逸と時刻1の積算量は全域データに収録。横2方向に一様な層の直接波を表示する。補間誤差は固定した法線解に対するもので、表示用の直線近似や浮動小数点変換は含まない。
+
+[ブラウザー用の三次元表示](../research/records/reaction_result/antiplane.html) · [計算結果](../research/records/reaction_result/antiplane.json) · [理論と保証範囲](../research/records/reaction_result/README.md#衝撃波が渦度を横切るときの5項の収支)
+
 ## 水面の観測から固体の波を識別する例
 
 `kasumi-cae` から実行する。長さ・時刻・誤差はすべて無次元で、指定する読みは時刻1の水面の座標。

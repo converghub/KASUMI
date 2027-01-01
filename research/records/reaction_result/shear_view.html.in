@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>衝撃波と渦度の検証 ｜ KASUMI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:#172f3c;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}
+main{max-width:1160px;margin:auto;padding:24px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding-bottom:18px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3.1vw,32px);letter-spacing:.02em}h2{font-size:18px}
+.brand{color:#006b63;font:700 13px monospace;letter-spacing:.17em;margin-bottom:4px}
+.sub,.note{font-size:13px;color:#47616d}
+section{background:white;border:1px solid #d7e2e4;border-radius:12px;margin-bottom:16px;overflow:hidden}
+.bar{padding:15px 21px;border-bottom:1px solid #e5eded}label{font-size:14px}
+select,button{border:1px solid #b1c6c7;border-radius:6px;padding:6px 10px;color:#173f4b;background:white;cursor:pointer;font:inherit}
+button:hover,button[aria-pressed=true]{background:#00655e;color:white;border-color:#00655e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec975a}
+.model{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+figure{margin:0;background:#f8fbfb;padding:0 10px 10px}
+svg{width:100%;display:block;touch-action:pan-y}svg [data-cell]{cursor:crosshair}svg line,svg text{pointer-events:none}
+svg text{font:16px -apple-system,BlinkMacSystemFont,sans-serif;fill:#1a3d49}
+aside{padding:20px 20px;border-left:1px solid #deeaeb}
+.chip{display:inline-block;background:#e5f5ef;color:#00675e;font-weight:650;font-size:13px;padding:3px 8px;border-radius:5px}
+.read{font:600 27px/1.2 ui-monospace,monospace;margin:6px 0 10px;letter-spacing:-.03em}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13px;margin:16px 0}
+dd{font-family:ui-monospace,monospace;text-align:right;margin:0}
+input{accent-color:#00655e;width:100%;margin:7px 0}
+.choices{display:flex;gap:6px;font-size:13px}
+.legend{display:flex;align-items:center;justify-content:center;gap:9px;font:12px monospace}
+#scale{height:10px;width:min(240px,50%);border-radius:3px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:10px 20px;border-bottom:1px solid #e5eded}
+th{color:#45616d;background:#f8fbfb;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td:last-child{font-weight:600}td[data-kind=up]{color:#00655e}td[data-kind=down]{color:#334689}td[data-kind=unclear]{background:#fff3df;color:#914214}
+.note{padding:13px 20px}.scroll{overflow:auto}footer{font-size:13px;color:#415c69}
+@media(max-width:850px){main{padding:14px}.model{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #deeaeb}.bar{padding:12px 14px}th,td{padding:8px 12px}header{gap:6px}}
+@media(max-width:540px){svg text{font-size:21px}.sub{font-size:12px}.note{padding:12px 14px}aside{padding:14px}.read{font-size:23px}.choices button{padding:6px}.choices{flex-wrap:wrap}.choices button{white-space:nowrap}
+#levels{gap:4px;width:100%}#levels button{flex:1;padding:6px 2px;font-size:12px}
+table,tbody{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+tr{display:grid;grid-template-columns:1fr auto;gap:2px 7px;padding:10px 14px;border-bottom:1px solid #e1e7e7}
+td{padding:1px 0;border:none}td:first-child{font-size:14px;font-weight:600}td:last-child{grid-area:1/2;text-align:right}
+td:nth-child(2),td:nth-child(3),td:nth-child(4){grid-column:1/-1;font-size:12px}
+td:before{float:left;color:#546773}td:nth-child(2):before{content:"直接波の格子値"}td:nth-child(3):before{content:"補間誤差上限"}td:nth-child(4):before{content:"差の区間"}}
+</style>
+<main>
+<header><div><div class="brand">KASUMI　 /　 3D</div><h1>水の衝撃波と渦度</h1></div>
+<p class="sub">薄層の直接波　 ·　初期波 128 分割<br>時刻 1/16　 ·　無次元量</p></header>
+<section>
+<div class="row bar"><h2>変形後の三次元配置</h2>
+<label>表示量　<select id="metric" aria-label="表示する物理量"></select></label></div>
+<div class="model">
+<figure><svg id="plot" viewBox="0 0 760 374" aria-label="物質セルの断面を示す三次元投影図"></svg>
+<div class="legend"><span id="low"></span><div id="scale"></div><span id="high"></span></div>
+</figure>
+<aside><div class="row"><span class="chip" id="material"></span><span class="sub" id="number"></span></div>
+<div style="margin-top:13px" class="sub" id="kind"></div><div id="value" class="read"></div>
+<div class="sub" id="radius"></div>
+<dl><dt>物質座標 X</dt><dd id="coord"></dd><dt>現在位置 x</dt><dd id="pos"></dd><dt>横速度</dt><dd id="speed"></dd><dt>せん断応力</dt><dd id="stress"></dd></dl>
+<label for="cell">セルを選択</label><input id="cell" type="range" min="0" step="1">
+<div class="choices"><button id="before">衝撃波の左</button><button id="after">衝撃波の右</button></div>
+</aside></div>
+<p class="note">緑は選択したセル、濃い実線は水の衝撃波、破線は固体の波です。色は変形格子の各セル中心の値で、波面上の極限値とは異なります。横2方向は一様で、投影図では横断面を縮めています。</p>
+</section>
+<section>
+<div class="row bar"><div><h2>時刻 1 までの積算散逸</h2><p class="sub" id="result" aria-live="polite"></p></div>
+<div class="choices" id="levels" aria-label="比較用の初期波の分割数"></div></div>
+<div class="scroll"><table><thead><tr><th>機構</th><th>直接波の格子値</th><th>補間誤差上限</th><th>直接波 − 分裂波全域</th><th>判定</th></tr></thead><tbody id="loss"></tbody></table></div>
+<p class="note">分割数を切り替えると表だけが変わります。差の区間には双方の補間誤差と法線解の区間幅を含め、表示の端点は外側へ丸めています。ゼロを含む区間では大小を判定できません。格子値は表示桁に丸めています。</p>
+</section>
+<footer>対象は異方性の層状モデルです。上の補間誤差は同一の法線解と物質座標で評価し、表示の丸めや格子面の直線近似は含みません。衝撃波の補間誤差がゼロでも法線解の区間幅は残ります。支持体への抵抗は気液間抵抗とは別の機構です。<br>出典　KASUMI 研究論文 28–33 頁　 ·　antiplane.vtk　 ·　antiplane.json</footer>
+</main>
+<script>
+"use strict";
+const data = __RECORDS__;
+const $ = id => document.getElementById(id);
+const fields=data.fields, faces=data.faces;
+const choices=[
+ ["vorticity_z","渦度 ωz","vorticity_interp_upper"],
+ ["velocity","横速度","velocity_y_interp_upper"],
+ ["shear_stress","せん断応力","stress_interp_upper"],
+ ["drag_rate","支持体抵抗発熱率","each_volume_rate_interp_upper"],
+ ["fluid_relax_rate","水の緩和発熱率","each_volume_rate_interp_upper"],
+ ["solid_relax_rate","固体の緩和発熱率","each_volume_rate_interp_upper"]
+];
+choices.forEach(([key,name])=>$("metric").add(new Option(name,key)));
+const cut=fields.label_X.findIndex(v=>v>data.shock);
+const slider=$("cell");
+slider.max=faces.length-1;
+slider.value=cut;
+const axis=(x,y,z)=>[357+x*470+z*125,317-y*164-z*69];
+function tint(v,m) {
+ const c=v<0?[30,82,152]:[196,68,28];
+ return "rgb("+[220,233,234].map((u,k)=>Math.round(u+(c[k]-u)*Math.abs(v)/m)).join(",")+")";
+}
+const line=(a,b,c,w=1.4,dash="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const poly=(pts,fill,i)=>'<polygon data-cell="'+i+'" points="'+pts.join(" ")+'" fill="'+fill+'" stroke="'+fill+'" stroke-width=".7"/>';
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+const upper=x=>x===0?"0":(Math.ceil(x*10**(3-Math.floor(Math.log10(x))))/10**(3-Math.floor(Math.log10(x)))).toExponential(3);
+function draw(){
+ const [key,title,bound]=choices[$("metric").selectedIndex], vals=fields[key];
+ const m=Math.max(...vals.map(Math.abs)),neg=vals.some(x=>x<0);
+ const j=+slider.value, axisX=fields.label_X[j];
+ let html="";
+ const side=([x,y])=>[axis(x,y,0),axis(x,y+1,0),axis(x,y+1,1),axis(x,y,1)];
+ for (let i=0;i<faces.length;i++){
+  const [a,b]=faces[i].map(side),color=tint(vals[i],m);
+  html+=poly([a[1],a[2],b[2],b[1]],color,i);
+  html+=poly([a[0],a[1],b[1],b[0]],color,i);
+  if (i===faces.length-1) html+=poly(b,"#b5cccf",i);
+ }
+ const marker=(x,text,dash,dx)=>{
+  const k=faces.findIndex(pair=>Math.abs(pair[0][0]-x)<1e-10);
+  if(k<0)return;
+  const a=side(faces[k][0]);
+  html+=line(a[0],a[1],"#173d4c",2,dash)+line(a[1],a[2],"#173d4c",2,dash);
+  const x1=a[2][0]+dx;
+  html+=line(a[2],[x1,41],"#4b626e",1)+label(x1,30,text);
+ };
+ marker(data.shock,"水の衝撃波","",-43);
+ marker(data.front,"固体の波","5 4",51);
+ for(const [x,name] of [[data.surface,"気液界面"],[data.slip,"液固界面"]]){
+  const a=axis(x,0,0);
+  html+=line(a,axis(x,1,0),"#073b3c",1.2,"2 3")+line(a,[a[0],336],"#657e88")+label(a[0],357,name);
+ }
+ const s=side(faces[j][0].map((x,k)=>(x+faces[j][1][k])/2));
+ html+=line(s[0],s[1],"#0ae0ac",1.8)+line(s[1],s[2],"#0ae0ac",1.8);
+ const [cx,cy]=s[0];
+ html+='<path pointer-events="none" fill="#00685d" d="M'+cx+' '+(cy+1)+' l-6 10 h12z"/>';
+ $("plot").innerHTML=html;
+ $("material").textContent=axisX<-.5?"気体":axisX<0?"水":"固体";
+ $("number").textContent=(j+1)+" / "+faces.length;
+ $("kind").textContent=title;
+ $("value").textContent=vals[j].toPrecision(8);
+ $("radius").textContent="補間誤差上限　"+upper(fields[bound][j]);
+ $("coord").textContent=axisX.toFixed(7);
+ $("pos").textContent=((faces[j][0][0]+faces[j][1][0])/2).toFixed(7);
+ $("speed").textContent=fields.velocity[j].toFixed(7);
+ $("stress").textContent=fields.shear_stress[j].toFixed(7);
+ $("low").textContent=neg?(-m).toPrecision(4):"0";
+ $("high").textContent=m.toPrecision(4);
+ $("scale").style.background="linear-gradient(90deg,"+(neg?"#1e5298,":"")+"#dce9ea,#c4441c)";
+ $("before").setAttribute("aria-pressed",j===cut-1);
+ $("after").setAttribute("aria-pressed",j===cut);
+}
+const setCell=n=>{slider.value=n;draw()};
+$("metric").onchange=draw;
+slider.oninput=draw;
+$("before").onclick=()=>setCell(cut-1);
+$("after").onclick=()=>setCell(cut);
+$("plot").onclick=e=>{
+ const cell=e.target.getAttribute("data-cell");
+ if(cell!==null)setCell(Number(cell));
+};
+const heat={shock:"衝撃波",drag:"支持体抵抗",fluid:"水の応力緩和",solid:"固体の応力緩和",slip:"界面すべり"};
+function endpoint(x,dir){
+ const k=10**(4-Math.floor(Math.log10(Math.abs(x))));
+ return (dir*Math.ceil(dir*x*k)/k).toExponential(4);
+}
+function table(n){
+ let ok=0;
+ $("loss").innerHTML=Object.entries(heat).map(([k,name])=>{
+  const [a,b]=data.diff[n][k].map(Number);
+  const [lo,hi]=data.direct[n].heat[k].map(Number);
+  const value=((lo+hi)/2).toFixed(9);
+  const kind=a>0?"up":b<0?"down":"unclear";
+  if(kind!=="unclear")ok++;
+  const desc={up:"直接波が大",down:"分裂波が大",unclear:"未判定"}[kind];
+  return "<tr><td>"+name+"</td><td>"+value+"</td><td>"+upper(+data.bounds[n][k])+"</td><td>["+endpoint(a,-1)+", "+endpoint(b,1)+']</td><td data-kind="'+kind+'">'+desc+"</td></tr>";
+ }).join("");
+ $("result").textContent=n+" 分割で 5 項中 "+ok+" 項の差を判別";
+ for(const b of $("levels").children)b.setAttribute("aria-pressed",b.value===n);
+}
+for(const n of Object.keys(data.diff)){
+ const b=document.createElement("button");
+ b.value=n;b.textContent=n+" 分割";b.onclick=()=>table(n);$("levels").append(b);
+}
+draw();table("128");
+</script>
+</html>

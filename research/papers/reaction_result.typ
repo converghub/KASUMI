@@ -20,7 +20,7 @@ A sphere straddles the waterline. A vortex turns in the gas. A compressed gas st
 #image("../records/reaction_result/section.pdf",width:100%)
 #caption[Figure 1.][Reference cells at time 1.5. Arrows show in-plane cell velocities with length proportional to the square root of speed. The green segments use the vertical displacement of shared water faces. The two histories use zero baselines and separate scales. Each number gives a peak over time.]
 
-#lead[Scope.][We test continuum acceleration, solve two wave interactions and bound all five heat sources in a separate three-dimensional grid calculation. Sections 22–27 show how a compressed solid can produce different water levels from identical initial data and when one measurement identifies the wave pattern.]
+#lead[Scope.][A compressed solid can produce different water levels from identical data. Sections 28–33 resolve five losses on each branch, track vorticity across a shock and bound errors from one sampled pulse. The three-dimensional tank is a separate calculation.]
 
 The two grid interventions isolate different terms. One removes the shear modulus and the other removes only the off-diagonal elastic rows. The grid comparison subtracts residual-based error allowances for both solves. Its strongest limitation is visible in the data. As the one-step observation time shrinks by a factor of eight, the maximum difference in inlet pressure jumps drops by nearly nine orders of magnitude. A spatially implicit solve alone cannot establish a propagation speed.
 
@@ -217,7 +217,7 @@ The computed water displacement peaks at 0.02028. Halving the time step from the
 The production run stores velocities on a $2^(-40)$ lattice. At that precision the three shorter steps give zero lower bounds for the inlet pressure contrast. We reevaluate the residual with integer arithmetic, solve for small corrections by conjugate gradients, then check both candidates on a $2^(-96)$ lattice. The state and physically sampled coefficients stay fixed. The final check uses integer square-root bounds and outward-rounded rational intervals. All five rate differences are positive in magnitude at every tested duration for both interventions.
 
 == Verification boundary
-Lean 4.19.0 replayed 140 modules with 1044 named source theorems, including 661 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
+Lean 4.19.0 replayed 164 modules with 1210 named source theorems, including 827 in this study. Python generates and checks the numerical instances separately. The result depends on the assembly and integer implementation. The measured effects are in nondimensional units and can be far smaller than physical modelling errors. No theorem here establishes a discrete-to-continuum error bound for the moving three-phase problem.
 
 #tight[
 #ref(1)[D. Breit, M. Kampschulte and S. Schwarzacher. #link("https://arxiv.org/abs/2108.03042")[Compressible fluids interacting with 3D visco-elastic bulk solids]. Existence of weak solutions up to collision for a different fluid and solid system.]
@@ -694,3 +694,213 @@ Suppose five cumulative amounts sum to this loss in each solution. If a single v
 
 #verified("decide_surface", "thin_drop", "heat_uncertainty", "component_uncertainty")
 #verified("allocation_obstruction", "coupled_release")
+
+#sc(28,[A shear pulse meets the solid])
+In Section 27 a single loss could be divided arbitrarily. We now give each loss its own constitutive law. Retain the half-depth normal solution, with pressure $p=P(z)$ at the solid. Add a transverse velocity $v$ and nominal traction $tau$ on each side. This is a dimensionless anisotropic model. The coefficients $mu$ of Section 22 still govern the normal law. The moduli $G$ below govern a second, independent mode.
+
+#table(columns:(1.1fr,1.4fr,.8fr,.8fr,1fr,1fr),align:(left,center,right,right,right,right),
+  [Layer],[Labels $X$],[$rho$],[$G$],[Speed],[Impedance],
+  [Water],[$[-1/2,0]$],[$4$],[$1/4$],[$1/4$],[$1$],
+  [Solid],[$[0,1]$],[$2$],[$2$],[$1$],[$2$],
+)
+#caption[Table 8.][Speeds are in reference coordinates. The gas has no transverse motion. The water denotes an idealized layer with memory.]
+
+For $0≤t≤1$, write $lambda=1/(2-t)$ and $D=1-t/2$. A stationary support takes up drag momentum. The shear stress relaxes at the same rate as the velocity. At the outer faces the traction is zero. At $X=0$,
+$ rho (v_t+lambda v)=tau_X, quad tau_t+lambda tau=G v_X, $
+$ tau_f=tau_s=-p(v_f-v_s). $
+The normal pressure sets the slip coefficient. Tangential momentum crosses the contact in both directions through a common traction. In the solid it is the stress gradient that accelerates particles against drag. There is no shear term in the normal pressure law.
+
+#lead[Theorem 17.][Take any $C^1$ function $f$ vanishing outside $(0,1)$. Start the water at $2f(-4X)$ and the solid at rest, with both shear stresses zero. For each normal branch there is a unique classical shear solution on the two closed slabs.]
+
+Set $T=2p/(2+3p)$, $R=1-2T$, $a=f(t-4X)$ and $b=f(-t-4X)+R f(t+4X)$. The solution is
+$ (v_f,tau_f)=D(a+b,b-a), quad (v_s,tau_s)=D T f(t-X)(1,-2). $
+Along each characteristic $D'=-lambda D$. At contact the slip is $D(2-3T)f(t)$, so $2T=p(2-3T)$ enforces both traction conditions. The supports give the outer conditions. Section 30 proves uniqueness.
+
+== A measurable reflection
+A clamped surface would have zero contact speed. Here the shear impedance of the solid is two, so its traction is $-2v_s$. Eliminating $v_s$ gives the water an effective contact impedance $2p/(2+p)$. In the direct solution $T approx 0.427795$ and $R approx 0.144411$. At $t=1/2$ for the pulse below the water and solid speeds are about 0.858308 and 0.320846. Their common traction is about $-0.641692$.
+
+#verified("solve_wave", "boundary_trace", "determined", "coupled_shear")
+#tight[
+#ref(9)[D. M. Parks, #link("https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/446de064719dfa51fb8e349108ee4ee5_lec5.pdf#page=6")[Elements of Polymer Structure and Viscoelasticity], MIT 2.002 (2004), pp. 5–6, on Maxwell relaxation. The matched damping and pressure-dependent slip are modeling choices here.]
+]
+
+#sc(29,[Vorticity across a water shock])
+Choose $f(q)=16q^2(1-q)^2$ on $[0,1]$, zero elsewhere. Its initial water velocity gradient at $X=-1/16$ is $-24$. The material shear acceleration of the solid at contact at $t=1/4$ is $75 T/32>0$. Its interior gradient at $(t,X)=(1/2,1/4)$ is strictly negative. The motion therefore includes deformation.
+
+#let shear-data = json("../records/reaction_result/antiplane.json")
+#let vtk = read("../records/reaction_result/antiplane.vtk").split("\n")
+#let vtk-array(name) = {
+  let i = vtk.position(s => s == "SCALARS " + name + " double 1") + 2
+  vtk.slice(i,i+162).map(x => float(x))
+}
+#let labels-X = vtk-array("label_X")
+#let curl-Z = vtk-array("vorticity_z")
+#let shock-X = float(vtk.at(vtk.position(s => s == "water_shock_x 1 1 double")+1))
+#block(width:100%,height:166pt,above:7pt,below:2pt)[
+  #let px(x) = 34pt + (x+.29)*1250pt
+  #let py(y) = 78pt - y*2.46pt
+  #let tag(x,y,m,c:grey) = place(top+left,dx:px(x),dy:py(y),text(size:9pt,fill:c,m))
+  #let seg(x,y,x1,y1,c,w:.6pt) = place(top+left,
+    line(start:(px(x),py(y)),end:(px(x1),py(y1)),stroke:w+c))
+  #for y in (-20,0,20) {
+    seg(-.29,y,.038,y,if y==0 {grey} else {rule})
+    tag(-.31,y+1.25,str(y))
+  }
+  #for x in (-.25,-.20,-.15,-.10,-.05,0) {
+    seg(x,-26,x,-27,grey)
+    tag(x - .007,-28,str(x))
+  }
+  #seg(shock-X,-26,shock-X,26,rust,w:1.25pt)
+  #seg(0,-26,0,26,ink,w:.9pt)
+  #for (i,x) in labels-X.enumerate() {
+    if -.29 <= x and x < .038 {
+      place(top+left,dx:px(x)-1.65pt,dy:py(curl-Z.at(i))-1.65pt,
+        circle(radius:1.65pt,fill:if x < shock-X {teal} else if x < 0 {rust} else {ink}))
+    }
+  }
+  #tag(-.289,31,[Vorticity $omega_z$],c:ink)
+  #tag(shock-X - .025,31,[Water shock],c:rust)
+  #tag(-.003,31,[Solid],c:ink)
+  #tag(.019,-28,[$X$],c:ink)
+]
+#caption[Figure 7.][Direct wave at $t=1/16$. The points are cell-center values of the spatial gradient, plotted against material label. Samples adjacent to the shock give $-22.12$ and $-23.84$. The proof uses derivatives at the front itself.]
+
+#lead[Theorem 18.][For every branch and every $0<t≤0.1$ the water shock dissipates strictly and crosses nonzero vorticity. Write $X_∗=d t$ for its label and $s=partial_X v_f (t,X_∗)$. The right and left spatial velocity derivatives satisfy $s/J<s<0$, where $J=1/sqrt(p)$ is the compressed stretch.]
+
+#proof[The front speed satisfies $-1<d<-2/3$. At the front both $t-4X_∗$ and $-t-4X_∗$ lie in $(0,1/2)$ while $t+4X_∗<0$. The derivative of the pulse is positive at the first two arguments, giving $s<0$. Invert the placement on each side. Upstream $x=X$, downstream $x=J X+u t$, and both agree at the front. Differentiating the two inverses yields $s$ on the left and $s/J$ on the right.]
+
+The placement adds $integral_0^t v(r,X) dif r$ to the second coordinate. It is injective because the first coordinate is strictly increasing. At $X=0$ use the solid label and retain the water trace separately. Their respective shifts at time one are $2T/5$ and $2(1+R)/5$.
+
+== What changes at the shock
+The same nominal transverse stress and speed reach the front from both sides. The axial map changes the length occupied by the same labels, producing a jump in spatial vorticity. The shock loss stays in the normal energy law. The water relaxation term is a volume density and carries no additional surface mass there.
+
+#verified("shock_curl", "solid_response", "trace_shifts", "position_injective")
+
+#sc(30,[A single balance and uniqueness])
+All energies here are per unit reference area. Write $E(t)$ for the integral over both layers of $e=(rho v^2+tau^2/G)/2$. The shear equations give
+$ partial_t e + lambda rho v^2 + lambda tau^2/G = partial_X (v tau). $
+Define $H_d$ by integrating the first loss over both layers and time. Integrate the second separately over water and solid to get $H_f,H_s$. The net contact work is $(v_f-v_s)tau_f$. Its negative integrates to $H_i=integral_0^1 p(v_f-v_s)^2 dif t$. Drag heats the support bath. No temperature feedback is assumed.
+
+#lead[Theorem 19.][For each normal branch, every classical solution of the shear equations satisfies
+$ Delta E_a + E(1)-E(0) + H_a+H_d+H_f+H_s+H_i = -P(x)U. $
+Here $H_a$ is the shock loss of Section 27 and $Delta E_a$ is the change of axial mechanical energy relative to the initial profile. The five terms are nonnegative. For the unit pulse all are strictly positive.]
+
+== The far-field work
+The constant far states would have infinite energy on the full line. Test the difference between the final and initial states instead. Choose a weight equal to one on all fronts and on the rarefaction, tapering to zero to their right. Its constant background contributions cancel. Each jump contributes its incoming minus outgoing power and its negative shock loss. Along the fan the power derivative integrates to the difference at its endpoints. At the meeting time the two traces agree in this tested balance.
+
+All internal power fluxes now cancel, leaving zero incoming power at the left and outgoing power $P(x)U$ at the right. This proves $Delta E_a+H_a=-P(x)U$. Adding the integrated shear equation gives the result. In particular, the axial change has an independent definition.
+
+== Uniqueness at fixed pressure
+Subtract two shear solutions with the same pressure. Linearity gives the same system for their difference. Its energy cannot increase since each loss is nonnegative on every interval $[0,t]$. Equal initial values force zero energy. Continuity and positive coefficients then give equality at every label, including endpoints. Selecting the normal solution remains a separate question.
+
+== A check using positions
+The code computes the change in axial energy by summing $-X [E_a]$ over jumps and adding $-integral X(r) E'_a (r) dif r$ over the fan. Here $[E_a]$ is the right minus left axial energy density. The initial jump sum vanishes. This computation uses positions and states, independently of the shock loss.
+
+#verified("axial_work", "layer_balance", "five_balance", "heating_positive")
+#verified("contraction", "zero_storage", "unique", "common_energy")
+
+
+#sc(31,[Resolving the five losses])
+At time one every transverse heat is a quadratic in $T$. Two integrals determine how the water losses change with reflection. With $q$ the pulse argument, define
+$ Q=integral_0^1 f(q)^2 dif q=128/315, quad
+ B=integral_0^1 (2-t)/4 integral_0^t f(q)^2 dif q dif t=32/495. $
+The slip moment is $L=integral_0^1 D^2 f(t)^2 dif t=160/693$. Write $⟨g⟩$ for the integral of $g$ over $[0,1] times [-1/2,0]$ in time and water label. The incident and reflected products are
+$ C_0=⟨(2-t)a f(-t-4X)⟩=1748/51975, quad
+ C_1=⟨(2-t)a f(t+4X)⟩=2/75. $
+
+== A reduction to one dimension
+For any localized $C^1$ pulse let $F(t)=integral_0^t f(q) dif q$. Applying $4partial_t + partial_X$ to $a F(t+4X)$ cancels derivatives of $a$. Integration over the water rectangle leaves a product at the contact. For the opposite sign, $a F(-t-4X)$ leaves a contribution at the initial time. Splitting the weight between the two arguments gives
+$ 16C_1= F(1) integral_0^1 (2-t)f(t) dif t, $
+$ 16C_0=integral_0^1 f(t) [(2-t)F(t)+integral_0^t (2+q)f(q) dif q] dif t. $
+These identities avoid integrating across moving support boundaries numerically. For the quartic all remaining integrals have polynomial primitives. The two terms in $b$ never overlap, so their product vanishes.
+
+#lead[Theorem 20.][Set $A=3Q/4+(R^2-1)B$ and $C=C_0+R C_1$. Then
+$ H_d=A+2C+2T^2 B, quad H_f=A-2C, $
+$ H_s=2T^2 B, quad H_i=2T(2-3T)L. $
+The remaining shear energy is $(1+R^2+2T^2)Q/4$ out of $2Q$ initially.]
+
+The opposite signs of $2C$ follow from squaring the velocity sum and the traction difference. The shock heat is still the sum of the actual moving-front losses, including the change at gas impact. It supplies none of the four terms above.
+
+== Checking strict positivity
+The cross terms enter the losses with opposite signs. For this pulse, $0.427<T<0.429$ on every branch. Compare the solution to those with auxiliary slip coefficients 1.192 and 1.196, keeping the axial law fixed. The exact difference identities and nonnegativity at the comparison values force strict positivity of the four shear losses. The normal shocks already dissipate strictly.
+
+#verified("incoming_weighted", "cross_weighted", "incident_moment", "closed_heat")
+
+#sc(32,[Bounds from sampled data])
+Sample the initial pulse and its slope at $j/N$ for $0≤j≤N$. For $h=1/N$, let $g$ be their cubic Hermite interpolant with zero extension. On a cell $[l,r]$ the exact remainder is
+$ f(q)-g(q)=16(q-l)^2(r-q)^2. $
+Both profiles lie in $[0,1]$. The value error is at most $e=h^4$, the slope error at most $8h^3$. The interpolant is globally $C^1$. Applying Theorem 17 to it therefore yields a solution of the same equations.
+
+#table(columns:(1.65fr,1fr,1fr),align:(left,right,right),
+  [Absolute error],[Water],[Solid],
+  [Transverse velocity],[$2e$],[$e$],
+  [Traction],[$2e$],[$2e$],
+  [Shift at time $t$],[$2t e$],[$t e$],
+  [Material velocity gradient],[$96h^3$],[$4h^3$],
+  [Material acceleration],[$24h^3+3e/2$],[$4h^3+e/4$],
+)
+#caption[Table 9.][Uniform over the two closed slabs. The normal branch is held fixed. The velocity gradient uses label $X$. The map error is at most $2t e$ per coordinate everywhere, with the same convention for the contact as in Section 29.]
+
+At most one outgoing water term is active. For a square use $abs(u^2-v^2)=abs(u-v)abs(u+v)$. Water drag and relaxation each have pointwise errors at most $32e$, solid rates at most $4e$, contact slip power at most $12e$. The water length is $1/2$. Hence the absolute errors in $(H_a,H_d,H_f,H_s,H_i)$ are bounded by $(0,20,16,4,12)e$. The bound on the sum is $52e$. The zero reflects invariance under shear sampling. The root and shock calculation still needs its own enclosure.
+
+#lead[Theorem 21.][For every $N≥128$ and every split branch, the five sampled heat intervals are each disjoint from their direct counterparts. Drag, slip and shock losses are larger on the direct branch. Both relaxation losses are smaller.]
+
+#proof[All branches have $0.427<T<0.429$. Transmission increases by more than $0.0000138$ from direct to split. Subtracting the quadratics of Theorem 20 gives the strict lower bounds in Table 10. A gap exceeding four radii pays for both sampling errors and both interval widths measured from the centers. Even for drag, $4 times 20/128^4<4.4 times 10^(-7)$.]
+
+For example, if the two reported drag centers each carry a further absolute error of at most $3.5 times 10^(-8)$, both radii can be enlarged by that amount while preserving their order. This tests the margin on the closest pair. The remainder identity assumes the quartic initial wave. A finite list of samples alone would permit unobserved variation between nodes.
+
+#verified("hermite_identity", "interp_gradient", "grid_heats", "position_error")
+#verified("five_gaps", "grid_separates", "reported_order", "coupled_sample")
+
+#sc(33,[A reproducible grid decision])
+The solver integrates the piecewise cubics using rational moments. Over an interval in $T$ it bounds each quadratic by its three Bernstein coefficients. Add the radii of Section 32 before subtracting the full split interval from the direct interval.
+
+#let channels = ("shock","drag","fluid","solid","slip")
+#let heat-names = ("Shock","Support drag","Water relaxation","Solid relaxation","Slip")
+#let gaps = ([$0.006$],[$4.4 times 10^(-7)$],[$9.4 times 10^(-7)$],[$1.52 times 10^(-6)$],[$3.57 times 10^(-6)$])
+#let factors = (0,20,16,4,12)
+#table(columns:(1.5fr,1.3fr,1.2fr,1fr),align:(left,right,right,right),
+  [Channel],[Direct grid],[Exact gap $>$],[Radius],
+  ..channels.enumerate().map(((i,k)) => (
+    [#heat-names.at(i)],
+    [#calc.round(value(shear-data.direct.grid.heat.at(k)),digits:9)],
+    gaps.at(i),if i==0 {[0]} else {[$#factors.at(i) e$]},
+  )).flatten()
+)
+#caption[Table 10.][Direct grid totals rounded for display at $N=128$. The gap column bounds the absolute difference of the continuous totals for every split solution. The numbers in this column come from Lean.]
+
+#block(width:100%,height:135pt,above:5pt,below:3pt)[
+  #let px(x) = 218pt + x*38pt
+  #let tag(x,y,m,c:grey) = place(top+left,dx:x,dy:y,text(size:9pt,fill:c,m))
+  #let mark(x,y,x1,y1,c,w) = place(top+left,line(start:(x,y),end:(x1,y1),stroke:w+c))
+  #for x in range(-3,6) {
+    mark(px(x),16pt,px(x),112pt,if x==0 {ink} else {rule},if x==0 {1.15pt} else {.5pt})
+    tag(px(x) - 3pt,117pt,str(x))
+  }
+  #tag(0pt,1pt,[Direct − split],c:ink)
+  #tag(105pt,1pt,[64 cells],c:grey)
+  #tag(160pt,1pt,[128 cells],c:teal)
+  #tag(286pt,1pt,[Differences in millionths],c:ink)
+  #for i in range(1,5) {
+    let y = 27pt + (i - 1)*24pt
+    tag(0pt,y - 3pt,heat-names.at(i),c:ink)
+    for (level,offset,color) in (("64",-3pt,grey),("128",4pt,teal)) {
+      let (a,b) = shear-data.direct_minus_split.at(level).at(channels.at(i))
+      let lo = px(float(a)*1e6)
+      let hi = px(float(b)*1e6)
+      let h = y + offset
+      mark(lo,h,hi,h,color,if level=="64" {1pt} else {2.7pt})
+      for x in (lo,hi) { mark(x,h - 2pt,x,h + 2pt,color,1pt) }
+    }
+  }
+]
+#caption[Figure 8.][Intervals calculated from sampled pulses. At 64 cells the drag and water relaxation intervals include zero. At 128 all four exclude zero. The larger shock gap exceeds 0.01163 in the numerical enclosure and is off this scale.]
+
+At the off-grid request $t=1/2$, $X=-1/15$, the direct water velocity is about 0.439470753 on the 128-cell grid. The sampling radius is below $7.46 times 10^(-9)$. A single-grid run needs no comparison flow. The saved control uses the continuous pulse for independent checks.
+
+The implementation integrates axial energy from jump positions and the fan. The direct total residual lies within $1.75 times 10^(-22)$ of zero. The joint interval for all split states is wider, within $0.00371$. The Lean identities hold separately at each branch. Python, file conversion and display are outside the proof.
+
+== Scope of the computation
+The VTK file spans a unit square in the two homogeneous directions. Its 162 hexahedra resolve the fronts at $t=1/16$ and retain separate traces at slip. Their plotted chords and roundoff are outside the sampling radii. Support drag in this experiment differs physically from gas–liquid drag in the tank. An evolving curved surface, a general solid and two-way thermal feedback would require further equations and estimates.
+
+#verified("total_error", "sampled_solution", "coupled_release", "coupled_shear")
