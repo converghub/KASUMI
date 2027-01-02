@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .simplex import Mesh
+from .simplex import Mesh, MeshCapacityError
 
 THREE = {"round", "duct", "sphere", "cuboid", "solid", "annular"}
 CHANNELS = {"round", "duct", "channel", "annular"}
@@ -229,6 +229,26 @@ class Channel:
     hydraulic: float
     resistance: float
     inlet: object
+    mesh_attempts: tuple = ()
+
+
+def _graded_grid(generate, d, levels, has_body):
+    """Keep every imposed size and the element cap. Retry capacity errors only."""
+    rates = (0.16,) if d == 2 else ((0.26, 0.31, 0.36) if has_body else (0.26,))
+    attempts = []
+    for grading in rates:
+        mesh = generate(grading)
+        for _ in range(levels):
+            mesh.Refine()
+        try:
+            grid = Mesh(mesh)
+        except MeshCapacityError as exc:
+            attempts.append((grading, exc.cells))
+            if grading == rates[-1]:
+                raise
+        else:
+            attempts.append((grading, grid.m))
+            return grid, tuple(attempts)
 
 
 def rectangular(width):
@@ -378,12 +398,12 @@ def channel(p, levels=None):
         raise ValueError(
             "差し引いた体積が立体の体積と合いません。モデルを見直してください。"
         )
-    m = oc.OCCGeometry(domain, dim=d).GenerateMesh(
-        maxh=1 / divisions, grading=0.16 if d == 2 else 0.26
-    )
-    for _ in range(levels):
-        m.Refine()
-    g = Mesh(m)
+    def generate(grading):
+        return oc.OCCGeometry(domain, dim=d).GenerateMesh(
+            maxh=1 / divisions, grading=grading
+        )
+
+    g, attempts = _graded_grid(generate, d, levels, body_volume > 0)
     if ("body" in g.bnodes) != (body_volume > 0):
         raise ValueError("計算格子に物体面を保存できません。")
     if (
@@ -402,4 +422,5 @@ def channel(p, levels=None):
         hydraulic,
         resistance,
         profile,
+        attempts,
     )

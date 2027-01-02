@@ -27,6 +27,8 @@ def fresh_id():
 
 def row(folder):
     cfg = pr.load(folder / "case.json")
+    if "parameters" in cfg:
+        cfg["parameters"] = pr.saved_parameters(cfg["model"], cfg["parameters"])
     progress = pr.load(folder / "progress.json")
     item = dict(id=folder.name, case=cfg, **progress)
     if item["state"] == "done":

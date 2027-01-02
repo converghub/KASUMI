@@ -25,6 +25,12 @@ struct Arguments {
         if(result.ec!=std::errc()||result.ptr!=stop||x<min||x>max)throw std::invalid_argument("Invalid integer");
         return x;
     }
+    unsigned substeps(){
+        // Optional final argument, also used by the display-only replay.
+        unsigned n=i==count?1:whole(1,16);
+        if(n&(n-1))throw std::invalid_argument("Substeps must be a power of two");
+        return n;
+    }
     double real(double min,double max){
         std::string s=next();
         char* end=nullptr;
@@ -33,6 +39,23 @@ struct Arguments {
         if(errno||end==s.c_str()||end!=s.c_str()+s.size()||!(x>=min&&x<=max))
             throw std::invalid_argument("Invalid real input");
         return x;
+    }
+};
+
+// A power of two divides the binary32 output interval exactly. Keep the
+// CFL controller and pressure history across *all* internal intervals.
+class OutputAdvance {
+    unsigned count;
+    Advance advance;
+public:
+    OutputAdvance(float dt,unsigned n):count(n),advance(dt/n,.80){}
+    Interval operator()(Tank& tank,id<MTLCommandQueue> queue){
+        Interval q;
+        for(unsigned i=0;i<count;++i){
+            q.include(advance(tank,queue));
+            if(q.parts>256)throw std::runtime_error("Required flow update count exceeds 256");
+        }
+        return q;
     }
 };
 
@@ -119,6 +142,7 @@ int run(Arguments args){
     s.cycles=args.whole(2,32);
     unsigned frames=args.whole(0,std::min(16u,steps)),stride=args.whole(1,8);
     bool audit=args.whole(0,1);
+    unsigned substeps=args.substeps();
     if(args.i!=args.count||(s.side/4)%stride||frames==1||(audit&&s.side!=32)
        ||(mode=="wave"&&rise>=depth)||gas/rho<1.e-4||duration/steps>.051)
         throw std::invalid_argument("Invalid time, output or wave controls");
@@ -162,7 +186,7 @@ int run(Arguments args){
     auto tracks=csv("bodies.csv","time_s,body,x_m,y_m,z_m,ux_mps,uy_mps,uz_mps,nx,ny,nz,Lx_m2ps,Ly_m2ps,Lz_m2ps");
     bodies(tank,tracks,0.);
     unsigned frame=0;
-    Advance advance(s.box.w,.80);
+    OutputAdvance advance(s.box.w,substeps);
     for(unsigned i=1;i<=steps;++i)@autoreleasepool{
         Interval q=advance(tank,queue);
         double time=double(s.box.w)*i;

@@ -26,6 +26,7 @@ int film(Arguments args){
     unsigned steps=args.whole(2,1600);
     s.cycles=args.whole(2,32);
     unsigned every=args.whole(1,1600);
+    unsigned substeps=args.substeps();
     if(args.i!=args.count)throw std::invalid_argument("Invalid film controls");
     s.layers=number ? uint4{number,1,1,0} : uint4{0,0,0,0};
     float L=float(length);
@@ -83,7 +84,7 @@ int film(Arguments args){
         send(drift);
     };
     store();
-    Advance advance(s.box.w,.80);
+    OutputAdvance advance(s.box.w,substeps);
     for(unsigned i=1;i<=steps;++i)@autoreleasepool{
         advance(tank,queue);
         if(i%every==0||i==steps)store();

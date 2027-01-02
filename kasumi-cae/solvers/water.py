@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 _GRID = (32, 48, 64, 96, 128, 192)
+_SUBSTEPS = (1, 2, 4, 8, 16)
 _BINARY = Path(__file__).resolve().parents[1] / "build" / "water" / "solver"
 
 # The staging arrays in water.hpp use this field order.
@@ -68,6 +69,7 @@ SPEC = {
         ["mesh", "水平分割 1〜6（32, 48, 64, 96, 128, 192）", "", 4, 1, 6, 1, "計算"],
         ["duration", "終了時刻", "s", 2.4, 0.0001, 100.0, 0.0001, "計算"],
         ["dt", "出力時間間隔の上限", "s", 0.004, 0.00001, 0.05, 0.00001, "計算"],
+        ["substeps", "出力間の最小分割数（1, 2, 4, 8, 16）", "", 1, 1, _SUBSTEPS[-1], 1, "計算"],
         ["cycles", "多重格子サイクル数", "", 8, 2, 32, 1, "計算"],
         ["frames", "動画枚数（0 で無効）", "", 10, 0, 16, 1, "計算"],
     ],
@@ -220,6 +222,8 @@ def _controls(p, audit=False):
             )
     if audit and n != 32:
         raise ValueError("検算用の行列出力は水平 32 分割に限ります。")
+    if p["substeps"] not in _SUBSTEPS:
+        raise ValueError("出力間の最小分割数は 1, 2, 4, 8, 16 から選んでください。")
     steps = max(2, math.ceil(p["duration"] / p["dt"]))
     if steps > 1600:
         raise ValueError(
@@ -266,6 +270,8 @@ def _controls(p, audit=False):
         stride,
         int(audit),
     ]
+    if p["substeps"] != 1:
+        args.append(p["substeps"])
     area = {
         "gate": width * length,
         "column": width**2,
@@ -989,6 +995,11 @@ def solve(p, folder, progress):
             float(trace["wall_mixed_Nm"][-1]),
             bound,
             float(info["moment_error_Nm"]),
+        )
+    if p["substeps"] > 1:
+        notes.append(
+            f"出力間隔を {p['substeps']} 等分し、流出 Courant 数に応じてさらに分割します。"
+            "最大荷重と先端の到達時刻は元の出力時刻で評価します。"
         )
     if centre is None:
         notes.append(
