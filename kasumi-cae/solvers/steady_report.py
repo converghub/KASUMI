@@ -398,6 +398,12 @@ def report(key, flow, c, p, folder, progress, heat=None):
             "発達した層流を入口に与え、出入口の圧力を面積平均します。入口損失と継手は含みません。"
         )
     add("cells", "要素数", "", g.m)
+    if len(c.mesh_attempts) > 1:
+        detail = " → ".join(f"{rate:g} で {cells:,} 要素" for rate, cells in c.mesh_attempts)
+        notes.append(
+            "要素数の上限内で物体面・稜線の指定を保つため、物体から離れた格子の拡大率を調整しました。"
+            + detail
+        )
     add("nodes", "二次節点数", "", g.n)
     add("split", "四面体などの局所再分割数", "", g.splits)
     add("iteration", "非線形更新数", "", len(flow.history) - 1)
@@ -540,6 +546,7 @@ def report(key, flow, c, p, folder, progress, heat=None):
     )
     return {
         "dim": d,
+        "mesh_attempts": c.mesh_attempts,
         "method": "KASUMI · 曲面 P2/P1・面流量射影・要素内発散補正"
         + ("・熱輸送" if heat else ""),
         "scope": "一定物性の非圧縮定常層流。固定壁。乱流・非定常剥離は対象外。",

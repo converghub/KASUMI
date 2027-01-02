@@ -55,6 +55,11 @@ check: all check-records check-simplex check-evidence
 
 check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
+	$(PY) -W error -m tests.refinement_study --check
+
+.PHONY: check-refinement-lean
+check-refinement-lean: check-evidence
+	$(PY) -W error tests/lean_criteria.py evidence/refined/verdicts.csv --out build/refine-criteria.lean
 
 check-records: setup build/pulse-refine.dylib
 	$(PY) -W error -m solvers.spatial_run --study --out build/spatial-replay

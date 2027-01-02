@@ -70,6 +70,20 @@ open output/Kasumi-CAE.app
 
 細い隙間、薄い形状、微小な辺は格子生成に失敗する場合がある。CAD アセンブリ、可動部品の接触や任意の乱流外部流はこの計算の対象外である。
 
+## 未達の条件を再計算する
+
+定常流・配管・伝熱・衝撃波・水槽には、CLI の `run --refine` がある。物性、物体形状、測定位置、出力時刻、合格基準を保ち、分割や数値解法を変える。例えば `kasumi-cae` で次を実行する。保存先は新しいディレクトリを指定する。
+
+```sh
+make all
+build/runtime/bin/python cae.py run aero --set levels=0 --refine --out build/dfg-retry
+build/runtime/bin/python cae.py verify build/dfg-retry
+```
+
+`attempt-00` が初回計算。各試行に入力、結果、検査記録を残す。`refinement.json` の `final` が最後の試行、`passed` が合否を示す。全候補が未達なら終了コード 1、解析不能や記録の不整合は 2。初回から合格すれば再計算しない。指定しない場合は従来どおり一つの条件を計算する。
+
+三次元の物体まわりでは格子数を超えた場合に限り、表面から離れた場所で要素寸法を速く変えて再生成する。24,000 要素の上限は維持する。水槽の `substeps` は出力の間を最低何分割するかを指定する値で、1、2、4、8、16 から選ぶ。古い入力は 1 として読み込む。[117 件の判定と限界](evidence/refined/README.md)を参照。
+
 ## 結果をどう使うか
 
 | 解析 | モデルと主な量 | 確かめること |

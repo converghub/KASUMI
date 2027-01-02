@@ -25,9 +25,12 @@ FRAMES = 150
 
 def plan(case):
     """Reuse the solver's own argument list up to the cycle count."""
-    _, args, n, steps, *_ = water._controls(dict(case["parameters"]))
+    p, args, n, steps, *_ = water._controls(dict(case["parameters"]))
     every = max(1, -(-steps // FRAMES))
-    return args[:25] + [str(every)], n, steps, every
+    controls = args[:25] + [str(every)]
+    if p["substeps"] != 1:
+        controls.append(str(p["substeps"]))
+    return controls, n, steps, every
 
 
 def build(folder, progress=lambda share: None):

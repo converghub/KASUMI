@@ -111,6 +111,16 @@ def split_fixed(points, nodes, parts, fixed):
     )
 
 
+class MeshCapacityError(ValueError):
+    """A mesh can be retried with a shorter transition away from the body."""
+
+    def __init__(self, cells):
+        self.cells = cells
+        super().__init__(
+            f"格子が大きすぎます（{cells:,} 要素）。寸法と最小隙間を確認し、分割数を減らしてください。"
+        )
+
+
 class Mesh:
     """Dimensionless, curved P2 mesh with boundary names and P1 pressure nodes."""
 
@@ -125,10 +135,9 @@ class Mesh:
         self.n, self.np2, self.m = len(x), nodes.shape[1], len(nodes)
         if self.m == 0 or nodes.min() < 0 or nodes.max() >= self.n:
             raise ValueError("二次格子の接続を生成できません。")
-        if self.m > (90000 if d == 2 else 24000):
-            raise ValueError(
-                "格子が大きすぎます。寸法と最小隙間を確認し、分割数を減らしてください。"
-            )
+        limit = 90000 if d == 2 else 24000
+        if self.m > limit:
+            raise MeshCapacityError(self.m)
         regions = mesh.GetRegionNames(dim=d)
         self.parts = np.array(regions or ["fluid"])[cells["index"] - 1]
         self.labels = np.array(mesh.GetRegionNames(dim=d - 1))[faces["index"] - 1]
@@ -147,8 +156,10 @@ class Mesh:
                 fixed[ids] = True
         x, nodes, self.parts, self.splits = split_fixed(x, nodes, self.parts, fixed)
         self.points, self.nodes, self.n, self.m = x, nodes, len(x), len(nodes)
-        if self.m > (90000 if d == 2 else 24000) or len(np.unique(nodes)) != self.n:
-            raise ValueError("格子の分割上限を超えたか、接続のない節点があります。")
+        if self.m > limit:
+            raise MeshCapacityError(self.m)
+        if len(np.unique(nodes)) != self.n:
+            raise ValueError("接続のない節点があります。")
         self.vtx, self.pnodes = np.unique(nodes[:, : d + 1], return_inverse=True)
         self.np1 = len(self.vtx)
         self.pnodes = self.pnodes.reshape(self.m, d + 1)

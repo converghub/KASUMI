@@ -11,7 +11,7 @@ from pathlib import Path
 import project as pr
 
 
-def calculate(folder, worker=False):
+def calculate(folder, worker=False, *, quiet=False):
     def progress(fraction, message, status="running"):
         f = max(0.0, min(1.0, float(fraction)))
         pr.store(
@@ -39,7 +39,7 @@ def calculate(folder, worker=False):
             traceback.print_exc()
         return 2
     progress(1, "計算終了", "done")
-    if not worker:
+    if not worker and not quiet:
         print(
             json.dumps(
                 dict(
@@ -62,7 +62,7 @@ def run(args):
         src = args.case / "case.json" if args.case.is_dir() else args.case
         cfg = pr.load(src)
         model = cfg["model"]
-        p = cfg["parameters"].copy()
+        p = pr.saved_parameters(model, cfg["parameters"]).copy()
         label = label or cfg["label"]
     else:
         model = args.model
@@ -78,6 +78,12 @@ def run(args):
         suffix = args.geometry.suffix
         with args.geometry.open("rb") as f:
             payload = f.read(pr.MAX_BYTES + 1)
+    if args.refine:
+        import refinement
+
+        result = refinement.run(args.out, model, p, label, suffix, payload, calculate)
+        print(json.dumps(result, ensure_ascii=False))
+        return 0 if result["passed"] else 1
     pr.create(args.out, model, p, label, suffix, payload)
     return calculate(args.out)
 
@@ -97,6 +103,10 @@ def main():
     a.add_argument("--preset", type=int, help="zero-based preset index")
     a.add_argument("--set", metavar="KEY=VALUE", action="append", default=[])
     a.add_argument("--geometry", type=Path)
+    a.add_argument(
+        "--refine", action="store_true",
+        help="retain the base calculation and retry missed targets in separate folders",
+    )
     a = sub.add_parser(
         "verify", help="check saved files and applicable projection certificates"
     )
@@ -173,6 +183,14 @@ def main():
         if args.action == "run":
             return run(args)
         if args.action == "verify":
+            if not (args.directory / "case.json").exists() and (args.directory / "refinement.json").is_file():
+                import refinement
+
+                if args.lean or args.fresh or args.benchmark:
+                    raise ValueError("連成格子の Lean 検査は個別の計算記録を指定してください。")
+                result = refinement.verify(args.directory)
+                print(json.dumps(result, ensure_ascii=False))
+                return int(not result["passed"])
             if args.fresh and not args.lean:
                 raise ValueError("--fresh は --lean と一緒に指定してください。")
             if args.benchmark and not args.lean:

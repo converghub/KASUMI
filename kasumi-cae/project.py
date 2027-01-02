@@ -90,9 +90,17 @@ def select(key, number=0):
     return defaults | spec["presets"][number]["values"]
 
 
+def saved_parameters(key, p):
+    """Upgrade old water inputs in memory. Keep the original receipt intact."""
+    if key == "water" and isinstance(p, dict) and "substeps" not in p:
+        return p | {"substeps": 1}
+    return p
+
+
 def checked(key, p):
     if not isinstance(key, str) or key not in SPECS or not isinstance(p, dict):
         raise ValueError("解析の種類と条件を確認してください。")
+    p = saved_parameters(key, p)
     expected = {item[0] for item in SPECS[key]["parameters"]}
     if p.keys() != expected:
         raise ValueError(
@@ -140,15 +148,19 @@ def geometry(p, suffix, payload):
     return "model" + suffix.lower()
 
 
-def create(folder, key, p, label="", suffix="", payload=None, study=None):
-    values = checked(key, p)
-    model = geometry(values, suffix, payload)
+def check_label(label):
     if (
         not isinstance(label, str)
         or len(label) > 80
         or any(not c.isprintable() for c in label)
     ):
         raise ValueError("解析名は改行を含めず80文字以内にしてください。")
+
+
+def create(folder, key, p, label="", suffix="", payload=None, study=None):
+    values = checked(key, p)
+    model = geometry(values, suffix, payload)
+    check_label(label)
     folder.mkdir(parents=True, mode=0o700)
     if model:
         (folder / model).write_bytes(payload)
