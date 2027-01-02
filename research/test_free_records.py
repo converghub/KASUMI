@@ -29,7 +29,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 937
+    new_count = 1138
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -238,6 +238,45 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_duo_panel": ("medium_duo_law", "medium_steps"),
         "medium_duo_floors": ("medium_duo_law",),
         "medium_duo_bounds": ("medium_duo_panel", "medium_duo_floors"),
+        "medium_dual": ("medium_range",),
+        "medium_source": ("medium_dual", "medium_mach", "medium_certificate"),
+        "medium_ordinary_trial": ("medium_source",),
+        "medium_filter": ("medium_dual", "medium_mach"),
+        "medium_removal": ("medium_source", "medium_limit", "medium_filter"),
+        "medium_natural": ("medium_source", "medium_control"),
+        "medium_weighted": ("medium_dual", "medium_mach"),
+        "medium_feedback": ("medium_natural", "medium_weighted", "medium_triangular"),
+        "medium_probe_range": ("medium_feedback", "medium_collapse"),
+        "medium_thin": ("medium_probe_range",),
+        "medium_ribbon_curve": (),
+        "medium_ribbon": ("medium_duo_mass", "medium_ribbon_curve"),
+        "medium_ribbon_work": ("medium_duo_law", "medium_range"),
+        "medium_ribbon_trace": ("medium_ribbon_work", "medium_weighted"),
+        "medium_mixed_pulse": (
+            "medium_ribbon",
+            "medium_ribbon_trace",
+            "medium_duo_motion",
+            "medium_source",
+        ),
+        "medium_ribbon_tail": ("medium_ribbon_trace", "medium_duo_panel"),
+        "medium_ribbon_force": ("medium_ribbon_work", "medium_feedback"),
+        "medium_mixed_reduce": (
+            "medium_mixed_pulse",
+            "medium_ribbon_tail",
+            "medium_ribbon_force",
+            "medium_feedback",
+        ),
+        "medium_mixed_panel": ("medium_mixed_reduce", "medium_duo_panel"),
+        "medium_invariant": ("medium_collapse",),
+        "medium_mixed_path": (
+            "medium_mixed_panel",
+            "medium_invariant",
+            "medium_probe_range",
+        ),
+        "medium_mixed_motion": ("medium_mixed_path",),
+        "medium_ribbon_slope": ("medium_ribbon",),
+        "medium_ribbon_gradient": ("medium_ribbon_slope",),
+        "medium_mixed_error": ("medium_mixed_motion", "medium_ribbon_gradient"),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -253,8 +292,95 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_mach",
             "medium_duo_motion",
             "medium_duo_bounds",
+            "medium_ordinary_trial",
+            "medium_removal",
+            "medium_thin",
+            "medium_mixed_error",
         ),
     }
+
+    def test_active_lake(self):
+        """Enclose every entry of Tables 11 and 12 at the published resolution."""
+        run = json.loads((self.records / "mixed.json").read_text())
+        self.assertEqual(
+            (run["mach"], run["time"], run["steps"], run["modes"], run["bits"]),
+            ("2", "1/32", 512, 5, 112),
+        )
+        scale = 1 << run["bits"]
+        a, b = [run[case] for case in ("active", "control")]
+        self.assertGreater(Q(a["closingLower"], scale), Q(".322"))
+        x, y = a["frames"][-1], b["frames"][-1]
+        for key, lo, hi, ctl, cth, lower, upper in (
+            (
+                "drag",
+                "12.25628",
+                "12.25630",
+                "12.75966",
+                "12.75968",
+                "3.9450",
+                "3.9452",
+            ),
+            (
+                "fluid",
+                "47.76073",
+                "47.76077",
+                "49.72598",
+                "49.72601",
+                "3.9521",
+                "3.9522",
+            ),
+            (
+                "solid",
+                "18.95201",
+                "18.95203",
+                "19.73098",
+                "19.73099",
+                "3.9478",
+                "3.9480",
+            ),
+            (
+                "slip",
+                "11.62868",
+                "11.62870",
+                "12.10808",
+                "12.10809",
+                "3.9592",
+                "3.9594",
+            ),
+            (
+                "shock",
+                "3540.092",
+                "3540.097",
+                "3689.510",
+                "3689.514",
+                "4.0497",
+                "4.0499",
+            ),
+        ):
+            with self.subTest(key=key):
+                for pair, left, right in ((x[key], lo, hi), (y[key], ctl, cth)):
+                    self.assertLessEqual(Q(left) * scale, 10**6 * pair[0])
+                    self.assertLessEqual(10**6 * pair[1], Q(right) * scale)
+                self.assertGreaterEqual(100 * (1 - Q(x[key][1], y[key][0])), Q(lower))
+                self.assertLessEqual(100 * (1 - Q(x[key][0], y[key][1])), Q(upper))
+                self.assertLess(
+                    1000 * a["coarseFinal"][key][1], 987 * b["coarseFinal"][key][0]
+                )
+        for key, lower, upper in (
+            ("mechanical", ".00960444", ".00960446"),
+            ("input", ".02822367", ".02822369"),
+            ("rev", ".01498853", ".01498855"),
+            ("balance", "-1.25e-8", "1.20e-8"),
+        ):
+            self.assertLessEqual(Q(lower) * scale, x[key][0])
+            self.assertLessEqual(x[key][1], Q(upper) * scale)
+        for key, limit in (
+            ("positionRadius", "9.70e-11"),
+            ("velocityRadius", "5.71e-9"),
+            ("gradientRadius", "1.51e-9"),
+            ("rateGradientRadius", "8.79e-8"),
+        ):
+            self.assertLess(Q(x[key], scale), Q(limit))
 
     def test_scalar_refinement(self):
         # Independent of the state dimension and the material proof graph.

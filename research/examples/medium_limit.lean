@@ -72,7 +72,7 @@ theorem bound_scale (K T D r : ℝ) :
 
 /-- Every compact regular time interval of the unperturbed solution
 persists, with simultaneous first-order control of every state component. -/
-theorem trajectory_limit [FiniteDimensional ℝ H] {S : System H} {q v : H}
+theorem trajectory_limit {S : System H} {q v : H}
     {T : ℝ} {y : ℝ → State H} (hT : 0 ≤ T) (hy : Weak S q v T y) :
     ∃ C > (0:ℝ), ∃ ρ > (0:ℝ), ∀ r : ℝ≥0, (r:ℝ) ≤ ρ →
       ∃ x, Weak (heavier S r) q v T x ∧

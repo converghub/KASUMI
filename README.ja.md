@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[流体の横運動が圧縮と加熱に及ぼす影響](research/records/free_result/mixed.html)を17時刻で比較できます。初期圧縮マッハ数2の例では、終端の衝撃加熱が対照より4.0497〜4.0499%低下しました。[統合論文の第36〜45節](research/output/pdf/free_result.pdf#page=36)では無限次元で追加慣性を外せる荷重条件と、位置・速度・勾配の誤差上限を証明しました。体積を保存する物質写像と入口の圧縮則を用います。[三次元データの再現手順](kasumi-cae/README.md#無限個の横変形が入口の圧縮に与える影響)も用意しました。
+
 [追加慣性と水面の動きを比較](research/records/free_result/duo.html)できます。並進とせん断を許すと、通常の質量だけでは水面の中央が上がり、両端が下がります。追加慣性がある値を超えると中央も下がります。[証明と再現手順](research/records/free_result/README.md#追加慣性を外せる条件と水面の反転)では、解の存在条件と、4条件・64観測での5項の区間評価を扱います。
 
 [水中の球と水面の応答](research/records/free_result/medium.html)では、球の剛性だけを変えて水面を比較できます。[第23〜28節](research/records/free_result/README.md#正則化した連続体の加速と継続)で、正則化した連続体の解が続く条件を証明しました。実証例では変形を1つの振幅に制限し、時間を512分割した計算を独立に検査しています。

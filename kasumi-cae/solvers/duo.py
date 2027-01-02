@@ -12,10 +12,13 @@ import json
 from fractions import Fraction as Q
 from pathlib import Path
 
-from .medium import ZERO, advance, arctan_inv, ticks
+from . import material_step
+from .medium import ZERO, arctan_inv, ticks
 from .medium import moments as lake_moments
 from .sweep_box import BITS, ONE, Box
 
+# Retain the public update used by existing panel reconstruction tools.
+advance = material_step.advance
 KEYS = ("a", "b", "x", "y", "drag", "fluid", "solid", "slip", "shock", "rev", "input")
 START = (ZERO, Box.of(1)) + (ZERO,) * 9
 
@@ -83,38 +86,17 @@ def energy(state, coeff):
     return kinetic + k_linear * b**2 / 2 + k_cubic * (b**2) ** 2 / 4
 
 
+# The eleven-state API remains available to users replaying older panels.
 def inside(x, u):
-    return len(x) == len(u) == len(KEYS) and all(
-        b.lo < a.lo and a.hi < b.hi for a, b in zip(x, u, strict=True)
-    )
+    return material_step.inside(x, u, len(KEYS))
 
 
 def panel(x, h, coeff):
-    """Enclose the full swept step in the strict interior of a trial box."""
-    span = Box(0, h.hi)
-    window = x
-    for _ in range(24):
-        d = rates(window, coeff)
-        swept = advance(x, span, d)
-        if inside(swept, window):
-            return window, advance(x, h, d)
-        padding = [max(1, (h * w).mag // 8) for w in d]
-        window = tuple(
-            Box(a.lo - k, a.hi + k) for a, k in zip(swept, padding, strict=True)
-        )
-    raise ArithmeticError(
-        "時間区間の包含検査に失敗しました。時間刻みを小さくしてください。"
-    )
+    return material_step.panel(x, h, coeff, rates, len(KEYS))
 
 
 def replay(x, h, window, v, coeff):
-    if h.lo <= 0 or not inside(x, window):
-        raise ValueError("時間刻み、または始点の包含が不正です")
-    d = rates(window, coeff)
-    if not inside(advance(x, Box(0, h.hi), d), window):
-        raise ValueError("区間内で状態が検査範囲から外れる可能性があります")
-    if ticks(advance(x, h, d)) != ticks(v):
-        raise ValueError("終点の区間が再計算と一致しません")
+    return material_step.replay(x, h, window, v, coeff, rates, len(KEYS))
 
 
 def record(state, coeff):

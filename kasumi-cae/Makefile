@@ -51,6 +51,10 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m solvers.mixed --out build/mixed-replay
+	$(PY) -W error -m tests.check_mixed build/mixed-replay
+	cmp build/mixed-replay/mixed.json ../research/records/free_result/mixed.json
+	$(PY) -W error -m solvers.mixed_view < build/mixed-replay/mixed.json | cmp - ../research/records/free_result/mixed.html
 	mkdir -p build/duo-replay
 	$(PY) -W error -m tests.study_duo > build/duo-replay/duo-study.json
 	cmp build/duo-replay/duo-study.json ../research/records/free_result/duo-study.json

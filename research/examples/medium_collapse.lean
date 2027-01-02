@@ -61,19 +61,21 @@ theorem triangular_horizon (h : Triangular S.L) (q v : H) (hT : 0 ≤ T) :
     exact one_pos
   exact horizon S (hall q) v hT (fun a _ => hall a)
 
-/-- A single forward trajectory, including an ambient derivative at time zero. -/
-theorem global_path (h : Triangular S.L) (q v : H) :
-    ∃ x, ∀ t : ℝ, 0 ≤ t → Weak S q v t x := by
-  choose y hy using (fun t : ℝ => triangular_horizon S h q v
-    (show 0 ≤ |t|+1 by positivity))
+theorem assemble_path {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {f : E → E} {U : Set E} {x₀ : E} (hl : ∀ z ∈ U, NearLip f z)
+    (h : ∀ t : ℝ, 0 ≤ t → ∃ x, Path f U x₀ t x) :
+    ∃ x, ∀ t : ℝ, 0 ≤ t → Path f U x₀ t x := by
+  have restrict {t b : ℝ} {u : ℝ → E} (hu : Path f U x₀ b u) (ht : t ≤ b) : Path f U x₀ t u :=
+    ⟨hu.1,fun _ hs => hu.2 _ ⟨hs.1,hs.2.trans ht⟩⟩
+  choose y hy using fun t : ℝ => h (|t|+1) (by positivity)
   let x := fun t => if 0 ≤ t then y t t else y 0 t
   have hg (b : ℝ) (s : ℝ) (hs : s ∈ Icc 0 (|b|+1)) : x s = y b s := by
     simp only [x,if_pos hs.1]
-    exact unique (restrict_time (hy s) ((le_abs_self s).trans (le_add_of_nonneg_right one_pos.le)))
-      (restrict_time (hy b) hs.2) (right_mem_Icc.mpr hs.1)
-  refine ⟨x, fun t _ => weak_iff.mpr ⟨by simpa [x] using (hy 0).1,fun s hs => ?_⟩⟩
+    exact path_unique hl (restrict (hy s) ((le_abs_self s).trans (le_add_of_nonneg_right one_pos.le)))
+      (restrict (hy b) hs.2) (right_mem_Icc.mpr hs.1)
+  refine ⟨x, fun t _ => ⟨by simpa [x] using (hy 0).1,fun s hs => ?_⟩⟩
   have hb : s < |s|+1 := (le_abs_self s).trans_lt (lt_add_one _)
-  have hd := ((weak_iff.mp (hy s)).2 s ⟨hs.1,hb.le⟩)
+  have hd := ((hy s).2 s ⟨hs.1,hb.le⟩)
   rw [hg s s ⟨hs.1,hb.le⟩]
   refine ⟨hd.1,hd.2.congr_of_eventuallyEq ?_⟩
   rcases hs.1.eq_or_lt with he|hp
@@ -85,9 +87,18 @@ theorem global_path (h : Triangular S.L) (q v : H) :
   · filter_upwards [Ioo_mem_nhds hp hb] with u hu
     exact hg s u ⟨hu.1.le,hu.2.le⟩
 
+/-- A single forward trajectory, including an ambient derivative at time zero. -/
+theorem global_path (h : Triangular S.L) (q v : H) :
+    ∃ x, ∀ t : ℝ, 0 ≤ t → Weak S q v t x := by
+  simp_rw [weak_iff]
+  exact assemble_path (field_lip S) (fun _ ht => by
+    obtain ⟨x,hx⟩ := triangular_horizon S h q v ht
+    exact ⟨x,weak_iff.mp hx⟩)
+
 end Kasumi.FreeBoundary.Medium
 end
 #print axioms Kasumi.FreeBoundary.Medium.collapse_iff
 #print axioms Kasumi.FreeBoundary.Medium.horizon
 #print axioms Kasumi.FreeBoundary.Medium.triangular_horizon
+#print axioms Kasumi.FreeBoundary.Medium.assemble_path
 #print axioms Kasumi.FreeBoundary.Medium.global_path

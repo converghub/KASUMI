@@ -16,6 +16,8 @@ Run `make cae` and `open output/Kasumi-CAE.app` on Apple silicon with Xcode, the
 
 ## Separate heating from numerical error
 
+[Compare a pulse with and without transverse fluid motion](research/records/free_result/mixed.html). At initial compression Mach 2 the five cumulative heat intervals separate by the end of the experiment. [Sections 36–45](research/output/pdf/free_result.pdf#page=36) classify admissible loads and prove global motion with ordinary mass for a class of volume-preserving material maps. The example drives infinitely many strips through a shared amplitude. The numerical replay checks the field bounds outside Lean. The compression is applied at an inlet.
+
 [Compare the same release at four inertia weights](research/records/free_result/duo.html). With translation and shear, ordinary mass sends the center up and the edges down. Sufficient added inertia reverses the center. [Sections 29–35](research/output/pdf/free_result.pdf#page=29) give the solvability criterion for smooth modes and test five cumulative losses against the energy discrepancy at 64 observations.
 
 [Release a sheared solid under water](research/records/free_result/medium.html) and compare the surface with a zero-rigidity control. [Sections 23–28](research/output/pdf/free_result.pdf#page=23) prove a continuation criterion for a continuum with regularized inertia. The example tracks one mode through 512 time intervals with an independent rational check.
