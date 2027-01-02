@@ -49,6 +49,40 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 三次元の材料変形と熱量の誤差を調べる
+
+[計算済みの画面](../research/records/free_result/affine.html)を保存して開くと、材料断面、時刻、視点と8条件を切り替えられます。中央の固体と水面の例では、最終時刻の固体とすべりの加熱量の差は約 $1.10\times10^{-6}$ です。状態全体の共通上限では大小を決められません。熱の式ごとに上限を計算すると、最も近いこの2成分も区別できます。
+
+この計算はコマンドラインから実行します。下記は `kasumi-cae` での手順です。Arb の区間演算を使い、この例だけなら Metal は不要です。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.material_run --study --out build/affine
+open build/affine/affine.html
+build/runtime/bin/python -B -m solvers.material_run --strength 0 --steps 64 --out build/ordinary
+```
+
+### 自分の形状で試す
+
+入力は `[相名, 四つの頂点]` を並べた JSON 配列です。相名は `gas`、`liquid`、`solid`。頂点ごとに座標3個を整数または `"1/2"` のような有理数文字列で指定します。各四面体の体積と慣性積分は有理数で計算し、体積ゼロの要素と正の体積で重なる要素を拒否します。面や辺だけの接触は許されます。
+
+```sh
+build/runtime/bin/python -B - <<'PY'
+import json
+from pathlib import Path
+from solvers.material_domain import skew_cells
+from solvers.material_run import reference_mesh
+Path("build/mesh.json").write_text(json.dumps(reference_mesh(skew_cells())))
+PY
+build/runtime/bin/python -B -m solvers.material_run --mesh build/mesh.json --wind 3/2 --end 1/8 --steps 64 --strength 1/16384 --radius 1/1024 --out build/custom
+```
+
+変形は全相で共有する $F(t)X$ です。形状を変えると慣性行列、体積、物質の配置が変わります。四面体を増やしても速度の自由度は9です。相の密度は気体1、液体2、固体3で、圧力係数は1/8、剛性は1です。速度勾配には初期回転があり、入口の相対速度は初期に風速から1/2を引いた値です。風速3/2で初期衝撃マッハ数2になります。入口が離れる側では衝撃加熱が止まります。内部を伝わる衝撃波の計算は含みません。
+
+[数値記録](../research/records/free_result/affine.json)の `knots` は状態と傾きを $2^{48}$ 倍した整数です。各状態は行優先の変形勾配9成分、時間微分9成分、抗力・流体・固体・すべり・入口衝撃の積算値、可逆圧縮、供給の順です。`certificate` の誤差・体積比・渦度・率上限と `balances` の区間端点は $10^{-12}$ 単位です。`common_unresolved` と `unresolved` は共通上限・成分別上限で区間が重なる組の添字です。収支は元の式の差、補助蓄積、補助分を含めた差の順です。
+
+計算の成否は初期条件と各区間の判定に依存します。行列式の下限、凸包での評価、許容半径への収まりを確かめられない場合は例外で停止します。これは物理的な破綻の証明にはなりません。保証対象と実装の対応は[検証記録](../research/records/free_result/README.md#三次元の変形を継続できる条件)を参照してください。
+
 ## 圧縮率を逆算し、複数の一致時刻を調べる
 
 [加熱を比較する画面](../research/records/free_result/rebound.html)を保存して開きます。断熱変化を差し引いた内部エネルギーを $J$、累積発熱を $Q$ とします。符号が変わるのは差 $J-Q$ です。
