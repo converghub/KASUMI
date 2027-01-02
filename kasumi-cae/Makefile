@@ -51,6 +51,11 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m unittest tests.test_driven tests.test_driven_certificate
+	$(PY) -W error -m solvers.driven --out build/driven-replay
+	cmp build/driven-replay/driven.json ../research/records/free_result/driven.json
+	$(PY) -W error -m solvers.driven_view < build/driven-replay/driven.json | cmp - ../research/records/free_result/driven.html
+	$(PY) -W error -m solvers.driven_certificate < build/driven-replay/driven.json | cmp - ../research/records/free_result/driven_certificate.json
 	$(PY) -W error -m unittest tests.test_swell tests.test_swell_gain tests.test_swell_view
 	$(PY) -W error -m solvers.swell --out build/swell-replay
 	cmp build/swell-replay/swell.json ../research/records/free_result/swell.json

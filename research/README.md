@@ -4,6 +4,8 @@
 
 ## 固体の加速、界面の初期条件と水面への反作用
 
+**加速する衝撃波から、液面と変形する棒まで一つの解でつなぎました。** [時間と観測点を動かす](records/free_result/driven.html)と、気体の圧力分布、渦度、棒の圧縮と熱量を追えます。[第55〜63節](output/pdf/free_result.pdf#page=55)では、相対法線マッハ数が1を超える任意の入力に対する[整合解の存在と下流の一意性](examples/free_result.lean#L447)、[マッハ2での場と5項の熱の誤差上限](examples/free_result.lean#L459)を証明しました。平面対称の軸方向運動と移流される横速度、設計した初期応力と構成係数を用います。[日本語解説と保証範囲](records/free_result/README.md#加速する衝撃波と変形する棒)
+
 **熱から仕事を受け取った固体が波を送り、衝撃波と水面を動かす平面三層解を構成しました。** [同じ計算の断面と5項の発熱](records/reaction_result/echo.html)では駆動の有無を比較できます。[統合定理](examples/reaction_result.lean#L326)と[誤差評価](records/reaction_result/README.md#格子から全粒子の誤差を評価する)は時刻1までの単一衝撃波を対象にしています。
 
 **熱で水面と固体を動かすと、直接波と分裂波で水面の高低が逆転します。** [Leanの統合定理](examples/reaction_result.lean#L296)では、分岐ごとに異なる熱帰還係数を許しても成立します。[水面の測定値を試す](records/reaction_result/thermal.html#order)と、誤差を含めてどちらの波が候補に残るか分かります。[5項の熱・圧力仕事と位置の誤差評価](records/reaction_result/README.md#圧力仕事で水面の高低が逆転する)は平面三層の基準波に法線運動を一つ加えたモデルです。
@@ -26,7 +28,7 @@
 
 ## 三次元の自由界面と変形固体
 
-**水槽の各点で体積が変わっても、有限時刻で潰れない条件を証明しました。** [圧縮・せん断と5種類の熱を表示](records/free_result/swell.html)し、[第46〜54節](records/free_result/README.md#局所圧縮と5種類の加熱)で、13変数への帰着、丸めた数値と連続解の誤差、別の定速気体衝撃波における渦度比からの加熱率の復元を示しました。水槽の総体積は一定です。非定常の衝撃波との一体化には下流の空間構造が必要です。
+**水槽の各点で体積が変わっても、有限時刻で潰れない条件を証明しました。** [圧縮・せん断と5種類の熱を表示](records/free_result/swell.html)し、[第46〜54節](records/free_result/README.md#局所圧縮と5種類の加熱)で、13変数への帰着、丸めた数値と連続解の誤差、別の定速気体衝撃波における渦度比からの加熱率の復元を示しました。水槽の総体積は一定です。第55節からは別の平面配置で下流の空間構造を解きます。
 
 **無限次元でも、物質の質量だけで全時間の一意解を持つ条件を証明しました。** [統合論文の第36〜45節](output/pdf/free_result.pdf#page=36)では、許される圧縮荷重を質量作用素の像で判定し、追加慣性をゼロにした極限、全物質点の位置・速度・勾配の誤差を評価します。[横運動の有無を比較](records/free_result/mixed.html)すると、マッハ数2の実証例で5項の加熱がどれだけ変わるか確認できます。[大域解の仮定と検証範囲](records/free_result/README.md#追加慣性なしで無限個の流体モードを動かす)は体積を保存する物質写像と入口圧縮のモデルに対応します。
 
@@ -40,7 +42,7 @@
 
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全54ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L84) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全63ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L87) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 

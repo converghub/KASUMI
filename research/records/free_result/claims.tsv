@@ -1283,3 +1283,124 @@ theorem	module	declaration
 46. Continuation by observed energy	free_result	Kasumi.FreeBoundary.protected_motion
 49. An infinite time budget	free_result	Kasumi.FreeBoundary.compressible_lake
 53. Certified comparison	free_result	Kasumi.FreeBoundary.measured_endpoint
+57. The gas currents and jump	medium_acc_bulk_laws	Kasumi.FreeBoundary.Medium.Driven.currents
+55. Accelerating fronts	medium_acc_state	Kasumi.FreeBoundary.Medium.Driven.ratio_gt
+55. Accelerating fronts	medium_acc_state	Kasumi.FreeBoundary.Medium.Driven.tailK_pos
+55. Accelerating fronts	medium_acc_state	Kasumi.FreeBoundary.Medium.Driven.slip_pos
+55. Accelerating fronts	medium_acc_state	Kasumi.FreeBoundary.Medium.Driven.subsonic
+57. The gas currents and jump	medium_acc_bulk_rates	Kasumi.FreeBoundary.Medium.Driven.similarity_rates
+57. The gas currents and jump	medium_acc_bulk_trace	Kasumi.FreeBoundary.Medium.Driven.stream_entropy
+57. The gas currents and jump	medium_acc_bulk_trace	Kasumi.FreeBoundary.Medium.Driven.stream_values
+57. The gas currents and jump	medium_acc_bulk	Kasumi.FreeBoundary.Medium.Driven.bulk
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_speed
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_mass
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_energy
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_face
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_entropy
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_rev
+57. The gas currents and jump	medium_acc_jump_scale	Kasumi.FreeBoundary.Medium.Driven.dilate_shock
+57. The gas currents and jump	medium_acc_jump	Kasumi.FreeBoundary.Medium.Driven.front_dilations
+57. The gas currents and jump	medium_acc_jump	Kasumi.FreeBoundary.Medium.Driven.jump
+57. The gas currents and jump	medium_acc_jump	Kasumi.FreeBoundary.Medium.Driven.trace_dichotomy
+57. The gas currents and jump	medium_acc_jump	Kasumi.FreeBoundary.Medium.Driven.trace_iff
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.gap_cont
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.margin_cont
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.strip_open
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.regular_rhs
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.falls
+56. Reaching the moving wall	medium_acc_flow	Kasumi.FreeBoundary.Medium.Driven.head_strip
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shorter
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.location
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.approach
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.reserve
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.safety
+56. Reaching the moving wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.bounded_speed
+56. Reaching the moving wall	medium_acc_reach	Kasumi.FreeBoundary.Medium.Driven.continuation
+56. Reaching the moving wall	medium_acc_reach	Kasumi.FreeBoundary.Medium.Driven.descending
+56. Reaching the moving wall	medium_acc_reach	Kasumi.FreeBoundary.Medium.Driven.contact
+56. Reaching the moving wall	medium_acc_reach	Kasumi.FreeBoundary.Medium.Driven.contact_unique
+56. Reaching the moving wall	medium_acc_layer	Kasumi.FreeBoundary.Medium.Driven.sound
+56. Reaching the moving wall	medium_acc_layer	Kasumi.FreeBoundary.Medium.Driven.rate_velocity
+56. Reaching the moving wall	medium_acc_layer	Kasumi.FreeBoundary.Medium.Driven.profile_at
+56. Reaching the moving wall	medium_acc_inlet	Kasumi.FreeBoundary.Medium.Driven.ahead_open
+56. Reaching the moving wall	medium_acc_inlet	Kasumi.FreeBoundary.Medium.Driven.backward
+56. Reaching the moving wall	medium_acc_inlet	Kasumi.FreeBoundary.Medium.Driven.clock_back
+56. Reaching the moving wall	medium_acc_inlet	Kasumi.FreeBoundary.Medium.Driven.inlet
+56. Reaching the moving wall	medium_acc_tail	Kasumi.FreeBoundary.Medium.Driven.resolve
+57. The gas currents and jump	medium_acc_match	Kasumi.FreeBoundary.Medium.Driven.material_current
+57. The gas currents and jump	medium_acc_match	Kasumi.FreeBoundary.Medium.Driven.matched_flux
+57. The gas currents and jump	medium_acc_match	Kasumi.FreeBoundary.Medium.Driven.joined
+59. Work across two boundaries	medium_acc_power	Kasumi.FreeBoundary.Medium.Driven.layer_continuity
+59. Work across two boundaries	medium_acc_power	Kasumi.FreeBoundary.Medium.Driven.integrated_rates
+59. Work across two boundaries	medium_acc_power	Kasumi.FreeBoundary.Medium.Driven.incident_rates
+59. Work across two boundaries	medium_acc_power	Kasumi.FreeBoundary.Medium.Driven.gas_budget
+59. Work across two boundaries	medium_acc_power_shear	Kasumi.FreeBoundary.Medium.Driven.shear_rate
+59. Work across two boundaries	medium_acc_power_shear	Kasumi.FreeBoundary.Medium.Driven.shear_storage
+59. Work across two boundaries	medium_acc_power_shear	Kasumi.FreeBoundary.Medium.Driven.moving_storage
+59. Work across two boundaries	medium_acc_power_shear	Kasumi.FreeBoundary.Medium.Driven.moving_energy
+58. Liquid and deforming bar	medium_acc_bar_local	Kasumi.FreeBoundary.Medium.Driven.Bar.q_rate
+58. Liquid and deforming bar	medium_acc_bar_local	Kasumi.FreeBoundary.Medium.Driven.Bar.speed_rate
+58. Liquid and deforming bar	medium_acc_bar_local	Kasumi.FreeBoundary.Medium.Driven.Bar.liquid_at
+58. Liquid and deforming bar	medium_acc_bar_local	Kasumi.FreeBoundary.Medium.Driven.Bar.solid_at
+58. Liquid and deforming bar	medium_acc_bar	Kasumi.FreeBoundary.Medium.Driven.receiver_integral
+58. Liquid and deforming bar	medium_acc_bar	Kasumi.FreeBoundary.Medium.Driven.receiver_rate
+58. Liquid and deforming bar	medium_acc_bar	Kasumi.FreeBoundary.Medium.Driven.contact_residual
+58. Liquid and deforming bar	medium_acc_bar	Kasumi.FreeBoundary.Medium.Driven.contact_iff
+58. Liquid and deforming bar	medium_acc_bar	Kasumi.FreeBoundary.Medium.Driven.receiver
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.five_total
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.five_error
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.heat_window
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.store_factor
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.ledger
+59. Work across two boundaries	medium_acc_ledger	Kasumi.FreeBoundary.Medium.Driven.ledger_window
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.invert_within
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.coord_bound
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.coord_chart
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.solver_derivative
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.chart
+60. Uniform polynomial enclosure	medium_acc_inverse	Kasumi.FreeBoundary.Medium.Driven.chart_unique
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.lift_rate
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.forward_of_wall
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.lift_cont
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.lift_eq
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.wall_unique
+56. Reaching the moving wall	medium_acc_unique	Kasumi.FreeBoundary.Medium.Driven.tail_unique
+55. Accelerating fronts	medium_acc_system	Kasumi.FreeBoundary.Medium.Driven.tune
+55. Accelerating fronts	medium_acc_system	Kasumi.FreeBoundary.Medium.Driven.active
+55. Accelerating fronts	medium_acc_system	Kasumi.FreeBoundary.Medium.Driven.experiment
+55. Accelerating fronts	medium_acc_system	Kasumi.FreeBoundary.Medium.Driven.coupled_interval
+60. Uniform polynomial enclosure	medium_acc_guard	Kasumi.FreeBoundary.Medium.Driven.inward_all
+60. Uniform polynomial enclosure	medium_acc_guard	Kasumi.FreeBoundary.Medium.Driven.inward_box
+60. Uniform polynomial enclosure	medium_acc_poly	Kasumi.FreeBoundary.Medium.Driven.xl_rate
+60. Uniform polynomial enclosure	medium_acc_poly	Kasumi.FreeBoundary.Medium.Driven.xu_rate
+60. Uniform polynomial enclosure	medium_acc_poly	Kasumi.FreeBoundary.Medium.Driven.sl_rate
+60. Uniform polynomial enclosure	medium_acc_poly	Kasumi.FreeBoundary.Medium.Driven.su_rate
+60. Uniform polynomial enclosure	medium_acc_xsign	Kasumi.FreeBoundary.Medium.Driven.xl_at_sl
+60. Uniform polynomial enclosure	medium_acc_xsign	Kasumi.FreeBoundary.Medium.Driven.xl_at_su
+60. Uniform polynomial enclosure	medium_acc_xsign	Kasumi.FreeBoundary.Medium.Driven.xu_at_sl
+60. Uniform polynomial enclosure	medium_acc_xsign	Kasumi.FreeBoundary.Medium.Driven.xu_at_su
+60. Uniform polynomial enclosure	medium_acc_ssign	Kasumi.FreeBoundary.Medium.Driven.sl_at_xl
+60. Uniform polynomial enclosure	medium_acc_ssign	Kasumi.FreeBoundary.Medium.Driven.su_at_xl
+60. Uniform polynomial enclosure	medium_acc_ssign	Kasumi.FreeBoundary.Medium.Driven.sl_at_xu
+60. Uniform polynomial enclosure	medium_acc_ssign	Kasumi.FreeBoundary.Medium.Driven.su_at_xu
+60. Uniform polynomial enclosure	medium_acc_cover	Kasumi.FreeBoundary.Medium.Driven.linear_between
+60. Uniform polynomial enclosure	medium_acc_cover	Kasumi.FreeBoundary.Medium.Driven.box_two
+61. Certified fields and measurements	medium_acc_record	Kasumi.FreeBoundary.Medium.Driven.read_two
+61. Certified fields and measurements	medium_acc_record	Kasumi.FreeBoundary.Medium.Driven.record_window
+61. Certified fields and measurements	medium_acc_record	Kasumi.FreeBoundary.Medium.Driven.entry_exact
+61. Certified fields and measurements	medium_acc_record	Kasumi.FreeBoundary.Medium.Driven.loss_exact
+61. Certified fields and measurements	medium_acc_record	Kasumi.FreeBoundary.Medium.Driven.heat_record
+61. Certified fields and measurements	medium_acc_material	Kasumi.FreeBoundary.Medium.Driven.bar_identity
+61. Certified fields and measurements	medium_acc_material	Kasumi.FreeBoundary.Medium.Driven.material_error
+61. Certified fields and measurements	medium_acc_field_box	Kasumi.FreeBoundary.Medium.Driven.uniform_box
+61. Certified fields and measurements	medium_acc_field_box	Kasumi.FreeBoundary.Medium.Driven.stagnation_bound
+61. Certified fields and measurements	medium_acc_field_box	Kasumi.FreeBoundary.Medium.Driven.density_box
+61. Certified fields and measurements	medium_acc_field_rates	Kasumi.FreeBoundary.Medium.Driven.sample_slope
+61. Certified fields and measurements	medium_acc_field_rates	Kasumi.FreeBoundary.Medium.Driven.bounded_product
+61. Certified fields and measurements	medium_acc_field_rates	Kasumi.FreeBoundary.Medium.Driven.scaling
+61. Certified fields and measurements	medium_acc_field_rates	Kasumi.FreeBoundary.Medium.Driven.sampled_errors
+61. Certified fields and measurements	medium_acc_field	Kasumi.FreeBoundary.Medium.Driven.field_error
+63. Identifying the four losses	medium_acc_observe	Kasumi.FreeBoundary.Medium.Driven.indistinguishable
+63. Identifying the four losses	medium_acc_observe	Kasumi.FreeBoundary.Medium.Driven.fourth_error
+55. Accelerating fronts	free_result	Kasumi.FreeBoundary.accelerating_front
+62. A complete time window	free_result	Kasumi.FreeBoundary.certified_front

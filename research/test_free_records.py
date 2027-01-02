@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1284
+    new_count = 1405
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -311,6 +311,67 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_swell_sample": ("medium_swell_sample_mass",),
         "medium_swell_channels": ("medium_swell_motion",),
         "medium_swell_record": ("medium_swell_sample", "medium_swell_channels"),
+        "medium_acc_bulk_laws": ("medium_wave",),
+        "medium_acc_state": ("medium_wave",),
+        "medium_acc_bulk_rates": ("medium_acc_bulk_laws", "medium_acc_state"),
+        "medium_acc_bulk_trace": ("medium_acc_bulk_laws", "medium_acc_state"),
+        "medium_acc_bulk": ("medium_acc_bulk_rates", "medium_acc_bulk_trace"),
+        "medium_acc_jump_scale": ("medium_wave",),
+        "medium_acc_jump": ("medium_acc_state", "medium_acc_jump_scale"),
+        "medium_acc_flow": (
+            "medium_acc_state",
+            "medium_extend",
+            "medium_local",
+            "medium_cap",
+            "medium_ribbon_tail",
+        ),
+        "medium_acc_bound": ("medium_acc_flow",),
+        "medium_acc_reach": ("medium_acc_bound",),
+        "medium_acc_layer": ("medium_acc_reach",),
+        "medium_acc_inlet": ("medium_acc_layer",),
+        "medium_acc_tail": ("medium_acc_layer",),
+        "medium_acc_match": (
+            "medium_acc_bulk",
+            "medium_acc_jump",
+            "medium_acc_inlet",
+            "medium_acc_tail",
+        ),
+        "medium_acc_power": ("medium_acc_state",),
+        "medium_acc_power_shear": (
+            "medium_acc_power",
+            "medium_acc_jump",
+            "medium_acc_bulk_trace",
+        ),
+        "medium_acc_bar_local": ("medium_acc_state",),
+        "medium_acc_bar": ("medium_acc_bar_local",),
+        "medium_acc_ledger": (
+            "medium_acc_power_shear",
+            "medium_acc_bar",
+            "medium_acc_tail",
+        ),
+        "medium_acc_inverse": ("medium_acc_tail",),
+        "medium_acc_unique": ("medium_acc_tail",),
+        "medium_acc_system": (
+            "medium_acc_match",
+            "medium_acc_ledger",
+            "medium_acc_inverse",
+            "medium_acc_unique",
+        ),
+        "medium_acc_guard": ("medium_acc_state",),
+        "medium_acc_poly": ("medium_acc_guard",),
+        "medium_acc_xsign": ("medium_acc_poly",),
+        "medium_acc_ssign": ("medium_acc_poly",),
+        "medium_acc_cover": (
+            "medium_acc_xsign",
+            "medium_acc_ssign",
+            "medium_acc_inverse",
+        ),
+        "medium_acc_record": ("medium_acc_system", "medium_acc_cover"),
+        "medium_acc_material": ("medium_acc_record",),
+        "medium_acc_field_box": ("medium_acc_cover",),
+        "medium_acc_field_rates": ("medium_acc_field_box",),
+        "medium_acc_field": ("medium_acc_field_rates", "medium_acc_bulk"),
+        "medium_acc_observe": ("medium_acc_system",),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -333,8 +394,43 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_swell_path",
             "medium_swell_front",
             "medium_swell_record",
+            "medium_acc_material",
+            "medium_acc_field",
+            "medium_acc_observe",
         ),
     }
+
+    def test_accelerating_record(self):
+        """Bind the seven exact binary64 readings to the audited theorem."""
+        root = self.records.parents[1] / "examples"
+        proof = (root / "medium_acc_record.lean").read_text()
+        constants = proof[proof.index("def measuredB") : proof.index("def radiusHeat")]
+        raw = (self.records / "driven.json").read_bytes()
+        data = json.loads(raw)
+        self.assertEqual((data["mach"], data["time"], data["steps"]), (2, 1, 512))
+        self.assertTrue(data["validContact"])
+        self.assertEqual(data["contactInterval"]["start"], 0.5)
+        values = [data["budget"][k]["rk"] for k in ("b", "wallP")]
+        heats = data["contactInterval"]["budget"]
+        values.extend(
+            heats[k]["rk"]
+            for k in ("shock", "damperA", "damperB", "damperC", "damperD")
+        )
+        # The code writes shortest round-tripping decimals. Recover the floats
+        # before converting to rationals. Parsing as decimal fractions differs.
+        self.assertEqual(
+            list(map(Q, re.findall(r"\d+/\d+", constants))), list(map(Q, values))
+        )
+        summary = json.loads((self.records / "driven_certificate.json").read_text())
+        self.assertEqual(summary["recordSha256"], sha256(raw).hexdigest())
+        polys = (root / "medium_acc_poly.lean").read_bytes()
+        self.assertEqual(summary["polynomialsSha256"], sha256(polys).hexdigest())
+        self.assertEqual(summary["overlappingIntervals"], 205)
+        self.assertEqual(summary["absoluteErrorUnit"], "1e-16")
+        self.assertEqual(summary["heat"]["shock"], 0)
+        self.assertLessEqual(summary["heatSum"], 4400000)
+        self.assertLessEqual(summary["wall"]["b"], 8100000)
+        self.assertLessEqual(summary["wall"]["wallP"], 16200000)
 
     def test_compressed_snapshot(self):
         """Match the 11 displayed entries to the numbers in the proof."""

@@ -49,6 +49,24 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 加速する衝撃波と棒を調べる
+
+[保存した計算を操作する](../research/records/free_result/driven.html)場合は、HTMLを保存してブラウザで開きます。最上段で接触中の時刻を動かすと、衝撃波・気液面・液固面の位置と5項の積算熱が変わります。下のグラフと表は指定した終端の値です。圧力や渦度などの表示量を選び、衝撃波直後から気液面までの33点を調べられます。
+
+`kasumi-cae` から次を実行します。計算コードと表示は単独で利用でき、デスクトップアプリのビルドは不要です。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.driven --mach 2 --time 1 --steps 512 --out build/driven
+build/runtime/bin/python -B -m solvers.driven_view < build/driven/driven.json > build/driven/index.html
+build/runtime/bin/python -B -m solvers.driven_certificate < build/driven/driven.json
+open build/driven/index.html
+```
+
+- 計算器のマッハ数は衝撃波から見た上流の法線速度と音速の比で、1より大きい値です。分割数は32の正の倍数にします。区間検査が成立しない場合は計算を止めます。
+- 液厚は1/8、棒の基準長は1です。液圧や棒の体積比が正と確かめられないときは固液の解釈を保留します。弾性率、初期応力と4つの散逸係数は相似解に合わせて定めます。棒の係数比は1対2対3対4です。
+- [Leanの証明と保存値の対応](../research/records/free_result/README.md#加速する衝撃波と変形する棒)を確認する `driven_certificate` は上記の既定例専用です。画面の値は表示丸めを含めた区間演算による評価です。証明した厳密多項式との照合と保存値7個の直接保証は別に記録します。
+
 ## 局所圧縮を含む水槽を調べる
 
 [保存した65時刻の立体表示](../research/records/free_result/swell.html)では、視点を回転して水面と水中の球を追い、5項の累積加熱・可逆圧縮・収支残差を比較できます。下のコマンドは `kasumi-cae` で実行します。
