@@ -19,6 +19,9 @@ import medium_mixed_error
 import medium_swell_path
 import medium_swell_front
 import medium_swell_record
+import medium_acc_material
+import medium_acc_field
+import medium_acc_observe
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -438,6 +441,55 @@ theorem measured_endpoint {x : ℝ → State Ocean} (hx : OrdinaryMotion (swell 
     ∃ i, 1/17500000 ≤ |(x 2).2.2.1 i - sampleLoss i| :=
   ⟨(swell_sample hx).1,(swell_sample hx).2,sample_channel_error hx⟩
 
+open Driven
+
+/-- Nonempty time window for each strictly supersonic incident normal Mach. -/
+theorem accelerating_front {M : ℝ} (hM : 1 < M) :
+    ∃ c b Q U R V X, Experiment M c b Q U R V X ∧
+      ∀ (F : Wave.Profile) (ρl ρs : ℝ), ContDiff ℝ 1 F → 0 < ρl → 0 < ρs →
+        let p := wallP M b R
+        ∃ L s t : ℝ, 0 < L ∧ 0 < s ∧ s < t ∧ ∀ u ∈ Icc s t,
+          Joined M c b Q U R V F u ∧ Receiver b p L ρl ρs (modulus b p) (loss b p) u ∧
+          Driven.Ledger M b R V F L ρl ρs (modulus b p) (loss b p) u := by
+  obtain ⟨c,b,Q,U,R,V,X,h⟩ := experiment hM
+  exact ⟨c,b,Q,U,R,V,X,h,fun _ _ _ hf hl hs => coupled_interval h hf hl hs⟩
+
+/-- The dyadic readings, both materials and the continuum of
+shock-aligned gas comparisons refer to one and the same solution. -/
+theorem certified_front :
+    ∃ c b Q U R V X, Experiment 2 c b Q U R V X ∧
+      let p := wallP 2 b R
+      let k := modulus b p
+      let d := loss b p
+      Reading b p ∧
+      (∀ t ∈ Icc (1/2:ℝ) 1, Joined 2 c b Q U R V sampleShear t ∧
+        Receiver b p (1/8) 1 3 k d t ∧ Driven.Ledger 2 b R V sampleShear (1/8) 1 3 k d t ∧
+        MaterialError b p t ∧ ∀ u ∈ Icc (0:ℝ) 1, FieldError R V X u t) ∧
+      (∀ i, |measuredHeat i - (∫ t in (1/2:ℝ)..1, fiveHeat 2 b d t i)| ≤ radiusHeat i) ∧
+      |mechanical 2 b R V (1/8) 1 3 k 1 - mechanical 2 b R V (1/8) 1 3 k (1/2) +
+        compressionWork 2 b R V * ((1-(1/2)^6)/6) + (∑ i, measuredHeat i) -
+        Driven.supply 2 * ((1-(1/2)^6)/6)| ≤ 44/10^11 := by
+  obtain ⟨c,b,Q,U,R,V,X,h⟩ := experiment (M := 2) (by norm_num)
+  have hr := read_two h.layer h.inverse
+  have hf : ContDiff ℝ 1 sampleShear :=
+    ((contDiff_snd.mul contDiff_fst).add ((contDiff_fst.pow 2).div_const 2)).div_const 8
+  have link (t : ℝ) (ht : t ∈ Icc (1/2:ℝ) 1) :=
+    h.link sampleShear (1/8) 1 3 _ _ t hf (by norm_num) one_pos (by norm_num)
+      (tune h.location h.pressure) (record_window hr ht)
+  refine ⟨c,b,Q,U,R,V,X,h,hr,?_,heat_record hr,?_⟩
+  · intro t ht
+    obtain ⟨hj,hw,hl⟩ := link t ht
+    exact ⟨hj,hw,hl,material_error hr ht hw,fun u hu => field_error h.layer h.inverse u hu t ht⟩
+  · obtain ⟨_,hw,hl⟩ := link 1 (by constructor <;> norm_num)
+    have hp := (record_window hr (left_mem_Icc.mpr (by norm_num : (1/2:ℝ) ≤ 1))).2.1
+    have he := (ledger_window hl hw (by norm_num : (0:ℝ)<1/2) (by norm_num) hp).2.2
+      measuredHeat radiusHeat (heat_record hr)
+    have hs : ∑ i, radiusHeat i = 44/10^11 := by
+      rw [Fin.sum_univ_succ,Fin.sum_univ_four]
+      change (0:ℝ)+(44/10^12+88/10^12+132/10^12+176/10^12) = _
+      norm_num
+    simpa only [one_pow,hs] using he
+
 end
 
 end Kasumi.FreeBoundary
@@ -463,3 +515,5 @@ end
 #print axioms Kasumi.FreeBoundary.protected_motion
 #print axioms Kasumi.FreeBoundary.compressible_lake
 #print axioms Kasumi.FreeBoundary.measured_endpoint
+#print axioms Kasumi.FreeBoundary.accelerating_front
+#print axioms Kasumi.FreeBoundary.certified_front

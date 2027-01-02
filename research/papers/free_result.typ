@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion and study ordinary material mass. Sections 46–54 prove global motion with local compression, bound five losses and test the limits of coupling a moving receiver to a shear flow crossing a gas shock.]
+#lead[Main result.][We characterize straight motion and prove global motion for a compressing lake. Sections 55–63 connect an accelerating shock to liquid and a deforming bar, then certify field errors and five heat increments at Mach two.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -1252,3 +1252,213 @@ Use $M=2$, $U=1$, 4096 equal RK4 steps and final time 2. The sign of the axial c
 == Numerical checks
 The largest absolute balance residual over all step endpoints was $2.402 dot 10^(-10)$. At 1024, 2048 and 8192 steps the respective maxima were $6.633 dot 10^(-8)$, $3.945 dot 10^(-9)$ and $1.481 dot 10^(-11)$. The maximum change in the thirteen terminal variables from 4096 to 8192 steps was $1.299 dot 10^(-10)$. These are observations of refinement. The certified field bounds in Section 53 are much wider.
 #mini[The simulation, interactive view and vorticity calculator are supplied with the paper. General moving fronts, independent phase velocities, unrestricted elastic motion and full three-dimensional initial and boundary data remain open for this model.]
+
+#set text(size:12.1pt)
+#set par(leading:8.6pt,spacing:9.5pt)
+#show math.equation: set text(size:11.45pt)
+#sc(55, [An accelerating shock and a liquid load])
+A spatially uniform state with time-dependent density and spatially constant velocity fails continuity. The next problem gives the gas room to compress between a moving shock and a liquid surface. All variables are dimensionless. Energies are per unit transverse area.
+
+#lead[Existence.][For each incident normal Mach number $M>1$ choose a calorically perfect gas with $gamma=2$. There is a planar accelerating shock, a smooth layer ending at a moving liquid surface, a translating incompressible liquid and a deforming bar in contact with it. A positive liquid thickness and an open time window can be chosen for any two positive material densities. The bar has a matched preload and constitutive law.]
+
+== Data at the shock
+Let $x$ be the axial coordinate, $t>0$ and $xi=x/t^2$. Define
+$ C=(3M^2)/(M^2+2), quad w=M/C, quad a=w/8, quad P_s=(4 M^2-1)/6. $
+The shock is at $x=a t^2$, moving at $2 a t$. The liquid starts at $x=b t^2$ for an unknown $b>a$. Write
+$ rho=t^2 R(xi), quad v_x=t V(xi), quad p=t^4 K R(xi)^2/2. $
+Set $W=V-2xi$ and $S=K R$. The squared sound speed is $t^2 S$. At $xi=a$ the upstream values of $(R,W,K)$ are $(1,M,1)$, and the downstream values are $(C,w,2 P_s/C^2)$. Thus the upstream gas is moving and already has a positive pressure.
+
+#let snapshot(t, y) = {
+  let q=0.370546649454973*t*t
+  let a=0.125*t*t
+  let start = 41pt
+  let dx = 343pt
+  place(top+left,dy:y+1pt,mini[$t=#t$])
+  place(top+left,dx:start,dy:y,rect(width:dx*1.125,height:14pt,fill:rgb("#f4f5f5")))
+  place(top+left,dx:start+dx*a,dy:y,rect(width:dx*(q - a),height:14pt,fill:rgb("#c1ded5")))
+  place(top+left,dx:start+dx*q,dy:y,rect(width:dx/8,height:14pt,fill:teal))
+  place(top+left,dx:start+dx*(q+0.125),dy:y,rect(width:dx*(1 - q),height:14pt,fill:grey))
+  for i in range(1,16) {
+    let x=q+0.125+(1 - q)*i/16
+    place(top+left,dx:start+dx*x,dy:y,line(angle:90deg,length:14pt,stroke:.6pt+white))
+  }
+  place(top+left,dx:start+dx*a,dy:y - 2pt,line(angle:90deg,length:18pt,stroke:1.8pt+rust))
+}
+#block(height:78pt,width:100%,[
+  #snapshot(0.5,4pt)
+  #snapshot(0.75,31pt)
+  #snapshot(1,58pt)
+])
+#caption[Figure 6.][Three snapshots for Section 62, with the axial origin held fixed. The red stroke marks the shock. Downstream gas is pale green, liquid is teal and the bar is grey. White material markers come closer together as the liquid moves right.]
+
+== What is determined
+The upstream construction is local to the left of the shock. The downstream equations determine $b$ and the two profiles all the way to $W=0$. They also determine the pressure that the liquid transmits. We choose a compatible bar after finding that pressure. This is an inverse design problem. Section 58 states the constraint for given coefficients.
+#verified("accelerating_front", "experiment", "inlet", "coupled_interval")
+
+#sc(56, [Why the profile reaches the surface])
+Normal mass and momentum reduce on each smooth side to
+$ W R' + R V' = -2 R, quad W V' + K R' = -V. $
+Write $Z=S-W^2$, $D=4Z+W(W-2xi)$, $B=S+W^2/2$. Then
+$ W'=-D/Z, quad S'=S(W-2xi)/Z, quad B'=-3W-2xi. $
+The incoming side has $Z<0$. Immediately behind the shock, $s=K C$ satisfies $delta=s-w^2>0$, even for arbitrarily weak compression.
+
+== A quantitative continuation argument
+Use $r=xi-a$ and extend the auxiliary vector field past first contact with $m=max(W,0)$ in place of $W$ on the right and $Z=B-3m^2/2$. Keep the open domain $Z>0$, $D>2Z$. As long as the solution stays there and $0<=r<=w/2$, the equations imply
+$ m<=w-2r, quad B>=s+w^2/2-13w r/4+2r^2. $
+Substitution gives
+$ Z>=delta+r(11w/4-4r)>=delta, quad D-2Z>=2delta. $
+The sup norm of the extended right side is at most $4+w^2/delta+5w$. A finite endpoint has a limit inside the open domain. Local existence and uniqueness extend the path to $r=w/2$. The strictly decreasing $W$ therefore has a single zero and $a<b<=a+w/2$. The physical solution ends at this first contact. The auxiliary maximum has no effect on the physical layer.
+
+#lead[Uniqueness in the similarity class.][For a second positive classical layer at the same $K$ with the same shock data and an endpoint where $W=0$, $(R W)'=-4R$ forces $W>0$ before its endpoint. Local uniqueness propagates coincidence up to the shorter endpoint because the constructed profile stays subsonic. A longer layer would still have $W>0$ there. Neither an a priori width bound nor subsonicity is required of the competitor.]
+#verified("safety", "continuation", "resolve", "wall_unique")
+
+#sc(57, [Shear transmitted through a moving front])
+Take any continuously differentiable $F$ of two real variables. Prescribe the transverse velocities by
+$ ell=t^4 R W, quad v_y=F(ell,z), quad v_z=0. $
+The label $ell$ is transported. In fact $partial_x ell=-4 t^2 R$, and $partial_t ell+v_x partial_x ell=0$. Hence the shear can vary both across the layer and along the second transverse coordinate. The model is independent of $y$.
+
+== Six currents
+On each side the Cartesian mass, three momentum, total energy and entropy currents have zero divergence. At the front, $R W=M$ and $ell=t^4 M$ on both sides. Conservation uses the laboratory flux minus the speed of the front times the conserved density. The mass crossing per unit area and time is $M t^3$. The moving momentum and energy fluxes agree and the physical entropy flux increases strictly.
+
+#lead[Traces.][For the prescribed upstream state and speed there are exactly two possible traces satisfying the jump equations. One leaves the state unchanged. The other is the compressive trace of Section 55. The algebraic dichotomy extends to the stiffened gas law in any finite dimension given an admissible compressive pair.]
+
+== Which curl changes
+At the shock, the trace of $omega_z=partial_x v_y-partial_y v_x$ is
+$ -4 t^2 R partial_1 F(t^4 M,z). $
+It is multiplied by $C$ on crossing the front. The other potentially nonzero component is $omega_x=-partial_2 F$. The multiplier applies to $omega_z$ alone. At $M=2$, $t=1$, $z=1/2$, the choice of Section 61 gives $omega_z=-1.25$ and $-2.5$ on the two sides while both transverse velocities equal $0.375$. The shear does not feed back into $R,V$ in this symmetry class.
+
+At $xi=b$ the normal velocity is $2 b t$. The relative mass flux vanishes, and the momentum and energy currents through that surface are the pressure force and its power. Tangential slip is allowed.
+#verified("bulk", "trace_dichotomy", "trace_iff", "joined")
+
+#sc(58, [Pressure through liquid into an elastic bar])
+Let $P=K R(b)^2/2$, $q=b t^2$ and $v=2 b t$. Liquid of reference thickness $L$ and density $rho_l$ lies to the right of the gas. A bar of unit reference length and density $rho_s$ lies beyond it. Material distances $Y$ start at the left end of each layer.
+
+#table(columns:(1fr,1.3fr,1.5fr),align:center,inset:5pt,
+  [*Quantity*],[*Liquid*],[*Bar*],
+  [Placement],[$q+Y$],[$L+Y+q(1-Y)$],
+  [Velocity],[$v$],[$v(1-Y)$],
+  [Jacobian],[$1$],[$1-q$],
+  [Acceleration],[$2 b$],[$2 b(1-Y)$])
+#caption[Table 14.][The shared face is at $q+L$. The support at $L+1$ has zero velocity. The bar has nonzero strain and a nonuniform acceleration.]
+
+Liquid pressure is $P t^4-2b rho_l Y$. Use tensile-positive first Piola stress with spatially varying prestress $A$,
+$ A(Y)=2b(rho_l L+rho_s (Y-Y^2/2)), $
+$ sigma(Y,t)=A(Y)-k q^2-sum_(i=1)^4 d_i v^4. $
+Specifically $-partial_Y p_l = 2b rho_l$ and $partial_Y sigma = 2 b rho_s (1-Y)$. The moving liquid surface takes up power $P t^4 v$ and the fixed support does no work. Elastic energy density is $k q^3/3-A(Y) q$ up to a reference constant. Each branch removes power $d_i v^5$ in compression. An unloading law would require a sign convention beyond this branch.
+
+#lead[Exact compatibility.][At any one positive time, traction continuity is equivalent to $k b^2+sum_i d_i (2b)^4=P$. The same equality works throughout the motion. A mismatch produces exactly that coefficient defect times $t^4$.]
+
+Liquid pressure and the Jacobian are positive when $P t^4>2 b rho_l L$ and $b t^2<1$. Choose $T=1/(1+b)$ and $L=P(T/2)^4/(4 b rho_l)$ to obtain the entire interval $[T/2,T]$. A fixed thickness can have an empty time window.
+#verified("liquid_at", "solid_at", "receiver", "contact_iff", "active")
+
+#sc(59, [Separating conversions from external work])
+Let $P_g=K R^2/2$, $A_g=R V^2/2$. Smooth compression in the gas and the normal kinetic content are represented by
+$ G=integral_a^b -P_g V' dif xi >=0, quad I=integral_a^b A_g dif xi. $
+The identity $V'=2-D/Z<0$ gives the sign. Integrating the derivative of $W A_g + V P_g$ yields the kinetic balance. The incoming normal mechanical flux coefficient is $J=M(M+2a)^2/2+(M+2a)/2$.
+
+== Two equivalent accounts
+Write $r=2(M^2-1)/(3 M)$ for the speed drop divided by $t$. The reversible shock compression coefficient is $H=M(C-1)/2$. The irreversible coefficient is $Q=M r^2(M^2-1)/(2(M^2+2))$. The complete mechanical balance is
+$ (6I+2 k b^3)t^5 + (G+H)t^5 + Q t^5 + sum_i d_i (2 b t)^5 = J t^5. $
+The first pair gives the derivative of normal gas kinetic energy and the integrated mechanical energy of liquid and bar. The prestress term cancels their kinetic term on this trajectory. Each of the final five losses is strictly positive.
+
+When gas internal energy is included, the shock conversion is already inside the integral. Let $E$ be gas energy integrated from $a t^2$ to $b t^2$, including transverse motion, plus the receiver energy. Then
+$ E'(t)+sum_i d_i v^5 = "incoming total energy flux relative to the shock". $
+Indeed the transverse kinetic part is $1/8 integral_0^(t^4 M) F(ell,z)^2 dif ell$. The pressure work at $q$ cancels exactly between gas and liquid.
+
+#lead[Time windows.][Integrate a rate $c t^5$ over $[t_0,t_1]$ by multiplying $c$ by $(t_1^6-t_0^6)/6$. Use a positive $t_0$ in the wet interval. Formal integrals from zero may include negative liquid pressure.]
+#verified("gas_budget", "moving_energy", "receiver_integral", "ledger", "ledger_window")
+
+#sc(60, [How to certify the entire downstream layer])
+Use $h=w-W$ as the independent variable. Since $h'=D/Z>2$, the inverse $X$ is $1/2$-Lipschitz. This replaces an unknown terminal position with the fixed interval $[0,w]$. Write $S$ for $S(X(h))$. With $W=w-h$ and $D=4(S-W^2)+W(W-2X)$ the checked equations are
+$ (dif X)/(dif h)=(S-W^2)/D, quad (dif S)/(dif h)=S(W-2X)/D. $
+The endpoint derivatives are within the closed interval.
+
+== An independently checkable certificate
+At $M=2$ we have $w=1$, $K=5/4$, $X(0)=1/8$ and $S(0)=5/2$. For each unknown we fit a degree 19 polynomial at Chebyshev nodes, rationalize the power coefficients and surround the fit with a half-width $10^(-10)(1+h)^3$. These choices only propose bounds. Four exact rational polynomials and eight sign identities suffice to check them.
+
+For a candidate position boundary $f$ evaluate $D f'-(S-W^2)$ with $X=f$. For a sound boundary $g$ evaluate $D g'-g(W-2X)$ with $S=g$. Each expression is affine in the other variable. Its extreme values are attained at the two ends of that variable’s interval.
+
+#lead[No first exit.][After choosing the inward sign, each of the eight expressions equals $10^(-11)+sum_j c_j h^j (1-h)^(n-j)$ with $c_j>0$. Lean checks these polynomial identities by exact arithmetic. At a first contact the derivative of the signed excess would be nonnegative from the left. Every active boundary has a strictly negative derivative of excess, even at the final endpoint.]
+
+Both exact centers therefore have error at most $8 times 10^(-10)$ at every label. The proof does not depend on the quality of the floating-point fit.
+#verified("chart", "chart_unique", "inward_all", "box_two", "uniform_box")
+
+#sc(61, [The field behind the shock and both materials])
+Use $M=2$, $1/2<=t<=1$, $0<=h<=1$, $abs(z)<=1$ and any $y$. Take $F(ell,z)=(z ell+ell^2/2)/8$. Evaluate each gas quantity at the exact $x=t^2 X(h)$ and compare with its reconstruction using the two polynomial centers at the same $h$. The pressure formula uses $R=4S/5$. The bar and liquid comparison uses the two stored binary64 measurements as exact dyadic rationals.
+
+#table(columns:(1.1fr,1.8fr,1fr),align:(left,left,right),inset:4.5pt,
+  [*Region*],[*Observable*],[*Absolute bound*],
+  [Downstream gas],[Position],[$8.0 times 10^(-10)$],
+  [],[Density],[$7.0 times 10^(-10)$],
+  [],[Pressure],[$2.2 times 10^(-9)$],
+  [],[Axial velocity],[$1.6 times 10^(-9)$],
+  [],[Transverse velocity],[$4.0 times 10^(-10)$],
+  [],[Curl component $omega_z$],[$2.1 times 10^(-9)$],
+  [Liquid and bar],[Position],[$8.1 times 10^(-10)$],
+  [],[Axial velocity],[$1.62 times 10^(-9)$],
+  [Liquid],[Pressure],[$1.83 times 10^(-9)$],
+  [Bar],[Piola stress],[$4.26 times 10^(-9)$])
+#caption[Table 15.][Uniform Lean bounds. The third gas velocity vanishes. Material distances cover the entire liquid and the entire reference bar. The gas bounds use exact polynomial evaluation, before display rounding.]
+
+== Why the bounds transfer
+The derivative of $S+W^2/2$ with respect to $xi$ is $-3W-2xi$, giving $S<=3$. This controls quadratic products. The gas marker becomes $ell=t^4 R(1-h)$. For the matched bar the stress simplifies to $A(Y)-P t^4$, so only $b$ and $P$ need to be enclosed. This avoids treating the inferred modulus and the four resistances as independent errors.
+
+The incoming profile is covered locally by existence, with its trace known exactly. The uniform numerical bounds here concern the downstream region. They compare corresponding labels and allow the two reconstructed physical positions to differ.
+#verified("stagnation_bound", "field_error", "material_error", "read_two")
+
+#sc(62, [Five heat increments during physical contact])
+Take $L=1/8$, $rho_l=1$, $rho_s=3$, $k=P/(2 b^2)$ and $d_i=i P/(20(2 b)^4)$ for $i=1,2,3,4$. The gas flux, both material equations and both contact laws hold over $[1/2,1]$. The largest recorded time gives the smallest bar Jacobian, about $0.62945335$.
+
+#let dr = json("../records/free_result/driven.json")
+#let profile-plot(name,key,lo,hi,col) = block(width:205pt,height:100pt,[
+  #place(top+left,text(size:10pt,fill:col,weight:"bold",name))
+  #for j in range(3) {
+    place(top+left,dy:(21+28*j)*1pt,line(length:204pt,stroke:.45pt+rule))
+  }
+  #let point(j) = {
+    let row = dr.samples.at(j)
+    let a = dr.samples.first().x.rk
+    let b = dr.samples.last().x.rk
+    (204pt*(row.x.rk - a)/(b - a),77pt - 56pt*(row.at(key).rk - lo)/(hi - lo))
+  }
+  #for i in range(32) {place(top+left,line(start:point(i),end:point(i+1),stroke:1.55pt+col))}
+  #place(top+left,dy:80pt,mini[Shock])
+  #place(top+left,dy:80pt,dx:181pt,mini[Liquid])
+])
+#grid(columns:(1fr,1fr),column-gutter:18pt,
+  profile-plot([Gas pressure],"pressure",2.48,2.64,teal),
+  profile-plot([Axial speed],"u",0.7,1.3,rust))
+#caption[Figure 7.][At $t=1$ the 33 recorded positions run from $0.125$ to $0.37054665$. Vertical scales are 2.48 to 2.64 and 0.7 to 1.3. Segments guide the eye. The proof covers every intermediate label.]
+
+#table(columns:(1.35fr,1.6fr,1.1fr),align:(left,right,right),inset:4pt,
+  [*Measured quantity*],[*Saved value*],[*Absolute bound*],
+  [Liquid position $b$],[0.370546649454973],[$8.1 times 10^(-10)$],
+  [Liquid face pressure $P$],[2.532419093538233],[$1.62 times 10^(-9)$],
+  [Shock heat],[0.082031250000000],[$0$],
+  [Branch A],[0.015395287197386],[$4.4 times 10^(-11)$],
+  [Branch B],[0.030790574394772],[$8.8 times 10^(-11)$],
+  [Branch C],[0.046185861592158],[$1.32 times 10^(-10)$],
+  [Branch D],[0.061581148789544],[$1.76 times 10^(-10)$])
+#caption[Table 16.][Seven exact dyadic entries are bound to the saved run by a separate test. Values are printed to 15 decimal places. Heat entries are increments from $1/2$ to 1.]
+
+The shock entry equals $21/256$ exactly. Each branch contributes $21 i b P/1280$. Replacing just these five integrals by their stored values changes the mechanical balance by at most $4.4 times 10^(-10)$. This leaves the mechanical and compression integrals exact. Replacing every term numerically gives a signed residual of about $-2.20 times 10^(-15)$, with a separate interval bound of $3.11 times 10^(-8)$.
+#verified("certified_front", "heat_record", "ledger_window")
+
+#sc(63, [What the measurements identify])
+#lead[An obstruction.][Swap two positive unequal coefficients in the bar. Every material position, velocity, stress, total loss and boundary force stays the same for all times. The two individual heat rates change. Even a noiseless mechanical history cannot identify the split.]
+
+Known branch laws specify four losses. If only their sum is available, three individual readings suffice to recover the fourth by subtraction. Its absolute error is bounded by the sum of the four input error limits. These four bar terms do not establish a physical decomposition into fluid viscosity, interphase drag, solid dissipation and slip in a general mixture.
+
+== Independent checks
+A 512-step Runge–Kutta calculation uses the inverse coordinate. A second computation encloses the swept state of each step and its Taylor remainder in intervals rounded outwards to multiples of $2^(-112)$. A third calculation integrates the original profile in $xi$ and stops at the first $V=2xi$. Only the first produces the reported numerical readings.
+
+The rational replay evaluates the four bounding polynomials at 33 labels. For six gas quantities, two terminal readings and five increments, all 205 intervals intersect the independently computed Taylor intervals. The certificate, the sampled value checks and the executable have distinct scopes. The Lean kernel checks the analytic statements and the seven specified numbers. The Python reader, numerical integrators and file formats remain outside that kernel.
+
+== Scope and prior work
+The construction has a planar shock and a planar material surface, a one-dimensional compressive strain and a transported shear. It proves piecewise classical equations and jump laws. It leaves arbitrary shock geometry, multidimensional interactions, temperature evolution and general initial and boundary data unresolved.
+
+#verified("indistinguishable", "fourth_error", "accelerating_front")
+#tight[
+#ref(10)[M. Krief, #link("https://arxiv.org/abs/2401.05150")[Piston driven shock waves in non-homogeneous planar media]. Accelerating similarity shocks have precedents. Here the incident pressure is positive and the liquid and elastic receiver are matched explicitly.]
+#ref(11)[F. Immler, #link("https://doi.org/10.1007/s10817-017-9448-y")[A Verified ODE Solver and the Lorenz Attractor]. Formal ODE enclosure also has precedents. The present calculation certifies eight exact polynomial inequalities for four boundaries. No priority claim is made.]
+]

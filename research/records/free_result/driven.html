@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KASUMI | 加速衝撃波と弾性棒</title>
+<style>
+:root{--ink:#143949;--sea:#007970;--line:#d3dfdf;--faint:#546c76;--hot:#ac4a27}
+*{box-sizing:border-box}body{background:#f2f5f4;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:26px 18px 52px}h1,h2,p{margin:0}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin:0 0 18px}h1{font-size:clamp(22px,3vw,30px)}h2{font-size:18px}
+.brand{font-size:11px;font-weight:700;letter-spacing:.17em;color:var(--sea)}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
+.note{color:var(--faint);font-size:13px;margin-top:10px}
+.ok,.warn{font-weight:650;font-size:14px;color:var(--sea)}.warn{color:var(--hot)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+#chart{display:block;width:100%;height:165px}
+label,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+select{border:1px solid var(--line);border-radius:5px;background:#f3f8f7;padding:6px}
+input{margin:8px 0;width:100%;cursor:pointer}
+select:focus-visible,input:focus-visible{outline:3px solid #cc682e;outline-offset:2px}
+.chart{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:24px;margin-top:10px}
+.scale{display:flex;gap:12px;align-items:center}.scale b:first-child{color:var(--hot)}
+.scale b{white-space:nowrap;font-size:12px}
+.detail{background:#eff6f4;border-radius:10px;padding:13px 16px;align-self:center}
+.detail div{font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.detail b{font-size:16px;font-weight:620}.detail hr{border:0;border-top:1px solid #c2d5d0}
+table{border-collapse:collapse;width:100%;font-size:clamp(11px,1.2vw,14px);margin-top:12px}
+td,th{border-bottom:1px solid #e4eaea;text-align:right;padding:6px 0 6px 3px}
+th{text-align:left;font-weight:540;padding-left:0}
+thead{color:var(--faint)}td:last-child{color:var(--sea)}tbody tr:last-child{background:#edf5f3}
+.bar{height:3px;border-radius:3px;background:#188779;margin-top:3px}
+tbody tr:first-child .bar{background:#c15932}
+.strip{display:flex;border-left:3px solid var(--hot);border-right:4px solid var(--ink);height:16px;margin-top:12px}
+.strip span{background:#d8e2df}.strip span:nth-child(2){background:#1893a2}
+.strip span:last-child{background:repeating-linear-gradient(100deg,#456074 0 8px,#698396 8px 11px)}
+.legend{font-size:12px;color:var(--faint)}.legend b:first-child{color:var(--hot)}
+.legend b:nth-child(2){color:#00758a}.legend b:last-child{float:right}
+summary{color:var(--sea);font-weight:600;cursor:pointer;margin-top:16px;font-size:14px}
+.motion{margin-bottom:14px}.motion-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+#moment{display:inline-block;min-width:5em;font-weight:700;color:var(--sea)}
+.track{display:flex;height:43px;margin-top:8px;border-right:5px solid var(--ink);background:#f8f8f6}
+#gas{background:#d9e6e2;box-shadow:inset 3px 0 var(--hot)}#water{background:#1893a2}
+#bar{background:linear-gradient(98deg,#456074 0 75%,#6d8c9e 75%)}
+.key,.metrics{display:flex;justify-content:space-between;font-size:12px;margin-top:7px;color:var(--faint)}
+.key span:before{content:"";display:inline-block;width:8px;height:8px;background:#456074;margin-right:4px}
+.key span:first-child:before{background:var(--hot)}.key span:nth-child(2):before{background:#d9e6e2}
+.key span:nth-child(3):before{background:#1893a2}.metrics b{display:block;color:var(--ink);font-size:14px}
+#heats>div{display:grid;grid-template-columns:4em 1fr 7em;align-items:center;gap:6px;font-size:13px;line-height:1.85}
+#heats b{text-align:right}#heats i{height:8px;background:var(--sea);border-radius:2px}
+#heats div:first-child i{background:var(--hot)}
+footer{margin-top:20px;font-size:13px;color:var(--faint)}
+@media(max-width:850px){.cols,.chart,.motion-grid{grid-template-columns:1fr}.chart{gap:12px}table{font-size:14px}}
+@media(max-width:510px){main{padding:18px 8px}section{padding:13px 10px}table{font-size:11px}.row{gap:5px}}
+</style></head><body><main>
+<header><div><div class="brand">KASUMI &nbsp; / &nbsp; SIMILARITY FLOW</div><h1>加速する衝撃波と弾性棒</h1></div>
+<div><b>相対マッハ 2.0　t = 1.0</b><br><span class="note">比熱比 2　下流 512 分割　無次元量</span></div></header>
+<section class="motion">
+<div class="row"><h2>接触中の動きと発熱</h2>
+<label for="clock">時刻 <output id="moment"></output></label></div>
+<input id="clock" aria-label="接触中の時刻" type="range" min="0" max="100" value="100">
+<div class="motion-grid"><div>
+<div class="track" aria-label="同一座標で見る衝撃波、液層、弾性棒">
+<div id="gas"></div><div id="water"></div><div id="bar"></div></div>
+<div class="key"><span>衝撃波</span><span>下流気体</span><span>液層</span><span>弾性棒</span></div>
+<div class="metrics"><div>衝撃波位置<b id="xf"></b></div><div>気液面位置<b id="xq"></b></div>
+<div>体積比 J<b id="jac"></b></div></div>
+</div><div id="heats"></div></div>
+<p class="note">つまみを動かすと、接触区間の始点から選択時刻までの熱量が変わります。位置は時刻の2乗、積算熱は時刻の6乗の差に比例します。下の分布と誤差表は区間終端での評価です。</p>
+</section>
+<section>
+<div class="row"><h2>衝撃波から気液面まで</h2>
+<label>表示する量 <select id="field"><option value="pressure">圧力</option><option value="rho">密度</option>
+<option value="u">法線速度</option><option value="transverse">横速度</option><option value="curl">渦度の z 成分</option></select></label></div>
+<div class="chart"><div>
+<div class="row note"><span id="peak"></span><span>横軸　位置 x</span></div>
+<svg id="chart" role="img" aria-label="選んだ量の下流の分布" viewBox="0 0 600 165" preserveAspectRatio="none">
+<path d="M8 10h584M8 82h584M8 155h584" fill="none" stroke="#d3dfdf" stroke-dasharray="4 4"/>
+<path d="M8 4v157" stroke="#c15932" stroke-width="3"/>
+<polyline id="path" stroke="#007970" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+<path id="probe" stroke="#143949" stroke-dasharray="4 3"/>
+<circle id="dot" r="5" fill="#143949" stroke="#fff" stroke-width="2"/></svg>
+<div class="scale"><b>衝撃波直後</b><input id="pick" aria-label="下流の観測点" type="range" min="0" max="32" value="16"><b>気液面</b></div>
+</div><div class="detail" aria-live="polite">
+<div>衝撃波直前<b id="left"></b></div><div>衝撃波直後<b id="right"></b></div><hr>
+<div>観測位置 x<b id="location"></b></div>
+<div>選択した量<b id="value"></b></div><div>絶対誤差上限<b id="error"></b></div>
+</div></div>
+<p class="note">スライダーで下流の33点を比較できます。横速度は質量座標 ℓ に対し (zℓ + ℓ²/2)/8、表示断面は z = 1/2 です。線は観測点を結んだ補助線です。</p>
+</section>
+<div class="cols"><section><h2>5項の加熱と収支</h2>
+<p class="note">正圧・正の体積比を確認した t = 0.5 から 1.0 までの増分。上から9項の和と流入を比較します。</p><table><thead><tr><th>項目</th><td>計算値</td><td>絶対誤差上限</td></tr></thead><tbody><tr><th>衝撃波の不可逆熱<div class="bar" style="width:100%"></div></th><td>0.08203125</td><td>1.926E-34</td></tr><tr><th>散逸 A<div class="bar" style="width:18.77%"></div></th><td>0.015395287197</td><td>8.175E-10</td></tr><tr><th>散逸 B<div class="bar" style="width:37.54%"></div></th><td>0.030790574395</td><td>1.636E-9</td></tr><tr><th>散逸 C<div class="bar" style="width:56.3%"></div></th><td>0.046185861592</td><td>2.454E-9</td></tr><tr><th>散逸 D<div class="bar" style="width:75.07%"></div></th><td>0.06158114879</td><td>3.272E-9</td></tr><tr><th>衝撃波の可逆圧縮</th><td>0.1640625</td><td>1.926E-34</td></tr><tr><th>下流の圧縮仕事</th><td>0.21626201406</td><td>2.716E-9</td></tr><tr><th>気体の法線運動</th><td>0.24487521075</td><td>7.477E-9</td></tr><tr><th>液体と棒の力学量</th><td>0.15395287197</td><td>1.300E-8</td></tr><tr><th>流入</th><td>1.0151367188</td><td>5E-11</td></tr><tr><th>差引残差</th><td>-2.1961599206e-15</td><td>3.104E-8</td></tr></tbody></table>
+<details><summary>低圧域も含む t → 0⁺ からの形式積分</summary>
+<table><thead><tr><th>項目</th><td>計算値</td><td>絶対誤差上限</td></tr></thead><tbody><tr><th>衝撃波の不可逆熱<div class="bar" style="width:100%"></div></th><td>0.083333333333</td><td>3.334E-13</td></tr><tr><th>散逸 A<div class="bar" style="width:18.77%"></div></th><td>0.015639656835</td><td>8.049E-10</td></tr><tr><th>散逸 B<div class="bar" style="width:37.54%"></div></th><td>0.031279313671</td><td>1.611E-9</td></tr><tr><th>散逸 C<div class="bar" style="width:56.3%"></div></th><td>0.046918970506</td><td>2.416E-9</td></tr><tr><th>散逸 D<div class="bar" style="width:75.07%"></div></th><td>0.062558627342</td><td>3.222E-9</td></tr><tr><th>衝撃波の可逆圧縮</th><td>0.16666666667</td><td>3.334E-12</td></tr><tr><th>下流の圧縮仕事</th><td>0.21969474444</td><td>2.675E-9</td></tr><tr><th>気体の法線運動</th><td>0.24876211885</td><td>7.378E-9</td></tr><tr><th>液体と棒の力学量</th><td>0.15639656835</td><td>1.129E-8</td></tr><tr><th>流入</th><td>1.03125</td><td>0</td></tr><tr><th>差引残差</th><td>-2.2204460493e-15</td><td>2.905E-8</td></tr></tbody></table>
+</details>
+<p class="note">衝撃熱は気体の内部エネルギーに含まれるので、この分解で一度だけ数えます。A〜D は棒の散逸を4つに分けた項です。この例では係数比を 1：2：3：4 と定めました。総仕事だけから各項の比率は決まりません。横運動は別に移流します。</p>
+</section><section><h2>液層と固定端を持つ棒</h2>
+<div class="ok">液圧と棒の体積比は正</div><div class="note">確認した時刻範囲　0.43733258 &lt; t &lt; 1.6427767</div>
+<div class="strip" aria-label="衝撃波から固定端までの長さの比"><span style="flex:0.245546649454973"></span><span style="flex:0.125"></span><span style="flex:0.629453350545027"></span></div><div class="legend"><b>衝撃波</b>　下流気体　<b>液層</b>　弾性棒　<b>固定端</b></div>
+<table><thead><tr><th>項目</th><td>計算値</td><td>絶対誤差上限</td></tr></thead><tbody><tr><th>界面係数 b</th><td>0.37054664945</td><td>2.055E-9</td></tr><tr><th>界面位置 q</th><td>0.37054664945</td><td>2.055E-9</td></tr><tr><th>界面速度</th><td>0.74109329891</td><td>4.099E-9</td></tr><tr><th>気液面の圧力</th><td>2.5324190935</td><td>1.023E-8</td></tr><tr><th>液固面の圧力</th><td>2.4397824312</td><td>1.081E-8</td></tr><tr><th>棒の重心変位</th><td>0.18527332473</td><td>1.023E-9</td></tr><tr><th>棒の体積比 J</th><td>0.62945335055</td><td>2.055E-9</td></tr><tr><th>棒の中央応力</th><td>-1.6060524699</td><td>9.588E-8</td></tr><tr><th>固定端の反力</th><td>-1.3281424828</td><td>9.740E-8</td></tr><tr><th>液固面の残差</th><td>0</td><td>9.976E-8</td></tr><tr><th>運動方程式の残差</th><td>-1.1102230246e-16</td><td>1.077E-7</td></tr></tbody></table>
+<p class="note">液層の長さは 1/8、棒の初期長さは 1 です。応力は引張が正で、反力は固定端が棒に及ぼす力です。液圧と体積比がともに正の範囲で解釈します。</p>
+</section></div>
+<footer>誤差は表示値と外向き区間端点の最大距離を切り上げています。Python の区間演算による評価で、Lean による実行コードの認証や一般の流れの誤差保証は含みません。t → 0⁺ からの累積量には低圧域が含まれます。固液の物理解釈は両条件を満たす区間の増分に限ります。</footer>
+</main><script>
+const data={"samples":[{"x":["0.125","0"],"rho":["2","0"],"pressure":["2.5","0"],"u":["1.25","0"],"transverse":["0.375","0"],"curl":["-2.5","0"]},{"x":["0.13199626109","1.779E-10"],"rho":["2.0066429347","4.046E-10"],"pressure":["2.5166349171","1.002E-9"],"u":["1.2327425222","3.357E-10"],"transverse":["0.35767624754","1.149E-10"],"curl":["-2.4520527944","8.498E-10"]},{"x":["0.13908951322","3.315E-10"],"rho":["2.0127075182","7.827E-10"],"pressure":["2.531869721","1.833E-9"],"u":["1.2156790264","7.030E-10"],"transverse":["0.34045969334","2.052E-10"],"curl":["-2.4020791703","1.570E-9"]},{"x":["0.14627065239","4.661E-10"],"rho":["2.0182272768","1.023E-9"],"pressure":["2.545775838","2.567E-9"],"u":["1.1987913048","9.122E-10"],"transverse":["0.32339543949","2.761E-10"],"curl":["-2.3502443018","2.167E-9"]},{"x":["0.15353156916","5.861E-10"],"rho":["2.023231696","1.247E-9"],"pressure":["2.5584165599","3.241E-9"],"u":["1.1820631383","1.193E-9"],"transverse":["0.30652425124","3.139E-10"],"curl":["-2.2966995159","2.550E-9"]},{"x":["0.16086499095","7.051E-10"],"rho":["2.0277468384","1.503E-9"],"pressure":["2.5698482754","3.808E-9"],"u":["1.1654799819","1.411E-9"],"transverse":["0.28988307476","3.542E-10"],"curl":["-2.2415842955","2.951E-9"]},{"x":["0.16826435451","8.011E-10"],"rho":["2.0317958431","1.740E-9"],"pressure":["2.5801214674","4.295E-9"],"u":["1.149028709","1.623E-9"],"transverse":["0.2735054639","3.682E-10"],"curl":["-2.1850279146","3.242E-9"]},{"x":["0.17572370159","8.944E-10"],"rho":["2.0353993331","1.906E-9"],"pressure":["2.5892815282","4.807E-9"],"u":["1.1326974032","1.769E-9"],"transverse":["0.25742193571","3.860E-10"],"curl":["-2.1271507884","3.481E-9"]},{"x":["0.18323759303","9.725E-10"],"rho":["2.0385757504","2.006E-9"],"pressure":["2.5973694314","5.187E-9"],"u":["1.1164751861","1.905E-9"],"transverse":["0.24166026882","3.895E-10"],"curl":["-2.0680655965","3.674E-9"]},{"x":["0.19080103717","1.049E-9"],"rho":["2.0413416338","2.170E-9"],"pressure":["2.6044222912","5.558E-9"],"u":["1.1003520743","2.138E-9"],"transverse":["0.22624575621","3.844E-10"],"curl":["-2.0078782259","3.749E-9"]},{"x":["0.1984094299","1.125E-9"],"rho":["2.0437118504","2.278E-9"],"pressure":["2.6104738297","5.853E-9"],"u":["1.0843188598","2.249E-9"],"transverse":["0.21120142068","3.758E-10"],"curl":["-1.946688569","3.854E-9"]},{"x":["0.20605850397","1.190E-9"],"rho":["2.0456997909","2.453E-9"],"pressure":["2.6155547715","6.218E-9"],"u":["1.0683670079","2.419E-9"],"transverse":["0.19654819984","3.637E-10"],"curl":["-1.8845912028","3.915E-9"]},{"x":["0.21374428582","1.248E-9"],"rho":["2.0473175337","2.546E-9"],"pressure":["2.6196931773","6.442E-9"],"u":["1.0524885716","2.535E-9"],"transverse":["0.1823051059","3.526E-10"],"curl":["-1.8216759721","3.882E-9"]},{"x":["0.22146305862","1.302E-9"],"rho":["2.0485759852","2.611E-9"],"pressure":["2.6229147295","6.723E-9"],"u":["1.0366761172","2.644E-9"],"transverse":["0.16848936443","3.376E-10"],"curl":["-1.7580284928","3.834E-9"]},{"x":["0.22921133037","1.357E-9"],"rho":["2.0494849989","2.705E-9"],"pressure":["2.6252429755","6.982E-9"],"u":["1.0209226607","2.753E-9"],"transverse":["0.15511653552","3.218E-10"],"curl":["-1.6937305887","3.819E-9"]},{"x":["0.2369858062","1.407E-9"],"rho":["2.0500534775","2.780E-9"],"pressure":["2.626699538","7.242E-9"],"u":["1.0052216124","2.814E-9"],"transverse":["0.14220062","2.936E-10"],"curl":["-1.628860673","3.748E-9"]},{"x":["0.24478336414","1.460E-9"],"rho":["2.050289461","2.916E-9"],"pressure":["2.6273042961","7.393E-9"],"u":["0.98956672829","2.910E-9"],"transverse":["0.12975415306","2.772E-10"],"curl":["-1.5634940837","3.697E-9"]},{"x":["0.25260103385","1.498E-9"],"rho":["2.0502002021","2.983E-9"],"pressure":["2.6270755429","7.611E-9"],"u":["0.97395206769","3.005E-9"],"transverse":["0.11778828689","2.518E-10"],"curl":["-1.4977033791","3.588E-9"]},{"x":["0.26043597769","1.546E-9"],"rho":["2.049792232","2.994E-9"],"pressure":["2.6260301216","7.792E-9"],"u":["0.95837195538","3.091E-9"],"transverse":["0.10631286414","2.310E-10"],"curl":["-1.4315586006","3.516E-9"]},{"x":["0.26828547399","1.591E-9"],"rho":["2.049071417","3.084E-9"],"pressure":["2.6241835451","8.019E-9"],"u":["0.94282094799","3.172E-9"],"transverse":["0.095336483159","2.113E-10"],"curl":["-1.3651275064","3.370E-9"]},{"x":["0.27614690191","1.633E-9"],"rho":["2.0480430072","3.175E-9"],"pressure":["2.6215500996","8.140E-9"],"u":["0.92729380383","3.255E-9"],"transverse":["0.084866556258","1.900E-10"],"curl":["-1.2984757817","3.256E-9"]},{"x":["0.28401772782","1.668E-9"],"rho":["2.0467116792","3.241E-9"],"pressure":["2.6181429362","8.382E-9"],"u":["0.91178545564","3.336E-9"],"transverse":["0.074909361788","1.692E-10"],"curl":["-1.2316672273","3.161E-9"]},{"x":["0.29189549287","1.710E-9"],"rho":["2.0450815728","3.311E-9"],"pressure":["2.6139741497","8.533E-9"],"u":["0.89629098575","3.409E-9"],"transverse":["0.065470090775","1.486E-10"],"curl":["-1.1647639306","2.936E-9"]},{"x":["0.29977780164","1.748E-9"],"rho":["2.0431563226","3.438E-9"],"pressure":["2.609054849","8.668E-9"],"u":["0.88080560329","3.485E-9"],"transverse":["0.056552888753","1.284E-10"],"curl":["-1.0978264217","2.835E-9"]},{"x":["0.30766231158","1.779E-9"],"rho":["2.0409390849","3.453E-9"],"pressure":["2.6033952177","8.838E-9"],"u":["0.86532462316","3.557E-9"],"transverse":["0.048160893313","1.100E-10"],"curl":["-1.0309138148","2.666E-9"]},{"x":["0.31554672318","1.817E-9"],"rho":["2.0384325614","3.516E-9"],"pressure":["2.5970045672","9.049E-9"],"u":["0.84984344636","3.633E-9"],"transverse":["0.040296267812","9.197E-11"],"curl":["-0.96408393962","2.473E-9"]},{"x":["0.32342877077","1.854E-9"],"rho":["2.0356390182","3.594E-9"],"pressure":["2.5898913828","9.184E-9"],"u":["0.83435754155","3.697E-9"],"transverse":["0.032960231638","7.522E-11"],"curl":["-0.89739346198","2.286E-9"]},{"x":["0.33130621372","1.885E-9"],"rho":["2.0325603023","3.715E-9"],"pressure":["2.582063364","9.385E-9"],"u":["0.81886242744","3.770E-9"],"transverse":["0.026153087337","5.928E-11"],"curl":["-0.83089799607","2.097E-9"]},{"x":["0.33917682802","1.921E-9"],"rho":["2.0291978546","3.759E-9"],"pressure":["2.5735274582","9.537E-9"],"u":["0.80335365605","3.832E-9"],"transverse":["0.019874244893","4.477E-11"],"curl":["-0.76465220948","1.904E-9"]},{"x":["0.34703839817","1.956E-9"],"rho":["2.0255527207","3.854E-9"],"pressure":["2.5642898902","9.748E-9"],"u":["0.78782679635","3.901E-9"],"transverse":["0.014122243384","3.099E-11"],"curl":["-0.69870992194","1.695E-9"]},{"x":["0.3548887092","1.983E-9"],"rho":["2.0216255582","3.936E-9"],"pressure":["2.554356186","9.966E-9"],"u":["0.7722774184","3.966E-9"],"transverse":["0.0088947702218","1.920E-11"],"curl":["-0.63312419884","1.473E-9"]},{"x":["0.36272553879","2.016E-9"],"rho":["2.0174166422","4.030E-9"],"pressure":["2.5437311926","1.013E-8"],"u":["0.75670107758","4.032E-9"],"transverse":["0.0041886781285","8.784E-12"],"curl":["-0.56794744036","1.256E-9"]},{"x":["0.37054664945","2.055E-9"],"rho":["2.0129258679","4.081E-9"],"pressure":["2.5324190935","1.023E-8"],"u":["0.74109329891","4.099E-9"],"transverse":["0","0"],"curl":["-0.50323146698","1.026E-9"]}],"inlet":{"x":["0.125","0"],"rho":["1","0"],"pressure":["0.5","0"],"u":["2.25","0"],"transverse":["0.375","0"],"curl":["-1.25","0"]},"motion":{"start":0.5,"end":1.0,"front":0.125,"wall":0.370546649454973,"heat":[0.08203125,0.01539528719738612,0.03079057439477224,0.046185861592158366,0.06158114878954448]}}, samples=data.samples, el=id=>document.getElementById(id);
+if(data.motion){
+  const m=data.motion, maximum=Math.max(...m.heat);
+  const rows=["衝撃熱","散逸 A","散逸 B","散逸 C","散逸 D"].map(name=>{
+    const row=document.createElement("div");
+    row.append(name,document.createElement("i"),document.createElement("b"));
+    el("heats").append(row); return row;
+  });
+  function sweep(){
+    const u=el("clock").valueAsNumber/100, t=(1-u)*m.start+u*m.end, scale=(t/m.end)**2;
+    const x=m.front*scale, q=m.wall*scale;
+    el("moment").textContent=t.toPrecision(6);
+    el("gas").style.marginLeft=(100*x/1.125)+"%";
+    el("gas").style.width=(100*(q-x)/1.125)+"%";
+    el("water").style.width=(100*.125/1.125)+"%";
+    el("bar").style.width=(100*(1-q)/1.125)+"%";
+    el("bar").style.backgroundSize="6.25% 100%";
+    el("xf").textContent=x.toPrecision(5); el("xq").textContent=q.toPrecision(5);
+    el("jac").textContent=(1-q).toPrecision(5);
+    const s=m.start/m.end, r=s+u*(1-s);
+    const sum6=x=>1+x+x*x+x**3+x**4+x**5;
+    const factor=u*sum6(s/r)*r**5/sum6(s);
+    rows.forEach((row,j)=>{
+      const amount=m.heat[j]*factor;
+      row.children[0].style.width=(maximum>0?100*amount/maximum:0)+"%";
+      row.children[1].textContent=amount.toPrecision(6);
+    });
+  }
+  el("clock").addEventListener("input",sweep); sweep();
+}
+function update(){
+  const key=el("field").value, i=Number(el("pick").value), y=samples.map(s=>Number(s[key][0]));
+  const lo=Math.min(...y), hi=Math.max(...y), start=Number(samples[0].x[0]), span=Number(samples.at(-1).x[0])-start;
+  const points=samples.map((s,j)=>[8+584*(Number(s.x[0])-start)/(span||1),155-145*(y[j]-lo)/(hi-lo||1)]);
+  const [a,b]=points[i];
+  el("path").setAttribute("points",points.map(p=>p.join(",")).join(" "));
+  el("probe").setAttribute("d","M"+a+" 4v157");
+  el("dot").setAttribute("cx",a); el("dot").setAttribute("cy",b);
+  el("peak").textContent="下流の範囲　"+lo+" 〜 "+hi;
+  el("left").textContent=data.inlet[key][0]; el("right").textContent=samples[0][key][0];
+  el("location").textContent=samples[i].x[0];
+  el("value").textContent=samples[i][key][0]; el("error").textContent=samples[i][key][1];
+}
+el("pick").addEventListener("input",update); el("field").addEventListener("change",update); update();
+</script></body></html>

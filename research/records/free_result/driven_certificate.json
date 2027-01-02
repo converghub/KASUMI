@@ -1,0 +1,32 @@
+{
+  "absoluteErrorUnit": "1e-16",
+  "heat": {
+    "damperA": 430278,
+    "damperB": 860556,
+    "damperC": 1290834,
+    "damperD": 1721112,
+    "shock": 0
+  },
+  "heatSum": 4302780,
+  "heatWindow": [
+    0.5,
+    1
+  ],
+  "overlappingIntervals": 205,
+  "polynomialsSha256": "22f236b80c9da20ea0fcfd04a315216a40d7aee55054a02639cbb5ed62efaeba",
+  "recordSha256": "6639743ecfa4f77d757618d22f3dd79a1f9dec1f57c9f2dba6363d3eebdfe072",
+  "sampleMax": {
+    "curl": 3505782,
+    "pressure": 16103878,
+    "rho": 6400186,
+    "transverse": 297432,
+    "u": 16000100,
+    "x": 8000050
+  },
+  "samples": 33,
+  "theorem": "Kasumi.FreeBoundary.Medium.Driven.box_two",
+  "wall": {
+    "b": 8000050,
+    "wallP": 16103882
+  }
+}
