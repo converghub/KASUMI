@@ -1855,3 +1855,108 @@ theorem	module	declaration
 88. A sign change after release	free_result	Kasumi.FreeBoundary.corrected_balance
 82. One load for every mesh	free_result	Kasumi.FreeBoundary.radial_continuum
 85. Shear and transported surfaces	free_result	Kasumi.FreeBoundary.shock_vortex
+95. Compression and release in a cylinder	medium_vf_gas	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_point_on
+97. Reading compression from a time	medium_rv_base	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.kernel_continuous
+97. Reading compression from a time	medium_rv_moment	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.weight_continuous
+97. Reading compression from a time	medium_rv_moment	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_rate
+97. Reading compression from a time	medium_rv_moment	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_moment
+97. Reading compression from a time	medium_rv_moment	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_zero_pos
+97. Reading compression from a time	medium_rv_moment	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_one_neg
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_good
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_rate
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_unique
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_five
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_accumulated
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_warmed
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_endpoint
+95. Compression and release in a cylinder	medium_rv_grid	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_bias
+96. The same zero on every mesh	medium_rv_grid_limit	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_error
+96. The same zero on every mesh	medium_rv_grid_limit	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_error_sharp
+96. The same zero on every mesh	medium_rv_grid_limit	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_limit
+96. The same zero on every mesh	medium_rv_grid_limit	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_total
+96. The same zero on every mesh	medium_rv_grid_limit	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.shifted_mechanical
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.interior_gas
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.physical_contact
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.storage_rate
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.excess_formula
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.released_formula
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.continuum_gap
+95. Compression and release in a cylinder	medium_rv_continuum	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.grid_gap
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_kernel
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_strictAntiOn
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_convergence
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_continuousOn
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_zero
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_tendsto
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_eq_zero_iff
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.moment_zero_range
+97. Reading compression from a time	medium_rv_range	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.existsUnique_moment_zero
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_continuous
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_rise
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_fall
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_root
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.delay_spec
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_iff
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.delay_eq
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.delay_range
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.delay_inverse
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.delay_fall
+97. Reading compression from a time	medium_rv_clock	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_signs
+98. A bound for timing errors	medium_rv_separation	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.separation_integral
+98. A bound for timing errors	medium_rv_separation	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.separation_kernel
+98. A bound for timing errors	medium_rv_separation	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_separation_precise
+98. A bound for timing errors	medium_rv_separation	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.normalized_separation
+99. A machine-checked time bracket	medium_rv_number_atan	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_one_value
+99. A machine-checked time bracket	medium_rv_number_atan	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.gap_one_reduced
+99. A machine-checked time bracket	medium_rv_number_atan	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.atan_residual_rate
+99. A machine-checked time bracket	medium_rv_number_atan	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.atan_enclosure
+99. A machine-checked time bracket	medium_rv_number	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.number_width
+99. A machine-checked time bracket	medium_rv_number	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.number_left
+99. A machine-checked time bracket	medium_rv_number	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.number_right
+99. A machine-checked time bracket	medium_rv_number	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.number_signs
+98. A bound for timing errors	medium_rv_inverse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.moment_spread
+98. A bound for timing errors	medium_rv_inverse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.inverse_ordered
+98. A bound for timing errors	medium_rv_inverse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.inverse_stability
+98. A bound for timing errors	medium_rv_inverse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.observation_error
+98. A bound for timing errors	medium_rv_inverse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.time_bracket
+96. The same zero on every mesh	medium_rv_system	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.field_signs
+96. The same zero on every mesh	medium_rv_system	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Rebound.compression
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.bias_eq
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.bias_rate
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.law_prefix
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.factor_cont
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.excess_pos
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.bias_end
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.bias_profile
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.profile_bound
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.profile_reversal
+93. A single reversal along a material path	medium_rv_parcels_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.profile_unique
+94. Particles that turn at different times	medium_rv_parcels	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.strict_integral
+94. Particles that turn at different times	medium_rv_parcels	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.integrated_profile
+94. Particles that turn at different times	medium_rv_parcels	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.continuum_profile
+94. Particles that turn at different times	medium_rv_parcels	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.continuum_reversal
+94. Particles that turn at different times	medium_rv_asynchronous	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.asynchronous_profiles
+94. Particles that turn at different times	medium_rv_asynchronous	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.asynchronous_reversal
+102. How many reversals can a sum have?	medium_rv_many_base	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_cons
+102. How many reversals can a sum have?	medium_rv_many_base	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.part_continuous
+102. How many reversals can a sum have?	medium_rv_many_base	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_continuous
+103. Attaining the bound at every size	medium_rv_flips	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.flip_pos
+103. Attaining the bound at every size	medium_rv_flips	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.flip_roots
+103. Attaining the bound at every size	medium_rv_flips	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.flip_stable
+103. Attaining the bound at every size	medium_rv_many_bounds	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.late_part
+103. Attaining the bound at every size	medium_rv_many_bounds	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.late_blend
+103. Attaining the bound at every size	medium_rv_many_bounds	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_lower
+103. Attaining the bound at every size	medium_rv_many_bounds	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_peak
+103. Attaining the bound at every size	medium_rv_many_bounds	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_past
+102. How many reversals can a sum have?	medium_rv_count	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.part_fraction
+102. How many reversals can a sum have?	medium_rv_count	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_fraction
+102. How many reversals can a sum have?	medium_rv_count	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_upper
+102. How many reversals can a sum have?	medium_rv_many_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.turn_energy_pos
+102. How many reversals can a sum have?	medium_rv_many_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.turn_cycle
+102. How many reversals can a sum have?	medium_rv_many_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.turn_bias
+102. How many reversals can a sum have?	medium_rv_many_path	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.blend_physical
+103. Attaining the bound at every size	medium_rv_attain	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.attained_flips
+103. Attaining the bound at every size	medium_rv_attain	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.sharp_reversals
+103. Attaining the bound at every size	medium_rv_capacity	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.capacity
+103. Attaining the bound at every size	medium_rv_capacity	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.three_changes
+96. The same zero on every mesh	free_result	Kasumi.FreeBoundary.heat_reversal

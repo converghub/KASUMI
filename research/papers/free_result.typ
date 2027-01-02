@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][A gas layer exchanges work with liquid and solid. Sections 81–92 give a sharp mesh error, distinguish two measures of shock heating and bound the time error for two pressure pulses.]
+#lead[Main result.][A gas exchanges work with liquid and solid. Sections 93–104 recover compression from a single reversal time and prove a sharp count of reversals when particles turn at different times.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -2125,3 +2125,278 @@ For two amplitudes and seven expansion points or one-sided extensions per amplit
 == Limit of the result
 The pressure pulses have no proved continuum limit here. The planar layer does not deform a solid. No argument transfers the mesh estimate of Section 83 to an arbitrary moving shock. The shear is transported without changing the normal pressure. General three-dimensional feedback with a free interface, shock selection and deformable solid still needs a solution class, existence and stability estimates for that class, and a computable bound for the spatial residual.
 #lead[Practical consequence.][A reliable comparison must identify the heat observable, the spatial model and the time representation. Changing any of the three can change a result even with an exact energy balance.]
+
+#sc(93, [A single reversal along a material path])
+A gas can keep producing heat while the difference between two readings changes sign. Let $v$ denote specific volume and $e$ specific internal energy along one particle. Take a constant $g=gamma-1>0$ and a continuous heating rate $q$. On $[0,T]$ assume
+$ v>0, quad e'=q-g e v'/v, quad q>=0. $
+Write $J=e(t)-(v(0)/v(t))^g e(0)$ for internal energy in excess of the reversible value, $Q=integral_0^t q(r) dif r$ for released heat and $b=J-Q$. Section 87 gives
+$ J(t)=integral_0^t (v(r)/v(t))^g q(r) dif r, quad b'(t)=-g J(t) v'(t)/v(t). $
+
+== When is there exactly one positive zero?
+Suppose $0<s<T$. Require $v'<0$ and $q>0$ on $(0,s)$, then $v'>0$ on $(s,T)$ and $v(T)>=v(0)$. In particular the volume recovers its initial value or exceeds it. No symmetry around the turn is required.
+#lead[Reversal theorem.][There is exactly one $tau in (s,T)$ with $J(tau)=Q(tau)$. The difference is positive on $(0,tau)$ and negative on $(tau,T]$. Both readings vanish initially.]
+#proof[Every positive prefix contains an interval of positive heating, so $J>0$ there. The derivative above makes $b$ strictly increasing up to $s$ and strictly decreasing afterwards. For $0<r<T$ the volume is below $v(T)$, and the kernel $(v(r)/v(T))^g-1$ is negative. Integrating against $q$ gives $b(T)<0$. Continuity and strict decrease give the claim.]
+The result uses only the first law along a path. A motion satisfying the momentum balance and compatible tractions must be supplied separately. We do this for one cylinder in Section 95.
+#tight[#ref(22)[The inverse problem for pressure traces has a long engineering history. J. A. Gatowski et al., #link("https://doi.org/10.4271/841359")[Heat Release Analysis of Engine Pressure Data] (1984), also consider heat transfer, crevices and fuel injection. Here a closed particle obeys the first law and the comparison is between an endpoint excess and the integral of its heat source.]]
+#verified("excess_pos", "bias_end", "bias_profile", "profile_unique")
+
+#sc(94, [Particles that turn at different times])
+Let $mu$ be a nonzero measure on a space of material labels. Each label $x$ has its own heat history, specific volume, exponent $g_x>0$ and turn $s_x$. Assume the conditions of Section 93 for almost every label. Consider
+$ B(t)=integral b_x (t) dif mu(x). $
+The zero of this integral need not occur at the zero of any particular particle.
+
+== An overlap condition
+Suppose there is a time $0<L<T$ with $s_x <= L$ and $b_x (L)>0$ almost everywhere. Thus the particles have turned by $L$ and their excesses still exceed the heat released. Require measurable readings at each time up to null sets and integrability of the two functions $x arrow.r b_x (s_x)$ and $x arrow.r b_x (T)$.
+#lead[One zero for a continuum of labels.][There is a unique $tau in (L,T)$ where $B$ vanishes. Its sign is positive on $(0,tau)$ and negative on $(tau,T]$. The condition holds in particular for a common turn with $L=s$.]
+#proof[The individual peaks and final values give one integrable bound $abs(b_x (t)) <= b_x (s_x)-b_x (T)$. Dominated convergence gives continuity. Each bias is positive through $L$ after the initial instant. From $L$ to $T$ almost every bias strictly decreases, so the integral does too. Its terminal sign is negative. Apply the intermediate value theorem.]
+
+The argument never differentiates the integral and needs no monotonicity of $B$ before $L$. The overlap condition is sufficient. Sections 102–104 show why positive heat and recovery of every volume alone cannot guarantee one zero.
+#verified("profile_bound", "continuum_reversal", "asynchronous_reversal")
+
+#sc(95, [Compression and release in a cylinder])
+Shift the radial clock of Section 81 by one. Put $u=t-1$, $S=1+c u^2$, $x=(X^2+Y^2)/(2S)$. The gas starts at radius $sqrt(1+c)$, reaches unit radius at $t=1$ and recovers its initial radius at $t=2$. For $c,kappa>0$ choose
+$ a>c/2+4 kappa c^2/3, quad K=a-c x+4 kappa c^2 u^3/3. $
+This condition keeps $K$ positive on $0<=x<=1/2$ and $t>=0$, including the compression phase. The gas density, velocity and normal pressure are
+$ rho=1/S, quad bold(v)=(c u X/S,c u Y/S,F(x)), quad P=K/S^2-2 kappa c u/S. $
+The axial profile $F$ may be any differentiable function. Its radial variation can carry vorticity. This variation does not enter the normal pressure in this model.
+
+== A matched external load
+Use the liquid and solid layers of Section 82. The exterior pressure is the signed load $P(u,1/2)-I(S)c-J_"shell" (S,c u)$, with the same inertia and resistance as before. The sleeve drive starts at physical time zero. This choice satisfies the local gas equations, normal interface motion, radial traction and sleeve laws throughout the cycle.
+#lead[Power balance.][Let $M$ be kinetic energy plus elastic storage. In the notation of Section 82 the instantaneous balance is $dot(M)+C+sum_(i=1)^5 B_i =-p_e c u+beta s (u_s+s)$. All five rates use the same interface radius.]
+For this load the continuum fields are constructed explicitly. Uniqueness is proved for the dynamics on each finite gas grid. No uniqueness assertion about the full continuum boundary problem is needed.
+#verified("interior_gas", "physical_contact", "storage_rate", "shifted_unique")
+
+#sc(96, [The same zero on every mesh])
+Use the per-radian energies of Section 82. Compare the internal energy $U$ against its reversible transport from the initial cylinder. Only the gas term in the five-channel ledger is replaced. The two readings are
+$ J(t) = U(t) - (1+c)/S U(0) = 2 kappa c^2 (1+u^3)/(3 S), $
+$ Q(t) = integral_0^t integral_0^sqrt (S(r)) kappa ("div" bold(v))^2 R dif R dif r
+       = 2 kappa c^2 integral_(-1)^u r^2/(1+c r^2) dif r . $
+Here $S(r)=1+c(r-1)^2$ uses physical time in the radial integral. Define $G(c,u)=(J-Q)/(2 kappa c^2)$. Its derivative is
+$ partial_u G = - (2c u(1+u^3))/(3(1+c u^2)^2). $
+Since $G(c,-1)=0$, the gap is positive through the turn. It is negative at $u=1$ by the integral above. On $u>0$ it strictly decreases, giving a unique positive-time reversal at $tau=1+D(c)$, with $0<D(c)<1$.
+
+== What survives spatial discretization
+Use $N>=1$ equal mass cells. On the unique solution for the matched initial state, the sum of the cell biases is exactly $J-Q$ for every forward time. Each of the five cumulative heats also agrees with its continuum integral. Neither statement requires a limit.
+#lead[An observable can be exact on an inaccurate grid.][Both thermodynamic and effective pressure have maximum absolute reconstruction error $c/(2N)$, attained at the axis at $t=1$. Yet every $N$ gives the same reversal time.]
+#block(height:110pt,width:100%,[
+  #let tick(t,y) = ((26+200*t)*1pt,(92 - 65*y)*1pt)
+  #for y in (0,0.5,1) {
+    place(top+left,line(start:tick(0,y),end:tick(2,y),stroke:0.5pt+rule))
+    place(top+left,dy:(86 - 65*y)*1pt,mini(str(y)))
+  }
+  #for t in (0,1,1.68780724,2) {
+    place(top+left,line(start:tick(t,0),end:tick(t,1.32),stroke:(paint:grey,thickness:0.4pt,dash:"dashed")))
+    place(top+left,dx:(23+200*t)*1pt,dy:94pt,mini(if t > 1 and t < 2 [ $tau$ ] else {str(t)}))
+  }
+  #let j(t) = (1+calc.pow(t - 1,3))/(1+calc.pow(t - 1,2))
+  #let q(t) = 3*(t - calc.pi/4 - calc.atan(t - 1).rad())
+  #for (f,col) in ((j,teal),(q,rust)) {
+    let pts = range(201).map(i=>tick(i/100,f(i/100)))
+    place(top+left,curve(curve.move(pts.first()),..pts.slice(1).map(p=>curve.line(p)),stroke:(paint:col,thickness:1.5pt)))
+  }
+])
+#caption[Figure 15.][Readings for $c=1$, divided by $J(1)$. The teal curve is $J$ and the rust curve is $Q$. The first vertical guide inside the graph marks the turn. At the second guide the bias vanishes, even though viscosity is still producing heat.]
+With the exact axial integral included, total gas energy on the grid is short by $c/(8N)$. The discrete equations here use continuous time.
+#verified("grid_gap", "heat_reversal", "shifted_limit", "shifted_total")
+
+#sc(97, [Reading compression from a time])
+Suppose the start and the turn are known. Can one recover the strength of the compression from a single measurement of $tau$? Put $u=tau-1$.
+#lead[Identifiability.][The map $c arrow.r D(c)$ is strictly decreasing on $c>0$. Its image consists exactly of $u>1/2$ satisfying $3-5u^2-2u^5>0$. For each such reading there is exactly one $c$.]
+The positive viscosity, initial pressure offset, axial profile and mesh count disappear from the equation for the zero. They cannot all be identified from it.
+
+== A monotone integral
+Define $M$ and $A$ on this page by
+$ M(c,u)=integral_(-1)^u ((r^2-u^2)r^2)/(1+c r^2) dif r, quad A(c,u)=(1+c u^2)M(c,u). $
+Then $G=c M/(1+c u^2)$. The integrand of $A$ has a useful decomposition,
+$ u^2(r^2-u^2) + (r^2-u^2)^2/(1+c r^2). $
+For fixed $u>0$ the integral decreases strictly with $c$. The second term is dominated by the polynomial $(r^2-u^2)^2$ and tends to zero except at $r=0$. Hence
+$ A(0,u)=(3-5u^2-2u^5)/15, $
+$ lim_(c arrow.r infinity) A(c,u)=u^2(1-3u^2-2u^3)/3. $
+The two strict endpoint signs give the stated image. Continuity gives existence. Since $G$ switches from positive to negative with increasing $u$, strict decrease of $A$ in $c$ also orders the zero times. No small-compression expansion enters this argument.
+#verified("gap_moment", "normalized_kernel", "delay_range", "delay_inverse", "delay_fall")
+
+#sc(98, [A bound for timing errors])
+The fractional decrease of the initial volume at the turn is $sigma(c)=1-S(1)/S(0)=c/(1+c)$, using physical time. While $c$ has no upper limit, $sigma$ is between zero and one.
+
+#lead[Global inverse estimate.][For every $c,d>0$,
+$ abs(sigma(c)-sigma(d)) <= 175 abs(D(c)-D(d)). $
+The constant is sufficient. We do not establish optimality.]
+
+== Separation in compression
+Take $c<=d$ and $u=D(d)<=v=D(c)$. Subtract the two integrands of $A$. On $-1<=r<=u$ both denominators are bounded by their values at $abs(r)=1$. Thus
+$ A(c,u)-A(d,u) >= (sigma(d)-sigma(c)) integral_(-1)^u r^2(r^2-u^2)^2 dif r. $
+The integral equals $4/175+(u^2-3/5)^2/3+8u^7/105$. In particular it stays away from zero throughout the admissible range.
+
+== Spread in time
+Since $A(d,u)=M(c,v)=0$, it remains to bound
+$ A(c,u)=(1+c u^2)(M(c,u)-M(c,v)). $
+Extending the first integral to $v$ adds a nonnegative tail. The difference of the kernels on this larger interval, multiplied by $1+c u^2$, is at most $v^2-u^2$ because $(1+c u^2)r^2<=1+c r^2$. Its integral is bounded by $(v+1)(v+u)(v-u)<=4(v-u)$. Combining the two estimates gives the result.
+If two candidates fit the same recorded time within $epsilon$ and $delta$, their fractional reductions differ by at most $175(epsilon+delta)$.
+#verified("normalized_separation_precise", "moment_spread", "inverse_stability", "observation_error")
+
+#sc(99, [A machine-checked time bracket])
+For $c=1$ the integral in Section 96 has primitive $r-arctan r$. Write $x=(1-u)/(1+u)$. For $0<=u<=1$,
+$ G(1,u)=(1+u^3)/(3(1+u^2))-(1+u)+pi/2-arctan x. $
+Near the zero, $x<0.19$. Let $P$ denote the alternating odd polynomial for the arctangent through degree 17. The derivative of $P(x)-arctan x$ is $x^18/(1+x^2)$. Integration from zero yields
+$ P(x)-x^19/19 <= arctan x <= P(x). $
+With rational bounds for $pi$, the proof checks both signs using exact arithmetic.
+#lead[Lean result.][The positive-time reversal for $c=1$ satisfies
+$ 1.68780724030480 < tau < 1.68780724030481. $
+The width is exactly $10^(-14)$.]
+
+== Inverting an observation
+The CAE program takes a rational time and an absolute uncertainty. It intersects that interval with the open range in Section 97 and bisects $sigma$ at both ends in reverse order. It evaluates $G$ by ball arithmetic with the primitive $r/c-arctan(sqrt(c)r)/(c sqrt(c))$. An unresolved sign stops the calculation after precision retries.
+#table(columns:(1.65fr,1fr,1fr),align:(left,right,right),inset:5pt,
+  [*Quantity*],[*Lower*],[*Upper*],
+  [Fractional reduction],[0.498983],[0.501015],
+  [Parameter $c$],[0.995940],[1.004069],
+  [Peak error, $N=64$],[0.0077807],[0.0078443],
+)
+#caption[Example.][Midpoint reading $1.687807240304805$ with uncertainty $10^(-4)$. Bounds are rounded outwards. The program uses FLINT independently of the Lean proof. An interval reaching $tau=1.5$ from above gives no finite upper bound for $c$.]
+#verified("gap_one_reduced", "atan_enclosure", "number_signs", "time_bracket")
+
+#sc(100, [A refinement test with two pressure pulses])
+The matched load of Section 95 was chosen for the exact motion. To test the sensitivity to spatial resolution with a specified input, return to the initially stationary gas of Section 88. Use the two exterior pressures $1+A sin^2 (pi t)$ through time one and unity afterwards. All meshes share the same input and shell parameters. The inverse law in Section 97 does not apply.
+
+== Detecting a change of sign
+We integrate the gas, two material layers and accumulated work with classical fourth-order Runge–Kutta and compensated state updates. The code evolves $K_i-K_i (0)$ directly. On $[1,2]$ a cubic Hermite interpolant matches both the bias and its rate from Section 88 at each end of each step. We search all intervals, including those with the same sign at both ends.
+#let refined = json("../records/free_result/pulse_refine.json").cases
+#let time-row(i) = {
+  let a = refined.at(0).rows.at(i)
+  let b = refined.at(1).rows.at(i)
+  ([#a.cells], [#a.steps], [#calc.round(a.zero,digits:9)], [#calc.round(b.zero,digits:9)])
+}
+#table(columns:(1fr,1fr,1.45fr,1.45fr),align:(right,right,right,right),inset:6pt,
+  [*Cells*],[*Steps*],[*$A=0.6$*],[*$A=-0.3$*],
+  ..range(6).map(time-row).flatten(),
+)
+#caption[Table.][Time of the single interpolated zero after release. Steps cover the full interval $[0,2]$. The sign changes from positive to negative for compression and from negative to positive for the opposite pulse.]
+#block(height:114pt,width:100%,[
+  #for (i,r) in refined.enumerate() {
+    let x = 14+222*i
+    let a = r.rows.first().zero
+    let d = r.rows.last().zero - a
+    let pt(j) = ((x+39*j)*1pt,(86 - 67*(r.rows.at(j).zero - a)/d)*1pt)
+    for j in (0,5) {
+      let (_,y) = pt(j)
+      place(top+left,dy:y,line(start:(x*1pt,0pt),length:195pt,stroke:0.55pt+rule))
+    }
+    let col=if i==0 {rust} else {teal}
+    for j in range(6) {
+      let (u,v)=pt(j)
+      if j>0 {
+        place(top+left,line(start:pt(j - 1),end:pt(j),stroke:1.25pt+col))
+      }
+      place(top+left,dx:u - 2.7pt,dy:v - 2.7pt,circle(radius:2.7pt,fill:col))
+      place(top+left,dx:u - 6pt,dy:91pt,mini(str(r.rows.at(j).cells)))
+    }
+    place(top+left,dx:(x+2)*1pt,dy:0pt,mini(if i==0 [Compression, +60%] else [Release, −30%]))
+  }
+])
+#caption[Figure 16.][Time of reversal by number of cells. Each panel spans the interval between its first and last times in the table. Lines connect observations. No fitted limit is used.]
+Each fine run was paired with a computation using half as many steps. Across all twelve pairs the largest absolute change in the zero time was below $8 times 10^(-15)$. The two eight-cell times and slopes lie in the separate enclosures of Section 90. The larger meshes have no such enclosure here.
+#lead[Mesh dependence.][Changing from eight to 256 cells moves the crossing by about 0.0126 and 0.0170 time units. Reducing the time step alone cannot measure this effect.]
+
+#sc(101, [How the five heat readings change])
+For the same two pressure pulses, compare the heat accumulated by time two. The drive is unchanged, so the external slip contribution is prescribed. The other four respond to the computed gas and interface motion.
+#let heat-row(k) = {
+  let h(i,j) = calc.round(refined.at(i).rows.at(j).heat.at(k),digits:8)
+  ([#h(0,0)], [#h(0,5)], [#h(1,0)], [#h(1,5)])
+}
+#set text(size:11.6pt)
+#table(columns:(1.28fr,1fr,1fr,1fr,1fr),align:(left,right,right,right,right),inset:4pt,
+  [*Mechanism*],[*+60%, 8*],[*+60%, 256*],[*−30%, 8*],[*−30%, 256*],
+  [Gas bulk],..heat-row("bulk"),
+  [Liquid drag],..heat-row("drag"),
+  [Liquid strain],..heat-row("liquid"),
+  [Solid strain],..heat-row("solid"),
+  [Slip],..heat-row("slip"),
+)
+#set text(size:12.65pt)
+#caption[Table.][Per radian and unit axial length. The column headings give the peak pressure change relative to the initial value and the number of gas cells.]
+== Three separate checks
+The gas stores the heat from volume viscosity. Its change in internal energy equals compression work plus this heat. The mechanical equation loses both terms and all four other heats. Adding the two equations leaves only the latter four heats on the loss side. We checked these three balances at every accepted time on both step sizes.
+Across all 24 runs, the largest absolute residual was below $1.23 times 10^(-15)$ and the smallest gas cell volume at any Runge–Kutta stage exceeded $0.00123$. All five cumulative heats were nondecreasing at the recorded steps.
+
+== Interpretation
+The first four terminal heats fall on each doubling in this experiment. These comparisons concern binary64 calculations. A small residual cannot certify the spatial error or the location of a zero in the continuum. For the eight-cell problem, the validated computation in Sections 89–91 supplies additional information about the exact trajectory in time.
+
+#sc(102, [How many reversals can a sum have?])
+Consider $n>=1$ equal-mass particles with positive turn times $s_i$. Prescribe the following histories with $g=1$ and specific heating rate $q=1$,
+$ v_s (t)=1+(t-s)^2, quad e_s (t)=(1+t+((t-s)^3+s^3)/3)/v_s (t). $
+The identity $(v_s e_s)'=v_s$ gives the first law. Energy stays positive. For $T>=2 max_i s_i$ all volumes have recovered and each particle meets the hypotheses of Section 93. The individual bias has the simple form
+$ b_s (t)= e_s (t) - (v_s (0))/(v_s (t)) e_s (0) - t
+  = (t^2(s-2t/3))/(1+(t-s)^2). $
+Its single positive zero is $3s/2$. What can happen when the turn times are far apart?
+
+#lead[Sharp count.][For this family the sum $B(t)=sum_i b_(s_i) (t)$ has at most $2n-1$ distinct positive zeros, counting contacts as well as crossings. For every $n$ there are admissible histories attaining the bound with strict sign changes.]
+
+== The upper bound
+Remove $t^2$ and multiply by the product of the $n$ positive quadratic denominators. Each summand has a linear numerator and $n-1$ remaining quadratic factors. The resulting polynomial has degree at most $2n-1$. It is strictly negative for sufficiently large $t$, so it cannot vanish identically. The real root bound gives the result even if turn times coincide.
+The specific volume, heat and energy in this construction are prescribed histories. No pressure or force causing these histories in a spatially connected gas is assumed to exist.
+#tight[#ref(23)[A related degree count occurs in the #link("https://sites.stat.washington.edu/jaw/COURSES/580s/581/LECTNOTES/ch4-rev1.pdf#page=19")[Cauchy location likelihood equation, Example 3.4]. Half its score at $t$ sums $(s_i-t)/v_(s_i) (t)$. The heating signal $B(t)/t^2$ adds the positive term $(t/3) sum_i 1/v_(s_i) (t)$. The degree argument is classical. Attainment here must also respect the first law and the recovery time of every particle.]]
+#verified("turn_cycle", "turn_energy_pos", "blend_physical", "blend_upper")
+
+#sc(103, [Attaining the bound at every size])
+Start with a particle turning at one. Its bias is positive at one and negative at two. Suppose $m$ particles give $2m$ strictly alternating samples, the last negative at $T$, and every turn is at or before $T/2$.
+
+== Adding a late turn
+At each fixed sample time $t$, the contribution $b_s (t)$ of one more particle tends to zero as $s$ tends to infinity. Finitely many strict signs therefore persist. Take $s>T$ sufficiently large to preserve all of them and also require $s>3m$.
+At $t=s$ the new contribution equals $s^3/3$, whereas the sum from the earlier particles is at least $-m s^2$. Thus the total is positive. At $2s$ every term is strictly negative. These two samples extend the alternating list and restore the terminal volume condition.
+#lead[Conclusion.][Induction gives $2n$ positive sample times. The intervening open intervals are disjoint and each contains a root. The upper bound forces exactly one root in each interval and excludes every additional positive zero.]
+#verified("late_part", "flip_stable", "blend_lower", "attained_flips", "flip_roots", "capacity")
+
+== Two particles already suffice
+For turns at 1 and 12, Lean verifies alternating signs at $1,2,12,24$. The three roots are enclosed below using rational polynomial arithmetic. The formal sign proof and the numerical isolation use separate implementations.
+#table(columns:(1fr,1.3fr,1.3fr),align:(center,right,right),inset:5pt,
+  [*Direction*],[*Lower*],[*Upper*],
+  [$+ arrow.r -$],[1.735691791],[1.735691792],
+  [$- arrow.r +$],[4.393673128],[4.393673129],
+  [$+ arrow.r -$],[16.620635079],[16.620635080],
+)
+#block(height:112pt,width:100%,[
+  #let f(s,t) = (s - 2*t/3)/(1+(t - s)*(t - s))
+  #for (x,a,b,scale) in ((14,0,6,63),(235,6,24,15)) {
+    let pt(t,y) = ((x+196*(t - a)/(b - a))*1pt,(66 - scale*y)*1pt)
+    place(top+left,line(start:pt(a,0),end:pt(b,0),stroke:0.65pt+grey))
+    for i in range(200) {
+      let t = a+(b - a)*i/200
+      let u = a+(b - a)*(i+1)/200
+      let y = f(1,t)+f(12,t)
+      let v = f(1,u)+f(12,u)
+      let segment(a,b,z) = place(top+left,line(start:a,end:b,stroke:(paint:if z>0 {rust} else {teal},thickness:1.45pt)))
+      if y*v < 0 {
+        let mid = pt(t+(u - t)*y/(y - v),0)
+        segment(pt(t,y),mid,y)
+        segment(mid,pt(u,v),v)
+      } else {
+        segment(pt(t,y),pt(u,v),y+v)
+      }
+    }
+    for t in (a,a+(b - a)/3,a+2*(b - a)/3,b) {
+      let (u,v)=pt(t,0)
+      place(top+left,dx:u - 4pt,dy:92pt,mini(str(t)))
+    }
+  }
+])
+#caption[Figure 17.][Values of $B(t)/t^2$ on successive time intervals, with different vertical scales. At zero we plot the continuous extension. Rust and teal indicate positive and negative values on the interpolated lines.]
+#verified("three_changes", "sharp_reversals")
+
+#sc(104, [An agreement without a sign change])
+Take five turns at $s=2$ and four at $s=11$. Clearing the two distinct denominators gives
+$ B(t)=(-6 t^2(t-4)^2(t-15))/((1+(t-2)^2)(1+(t-11)^2)). $
+At four the readings agree without changing order. At fifteen they cross. A detector that only compares signs at adjacent sample points can miss the first event entirely.
+
+== Resolving the double root
+The offline calculator forms a polynomial over the rationals. It divides by the greatest common divisor with the derivative, counts distinct roots using Sturm variations and subdivides until each interval contains one root. It keeps split points off the roots and compares the original signs at both ends.
+#table(columns:(1.5fr,1fr,1fr),align:(left,right,right),inset:5pt,
+  [*Later group*],[*Contacts*],[*Crossings*],
+  [$11-10^(-20)$],[0],[1],
+  [$11$],[1],[1],
+  [$11+10^(-20)$],[0],[3],
+)
+#caption[Exact rational inputs.][For the last case the two roots near time four are about $1.27 times 10^(-10)$ apart. The interval width used for classification is at most $10^(-15)$. This computation is separate from the Lean root-count theorem.]
+
+== What a recorded time can tell us
+The matched cylinder identifies a compression from a single event. The history class of Section 94 ensures one event without identifying a unique motion. In the last example even the number of events is sensitive to the inputs. Inferring a pressure field or five separate heat histories from a single unrestricted crossing time would need further measurements and a stability estimate for the selected solution class.
+#tight[#ref(24)[M. Eberl, #link("https://isa-afp.org/entries/Sturm_Sequences.html")[Sturm’s Theorem], Archive of Formal Proofs (2014). Our rational computation uses the classical algorithm.]]

@@ -34,6 +34,9 @@ import medium_vf_particles
 import medium_vf_shock_entropy
 import medium_vf_history_link
 import medium_vf_taylor_chain
+import medium_rv_system
+import medium_rv_asynchronous
+import medium_rv_capacity
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -649,6 +652,44 @@ theorem shock_vortex {M κ : ℝ} {F : Profile2} (hM : 1 < M) (hκ : 0 < κ)
     bulk_strict hM,fun _ _ h b => ⟨(spatial_deltas hM h b).1,
       (spatial_deltas hM h b).2,entropy_delta hM h b⟩⟩
 
+open Feedback.Rebound
+
+/-- One time for the reversal in the continuum and on every finite grid.
+The pressure error can attain its positive uniform bound in the same cycle. -/
+theorem heat_reversal {d : LoadModel} {c a κ β : ℝ} {F : ℝ → ℝ}
+    (hd : ShellPositive d) (hb : 0 < d.b) (hc : 0 < c) (ha : c/2+4*κ*c^2/3 < a)
+    (hk : 0 < κ) (hβ : 0 ≤ β) (hF : Differentiable ℝ F) (s : ℝ) :
+    (∀ t : ℝ, 0 ≤ t →
+      (∀ X Y Z, X^2 + Y^2 ≤ Radial.scale c (t-1) → GasPoint c a κ F (t-1) X Y Z) ∧
+      (∀ X Y, X^2 + Y^2 = Radial.scale c (t-1) → GasWall c a κ (t-1) X Y) ∧
+      (let Q := fun r => Radial.scale c (r-1)
+       let H := fun r => c*(r-1)
+       let P := effective c a κ (t-1) (1/2)
+       ∃ T U, LoadBalance d (Q t) (H t) c P (P - Radial.exterior d c a κ (t-1)) T U ∧
+         ShellLocal d Q H t c T U ∧ SleeveLaws d (Q t) β s t) ∧
+      HasDerivAt (Rebound.storage d c a κ β s F)
+        (-Radial.exterior d c a κ (t-1)*(c*(t-1))+β*s*(sleeveSpeed d β s t+s)-
+         gasCompression c a κ (t-1) - ∑ i, powers d c κ β s (t-1) i) t) ∧
+    (∀ t : ℝ, 0 < t → ∀ Z, Crossing (Rebound.excess c a κ t - released c κ F t Z)
+      (1 + Rebound.delay c) t) ∧
+    (∀ n : ℕ, let S := shifted n hd hb hc hk.le a
+      let z := Rebound.state n c a κ
+      Evolution S (z 0) β s z ∧ (∀ y, Evolution S (z 0) β s y → EqOn y z (Ici 0)) ∧
+      (∀ t i, accumulated S β s z t i = ∫ r in (0:ℝ)..t, powers d c κ β s (r-1) i) ∧
+      (∀ t : ℝ, 0 < t → ∀ Z,
+        HeatPath.bias S (z 0) z t t = Rebound.excess c a κ t - released c κ F t Z ∧
+        Crossing (HeatPath.bias S (z 0) z t t) (1 + Rebound.delay c) t) ∧
+      |Feedback.pressure S (z 1) 0 - effective c a κ 0 0| = c*Radial.step n) := by
+  refine ⟨fun t ht => ⟨fun _ _ Z h => interior_gas hc ha hk.le hF ht h Z,
+    fun _ _ h => gas_wall hc a κ (t-1) h, physical_contact hd hb hc a κ β s t,
+    Rebound.storage_rate hd hc hF.continuous a κ β s t⟩,
+    fun _ ht => field_signs hc hk a F ht, fun n => ?_⟩
+  have h := shifted_unique n hd hb hc ha hk.le hβ s
+  refine ⟨h.1,h.2,shifted_accumulated n hd hb hc hk.le a β s,fun t ht Z => ?_,
+    (shifted_error_sharp n hd hb hc hk.le a).1⟩
+  have he := grid_gap n hd hb hc hk.le a F ht.le Z
+  exact ⟨he, he.symm ▸ field_signs hc hk a F ht Z⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -684,3 +725,4 @@ end
 #print axioms Kasumi.FreeBoundary.corrected_balance
 #print axioms Kasumi.FreeBoundary.radial_continuum
 #print axioms Kasumi.FreeBoundary.shock_vortex
+#print axioms Kasumi.FreeBoundary.heat_reversal

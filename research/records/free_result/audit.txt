@@ -1,7 +1,7 @@
-source-sha256 2c60b179fdd3bdb8f5fe84260f8c74e9dc221b7efe05238039ce9f368f9e4964
+source-sha256 1954339205d814b3eaee08bc18aa6621af849c4ca9975c4721d8e09eed2f6559
 Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
-Named source theorems 2216
+Named source theorems 2321
 AXIOMS #[propext, Quot.sound, Classical.choice]
-AUDIT modules=387 safe=7059 theorems=4616 skipped_nonproofs=1176 identical_theorem_copies=59
-KERNEL modules=387 safe=7059 theorems=4616 skipped_nonproofs=1176 identical_theorem_copies=59
+AUDIT modules=409 safe=7268 theorems=4781 skipped_nonproofs=1188 identical_theorem_copies=62
+KERNEL modules=409 safe=7268 theorems=4781 skipped_nonproofs=1188 identical_theorem_copies=62

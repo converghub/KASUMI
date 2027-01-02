@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1856
+    new_count = 1961
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -518,6 +518,41 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_vf_taylor": ("medium_fb_system",),
         "medium_vf_tube": ("medium_vf_taylor",),
         "medium_vf_taylor_chain": ("medium_vf_tube",),
+        "medium_rv_base": ("medium_vf_radial",),
+        "medium_rv_moment": ("medium_rv_base",),
+        "medium_rv_grid": (
+            "medium_vf_grid_energy",
+            "medium_vf_radial",
+            "medium_vf_history_link",
+        ),
+        "medium_rv_grid_limit": ("medium_rv_grid",),
+        "medium_rv_continuum": ("medium_rv_moment", "medium_rv_grid_limit"),
+        "medium_rv_range": ("medium_rv_base",),
+        "medium_rv_clock": ("medium_rv_moment", "medium_rv_range"),
+        "medium_rv_separation": ("medium_rv_range",),
+        "medium_rv_number_atan": ("medium_rv_moment",),
+        "medium_rv_number": ("medium_rv_number_atan",),
+        "medium_rv_inverse": (
+            "medium_rv_clock",
+            "medium_rv_separation",
+            "medium_rv_number",
+        ),
+        "medium_rv_system": ("medium_rv_continuum", "medium_rv_inverse"),
+        "medium_rv_parcels_path": ("medium_vf_history",),
+        "medium_rv_parcels": ("medium_rv_parcels_path",),
+        "medium_rv_asynchronous": ("medium_rv_parcels",),
+        "medium_rv_many_base": ("medium_rv_parcels_path",),
+        "medium_rv_flips": ("medium_rv_many_base",),
+        "medium_rv_many_bounds": ("medium_rv_many_base",),
+        "medium_rv_count": ("medium_rv_many_base",),
+        "medium_rv_many_path": ("medium_rv_many_base",),
+        "medium_rv_attain": (
+            "medium_rv_flips",
+            "medium_rv_many_bounds",
+            "medium_rv_count",
+            "medium_rv_many_path",
+        ),
+        "medium_rv_capacity": ("medium_rv_attain",),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -555,8 +590,72 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_vf_shock_entropy",
             "medium_vf_history_link",
             "medium_vf_taylor_chain",
+            "medium_rv_system",
+            "medium_rv_asynchronous",
+            "medium_rv_capacity",
         ),
     }
+
+    def test_refinement(self):
+        """Section 100 is a mesh experiment, with an enclosure only for N = 8."""
+        data = json.loads((self.records / "pulse_refine.json").read_bytes())
+        archive = json.loads((self.records / "feedback_verified.json").read_bytes())
+        self.assertEqual(data["referenceTicks"], archive["ticks"])
+        self.assertEqual(data["window"], [1, 2])
+        self.assertEqual(data["heatTime"], 2)
+        for case, ref, shift in zip(
+            data["cases"], archive["cases"], (0.0126, 0.0170), strict=True
+        ):
+            self.assertEqual(case["amplitude"], ref["amplitude"])
+            rows = case["rows"]
+            self.assertEqual([r["cells"] for r in rows], [8, 16, 32, 64, 128, 256])
+            self.assertAlmostEqual(rows[-1]["zero"] - rows[0]["zero"], shift, places=4)
+            [event] = ref["postPulseZeros"]
+            for name, key in (("zero", "time"), ("rate", "rate")):
+                lo, hi = event[key]
+                self.assertTrue(lo <= Q(rows[0][name]) * archive["ticks"] <= hi)
+            for r in rows:
+                self.assertEqual(r["steps"], max(32768, r["cells"] ** 2))
+                self.assertEqual("reference" in r, r["cells"] == 8)
+                self.assertEqual(r["direction"], event["direction"])
+                change = r["stepHalving"]
+                self.assertTrue(0 <= change["absZeroShift"] < 8e-15)
+                self.assertTrue(0 <= change["absRateShift"] < 2.63e-14)
+                self.assertGreater(
+                    min(r["minVolume"], change["coarseMinVolume"]), 0.00123
+                )
+                for residual in (r["maxAbsResidual"], change["coarseMaxAbsResidual"]):
+                    self.assertEqual(set(residual), {"total", "internal", "mechanical"})
+                    self.assertTrue(all(0 <= v < 1.23e-15 for v in residual.values()))
+                self.assertEqual(r["heat"]["slip"], 0.375)
+
+    def test_turn_records(self):
+        """Check the rounded article intervals with the exact parcel functions."""
+        text = (self.records / "rebound.html").read_text()
+        sets = json.loads(re.search(r"const mixes=(.+);", text)[1])
+        self.assertEqual([len(r["events"]) for r in sets], [1, 3, 5, 2, 1, 3])
+        for case in sets:
+            turns = list(map(Q, case["turns"]))
+            self.assertEqual(Q(case["end"]), 2 * max(turns))
+            self.assertLessEqual(len(case["events"]), 2 * len(turns) - 1)
+            last = Q(0)
+            for e in case["events"]:
+                a, b = map(Q, e["time"])
+                self.assertTrue(last <= a < b <= Q(case["end"]))
+                self.assertLessEqual(b - a, Q("1e-15"))
+                for t, k in [(a, "before"), (b, "after")]:
+                    value = sum((3 * s - 2 * t) / (1 + (t - s) ** 2) for s in turns)
+                    self.assertGreater(value * e[k], 0)
+                last = b
+        for event, lo in zip(
+            sets[1]["events"],
+            ["1.735691791", "4.393673128", "16.620635079"],
+            strict=True,
+        ):
+            a, b = map(Q, event["time"])
+            self.assertTrue(Q(lo) < a < b < Q(lo) + Q("1e-9"))
+        self.assertEqual([e["kind"] for e in sets[3]["events"]], ["touch", "crossing"])
+        self.assertEqual(sets[3]["turns"], ["2"] * 5 + ["11"] * 4)
 
     def test_verified_pulses(self):
         """Check the outward roundings in Sections 88, 90 and 91 as rationals."""
