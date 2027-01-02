@@ -49,6 +49,24 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 局所圧縮を含む水槽を調べる
+
+[保存した65時刻の立体表示](../research/records/free_result/swell.html)では、視点を回転して水面と水中の球を追い、5項の累積加熱・可逆圧縮・収支残差を比較できます。下のコマンドは `kasumi-cae` で実行します。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.swell --mach 2 --time 2 --steps 4096 --out build/swell
+build/runtime/bin/python -B -m solvers.swell_view < build/swell/swell.json > build/swell/index.html
+open build/swell/index.html
+build/runtime/bin/python -B -m solvers.swell_gain --upstream 1 1 --downstream 1.99 2.01
+build/runtime/bin/python -B -W error -m unittest tests.test_swell tests.test_swell_gain tests.test_swell_view
+```
+
+- 初期の相対法線マッハ数は1超で指定します。段数は64の正の倍数です。数値積分は固定刻みで、全段の端点で体積比と移動座標系のエネルギー上限を検査します。大きい刻みで失敗した場合は段数を増やします。
+- [第46〜54節の証明](../research/records/free_result/README.md#局所圧縮と5種類の加熱)は局所的な圧縮・せん断・流体の横運動を含む指定の変形族を対象にします。マッハ2・時刻2の規定例で小数6桁に丸めた終端11成分について、場と熱の誤差上限をLeanで検査しました。上限は粗く、表示用の近似や任意の設定での数値精度は含みません。
+- `swell_gain` は定速平面衝撃波を挟む渦度成分の下限・上限を両側で受け取ります。比熱比2、上流密度・音速1を仮定し、整数平方根で外向きに丸めます。上流がゼロを含む場合や、比の区間全体が1超3未満に収まらない場合は推定を拒否します。
+- 画面下段は各時刻の入口速度を固定した気体の解析解です。水槽内を衝撃波が進む三次元非定常計算は含みません。
+
 ## 無限個の横変形が入口の圧縮に与える影響
 
 [17時刻の比較画面](../research/records/free_result/mixed.html)から、水中の弾性球、自由界面、5種の累積加熱、誤差上限を確認できます。下のコマンドは `kasumi-cae` で実行します。

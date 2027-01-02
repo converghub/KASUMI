@@ -26,6 +26,8 @@
 
 ## 三次元の自由界面と変形固体
 
+**水槽の各点で体積が変わっても、有限時刻で潰れない条件を証明しました。** [圧縮・せん断と5種類の熱を表示](records/free_result/swell.html)し、[第46〜54節](records/free_result/README.md#局所圧縮と5種類の加熱)で、13変数への帰着、丸めた数値と連続解の誤差、別の定速気体衝撃波における渦度比からの加熱率の復元を示しました。水槽の総体積は一定です。非定常の衝撃波との一体化には下流の空間構造が必要です。
+
 **無限次元でも、物質の質量だけで全時間の一意解を持つ条件を証明しました。** [統合論文の第36〜45節](output/pdf/free_result.pdf#page=36)では、許される圧縮荷重を質量作用素の像で判定し、追加慣性をゼロにした極限、全物質点の位置・速度・勾配の誤差を評価します。[横運動の有無を比較](records/free_result/mixed.html)すると、マッハ数2の実証例で5項の加熱がどれだけ変わるか確認できます。[大域解の仮定と検証範囲](records/free_result/README.md#追加慣性なしで無限個の流体モードを動かす)は体積を保存する物質写像と入口圧縮のモデルに対応します。
 
 **通常の物質質量だけで解が成立する条件を証明しました。** [水面の反転と5つの加熱量を比較](records/free_result/duo.html)できます。[第29〜35節](records/free_result/README.md#追加慣性を外せる条件と水面の反転)では、固定した滑らかな変位表現で、初期圧縮マッハ数を指定した近傍の全ての荷重に解がある条件を示しました。二自由度の数値例では追加慣性ゼロを含む4条件を独立検査しました。
@@ -38,7 +40,7 @@
 
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全45ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L81) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全54ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L84) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 
