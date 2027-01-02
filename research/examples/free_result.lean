@@ -27,6 +27,7 @@ import medium_ann_minimax
 import medium_ann_optimum
 import medium_ann_record
 import medium_ann_heatrecord
+import medium_fb_system
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -536,6 +537,33 @@ theorem certified_ring :
     fun u hu => Annulus.field_error h.layer h.chart u hu t ht⟩
   apply h.link <;> first | exact ht | norm_num
 
+open Annulus.Feedback
+
+/-- The outer pressure is an input. The gas traction is an output of the
+same evolution as both material regions, for any positive finite cell count. -/
+theorem pressure_feedback {n : ℕ} (S : Feedback.Model n) {u : Phase n}
+    (hu : u.1 = 0) (hi : u ∈ admissible n) {β : ℝ} (hb : 0 ≤ β) (s : ℝ) :
+    ∃ x, Evolution S u β s x ∧ ∀ y, Evolution S u β s y → EqOn x y (Ici 0) := by
+  obtain ⟨x,hx⟩ := forward S u β s hu hi hb
+  exact ⟨x,hx,fun _ => forward_unique S u β s hx⟩
+
+/-- Every observation time on one trajectory, any number of gas cells,
+and either sign of the pressure pulse. -/
+theorem pulse_experiment (n : ℕ) {a : ℝ} (ha : -1 < a) :
+    ∃ x, Evolution (standard n a) (seed n) (3/4) (1/2) x ∧
+    ∀ T : ℝ, 1/2 ≤ T → ∀ t ∈ Icc 0 T, Caps a x T t ∧
+      ∀ (r : ℝ) (y : Fin 5 → ℝ),
+        |r - Real.sqrt (Feedback.q (x t))| ≤
+          deviation (Real.sqrt (lowQ a)) (Real.sqrt (highQ a)) r ∧
+        ∀ i, |y i - accumulated (standard n a) (3/4) (1/2) x t i| ≤
+          deviation (floors t i) (limits n a t i) (y i) := by
+  obtain ⟨x,hx,_⟩ := pressure_feedback (standard n a) (by rfl) (seed_good n)
+    (show (0:ℝ) ≤ 3/4 by norm_num) (1/2)
+  refine ⟨x,hx,?_⟩
+  intro T hT t ht
+  have path := hx.allTime T (ht.1.trans ht.2)
+  exact ⟨caps ha hT path ht,reading_error ha hT path ht⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -566,3 +594,5 @@ end
 #print axioms Kasumi.FreeBoundary.cylindrical_contact
 #print axioms Kasumi.FreeBoundary.optimal_sensor
 #print axioms Kasumi.FreeBoundary.certified_ring
+#print axioms Kasumi.FreeBoundary.pressure_feedback
+#print axioms Kasumi.FreeBoundary.pulse_experiment

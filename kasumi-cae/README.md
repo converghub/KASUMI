@@ -49,6 +49,42 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 外圧を変えて気液面を動かす
+
+[断面と時系列を開く](../research/records/free_result/feedback.html)には HTML を保存してブラウザで開きます。**加圧**と**減圧**を切り替え、時刻1で外圧が元に戻った後の中心圧と液面を比較できます。断面を押すとセルの熱力学圧力、粘性を含む有効圧、体積を表示します。「絶対誤差上限」は、標準条件の解が取り得る範囲を使った保守的な値です。
+
+`kasumi-cae` で `make setup` を実行してから、次のように再現できます。
+
+```sh
+build/runtime/bin/python -m solvers.feedback
+build/runtime/bin/python -m solvers.feedback_certificate < build/feedback/feedback.json > build/feedback/limits.json
+build/runtime/bin/python -m solvers.feedback_view
+open build/feedback/index.html
+```
+
+### 任意の時刻歴と初期状態で走らせる
+
+外圧だけを指定すれば内圧も運動に応じて変わります。以下は3層の気体と連続体の液体・弾性固体を使う例です。量は無次元で、仕事と熱量は単位角・単位軸長当たりです。
+
+```python
+from math import cos, sqrt
+from solvers.feedback import Model
+
+model = Model(cells=3, interior_masses=(0.2, 0.08), kappa=(0, 0.02, 0.015))
+initial = ((0.5, 0.8, 1.1), (0.03, -0.07, 0.12), (0.05, 0.02, 0.025))
+steps, rows = model.refined(
+    pressure=lambda t: 0.1 - 0.4*cos(1.3*t),
+    initial=initial, duration=0.5, steps=128,
+)
+print(steps, sqrt(rows[-1]["Q"][-1]), rows[-1]["heat"])
+```
+
+- `initial=(Q,H,K)` の各列は内側から順に並べます。各層の外半径を $r_i$ として $Q_i=r_i^2$、$H_i=r_i\dot r_i$、$K_i=p_i V_i^2$ です。軸の $Q_0=0$ を省き、$V_i=(Q_i-Q_{i-1})/2$ とします。全体積と各 $K_i$ は正で、$Q_i$ は正の狭義増加列にします。省略時は等体積・圧力1・静止です。
+- `kappa` は気体の体積粘性係数で、一つの値またはセルごとの組を使います。`interior_masses` は気体内点の質量です。最外面には液体と固体の慣性が作用します。材質は `tube=Tube(...)` で変更できます。
+- `pressure` は時刻から有限な外圧を返す関数です。全時刻の証明には連続微分可能性が必要です。例の負の外圧は外向きに引く荷重を表します。気体熱力学圧力は正です。指定の正弦二乗パルスは `model.run(0.6)` でも呼べます。
+- `run` は固定刻みです。物理量の正値と有限性に加え、33観測時点の3収支を調べ、いずれかの残差がその収支のエネルギー尺度の $10^{-8}$ を超えると停止します。`refined` は刻みを半減し、連続する二つの成功した計算で観測時点の状態・圧力・仕事・熱などが許容差内に入るまで比較します。既定値は $|x-y|\le 10^{-7}\max(1,|x|,|y|)$、最大6回の再分割です。急変する入力には十分細かい初期刻みが必要です。
+- これらは数値上の診断です。[統合定理と限界](../research/records/free_result/README.md#外圧と気体の相互作用)のうち、誤差上限の計算ファイルと操作画面は標準の8層・2条件専用です。形状を自由に変えた CAD 解析や気体の連続極限の保証は含みません。
+
 ## 円筒衝撃波と計測位置を調べる
 
 [円筒の断面と5熱を見る](../research/records/free_result/annulus.html)。オフラインのHTMLで気体・液体・固体を切り替え、半径に沿った圧力や渦度、応力、発熱密度を調べられます。「最適位置」を押すと、液体の抵抗熱と粘性熱を応力差だけから分離する場合の最悪誤差が最小になる位置に移ります。上段は等面積の計測点で実際に復元した値、位置を動かす欄は公称形状に対する測定設計の比較です。

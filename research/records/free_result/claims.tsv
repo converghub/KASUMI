@@ -1557,3 +1557,120 @@ theorem	module	declaration
 64. A cylindrical contact	free_result	Kasumi.FreeBoundary.cylindrical_contact
 71. The best intermediate radius	free_result	Kasumi.FreeBoundary.optimal_sensor
 73. The stored Mach-two experiment	free_result	Kasumi.FreeBoundary.certified_ring
+74. Pressure feedback	medium_fb_geo	Kasumi.FreeBoundary.Medium.Annulus.Feedback.adjoint
+74. Pressure feedback	medium_fb_geo	Kasumi.FreeBoundary.Medium.Annulus.Feedback.force_last
+74. Pressure feedback	medium_fb_geo	Kasumi.FreeBoundary.Medium.Annulus.Feedback.jump_bounds
+74. Pressure feedback	medium_fb_geo	Kasumi.FreeBoundary.Medium.Annulus.Feedback.telescope
+75. Two mechanical regions	medium_fb_shell_base	Kasumi.FreeBoundary.Medium.Annulus.ShellPositive.mass
+75. Two mechanical regions	medium_fb_shell	Kasumi.FreeBoundary.Medium.Annulus.shell_log_antitone
+75. Two mechanical regions	medium_fb_shell	Kasumi.FreeBoundary.Medium.Annulus.shell_positive
+75. Two mechanical regions	medium_fb_shell	Kasumi.FreeBoundary.Medium.Annulus.shell_inertia
+75. Two mechanical regions	medium_fb_shell	Kasumi.FreeBoundary.Medium.Annulus.shell_rate
+74. Pressure feedback	medium_fb_model	Kasumi.FreeBoundary.Medium.Annulus.Feedback.m_nonneg
+74. Pressure feedback	medium_fb_model	Kasumi.FreeBoundary.Medium.Annulus.Feedback.jumps
+74. Pressure feedback	medium_fb_model	Kasumi.FreeBoundary.Medium.Annulus.Feedback.q_pos
+74. Pressure feedback	medium_fb_model	Kasumi.FreeBoundary.Medium.Annulus.Feedback.wall_balance
+74. Pressure feedback	medium_fb_model	Kasumi.FreeBoundary.Medium.Annulus.Feedback.stresses
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Q_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.H_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.K_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.V_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.internal_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.inside_rate
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.gas_ledger
+76. Where the heat goes	medium_fb_rates	Kasumi.FreeBoundary.Medium.Annulus.Feedback.kinetic_rate
+76. Where the heat goes	medium_fb_energy	Kasumi.FreeBoundary.Medium.Annulus.Feedback.kinetic_sum_rate
+76. Where the heat goes	medium_fb_energy	Kasumi.FreeBoundary.Medium.Annulus.Feedback.energy_rate
+76. Where the heat goes	medium_fb_energy	Kasumi.FreeBoundary.Medium.Annulus.Feedback.heat_nonneg
+76. Where the heat goes	medium_fb_energy	Kasumi.FreeBoundary.Medium.Annulus.Feedback.mass_pos
+76. Where the heat goes	medium_fb_energy	Kasumi.FreeBoundary.Medium.Annulus.Feedback.lower
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.size_pos
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.speed_pos
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.wall_speed
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.clock
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.entropy
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.size_rate
+77. Preventing collapse	medium_fb_growth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.growth
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.smooth_jump
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.smooth_v
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.smooth_k
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.open_domain
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.smooth
+77. Preventing collapse	medium_fb_smooth	Kasumi.FreeBoundary.Medium.Annulus.Feedback.unique
+77. Preventing collapse	medium_fb_trap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.compact_trap
+77. Preventing collapse	medium_fb_trap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.trap_safe
+77. Preventing collapse	medium_fb_trap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.states
+77. Preventing collapse	medium_fb_trap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.trapped
+77. Preventing collapse	medium_fb_global	Kasumi.FreeBoundary.Medium.Annulus.Feedback.barrier
+77. Preventing collapse	medium_fb_global	Kasumi.FreeBoundary.Medium.Annulus.Feedback.existence
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_derivative
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_smooth
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_range
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_initial
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_peak
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_up
+78. A pulse of either sign	medium_fb_drive	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_down
+77. Preventing collapse	medium_fb_core	Kasumi.FreeBoundary.Medium.Annulus.Feedback.core_bound_on
+77. Preventing collapse	medium_fb_core	Kasumi.FreeBoundary.Medium.Annulus.Feedback.core_bound
+78. A pulse of either sign	medium_fb_relative	Kasumi.FreeBoundary.Medium.Annulus.Feedback.displacement_bound
+78. A pulse of either sign	medium_fb_relative	Kasumi.FreeBoundary.Medium.Annulus.Feedback.radius_bound
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_v
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_good
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_q
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_sum
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_k
+78. A pulse of either sign	medium_fb_sample	Kasumi.FreeBoundary.Medium.Annulus.Feedback.seed_rest
+78. A pulse of either sign	medium_fb_pulse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_compare
+78. A pulse of either sign	medium_fb_pulse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_floor
+78. A pulse of either sign	medium_fb_pulse	Kasumi.FreeBoundary.Medium.Annulus.Feedback.pulse_bound
+78. A pulse of either sign	medium_fb_response	Kasumi.FreeBoundary.Medium.Annulus.Feedback.stored_bound
+78. A pulse of either sign	medium_fb_response	Kasumi.FreeBoundary.Medium.Annulus.Feedback.stored_rate
+78. A pulse of either sign	medium_fb_response	Kasumi.FreeBoundary.Medium.Annulus.Feedback.response
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.clipped_integral_eq
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.clipped_integral_rate
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.shell_power_continuous
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.heat_bulk_continuous
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.spent_rate
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.warmed_rate
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.spent_zero
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.warmed_zero
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.spent_nonneg
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.warmed_eq
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.warmed_nonneg
+76. Where the heat goes	medium_fb_integrals	Kasumi.FreeBoundary.Medium.Annulus.Feedback.spent_eq
+79. Reference-free limits	medium_fb_heatcap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.entropy_gain_cap
+79. Reference-free limits	medium_fb_heatcap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.bulk_primitive_cap
+79. Reference-free limits	medium_fb_heatcap	Kasumi.FreeBoundary.Medium.Annulus.Feedback.bulk_cap
+75. Two mechanical regions	medium_fb_shell_integral	Kasumi.FreeBoundary.Medium.Annulus.shell_inverse_integral
+75. Two mechanical regions	medium_fb_shell_integral	Kasumi.FreeBoundary.Medium.Annulus.shell_viscous_integral
+75. Two mechanical regions	medium_fb_shell_integral	Kasumi.FreeBoundary.Medium.Annulus.shell_solid_integral
+75. Two mechanical regions	medium_fb_shell_integral	Kasumi.FreeBoundary.Medium.Annulus.shell_integrals
+75. Two mechanical regions	medium_fb_shell_local	Kasumi.FreeBoundary.Medium.Annulus.shell_stress_gradient
+75. Two mechanical regions	medium_fb_shell_local	Kasumi.FreeBoundary.Medium.Annulus.shell_local
+75. Two mechanical regions	medium_fb_shell_bound	Kasumi.FreeBoundary.Medium.Annulus.shell_elastic_bound
+75. Two mechanical regions	medium_fb_shell_bound	Kasumi.FreeBoundary.Medium.Annulus.shell_radius_bound
+75. Two mechanical regions	medium_fb_axial	Kasumi.FreeBoundary.Medium.Annulus.sleeve_accel
+75. Two mechanical regions	medium_fb_axial	Kasumi.FreeBoundary.Medium.Annulus.sleeve_power
+75. Two mechanical regions	medium_fb_axial	Kasumi.FreeBoundary.Medium.Annulus.sleeve_traction
+75. Two mechanical regions	medium_fb_axial	Kasumi.FreeBoundary.Medium.Annulus.sleeve_point
+75. Two mechanical regions	medium_fb_axial	Kasumi.FreeBoundary.Medium.Annulus.sleeve_laws
+76. Where the heat goes	medium_fb_ledger	Kasumi.FreeBoundary.Medium.Annulus.Feedback.five_nonneg
+76. Where the heat goes	medium_fb_ledger	Kasumi.FreeBoundary.Medium.Annulus.Feedback.five_sum
+76. Where the heat goes	medium_fb_ledger	Kasumi.FreeBoundary.Medium.Annulus.Feedback.match_power
+76. Where the heat goes	medium_fb_ledger	Kasumi.FreeBoundary.Medium.Annulus.Feedback.group_floor
+79. Reference-free limits	medium_fb_caps	Kasumi.FreeBoundary.Medium.Annulus.Feedback.roots
+79. Reference-free limits	medium_fb_caps	Kasumi.FreeBoundary.Medium.Annulus.Feedback.store_pos
+79. Reference-free limits	medium_fb_caps	Kasumi.FreeBoundary.Medium.Annulus.Feedback.caps
+79. Reference-free limits	medium_fb_certificate	Kasumi.FreeBoundary.Medium.Annulus.Feedback.accumulated_bounds
+79. Reference-free limits	medium_fb_certificate	Kasumi.FreeBoundary.Medium.Annulus.Feedback.limit_error
+79. Reference-free limits	medium_fb_certificate	Kasumi.FreeBoundary.Medium.Annulus.Feedback.reading_error
+76. Where the heat goes	medium_fb_work	Kasumi.FreeBoundary.Medium.Annulus.Feedback.compression_continuous
+76. Where the heat goes	medium_fb_work	Kasumi.FreeBoundary.Medium.Annulus.Feedback.input_continuous
+76. Where the heat goes	medium_fb_work	Kasumi.FreeBoundary.Medium.Annulus.Feedback.gas_identity
+76. Where the heat goes	medium_fb_work	Kasumi.FreeBoundary.Medium.Annulus.Feedback.total_work_identity
+76. Where the heat goes	medium_fb_work	Kasumi.FreeBoundary.Medium.Annulus.Feedback.work_identity
+77. Preventing collapse	medium_fb_system	Kasumi.FreeBoundary.Medium.Annulus.Feedback.coincidence
+77. Preventing collapse	medium_fb_system	Kasumi.FreeBoundary.Medium.Annulus.Feedback.forward
+77. Preventing collapse	medium_fb_system	Kasumi.FreeBoundary.Medium.Annulus.Feedback.forward_unique
+77. Preventing collapse	free_result	Kasumi.FreeBoundary.pressure_feedback
+79. Reference-free limits	free_result	Kasumi.FreeBoundary.pulse_experiment
