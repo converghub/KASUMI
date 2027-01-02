@@ -80,12 +80,8 @@ def residual(a, b, steps, wind, strength, body, end, branch):
     return _slab(a, b, steps, wind, strength, body, end, branch, arb("0.5", "0.5"))
 
 
-def _slab(a, b, steps, wind, strength, body, end, branch, u):
-    """Linear interpolation error of the residual on one full slab."""
-    k = ball(Fraction(steps) / end)
-    h = arb(1) / k
-    y0, d0 = map(decode, a)
-    y1, d1 = map(decode, b)
+def cubic_jets(y0, d0, y1, d1, k, h, u):
+    """Enclose values and the first three time derivatives of a Hermite piece."""
     jets = []
     third = []
     for y, d, z, e in zip(y0, d0, y1, d1, strict=True):
@@ -99,6 +95,16 @@ def _slab(a, b, steps, wind, strength, body, end, branch, u):
             )
         )
         third.append(6 * k**3 * c3)
+    return jets, third
+
+
+def _slab(a, b, steps, wind, strength, body, end, branch, u):
+    """Linear interpolation error of the residual on one full slab."""
+    k = ball(Fraction(steps) / end)
+    h = arb(1) / k
+    y0, d0 = map(decode, a)
+    y1, d1 = map(decode, b)
+    jets, third = cubic_jets(y0, d0, y1, d1, k, h, u)
     if branch is None:
         # A kink invalidates the second derivative estimate. Bound the full
         # residual directly with no differentiation of the positive part.

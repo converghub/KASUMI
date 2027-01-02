@@ -4,6 +4,8 @@
 
 ## 固体の加速、界面の初期条件と水面への反作用
 
+**計算から省いた空間方向を含めて、変形と加熱の誤差を評価しました。** [第117〜128節](output/pdf/free_result.pdf#page=117)では、共通の配置を使う材料モデルで[連続解への収束](examples/medium_tail_galerkin.lean)と、[試行軌道から誤差を抑える条件](examples/medium_tail_certificate.lean)を証明しました。[統合定理](examples/spatial_result.lean)は、局所体積比がゼロに近づく領域の広さに条件を置いて、追加の圧縮応力を使わずに任意の有限時間を扱います。[8条件のCAE記録](records/spatial_result/spatial.html)と[120定理の範囲・再現手順](records/spatial_result/README.md)を掲載しています。
+
 **三次元の材料運動を指定時刻まで継続できる必要十分条件を証明しました。** [第105〜116節](output/pdf/free_result.pdf#page=105)では、任意の許容初期状態から、つぶれを防ぐ応力を徐々に取り除くときの[局所体積比の下限](examples/medium_gc_separation.lean#L48)を使います。各点での体積密度の上極限が正となる場合などでは[補助エネルギーの有界性とも同値](examples/free_result.lean#L702)です。共通材料写像と強圧的な慣性を持つ試験方程式が対象です。
 
 [三次元の計算記録](records/free_result/affine.html)では、標準例の終点で5種類の熱の全10組を誤差込みで順位付けできます。[成分別の評価と順序の証明](examples/heat_order.lean)を、[区間計算と仮定](records/free_result/README.md#三次元の変形を継続できる条件)に結びました。数値計算の保証はアフィン9自由度に対するものです。
@@ -54,7 +56,7 @@
 
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全116ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L104) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全128ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L104) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 

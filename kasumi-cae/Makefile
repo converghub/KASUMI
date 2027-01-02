@@ -54,6 +54,9 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup build/pulse-refine.dylib
+	$(PY) -W error -m solvers.spatial_run --study --out build/spatial-replay
+	cmp build/spatial-replay/spatial.json ../research/records/spatial_result/spatial.json
+	cmp build/spatial-replay/spatial.html ../research/records/spatial_result/spatial.html
 	$(PY) -W error -m solvers.material_run --study --out build/affine-replay
 	cmp build/affine-replay/affine.json ../research/records/free_result/affine.json
 	cmp build/affine-replay/affine.html ../research/records/free_result/affine.html

@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[計算から省いた変形の影響を8条件で比べる](research/records/spatial_result/spatial.html)。マッハ2の例で、収支のずれが10⁻¹²以下でも、速度勾配の誤差は9.03 × 10⁻¹⁰を超えました。[第117〜128節](research/output/pdf/free_result.pdf#page=117)では、材料モデルの正則解が存在する区間で、有限次元近似が状態と時間微分の両方で一様に収束することを証明しました。[数値計算との接続と保証範囲](research/records/spatial_result/README.md)を確認できます。
+
 [三次元の変形と熱量の誤差を調べる](research/records/free_result/affine.html)。気体と水と弾性体を含む立方体で、共通の誤差上限では区別できない固体とすべりの加熱を、成分別の上限で区別しました。標準例の終点では5成分の全10組で大小が確定します。[第105〜116節](research/output/pdf/free_result.pdf#page=105)に、[材料運動を継続できる必要十分条件](research/examples/free_result.lean#L702)と、9自由度のアフィン変形での検証をまとめました。HTMLは保存して開けます。[四面体データで試す手順](kasumi-cae/README.md#三次元の材料変形と熱量の誤差を調べる)もあります。
 
 [二つの熱量が一致する時刻から圧縮率を逆算する](research/records/free_result/rebound.html)。外圧を運動に合わせた円筒では、気体のセル数によらず一つの時刻で圧縮率が決まります。一方、一定の発熱率を持つ粒子が別々の時刻に膨張へ移る例では、初期を除く一致回数は [粒子数 $n$ に対して最大 $2n-1$ 回](research/examples/medium_rv_capacity.lean#L9)です。[第93〜104節](research/output/pdf/free_result.pdf#page=93)に適用条件と証明があります。HTMLを保存してブラウザで開くと、接点が二つの零点に分かれる例も確認できます。

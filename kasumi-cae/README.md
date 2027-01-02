@@ -49,6 +49,24 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 省略した変形の誤差を調べる
+
+[次数と刻みの比較画面](../research/records/spatial_result/spatial.html)を保存して開くと、8条件で保持成分と省略方向の残差、5熱、体積比、渦度、水面の曲がりを確認できます。せん断の最高次数が低いと、時間刻みを細かくしても誤差を十分に抑えられない場合があります。
+
+`kasumi-cae` で次を実行します。全条件の再生成、個別条件の実行、保存済みの全補間区間に対する上限の再計算を順に行います。単独の計算にMetalは不要です。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.spatial_run --study --out build/spatial
+build/runtime/bin/python -B -m solvers.spatial_run --degree 15 --steps 32 --mach 2 --end 1/32 --out build/spatial-single
+build/runtime/bin/python -B -m solvers.spatial_run --verify build/spatial/spatial.json
+open build/spatial/spatial.html
+```
+
+`--degree` は3以上、`--steps` は1以上です。`--mach` は入口の初期衝撃マッハ数で1以上、`--end` は正の無次元時間で、ともに分数表記を使えます。上限を確認できない条件はエラーになります。空間の次数、時間の分割、終了時刻を別々に変えてください。
+
+各相が共通の変形をする無限次元のせん断・伸縮モデルが対象です。5熱は指定した散逸経路と入口の法則に基づきます。[第117〜128節の証明と計算の境界](../research/records/spatial_result/README.md)に、付加慣性、区間演算、内部衝撃波や各相の独立運動への制約を記載しました。
+
 ## 三次元の材料変形と熱量の誤差を調べる
 
 [計算済みの画面](../research/records/free_result/affine.html)を保存して開くと、材料断面、時刻、視点と8条件を切り替えられます。中央の固体と水面の例では、最終時刻の固体とすべりの加熱量の差は約 $1.10\times10^{-6}$ です。状態全体の共通上限では大小を決められません。熱の式ごとに上限を計算すると、最も近いこの2成分も区別できます。
