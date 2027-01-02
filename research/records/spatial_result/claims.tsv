@@ -1,0 +1,121 @@
+theorem	module	declaration
+117. Testing a material continuum with finite spaces	spatial_result	Kasumi.FreeBoundary.Medium.Tail.spatial_result
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.volume_positive
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.uniform_patch
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.pressure_integrable
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.pressure_stored
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.patch_pressure
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.stored_budget
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.pressure_budget
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.uniform_floor
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.patch_horizon
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.patch_path
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.uniform_path
+118. Pressure alone and the size of low-volume regions	medium_tail_flat	Kasumi.FreeBoundary.Medium.Tail.patch_unique
+118. Pressure alone and the size of low-volume regions	medium_tail_layers	Kasumi.FreeBoundary.Medium.Tail.pile
+118. Pressure alone and the size of low-volume regions	medium_tail_criterion	Kasumi.FreeBoundary.Medium.Tail.pressure_excludes
+118. Pressure alone and the size of low-volume regions	medium_tail_criterion	Kasumi.FreeBoundary.Medium.Tail.level_horizon
+118. Pressure alone and the size of low-volume regions	medium_tail_criterion	Kasumi.FreeBoundary.Medium.Tail.level_path
+119. A loss of volume confined to a face	medium_tail_slab	Kasumi.FreeBoundary.Medium.Tail.slab_volume
+119. A loss of volume confined to a face	medium_tail_slab	Kasumi.FreeBoundary.Medium.Tail.box_levels
+119. A loss of volume confined to a face	medium_tail_slab	Kasumi.FreeBoundary.Medium.Tail.slab_levels
+119. A loss of volume confined to a face	medium_tail_axial	Kasumi.FreeBoundary.Medium.Tail.face_levels
+119. A loss of volume confined to a face	medium_tail_axial	Kasumi.FreeBoundary.Medium.Tail.axial_levels
+119. A loss of volume confined to a face	medium_tail_axial	Kasumi.FreeBoundary.Medium.Tail.axial_path
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.patch_zero_mass
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.patch_levels
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_basis
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_volume
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_axial
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_good
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_inj
+119. A loss of volume confined to a face	medium_tail_wedge	Kasumi.FreeBoundary.Medium.Tail.wedge_strict
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.restricted_coercive
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_mem
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_test
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_control
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_lip
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_error
+120. The finite momentum equations	medium_tail_ritz	Kasumi.FreeBoundary.Medium.Tail.ritz_fixed
+120. The finite momentum equations	medium_tail_curve	Kasumi.FreeBoundary.Medium.Tail.curve_mem
+120. The finite momentum equations	medium_tail_curve	Kasumi.FreeBoundary.Medium.Tail.ritz_unique
+120. The finite momentum equations	medium_tail_galerkin	Kasumi.FreeBoundary.Medium.Tail.finite_path
+120. The finite momentum equations	medium_tail_galerkin	Kasumi.FreeBoundary.Medium.Tail.test_equations
+120. The finite momentum equations	medium_tail_galerkin	Kasumi.FreeBoundary.Medium.Tail.finite_unique
+120. The finite momentum equations	medium_tail_galerkin	Kasumi.FreeBoundary.Medium.Tail.galerkin_limit
+121. Uniform convergence of states and rates	medium_tail_limit	Kasumi.FreeBoundary.Medium.Tail.reduced_lip
+121. Uniform convergence of states and rates	medium_tail_limit	Kasumi.FreeBoundary.Medium.Tail.field_gap
+121. Uniform convergence of states and rates	medium_tail_limit	Kasumi.FreeBoundary.Medium.Tail.reduced_limit
+121. Uniform convergence of states and rates	medium_tail_energy	Kasumi.FreeBoundary.Medium.Tail.finite_stationary
+121. Uniform convergence of states and rates	medium_tail_energy	Kasumi.FreeBoundary.Medium.Tail.finite_conserved
+121. Uniform convergence of states and rates	medium_tail_energy	Kasumi.FreeBoundary.Medium.Tail.finite_ledger
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.blind_omission
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.blind_pair
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.blind_norm
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.blind_bound
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.omission_le
+122. What an untested direction can carry	medium_tail_projection	Kasumi.FreeBoundary.Medium.Tail.sharp_missing
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.absolute_integral
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.sum_products
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.mass_unseen
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.smooth_piola
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.piola_unseen
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.stress_unseen
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.port_unseen
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.applied_unseen
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.unseen_ports
+122. What an untested direction can carry	medium_tail_gap	Kasumi.FreeBoundary.Medium.Tail.unseen_work
+123. Finite observations for a general kernel	medium_tail_certificate	Kasumi.FreeBoundary.Medium.Tail.resolution_of_missing
+123. Finite observations for a general kernel	medium_tail_certificate	Kasumi.FreeBoundary.Medium.Tail.test_tail
+123. Finite observations for a general kernel	medium_tail_certificate	Kasumi.FreeBoundary.Medium.Tail.projected_defect
+123. Finite observations for a general kernel	medium_tail_certificate	Kasumi.FreeBoundary.Medium.Tail.spatial_bound
+123. Finite observations for a general kernel	medium_tail_compact	Kasumi.FreeBoundary.Medium.Tail.compact_observations
+123. Finite observations for a general kernel	medium_tail_compact	Kasumi.FreeBoundary.Medium.Tail.blind_span
+123. Finite observations for a general kernel	medium_tail_compact	Kasumi.FreeBoundary.Medium.Tail.finite_tests
+123. Finite observations for a general kernel	medium_tail_compact	Kasumi.FreeBoundary.Medium.Tail.general_resolution
+123. Finite observations for a general kernel	medium_tail_compact	Kasumi.FreeBoundary.Medium.Tail.uniform_test_tail
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.majorant
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.term_deriv
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.term_le
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.term_summable
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.expansion_cont
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.expansion_deriv
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.series_deriv
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.series_smooth
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.expansion_coordinate
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.series_coordinate
+124. An infinite family of observable deformations	medium_tail_series	Kasumi.FreeBoundary.Medium.Tail.seriesGrad_coordinate
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.factorial_geometric
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.reciprocal_geometric
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.factorial_decay
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.expansion_scaled
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.expansion_tail
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.expansion_unseen
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.series_tail
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.seriesGrad_tail
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.series_unseen
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.seriesGrad_unseen
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.expansion_lower
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.expansion_tail_pos
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.series_unique
+124. An infinite family of observable deformations	medium_tail_factorial	Kasumi.FreeBoundary.Medium.Tail.series_infinite
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_orth
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.profile_deriv
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_basis
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_volume
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_uniform
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_inverse
+124. An infinite family of observable deformations	medium_tail_kernel	Kasumi.FreeBoundary.Medium.Tail.shear_unseen
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_value
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_simple
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_witness
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_test
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_work
+125. A nonzero tail and a controlled inverse	medium_tail_modes	Kasumi.FreeBoundary.Medium.Tail.shear_mode_release
+125. A nonzero tail and a controlled inverse	medium_tail_shear	Kasumi.FreeBoundary.Medium.Tail.shear_bound
+125. A nonzero tail and a controlled inverse	medium_tail_shear	Kasumi.FreeBoundary.Medium.Tail.shear_resolution
+125. A nonzero tail and a controlled inverse	medium_tail_shear	Kasumi.FreeBoundary.Medium.Tail.shear_path
+125. A nonzero tail and a controlled inverse	medium_tail_shear	Kasumi.FreeBoundary.Medium.Tail.shear_enclosure
+128. A small imbalance can hide a field error	medium_tail_readings	Kasumi.FreeBoundary.Medium.Tail.coarse_floor
+128. A small imbalance can hide a field error	medium_tail_readings	Kasumi.FreeBoundary.Medium.Tail.bent_interface
+128. A small imbalance can hide a field error	medium_tail_readings	Kasumi.FreeBoundary.Medium.Tail.five_readings

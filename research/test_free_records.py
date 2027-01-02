@@ -5,6 +5,7 @@ import re
 import unittest
 from fractions import Fraction as Q
 from hashlib import sha256
+from math import factorial
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -1205,6 +1206,109 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             grid.sample(Q(0), Q(2), Q(0))
         with self.assertRaises(ArithmeticError):
             grid.exact(Q(1, 3))
+
+
+def spatial_graph():
+    """Share the audited dependencies without cloning their declarations."""
+    edges = FreeSurfaceRecords.graph | {
+        "medium_tail_flat": ("medium_collapse",),
+        "medium_tail_layers": ("medium_gc_system",),
+        "medium_tail_criterion": ("medium_tail_flat", "medium_tail_layers"),
+        "medium_tail_slab": ("medium_tail_layers",),
+        "medium_tail_axial": ("medium_tail_criterion", "medium_tail_slab"),
+        "medium_tail_wedge": ("medium_tail_axial",),
+        "medium_tail_projection": ("medium_gc_certificate",),
+        "medium_tail_gap": ("medium_gc_certificate",),
+        "medium_tail_certificate": ("medium_tail_projection", "medium_tail_gap"),
+        "medium_tail_compact": ("medium_tail_certificate",),
+        "medium_tail_ritz": ("medium_tail_certificate",),
+        "medium_tail_limit": ("medium_tail_ritz", "medium_limit"),
+        "medium_tail_curve": ("medium_tail_ritz",),
+        "medium_tail_galerkin": ("medium_tail_limit", "medium_tail_curve"),
+        "medium_tail_energy": ("medium_tail_galerkin",),
+        "medium_tail_series": ("medium_map",),
+        "medium_tail_factorial": ("medium_tail_series",),
+        "medium_tail_kernel": (
+            "medium_tail_flat",
+            "medium_tail_series",
+            "medium_tail_factorial",
+            "medium_gc_exterior",
+            "medium_tail_projection",
+        ),
+        "medium_tail_modes": ("medium_tail_kernel", "medium_release"),
+        "medium_tail_shear": ("medium_tail_certificate", "medium_tail_kernel"),
+        "medium_tail_readings": ("medium_tail_shear",),
+        "spatial_result": (
+            "medium_tail_wedge",
+            "medium_tail_compact",
+            "medium_tail_energy",
+            "medium_tail_modes",
+            "medium_tail_readings",
+        ),
+    }
+    ordered = {}
+
+    def visit(node):
+        if node not in ordered:
+            for child in edges[node]:
+                visit(child)
+            ordered[node] = edges[node]
+
+    visit("spatial_result")
+    return ordered
+
+
+class SpatialRecords(GraphArticle, unittest.TestCase):
+    entry = "spatial_result"
+    paper = "free_result"
+    marker = "spatial"
+    graph: ClassVar = spatial_graph()
+    reused: ClassVar = set(graph).intersection(FreeSurfaceRecords.graph)
+    new_count = 120
+
+    def test_endpoint_witnesses(self):
+        """Recompute every centre in the three conditional Lean corollaries."""
+        data = json.loads((self.records / "spatial.json").read_bytes())
+        lean = (self.records.parents[1] / "examples/medium_tail_readings.lean").read_text()
+        coarse, fine = (data["cases"][i] for i in (0, 4))
+        self.assertEqual((data["scale"], data["ticks"]), (2**48, 10**12))
+        self.assertEqual((coarse["degree"], fine["degree"], fine["state"]), (6, 15, 89))
+        self.assertEqual(coarse["balance"], [0, 1])
+        self.assertIn("|discrepancy S q v z| ≤ 1 / 10^12", lean)
+        self.assertEqual(lean.count("Enclosed S x y 3 (89 / 10^12)"), 3)
+
+        def states(c):
+            self.assertEqual((c["mach"], c["end"]), ("2", "1/32"))
+            d = c["degree"] + 1
+            self.assertEqual(c["knots"][0][0][:d], [0] * d)
+            self.assertEqual(
+                [Q(j, data["scale"]) for j in c["knots"][0][0][d:]],
+                [Q(-1, 2), Q(1, 2), Q(-1, 4), Q(1, 8)] + [0] * (d + 3),
+            )
+            y = [Q(k, data["scale"]) for k in c["knots"][-1][0]]
+            return y[:d], y[d:-7], y[-7:-2]
+
+        q, v, heat = states(fine)
+        _, w, _ = states(coarse)
+        self.assertEqual(len(w), 7)
+        self.assertIn(f"⟪u,y.2.1⟫ = {fine['knots'][-1][0][23]} / {data['scale']}", lean)
+        self.assertGreater(v[7] - Q(fine["state"], data["ticks"]), Q(869, 10**9))
+        for i, z in enumerate(heat):
+            key = "y.2.2.2.1" if i == 4 else f"y.2.2.1 {i}"
+            numerator = fine["heats"][i]
+            self.assertEqual(z, Q(numerator, data["scale"]))
+            self.assertIn(f"{key} = {numerator} / {data['scale']}", lean)
+
+        def slope(a):
+            return sum(x * (-1) ** i / factorial(i) for i, x in enumerate(a[1:]))
+
+        bend = sum(2 * q[i] * Q(3, 4) ** i / factorial(i) for i in range(2, len(q), 2))
+        for r in (slope(v), slope(w), bend):
+            self.assertIn(f"{r.numerator} / {r.denominator}", lean)
+        margin = Q(fine["labels"], data["ticks"])
+        self.assertEqual(margin, Q(267, 10**12))
+        self.assertGreater(slope(v) - slope(w) - margin, Q(903, 10**12))
+        self.assertLess(bend + 4 * margin, Q(-43519, 10**7))
 
 
 if __name__ == "__main__":

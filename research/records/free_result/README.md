@@ -24,7 +24,11 @@
 
 **接触の瞬間を含めて解が存在するかは、何を接触として許すかで変わります。** 共通物質写像を持つ三次元の圧縮性モデルで、初速度勾配に近傍条件を課し、解が存在して一意に決まる期間を初期配置と初速度から判定しました。加速できる候補も収支式から同じ運動に絞り込めます。別の検証例では、水面上の点の位置と速度が格子誤差の上限に同時に達します。
 
-[英語の統合報告 全116ページ](../../output/pdf/free_result.pdf) · [論文ソース](../../papers/free_result.typ) · [Lean の入口](../../examples/free_result.lean) · [本文に対応する1,961定理の索引](claims.tsv) · [検査記録](audit.txt) · [検証例の断面](section.pdf) · [オフラインで動かす三次元格子の断面](horizon.html)
+[英語の統合報告 全128ページ](../../output/pdf/free_result.pdf) · [論文ソース](../../papers/free_result.typ) · [Lean の入口](../../examples/free_result.lean) · [第1〜116節の2,076定理の索引](claims.tsv) · [検査記録](audit.txt) · [検証例の断面](section.pdf) · [オフラインで動かす三次元格子の断面](horizon.html)
+
+## 空間を有限次元に絞ったときの誤差
+
+[第117〜128節](../../output/pdf/free_result.pdf#page=117)に、元の圧力だけで体積比の消失を防ぐ条件と、ガラーキン近似の一様収束を追加しました。位置・速度・勾配・5熱を評価し、収支だけでは発見できない速度勾配の誤差に下限を付けています。[統合定理](../../examples/spatial_result.lean)と[追加120定理の検証・再現](../spatial_result/README.md)は独立の入口を持ち、第1〜116節の依存先を再利用しています。[8条件の比較](../spatial_result/spatial.html)は保存して開けます。
 
 ## 三次元の変形を継続できる条件
 
@@ -693,7 +697,7 @@ python3 -B examples/free_surface.py tmp/free_result/benchmark.vtk
 uv run --no-project --with meshio==5.3.5 python -B records/free_result/readback.py tmp/free_result/benchmark.vtk
 ```
 
-Lean 4.19.0 で429モジュール、依存元込みの名前付き2,436定理を検査し、カーネル再検査まで合格しました。使用公理は `propext`、`Quot.sound`、`Classical.choice` です。Python の出力は[ハッシュ](benchmark.sha256)と[別ライブラリによる全点照合](readback.py)で検査します。Python やVTKの入出力自体の形式証明は含みません。
+第1〜116節では Lean 4.19.0 で429モジュール、依存元込みの名前付き2,436定理を検査し、カーネル再検査まで合格しました。使用公理は `propext`、`Quot.sound`、`Classical.choice` です。Python の出力は[ハッシュ](benchmark.sha256)と[別ライブラリによる全点照合](readback.py)で検査します。Python やVTKの入出力自体の形式証明は含みません。
 
 図と論文の再生成には `uv run --no-project --with reportlab==4.4.10 python -B records/free_result/figure.py` と `uv run --no-project --with typst==0.15.2 python -B typeset.py free_result` を使います。
 

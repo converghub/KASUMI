@@ -192,9 +192,15 @@ def field(y, wind, strength, body, *, slopes=False, detached=False):
     loads = [
         -(shear * x + (iso + strength * extra) * c) for x, c in zip(f, cof, strict=True)
     ]
+    rates = apply_ports(loads, v, z, wind, PORTS, slopes=slopes, detached=detached)
+    return (*v, *acceleration(loads, body), *rates)
+
+
+def apply_ports(loads, v, z, wind, ports, *, slopes=False, detached=False):
+    """Add four loss forces and inlet traction in place, return the book rates."""
     gain = 1 + positive(sum(z[:5]), slopes) / 8
     loss = []
-    for i in PORTS:
+    for i in ports:
         loads[i] -= gain * v[i]
         loss.append(gain * v[i] ** 2)
     closing = Jet(arb(0), arb(0)) if detached else positive(wind + v[0], slopes)
@@ -204,7 +210,7 @@ def field(y, wind, strength, body, *, slopes=False, detached=False):
     shock = push * closing * (mach**2 - 1) / (2 * (mach**2 + 2))
     rev = mach * (3 * mach**2 / (mach**2 + 2) - 1) / 2
     supply = -push * v[0] + closing * (1 + push) / 2
-    return (*v, *acceleration(loads, body), *loss, shock, rev, supply)
+    return (*loss, shock, rev, supply)
 
 
 def rounded(y):

@@ -169,6 +169,9 @@ class ExchangeRecords(StandaloneArticle, unittest.TestCase):
 class GraphArticle(AuditReceipt):
     """Check every edge of the local example graph and its topological replay order."""
 
+    paper = None
+    marker = "verified"
+
     @property
     def records(self):
         return HERE / "records" / self.entry
@@ -188,8 +191,8 @@ class GraphArticle(AuditReceipt):
         self.assertLessEqual(self.reused, set(self.graph) - {self.entry})
         self.assertCountEqual(index(self.records / "claims.tsv"), owned)
         self.assertEqual(len(owned), self.new_count)
-        src = (HERE / "papers" / (self.entry + ".typ")).read_text()
-        cites = re.findall(r"^#verified\(([^)]*)\)", src, re.MULTILINE)
+        src = (HERE / "papers" / ((self.paper or self.entry) + ".typ")).read_text()
+        cites = re.findall(r"^#" + re.escape(self.marker) + r"\(([^)]*)\)", src, re.MULTILINE)
         self.assertTrue(cites)
         short = {name.rsplit(".", 1)[-1] for _, name in owned}
         for line in cites:

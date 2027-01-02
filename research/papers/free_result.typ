@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][Sections 105–116 test continuation of a three-dimensional material law by removing an added stress. An independent numerical enclosure separates five heat readings for a deforming specimen.]
+#lead[Main result.][Sections 117–128 connect the full material law to finite test spaces. A computed motion can balance energy to twelve decimal places and still miss a measurable velocity gradient.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -2663,3 +2663,230 @@ For the centred cube at $M=2$, $r=1/16384$, the signed energy discrepancy of the
 
 The spatial velocity gradient is $V F^(-1)$. The spatial velocity field’s curl component along the third axis stays above 0.987 throughout this run. Compression enters through one boundary observation. The affine velocity field precludes an interior propagating shock.
 #tight[#ref(26)[M. Kampschulte, B. Muha and S. Trifunović, #link("https://arxiv.org/abs/2304.11809")[Global weak solutions to a 3D/3D fluid-structure interaction problem including possible contacts] (2023). Their weak formulation admits pressure defects at contact. The present material test class has a different solution concept. Arbitrary initial-boundary data, independent phase motions and an error bound for the unrestricted field remain open here.]]
+
+#let spatial = verified
+#sc(117, [Testing a material continuum with finite spaces])
+#set text(size:13pt)
+#set par(leading:11.8pt,spacing:13pt)
+A computation can pass every tested momentum equation and every energy check while missing work in another direction. What additional calculation can cover those directions? We first establish when a finite set of tests suffices in principle. We then bound what the tests omit in an actual run.
+
+== Setting
+Use the material law of Section 105 with added compression strength zero. The placement $X + u(q,X)$ has a twice continuously differentiable evaluation kernel linear in the Hilbert variable $q$. The mass form $M$ satisfies $M(w,w) >= c norm(w)^2$ with $c>0$. The state comprises displacement and velocity coordinates and seven accounts. Its norm takes the maximum of both Hilbert norms and all seven absolute values.
+
+#lead[Theorem.][On any closed time interval carrying a regular solution, every sufficiently rich finite material space admits a unique Galerkin motion. States and time derivatives converge uniformly. Both motions balance energy with the same five separate loss terms.]
+
+“Sufficiently rich” means containing a finite set of vectors depending on the solution, interval and tolerance. The result applies without separability or a prescribed basis. Section 118 gives a condition for existence on every finite interval. Section 123 replaces knowledge of the solution by tests on a proposed trajectory.
+
+#tight[#table(columns:(1.03fr,1.8fr,.75fr),inset:5pt,
+  [*Question*],[*Information required*],[*Sections*],
+  [Can it continue?],[Geometry near volume loss],[118–119],
+  [Do tests converge?],[A regular solution on the interval],[120–121],
+  [Is this trial accurate?],[Its residual and local stability],[122–128],
+)]
+
+== What varies
+Liquid, gas and solid labels can have different densities. Their positions come from one map. The inlet models shock work through a prescribed observation. It does not solve an interior shock transmission problem. The theorem concerns the chosen material dynamics, including their inertia.
+#spatial("spatial_result", "galerkin_limit", "spatial_bound")
+
+#sc(118, [Pressure alone and the size of low-volume regions])
+Let $K$ be the reference body with volume measure $mu$. Write $J(q,X)$ for the volume ratio. The pressure coefficient $p>0$ controls
+$ P(q) = integral_K p/J(q,X) dif mu(X) <= E_0 + T C_"in". $
+The right side bounds stored energy on any existing portion of the interval. When $J$ is independent of position this immediately bounds $J$ below by $p mu(K)/(E_0+T C_"in")$ for a nonempty body.
+
+#lead[Level condition.][For each $a$ in the closure of the admissible set with $J(a,X)=0$ at some label, assume that for some $d>0$ and arbitrarily small $r>0$,
+$ mu {X in K : J(a,X) <= r} >= d r. $
+Then every admissible initial position and every initial velocity give a unique forward motion on all finite intervals.]
+
+#proof[Set $J_(star) = J(a,dot)$. For each $n$ build a bounded nonnegative integrable $g$ and $delta>0$ with
+$ integral g dif mu >= n d, quad g (J_(star) + delta) <= 4. $
+Start with zero. Given $g<=L$, select a qualifying $r<=min(delta,1/(L+1))$. Add $1/r$ on the sublevel set and replace $delta$ by $r$. Off the set the product can only decrease. On it the new product is at most $(L+1/r)2r<=4$. Thus overlapping levels cause no double counting in the bound. Uniform continuity near $a$ on the compact body gives $0<J(q,dot)<=J_(star)+delta$ on admissible nearby states. Consequently $P(q)>=p n d / 4$. Choose $n$ beyond the energy budget. This excludes the finite-time collapse of Section 25 for the original law.]
+== Why the exponent matters
+An isolated zero with $J$ proportional to the distance in three dimensions gives a sublevel volume of order $r^3$. Its reciprocal is locally integrable. The argument above gives no exclusion in that case.
+#spatial("pressure_budget", "pile", "pressure_excludes", "level_path")
+
+#sc(119, [A loss of volume confined to a face])
+A simpler condition compares $J(q,P)$ with values on a positive-volume patch. For each point $P$ choose $D$ and $C>0$ independent of $q$ so that $J(q,X)<=C J(q,P)$ almost everywhere in $D$. The energy cost is at least $p mu(D)/(C J(q,P))$. At a limiting zero this forces a zero set of positive volume. The previous page allows thinner sets.
+
+== A check on rectangular subdomains
+Suppose a box in the body has positive lengths $l_0,l_1,l_2$ and $J(a,X)$ vanishes on its entire section $X_0=s$. Bounded first derivatives on that box give $J(a,X)<=L abs(X_0-s)$ for some $L>0$. The sublevel volume is at least
+$ l_1 l_2 r/L quad (0 < r <= L l_0), $
+including when the section is a boundary face. Away from the section all three coordinates may enter the determinant. On a cube this proves the level condition for every kernel whose determinant depends only on the first coordinate.
+
+#lead[Strict extension.][On $[-1,1]^3$ take the placement $(X_0+q X_0^2/2,X_1,X_2)$. Then $J=1+q X_0$. Admissible parameters are exactly $-1<q<1$. At $q=1$ only the face $X_0=-1$ has zero determinant. The patch condition fails, while Section 118 applies.]
+
+At the limiting parameter the sublevel volume for $0<r<=2$ is exactly $4r$, a slab of thickness $r$ along the face. For $0<q<1$ the pressure term is
+$ 4 p integral_(-1)^1 1/(1+q x) dif x = (4 p)/q ln ((1+q)/(1-q)). $
+This gives a direct example of logarithmic divergence.
+
+The scalar first coordinate is strictly increasing inside the admissible body. Global invertibility on all of space would be a stronger condition. For comparison, Healey and Krömer obtain positivity in a second-gradient variational model under different growth hypotheses.
+#spatial("patch_zero_mass", "face_levels", "axial_path", "wedge_strict")
+#tight[#ref(27)[T. J. Healey and S. Krömer, #link("https://www.numdam.org/item/COCV_2009__15_4_863_0/")[Injective weak solutions in second-gradient nonlinear elasticity], ESAIM COCV 15 (2009), 863–871.]]
+
+#sc(120, [The finite momentum equations])
+Let $V$ be any finite-dimensional subspace of the ambient real Hilbert space $H$ containing the prescribed initial position and velocity. The Galerkin equations require $q,v,a in V$, $q'=v$, $v'=a$ and
+$ M(a,w) + W'(q)[w] = ⟨ F(v,z), w ⟩ quad (w in V). $
+Here $W$ includes pressure and solid energy, $F$ includes the inlet and four loss forces, and $z$ follows the same seven scalar equations as before. The spatial integrations in this definition are exact.
+
+== Coercivity in the test space
+Let $P_V b$ solve $M(P_V b,w)=M(b,w)$ for every $w in V$. Restriction preserves the coercivity constant, so this defines a continuous linear map, equal to the identity on $V$. With $D=norm(M)/c$,
+$ norm(P_V b) <= D norm(b), quad
+  norm(P_V b-b) <= D norm(b-u) quad (u in V). $
+For the second estimate test the coercivity inequality on $P_V b-b$. The term pairing it with $P_V b-u$ vanishes by mass orthogonality and symmetry. Cancel its norm when nonzero.
+
+#lead[Equivalence.][The Galerkin acceleration is precisely $P_V$ applied to the full acceleration at the trial state. Conversely, solving this projected equation in the ambient space yields a Galerkin motion.]
+
+For the converse, project velocity onto the orthogonal complement of $V$. Its derivative and initial value vanish. Apply the same argument to position. Uniqueness now follows from local Lipschitz continuity of the projected field. The formula for the projection serves the proof. A computation solves only the finite mass system.
+In an orthonormal basis of $V$, the finite mass matrix has smallest eigenvalue at least $c$. Even when the unweighted observations become nearly dependent, this coercivity bound is unchanged. If the model uses extra inertia to secure it, removing that inertia is a separate limit.
+#spatial("ritz_error", "curve_mem", "test_equations", "finite_unique")
+
+#sc(121, [Uniform convergence of states and rates])
+Fix a full motion $y$ on $[0,T]$. Compactness of its trajectory gives a neighbourhood inside the admissible set, a tube radius $R>0$ and a Lipschitz constant $K$ for the state field $f$. Write $f_V$ for the field that projects just the acceleration. The constant
+$ L = max(1,D) K $
+works for every $f_V$. Cover the compact acceleration image by balls of radius $r>0$. Keep their finitely many centres, together with the initial data. Every finite superspace then satisfies
+$ norm(f_V (y(t))-f(y(t))) <= D r. $
+
+#proof[Apply the tube argument with $y$ as a trial for the projected dynamics. Let $G$ solve $G'=L G+D$, $G(0)=0$. Put $C=max(1,G(T))$, $B=min(R,epsilon/(L+D+1))$ and $r=B/C$. The projected solution exists through $T$ and the state error is at most $r G(T)<=B$. Its derivative error is at most $L B+D r<=epsilon$. This includes the instantaneous rates of all five heats.]
+
+== Energy is exact at every spatial resolution
+The current Galerkin velocity itself is an allowed test. Hence the kinetic and stored energy rates cancel the same port work as in the full equation. Integrating gives the identical ledger with zero signed discrepancy and nonnegative losses. Spatial truncation alone can therefore be invisible to an energy monitor. Time integration adds a separate residual.
+The finite spaces are ordered by inclusion. The statement controls every larger space once it contains the selected vectors. It gives no universal cutoff dimension or convergence rate for an arbitrary preassigned sequence.
+#spatial("reduced_lip", "reduced_limit", "finite_ledger")
+#tight[#ref(28)[M. D. Chekroun, A. Kröner and H. Liu, #link("https://arxiv.org/abs/1704.00427")[Galerkin approximations of nonlinear optimal control problems in Hilbert spaces] (2017). That work studies approximation for evolution and control. Here the finite set can depend on one material trajectory.]]
+
+#sc(122, [What an untested direction can carry])
+Fix a finite orthonormal family $(e_i)_(i in I)$. A blind direction $w$ is orthogonal to every member. For any observation vector $b$ the exact worst error on blind unit-ball tests is
+$ d_I (b) = sqrt(norm(b)^2 - sum_(i in I) abs(⟨b,e_i⟩)^2). $
+Indeed, only the orthogonal remainder pairs with $w$. Taking a normalized remainder proves optimality whenever that remainder is nonzero.
+
+== A residual estimate from physical work
+Let $U,G,D$ bound the missing norms of all displacement evaluations, all derivative evaluations and all port probes on their supports. These three bounds can differ. Take a proposed acceleration in the retained span and define
+$ R(w) = M(a,w)+W'(q)[w]-⟨F(v,z),w⟩. $
+The Hilbert inertia term vanishes on blind tests. For a unit blind test, componentwise absolute values and integration therefore give
+$ abs(R(w)) <= U A + G B + D P =: tau. $
+Here $A$ integrates the sum of absolute material acceleration components against mass. $B$ integrates the absolute entries of the pressure and solid Piola stresses against their respective measures. $P$ integrates absolute inlet traction and the four absolute loss amplitudes, including their gain.
+
+#lead[Finite to full.][By orthogonality, the squared dual residual is at most $sum_(i in I) R(e_i)^2+tau^2$. The omitted bound covers every test direction simultaneously. No orthogonality of the actual mass matrix is used.]
+
+This separates the accuracy of the finite equations from the quality of the observation space. A small first term alone gives no bound on the second.
+For a port supported at a single point with a probe entirely in the span, the corresponding missing norm is zero. A distributed probe must meet the bound at each support point. Verifying only its quadrature nodes could miss a peak between nodes.
+#spatial("sharp_missing", "unseen_ports", "test_tail", "projected_defect")
+
+#sc(123, [Finite observations for a general kernel])
+The set of observations is a finite union of continuous images of compact sets. Cover it by finitely many balls of radius $eta>0$. Adjoin any finite list of vectors that must be retained exactly. Use an orthonormal basis of the span of the centres and that list.
+
+#proof[A blind test pairs to zero with each centre. Subtract a centre within distance $eta$ of the observation and use Cauchy–Schwarz. Thus $U,G,D<=eta$. If $A+B+P<=M_0$, taking $eta=tau/(1+abs(M_0))$ bounds the omitted residual by $tau$ for every trial satisfying this size estimate whose acceleration lies in the retained span.]
+
+== From a recorded curve to a field error
+Divide the full momentum residual by the coercivity constant. Take the maximum with the position and book residuals. Let $epsilon$ bound this maximum along a continuous trial with right derivatives. Assume a radius $r>0$ keeps its tube admissible and the field is $K$-Lipschitz there. For initial error $delta$ solve
+$ b'=K b+epsilon, quad b(0)=delta. $
+For zero initial error, $b(t)=epsilon ((exp(K t)-1)/K)$ if $K>0$ and $b(t)=epsilon t$ otherwise. If $b(T)<=r$, a unique full solution exists through $T$. Its distance from the trial at time $t$ is at most $b(t)$. A common evaluation bound $C$ gives $C b(t)$ for position, velocity and their label gradients. With global invertibility on admissible states, at each time one diffeomorphism transports all shared fronts and moves material points by at most that distance.
+
+This test accepts a curve without an exact solution as input. It still requires valid bounds over entire supports and intervals.
+#spatial("general_resolution", "uniform_test_tail", "spatial_bound")
+#tight[#ref(29)[N. C. Nguyen, G. Rozza and A. T. Patera, #link("https://www.mit.edu/~cuongng/project/rbm6/")[Reduced basis approximation and a posteriori error estimation for the time-dependent viscous Burgers equation] (2009). The dual residual and stability factor have precedents in reduced basis analysis.]]
+
+#sc(124, [An infinite family of observable deformations])
+Let $(e_i)_(i>=0)$ be an orthonormal sequence. Write $q_i=⟨e_i,q⟩$. With $X,Y,Z$ the three label coordinates, take
+$ Phi_q (X,Y,Z)=(a X,Y+s_q (X),Z), quad a=1+q_0, $
+$ s_q (X)=sum_(i>=1) q_i X^i / i!. $
+This introduces infinitely many transverse shapes. The sum and its first two derivatives converge locally uniformly by factorial majorization. The resulting vector-valued evaluation is an admissible kernel. The determinant is $a$. On any nonempty body admissibility implies $a>0$. Divide the first spatial coordinate by $a$, then subtract the profile evaluated there from the second coordinate. This gives a global twice continuously differentiable inverse.
+
+== The observation space is genuinely infinite
+The profile after removing its first term pairs with a vector $w$ to give a power series starting at degree two. If this scalar function vanishes on $[0,1]$, each coefficient vanishes. To isolate a coefficient, remove the lower terms and divide by the corresponding power of $X$. The factorial remainder tends to zero at the origin. Hence a finite-dimensional span of all evaluations would have to contain the entire orthonormal tail, a contradiction.
+
+#lead[Uniform estimates.][Retain indices $0$ through $p$ with $p>=1$. On $abs(X)<=1$, displacement and gradient responses to unit blind tests have bounds
+$ U=2/((p+1)!), quad G=2/(p!). $
+In both sums each term after the first omitted one is at most half the preceding majorant.]
+
+The series bounds apply in the ambient space even if the sequence is incomplete.
+The pointwise tail estimate depends on the choice of profile. Replacing $X^i / i!$ by a different set of features changes both the observation bound and the constitutive response. Section 123 remains available for general kernels without a factorial expansion.
+#spatial("series_smooth", "series_infinite", "shear_inverse", "shear_unseen")
+
+#sc(125, [A nonzero tail and a controlled inverse])
+For the unit vector $e_(p+1)$ at $X=1$ the displacement and gradient attain $1/((p+1)!)$ and $1/(p!)$. Thus either observation estimate on the preceding page is within a factor of two of its own optimum. This comparison concerns observation norms. The triangle inequality in Section 122 can be more conservative.
+
+== A single mode loads infinitely many tests
+With zero wind, release $q=e_(n+2)$ from rest. Assume the solid shear measure gives positive mass to $X!=0$. Initial pressure work on transverse shears vanishes. The shear slopes for degrees $n+2$ and $n+2+2m$ have the same sign off the central section. Their product is positive there, as is the elastic factor. For the initial acceleration $b$,
+$ M(b,e_(n+2+2m)) < 0 quad (m=0,1,2,dots). $
+This is a statement about force pairings. A nondiagonal inertia can mix the signs of the acceleration coordinates.
+
+#lead[Full shear enclosure.][For arbitrary admissible initial data there is one forward solution on all finite intervals. Suppose the velocity probes lie in the retained span. Use $D=0$ in Section 122. If the trial stretch exceeds the tube radius and the residual and growth tests pass, the same solution lies in the resulting enclosure.]
+
+On the unit cube the displacement and gradient observation norms are at most three. Thus $3 b(t)$ controls the corresponding pointwise errors. The explicit inverse identifies the two material fronts. An energy ceiling bounds compression independently of the spatial cutoff. A common material map still excludes independent motion on opposite sides of an interface.
+For finite $p$, the momentum budget in the next experiment is therefore
+$ sum_(i=0)^p R(e_i)^2 + (2 A / ((p+1)!) + 2 B / (p!))^2 <= c^2 epsilon^2. $
+Both terms must be checked over the entire interpolation interval.
+#spatial("shear_mode_witness", "shear_mode_release", "shear_enclosure")
+
+#sc(126, [Computing the residual in a three-phase body])
+#set text(size:12.6pt)
+#set par(leading:10.4pt,spacing:11pt)
+The reference cube is $[-1,1]^3$. The central unit cube is solid with density three. Elsewhere the liquid below $Y=0$ and the gas above it have densities two and one. Integrating in the transverse plane leaves linear mass density $6+3/2$ on $abs(X)<=1/2$ and $6$ outside. The total material mass is $27/2$. Add unit Hilbert inertia, hence $c=1$.
+
+== A polynomial weak residual
+Set $sigma=s'_q$, $I=a^2+2+sigma^2$. With pressure $1/8$ and unit rigidity, the stored energy is
+$ W=a+1/a + integral_(-1/2)^(1/2) I (I/3-a^(2/3)) dif X. $
+For a truncated profile, polynomial moments give every finite mass entry and stress test. Use unit point probes $e_0$ through $e_3$ with gain $1+max(0,Q)/8$ for total heat $Q$, and inlet probe $-e_0$. The four loss names label prescribed damping channels. The model does not resolve independent slip velocities. Use the inlet law of Section 113. Start at zero displacement and velocity coordinates $(-1/2,1/2,-1/4,1/8,0,dots)$.
+
+The mixed inertia between compression and shear is zero. For shear indices $i,j>=1$ the matrix entry is $delta_(i j) + m_(i+j) / (i! j!)$, where $m_k$ integrates $X^k$ against line density. For instance $m_2=33/8$. The inlet wind is $1/2+(2/3)(M_0-1/M_0)$.
+
+A fourth-order Runge–Kutta predictor supplies cubic Hermite knots and slopes, rounded to multiples of $2^(-48)$. For each smooth slab of length $h$ bound the residual by the larger endpoint magnitude plus $h^2 sup abs(R'')/8$ componentwise. A possible branch change triggers direct interval evaluation. The tail uses absolute stress, material acceleration and Section 124.
+
+== Keeping the tube valid
+Use radius $1/64$. On the solid, the derivative observation norm is at most $sum_(j>=0) 2^(-j)=2$. A unit perturbation has $abs(delta a)<=1$ and $abs(delta sigma)<=2$. Enclose stress variations with these full-space bounds, and port variations with positive-part slopes in $[0,1]$. The inverse mass norm is at most one. All these numerical checks use external interval arithmetic.
+
+#sc(127, [Where spatial resolution stops helping])
+#let sruns = json("../records/spatial_result/spatial.json").cases
+#let srow(i) = {
+  let c=sruns.at(i)
+  ([#c.mach], [#c.degree], [#c.steps], [#c.temporal], [#c.spatial], [#c.state])
+}
+#table(columns:(1.05fr,.55fr,.55fr,1.55fr,1.9fr,1.65fr),align:right,inset:4.7pt,
+  [*$M_0$*], [*$p$*], [*$n$*], [*Retained*], [*Omitted*], [*State*],
+  ..srow(0), ..srow(1), ..srow(2), ..srow(3), ..srow(4), ..srow(5), ..srow(6), ..srow(7),
+)
+#caption[Table of enclosures.][The last three columns are in units of $10^(-12)$. They bound the retained residual, omitted weak residual and total state error over all times. $M_0$ is initial inlet shock Mach number. Duration is $1/32$ except at Mach 20, where it is $1/1024$.]
+
+#block(width:100%,height:122pt,[
+  #let xpos(t) = 78+30*(calc.log(t) - 1)
+  #for j in range(1,12,step:2) {
+    let a=78+(j - 1)*30
+    place(top+left,line(start:(a*1pt,3pt),end:(a*1pt,96pt),stroke:.4pt+rule))
+    place(top+left,dx:(a - 9)*1pt,dy:98pt,mini[$10^#(j - 12)$])
+  }
+  #for (i,c) in sruns.slice(0,5).enumerate() {
+    let y=11+i*19
+    let a=xpos(c.temporal)
+    let b=xpos(c.spatial)
+    place(top+left,dx:3pt,dy:(y - 6)*1pt,mini([#c.degree / #c.steps]))
+    place(top+left,line(start:(a*1pt,y*1pt),end:(b*1pt,y*1pt),stroke:1pt+grey))
+    place(top+left,dx:(a - 3.6)*1pt,dy:(y - 3.6)*1pt,circle(radius:3.6pt,fill:teal))
+    place(top+left,dx:(b - 3)*1pt,dy:(y - 3)*1pt,square(size:6pt,fill:rust))
+  }
+])
+#caption[Figure 20.][Degree / steps at Mach 2. Green circles show retained residuals, orange squares the omitted bound. Smaller is to the left. The axis shows actual magnitudes.]
+
+#lead[Change one resolution at a time.][At degree 12, increasing the step count from 8 to 32 reduces the retained residual by a factor of 63.7. The omitted term then dominates. At 32 steps, lifting the degree to 15 cuts the total state bound from $2.469 times 10^(-9)$ to $8.9 times 10^(-11)$.]
+
+At Mach 1 the sum of the heat component lower bounds on the first slab is slightly negative. The direct interval check there gives a wider enclosure. This does not establish an actual switch. These eight checks do not establish Mach-uniform accuracy.
+
+#sc(128, [A small imbalance can hide a field error])
+Compare degrees 6 and 15 at Mach 2. Both trajectories start from the same full initial data. The signed discrepancy of the degree-six trial at the final time belongs to $[0,1] times 10^(-12)$. Its seventh transverse velocity coefficient is identically zero.
+
+#lead[A lower bound.][In the degree-fifteen trial the seventh transverse velocity coefficient is $244726385/2^48$. Subtract its full-state radius of $89 times 10^(-12)$. The degree-six state error exceeds $8.69 times 10^(-7)$.]
+
+At $X=-1$ the two computed transverse velocity gradients with respect to the first label differ by more than $1170 times 10^(-12)$. The fine gradient costs at most $267 times 10^(-12)$ in error. The coarse gradient error exceeds $903 times 10^(-12)$. Energy and gradient are distinct nondimensional diagnostics. The inference compares one trial against an enclosure for the same initial value problem. It uses no supplied reference solution.
+
+== A moving water surface and five heats
+At $Z=3/4$ take three interface labels with $X=-3/4,0,3/4$. The sum of the two outside heights minus twice the middle height is below $-0.0043519$. Their first coordinates remain equally spaced. The interface extends along $Z$ with height independent of $Z$. The section is curved, so the surface cannot be planar. The spatial vorticity component $s'_v/a$ stays positive throughout this run.
+
+#let fine = sruns.at(4)
+#table(columns:(1.1fr,1.7fr,1.1fr),align:(left,right,right),inset:4pt,
+  [*Channel*], [*Centre* #mini[× 2⁻⁴⁸]], [*Radius* #mini[× 10⁻¹²]],
+  ..("Drag","Fluid","Solid","Slip","Inlet shock").enumerate().map(pair => {
+    let i=pair.at(0)
+    ([#pair.at(1)],[#fine.heats.at(i)],[#fine.heat_errors.at(i)])
+  }).flatten()
+)
+#tight[The common state radius gives $"slip"<"solid"<"fluid"<"drag"<"shock"$. The tighter radii use Section 115. Lean checks the implications from the enclosed state and specified readings. Python evaluates the interval hypotheses, and exact rational tests link the readings to the archive. The model prescribes these channels. Inferring them separately from one measured total requires additional observations.]
+#spatial("coarse_floor", "bent_interface", "five_readings")
