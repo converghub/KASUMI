@@ -1137,3 +1137,149 @@ theorem	module	declaration
 38. Global motion	free_result	Kasumi.FreeBoundary.physical_global
 39. Admissible pulses	free_result	Kasumi.FreeBoundary.admissible_pulses
 41. Active coupling	free_result	Kasumi.FreeBoundary.active_lake
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.stored_ceiling
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.barrier_horizon
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.barrier_global
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.protected_pulse
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.protected_range
+46. Continuation by observed energy	medium_barrier	Kasumi.FreeBoundary.Medium.protected_dichotomy
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.axial_value
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_value
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_solid
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_unit
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_mass
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.axial_visible
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_visible
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.axial_determinant
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.axial_volume
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_volume
+47. Nonuniform volume change	medium_axial	Kasumi.FreeBoundary.Medium.swell_injective
+47. Nonuniform volume change	medium_slice	Kasumi.FreeBoundary.Medium.lake_slice
+47. Nonuniform volume change	medium_slice	Kasumi.FreeBoundary.Medium.slice_positive
+47. Nonuniform volume change	medium_slice	Kasumi.FreeBoundary.Medium.slice_identity
+47. Nonuniform volume change	medium_slice	Kasumi.FreeBoundary.Medium.slice_barrier_four
+47. Nonuniform volume change	medium_slice	Kasumi.FreeBoundary.Medium.slice_barrier
+47. Nonuniform volume change	medium_slice_moment	Kasumi.FreeBoundary.Medium.slice_rest
+47. Nonuniform volume change	medium_slice_moment	Kasumi.FreeBoundary.Medium.slice_integrable
+47. Nonuniform volume change	medium_slice_moment	Kasumi.FreeBoundary.Medium.slice_energy
+47. Nonuniform volume change	medium_slice_moment	Kasumi.FreeBoundary.Medium.slice_barrier_full
+47. Nonuniform volume change	medium_slice_moment	Kasumi.FreeBoundary.Medium.slice_quadratic
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.lake_first
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.axial_good
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.swell_good
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.swell_stored
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.swell_coercive
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.swell_floor
+47. Nonuniform volume change	medium_swell_energy	Kasumi.FreeBoundary.Medium.swell_rest
+48. Stress and recovery	medium_swell_recover	Kasumi.FreeBoundary.Medium.line_energy
+48. Stress and recovery	medium_swell_recover	Kasumi.FreeBoundary.Medium.swell_stress_zero
+48. Stress and recovery	medium_swell_recover	Kasumi.FreeBoundary.Medium.swell_pairing
+48. Stress and recovery	medium_swell_recover	Kasumi.FreeBoundary.Medium.axial_test
+48. Stress and recovery	medium_swell_recover	Kasumi.FreeBoundary.Medium.axial_read
+46. Continuation by observed energy	medium_moving_bound	Kasumi.FreeBoundary.Medium.receiver_loss
+46. Continuation by observed energy	medium_moving_bound	Kasumi.FreeBoundary.Medium.receiver_work
+46. Continuation by observed energy	medium_moving_bound	Kasumi.FreeBoundary.Medium.moving_bound
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.transverse_pick
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_pick
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.transverse_mass
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.transverse_read
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_channel
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_load
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_load_test
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_free
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_supply
+48. Stress and recovery	medium_swell_pulse	Kasumi.FreeBoundary.Medium.swell_budget
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.axial_mass
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_coordinates
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_left
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_reading
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_inverse
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_damping
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_accel
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_mode_put
+50. Exact numerical subsystem	medium_swell_reduce	Kasumi.FreeBoundary.Medium.swell_carrier_put
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.swell_drive
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.swell_rates
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.swell_project
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.omitted_zero
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.omitted_path
+50. Exact numerical subsystem	medium_swell_path	Kasumi.FreeBoundary.Medium.swell_path
+49. An infinite time budget	medium_swell_limits	Kasumi.FreeBoundary.Medium.floor_positive
+49. An infinite time budget	medium_swell_limits	Kasumi.FreeBoundary.Medium.swell_limits
+49. An infinite time budget	medium_swell_limits	Kasumi.FreeBoundary.Medium.swell_geometry
+49. An infinite time budget	medium_swell_limits	Kasumi.FreeBoundary.Medium.swell_surface
+49. An infinite time budget	medium_swell_limits	Kasumi.FreeBoundary.Medium.mach_two_floor
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_loss
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_shock
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_response
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_direction
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_acceleration
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_five
+49. An infinite time budget	medium_swell_motion	Kasumi.FreeBoundary.Medium.swell_launch
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.stress_x
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.flux_z
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.value_smooth
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.profile_smooth
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.normal_flux
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.phase_rate
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.classical
+51. Shear crossing a gas shock	medium_wave_field	Kasumi.FreeBoundary.Medium.Wave.curl_formula
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.time_partial
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.space_partial
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.box_integrable
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.pairing_sum
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.rectangle
+51. Shear crossing a gas shock	medium_wave_green	Kasumi.FreeBoundary.Medium.Wave.by_parts
+51. Shear crossing a gas shock	medium_wave_weak	Kasumi.FreeBoundary.Medium.Wave.transverse
+51. Shear crossing a gas shock	medium_wave_weak	Kasumi.FreeBoundary.Medium.Wave.section_data
+51. Shear crossing a gas shock	medium_wave_weak	Kasumi.FreeBoundary.Medium.Wave.current_balance
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.current_jump
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.compression_range
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.face_values
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.face_balance
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.vorticity_jump
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.vorticity_growth
+51. Shear crossing a gas shock	medium_wave_face	Kasumi.FreeBoundary.Medium.Wave.weak_balance
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.area_eq
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.box_four
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.test_continuous
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.y_smooth
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.full_continuity
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.side_zero
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.integrate_slices
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.slice_integrable
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.spacetime_balance
+51. Shear crossing a gas shock	medium_wave_volume	Kasumi.FreeBoundary.Medium.Wave.entropy_inequality
+51. Shear crossing a gas shock	medium_wave	Kasumi.FreeBoundary.Medium.Wave.transmission
+52. Vorticity and heat	medium_gain	Kasumi.FreeBoundary.Medium.Wave.gain_ratio
+52. Vorticity and heat	medium_gain	Kasumi.FreeBoundary.Medium.Wave.gain_inverse
+52. Vorticity and heat	medium_gain	Kasumi.FreeBoundary.Medium.Wave.gain_mono
+52. Vorticity and heat	medium_gain	Kasumi.FreeBoundary.Medium.Wave.gain_interval
+52. Vorticity and heat	medium_swell_front	Kasumi.FreeBoundary.Medium.front_at_reading
+52. Vorticity and heat	medium_swell_front	Kasumi.FreeBoundary.Medium.measured_heat
+52. Vorticity and heat	medium_swell_front	Kasumi.FreeBoundary.Medium.closing_square
+52. Vorticity and heat	medium_swell_front	Kasumi.FreeBoundary.Medium.changing_density
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.displacement_ball
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.swell_distance
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.label_gap_weight
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.mass_gap_triangle
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.gap_from_mass
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.trial_gap
+53. Certified comparison	medium_swell_distance	Kasumi.FreeBoundary.Medium.swell_trial_error
+53. Certified comparison	medium_swell_sample_mass	Kasumi.FreeBoundary.Medium.prism_slice
+53. Certified comparison	medium_swell_sample_mass	Kasumi.FreeBoundary.Medium.lake_mass_cover
+53. Certified comparison	medium_swell_sample_mass	Kasumi.FreeBoundary.Medium.prism_moment
+53. Certified comparison	medium_swell_sample_mass	Kasumi.FreeBoundary.Medium.sample_moments
+53. Certified comparison	medium_swell_sample	Kasumi.FreeBoundary.Medium.swell_norm
+53. Certified comparison	medium_swell_sample	Kasumi.FreeBoundary.Medium.swell_sample_gap
+53. Certified comparison	medium_swell_sample	Kasumi.FreeBoundary.Medium.swell_sample
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.passive_split
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.passive_limit
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.passive_rate
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.channel_check
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.channel_limit
+49. An infinite time budget	medium_swell_channels	Kasumi.FreeBoundary.Medium.five_bounds
+53. Certified comparison	medium_swell_record	Kasumi.FreeBoundary.Medium.sample_channel_error
+46. Continuation by observed energy	free_result	Kasumi.FreeBoundary.protected_motion
+49. An infinite time budget	free_result	Kasumi.FreeBoundary.compressible_lake
+53. Certified comparison	free_result	Kasumi.FreeBoundary.measured_endpoint

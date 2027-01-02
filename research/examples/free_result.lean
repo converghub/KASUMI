@@ -16,6 +16,9 @@ import medium_ordinary_trial
 import medium_removal
 import medium_thin
 import medium_mixed_error
+import medium_swell_path
+import medium_swell_front
+import medium_swell_record
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -364,6 +367,77 @@ theorem active_lake {M : ℝ} (hM : 1 < M) :
     rw [← he]
     exact ⟨pos _ (tail_height_pos hh hM hp),pos _ (tail_speed_pos hh hM hp)⟩
 
+/-- Arbitrary initial velocities and admissible placements. The source and
+energy barrier are imposed only in the observed displacement topology. -/
+theorem protected_motion (S : Medium.System H) (B : Barrier S.L S.b)
+    {q : H} (hq : q ∈ Good S.L S.b.region) (v : H) :
+    let W := weighted S
+    ∃ x, ∀ T : ℝ, 0 ≤ T →
+      OrdinaryMotion W q v T x ∧
+      (∀ y, OrdinaryMotion W q v T y → EqOn x y (Icc 0 T)) ∧
+      Sweep.Balanced (physicalEnergy W (start q v)) (physicalEnergy W (x T))
+        (account (x T).2.2 0) ∧ Sweep.Nonnegative (account (x T).2.2 0) ∧
+      ∃ C > (0:ℝ), ∀ ε : ℝ, 0 < ε → ∃ ρ > (0:ℝ),
+        ∀ (r : ℝ) (hr : 0 < r), r ≤ ρ →
+          ∃ y, Medium.Weak (regularize W r hr) q v T y ∧
+            ∀ t ∈ Icc 0 T, Enclosed W (y t) (x t) C ε := by
+  obtain ⟨x,hx⟩ := barrier_global S B hq v
+  refine ⟨x,fun T ht => ?_⟩
+  have he := ordinary_ledger (hx T ht) (right_mem_Icc.mpr ht)
+  exact ⟨hx T ht,fun _ hy => ordinary_unique (barrierLift S B) (hx T ht) hy,he.1,he.2,
+    remove_inertia (barrierLift S B) ht (hx T ht)⟩
+
+/-- Nonuniform volume change, bending and infinitely many fluid strips.
+The Euler front uses a second time variable at a fixed port reading. -/
+theorem compressible_lake {M : ℝ} (hM : 1 < M) :
+    let S := swell M
+    ∃ x : ℝ → State Ocean,
+      (∀ᶠ t in 𝓝[>] (0:ℝ), (0 < streamPick (x t).1 0 ∧ 0 < streamPick (x t).1 1) ∧
+        0 < closing M (x t).2.1 ∧ closing M (x t).2.1 < incident M) ∧
+      (¬ HasDerivAt (fun t => Wave.compression (closing M (x t).2.1)) 0 0) ∧
+      ∀ t : ℝ, 0 ≤ t →
+        OrdinaryMotion S 0 0 t x ∧
+        (∀ y, OrdinaryMotion S 0 0 t y → EqOn x y (Icc 0 t)) ∧
+        Sweep.Balanced (physicalEnergy S (start 0 0)) (physicalEnergy S (x t))
+          (account (x t).2.2 0) ∧
+        (0 < t → Five (x t).2.2) ∧
+        (∀ i, (x t).2.2.1 i ∈ Icc 0 (share i * (incident M)^2/148)) ∧
+        (x t).2.2.2.1 ∈ Icc 0 ((incident M)^2/4) ∧
+        (∀ p ∈ lake.region, volumeFloor (incident M) ≤ vol swellL (x t).1 p ∧
+          vol swellL (x t).1 p ≤ 2 - volumeFloor (incident M)) ∧
+        Set.InjOn (place swellL (x t).1) lake.region ∧
+        (∀ u : ℝ, |u| ≤ 1 → place swellL (x t).1 (Benchmark.point u 0) ∈
+          frontier (place swellL (x t).1 '' lake.liquid) ∩
+          frontier (place swellL (x t).1 '' lake.gas)) ∧
+        HasDerivAt (fun s => swellDown (x s)) (swellField M (swellDown (x t))) t ∧
+        swellUp (swellDown (x t)) = x t ∧
+        ∀ h : 0 < closing M (x t).2.1, ∀ F : ℝ × ℝ → ℝ, ContDiff ℝ 1 F →
+          Wave.Transmission (incident M) (closing M (x t).2.1) h F ∧
+          S.inlet.shock (x t).2.1 = Reaction.heat (closing M (x t).2.1) ∧
+          S.inlet.rev (x t).2.1 = Sweep.reversible (closing M (x t).2.1) := by
+  obtain ⟨x,h⟩ := barrier_global (swellBase M) swellBarrier (rest_good swellL lake.region) 0
+  have hx : ∀ t, 0 ≤ t → OrdinaryMotion (swell M) 0 0 t x := h
+  refine ⟨x,swell_launch hx hM,changing_density hM hx,fun t ht => ?_⟩
+  have hu := right_mem_Icc.mpr ht
+  have hg : (x t).1 ∈ Good swellL lake.region := ((hx t ht).2 _ hu).1
+  obtain ⟨hd,he⟩ := swell_path (hx t ht) hu
+  obtain ⟨hp,hs⟩ := five_bounds (hx t ht) hu
+  refine ⟨hx t ht,fun _ hy => ordinary_unique (swellLift M) (hx t ht) hy,
+    (ordinary_ledger (hx t ht) hu).1,swell_five hx hM,hp,hs,swell_geometry (hx t ht) hu,
+    swell_injective _ ((swell_good _).mp hg),swell_surface (hx t ht) hu,hd,he,fun hr _ hf => ?_⟩
+  obtain ⟨hw,hq,hr',_⟩ := front_at_reading hr hf
+  exact ⟨hw,hq,hr'⟩
+
+/-- Direct comparison to eleven rounded CAE readings. No numerical
+reference trajectory or exact quadrature of the solid is required. -/
+theorem measured_endpoint {x : ℝ → State Ocean} (hx : OrdinaryMotion (swell 2) 0 0 2 x) :
+    massGap lake (displ swellL (x 2).1) (displ swellL sampleQ) ≤ 3939/1000 ∧
+    massGap lake (displ swellL (x 2).2.1) (displ swellL sampleV) ≤ 1958/1000 ∧
+    (∀ i, |(x 2).2.2.1 i - sampleLoss i| ≤ sampleRadius i) ∧
+    |(x 2).2.2.2.1 - 3617/1000000| ≤ 246383/1000000 ∧
+    ∃ i, 1/17500000 ≤ |(x 2).2.2.1 i - sampleLoss i| :=
+  ⟨(swell_sample hx).1,(swell_sample hx).2,sample_channel_error hx⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -386,3 +460,6 @@ end
 #print axioms Kasumi.FreeBoundary.physical_global
 #print axioms Kasumi.FreeBoundary.admissible_pulses
 #print axioms Kasumi.FreeBoundary.active_lake
+#print axioms Kasumi.FreeBoundary.protected_motion
+#print axioms Kasumi.FreeBoundary.compressible_lake
+#print axioms Kasumi.FreeBoundary.measured_endpoint

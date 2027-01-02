@@ -51,6 +51,10 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m unittest tests.test_swell tests.test_swell_gain tests.test_swell_view
+	$(PY) -W error -m solvers.swell --out build/swell-replay
+	cmp build/swell-replay/swell.json ../research/records/free_result/swell.json
+	$(PY) -W error -m solvers.swell_view < build/swell-replay/swell.json | cmp - ../research/records/free_result/swell.html
 	$(PY) -W error -m solvers.mixed --out build/mixed-replay
 	$(PY) -W error -m tests.check_mixed build/mixed-replay
 	cmp build/mixed-replay/mixed.json ../research/records/free_result/mixed.json

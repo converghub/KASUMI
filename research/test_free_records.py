@@ -1,6 +1,7 @@
 """Verify the complete moving-boundary proof graph and the material reconstruction."""
 
 import json
+import re
 import unittest
 from fractions import Fraction as Q
 from hashlib import sha256
@@ -29,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1138
+    new_count = 1284
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -245,7 +246,8 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_removal": ("medium_source", "medium_limit", "medium_filter"),
         "medium_natural": ("medium_source", "medium_control"),
         "medium_weighted": ("medium_dual", "medium_mach"),
-        "medium_feedback": ("medium_natural", "medium_weighted", "medium_triangular"),
+        "medium_barrier": ("medium_natural", "medium_weighted", "medium_collapse"),
+        "medium_feedback": ("medium_barrier",),
         "medium_probe_range": ("medium_feedback", "medium_collapse"),
         "medium_thin": ("medium_probe_range",),
         "medium_ribbon_curve": (),
@@ -277,6 +279,38 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_ribbon_slope": ("medium_ribbon",),
         "medium_ribbon_gradient": ("medium_ribbon_slope",),
         "medium_mixed_error": ("medium_mixed_motion", "medium_ribbon_gradient"),
+        "medium_axial": ("medium_mixed_reduce",),
+        "medium_slice": ("medium_lake",),
+        "medium_slice_moment": ("medium_slice",),
+        "medium_swell_energy": (
+            "medium_axial",
+            "medium_slice_moment",
+            "medium_barrier",
+        ),
+        "medium_swell_recover": ("medium_swell_energy",),
+        "medium_moving_bound": ("medium_natural",),
+        "medium_swell_pulse": (
+            "medium_swell_recover",
+            "medium_moving_bound",
+            "medium_mixed_path",
+        ),
+        "medium_swell_reduce": ("medium_swell_pulse",),
+        "medium_swell_path": ("medium_swell_reduce",),
+        "medium_swell_limits": ("medium_swell_pulse",),
+        "medium_swell_motion": ("medium_swell_limits", "medium_swell_reduce"),
+        "medium_wave_field": ("medium_mach", "sweep_heat"),
+        "medium_wave_green": ("medium_wave_field",),
+        "medium_wave_weak": ("medium_wave_green",),
+        "medium_wave_face": ("medium_wave_weak",),
+        "medium_wave_volume": ("medium_wave_face",),
+        "medium_wave": ("medium_wave_volume",),
+        "medium_gain": ("medium_wave_face",),
+        "medium_swell_front": ("medium_swell_motion", "medium_wave", "medium_gain"),
+        "medium_swell_distance": ("medium_swell_pulse",),
+        "medium_swell_sample_mass": ("medium_swell_distance", "medium_swell_reduce"),
+        "medium_swell_sample": ("medium_swell_sample_mass",),
+        "medium_swell_channels": ("medium_swell_motion",),
+        "medium_swell_record": ("medium_swell_sample", "medium_swell_channels"),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -296,8 +330,53 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_removal",
             "medium_thin",
             "medium_mixed_error",
+            "medium_swell_path",
+            "medium_swell_front",
+            "medium_swell_record",
         ),
     }
+
+    def test_compressed_snapshot(self):
+        """Match the 11 displayed entries to the numbers in the proof."""
+        data = json.loads((self.records / "swell.json").read_text(), parse_float=Q)
+        self.assertEqual((data["mach"], data["time"], data["steps"]), (2, 2, 4096))
+        self.assertEqual(
+            [r["time"] for r in data["frames"]], [Q(i, 32) for i in range(65)]
+        )
+        last = data["frames"][-1]
+        src = self.records.parents[1] / "examples"
+        a = (src / "medium_swell_sample.lean").read_text()
+        b = (src / "medium_swell_record.lean").read_text()
+        trial = re.findall(r"^def sample[QV] := (.*)$", a, re.MULTILINE)
+        self.assertEqual(len(trial), 2)
+        trial.append(re.search(r"^def sampleLoss .* := (.*)$", b, re.MULTILINE)[1])
+        trial.append(re.search(r"\|\(x 2\)\.2\.2\.2\.1 - (\d+/1000000)\|", b)[1])
+        values = [int(i) for i in re.findall(r"(-?\d+)/1000000", " ".join(trial))]
+        keys = ("a", "b", "h", "x", "y", "c", "drag", "fluid", "solid", "slip", "shock")
+        self.assertEqual(values, [round(last[k] * 10**6) for k in keys])
+        d, f, s, l = values[6:10]
+        self.assertEqual(16 * s + 3 * l - 12 * d - 4 * f, -2)
+        self.assertGreater(data["minJ"], Q(".967567"))
+        self.assertLess(data["minJ"], Q(".967568"))
+        self.assertLess(data["maxAbsBalance"], Q("2.402e-10"))
+        self.assertGreater(data["maxAbsBalance"], Q("2.401e-10"))
+        self.assertEqual(
+            [round(last[k] * 10**6) for k in ("a", "b", "h")], [-32274, 82874, 103266]
+        )
+        upper = [
+            int(v)
+            for v in re.findall(
+                r"(\d+)/1000000",
+                re.search(r"^def sampleRadius .* := (.*)$", b, re.MULTILINE)[1],
+            )
+        ]
+        upper.append(int(re.search(r"- 3617/1000000\| ≤ (\d+)/1000000", b)[1]))
+        self.assertEqual(upper, [221172, 267555, 172613, 320827, 246383])
+        # Confirm each reported ceiling also follows from the uniform rate shares.
+        for y, e, c in zip(values[6:], upper, (33, 41, 26, 48, 37), strict=True):
+            self.assertGreaterEqual(
+                Q(e, 10**6), max(Q(y, 10**6), Q(c, 148) - Q(y, 10**6))
+            )
 
     def test_active_lake(self):
         """Enclose every entry of Tables 11 and 12 at the published resolution."""

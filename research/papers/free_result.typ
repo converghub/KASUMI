@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion, solve a shock-loaded mesh and test when ordinary mass suffices in a continuum model. Sections 36–45 classify admissible loads, prove global motion with infinitely many fluid modes and measure the resulting change in five losses.]
+#lead[Main result.][We characterize straight motion and study ordinary material mass. Sections 46–54 prove global motion with local compression, bound five losses and test the limits of coupling a moving receiver to a shear flow crossing a gas shock.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -1076,3 +1076,179 @@ In the coupled case the input work is in $[0.02822367,0.02822369]$, recoverable 
 
 == Scope
 This motion preserves volume. The incident Mach number parametrizes a compression law at a port. The model does not evolve an interior shock through a vortex. The four passive losses are constitutive assignments. Inferring their physical origin from a single balance would require independent observations. General three-dimensional initial and boundary data, independent phase velocities, unrestricted solid deformation and model error remain outside the result.
+
+#sc(46, [Continuation by observed energy])
+#lead[Question.][Can ordinary inertia carry a pulse when a material point can approach zero volume? Sections 46–50 answer this for a class of stress laws and for a three-dimensional lake. Sections 51–52 also construct a gas shock and identify a restriction on joining the two motions.]
+
+== The observed displacement
+Let $H$ be the material Hilbert space of Section 36, $G$ its ordinary mass operator, $V$ the stored energy, $Q$ the open set of admissible placements and $S$ the gradient of $V$. The system tests the material balance against every member of $H$. Write $A$ for the applied load before weighting its probes by $G$. With ledger $z$, the equations are
+$ q'=v, quad G v' = G A(G v,z) - S(q), quad z'=B(G v,z). $
+Here $A,B$ have the port laws of Section 38. The physical mass is injective. Its inverse need not be bounded.
+
+#lead[Continuation theorem.][Suppose $q in Q$ exactly when $G q in D$. On $D$, let $R$ be locally Lipschitz with $S(q)=G R(G q)$. For every finite $E$, suppose a closed set $K_E subset D$ contains all $G q$ with $q in Q$ and $V(q)<=E$. Every initial $q in Q$ and $v in H$ admits a unique forward motion with zero initial ledger.]
+
+#proof[The balance gives an upper bound on $V$ on any bounded time interval. It also bounds $G v$ and all five losses. At a finite endpoint, $G q$ has a limit in $K_E$, even if the range of $G$ is not closed. Thus $R(G q)$ is bounded there. The port estimates bound the acceleration and ledger rates. First the velocity and then the entire state converge. The limit has admissible placement by the condition on $D$. Local uniqueness joins the continued paths.]
+
+#verified("stored_ceiling", "barrier_horizon", "barrier_global", "protected_motion")
+The exact range criterion for a pulse survives at each admissible placement. Adding a small Hilbert mass still approximates the ordinary solution on every fixed compact time interval. Taking $D=H$ recovers the earlier triangular case.
+#verified("protected_range", "protected_dichotomy")
+
+#sc(47, [A face of zero volume can stop collapse])
+Use the cube and submerged sphere of Section 40. Write $s=X_0$. Keep the transverse strips supported in $s>0$ and replace vertical translation by an axial mode. The displacement is
+$ u(X) = (a s^2/2, b(1+s^2), f(s)), quad J(X)=1+a s . $
+Here $f$ is any member of the strip family. The integral of $J$ stays at eight. One face contracts while the other expands. The map is one-to-one on the cube for $abs(a)<1$ since the first coordinate increases strictly and then the remaining two labels are determined by translations.
+#verified("axial_determinant", "swell_volume", "swell_good", "swell_injective")
+
+== A bound near equilibrium and another near collapse
+The pressure part of $V$ is $V_p = integral_K (J+1/J) thin d X$. The solid shear term is nonnegative. Integrating in the transverse coordinates yields
+$ V_p = 8 + 4 integral_(-1)^1 (d s)/(1+a s), quad
+  |a| (V_p-8)=4 log ((1+|a|)/(1-|a|)). $
+This identity also holds at zero. At either endpoint $|a|=1$, the bad face has zero volume. The divergence comes from all nearby layers. For $z=a s$ use $1/(1+z) >= 1-z+z^2-z^3$. Integration gives
+$ V >= max (16+8 a^2/3, 8-4 log(1-|a|)). $
+#verified("slice_identity", "slice_barrier_full", "slice_quadratic", "swell_coercive")
+
+#lead[Consequence.][At energy at most $E$, the minimum determinant is at least $exp((8-E)/4)$. The quadratic estimate resolves small departures from equilibrium more accurately.]
+The one-coordinate dependence of $J$ matters. A zero at an isolated point in three dimensions need not make the reciprocal nonintegrable. #link("https://doi.org/10.1051/cocv:2008050")[Healey and Krömer (2009)] derive strict positivity in second-gradient elasticity under different hypotheses. The estimate here uses the explicit geometry and the original pressure potential.
+#verified("swell_floor", "swell_rest")
+
+#sc(48, [Recovering stress in ordinary mass])
+Write $P q=(a,b)$, let $E$ insert these two coordinates with all fluid strips set to zero, and let $G_2$ be their ordinary mass. Both the full and the two-coordinate kernels are visible. Each strip can be detected in the fluid, and the solid is entirely on the side $s<0$.
+
+== Exact recovery
+With bars denoting the two-coordinate system,
+$ V(q)=overline(V)(P q), quad
+  ⟨G E d,w⟩ = ⟨G_2 d,P w⟩ . $
+The energy equality follows from equality of determinants everywhere and of deformation gradients in the sphere. The second identity uses orthogonality of the transverse motion in physical mass. Set $C=E G_2^(-1)$. Then $C^* G q=P q$ and the needed recovery is
+$ R(u)=C nabla overline(V)(C^* u), quad D= {u : abs((C^* u)_0)<1}. $
+Differentiation along arbitrary lines proves $G R(G q)=S(q)$. The closed constraint $abs((C^* u)_0) <= 1-exp((8-E_0)/4)$ works for energy ceiling $E_0$. This construction covers every initial position with positive determinant, every initial velocity in the infinite space and the weighted port family.
+#verified("swell_mass", "swell_stored", "swell_pairing", "axial_read")
+
+== A driven experiment
+Normalize the common transverse mode from Section 41 to have unit ordinary mass and call it $e$. The inlet direction is $d=E(1,1)+e$. For initial relative Mach $M>1$ choose $U=2(M^2-1)/(3M)$. From rest, the reading $u=⟨G d,v⟩$ starts at zero and its derivative is strictly positive. Pressure acts on all three coordinates. Initially $a$ and $b$ become positive and $0<U-u<U$.
+#verified("transverse_mass", "swell_acceleration", "swell_launch")
+The passive readouts now act on a longitudinal and a shear rate. The names of the four mechanisms specify the chosen constitutive assignments. They have no independent experimental calibration here.
+
+#sc(49, [A budget valid for all future times])
+Let $P_r$ denote the pressure rise at closing speed $r=U-u$, and $Q_r$ its irreversible heating rate. In compression $P_r=m r$ with $m$ the instantaneous shock Mach number. The law gives
+$ 2Q_r=P_r r (m^2-1)/(m^2+2) <= P_r r . $
+The inequality holds at a closed inlet as well. Write $H_0,...,H_3$ for the accumulated passive losses, $H_s$ for shock heating and $L=sum_(i=0)^3 H_i$.
+
+#lead[Uniform estimate.][For the pulse from rest, with $w=U e$ and $norm(v)_G^2=⟨G v,v⟩$,
+$ 1/2 norm(v-w)_G^2 + V-16 + L + 2H_s <= U^2/2 . $]
+#proof[The test direction $w$ does no elastic work and is orthogonal to the passive forces. The applied force does work $P_r U$ on it. Subtract the corresponding momentum balance from the energy balance, complete the kinetic square and use the rate inequality. Initially the square costs $U^2/2$.]
+#verified("receiver_loss", "moving_bound", "swell_budget", "compressible_lake")
+The coefficient two improves the heat bound. The physical energy balance still counts shock heat once. At every label and every time,
+$ max (1-sqrt(3U^2/16), exp(-2-U^2/8)) <= J <= 2 - min_X J . $
+At $M=2$ this gives $J >= 0.566987$ without a terminal time.
+#verified("swell_geometry", "mach_two_floor", "swell_surface")
+
+== Four correlated measurements
+Put $A=a'+b'$ and $B=b'$. The four rates are a common positive factor times the squares of $A,A+B,A+B/4,B$. Integrating the resulting identities and inequalities gives
+$ 16 H_2+3H_3=12H_0+4H_1, quad
+  74 H_i <= c_i L, quad c=(33,41,26,48). $
+For example, the first inequality follows from the square $(5A+33B/4)^2$. Each accumulated loss is strictly positive for every positive time.
+#verified("channel_check", "channel_limit", "swell_five", "five_bounds")
+
+#sc(50, [An exact subsystem for the solver])
+Write $q=E(a,b)+h e$ with rates $(x,y,c)=(a',b',h')$. The two ordinary masses and the inlet reading are
+$ m_a=integral_K s^4/4 thin d m, quad
+  m_b=integral_K (1+s^2)^2 thin d m, quad u=m_a x+m_b y+c. $
+At rest all three coordinates and the seven ledger entries vanish. The acceleration lies in the image of this three-coordinate embedding for every state. Project onto the omitted component. Its velocity derivative vanishes, and then its displacement derivative vanishes. This proves the reconstruction identity for all time. The scalar $h$ uses the normalized mode, so its kinetic term is $c^2/2$.
+#verified("swell_reading", "swell_drive", "omitted_path", "swell_path")
+
+== Forces and energy
+Let $g=1+L+H_s$. The laws in Section 49 give
+$ m_a (x'-P_r) = -g(3 x+17 y/4) - partial_a V, $
+$ m_b (y'-P_r) = -g(17 x/4+121 y/16) - partial_b V, quad c'=P_r . $
+These equations keep the full pressure and shear forces. The solid sits where the transverse mode vanishes. With $I=J^2+2+4 b^2 s^2$ and $j=J^(1/3)$, its contribution is
+$ integral_(-3/4)^(-1/4) pi (1/16-(s+1/2)^2) I (I-3j^2)/3 thin d s . $
+The pressure contribution is given in Section 47. Differentiating both terms gives the derivatives used by the numerical experiment.
+#verified("axial_mass", "swell_inverse", "swell_damping", "swell_rates")
+
+#lead[Reproducibility.][The formal reduction keeps mass and stress as material integrals. The Python solver evaluates the moments and uses a twelve-point Gauss–Legendre rule for the solid. Separate Simpson integrals check the two masses and the energy. Finite differences check both force components.]
+The seven entries consist of the four passive losses, shock heat, reversible compression and supplied work. Their signed balance is tested independently of the moving energy inequality.
+
+#sc(51, [Shear crossing a moving gas shock])
+Fix a positive closing speed $r$, upstream speed $U$ and $m="mach"(r)$. The plane has speed $D=U-m$. In a separate gas time $tau$, write $s=x-D tau$. Use a gamma-two gas with states
+#table(columns:(1fr,1fr,1fr,1fr),align:center,inset:4pt,
+  [*Side*],[*Density*],[*Pressure*],[*Normal speed*],
+  [$s<0$],[$1$],[$1/2$],[$U$],
+  [$s>0$],[$R=3m^2/(m^2+2)$],[$1/2+P_r$],[$U-r$])
+For either side $i$, choose any $C^1$ function $F$ of two variables and put
+$ xi_i=rho_i s - m tau, quad v_i=(u_i,F(xi_i,z),0) . $
+The normal mass flux $rho_i (u_i-D)=m$ transports the label $xi_i$. The fields are independent of $y$, and the third velocity component is zero. Each smooth region solves the three-dimensional Euler equations for mass, each momentum component and total energy. At $s=0$, both tangential traces sample the same label $-m tau$.
+
+== A single space-time test
+Let $Q$ denote a conserved quantity or physical entropy density. Use its flux $A$ and a four-variable $C^1$ test $psi$ vanishing on the outside of a rectangle in $(y,z,tau,s)$ that meets the plane. The integrals on the two sides satisfy
+$ sum_i integral_(B_i) (Q psi_tau + (A_x-D Q) psi_s + A_y psi_y + A_z psi_z)
+  = -integral_(s=0) sigma psi . $
+Here $sigma$ is zero for all five conservation laws and strictly positive for entropy. The proof first integrates over the moving normal section, then cancels the transverse integrals and applies Fubini. The Euler trace decomposition gives precisely the irreversible and reversible rates of the inlet at this fixed reading.
+#verified("classical", "face_balance", "spacetime_balance", "transmission")
+#mini[This family has two spatial arguments in its tangential speed. It excludes front corrugation. For the vorticity jump at an unsteady curved shock see #link("https://doi.org/10.1017/S0022112097005752")[Kevlahan (1997)].]
+
+#sc(52, [Recovering heat from vorticity])
+The measured component $omega_z=partial_x v_y-partial_y v_x$ is $rho_i partial_1 F$ at the common face label. If its upstream value is nonzero, the ratio of the transmitted and incident components determines $R$. In this model $1<R<3$ and
+$ m^2=(2R)/(3-R), quad P_r=(2(R-1))/(3-R), quad
+  Q_r^2=(R-1)^6/(2R(3-R)^3) . $
+The reversible rate is $m(R-1)/2$. These are normalized rates per area. Both squared expressions increase on the admissible interval, and the heat is positive. A gain interval gives bounds without a reference flow.
+#verified("gain_ratio", "gain_inverse", "gain_mono", "measured_heat")
+#lead[Kernel-checked example.][For a ratio between 1.99 and 2.01, the normal Mach number lies in $[1.9850,2.0151]$ and shock heating in $[0.4791,0.5217]$.]
+The companion calculator forms the four endpoint quotients from two independent intervals. It rejects an upstream interval containing zero or a gain box extending outside $(1,3)$. Rational arithmetic and integer square roots round outwards. For general inputs this evaluation runs outside Lean.
+
+== A restriction on coupling the clocks
+Freeze the receiver at any compressive instant. Its shock load, reversible power and shock heating agree with the corresponding local gas data. Now try to update a spatially uniform downstream density $R(r(t))$ with the material clock. With spatially uniform normal speed and the same transverse symmetry, bulk mass conservation would require zero density rate.
+
+#proof[At launch $r(0)=U>0$ and $r'(0)=-P_U ⟨G d,d⟩ <0$. The identity $r^2=2(R-1)^2/(R(3-R))$ would give zero derivative on the left if $R'(0)=0$, a contradiction.]
+#verified("front_at_reading", "closing_square", "changing_density")
+A genuinely time-dependent downstream flow needs additional spatial structure. Uniqueness for the selected material evolution does not imply Euler uniqueness. #link("https://arxiv.org/abs/1912.13074")[Klingenberg et al.] show multiplicity for multidimensional full Euler Riemann problems with a shock under their hypotheses.
+
+#sc(53, [Checking a rounded numerical prediction])
+Let $d_m$ be the square root of the integral of the squared Euclidean difference against the ordinary mass measure. In field expressions, identify a coordinate with its displacement function. Section 49 gives
+$ d_m (v(t),w) <= |U|, quad d_m (q(t),t w) <= t |U|. $
+For the second estimate, test the relative rate against the final difference $q(t)-t w$ held fixed. The nonnegativity of physical mass applied to the difference of this vector and $t(v(s)-w)$ bounds the integral. The pair of comparison fields is known before solving.
+#verified("displacement_ball", "swell_distance", "swell_trial_error")
+
+== The actual data used by the proof
+For any square-integrable displacement prediction $Q$ add $d_m (t w,Q)$ to the position bound. Likewise add $d_m (w,W)$ to the velocity bound for prediction $W$. For the lake one may enclose these comparisons with $m_a<=5/8$, $m_b<=70/3$. At $M=2,t=2$, multiply the three coordinates by one million and round to nearest. The two triples in the Lean source are
+$ 10^6 Q=(-32274,82874,103266), quad 10^6 W=(1112,40965,63491). $
+#lead[Certified field errors.][The position error is at most 3.939 and the velocity error at most 1.958 in $d_m$. Both estimates include the comparison to those rounded triples. They use the exact normalized transverse mode.]
+
+#verified("sample_moments", "swell_sample_gap", "swell_sample", "measured_endpoint")
+These bounds are coarse. They do not shrink automatically under time refinement. They exclude display truncation, experimental uncertainty and changes of constitutive law. They hold even if the program that proposed the numbers was inaccurate.
+
+== An unavoidable discrepancy
+The rounded passive totals in Table 13 give $16H_2+3H_3-12H_0-4H_1=-2 dot 10^(-6)$. Section 49 forces this expression to vanish on the continuous solution. At least one displayed passive error is at least $2 dot 10^(-6)/35$. This test detects a discrepancy of the rounded data even if the signed energy residual is smaller.
+#verified("sample_channel_error")
+
+#sc(54, [Compression and heating in the lake])
+Use $M=2$, $U=1$, 4096 equal RK4 steps and final time 2. The sign of the axial coordinate reverses. The most compressed face switches sides. The smallest sampled determinant over all step endpoints is $0.967568$ to six places.
+
+#let lakeframes = json("../records/free_result/swell.json").frames
+#let history(name, key, scale, baseline, col) = block(width:206pt,height:92pt,[
+  #place(top+left,text(size:10pt,fill:col,weight:"bold",name))
+  #place(top+left,dy:20pt,line(length:204pt,stroke:.4pt+rule))
+  #place(top+left,dy:baseline*1pt,line(length:204pt,stroke:.55pt+grey))
+  #place(top+left,dy:78pt,line(length:204pt,stroke:.4pt+rule))
+  #for i in range(64) {
+    let pt(j)=(j*204pt/64,baseline*1pt - scale*lakeframes.at(j).at(key)*1pt)
+    place(top+left,line(start:pt(i),end:pt(i+1),stroke:1.45pt+col))
+  }
+  #place(top+left,dy:79pt,mini[0])
+  #place(top+left,dy:79pt,dx:183pt,mini[$t=2$])
+])
+#grid(columns:(1fr,1fr),column-gutter:18pt,
+  history([Axial coordinate $a$],"a",1300,30,rust),
+  history([Surface bending $b$],"b",600,78,teal))
+#caption[Figure 5.][Linear joins of 65 saved values. Left scale $[-0.0369,0.0077]$. Right scale $[0,0.0967]$. Grey rules mark zero.]
+#table(columns:(1.3fr,1fr,1fr),align:center,inset:3pt,
+  [*Assigned loss*],[*Rounded total*],[*Error ceiling*],
+  [Drag],[0.001801],[0.221172],
+  [Fluid],[0.009473],[0.267555],
+  [Solid],[0.003063],[0.172613],
+  [Slip],[0.003498],[0.320827],
+  [Shock],[0.003617],[0.246383])
+#caption[Table 13.][Absolute errors for individual rounded entries. The ceilings use the shared analytic energy bound. All five estimates apply simultaneously.]
+
+== Numerical checks
+The largest absolute balance residual over all step endpoints was $2.402 dot 10^(-10)$. At 1024, 2048 and 8192 steps the respective maxima were $6.633 dot 10^(-8)$, $3.945 dot 10^(-9)$ and $1.481 dot 10^(-11)$. The maximum change in the thirteen terminal variables from 4096 to 8192 steps was $1.299 dot 10^(-10)$. These are observations of refinement. The certified field bounds in Section 53 are much wider.
+#mini[The simulation, interactive view and vorticity calculator are supplied with the paper. General moving fronts, independent phase velocities, unrestricted elastic motion and full three-dimensional initial and boundary data remain open for this model.]
