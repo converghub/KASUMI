@@ -74,6 +74,22 @@ def _case(case, a):
     }
 
 
+def _matches(value, expected):
+    if isinstance(expected, dict):
+        return (
+            isinstance(value, dict)
+            and value.keys() == expected.keys()
+            and all(_matches(value[k], v) for k, v in expected.items())
+        )
+    if isinstance(expected, list):
+        return (
+            isinstance(value, list)
+            and len(value) == len(expected)
+            and all(_matches(x, y) for x, y in zip(value, expected, strict=True))
+        )
+    return type(value) in (int, float) and value == expected
+
+
 def certify(record):
     tube = {
         "reference": 1,
@@ -96,7 +112,7 @@ def certify(record):
         "end": 2,
         "steps": 1024,
     }
-    if any(record.get(key) != value for key, value in expected.items()):
+    if any(not _matches(record.get(key), value) for key, value in expected.items()):
         raise ValueError("標準8セルのモデルと条件が一致しません")
     return [
         _case(c, a) for c, a in zip(record["cases"], (Q(3, 5), Q(-3, 10)), strict=True)

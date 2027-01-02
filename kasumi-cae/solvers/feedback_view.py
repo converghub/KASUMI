@@ -1,16 +1,82 @@
 """Self-contained comparison of the two pressure pulses."""
 
 import argparse
+from fractions import Fraction
 from pathlib import Path
 
 from .driven import encode
 from .feedback import record
 from .feedback_certificate import certify
+from .feedback_verified import (
+    TICKS,
+    aggregate,
+    compare,
+    digest,
+    readings,
+    verify,
+    write_result,
+)
 
 
-def render(data):
-    payload = encode({"run": data, "bounds": certify(data)}).replace("<", "\\u003c")
-    return PAGE.replace("__RECORD__", payload)
+def _ceiling(ticks):
+    """Round up to three significant digits without converting ticks to float."""
+    if type(ticks) is not int or ticks < 0:
+        raise ValueError("非負の誤差上限が必要です")
+    if ticks == 0:
+        return "0"
+    width = len(str(ticks)) - 1
+    coeff = -(-ticks * 100 // 10**width)
+    if coeff == 1000:
+        width += 1
+        coeff = 100
+    return f"{coeff // 100}.{coeff % 100:02d}e{width - (len(str(TICKS)) - 1)}"
+
+
+def _preview(data, bounds, result):
+    if result["record"] != digest(data) or result["ticks"] != TICKS:
+        raise ValueError("包囲した計算記録が一致しません")
+    out = []
+    for run, cap, case in zip(data["cases"], bounds, result["cases"], strict=True):
+        rows = []
+        for row, cr, r in zip(run["rows"], cap["rows"], case["rows"], strict=True):
+            err = compare(r["interval"], readings(row, cr["radius"]))
+            if err != r["error"]:
+                raise ValueError("記録と包囲からの誤差再計算に失敗しました")
+            rows.append({k: _ceiling(v) for k, v in err.items()})
+        if len(case["windows"]) != 32 or case["linearMax"] != aggregate(
+            case["windows"]
+        ):
+            raise ValueError("時間補間の範囲が異なります")
+        [switch] = case["postPulseZeros"]
+        witness = case["pressureWitness"]
+        out.append(
+            {
+                "obs": [
+                    {
+                        k: sum(row["interval"][k]) / (2 * TICKS)
+                        for k in ("excess", "bulk", "bias", "biasRate")
+                    }
+                    for row in case["rows"]
+                ],
+                "change": sum(switch["time"]) / (2 * TICKS),
+                "time": float(Fraction(witness["time"])),
+                "cell": int(witness["cell"]),
+                "minimum": "0." + str(witness["lower"] * 10**6 // TICKS).zfill(6),
+                "rows": rows,
+                "poly": {k: _ceiling(v) for k, v in case["polynomialMax"].items()},
+                "linear": {k: _ceiling(v) for k, v in case["linearMax"].items()},
+            }
+        )
+    return out
+
+
+def render(data, result=None):
+    bounds = certify(data)
+    if result is None:
+        result = verify(data)
+    payload = encode({"run": data, "bounds": bounds}).replace("<", "\\u003c")
+    summary = encode(_preview(data, bounds, result)).replace("<", "\\u003c")
+    return PAGE.replace("__ERRORS__", summary).replace("__RECORD__", payload)
 
 
 def main():
@@ -18,7 +84,11 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("build/feedback"))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "index.html").write_text(render(record()), encoding="utf-8")
+    data = record()
+    curves = []
+    result = verify(data, curves=curves)
+    write_result(args.out, result, curves)
+    (args.out / "index.html").write_text(render(data, result), encoding="utf-8")
 
 
 PAGE = r"""<!doctype html>
@@ -45,6 +115,7 @@ output,#time{font:600 18px ui-monospace,monospace}
 section{background:#fff;border-radius:14px;padding:18px 20px;min-width:0}
 svg{display:block;width:100%;overflow:visible;font:12px -apple-system,sans-serif;fill:#526778}
 #radial{max-height:302px;cursor:crosshair}
+#gap{cursor:crosshair;margin:10px 0}#comparison+ p{margin-bottom:12px}#validation{margin-bottom:12px}
 #curves{cursor:crosshair;margin:12px 0}
 .key{font-size:12px;display:flex;gap:12px;flex-wrap:wrap;color:#436070}
 .key span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--ink);margin-right:4px;border-radius:50%}
@@ -66,8 +137,8 @@ em{font-style:normal;color:#04726b}
 details{padding:12px 0 0}summary{font-weight:600;cursor:pointer}
 #limits{background:#17394b;color:white}#limits p{color:#dbe7ef;margin-top:6px} #limits b{color:#99ecdc}
 .heat{display:block;border-bottom:3px solid #0c817b}
-@media(max-width:780px){main{padding:16px 12px}.grid{grid-template-columns:minmax(0,1fr)}section{padding:14px}.controls{gap:9px;padding:10px}.controls label{font-size:13px}.controls input{width:80px}#curves{font-size:15px}}
-@media(max-width:415px){button,select{padding:7px 9px;font-size:14px}td{font-size:12px}th{font-size:11px}.key{gap:8px}#cell{max-width:96px}.row{gap:6px}#values{gap:0}.metric{font-size:11px}#time{font-size:15px}#radial{max-height:260px}}
+@media(max-width:780px){main{padding:16px 12px}.grid{grid-template-columns:minmax(0,1fr)}section{padding:14px}.controls{gap:9px;padding:10px}.controls label{font-size:13px}.controls input{width:80px}#curves,#gap{font-size:15px}}
+@media(max-width:415px){button,select{padding:7px 9px;font-size:14px}td{font-size:12px}th{font-size:11px}.key{gap:8px}#cell{max-width:96px}.row{gap:6px}#values{gap:0}.metric{font-size:11px}#time{font-size:15px}#radial{max-height:260px}#validation td,#validation th{font-size:11px}#validation td:first-child{max-width:7em}}
 </style>
 <main>
 <header><div><div class="brand">KASUMI &nbsp; / &nbsp; CAE &nbsp;  · &nbsp; 08</div><h1>外圧に応答する気液面</h1></div>
@@ -93,31 +164,50 @@ details{padding:12px 0 0}summary{font-weight:600;cursor:pointer}
 <div class="grid">
 <section><h2>5種類の累積発熱</h2>
 <table><thead><tr><th>機構</th><th>計算値</th><th>絶対誤差上限</th></tr></thead><tbody id="heat"></tbody></table>
-<p>上限は保存値についての先験評価です。右列は小数第6位で切り上げています。棒の長さは各計算値の積算熱全体に占める割合です。</p>
+<p>右列は保存値の絶対誤差上限です。下の区間演算で求めました。棒の長さは各計算値の積算熱全体に占める割合です。</p>
 </section>
 <section><h2>機械エネルギーの収支</h2>
 <table><tbody id="ledger"></tbody></table>
 <p>可逆圧縮は圧縮時を正とします。気体の粘性熱は内部エネルギーに残り、全エネルギーの損失からは除きます。</p>
 </section></div>
+<div class="grid">
+<section><h2>気体の熱を状態から逆算すると</h2>
+<p>現在の体積で断熱圧縮からの超過分を求め、累積した粘性熱を引いた差を表示します。発熱後の膨張や圧縮で差が変わります。</p>
+<svg id="gap" viewBox="0 0 450 176" role="img" aria-label="超過分と粘性熱の差の33個の保存時刻と、符号反転の時刻"></svg>
+<p id="event" class="note"></p>
+</section>
+<section><h2>選択時刻の照合</h2>
+<table><tbody id="comparison"></tbody></table>
+<p>数値は区間の中点の概算です。正なら粘性熱を過大に、負なら過小に見積もります。この差を5種類の発熱に加えると二重に数えることになります。</p>
+<p class="note" id="witness"></p></section>
+</div>
+<section id="validation">
+<div class="bar"><h2>計算結果の誤差上限</h2><span class="muted">区間演算 · Taylor 法</span></div>
+<table><thead><tr><th>対象</th><th>保存値</th><th>線形補間</th><th>区間多項式</th></tr></thead><tbody id="errors"></tbody></table>
+<p>保存値の列は画面表示用に丸める前の値を、選択した時刻で評価します。線形補間は33点を結ぶ直線、区間多項式は別に計算した512区間の多項式（最高18次）です。この2列は時刻0〜2全体での上限です。各欄は有効数字3桁で切り上げ、e−9 は10の−9乗を表します。</p>
+<p>各場は8セルの最大値です。多項式には係数の丸めを含みます。時刻を指定して区間を出力するときは、さらに両端を外側に丸めます。</p>
+<p>Lean で区間評価を伝える定理を証明しました。各区間の導関数と数値範囲は Python と Arb で計算しており、Lean の検証外です。空間分割やモデル化の誤差は含みません。</p>
+</section>
 <section id="limits">
-<h2>解が取り得る範囲</h2><p id="proof"></p>
+<h2>外圧の振幅から求めた先験評価</h2><p id="proof"></p>
 <details><summary>この保証で分かること</summary>
 <p>Lean で、外圧を先に指定した有限個の気体セルと連続体の液体・固体について、全時刻の状態軌道と一意性を証明しています。標準初期値と一度の正弦二乗パルスでは、振幅から半径と累積熱を囲えます。有理数の計算でこの範囲の両端と保存値の距離を比較しています。残差が小さくても、解の誤差が同程度とは限りません。</p>
-<p>この画面は無次元、単位角・単位軸長当たりの計算です。気体8セル、時間1024分割の固定刻みRK4法で計算した33時点を表示します。軸すべりは速度一定の外部駆動です。気体体積粘性と厳密な衝撃波の発熱は区別しています。連続気体への収束、任意形状、熱伝導は検証範囲外です。</p>
+<p>この画面は無次元、単位角・単位軸長当たりの計算です。気体8セル、時間1024分割の固定刻みRK4法で計算した33時点を表示します。軸すべりは速度一定の外部駆動です。気体体積粘性と厳密な衝撃波の発熱は区別しています。このパルスでの連続気体への収束、任意形状、熱伝導は検証範囲外です。</p>
 </details>
 </section>
 </main>
 <script id="data" type="application/json">__RECORD__</script>
+<script id="verified" type="application/json">__ERRORS__</script>
 <script>
 "use strict";
 const el=id=>document.getElementById(id);
+const verified=JSON.parse(el("verified").textContent);
 const {run,bounds}=JSON.parse(el("data").textContent);
 const step=el("step"),cell=el("cell"),field=el("field");
 const names={bulk:"気体の体積粘性",drag:"液体の抵抗",liquid:"液体の粘性",solid:"固体の粘性",slip:"外面すべり"};
 const fmt=(n,d=6)=>n.toFixed(d);
 const tag=(s,n)=>'<div class="metric">'+s+'<b>'+fmt(n)+'</b></div>';
 const sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
-const upper=s=>{const n=(BigInt(s.replace(".",""))+999999n)/1000000n;return String(n/1000000n)+"."+String(n%1000000n).padStart(6,"0")};
 let mode=0,timer;
 function radial(z,j){
  const r2=z.Q.at(-1), R=x=>Math.sqrt(x)*99;
@@ -156,6 +246,25 @@ function chart(rows,i){
  }
  el("curves").innerHTML=svg;
 }
+function diagnostic(v,i){
+ const X=t=>61+181*t;
+ const scale=Math.max(...v.obs.map(p=>Math.abs(p.bias)));
+ const Y=y=>82-59*y/scale;
+ let svg='<rect x="'+X(1)+'" y="17" width="181" height="130" fill="#f4f7f9"/>';
+ for(const k of [1,0,-1]){
+  const y=Y(k*scale);
+  svg+='<path d="M61 '+y+'H423" stroke="'+(k?'#d9e2e7':'#8095a0')+'"/><text x="51" y="'+(y+4)+'" text-anchor="end">'+(k===0?'0':(k*scale).toExponential(1))+'</text>';
+ }
+ for(const t of [0,.5,1,1.5,2])svg+='<text x="'+X(t)+'" y="166" text-anchor="middle">'+t+'</text>';
+ svg+='<path d="M'+X(v.change)+' 14V148" stroke="#385ab8" stroke-dasharray="3 3"/>';
+ svg+='<path d="M'+X(i/16)+' 14V148" stroke="#152f42" opacity=".4"/>';
+ v.obs.forEach(({bias},j)=>{svg+='<circle cx="'+X(j/16)+'" cy="'+Y(bias)+'" r="'+(j===i?5.3:3.3)+'" fill="'+(bias>0?'#ae501d':'#116c66')+'" stroke="'+(j===i?'#152f42':'white')+'"/>'});
+ el("gap").innerHTML=svg;
+ el("event").textContent="負荷終了後の時刻1〜2では、約"+v.change.toFixed(10)+"で一度だけ"+(mode?"負から正":"正から負")+"に転じます。青の破線がその位置です。";
+ const r=v.obs[i];
+ el("comparison").innerHTML=[["断熱圧縮からの超過分",r.excess],["気体の累積粘性熱",r.bulk],["差（超過分 − 粘性熱）",r.bias],["差の時間変化率",r.biasRate]].map(([k,x])=>'<tr><td>'+k+'</td><td>'+fmt(x,9)+'</td></tr>').join("");
+ el("witness").textContent="時刻"+v.time+"のセル"+v.cell+"で、33点を結んだ圧力の直線と解との差は "+v.minimum+" 以上になります。";
+}
 function draw(){
  const i=+step.value,j=+cell.value,rows=run.cases[mode].rows,z=rows[i],b=bounds[mode],p=b.rows[i];
  el("up").setAttribute("aria-pressed",mode===0);el("down").setAttribute("aria-pressed",mode===1);
@@ -164,9 +273,14 @@ function draw(){
  el("stats").innerHTML=tag("外圧",z.external)+tag("気液面の有効圧",z.P[7])+tag("中心セル圧",z.p[0])+tag("気液面半径",p.radius);
  el("explain").textContent=i===0?"静止状態から開始します。気体の圧力と外圧はともに1です。":(i<16?"時刻0.5で外圧の変化が最大になり、時刻1で初期値に戻ります。":"外圧は1に戻っています。中心セルの圧力と気液面の半径は引き続き変化します。");
  const heat=sum(z.heat);
- el("heat").innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'<span class="heat" style="width:'+100*(heat?z.heat[k]/heat:0)+'%"></span></td><td>'+fmt(z.heat[k])+'</td><td>'+upper(p.errors[k])+'</td></tr>').join("");
+ const v=verified[mode],now=v.rows[i];
+ diagnostic(v,i);
+ const keys=[["気液面半径","radius"],["半径の二乗 Q","Q"],["面の運動 H","H"],["気体の K","K"],["圧力 p","p"],["有効圧 P","P"],["5熱の絶対誤差和","heatL1"]];
+ el("errors").innerHTML=keys.map(([s,k])=>'<tr><td>'+s+'</td><td>'+now[k]+'</td><td>'+v.linear[k]+'</td><td>'+v.poly[k]+'</td></tr>').join("");
+
+ el("heat").innerHTML=Object.keys(names).map(k=>'<tr><td>'+names[k]+'<span class="heat" style="width:'+100*(heat?z.heat[k]/heat:0)+'%"></span></td><td>'+fmt(z.heat[k])+'</td><td>'+now[k]+'</td></tr>').join("");
  el("ledger").innerHTML=[["外圧の仕事",z.outerWork],["軸駆動の仕事",z.sleeveWork],["機械エネルギーの変化",z.mechanical],["可逆圧縮",z.compression],["5熱の合計",heat],["収支残差",z.residual.mechanical]].map(([s,v],k)=>'<tr><td>'+s+'</td><td>'+(k===5?v.toExponential(3):fmt(v,9))+'</td></tr>').join("");
- el("proof").innerHTML='全時刻での半径の範囲は <b>'+b.radius.join(" 〜 ")+'</b>。現在の保存半径に対する絶対誤差上限は <b>'+p.errors.radius+'</b> です。圧力を指定した連成モデルの解と比較しています。';
+ el("proof").innerHTML='全時刻での半径の範囲は <b>'+b.radius.join(" 〜 ")+'</b>。現在の保存半径に対する先験的な絶対誤差上限は <b>'+p.errors.radius+'</b> です。圧力を指定した連成モデルの解と比較しています。';
 }
 function select(i){step.value=i;draw()}
 function stop(){clearInterval(timer);timer=null;el("play").textContent="再生"}
@@ -176,6 +290,7 @@ el("end").onclick=()=>{stop();select(16)};
 el("up").onclick=()=>{mode=0;draw()};el("down").onclick=()=>{mode=1;draw()};
 step.oninput=()=>{stop();draw()};cell.oninput=field.onchange=draw;
 function local(evt){return new DOMPoint(evt.clientX,evt.clientY).matrixTransform(evt.currentTarget.getScreenCTM().inverse())}
+el("gap").onclick=evt=>{stop();select(Math.round((local(evt).x-61)*16/181))};
 el("curves").onclick=evt=>{stop();select(Math.round((local(evt).x-48)*32/432))};
 el("radial").onclick=evt=>{const p=local(evt),q=(p.x*p.x+p.y*p.y)/99**2;
  const j=run.cases[mode].rows[+step.value].Q.findIndex(x=>q<=x);

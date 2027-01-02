@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1675
+    new_count = 1856
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -491,6 +491,33 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_fb_certificate": ("medium_fb_caps",),
         "medium_fb_work": ("medium_fb_ledger", "medium_fb_integrals"),
         "medium_fb_system": ("medium_fb_certificate", "medium_fb_work"),
+        "medium_vf_grid_base": ("medium_fb_system",),
+        "medium_vf_gas_base": ("medium_vf_grid_base",),
+        "medium_vf_gas_rates": ("medium_vf_gas_base",),
+        "medium_vf_gas_balance": ("medium_vf_gas_rates",),
+        "medium_vf_gas": ("medium_vf_gas_balance",),
+        "medium_vf_gas_energy": ("medium_vf_gas",),
+        "medium_vf_grid_model": ("medium_vf_grid_base",),
+        "medium_vf_grid_force": ("medium_vf_grid_model",),
+        "medium_vf_grid": ("medium_vf_grid_force",),
+        "medium_vf_grid_limit": ("medium_vf_grid",),
+        "medium_vf_radial": ("medium_vf_gas_energy", "medium_vf_grid_limit"),
+        "medium_vf_grid_energy": ("medium_vf_gas_energy", "medium_vf_grid_limit"),
+        "medium_vf_shock_base": ("medium_fb_model",),
+        "medium_vf_shock_flux": ("medium_vf_shock_base",),
+        "medium_vf_chart": ("medium_vf_shock_flux",),
+        "medium_vf_shear": ("medium_vf_chart",),
+        "medium_vf_currents": ("medium_vf_shear",),
+        "medium_vf_particles": ("medium_vf_currents",),
+        "medium_vf_shock_heat": ("medium_vf_shock_flux",),
+        "medium_vf_shock_limit": ("medium_vf_shock_heat",),
+        "medium_vf_shock_measure": ("medium_vf_shock_limit", "medium_vf_shear"),
+        "medium_vf_shock_entropy": ("medium_vf_shock_measure",),
+        "medium_vf_history": ("medium_fb_system",),
+        "medium_vf_history_link": ("medium_vf_history", "medium_vf_shock_heat"),
+        "medium_vf_taylor": ("medium_fb_system",),
+        "medium_vf_tube": ("medium_vf_taylor",),
+        "medium_vf_taylor_chain": ("medium_vf_tube",),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -522,8 +549,55 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_ann_record",
             "medium_ann_heatrecord",
             "medium_fb_system",
+            "medium_vf_radial",
+            "medium_vf_grid_energy",
+            "medium_vf_particles",
+            "medium_vf_shock_entropy",
+            "medium_vf_history_link",
+            "medium_vf_taylor_chain",
         ),
     }
+
+    def test_verified_pulses(self):
+        """Check the outward roundings in Sections 88, 90 and 91 as rationals."""
+        data = (self.records / "feedback.json").read_bytes()
+        report = json.loads((self.records / "feedback_verified.json").read_bytes())
+        self.assertEqual(report["record"], sha256(data).hexdigest())
+        scale = report["ticks"]
+        self.assertEqual(scale, 10**20)
+        for case, at, bracket, bounds, lower in zip(
+            report["cases"],
+            ("35/32", "61/32"),
+            (
+                ("1.3783531751457", "1.3783531751459"),
+                ("1.5589647489098", "1.5589647489100"),
+            ),
+            (
+                (
+                    ("2.63e-11", "5.37e-9", "5.32e-9", "2.20e-12"),
+                    (".000337", ".02733", ".02709", ".00001244"),
+                ),
+                (
+                    ("2.99e-12", "4.41e-10", "4.24e-10", "1.24e-13"),
+                    (".000164", ".003358", ".003285", ".000003133"),
+                ),
+            ),
+            ("0.0268788", "0.00329835"),
+            strict=True,
+        ):
+            witness = case["pressureWitness"]
+            self.assertEqual((witness["time"], witness["cell"]), (at, 1))
+            self.assertGreaterEqual(Q(witness["lower"], scale), Q(lower))
+            [event] = case["postPulseZeros"]
+            l, h = event["time"]
+            self.assertLessEqual(Q(bracket[0]), Q(l, scale))
+            self.assertLessEqual(Q(l, scale), Q(h, scale))
+            self.assertLessEqual(Q(h, scale), Q(bracket[1]))
+            for name, col in zip(("sampleMax", "linearMax"), bounds, strict=True):
+                for k, cap in zip(("radius", "p", "P", "heatL1"), col, strict=True):
+                    self.assertLessEqual(Q(case[name][k], scale), Q(cap))
+            for k, v in case["polynomialMax"].items():
+                self.assertLessEqual(v, 15 if k == "heatL1" else 5)
 
     def test_feedback_groups(self):
         """Test all cell sets against the pressure budget, independent of RK stages."""
