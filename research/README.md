@@ -2,6 +2,12 @@
 
 三次元の固気液混相流を扱うための研究資料です。各稿は英語で執筆した査読前の研究原稿です。導出・実装・証明・執筆にAIを利用しました。証明した範囲、実験で観測した範囲、先行研究と照合中の主張を分けています。**世界初という優先権は確定していません。** 第15〜20稿では、実際の計算コードから読み戻した値も検査します。各証明の仮定と検査対象は論文ごとに示しています。
 
+## 三次元連成系の一意性と誤差保証
+
+**5つの発熱量と合算エネルギー流束がすべて同じでも、内部の解が変わる例を構成した。** [11成分の反例と熱伝導則による復元](records/validation_limits/README.md)では、任意の実験室系マッハ数と超音速の衝撃波相対マッハ数を独立に指定できる。構成式が未指定の系の限界と、[構成式を補い誤差を保証できる十分条件](examples/coupled_validation.lean)を区別した。[英語原稿](records/validation_limits/manuscript.md)と[カーネル再検査](records/validation_limits/audit.txt)を収録した。
+
+[CAEの117件](../kasumi-cae/evidence/refined/README.md)では、初回の未達43件と格子上限エラー1件に対して、物理入力と判定基準を保って再計算した。数値判定の1,318個の不等式は連続体の証明と別にLeanで検査できる。
+
 ## 固体の加速、界面の初期条件と水面への反作用
 
 **計算から省いた空間方向を含めて、変形と加熱の誤差を評価しました。** [第117〜128節](output/pdf/free_result.pdf#page=117)では、共通の配置を使う材料モデルで[連続解への収束](examples/medium_tail_galerkin.lean)と、[試行軌道から誤差を抑える条件](examples/medium_tail_certificate.lean)を証明しました。[統合定理](examples/spatial_result.lean)は、局所体積比がゼロに近づく領域の広さに条件を置いて、追加の圧縮応力を使わずに任意の有限時間を扱います。[8条件のCAE記録](records/spatial_result/spatial.html)と[120定理の範囲・再現手順](records/spatial_result/README.md)を掲載しています。
@@ -188,6 +194,7 @@ python3 -B verify_example.py wave_report
 python3 -B verify_example.py quad_report
 python3 -B verify_example.py free_result
 python3 -B verify_example.py heat_order
+python3 -B verify_example.py validation_limits
 python3 -B check_records.py
 python3 examples/check_ledger.py build/ledger-cases
 ```
