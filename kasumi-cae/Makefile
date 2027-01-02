@@ -51,6 +51,12 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
+	$(PY) -W error -m unittest tests.test_annulus tests.test_annulus_load tests.test_annulus_view tests.test_annulus_certificate
+	$(PY) -W error -m solvers.annulus --out build/annulus-replay
+	cmp build/annulus-replay/annulus.json ../research/records/free_result/annulus.json
+	$(PY) -W error -m solvers.annulus_view --out build/annulus-replay
+	cmp build/annulus-replay/index.html ../research/records/free_result/annulus.html
+	$(PY) -W error -m solvers.annulus_certificate < build/annulus-replay/annulus.json | cmp - ../research/records/free_result/annulus_certificate.json
 	$(PY) -W error -m unittest tests.test_driven tests.test_driven_certificate
 	$(PY) -W error -m solvers.driven --out build/driven-replay
 	cmp build/driven-replay/driven.json ../research/records/free_result/driven.json

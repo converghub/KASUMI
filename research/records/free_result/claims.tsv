@@ -1404,3 +1404,156 @@ theorem	module	declaration
 63. Identifying the four losses	medium_acc_observe	Kasumi.FreeBoundary.Medium.Driven.fourth_error
 55. Accelerating fronts	free_result	Kasumi.FreeBoundary.accelerating_front
 62. A complete time window	free_result	Kasumi.FreeBoundary.certified_front
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.descent_of_run
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shared_location
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shared_approach
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shared_reserve
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shared_safety
+65. Reaching a curved wall	medium_acc_bound	Kasumi.FreeBoundary.Medium.Driven.shared_bounded_speed
+64. A cylindrical contact	medium_ann_base	Kasumi.FreeBoundary.Medium.Annulus.face_pos
+65. Reaching a curved wall	medium_ann_flow	Kasumi.FreeBoundary.Medium.Annulus.div_lip
+65. Reaching a curved wall	medium_ann_flow	Kasumi.FreeBoundary.Medium.Annulus.drift_lip
+65. Reaching a curved wall	medium_ann_flow	Kasumi.FreeBoundary.Medium.Annulus.radial_fall
+65. Reaching a curved wall	medium_ann_reach	Kasumi.FreeBoundary.Medium.Annulus.segment
+65. Reaching a curved wall	medium_ann_reach	Kasumi.FreeBoundary.Medium.Annulus.drift_bound
+65. Reaching a curved wall	medium_ann_reach	Kasumi.FreeBoundary.Medium.Annulus.extend_ring
+65. Reaching a curved wall	medium_ann_reach	Kasumi.FreeBoundary.Medium.Annulus.stop_ring
+65. Reaching a curved wall	medium_ann_layer	Kasumi.FreeBoundary.Medium.Annulus.rate_velocity
+65. Reaching a curved wall	medium_ann_layer	Kasumi.FreeBoundary.Medium.Annulus.profile_at
+65. Reaching a curved wall	medium_ann_inlet	Kasumi.FreeBoundary.Medium.Annulus.backward
+65. Reaching a curved wall	medium_ann_inlet	Kasumi.FreeBoundary.Medium.Annulus.clock_back
+65. Reaching a curved wall	medium_ann_inlet	Kasumi.FreeBoundary.Medium.Annulus.inlet
+65. Reaching a curved wall	medium_ann_tail	Kasumi.FreeBoundary.Medium.Annulus.resolve
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.lift_rate
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.forward_of_wall
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.lift_cont
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.lift_eq
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.wall_unique
+65. Reaching a curved wall	medium_ann_unique	Kasumi.FreeBoundary.Medium.Annulus.tail_unique
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.decreasing
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.coord_bound
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.coord_chart
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.solver_derivative
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.chart
+65. Reaching a curved wall	medium_ann_chart	Kasumi.FreeBoundary.Medium.Annulus.chart_unique
+66. Gas currents at every angle	medium_ann_gas_laws	Kasumi.FreeBoundary.Medium.Annulus.tube_currents
+66. Gas currents at every angle	medium_ann_gas_rates	Kasumi.FreeBoundary.Medium.Annulus.ring_rates
+66. Gas currents at every angle	medium_ann_gas_bulk	Kasumi.FreeBoundary.Medium.Annulus.bulk
+66. Gas currents at every angle	medium_ann_gas	Kasumi.FreeBoundary.Medium.Annulus.joined
+66. Gas currents at every angle	medium_ann_gas_budget_rates	Kasumi.FreeBoundary.Medium.Annulus.layer_continuity
+66. Gas currents at every angle	medium_ann_gas_budget_rates	Kasumi.FreeBoundary.Medium.Annulus.integrated_rates
+66. Gas currents at every angle	medium_ann_gas_budget	Kasumi.FreeBoundary.Medium.Annulus.gas_budget
+66. Gas currents at every angle	medium_ann_gas_budget_shear	Kasumi.FreeBoundary.Medium.Annulus.shear_rate
+66. Gas currents at every angle	medium_ann_gas_budget_shear	Kasumi.FreeBoundary.Medium.Annulus.shear_storage
+66. Gas currents at every angle	medium_ann_gas_budget_shear	Kasumi.FreeBoundary.Medium.Annulus.moving_storage
+66. Gas currents at every angle	medium_ann_gas_budget_shear	Kasumi.FreeBoundary.Medium.Annulus.moving_energy
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radius_pos
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radius_sq
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radius_time
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radius_label
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radial_jacobian
+67. Liquid and sheared tube	medium_ann_material_motion	Kasumi.FreeBoundary.Medium.Annulus.radius_accel
+67. Liquid and sheared tube	medium_ann_material_stress	Kasumi.FreeBoundary.Medium.Annulus.primitive_grad
+67. Liquid and sheared tube	medium_ann_material_stress	Kasumi.FreeBoundary.Medium.Annulus.potential_grad
+67. Liquid and sheared tube	medium_ann_material_stress	Kasumi.FreeBoundary.Medium.Annulus.liquid_momentum
+67. Liquid and sheared tube	medium_ann_material_stress	Kasumi.FreeBoundary.Medium.Annulus.solid_momentum
+67. Liquid and sheared tube	medium_ann_material_power	Kasumi.FreeBoundary.Medium.Annulus.stretch_domain
+67. Liquid and sheared tube	medium_ann_material_power	Kasumi.FreeBoundary.Medium.Annulus.elastic_power
+67. Liquid and sheared tube	medium_ann_material_power	Kasumi.FreeBoundary.Medium.Annulus.radial_kinetic
+67. Liquid and sheared tube	medium_ann_material_power	Kasumi.FreeBoundary.Medium.Annulus.liquid_flux
+67. Liquid and sheared tube	medium_ann_material_power	Kasumi.FreeBoundary.Medium.Annulus.solid_flux
+67. Liquid and sheared tube	medium_ann_material	Kasumi.FreeBoundary.Medium.Annulus.radius_zero
+67. Liquid and sheared tube	medium_ann_material	Kasumi.FreeBoundary.Medium.Annulus.material_laws
+67. Liquid and sheared tube	medium_ann_material_loss	Kasumi.FreeBoundary.Medium.Annulus.thermal_rate
+67. Liquid and sheared tube	medium_ann_material_loss	Kasumi.FreeBoundary.Medium.Annulus.radial_continuity
+67. Liquid and sheared tube	medium_ann_material_integral	Kasumi.FreeBoundary.Medium.Annulus.liquid_energy_integral
+67. Liquid and sheared tube	medium_ann_material_integral	Kasumi.FreeBoundary.Medium.Annulus.solid_energy_integral
+67. Liquid and sheared tube	medium_ann_material_integral	Kasumi.FreeBoundary.Medium.Annulus.radial_budget
+67. Liquid and sheared tube	medium_ann_material_total	Kasumi.FreeBoundary.Medium.Annulus.annular_integral_rate
+67. Liquid and sheared tube	medium_ann_material_total	Kasumi.FreeBoundary.Medium.Annulus.radial_total_rate
+67. Liquid and sheared tube	medium_ann_material_total	Kasumi.FreeBoundary.Medium.Annulus.radial_total_budget
+67. Liquid and sheared tube	medium_ann_axial_motion	Kasumi.FreeBoundary.Medium.Annulus.axial_time
+67. Liquid and sheared tube	medium_ann_axial_motion	Kasumi.FreeBoundary.Medium.Annulus.axial_accel
+67. Liquid and sheared tube	medium_ann_axial_motion	Kasumi.FreeBoundary.Medium.Annulus.axial_gradient
+67. Liquid and sheared tube	medium_ann_axial_motion	Kasumi.FreeBoundary.Medium.Annulus.axial_stationary
+67. Liquid and sheared tube	medium_ann_axial_motion	Kasumi.FreeBoundary.Medium.Annulus.axial_traction
+67. Liquid and sheared tube	medium_ann_axial	Kasumi.FreeBoundary.Medium.Annulus.axial_point
+67. Liquid and sheared tube	medium_ann_axial	Kasumi.FreeBoundary.Medium.Annulus.axial_laws
+70. Recovering four losses	medium_ann_inverse_det	Kasumi.FreeBoundary.Medium.Annulus.tap_band
+70. Recovering four losses	medium_ann_inverse_det	Kasumi.FreeBoundary.Medium.Annulus.tap_det_pos
+70. Recovering four losses	medium_ann_inverse_det	Kasumi.FreeBoundary.Medium.Annulus.ordered_taps
+70. Recovering four losses	medium_ann_inverse_fit	Kasumi.FreeBoundary.Medium.Annulus.liquid_contrast
+70. Recovering four losses	medium_ann_inverse_fit	Kasumi.FreeBoundary.Medium.Annulus.solid_contrast
+70. Recovering four losses	medium_ann_inverse_fit	Kasumi.FreeBoundary.Medium.Annulus.fit_bands_exact
+70. Recovering four losses	medium_ann_inverse_fit	Kasumi.FreeBoundary.Medium.Annulus.recover_exact
+70. Recovering four losses	medium_ann_inverse_noise	Kasumi.FreeBoundary.Medium.Annulus.tap_diff
+70. Recovering four losses	medium_ann_inverse_noise	Kasumi.FreeBoundary.Medium.Annulus.contrast_error
+70. Recovering four losses	medium_ann_inverse_noise	Kasumi.FreeBoundary.Medium.Annulus.sleeve_error
+70. Recovering four losses	medium_ann_inverse_noise	Kasumi.FreeBoundary.Medium.Annulus.visc_weight_add
+70. Recovering four losses	medium_ann_inverse_noise	Kasumi.FreeBoundary.Medium.Annulus.darcy_weight_add
+70. Recovering four losses	medium_ann_inverse_bounds	Kasumi.FreeBoundary.Medium.Annulus.tap_bounds
+70. Recovering four losses	medium_ann_inverse_work	Kasumi.FreeBoundary.Medium.Annulus.fit_work
+70. Recovering four losses	medium_ann_inverse_work	Kasumi.FreeBoundary.Medium.Annulus.recovered_work
+70. Recovering four losses	medium_ann_inverse_work	Kasumi.FreeBoundary.Medium.Annulus.recovered_work_error
+70. Recovering four losses	medium_ann_inverse_heat	Kasumi.FreeBoundary.Medium.Annulus.heat_bounds
+70. Recovering four losses	medium_ann_inverse	Kasumi.FreeBoundary.Medium.Annulus.identified
+69. One power balance	medium_ann_ledger	Kasumi.FreeBoundary.Medium.Annulus.total_five
+69. One power balance	medium_ann_ledger	Kasumi.FreeBoundary.Medium.Annulus.positive_five
+69. One power balance	medium_ann_ledger	Kasumi.FreeBoundary.Medium.Annulus.mechanical_rate
+69. One power balance	medium_ann_balance	Kasumi.FreeBoundary.Medium.Annulus.total_rate
+69. One power balance	medium_ann_balance	Kasumi.FreeBoundary.Medium.Annulus.balance
+68. Prescribed pressure difference	medium_ann_load_model	Kasumi.FreeBoundary.Medium.Annulus.load_mass_pos
+68. Prescribed pressure difference	medium_ann_load_model	Kasumi.FreeBoundary.Medium.Annulus.load_smooth
+68. Prescribed pressure difference	medium_ann_load_model	Kasumi.FreeBoundary.Medium.Annulus.load_lip
+68. Prescribed pressure difference	medium_ann_load_match	Kasumi.FreeBoundary.Medium.Annulus.load_primitive
+68. Prescribed pressure difference	medium_ann_load_match	Kasumi.FreeBoundary.Medium.Annulus.load_potential
+68. Prescribed pressure difference	medium_ann_load_match	Kasumi.FreeBoundary.Medium.Annulus.load_force
+68. Prescribed pressure difference	medium_ann_load_match	Kasumi.FreeBoundary.Medium.Annulus.load_trace
+68. Prescribed pressure difference	medium_ann_load_match	Kasumi.FreeBoundary.Medium.Annulus.load_matched
+68. Prescribed pressure difference	medium_ann_load_stress	Kasumi.FreeBoundary.Medium.Annulus.band_gradient
+68. Prescribed pressure difference	medium_ann_load_stress	Kasumi.FreeBoundary.Medium.Annulus.spring_gradient
+68. Prescribed pressure difference	medium_ann_load_stress	Kasumi.FreeBoundary.Medium.Annulus.stress_difference
+68. Prescribed pressure difference	medium_ann_load_stress	Kasumi.FreeBoundary.Medium.Annulus.load_reduction
+68. Prescribed pressure difference	medium_ann_load	Kasumi.FreeBoundary.Medium.Annulus.load_equivalent
+68. Prescribed pressure difference	medium_ann_load	Kasumi.FreeBoundary.Medium.Annulus.prescribed_load
+64. A cylindrical contact	medium_ann_system	Kasumi.FreeBoundary.Medium.Annulus.experiment
+71. The best intermediate radius	medium_ann_minimax_pair	Kasumi.FreeBoundary.Medium.Annulus.liquid_pair
+71. The best intermediate radius	medium_ann_minimax_pair	Kasumi.FreeBoundary.Medium.Annulus.two_point_error
+71. The best intermediate radius	medium_ann_minimax	Kasumi.FreeBoundary.Medium.Annulus.minimax
+71. The best intermediate radius	medium_ann_optimum	Kasumi.FreeBoundary.Medium.Annulus.inside_optimum
+71. The best intermediate radius	medium_ann_optimum	Kasumi.FreeBoundary.Medium.Annulus.determinant_loss
+71. The best intermediate radius	medium_ann_optimum	Kasumi.FreeBoundary.Medium.Annulus.strict_optimum
+72. Error across the curved layer	medium_ann_poly	Kasumi.FreeBoundary.Medium.Annulus.xl_rate
+72. Error across the curved layer	medium_ann_poly	Kasumi.FreeBoundary.Medium.Annulus.xu_rate
+72. Error across the curved layer	medium_ann_poly	Kasumi.FreeBoundary.Medium.Annulus.sl_rate
+72. Error across the curved layer	medium_ann_poly	Kasumi.FreeBoundary.Medium.Annulus.su_rate
+72. Error across the curved layer	medium_ann_xsign	Kasumi.FreeBoundary.Medium.Annulus.xl_at_sl
+72. Error across the curved layer	medium_ann_xsign	Kasumi.FreeBoundary.Medium.Annulus.xl_at_su
+72. Error across the curved layer	medium_ann_xsign	Kasumi.FreeBoundary.Medium.Annulus.xu_at_sl
+72. Error across the curved layer	medium_ann_xsign	Kasumi.FreeBoundary.Medium.Annulus.xu_at_su
+72. Error across the curved layer	medium_ann_ssign	Kasumi.FreeBoundary.Medium.Annulus.sl_at_xl
+72. Error across the curved layer	medium_ann_ssign	Kasumi.FreeBoundary.Medium.Annulus.su_at_xl
+72. Error across the curved layer	medium_ann_ssign	Kasumi.FreeBoundary.Medium.Annulus.sl_at_xu
+72. Error across the curved layer	medium_ann_ssign	Kasumi.FreeBoundary.Medium.Annulus.su_at_xu
+72. Error across the curved layer	medium_ann_midsign	Kasumi.FreeBoundary.Medium.Annulus.sl_middle
+72. Error across the curved layer	medium_ann_midsign	Kasumi.FreeBoundary.Medium.Annulus.su_middle
+72. Error across the curved layer	medium_ann_cover	Kasumi.FreeBoundary.Medium.Annulus.quadratic_between
+72. Error across the curved layer	medium_ann_cover	Kasumi.FreeBoundary.Medium.Annulus.box_two
+72. Error across the curved layer	medium_ann_field_box	Kasumi.FreeBoundary.Medium.Annulus.uniform_box
+72. Error across the curved layer	medium_ann_field_box	Kasumi.FreeBoundary.Medium.Annulus.stagnation_bound
+72. Error across the curved layer	medium_ann_field_box	Kasumi.FreeBoundary.Medium.Annulus.density_box
+72. Error across the curved layer	medium_ann_field_rates	Kasumi.FreeBoundary.Medium.Annulus.periodic_shear
+72. Error across the curved layer	medium_ann_field_rates	Kasumi.FreeBoundary.Medium.Annulus.product_box
+72. Error across the curved layer	medium_ann_field_rates	Kasumi.FreeBoundary.Medium.Annulus.radial_errors
+72. Error across the curved layer	medium_ann_field	Kasumi.FreeBoundary.Medium.Annulus.field_error
+73. The stored Mach-two experiment	medium_ann_record	Kasumi.FreeBoundary.Medium.Annulus.read_two
+73. The stored Mach-two experiment	medium_ann_heatrecord_log	Kasumi.FreeBoundary.Medium.Annulus.log_centre
+73. The stored Mach-two experiment	medium_ann_heatrecord_log	Kasumi.FreeBoundary.Medium.Annulus.log_ratio_bound
+73. The stored Mach-two experiment	medium_ann_heatrecord_bands	Kasumi.FreeBoundary.Medium.Annulus.saved_drag
+73. The stored Mach-two experiment	medium_ann_heatrecord_bands	Kasumi.FreeBoundary.Medium.Annulus.saved_liquid
+73. The stored Mach-two experiment	medium_ann_heatrecord_bands	Kasumi.FreeBoundary.Medium.Annulus.saved_solid
+73. The stored Mach-two experiment	medium_ann_heatrecord	Kasumi.FreeBoundary.Medium.Annulus.heat_reading
+73. The stored Mach-two experiment	medium_ann_heatrecord	Kasumi.FreeBoundary.Medium.Annulus.heat_deviation
+64. A cylindrical contact	free_result	Kasumi.FreeBoundary.cylindrical_contact
+71. The best intermediate radius	free_result	Kasumi.FreeBoundary.optimal_sensor
+73. The stored Mach-two experiment	free_result	Kasumi.FreeBoundary.certified_ring

@@ -14,6 +14,8 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[円筒状の衝撃波と変形する固体を調べる](research/records/free_result/annulus.html)。圧力や渦度、固体の応力をたどり、5種類の加熱を分けて計測する位置を比較できます。相対マッハ2の例で、保存した5発熱率の絶対誤差の和が5.6×10⁻¹²以下と[Leanで証明](research/examples/free_result.lean#L521)しました。[統合論文 第64〜73節](research/output/pdf/free_result.pdf#page=64)で円筒対称な運動、荷重、計測条件を示します。
+
 [加速する衝撃波・液層・変形する棒を動かす](research/records/free_result/driven.html)。相対法線マッハ数が1を超える任意の入射条件に対し、気体の平面相似解と整合する液層・棒を構成しました。[第55〜63節](research/output/pdf/free_result.pdf#page=55)では、マッハ2の保存値に対して液面位置の絶対誤差が $8.1×10^{-10}$ 以下と証明しました。5項は衝撃加熱と係数を指定した棒の4散逸です。[誤差保証の範囲](research/records/free_result/README.md#加速する衝撃波と変形する棒) · [再現手順](kasumi-cae/README.md#加速する衝撃波と棒を調べる)
 
 [局所圧縮を含む水槽と5項の加熱](research/records/free_result/swell.html)を65時刻で表示できます。全体の体積を保ちながら各点で圧縮・膨張するモデルで、初期マッハ2のとき全時刻で体積比が0.566987以上になることを証明しました。[第46〜54節](research/output/pdf/free_result.pdf#page=46)では、終端の変位・速度・熱の粗い誤差上限と、別の定速衝撃波での渦度の伝達も扱います。[再現手順](kasumi-cae/README.md#局所圧縮を含む水槽を調べる)

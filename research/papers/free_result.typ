@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion and prove global motion for a compressing lake. Sections 55–63 connect an accelerating shock to liquid and a deforming bar, then certify field errors and five heat increments at Mach two.]
+#lead[Main result.][We characterize straight motion and construct a compressing lake. Sections 64–73 join a cylindrical shock to liquid and a sheared solid, certify five heating rates and locate the best stress probe.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -1461,4 +1461,231 @@ The construction has a planar shock and a planar material surface, a one-dimensi
 #tight[
 #ref(10)[M. Krief, #link("https://arxiv.org/abs/2401.05150")[Piston driven shock waves in non-homogeneous planar media]. Accelerating similarity shocks have precedents. Here the incident pressure is positive and the liquid and elastic receiver are matched explicitly.]
 #ref(11)[F. Immler, #link("https://doi.org/10.1007/s10817-017-9448-y")[A Verified ODE Solver and the Lorenz Attractor]. Formal ODE enclosure also has precedents. The present calculation certifies eight exact polynomial inequalities for four boundaries. No priority claim is made.]
+]
+
+#sc(64, [A cylindrical contact with measurable losses])
+#lead[Question.][Section 63 showed that even a complete motion record can hide the division of power between four devices. Can a single set of mechanical readings separate four losses if they act through different stresses?]
+
+Use three coaxial regions. A shock moves out through gas inside the expanding gas–liquid interface. The liquid flows through a stationary resistive medium. An incompressible elastic tube surrounds it. A sliding sleeve applies axial traction to the tube. We count heat generated at the shock, by drag, by liquid and solid viscosity, and by sliding.
+
+#let ann = json("../records/free_result/annulus.json")
+#let rings(t) = block(height:135pt,width:135pt,[
+  #let q = ann.budget.b.rk*t*t
+  #let layer(r,c) = place(top+left,dx:(67 - 51*r)*1pt,dy:(67 - 51*r)*1pt,
+    circle(radius:51pt*r,fill:c))
+  #layer(calc.sqrt(q*q+0.75),grey)
+  #layer(calc.sqrt(q*q+0.25),teal)
+  #layer(q,rgb("b4e1d7"))
+  #layer(0.125*t*t,rust)
+  #layer(0.125*t*t - 0.027,white)
+])
+#grid(columns:(1fr,1fr,1fr),align:center,
+  rings(0.8),rings(1.25),rings(1.8))
+#caption[Figure 8.][The Mach-two example at $t=0.8$, $1.25$ and $1.8$ on a common scale. The thin red circle bounds the inside of the downstream gas (light), followed by liquid (teal) and solid (grey). The upstream solution exists in a collar of the shock. No data at the axis are asserted.]
+
+== Quantifiers
+For each shock-relative incident Mach number $M>1$, the gas determines a unique downstream radial profile in the class of Section 65. For any positive densities, layer areas, elastic modulus and loss coefficients, we give a compatible loading for all $t>0$. Section 68 treats prescribed loads on the liquid and solid. The two assertions have different input data.
+
+The model allows dependence on radius and azimuth in three-dimensional space. Axial translation symmetry and circular surfaces remain essential. All quantities are dimensionless. Power and area refer to one radian and one unit of axial length.
+#verified("cylindrical_contact", "experiment", "joined")
+
+#sc(65, [Reaching a curved wall])
+Let $xi=r/t^2$, $rho=t^2 R$, $v_r=t V$, $p=t^4 K R^2/2$. Write $W=V-2xi$, $S=K R$, $Z=S-W^2$. At $a=w/8$, set
+$ C=3 M^2/(M^2+2), quad w=M/C, quad K_d=(4 M^2-1)/(3 C^2). $
+The two traces $(R,W,K)$ are $(1,M,1)$ and $(C,w,K_d)$. Pressure, density and sound speed are positive. The downstream state has $delta=K_d C-w^2>0$. The equations for the normal motion are
+$ W R'+R V'=-2 R-R V/xi, quad W V'+K R'=-V. $
+The extra radial flux changes both rates. Set $D_0=4 Z+W(W-2xi)$, $D=D_0+S V/xi$ and $B=S+W^2/2$. Direct elimination gives
+$ W'=-D/Z, quad S'=S(W-2xi+W V/xi)/Z, quad B'=-3W-2xi. $
+
+== Continuation and uniqueness
+For the continuation argument put $m=max(W,0)$ and extend the auxiliary equations by replacing $W$ with $m$ in the vector field. On the open region $Z>0$, $D_0>2Z$, $xi>0$, the extra term in $W'$ is
+$ -(1+m^2/Z)(m/xi+2). $
+It accelerates the decrease and leaves the equation for $B$ unchanged. The comparison in Section 56 therefore still gives $Z>=delta$ and $D_0-2Z>=2delta$ up to $xi=a+w/2$, with $m/xi<=8$. Bounded drift precludes an earlier exit. The first $W=0$ is unique, at $a<b<=a+w/2$. The contact pressure is $P t^4$ with $P=K_d R(b)^2/2$.
+
+A competing positive classical profile that reaches its wall satisfies $(xi R W)'=-6 xi R$. Hence it moves forward relative to the similarity coordinate before that wall. Local uniqueness along the constructed subsonic branch forces agreement up to the nearer wall and then equality of the two radii. No safety margin is assumed for the competitor.
+#verified("shared_safety", "stop_ring", "resolve", "wall_unique")
+
+#sc(66, [Gas currents at every angle])
+A uniform axial velocity would carry no signal about shock amplification. Instead allow any continuously differentiable $F(ℓ,theta)$, periodic in $theta$ for a single-valued tube. Set
+$ ℓ=t^6 xi R W, quad v_z=F(ℓ,theta), quad v_theta=0. $
+This label is advected. Its radial derivative at fixed time is $-6 t^4 xi R$. It agrees across the shock because $C w=M$. It vanishes at the liquid surface. For the example take
+$ F(ℓ,theta)=(ℓ cos theta+ℓ^2/2)/8. $
+The proof checks periodicity for this choice. The azimuthal component of vorticity is $-partial_r v_z$. Its downstream trace equals $C$ times the upstream trace, including at a zero of that trace. The evolving radial profile carries the shear through a curved shock without an axial pressure gradient.
+
+== Conservation and moving boundaries
+For each conserved quantity $U$ and its currents $J$, the cylindrical equation after multiplication by radius reads
+$ partial_t (r U) + partial_r (r J_r) + partial_z (r J_z)
+  + partial_theta J_theta = B_U. $
+The radial momentum has $B_U=p$. The other rows have zero source in this flow. On the shock the moving fluxes agree, with a strict increase in the entropy current. At the gas–liquid surface the mass current is zero and the normal energy current is pressure times surface speed.
+
+For each angle, differentiation of the moving radial integral of gas energy, including axial kinetic energy, yields the entering energy current at the shock minus $2 b^2 t^3 P t^4$. This is exactly the pressure power supplied to the liquid. The profile argument for this integral only requires continuity of $F$.
+#verified("ring_rates", "tube_currents", "joined", "moving_energy")
+#tight[
+#ref(12)[M. Van Dyke and A. J. Guttmann, #link("https://doi.org/10.1017/S0022112082002845")[The converging shock wave from a spherical or cylindrical piston] (1982). Their contracting cavity gives a different cylindrical shock problem.]
+]
+
+#sc(67, [Liquid and a sheared elastic tube])
+The gas radius is $q=b t^2$. Write $H=q dot(q)=2 b^2 t^3$. The material coordinate $y=(r^2-q^2)/2$ makes $d y=r thin d r$. The liquid fills $0<=y<=L$ and the solid $L<=y<=L+A$. Denote the two outer radii by $u$ and $v$. With $R_0^2=b^2+2 y$, the map satisfies
+$ r^2=q^2+2 y, quad dot(r)=H/r, quad dot.double(r)=dot(H)/r-H^2/r^3. $
+It preserves volume and gives matching normal speeds. Let $T$ denote tensile radial stress. The difference of hoop and radial stresses is $4 mu H/r^2$ in the liquid and
+$ G(r^2/R_0^2-R_0^2/r^2)+4 eta H/r^2 $
+in the solid. Add liquid body force $-alpha H/r$. The elastic radial energy density is $G(r^2/R_0^2+R_0^2/r^2-2)/2$.
+
+== Sliding and acceleration
+Let $s>0$ be the sleeve speed relative to the solid and $gamma=beta s$ its axial force per radian and unit length. The axial displacement adds to the initial axial coordinate. It is
+$ Z_s=gamma (t-1)^2/(2 rho_s A)
+  + gamma/(2 G A) (y-L - (b^2/2+L) log((b^2+2 y)/(b^2+2 L))). $
+Here and below logarithms are natural. Then $U=dot(Z)_s=gamma (t-1)/(rho_s A)$ and
+$ r tau_(r z)=G R_0^2 partial_y Z_s=gamma (y-L)/A,
+  quad partial_y (r tau_(r z))=rho_s dot(U). $
+The liquid transmits zero tangential traction. The axial speed may jump at the bond. The stored shear term $G R_0^2 (partial_y Z_s)^2/2$ is time independent. Tracking its derivative explains why the radial storage suffices in the energy rate. The solid is sheared in the reference configuration. We prescribe this initial shear.
+
+At the sleeve the axial power $gamma (U+s)$ supplies the increase in axial kinetic energy and the heat $beta s^2$. The coefficient $beta$ relates slip to integrated traction $v tau_(r z)$.
+#verified("material_laws", "radial_jacobian", "axial_point", "axial_laws")
+
+#sc(68, [When the pressure difference is the input])
+Allow any $Q=q^2>0$ and any signed $H$. Set $r^2=Q+2 y$ and keep the same reference radius $R_0$. Let $p_g$ be the internal pressure, $g=p_g+T(v)$ the signed resultant pressure. In the liquid and solid, respectively, the local equations read
+$ partial_y T=(rho_l dot(H)+alpha H)/r^2-(rho_l H^2-4 mu H)/r^4, $
+$ partial_y T=rho_s dot(H)/r^2-(rho_s H^2-4 eta H)/r^4
+  +G(1/R_0^2-R_0^2/r^4). $
+Require $T(q)=-p_g$, continuity of traction at $u$ and $T(v)=g-p_g$. The expressions include ordinary mass in both materials. No spatial smoothing of acceleration is used.
+
+== Elimination of the stress
+Let $J(Q,H)$ be the sum of the integrals in $y$ of the two right sides with $dot(H)=0$. Integrating the remaining terms gives
+$ I(Q)=rho_l log(u/q)+rho_s log(v/u)>0, $
+$ dot(Q)=2 H, quad dot(H)=(g(t,Q,H)-J(Q,H))/I(Q). $
+The proof constructs both stress profiles and proves the converse by their endpoint differences. Thus the local stress equations with these boundary data and the reduced dynamics give the same motion.
+
+For any $C^1$ input $g$ on $Q>0$, every initial state in this domain admits a positive-length forward interval with a solution. The state is unique on common intervals. The inner pressure fixes the stress offset. An explicit feedback $g=I(Q) 6 b^2 t^2+J(Q,H)$ reproduces the similarity trajectory with matching initial data.
+
+Changing this feedback generally changes the motion. Solving the gas problem inside the new moving surface remains a separate task. This local assertion gives no continuation through $Q=0$.
+#verified("load_reduction", "load_equivalent", "load_matched", "prescribed_load")
+#tight[
+#ref(13)[J. K. Knowles, #link("https://doi.org/10.1090/QAM/112336")[Large amplitude oscillations of a tube of incompressible elastic material] (1960). The radial reduction of tube motion has a long history.]
+]
+
+#sc(69, [One balance for five heating rates])
+Write $a=w/8$, $W=V-2 xi$. At unit upstream density and sound speed let $j=M(M^2-1)/(M^2+2)$ be reversible shock compression and $h$ the excess over this isentropic reference. The shock contribution is fixed by the incoming state. In the normalization of Section 55,
+$ h=2 (M^2-1)^3/(9 M (M^2+2)). $
+
+#let five-table = table(columns:(1.1fr,1.4fr,1fr),align:(left,left,left),inset:5pt,
+  [*Location*],[*Power*],[*Origin*],
+  [Shock],[$a t^7 h$],[Entropy increase],
+  [Liquid],[$alpha H^2 log(u/q)$],[Drag],
+  [Liquid],[$2 mu H^2(q^(-2)-u^(-2))$],[Viscous stress],
+  [Tube],[$2 eta H^2(u^(-2)-v^(-2))$],[Viscous stress],
+  [Sleeve],[$beta s^2$],[Sliding],
+)
+#five-table
+Each rate $Q_i$ is strictly positive with the stated positive parameters. The remaining compressive power is
+$ cal(C)=t^7 (a j - integral_a^b K_d R^2/2 (xi V'+V) thin d xi). $
+The smooth compression term is nonnegative. Put $E$ equal to the gas radial kinetic energy between shock and contact plus the two materials' kinetic energy and radial strain energy. Then
+$ dot(E) + cal(C) + sum_(i=1)^5 Q_i =
+  t^7 a (M(M+2a)^2 + M+2a)/2 + H T(v)+gamma(U+s). $
+The gas kinetic term in $E$ is $t^8 integral_a^b xi R V^2/2 thin d xi$. Material integrals are differentiated on fixed label intervals using a common integrable majorant near each positive time. The pressure work at the two liquid boundaries cancels with the work on the adjacent regions.
+
+A second identity keeps total gas energy including the axial flow. Only the last four rates occur as sinks there. The gas internal energy already contains shock heating and compression. A signed discrepancy in either identity measures closure error. It has no assigned physical heating mechanism.
+#verified("radial_total_budget", "positive_five", "mechanical_rate", "total_rate", "balance")
+
+#sc(70, [Recovering four losses from six readings])
+Place radial stress probes at $q<m<u<v$. Observe the four stresses, the integrated sleeve force $gamma$ and the slip $s>0$. Take the motion, densities and $G$ as known. At the interface between materials the stress is continuous. Remove the known inertia and elastic increments from each successive stress difference, using the primitives of Section 68. This yields three corrected differences $x,y,z$.
+
+For a band $i<j$ use two weights
+$ A_(i j)=H log(j/i), quad B_(i j)=2 H (i^(-2)-j^(-2)). $
+Number the bands from the inside. Then
+$ x=A_1 alpha+B_1 mu, quad y=A_2 alpha+B_2 mu, quad z=B_3 eta. $
+For $H>0$ these weights are positive. Apply $log a<a-1$ to both squared radius ratios. It follows that $i^2 B_(i j)<4 A_(i j)<j^2 B_(i j)$. The ratios $A_i/B_i$ strictly increase. With $D=B_1 A_2-B_2 A_1>0$,
+$ alpha=(B_1 y-B_2 x)/D, quad mu=(A_2 x-A_1 y)/D,
+   quad eta=z/B_3, quad beta=gamma/s. $
+The common pressure offset cancelled. The integrated result uses $m^2=q^2+L$, the equal-area probe. The two-band analysis also permits arbitrary intermediate radii.
+
+== Cancellation in the measured balance
+Summing the three inferred radial heating rates gives exactly $H(x+y+z)$. Thus both interior stress errors cancel. Suppose each reading has absolute error at most $epsilon$ and the measured slip exceeds it. Let $g_0,s_0$ denote measured force and slip. The total error from replacing all five powers in Section 69 is at most
+$ 2 epsilon H+epsilon (abs(g_0)+abs(s_0)+epsilon). $
+This result holds with the shock state and geometry fixed and the other terms exact. It does not require an independent thermal reference. There is no claim that the readings identify arbitrary unknown thermal mechanisms.
+#verified("tap_det_pos", "recover_exact", "recovered_work_error", "identified", "balance")
+
+#sc(71, [The best intermediate radius])
+Take $H>0$, $epsilon>0$. Let $A=A_(q u)$, $B=B_(q u)$ denote full liquid weights on this page. Given only the two corrected liquid differences, the exact smallest worst-case error for either individual heating rate is
+$ E(m)=(2 epsilon H A B)/(D(m)), quad
+  D(m)=B_(q m) A - A_(q m) B. $
+We allow any estimator, arbitrary positive coefficients without upper limits, and independently bounded stress errors at the three taps. The two differences share the middle error.
+
+== Matching lower bound
+The linear inverse attains the displayed bound. Set $d=2 epsilon B/D$, $e=2 epsilon A/D$. The pairs $(1,1+2e)$ and $(1+2d,1)$ with opposite signed error triples $plus.minus (epsilon,-epsilon,epsilon)$ yield identical observations. The true powers differ by $2E(m)$ in each channel, in opposite directions. Any estimate therefore misses at least one case by $E(m)$ or more.
+
+The unique best tap is at $r_*^2=4 A/B$. It lies strictly inside the layer. With $z=r_*^2/m^2$ the exact loss of determinant is
+$ D(r_*)-D(m)=H B/2 (z-1-log z). $
+
+#let risk(f) = {
+  let q = ann.budget.q.rk
+  let u = ann.budget.rL.rk
+  let m = calc.sqrt(q*q + 0.25*f)
+  let a = calc.ln(u/q)
+  let b = 2*(1/(q*q) - 1/(u*u))
+  2*ann.budget.H.rk*a*b/(2*(1/(q*q) - 1/(m*m))*a - b*calc.ln(m/q))
+}
+#block(height:105pt,width:100%,[
+  #let pt(f) = ((28 + 480*(f - 0.1))*1pt,(85 - 4.9*risk(f))*1pt)
+  #for k in (0,5,10,15) {
+    place(top+left,dx:10pt,dy:(80 - 4.9*k)*1pt,mini(str(k)))
+    place(top+left,dx:28pt,dy:(85 - 4.9*k)*1pt,line(length:384pt,stroke:0.4pt+rule))
+  }
+  #for k in range(10,90) {place(top+left,line(start:pt(k/100),end:pt((k+1)/100),stroke:1.6pt+teal))}
+  #for k in (10,30,50,70,90) {place(top+left,dx:(18+4.8*(k - 10))*1pt,dy:87pt,mini(str(k)+"%"))}
+  #for k in (0.3273231706,0.5) {
+    let (x,y)=pt(k)
+    place(top+left,dx:x - 3pt,dy:y - 3pt,circle(radius:3pt,fill:rust))
+  }
+])
+#caption[Figure 9.][Worst-case error in units of $10^(-6)$ against area fraction $(m^2-q^2)/(2L)$, with $epsilon=10^(-6)$ at the snapshot in Section 73. Choosing 32.732% instead of 50% reduces the bound from 3.53006 to 3.12676, about 11.42%. These are nominal design values.]
+#verified("liquid_pair", "minimax", "determinant_loss", "optimal_sensor")
+#tight[
+#ref(14)[Y. C. Eldar, A. Beck and M. Teboulle, #link("https://ieeexplore.ieee.org/document/4471880/")[A Minimax Chebyshev Estimator for Bounded Error Estimation] (2008). Our result uses a two-point bound for this particular stress observation map.]
+]
+
+#sc(72, [Error across the curved gas layer])
+Use $h=w-W$ as independent coordinate. The liquid endpoint is at $h=w$, even though its radius is unknown. Write $X(h)=xi$ and $S(h)=K_d R(X(h))$. The inverse is Lipschitz with constant $1/2$ and satisfies
+$ X'=Z/D, quad S'=S(W-2X+W V/X)/D, quad V=W+2X. $
+Here $D$ is the positive gas denominator from Section 65. At $M=2$, $a=1/8$, $w=1$, $S(0)=5/2$. Four degree-16 rational polynomials bound $X,S$ from below and above on $[0,1]$.
+
+== Checking the signs
+On a candidate boundary multiply the derivative residual by $X D>0$. For the $X$ faces the expression is affine in $S$. For each $S$ face it is quadratic in $X$. Checking only the corners of this moving rectangle would miss a possible sign reversal. We also use the middle Bernstein coefficient for each quadratic. All ten signed expressions in $h$ are expanded in nonnegative basis functions with a strictly positive margin. At a first exit the appropriate derivative points inward, a contradiction even at the terminal endpoint.
+
+Let $d=10^(-12)$. The midpoint errors are bounded by $16d$ for $X$, $64d$ for $S$ and $52d$ for $R$. For the periodic shear in Section 66 and any positive time the following bounds hold simultaneously at matching labels and every angle.
+#table(columns:(1fr,1.65fr),inset:4pt,
+  [*Field*],[*Absolute error*],
+  [Radius and density],[$16 d t^2$ and $52 d t^2$],
+  [Pressure and radial speed],[$163 d t^4$ and $32 d t$],
+  [Axial speed],[$92 d t^6 (2+6 t^6)/16$],
+  [Azimuthal vorticity],[$6 t^4 dot.op 92 d (1+6 t^6)/8$],
+)
+Both azimuthal velocities vanish. This compares the exact solution with polynomial reconstruction in the same phase. Pointwise comparison at a fixed point that can change sides of a shock requires a different error measure.
+#verified("chart", "box_two", "uniform_box", "field_error")
+
+#sc(73, [The stored Mach-two experiment])
+Set $t=5/4$, $L=1/8$, $A=1/4$, $(rho_l,rho_s)=(1,3)$, $G=2$, $(alpha,mu,eta,beta)=(1/4,1/32,1/16,3/4)$ and $s=1/2$. The following comparisons use the recorded binary64 numbers as exact rationals. Displayed decimals are shortened.
+#table(columns:(1.4fr,1.6fr,1fr),inset:4pt,align:(left,right,right),
+  [*Quantity*],[*Nominal value*],[*Absolute bound*],
+  [$b$],[0.230179767873774],[$1.61 times 10^(-11)$],
+  [$P$],[3.215408304871913],[$1.46 times 10^(-10)$],
+  [Gas radius $q$],[0.359655887302772],[$2.51 times 10^(-11)$],
+  [Gas face pressure],[7.850117931816194],[$3.55 times 10^(-10)$],
+  [Shock],[0.298023223876953125],[$0$],
+  [Drag],[0.005760773641771],[$2.5 times 10^(-12)$],
+  [Liquid viscosity],[0.013639283351436],[$1.3 times 10^(-12)$],
+  [Solid viscosity],[0.008025331090153],[$1.8 times 10^(-12)$],
+  [Sleeve],[0.1875],[$0$],
+)
+The five absolute errors sum to at most $5.6 times 10^(-12)$. For the drag logarithm a finite series with a remainder at a rational centre and two tangent inequalities control the full radius interval. Reducing the viscous powers to rational functions of $q^2$ avoids interval dependency.
+
+== Three distinct checks
+The kernel checks the analytic bounds and nine rational comparisons. The file test checks identity with the stored numbers. A separate rational replay intersects all 213 intervals from a 512-step numerical run, covering six gas quantities at 33 positions, four interface values, five powers and six probe centres. Neither the Python program nor the sensors are kernel verified.
+
+== Why a solution class matters
+For the full Euler Riemann problem of [16], $c_v>1/2$ and a shock in the one-dimensional similarity solution allow infinitely many admissible weak solutions. If two possible fields have distance $d>0$, an error ball covering both has radius at least $d/2$ by the triangle inequality. A general theorem aiming at vanishing error must specify which solution is selected. This observation is external to the Lean comparison above. No priority claim is made.
+#verified("certified_ring", "read_two", "log_ratio_bound", "heat_deviation")
+#tight[
+#ref(15)[E. Chiodaroli and O. Kreml, #link("https://arxiv.org/abs/1704.01747")[Non-uniqueness of admissible weak solutions to the Riemann problem for the isentropic Euler equations]. Their planar examples concern a different class.]
+#ref(16)[C. Klingenberg, O. Kreml, V. Mácha and S. Markfelder, #link("https://arxiv.org/abs/1912.13074")[Shocks Make the Riemann Problem for the Full Euler System in Multiple Space Dimensions Ill-posed], Theorem 1.1. This gas result alone does not prove nonuniqueness for the coupled boundary conditions here.]
 ]

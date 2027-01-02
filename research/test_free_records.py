@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1405
+    new_count = 1558
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -372,6 +372,80 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_acc_field_rates": ("medium_acc_field_box",),
         "medium_acc_field": ("medium_acc_field_rates", "medium_acc_bulk"),
         "medium_acc_observe": ("medium_acc_system",),
+        "medium_ann_base": ("medium_acc_system",),
+        "medium_ann_flow": ("medium_ann_base",),
+        "medium_ann_reach": ("medium_ann_flow",),
+        "medium_ann_layer": ("medium_ann_reach",),
+        "medium_ann_inlet": ("medium_ann_layer",),
+        "medium_ann_tail": ("medium_ann_layer",),
+        "medium_ann_unique": ("medium_ann_tail", "medium_acc_unique"),
+        "medium_ann_chart": ("medium_ann_tail",),
+        "medium_ann_gas_laws": ("medium_acc_bulk_trace",),
+        "medium_ann_gas_rates": ("medium_ann_gas_laws", "medium_ann_base"),
+        "medium_ann_gas_bulk": ("medium_ann_gas_rates",),
+        "medium_ann_gas": ("medium_ann_gas_bulk",),
+        "medium_ann_gas_budget_rates": ("medium_ann_gas",),
+        "medium_ann_gas_budget": ("medium_ann_gas_budget_rates",),
+        "medium_ann_gas_budget_shear": ("medium_ann_gas_budget",),
+        "medium_ann_material_motion": ("medium_ann_base",),
+        "medium_ann_material_stress": ("medium_ann_base",),
+        "medium_ann_material_power": (
+            "medium_ann_material_motion",
+            "medium_ann_material_stress",
+        ),
+        "medium_ann_material": ("medium_ann_material_power",),
+        "medium_ann_material_loss": ("medium_ann_material",),
+        "medium_ann_material_integral": ("medium_ann_material_loss",),
+        "medium_ann_material_total": ("medium_ann_material_integral",),
+        "medium_ann_axial_motion": ("medium_ann_material_integral",),
+        "medium_ann_axial": ("medium_ann_axial_motion",),
+        "medium_ann_inverse_det": ("medium_ann_material",),
+        "medium_ann_inverse_fit": ("medium_ann_inverse_det",),
+        "medium_ann_inverse_noise": ("medium_ann_inverse_fit",),
+        "medium_ann_inverse_bounds": ("medium_ann_inverse_noise",),
+        "medium_ann_inverse_work": ("medium_ann_inverse_bounds",),
+        "medium_ann_inverse_heat": ("medium_ann_inverse_work",),
+        "medium_ann_inverse": ("medium_ann_inverse_heat",),
+        "medium_ann_ledger": (
+            "medium_ann_gas_budget_shear",
+            "medium_ann_material_total",
+            "medium_ann_axial",
+            "medium_ann_inverse",
+        ),
+        "medium_ann_balance": ("medium_ann_ledger", "medium_ann_tail"),
+        "medium_ann_load_model": ("medium_ann_material_motion",),
+        "medium_ann_load_match": ("medium_ann_load_model",),
+        "medium_ann_load_stress": ("medium_ann_load_model",),
+        "medium_ann_load": ("medium_ann_load_match", "medium_ann_load_stress"),
+        "medium_ann_system": (
+            "medium_ann_inlet",
+            "medium_ann_unique",
+            "medium_ann_chart",
+            "medium_ann_balance",
+            "medium_ann_gas",
+            "medium_ann_load",
+        ),
+        "medium_ann_minimax_pair": ("medium_ann_inverse",),
+        "medium_ann_minimax": ("medium_ann_minimax_pair",),
+        "medium_ann_optimum": ("medium_ann_inverse",),
+        "medium_ann_poly": ("medium_acc_guard",),
+        "medium_ann_xsign": ("medium_ann_poly",),
+        "medium_ann_ssign": ("medium_ann_poly",),
+        "medium_ann_midsign": ("medium_ann_poly",),
+        "medium_ann_cover": (
+            "medium_ann_xsign",
+            "medium_ann_ssign",
+            "medium_ann_midsign",
+            "medium_ann_chart",
+            "medium_acc_cover",
+        ),
+        "medium_ann_field_box": ("medium_ann_cover",),
+        "medium_ann_field_rates": ("medium_ann_field_box", "medium_acc_field_rates"),
+        "medium_ann_field": ("medium_ann_field_rates", "medium_ann_gas_bulk"),
+        "medium_ann_record": ("medium_ann_field",),
+        "medium_ann_heatrecord_log": ("medium_ann_ledger",),
+        "medium_ann_heatrecord_bands": ("medium_ann_heatrecord_log",),
+        "medium_ann_heatrecord": ("medium_ann_heatrecord_bands",),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -397,8 +471,41 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_acc_material",
             "medium_acc_field",
             "medium_acc_observe",
+            "medium_ann_system",
+            "medium_ann_minimax",
+            "medium_ann_optimum",
+            "medium_ann_record",
+            "medium_ann_heatrecord",
         ),
     }
+
+    def test_ring_record(self):
+        """The compiled record constants bind the nine nominal binary64 values."""
+        root = self.records.parents[1] / "examples"
+        raw = (self.records / "annulus.json").read_bytes()
+        data = json.loads(raw)
+        self.assertEqual((data["mach"], data["time"], data["steps"]), (2, 1.25, 512))
+        proof = (root / "medium_ann_record.lean").read_text()
+        wall = proof[proof.index("def savedB") : proof.index("structure RingReading")]
+        heat = (root / "medium_ann_heatrecord.lean").read_text()
+        five = heat[heat.index("def savedFive") : heat.index("def savedLimit")]
+        fields = ("b", "P", "q", "wallP", "shock", "drag", "liquid", "solid", "slip")
+        self.assertEqual(
+            list(map(Q, re.findall(r"-?\d+/\d+", wall + five))),
+            [Q(data["budget"][k]["rk"]) for k in fields],
+        )
+        cert = json.loads((self.records / "annulus_certificate.json").read_text())
+        self.assertEqual(cert["recordSha256"], sha256(raw).hexdigest())
+        polys = (root / "medium_ann_poly.lean").read_bytes()
+        self.assertEqual(cert["polynomialsSha256"], sha256(polys).hexdigest())
+        self.assertEqual(cert["overlappingIntervals"], 33 * 6 + 4 + 5 + 6)
+        self.assertEqual(cert["absoluteErrorUnit"], "1e-16")
+        self.assertLessEqual(cert["wall"]["b"], 161000)
+        self.assertLessEqual(max(cert["sampleMax"].values()), 3550000)
+        self.assertLessEqual(cert["heatSum"], 113000)
+        self.assertLessEqual(cert["inverseKnownGeometry"]["fiveHeatSum"], 12890000000)
+        self.assertEqual(cert["heat"]["slip"], 0)
+        self.assertEqual(cert["heat"]["shock"], 0)
 
     def test_accelerating_record(self):
         """Bind the seven exact binary64 readings to the audited theorem."""

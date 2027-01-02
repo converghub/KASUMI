@@ -49,6 +49,42 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 円筒衝撃波と計測位置を調べる
+
+[円筒の断面と5熱を見る](../research/records/free_result/annulus.html)。オフラインのHTMLで気体・液体・固体を切り替え、半径に沿った圧力や渦度、応力、発熱密度を調べられます。「最適位置」を押すと、液体の抵抗熱と粘性熱を応力差だけから分離する場合の最悪誤差が最小になる位置に移ります。上段は等面積の計測点で実際に復元した値、位置を動かす欄は公称形状に対する測定設計の比較です。
+
+`kasumi-cae` で以下を実行します。単位角・単位軸長あたりの無次元量です。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.annulus --mach 2 --time 1.25 --steps 512 --out build/annulus
+build/runtime/bin/python -B -m solvers.annulus_view --out build/annulus
+build/runtime/bin/python -B -m solvers.annulus_certificate < build/annulus/annulus.json
+open build/annulus/index.html
+```
+
+相対法線マッハ数は1超、時刻は正、分割数は正の32の倍数を使います。区間の包含を確認できない場合はエラーで停止します。独立検算の `annulus_certificate` は上記の既定例用です。[証明と限界](../research/records/free_result/README.md#円筒衝撃波と加熱の識別)では、既定の保存値を直接保証する証明、センサー誤差の評価、数値積分の検査を区別しています。軸方向に一様な同心円の研究例で、CADで読み込んだ任意形状には適用できません。
+
+### 任意の圧力差で液体と固体を動かす
+
+`solvers.annulus_load.Tube` は正の内半径から半径方向の運動を解きます。入力は気体圧と外筒の符号付き法線応力の和です。引張を正に取ります。時刻、内半径の二乗 `Q`、内半径とその時間微分の積 `H` から荷重を返す関数を指定できます。
+
+```python
+from math import cos
+from solvers.annulus_load import Tube
+
+tube = Tube(reference=0.31, liquid_area=0.24, solid_area=0.09,
+            liquid_density=1.5, solid_density=2.4, drag=0.8,
+            liquid_viscosity=0.05, modulus=1.2, solid_viscosity=0.01)
+def pressure(t, Q, H):
+    return 0.13*cos(7*t) + 0.1*(0.3**2/Q)**2 - 0.15*H
+
+rows = tube.evolve(pressure, [i/16 for i in range(17)], q0=0.30, speed=-0.08)
+print(rows[-1])
+```
+
+`q` と `speed` は気液面の半径と速度、`energy` は半径方向の運動・弾性エネルギーです。外部仕事 `work` と3つの散逸 `drag, liquid, solid` は初期時刻からの積算値です。残差 `residual` はエネルギーの変化に積算散逸を加えて仕事を引いた値です。滑らかな圧力差で局所解と運動の一意性を証明した液固モデルを、浮動小数点で数値積分します。変更後の気体場は再計算せず、残差を解の保証誤差とはみなしません。
+
 ## 加速する衝撃波と棒を調べる
 
 [保存した計算を操作する](../research/records/free_result/driven.html)場合は、HTMLを保存してブラウザで開きます。最上段で接触中の時刻を動かすと、衝撃波・気液面・液固面の位置と5項の積算熱が変わります。下のグラフと表は指定した終端の値です。圧力や渦度などの表示量を選び、衝撃波直後から気液面までの33点を調べられます。

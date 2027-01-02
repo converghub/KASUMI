@@ -1,0 +1,45 @@
+{
+  "absoluteErrorUnit": "1e-16",
+  "heat": {
+    "drag": 20925,
+    "liquid": 63353,
+    "shock": 0,
+    "slip": 0,
+    "solid": 27763
+  },
+  "heatSum": 112041,
+  "inverseKnownGeometry": {
+    "fiveHeatSum": 12889285434,
+    "noise": "1e-6",
+    "radialHeatSum": 4139275434,
+    "sleeve": 8750010000,
+    "theorem": "Kasumi.FreeBoundary.Medium.Annulus.identified"
+  },
+  "overlappingIntervals": 213,
+  "polynomialsSha256": "58c427ef5c8d97e95fac5716006b11cd26556ca0596906efd48430a158db0d21",
+  "probeCenters": {
+    "T0": 3546172,
+    "TL": 4928879,
+    "TO": 7071718,
+    "Tm": 4559582,
+    "gamma": 0,
+    "s": 0
+  },
+  "recordSha256": "289db82f9b1da80564243b4d2ef32c85dbecd07b269e675f91de6ee04d9f050e",
+  "sampleMax": {
+    "axial": 56494,
+    "gradient": 970377,
+    "pressure": 3546181,
+    "r": 250048,
+    "rho": 800483,
+    "u": 400076
+  },
+  "samples": 33,
+  "theorem": "Kasumi.FreeBoundary.Medium.Annulus.box_two",
+  "wall": {
+    "P": 1452513,
+    "b": 160031,
+    "q": 250048,
+    "wallP": 3546172
+  }
+}
