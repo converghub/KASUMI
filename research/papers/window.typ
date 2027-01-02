@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 12",
   title:"How many gaps can unlabelled pressure intervals create?",
@@ -6,8 +6,9 @@
   date:"27 December 2026",
 )
 
-#label("Abstract") \
+#abstract[
 An exact history fixes the first $N-1$ power sums of $N$ pressure ratios. Each of $N$ sensors gives a closed interval, but the correspondence is lost. We show that the possible shifted products have at most $floor((N-1)/2)$ internal gaps and construct rational data attaining that bound. This sharp count is a mathematical proof on paper. Separately, we verify in Lean a solver for arbitrary nesting, repeated roots and isolated feasible products. It converts the matching problem to one closed interval with at most $N$ open exclusions before testing physical feasibility. In a prescribed three-phase shock train it returns six energy estimates, a simultaneous error bound and exact decisions for two minimax risks. Three nested intervals can double the cost of requiring a realizable estimate. In one family we decide exact rational calibration and approximate every requested rational factor in $[1,2]$.
+]
 
 #mini[Keywords #h(5pt) Interval matching · Real-rooted polynomials · Conditional recovery · Shock heating]
 
@@ -18,7 +19,7 @@ $ [4,6], quad [5-w,5+w], quad [2,8], quad 1<=w<=2. $
 The matching is unknown. Write $C=product_i (p_i+3)$. At time $1/112$, shock heat is $H=108/C$. Every row below reaches the same two extremes of $H$.
 
 #let dot(x,y,c) = place(top+left, dx:x - 2.6pt, dy:y - 2.6pt, circle(radius:2.6pt,fill:c))
-#block(width:100%, height:121pt, above:11pt, below:0pt)[
+#drawing(height:121pt)[
   #for (i,w,v,k) in ((0,[$1$],2,[$2$]),(1,[$3/2$],1.125,[$1215/779$]),(2,[$2$],0,[$1$])) {
     let y=28pt+i*30pt
     place(top+left,dx:5pt,dy:y - 4pt, [$w = #w$])
@@ -205,7 +206,7 @@ Use two copies of $[l_j,u_j]$ for each $j$, and add $N-2m$ full windows. Only ra
   dot(x,y,teal)
   place(top+left,dx:x - 10pt,dy:y - 19pt,box(width:20pt,align(center,mini(t))))
 }
-#block(width:100%,height:90pt,above:10pt,below:1pt)[
+#drawing(height:90pt)[
   #for (i,t) in ((0,[0]),(1,[1]),(2,[2]),(3,[3]),(4,[4])) {
     rankmark(150pt+i*63pt,18pt,t)
   }
@@ -227,7 +228,7 @@ At $N=5$ the initial pressures are $3,4,5,6,7$, $C_0=30240$ and the history is $
 $ [6137/2048,1273/256], quad [1279/256,3583/512]. $
 Their forbidden $delta$ intervals are approximately $(0.08262,0.10927)$ and $(0.01562,0.04668)$. The exact endpoints come from $G$ at the four fractions. In `sharp5_check`, the program probes all four contacts and the midpoints of the intervening intervals.
 
-#linebreak-section("6.3",[Retaining exactly the genuine gaps])
+== 6.3#h(.45em)Retaining exactly the genuine gaps
 
 #lead([Corollary · Mathematical proof, outside the Lean audit.])[
 After a feasibility check and at most two rational point queries per retained exclusion in Theorem 2, one can produce a rational box with the *fewest* open exclusions relative to the fixed physical interval $D$. For consistent observations this number equals the number of gaps in Theorem 3.
@@ -249,7 +250,7 @@ Sort the exclusions and merge pairs that overlap on an open interval. Two interv
 
 In the five-rank example, keep the history and use two copies of $[3+epsilon,319/64]$, two of $[321/64,7-epsilon]$ and the full window. At $epsilon=0$ two open exclusions touch at $C=30240$. That product is feasible and is isolated on both sides. The local argument in Section 6 applies down to $delta=-1/8$ as well. At the opposite ends of the quarter-unit neighborhoods the signs reverse and the same lower bound on absolute values holds.
 
-#block(width:100%,height:100pt,above:14pt,below:0pt)[
+#drawing(height:100pt)[
   #let a=4/64 - 5/calc.pow(64,3) + 1/calc.pow(64,5)
   #let d=1/1024
   #let z=d*(1+d)*(2+d)*(3+d)*(4+d)
@@ -476,8 +477,6 @@ The narrowest assumption is the exact power-sum history. Errors in that history 
 
 #block[
 #set par(justify:false)
-#let ref(no, body) = block(above: 5pt, below: 5pt, width: 100%,
-  grid(columns:(23pt,1fr), [#head("[" + str(no) + "]")], [#body]))
 #ref(1)[M. B. Nathanson. The Hermite–Sylvester criterion for real-rooted polynomials. #link("https://arxiv.org/abs/1911.01745")[arXiv:1911.01745].]
 #ref(2)[P. Hall (1935). On representatives of subsets. _Journal of the London Mathematical Society_ 10, 26–30. #link("https://doi.org/10.1112/jlms/s1-10.37.26")[DOI 10.1112/jlms/s1-10.37.26].]
 #ref(3)[W. Li and L. C. Paulson. Counting polynomial roots in Isabelle/HOL. A formal proof of the Budan–Fourier theorem. #link("https://arxiv.org/abs/1811.11093")[arXiv:1811.11093].]

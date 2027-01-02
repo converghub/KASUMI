@@ -33,6 +33,7 @@ def row(folder):
         report = pr.load(folder / "report.json")
         item.update({k: report[k] for k in ("elapsed", "quality", "primary")})
         item["cells"] = next((m[3] for m in report["metrics"] if m[0] == "cells"), None)
+        item["preview"] = (folder / ".preview.jpg").is_file()
     return item
 
 
@@ -153,6 +154,27 @@ class Jobs:
                     self._finish(True)
                 else:
                     self._finish(False)
+
+    def remove(self, name):
+        """Set a finished record aside. The folder stays intact on disk."""
+        with self.lock:
+            folder = self.path(name)
+            if folder in self.queue or (self.running and self.running[0] == folder):
+                raise ValueError("計算中の記録です。先に中止してください。")
+            aside = self.root / "Removed"
+            aside.mkdir(mode=0o700, exist_ok=True)
+            folder.rename(aside / name)
+            del self.history[name]
+
+    def restore(self, name):
+        with self.lock:
+            if not isinstance(name, str) or not pr.ID.fullmatch(name):
+                raise ValueError("解析が見つかりません。")
+            source = self.root / "Removed" / name
+            if source.is_symlink() or not source.is_dir() or name in self.history:
+                raise ValueError("元に戻せる記録がありません。")
+            source.rename(self.root / name)
+            self.history[name] = row(self.root / name)
 
     @staticmethod
     def _terminate(child):

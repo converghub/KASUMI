@@ -65,7 +65,7 @@ export function setPressed(target, yes) {
 export function pressed(target) {
   return $(target).getAttribute('aria-pressed') === 'true';
 }
-export function ctx2d(canvas) {
+export function ctx2d(canvas, options) {
   const { width: w, height: h } = canvas.getBoundingClientRect();
   const d = Math.min(window.devicePixelRatio || 1, 3);
   const W = Math.round(w * d),
@@ -74,7 +74,7 @@ export function ctx2d(canvas) {
     canvas.width = W;
     canvas.height = H;
   }
-  const c = canvas.getContext('2d');
+  const c = canvas.getContext('2d', options);
   c.setTransform(d, 0, 0, d, 0, 0);
   c.clearRect(0, 0, w, h);
   return { c, w, h };

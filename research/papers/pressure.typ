@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 01",
   title:"The cost of balance in shock heating from interval pressure data",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 A solver can conserve energy and still assign the wrong amount of heating to a shock. We study a second ambiguity. When each physical and numerical contribution has its own optimal interval, can one report all their midpoints and still describe a possible flow? In a three-continuum shock family we compute the exact worst error of a physically realizable report from local pressure intervals and an interval for their sum. We prove a sharp multiplier for each pressure band. A penalty is possible precisely when the band straddles an incoming normal Mach number of $sqrt(3 sqrt(2)-2)$. Two arbitrarily narrow gauges suffice to approach the worst multiplier. We also prove that a check on the scalar balance alone can hide the entire penalty. The results use deterministic measurement errors and an explicit shock law. We give constructive formulas, Lean proofs and a rational example.
 ]
 
@@ -226,7 +225,7 @@ For exact evaluation of the known increments the minimax errors in the maximum a
 ))
 ]
 
-#emph[Proof.] Suppose $T>0$. An arbitrary report determines estimates of $G,S,W$ by inverting the three affine coordinates
+#proof-mark Suppose $T>0$. An arbitrary report determines estimates of $G,S,W$ by inverting the three affine coordinates
 $ X=N E-4T(G+3N), quad Q=4T S, quad C=4T(W-N). $
 All errors in these coordinates scale by $4T$. For faithful reports the balance is equivalent to the plane equation. Theorem 1 therefore gives the lower bounds and the realizing report for both restricted problems. When $T=0$, all exact coordinates vanish, so all four radii are zero.
 
@@ -254,7 +253,7 @@ $ R_h=max(R,A+h). $
 Thus the uncertainty in $w$ has zero cost exactly for $h<=R-A$.
 ]
 
-#emph[Proof.] For any compatible center, hold the true $w$ equal to its reported value $hat(w)$. Varying the pressure vector recovers Theorem 1, giving the lower bound $R$. The two feasible pairs $(G,w)=(a,V+h)$ and $(b,V-h)$ force an $X$ range of length $2(A+h)$. This gives the other lower bound.
+#proof-mark For any compatible center, hold the true $w$ equal to its reported value $hat(w)$. Varying the pressure vector recovers Theorem 1, giving the lower bound $R$. The two feasible pairs $(G,w)=(a,V+h)$ and $(b,V-h)$ force an $X$ range of length $2(A+h)$. This gives the other lower bound.
 
 Use the optimal pressure center $(x,y,x-y)$ from Section 3. Define
 $ c=4T(x-(a+b)/2), quad s=max(-h,min(h,c)), quad hat(w)=V+s . $
@@ -433,7 +432,7 @@ D & quad n>=1
 One step gives equality on the right. Equal steps approach the factor on the left.
 ]
 
-#emph[Proof.] Each lower factor is at least $t(x)=(1-x)/(1+x)$ and each upper factor is at most $1/(1+x)$. Replace one factor at a time in the product. Since the local difference is $x^(n+1)/(1+x)$, the upper bound is $P_(n+1)/(product_j (1+x_j))<=P_(n+1)/(1+s)$. This is exact on a single step. Writing $Z=product_j t(x_j)$, the same replacement gives
+#proof-mark Each lower factor is at least $t(x)=(1-x)/(1+x)$ and each upper factor is at most $1/(1+x)$. Replace one factor at a time in the product. Since the local difference is $x^(n+1)/(1+x)$, the upper bound is $P_(n+1)/(product_j (1+x_j))<=P_(n+1)/(1+s)$. This is exact on a single step. Writing $Z=product_j t(x_j)$, the same replacement gives
 $ g_n >= Z sum_j x_j^(n+1)/(1-x_j) >= Z (P_(n+1)+P_(n+2)). $
 
 We need $D<=Z(1+P_3)$. In `BuriedFV.decay_interval` the upper factor multiplying $Z$ is $1+2P_3/3+2P_5/5+s P_5$. It suffices to use $P_5<=s^2 P_3$. A direct check uses

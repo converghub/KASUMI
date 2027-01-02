@@ -7,6 +7,7 @@ import subprocess
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def calculate(page, action):
-    with page.expect_response(page.url + "flux") as post:
+    with page.expect_response(urljoin(page.url, "flux")) as post:
         action()
     response = post.value
     assert response.ok, response.text()
@@ -95,12 +96,12 @@ def archive(page, expected):
     api = page.context.request
     for n in range(8):
         result = api.post(
-            page.url + "flux",
+            urljoin(page.url, "flux"),
             headers={"X-Kasumi": "1"},
             data={**expected["input"], "terms": n},
         )
         assert result.ok, result.text()
-    assert api.get(page.url + href).status == 404
+    assert api.get(urljoin(page.url, href)).status == 404
     with page.expect_download() as event:
         page.click("#fxSave")
     assert event.value.suggested_filename == "KASUMI-flux.zip"
@@ -180,7 +181,7 @@ def races(page):
             body["result"]["baseline"] = "0"
             route.fulfill(response=response, json=body)
 
-        page.route(page.url + "flux", mismatch, times=1)
+        page.route(urljoin(page.url, "flux"), mismatch, times=1)
         page.click("#fxSave")
         page.wait_for_function(
             "() => document.querySelector('#fxStatus').textContent.includes('一致しません')"
@@ -338,6 +339,7 @@ def run(out, engine):
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.set_default_timeout(12000)
             page.goto(url)
+            page.locator("#analysis").click()
             try:
                 walk(page, out)
                 assert not errors, errors

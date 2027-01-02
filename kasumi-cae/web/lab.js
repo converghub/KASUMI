@@ -148,6 +148,9 @@ function series(row) {
 function focusRun(id, restore) {
   const row = rows.find((r) => r.id === id);
   if (!row) return;
+  if (location.hash === '#coupled' || location.hash.startsWith('#case=')) {
+    history.replaceState(history.state, '', '#case=' + encodeURIComponent(id));
+  }
   current = id;
   finished = null;
   viewer.clear();
@@ -207,13 +210,33 @@ async function refresh(open = null, first = false) {
     const updates = await request('list');
     if (ticket !== version) return;
     rows = updates;
+    if (inspector.reuse && !rows.some((row) => row.id === inspector.reuse.id)) {
+      inspector.reuse = null;
+      inspector.fileSection();
+    }
     const n = rows.filter(active).length;
     setText('total', n ? n + ' 実行中' : rows.length);
     if (open) focusRun(open, false);
-    else if (first && rows.length) focusRun((rows.find(active) || rows[0]).id, true);
+    else if (first && location.hash.startsWith('#case=')) {
+      const id = new URLSearchParams(location.hash.slice(1)).get('case');
+      if (rows.some((row) => row.id === id)) focusRun(id, true);
+      else setText('title', '指定した計算が見つかりません。履歴を確認してください。');
+    } else if (first && location.hash === '#coupled') {
+      inspector.select('coupled');
+      setText('title', '三相連成の条件を選んで計算してください');
+    } else if (first && rows.length) focusRun((rows.find(active) || rows[0]).id, true);
     else if (current) {
       const row = rows.find((r) => r.id === current);
       if (row) display(row);
+      else {
+        // Another window moved this result to Removed. Keep any edited inputs.
+        current = finished = null;
+        viewer.clear();
+        for (const id of ['readings', 'progressArea', 'series', 'edited', 'reuse', 'save']) show(id, false);
+        $('save').removeAttribute('href');
+        setText('stamp', 'RESULT');
+        setText('title', 'この計算は履歴から外されました。');
+      }
     }
     if (n || first || $('history').open) historyList();
     poll = setTimeout(() => refresh(), n ? 450 : 5000);
@@ -277,6 +300,6 @@ async function start() {
     }
   });
   await refresh(null, true);
-  if (!rows.length && !current) $('solve').click();
+  if (!location.hash && !rows.length && !current) $('solve').click();
 }
 start().catch(note);

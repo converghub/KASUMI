@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 09",
   title:"Minimax recovery of the third moment from two sums and a noisy median",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 For three bounded numbers, suppose the first two power sums are exact and each number is reported with error at most $d$. We prove that retaining only the median of the reports preserves the optimal uniform error for the third raw moment. A formula using arithmetic and comparisons attains the same error from any one reading within $d$ of the true median. Two triples with identical data prove the lower bound. For every positive tolerance below one quarter, the rule strictly improves on all fixed linear uses of the two sums. We also prove the same optimal error for the moment when an entire prescribed pressure history is available, with a sufficient accuracy guarantee for six energy components.
 ]
 #mini[Keywords #h(5pt) Optimal recovery · Order statistics · Power sums · Measurement error · Lean]
@@ -78,7 +77,6 @@ For rational data, the attaining rule of Section 3 gives a rational answer.
 
 An application arises when a flow calculation retains the first two pressure sums over three unresolved regions and one additional statistic can be recorded. In Section 8 a fixed set of correction coefficients requires individual errors at most $1/16$ on a dyadic scale. The nonlinear rule meets the same target with just a median of accuracy $1/8$. The result concerns worst-case observation error in normalized units. A quantizer or a pressure sensor needs a separate calibration model.
 #linebreak-section(2, [Two indistinguishable triples])
-#set par(leading:6.5pt)
 
 The reporting error is adversarial. A rule $F$ using the full list has uniform error at most $B$ if
 $ abs(m_3 (X)-F(S_1 (X), S_2 (X), V))<=B $
@@ -127,7 +125,6 @@ Both minimum and maximum preserve a coordinatewise error bound. Applying this id
 
 The comparison is uniform. Some individual records do benefit from the outer readings. Section 3.2 gives a record for which these readings eliminate all remaining uncertainty.
 #linebreak-section(3, [A formula using arithmetic and comparisons])
-#set par(leading:6.55pt)
 
 Write the true values in sorted order as $0<=l<=t<=r<=1$, where $t$ is the unknown median. Use the observed sums to compute
 $ a=S_1, quad b=S_2, quad e=(a^2-b)/2, quad C=a^3/3-a e, $
@@ -164,7 +161,6 @@ This is precisely halfway between the two possible third moments in Figure 2. Th
 
 To see the role of the outer entries, keep the same two sums and report $(0,1/2,3/4)$. This is compatible with $X$ and has the same reported median. Every compatible entry is now at most $7/8$. Since $P(7/8)=0$, the factorization at $7/8$ gives $-l t r>=0$. Thus the product is zero and the full data identify $m_3=39/128$ exactly. An estimator with only the median still has to allow both triples in Figure 2. Theorem 1 compares worst errors over all records.
 #linebreak-section(4, [The endpoint error bound])
-#set par(leading:6.85pt)
 
 The difficult case is a short observation window with $0<=d<=1/4$. We first prove an estimate that uses both physical endpoints of the unit interval. The sum of the entries is unrestricted within its feasible range.
 
@@ -201,7 +197,6 @@ The Lean implementation computes this reflected form directly. Its algebraic pro
 
 Take $0<d<1/4$, $s=2d$, $(l,t,r)=(0,1/2-s,1)$ and $v=1/2-d$. Then $u=1/2$, $P'(u)=-1/4$ and $P(u)=-s/4$. Returning $g(u)+R(d)$ without the maximum in Table 1 incurs error $s/4-R(d)=R(d)+s^2/4$. The restriction to the known lower bound $g(0)$ is essential.
 #linebreak-section(5, [Two positive slopes and the saturation regime])
-#set par(leading:6.9pt)
 
 What remains when the endpoint tests both fail? For $d<=1/4$ the two strict slope signs bound the entire interval on which the derivative is nonpositive. This gives an estimate from the two power sums alone on this branch.
 
@@ -239,7 +234,6 @@ The constant $1/32$ centers the allowed mean of $H$. The two extreme triples in 
 The saturation value is also the least uniform error with no noisy report at all. The pair at $q=1/2$ has matching sums and third moments differing by $1/16$. Hence observations of the median strictly improve on the sums alone exactly when $d<1/4$. For these smaller tolerances the reduction in worst error is
 $ 1/32-R(d)=frac((1-4d)^2,32). $
 #linebreak-section(6, [What a fixed linear correction costs])
-#set par(leading:6.55pt)
 
 A simpler way to combine data is to process the entire reading vector arbitrarily but give the exact sums fixed weights. In the notation of [2], fix a monic cubic $p(x)=x^3+c_2 x^2+c_1 x+c_0$ before receiving data and return
 $ frac(F(V)-3c_0-c_1 a-c_2 b,3). $
@@ -273,7 +267,6 @@ The relative reduction approaches one third as $d$ decreases to zero.
 
 For example, at $d=1/8$ the fixed linear class has optimal error close to $0.026497$ by the rational bracket in [2, Section 7]. Theorem 1 gives $3/128=0.0234375$. This is about an $11.5%$ reduction in worst error. Both use the same exact lower sums. Only the second procedure can adjust its use of the sums to the observed median.
 #linebreak-section(7, [The third moment with a full pressure history])
-#set par(leading:6.85pt)
 
 We now use the specific three-continuum shock train of [3, Section 8]. It has three unresolved tiles, each with opposed fronts. The model allows slip and uses a fluidized solid phase, shifted pressures and adiabatic exponent two. Write $p_j in [ell,H]$ for the effective pressure ratios, with $1<ell<H$. Use the normalization
 $ x_j=frac(p_j-ell,H-ell), quad j=1,2,3. $
@@ -304,7 +297,6 @@ At the band $[2,10]$ with $d=1/8$, the lower pair becomes $(2,7,9)$ and $(3,5,10
 
 The result fixes both the observation model and the target. Its proof works for the *normalized third moment*. It does not imply that two physical shock heats differ by any fixed multiple of that moment gap. In fact the heat formula involves a sum of reciprocals. Bounding it by a separate transfer from the cubic measurement is sufficient for the energy application below. Sharp recovery of heat from the given raw reports would require its own optimization.
 #linebreak-section(8, [A six-component guarantee and a tolerance choice])
-#set par(leading:6.45pt)
 
 Take nonnegative time steps of total duration
 $ 0<T<=1/(32(1+(ell+3)/(2(ell-1)))). $
@@ -341,7 +333,6 @@ For each class the optimal error is nondecreasing in $d$. This proves the minimu
 
 At this target, a designer can retain just the two exact sums and the reported median for the moment calculation. The energy step also uses the specified internal-energy history. The change from exponent four to three concerns admissible noise on the original normalized scale. It does not assign a hardware bit count or certify the pressure instruments.
 #linebreak-section(9, [Exact computation and independent checks])
-#set par(leading:6.7pt)
 
 For every positive rational error allowance $B$, the predicate $R(2^(-j))<=B$ is decidable by rational comparisons. Since $R(d)$ is nondecreasing and tends to zero with $d$, the first passing exponent exists and all larger ones pass. The procedure in the archive finds this exponent. Theorems 1 and 5 show that it is least even against arbitrary estimators of the third moment using the stated history and all three reports.
 
@@ -375,7 +366,6 @@ It uses these slopes to select branches and the endpoint values $f(0),f(1)$ to r
 
 A separate console comparison matched 1,697 exact replies including 70 positive-radius pairs attaining the bound on each side. These checks supplement the real-valued proof.
 #linebreak-section(10, [Prior work, formal correspondence and limits])
-#set par(leading:5.7pt)
 
 Third moments under fixed lower moments and bounded support have a substantial history. Sharma et al. [4, Theorem 1] bound the third raw moment for distributions with at least three distinct values. Meer and Weeks [5] discuss extremal skewness for bounded distributions. Our data consist of three equally weighted entries, possibly repeated, and a measurement constraint on either the coordinates or their median.
 

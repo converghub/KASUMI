@@ -152,7 +152,18 @@ header {
   gap: 14px;
   padding: 0 23px 0 19px;
 }
+.brand small {
+  display: block;
+  font: 500 12px/1.2 system-ui;
+  margin-top: 4px;
+  letter-spacing: normal;
+  color: var(--primary);
+}
+.brand:hover small {
+  text-decoration: underline;
+}
 .brand {
+  text-decoration: none;
   color: var(--primary);
   display: flex;
   gap: 10px;

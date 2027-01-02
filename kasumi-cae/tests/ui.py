@@ -9,6 +9,7 @@ from math import inf, nextafter
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
@@ -179,7 +180,7 @@ def test_arc(page, out, submit):
 def check_survey_export(page, csv, report):
     """Expiring one tab's URL must not lose its verified table."""
     button = page.locator(".surveyCards button")
-    old = page.url + report["download"]
+    old = urljoin(page.url, report["download"])
     response = page.request.get(old)
     assert response.status == 200
     expected = response.body()
@@ -653,6 +654,7 @@ def run(out, short):
             browser = api.chromium.launch(executable_path=os.getenv("CAE_CHROME"))
             page = browser.new_page(viewport={"width": 1370, "height": 912})
             page.goto(url)
+            page.locator("#analysis").click()
             try:
                 walk(page, out, short)
             except Exception:

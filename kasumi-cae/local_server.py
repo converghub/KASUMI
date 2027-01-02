@@ -17,6 +17,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import project as pr
 from jobs import Jobs
+from motion import film, waves
 
 
 def packet(metadata, parts):
@@ -79,19 +80,25 @@ def contact_volume(folder, report):
         return _volume(data, report, "overview", None, instant=site["time"])
 
 
-def picture(folder, report, q, *, volume=False):
-    import numpy as np
-
-    field = q["field"]
-    if field not in {k[0] for k in report["fields"]}:
-        raise ValueError("物理量を選択してください。")
+def saved_file(folder, report, q):
+    """The arrays of one saved time, or of the last step at full resolution."""
     frame = int(q.get("frame", "-1"))
     if frame < -1 or frame >= len(report.get("frames", ())):
         raise ValueError("表示時刻が範囲外です。")
     file = report["frames"][frame][0] if frame >= 0 else "fields.npz"
     if not re.fullmatch("[A-Za-z0-9_-]+[.]npz", file) or (folder / file).is_symlink():
         raise ValueError("出力データ形式が違います。")
-    with np.load(folder / file, allow_pickle=False) as data:
+    return folder / file, frame
+
+
+def picture(folder, report, q, *, volume=False):
+    import numpy as np
+
+    field = q["field"]
+    if field not in {k[0] for k in report["fields"]}:
+        raise ValueError("物理量を選択してください。")
+    file, frame = saved_file(folder, report, q)
+    with np.load(file, allow_pickle=False) as data:
         if volume:
             return _volume(data, report, field, frame)
         names = "xyz" if report["dim"] == 3 else "xy"
@@ -187,6 +194,122 @@ def skin(folder):
         return packet({k: int(a.size) for k, a in zip(keys, arrays)}, arrays)
 
 
+def volume(folder, report, q):
+    """Whole saved fields of a three-dimensional case for the 3D view."""
+    import numpy as np
+
+    if report["dim"] != 3 or any(k in report for k in ("impact", "arc", "coupled")):
+        raise ValueError("立体表示に対応していない結果です。")
+    names = q["fields"].split(",")
+    known = {k[0] for k in report["fields"]}
+    if not 1 <= len(names) <= 4 or not set(names) <= known:
+        raise ValueError("物理量を選択してください。")
+    file, _ = saved_file(folder, report, q)
+    with np.load(file, allow_pickle=False) as data:
+        axes = [data[c] for c in "xyz"]
+        info = {"size": [len(a) for a in axes], "channels": names}
+        return packet(info, axes + [data[k] for k in names])
+
+
+def fine_air(folder):
+    import air
+
+    axes, velocity, fluid = air.around(folder)
+    return packet({"size": [len(a) for a in axes]}, [*axes, velocity, fluid])
+
+
+def tracks(folder):
+    """Centres and symmetry axes of the floating bodies at every saved step."""
+    import numpy as np
+
+    rows = np.genfromtxt(folder / "bodies.csv", names=True, delimiter=",", ndmin=1)
+    count = int(rows["body"].max())
+    keys = ("x_m", "y_m", "z_m", "nx", "ny", "nz")
+    values = np.column_stack([rows[k] for k in keys])
+    return packet(
+        {"count": count, "steps": len(rows) // count},
+        [rows["time_s"][::count], values],
+    )
+
+
+def keep_picture(folder, data):
+    """A small preview for the history list. The receipt does not cover it."""
+    if not 100 < len(data) <= 400_000 or data[:3] != b"\xff\xd8\xff":
+        raise ValueError("プレビュー画像の形式が違います。")
+    with tempfile.NamedTemporaryFile(dir=folder, delete_on_close=False) as part:
+        part.write(data)
+        part.close()
+        os.replace(part.name, folder / ".preview.jpg")
+
+
+# Choices about the screen. The port changes at every start, so the browser
+# cannot remember them for this page.
+CHOICES = {
+    "theme": ("dark", "light"),
+    "depth": ("easy", "full"),
+    "panel": ("open", "closed"),
+}
+
+
+def settings(root, change=None):
+    file = root / ".settings.json"
+    try:
+        kept = pr.load(file) if file.is_file() and not file.is_symlink() else {}
+        kept = {k: v for k, v in kept.items() if v in CHOICES.get(k, ())}
+    except (ValueError, OSError, AttributeError, TypeError):
+        kept = {}
+    if change is not None:
+        if not isinstance(change, dict) or any(
+            v not in CHOICES.get(k, ()) for k, v in change.items()
+        ):
+            raise ValueError("画面の設定を確認してください。")
+        kept.update(change)
+        pr.store(file, kept)
+    return kept
+
+
+def library(root):
+    """The guide to the papers and the files it links to, by served path."""
+    root = root.resolve()
+    guide = root / "output/guide"
+    try:
+        linked = json.loads((guide / "files.json").read_text(encoding="utf-8"))
+        own = [f for f in guide.iterdir() if f.suffix in (".html", ".css", ".js")]
+        items = own + [root / name for name in linked]
+    except (OSError, ValueError, TypeError):
+        return {}
+    found = {}
+    for item in items:
+        item = item.resolve()
+        if item.is_file() and item.is_relative_to(root):
+            found["papers/" + item.relative_to(root).as_posix()] = item
+    return found
+
+
+# The guide shows sources beside the papers. They open as text.
+PAGES = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".pdf": "application/pdf",
+    ".svg": "image/svg+xml; charset=utf-8",
+    ".png": "image/png",
+}
+
+
+class LocalServer(ThreadingHTTPServer):
+    # The page opens one connection per file, about forty at once. The
+    # default queue of five drops some of them.
+    request_queue_size = 128
+    daemon_threads = True
+
+
+RULES = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+# The demonstrations of the papers are single files. They can draw, but they
+# cannot call the service or load anything.
+SOLO = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "KASUMI"
     sys_version = ""
@@ -199,7 +322,7 @@ class Handler(BaseHTTPRequestHandler):
         # Keep the random session URL out of request logs.
         pass
 
-    def headers_for(self, length, kind, status=200):
+    def headers_for(self, length, kind, status=200, rules=RULES):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(length))
@@ -207,15 +330,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cross-Origin-Resource-Policy", "same-origin")
-        self.send_header(
-            "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'",
-        )
+        self.send_header("Content-Security-Policy", rules)
 
-    def send(self, data, kind="application/json; charset=utf-8", status=200):
+    def send(
+        self, data, kind="application/json; charset=utf-8", status=200, rules=RULES
+    ):
         if not isinstance(data, bytes):
             data = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
-        self.headers_for(len(data), kind, status)
+        self.headers_for(len(data), kind, status, rules)
         self.end_headers()
         self.wfile.write(data)
 
@@ -363,8 +485,31 @@ class Handler(BaseHTTPRequestHandler):
                 if len(line) > 16384 or len(body) != n:
                     raise ValueError("設定データを読み込めません。")
                 return self.send(jobs.add(json.loads(line), data or None))
+            if path == "settings":
+                if n > 256:
+                    raise ValueError("画面の設定を確認してください。")
+                change = json.loads(self.rfile.read(n))
+                with jobs.lock:
+                    saved = settings(jobs.root, change)
+                return self.send(saved)
             if path.endswith("/cancel"):
                 jobs.cancel(path[:-7])
+                return self.send(True)
+            if path.endswith("/preview"):
+                data = self.rfile.read(n)
+                if len(data) != n:
+                    raise ValueError("プレビュー画像が途中で切れています。")
+                # A refresh can finish while the user is removing a case.
+                with jobs.lock:
+                    folder = jobs.path(path[:-8], True)
+                    keep_picture(folder, data)
+                    jobs.history[folder.name]["preview"] = True
+                return self.send(True)
+            if path.endswith("/remove"):
+                jobs.remove(path[:-7])
+                return self.send(True)
+            if path.endswith("/restore"):
+                jobs.restore(path[:-8])
                 return self.send(True)
         elif path == "survey-example":
             return self.send(
@@ -377,7 +522,22 @@ class Handler(BaseHTTPRequestHandler):
         elif path in srv.static:
             item = srv.static[path]
             kind = mimetypes.guess_type(str(item))[0] or "application/octet-stream"
-            return self.send(item.read_bytes(), kind + "; charset=utf-8")
+            text = item.suffix in (".js", ".css", ".html", ".svg")
+            return self.send(
+                item.read_bytes(), kind + ("; charset=utf-8" if text else "")
+            )
+        elif path in srv.library:
+            item = srv.library[path]
+            solo = item.suffix == ".html" and "/output/guide/" not in path
+            return self.send(
+                item.read_bytes(),
+                PAGES.get(item.suffix, "text/plain; charset=utf-8"),
+                rules=SOLO if solo else RULES,
+            )
+        elif path == "papers":
+            return self.send("papers/output/guide/index.html" in srv.library)
+        elif path == "settings":
+            return self.send(settings(jobs.root))
         elif path == "thermo/examples":
             return self.send(
                 {
@@ -412,7 +572,18 @@ class Handler(BaseHTTPRequestHandler):
                     contact_volume(folder, report), "application/octet-stream"
                 )
             if view in {"plane", "volume"}:
-                q = {k: v[-1] for k, v in parse_qs(url.query, max_num_fields=6).items()}
+                query = parse_qs(url.query, max_num_fields=6)
+                q = {k: v[-1] for k, v in query.items()}
+                if view == "volume" and "fields" in q:
+                    # Whole-field playback and the coupled cell/vertex view
+                    # have distinct query formats and binary layouts.
+                    if query.keys() - {"fields", "frame"} or any(
+                        len(v) != 1 for v in query.values()
+                    ):
+                        raise ValueError("立体表示の指定を確認してください。")
+                    return self.send(
+                        volume(folder, report, q), "application/octet-stream"
+                    )
                 return self.send(
                     picture(folder, report, q, volume=view == "volume"),
                     "application/octet-stream",
@@ -440,6 +611,39 @@ class Handler(BaseHTTPRequestHandler):
                 if hashlib.sha256(payload).hexdigest() != receipt["files"].get(view):
                     raise ValueError("測定データが保存後に変更されています。")
                 return self.deliver_csv(payload, view)
+            if view == "air" and (folder / "projection.npz").is_file():
+                return self.send(fine_air(folder), "application/octet-stream")
+            if view == "tracks" and (folder / "bodies.csv").is_file():
+                return self.send(tracks(folder), "application/octet-stream")
+            if view == "motion":
+                q = parse_qs(url.query, max_num_fields=1)
+                if "fields" in q:
+                    names = q["fields"][-1].split(",")
+                    known = {k[0] for k in report["fields"]}
+                    if not 1 <= len(names) <= 4 or not set(names) <= known:
+                        raise ValueError("物理量を選択してください。")
+                    make = (
+                        waves.layers
+                        if "arc" in report
+                        else waves.pulse
+                        if "impact" in report
+                        else waves.film
+                    )
+                    return self.send(
+                        packet(*make(folder, names)), "application/octet-stream"
+                    )
+                if "frame" in q:
+                    data = film.frame(folder, int(q["frame"][-1]))
+                    return self.send(data, "application/octet-stream")
+                model = pr.load(folder / "case.json")["model"]
+                maker = {"shock": waves, "water": film}.get(model)
+                if maker is None:
+                    raise ValueError("再生データのない結果です。")
+                return self.send(srv.films.request(folder, maker))
+            if view == "preview":
+                picture_file = folder / ".preview.jpg"
+                if picture_file.is_file() and not picture_file.is_symlink():
+                    return self.send(picture_file.read_bytes(), "image/jpeg")
             if view == "bundle":
                 return self.archive(folder)
             if view == "verify":
@@ -476,17 +680,12 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(False)
 
 
-class LocalServer(ThreadingHTTPServer):
-    # A cold WebKit or Chromium page can queue the style sheets, modules
-    # and initial data requests before the main thread resumes accepting.
-    request_queue_size = 64
-
-
 def application(root):
     static = pr.ROOT / "web"
     server = LocalServer(("127.0.0.1", 0), Handler)
     try:
         server.jobs = Jobs(root)
+        server.films = film.Films()
     except Exception:
         server.server_close()
         raise
@@ -500,9 +699,21 @@ def application(root):
     server.static = {
         f.name: f
         for f in static.iterdir()
-        if f.suffix in (".js", ".css", ".html", ".svg")
+        if f.suffix in (".js", ".css", ".html", ".svg", ".webp")
+        and f.is_file()
+        and not f.is_symlink()
     }
+    studio = static / "studio"
+    if studio.is_dir() and not studio.is_symlink():
+        server.static.update(
+            {
+                "studio/" + f.name: f
+                for f in studio.glob("*.js")
+                if f.is_file() and not f.is_symlink()
+            }
+        )
     server.static[""] = static / "index.html"
+    server.library = library(pr.ROOT.parent / "research")
     return server
 
 

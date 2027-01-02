@@ -153,7 +153,8 @@ let timer;
 
 function draw() {
   if (!field || canvas.clientWidth === 0) return;
-  const env = ctx2d(canvas);
+  // A saved scene should return to the same pixels after a camera reset.
+  const env = ctx2d(canvas, { willReadFrequently: true });
   backdrop(env.c, env.w, env.h);
   show('probe', false);
   const overview = field.field === 'overview';

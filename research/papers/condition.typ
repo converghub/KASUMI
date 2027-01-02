@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 02",
   title:"How many pressure readings must be kept? A degree-six threshold for shock heating",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 Suppose $N$ unresolved pressure ratios are observed through their first $N-1$ exact moments and a list of noisy translated power sums. After seeing the readings, how many of the original additional measurements suffice to preserve all consistent pressures? Uniformly over $N>=2$, none are needed up to degree one and two suffice through degree five. At degree six there is no finite bound. The same threshold holds for a weaker requirement. Even when all six energy contributions are determined exactly, keeping their worst error below $1/20000$ may require every reading. The obstruction uses three pressures, one fixed history, a common positive noise width, one time and distinct rational origins in a short interval. We also give a terminating rational procedure to compare the optimal conditional error with a prescribed threshold, including equality. The proofs and a runnable implementation are supplied in Lean.
 ]
 #mini[Keywords #h(5pt) Bounded errors · Power sums · Real-rooted polynomials · Optimal recovery · Shock heating]

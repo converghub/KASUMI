@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 05",
   title:"Two endpoint evaluations for minimax recovery of a power sum",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 When an instrument reports a pressure, the true value may lie anywhere in a small interval. Can we use both ends of that interval to improve the estimate of a missing power sum? We prove that two polynomial evaluations per report suffice for an exact worst-case optimum with exact lower sums, even when the competing response may use the entire vector of raw readings nonlinearly. The correction from lower sums is fixed and linear. A root count explains why the two evaluations work even when the polynomial has a turning point inside the interval. We give the sharp range of tolerances, exact rational code and a six-component energy application. A cubic example doubles the admissible dyadic error relative to direct evaluation.
 ]
 #mini[Keywords #h(5pt) Optimal recovery · Finite differences · Interlacing · Bounded observation errors · Lean]
@@ -115,7 +114,6 @@ If $n^2 r<=1$ the derivative test is automatic. The two restrictions on $r$ matt
 Lemma 1 and the imported bound give $e_d (P,F)>=C_n (d)$ for every monic $P$ when $0<2d<1$. Equality requires the doubled width to pass this test. The remaining issue is how to attain the bound using only the two ends of $I_v$.
 
 #linebreak-section(3, [Why the two endpoint values suffice])
-#set par(leading:6.65pt)
 
 #lead([Theorem 1. Endpoint inequality.])[
 Let $p$ be a real polynomial of degree $n+1>=2$ such that $p'$ has $n$ distinct zeros $c_i$ in $[1,B-1]$ separated by at least one. Suppose $abs(p(y)-p(x))<=1$ whenever $0<=x<=y<=B$ and $y-x<=1$. For every $0<=a<=x<=b<=B$ with $b-a<=1$,
@@ -170,7 +168,6 @@ The argument uses strict interlacing for a translate shorter than the root spaci
 #caption([Figure 2.])[Take $q(t)=(t-2)^3-(t-2)$ and $w=3/4$. The zeros of $W'$ are $13/8$ and $(13 plus.minus sqrt(37))/8$. Each shaded gap contains exactly one. The vertical alignment identifies the endpoints of the three gaps.]
 
 #linebreak-section(4, [The scalar optimum and its limits])
-#set par(leading:6.7pt)
 
 For each tolerance $d$ with $0<2d<1$, take $h=2d$, $P=P_h$ from Section 2 and write
 $ F_d (v)=frac(P_h (max(0,v-d))+P_h (min(1,v+d)),2). $
@@ -211,7 +208,6 @@ Widen to $d=1/2$ and keep $v=1/2$. The endpoint response is zero and errs by $1/
 
 #linebreak-section(5, [All raw readings may be used together])
 
-#set par(leading:6.85pt)
 Fix an integer $m>=1$, a tolerance $d>=0$, and reports $V=(v_1,dots,v_m)$ of $U=(u_1,dots,u_m)$ in $[0,1]^m$, with $abs(u_j-v_j)<=d$. Write $M_i=sum_(j=1)^m u_j^i$ and $M_0=m$. For $0<=i<=n$ there is a separate lower-sum report $H_i$ with $abs(H_i-M_i)<=E_i$, where $E_i>=0$. All choices in this error box are admissible. For
 $ P(u)=u^N+sum_(i=0)^n a_i u^i, quad S(P,E)=sum_(i=0)^n abs(a_i) E_i, $
 consider estimates
@@ -243,7 +239,6 @@ When the count is known set $H_0=m$ and $E_0=0$. If the other reports are means,
 When some $E_i>0$, choosing $P$ also changes $S(P,E)$. Optimization over coefficients is then a different problem. Allowing $R$ itself to condition on $H$ would change the class more radically. For example, if $m=1$ the exact first moment already reveals the true entry and a nonlinear estimator can compute its $N$th power without using a raw report.
 
 #linebreak-section(6, [From a power sum to six energy terms])
-#set par(leading:7.25pt)
 
 We apply Theorem 3 to the specific finite-volume shock train of [2, Section 8]. Take $m=N=n+1$ unresolved tiles. Each tile contains opposed fronts in a three-continuum flow with slip, a fluidized solid phase, shifted pressures and adiabatic exponent two. Let $p_j in [ell,H]$ be the effective pressure ratios with $1<ell<H$, and set $u_j=(p_j-ell)/(H-ell)$.
 
@@ -274,7 +269,6 @@ This criterion is necessary and sufficient for the scalar allowance within Secti
 The scalar guarantee is independent of a reference flow. Verifying that the front geometry, the observation history and the instrument error bound hold in a new application remains a separate task.
 
 #linebreak-section(7, [One dyadic level saved in a cubic example])
-#set par(leading:7.35pt)
 
 Choose $N=m=3$, $[ell,H]=[2,10]$, one time step $T=1/128$ and $xi=5/6$. The time limit is $1/112$. We have $ell+(H-ell)xi=26/3$, $b=5$, $s=5/3$, $z_3=200/3$ and $R_0 (5/6)=1/280$. The allowed error in the third mean is $2(xi/4)^3=125/6912$.
 
@@ -312,7 +306,6 @@ The revised estimate is $-1117/16384$. The raw contribution and surcharge add ex
 Take true values $(1/16,15/16,1/2)$ and reports $(0,1,7/16)$. The feasible intervals are $[0,1/16]$, $[15/16,1]$ and $[3/8,1/2]$. The exact lower sums are $3/2$ and $145/128$. The output $7917/8192$ differs from the true sum $243/256$ by $141/8192$, below the guaranteed $441/8192$. This case exercises both clipping branches and an interior report in one call.
 
 #linebreak-section(8, [Rational computation and precision selection])
-#set par(leading:6.75pt)
 
 == 8.1#h(.45em)Computing the estimate
 
@@ -350,7 +343,6 @@ After the repository setup, run `python3 verify.py endpoint-response --keep` and
 The first returns the energy target, exponent, tolerance, mean bound, verdict, witness tolerance and witness lower bound. The second returns the estimated sum, total error, raw contribution and surcharge. Section 7 gives the expected values.
 
 #linebreak-section(9, [Relation to earlier results and formal evidence])
-#set par(leading:6.0pt)
 
 For scalar output the conditional center in [1, Section 1] is the midpoint of the feasible extremes. That general observation yields Lemma 1. The model in [1] takes a linear quantity of interest. Our scalar target $P(u)$ can be nonlinear in the unknown input. A global optimum here can differ from the conditional center even for a quadratic.
 

@@ -1,15 +1,14 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 23",
   title:"Heat forecasts with unknown rates",
   short:"Drag heat with unknown relaxation rates",
   date:"29 December 2026",
 )
-#set text(size:11.6pt)
-#set par(leading:7.6pt,spacing:9.25pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:5pt),..body))
-#label[Abstract] \
+#abstract[
 Two three-dimensional Euler mixtures can agree on every recorded heat value, every initial speed and the entire energy history of each phase. How far apart can their future cumulative drag heat be? With at most $s$ unknown rates and unit modal energy, $2s-1$ distinct exact readings suffice. Below this count, if arbitrarily slow positive modes are available, one pair can maintain nearly the full unit gap over any prescribed finite window starting sufficiently late. This holds with any finite number of additional readings of positive tolerance. For unrestricted spectra, every invalid error bound with $m$ observations can be refuted by two laws sharing at most $m+2$ rates. We prove these statements in Lean and give rational certificates for finite horizons.
+]
 
 = 1#h(.65em)Two readings, two modes, one graph
 
@@ -144,13 +143,13 @@ In the second case, for every $0<=r<1/2$ there is a start $S>0$ such that for ea
 
 == Two finite tests remove the need for an interval
 
-#slot[1. Temporary zero.][The constant $1/2$ always works. Exact recovery follows from Theorem 2. For the obstruction choose $r<r'<1/2$ and $delta=r'-r$. Restrict the allowed positive rates to a small band where every reading with positive tolerance is compatible with zero. Keep the exact schedule. Adjoin zero to the restricted set and label it zero. Label all positive rates one. Every affine combination of the readings is continuous at zero, so its uniform error on these labels is at least $1/2$.]
+#slot[1\. Temporary zero.][The constant $1/2$ always works. Exact recovery follows from Theorem 2. For the obstruction choose $r<r'<1/2$ and $delta=r'-r$. Restrict the allowed positive rates to a small band where every reading with positive tolerance is compatible with zero. Keep the exact schedule. Adjoin zero to the restricted set and label it zero. Label all positive rates one. Every affine combination of the readings is continuous at zero, so its uniform error on these labels is at least $1/2$.]
 
-#slot[2. Fix a start.][Theorem 3 gives a finite list where no affine rule fits the labels to error $r'$. Choose $S>0$ so that each positive rate on this list has released at least $1-delta$ at $S$. These finitely many constraints will be kept.]
+#slot[2\. Fix a start.][Theorem 3 gives a finite list where no affine rule fits the labels to error $r'$. Choose $S>0$ so that each positive rate on this list has released at least $1-delta$ at $S$. These finitely many constraints will be kept.]
 
-#slot[3. Replace zero.][Fix $H>=S$. In the restricted positive set label the rates with $g_S>=1-delta$ by one and those with $g_H<=delta$ by zero. Discard the rest. The latter group still accumulates at zero. An affine fit to error $r'$ would therefore fit the temporary zero by continuity and all retained positive constraints, a contradiction. Theorem 3 gives two laws on at most $m_0+2$ allowed rates with identical exact readings and label gap greater than $2r'$. Monotonicity keeps each heat within $delta$ of its label average throughout $[S,H]$. The gap exceeds $2r$. These three steps work for any finite list of exact averages of functions continuous at zero.]
+#slot[3\. Replace zero.][Fix $H>=S$. In the restricted positive set label the rates with $g_S>=1-delta$ by one and those with $g_H<=delta$ by zero. Discard the rest. The latter group still accumulates at zero. An affine fit to error $r'$ would therefore fit the temporary zero by continuity and all retained positive constraints, a contradiction. Theorem 3 gives two laws on at most $m_0+2$ allowed rates with identical exact readings and label gap greater than $2r'$. Monotonicity keeps each heat within $delta$ of its label average throughout $[S,H]$. The gap exceeds $2r$. These three steps work for any finite list of exact averages of functions continuous at zero.]
 
-#slot[4. Recover sparsity.][Pad the list within the restricted set to $m_0+2$ distinct rates. For heat readings, Section 2 gives one alternating pair maximizing every linear gap on this list. Each side uses at most $ceil((m_0+2)/2)<=s$ rates. Lift both to one Euler graph. The pair can depend on $H$. Every fixed positive-rate pair has vanishing gap as time tends to infinity.]
+#slot[4\. Recover sparsity.][Pad the list within the restricted set to $m_0+2$ distinct rates. For heat readings, Section 2 gives one alternating pair maximizing every linear gap on this list. Each side uses at most $ceil((m_0+2)/2)<=s$ rates. Lift both to one Euler graph. The pair can depend on $H$. Every fixed positive-rate pair has vanishing gap as time tends to infinity.]
 
 #lead[Converse for strictly positive rates.][For any $0<r<1/2$, failure at every sufficiently late time is equivalent to both undersampling and accumulation at zero. With a floor $lambda_0>0$ the constant one has error at most $exp(-2lambda_0 T)$, even without readings.]
 
@@ -244,7 +243,6 @@ For the lower witness, replace the two boundary nodes by $2^(-24)$ and $1-2^(-24
 #lead[Computational limits.][The script accepts up to eight readings and positive integer time indices through 32, with at most 16 refinements. These are software limits. The finite-test theorem allows arbitrary finite schedules and real times. The software does not guarantee a requested bracket width.]
 
 #linebreak-section(9)[Given an actual heat record]
-#set par(leading:6.45pt, spacing:8pt)
 
 Now fix the measured heat values and let $E>0$ bound the initial modal energy. Write $U=E-Q$, counting unused energy as a stationary mode. A reading with a known absolute tolerance gives an interval for $U(t)$. Intersect the following bounds over all pairs, including $U(0)=E$.
 
@@ -275,7 +273,6 @@ Averaging gives $Q(6d)>=0.513953237$. Use the midpoint $0.5216786185$.
 For the converse, choose the four retention factors
 $ (1/1024, 12132817/40000000, 49/50, 1-2^(-32)). $
 Use the first and last with either interior factor. On each triple solve the three moment equations of orders $0,3,4$ with right side $(1,0.50,0.49)$. Both weight vectors are positive. Their sixth moments differ by more than $0.015450761$. The lift to one 65-phase graph preserves the common side record at any prescribed tracer Mach number. Lean checks the rational inequalities.]
-#set par(leading:7.6pt, spacing:9.25pt)
 
 #linebreak-section(10)[Prior work and verification]
 
