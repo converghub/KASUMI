@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 08",
   title:"Two ranked bounds preserve every compatible pressure train",
@@ -6,8 +6,9 @@
   date:"27 December 2026",
 )
 
-#label("Abstract") \
+#abstract[
 Suppose pressure readings have lost their spatial labels. Each gives a closed interval, and a known history fixes the first $N-1$ power sums of the $N$ pressures. We prove a sharp reduction when both endpoints of the intervals can be put in the same order. Among the $2N$ one-sided rank tests, two suffice to preserve every compatible train, including multiplicities and even inconsistency. One test can fail even with a newly chosen cutoff. The remaining uncertainty in shock heating is an interval. Its midpoint is attained by a real train, so a realizable report incurs no extra minimax error. When both rational endpoints pass a matrix test, we obtain a rational minimax report for all six energy entries whenever the optimal error is positive. No root finding or interval bisection is then required. A terminating fallback decides comparison with an arbitrary rational target, including equality. We provide Lean proofs and a rational implementation.
+]
 
 #mini[Keywords #h(5pt) Interval data · Unlabelled sensing · Root counts · Optimal recovery · Shock heating]
 
@@ -28,7 +29,7 @@ Which part of this small calculation survives for a hundred overlapping interval
   place(top+left,dx:x,dy:y, circle(radius:2.6pt,fill:color))
   place(top+left,dx:x - 9pt,dy:y + 6.5pt, box(width:24pt,align(center,mini(t))))
 }
-#block(width:100%, height:113pt, above:13pt, below:2pt)[
+#drawing(height:113pt)[
  #for (j, lab, a, b) in ((0,[History alone],55,64),(1,[Upper cap 7],60,64),
     (2,[Upper cap 4],55,63),(3,[Both caps],60,63)) {
      let y= j*28pt + 3pt

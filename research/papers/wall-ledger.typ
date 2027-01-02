@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 16",
   title:"Joint error bounds for stored velocity and kinetic energy on a wall grid",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:4pt),..body))
-#block(inset:(x:0pt,y:3pt))[
-#label[Abstract] \
+#abstract[
 The velocity written by a pressure solver can have less kinetic energy than the exact projection of the same input. Residual size alone gives little guidance about this sign. We use two flows with prescribed integer divergences to enclose both the kinetic energy error and the squared velocity error. Their joint region retains the fact that the same unknown orthogonal projection acts on both flows. It supplies all linear contrasts after the check, with sharp directional width in a projector-only relaxation. We also split the change into five terms and ask how much of this split survives ambiguity in the order of floating-point operations. A Lean proof connects incidence checks and an integer square root to the bounds. In 13 three-dimensional wall snapshots, four contrasts that separate intervals leave undecided are certified without additional pressure iterations. The thirteen final reports cover 70,318,947 open faces.
 ]
 #mini[Keywords #h(5pt) Equilibrated flux · Projection · Rounding · Error ellipse · A posteriori verification]
@@ -198,7 +197,7 @@ The signed contrast associated with the ideal direction is $D-2K=-2 chevron.l P 
     #place(top+center,dy:166pt,mini[#tag])
   ]
 }
-#align(center)[#grid(columns:(auto,auto),gutter:20pt,
+#drawing[#set align(center); #grid(columns:(auto,auto),gutter:20pt,
    chart("Packed bed",.04957882,.05168977,.04957869,-.02059729,.00052780,-.025,.055),
    chart("Pipe",.03630182,.03836958,.03630350,.01416173,.00051610,-.005,.055))]
 #caption[Figure 1.][Equal scales on each pair of axes. Teal is the relaxed region before clipping. Rust is $D=2K$. In each panel the two coordinate intervals overlap but the entire ellipse lies on one side. Coefficients are rounded for plotting only.]

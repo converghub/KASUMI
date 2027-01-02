@@ -10,7 +10,7 @@
 
 ## 物体に働く力や熱量を調べる
 
-Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波・気液固・曲面連成を用途別のモデルで計算します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
+Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境で `make cae`、続けて `open output/Kasumi-CAE.app` を実行します。[KASUMI CAE](kasumi-cae/README.md) は断面や単一の立体を読み込み、流体力・配管・伝熱・自由水面・衝撃波・気液固・曲面連成を用途別のモデルで計算します。曲面連成や加熱の上下限は「精密解析」から開けます。両画面で計算履歴を共有します。格子を変えた比較、場の書出し、圧力補正の再検査ができます。[第19稿](research/records/force-write/README.md)では、面流量の誤差を小さくしても抗力の一項の最終丸めが悪化する例を扱います。[第20稿](research/records/simplex/README.md)では、圧力補正を解き切った場合の出口の逆流量に上下限を与えます。対象は固定した離散問題で、格子や物理モデルの総誤差は未保証です。
 
 ## 実際の加熱と数値計算の誤差を分ける
 

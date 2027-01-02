@@ -1,14 +1,14 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 20",
   title:"From curved face fluxes to bounds on transport, reaction and backflow",
   short:"Divergence repair on quadratic simplices",
   date:"28 December 2026",
 )
-#set par(leading:6.05pt,spacing:7.6pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:4.5pt),..body))
-#label[Abstract] \
+#abstract[
 How much can a better pressure solve change the amount of fluid entering through an outlet? A bound on net discharge alone leaves this question open. We study a frozen quadratic velocity on curved triangles and tetrahedra. One weighted graph solve selects the face rates. A geometry-independent local solve removes all remaining divergence without changing any normal trace. We give finite tests for the resulting advection form, velocity and frozen weak reaction. For inward flux we combine integer subdivision on the outlet with one pressure error estimate shared by all open faces. The construction allows recirculation strictly inside a face. Lean proofs cover the real-arithmetic results and the integer inequalities. In four archived meshes a separate implementation and rational checks isolate how little the pressure solve can change a failed backflow test.
+]
 
 = 1#h(.65em)The discrete question
 

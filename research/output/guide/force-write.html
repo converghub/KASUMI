@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>誤差を減らしたのに、最後の桁を失う · KASUMI の論文</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2227%22%20height%3D%2223%22%20viewBox%3D%220%200%2040%2034%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%2011H10C19%2011%2018%203%2028%203H37M2%2017H9C20%2017%2018%209%2028%209H37M2%2023H10C19%2023%2018%2031%2028%2031H37M16%2017H22%22%20stroke%3D%22%231a9e90%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2218%22%20r%3D%224.7%22%20fill%3D%22%231a9e90%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</head>
+<body class="reading">
+<nav id="list" aria-label="この解説の目次">
+<header><a class="back" href="index.html#force-write"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>この論文の要点</a><button type="button" class="ghost round" id="tone" aria-label="明るさを切り替える"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button></header>
+<details id="contents" open><summary>目次<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary><a href="#一つの面から何が分かるか">一つの面から何が分かるか</a><a href="#参照解を必要としない理由">参照解を必要としない理由</a><a href="#形式化の境界">形式化の境界</a><a href="#再現">再現</a></details></nav>
+<main class="note"><header><p class="tag">計算した値を確かめる</p><div class="links"><a class="ghost" href="../pdf/force-write.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5"/></svg>英語の論文<small>12ページ</small></a></div></header><h1>誤差を<wbr>減らしたのに、<wbr>最後の<wbr>桁を<wbr>失う</h1><p class="answer">良くなるとは<wbr>限りません。<wbr>誤差を<wbr>減らしたのに、<wbr>抗力の<wbr>一項の<wbr>最後の<wbr>桁が<wbr>正しい<wbr>値から<wbr>ずれる<wbr>例を<wbr>作りました。</p><figure><svg class="desk" viewBox="0 -20.2 500 180.2" style="--ratio:2.775" aria-hidden="true"><g class="ink"><path fill="var(--f-tint)" d="M1 5.96C1 2.67 2.97 0 5.39 0L494.61 0C497.03 0 499 2.67 499 5.96L499 152.04C499 155.33 497.03 158 494.61 158L5.39 158C2.97 158 1 155.33 1 152.04L1 5.96"/><path fill="none" stroke="var(--f-grey)" stroke-width="0.6" stroke-dasharray="3 3" d="M267.82 26.83L267.82 144.58"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M130.57 49.19L473.7 49.19"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M280.25 49.19L266.42 49.19"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M277.75 46.69H282.75V51.69H277.75Z"/><path fill="var(--f-rust)" d="M263.42 49.19C263.42 47.53 264.76 46.19 266.42 46.19C268.07 46.19 269.42 47.53 269.42 49.19C269.42 50.84 268.07 52.19 266.42 52.19C264.76 52.19 263.42 50.84 263.42 49.19"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M130.57 83.47L473.7 83.47"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M379.14 83.47L443.93 83.47"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M376.64 80.97H381.64V85.97H376.64Z"/><path fill="var(--f-teal)" d="M440.93 83.47C440.93 81.82 442.27 80.47 443.93 80.47C445.58 80.47 446.93 81.82 446.93 83.47C446.93 85.13 445.58 86.47 443.93 86.47C442.27 86.47 440.93 85.13 440.93 83.47"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M130.57 117.75L473.7 117.75"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M150.79 117.75L385.12 117.75"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M148.29 115.25H153.29V120.25H148.29Z"/><path fill="var(--f-teal)" d="M382.12 117.75C382.12 116.1 383.46 114.75 385.12 114.75C386.77 114.75 388.12 116.1 388.12 117.75C388.12 119.41 386.77 120.75 385.12 120.75C383.46 120.75 382.12 119.41 382.12 117.75"/></g><g class="say"><text x="259.96" y="15.8" text-anchor="end" font-size="9.2" font-weight="600" fill="var(--t-rust)">← 一つ小さい値に丸まる</text><text x="276.39" y="15.8" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-teal)">正しい値に丸まる →</text><text x="13.45" y="51.35" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更1</text><text x="13.45" y="85.32" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更2</text><text x="13.45" y="120.08" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">丸め方の変更</text><rect x="4" y="-16.31" width="8" height="8" rx="1.4" fill="var(--f-ink)"/><text x="17" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更前</text><circle cx="63.6" cy="-12.31" r="2.9" fill="var(--f-teal)"/><text x="72.6" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更後</text><circle cx="119.2" cy="-12.31" r="2.9" fill="var(--f-rust)"/><text x="128.2" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更後（値がずれる）</text></g></svg><svg class="phone" viewBox="0 -20.2 232 168.2" style="--ratio:1.379" aria-hidden="true"><g class="ink"><path fill="var(--f-tint)" d="M1 5.51C1 2.47 1.91 0 3.03 0L228.97 0C230.09 0 231 2.47 231 5.51L231 140.49C231 143.53 230.09 146 228.97 146L3.03 146C1.91 146 1 143.53 1 140.49L1 5.51"/><path fill="none" stroke="var(--f-grey)" stroke-width="0.6" stroke-dasharray="3 3" d="M124.23 24.79L124.23 133.6"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M60.84 45.45L219.31 45.45"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M129.97 45.45L123.58 45.45"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M127.47 42.95H132.47V47.95H127.47Z"/><path fill="var(--f-rust)" d="M120.58 45.45C120.58 43.8 121.93 42.45 123.58 42.45C125.24 42.45 126.58 43.8 126.58 45.45C126.58 47.11 125.24 48.45 123.58 48.45C121.93 48.45 120.58 47.11 120.58 45.45"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M60.84 77.13L219.31 77.13"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M175.64 77.13L205.57 77.13"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M173.14 74.63H178.14V79.63H173.14Z"/><path fill="var(--f-teal)" d="M202.57 77.13C202.57 75.48 203.91 74.13 205.57 74.13C207.22 74.13 208.57 75.48 208.57 77.13C208.57 78.79 207.22 80.13 205.57 80.13C203.91 80.13 202.57 78.79 202.57 77.13"/><path fill="none" stroke="var(--f-rule)" stroke-width="0.5" d="M60.84 108.81L219.31 108.81"/><path fill="none" stroke="var(--f-ink)" stroke-width="1.8" d="M70.18 108.81L178.4 108.81"/><path fill="var(--f-ink)" shape-rendering="crispEdges" d="M67.68 106.31H72.68V111.31H67.68Z"/><path fill="var(--f-teal)" d="M175.4 108.81C175.4 107.16 176.75 105.81 178.4 105.81C180.06 105.81 181.4 107.16 181.4 108.81C181.4 110.47 180.06 111.81 178.4 111.81C176.75 111.81 175.4 110.47 175.4 108.81"/></g><g class="say"><text x="120.6" y="14.6" text-anchor="end" font-size="9.2" font-weight="600" fill="var(--t-rust)">← 小さい値</text><text x="128.19" y="14.6" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-teal)">正しい値 →</text><text x="6.75" y="47.45" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更1</text><text x="6.75" y="78.84" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更2</text><text x="6.75" y="110.96" text-anchor="start" font-size="9.2" font-weight="600" fill="var(--t-ink)">丸め方</text><rect x="3" y="-16.31" width="8" height="8" rx="1.4" fill="var(--f-ink)"/><text x="16" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更前</text><circle cx="62.6" cy="-12.31" r="2.9" fill="var(--f-teal)"/><text x="71.6" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更後</text><circle cx="118.2" cy="-12.31" r="2.9" fill="var(--f-rust)"/><text x="127.2" y="-9" font-size="9.2" font-weight="600" fill="var(--t-ink)">変更後（値がずれる）</text></g></svg>
+<figcaption>破線を<wbr>越えると、<wbr>丸めた<wbr>結果が<wbr>変わります。<wbr>1段目は<wbr>境目を<wbr>左へ<wbr>越えて、<wbr>結果が<wbr>一つ<wbr>小さい<wbr>値に<wbr>なります。</figcaption></figure>
+<div class="body">
+<p><a href="../pdf/force-write.pdf">英語論文 PDF</a> ・ <a href="../../papers/force-write.typ">原稿</a> ・ <a href="../../records/force-write/claims.tsv">Lean 対応表</a> ・ <a href="../../records/force-write/audit.txt">監査</a> ・ <a href="../../../kasumi-cae/README.md" class="outside">CAE の使い方</a></p>
+<p><strong>一つの共有面で、同じ距離にある二つの倍精度数のどちらを選ぶか。</strong> 116 個の四面体からなる同じ流れ場で、流量の誤差と収支の偏りを同時に改善しても、抗力に入る一項の正しい丸めを失う例を得た。別の共有面では、その誤差が逆符号になり、絶対値が 10 倍を超えたのに最終丸め値は変わらなかった。</p>
+<p>抗力が逆向きになったという意味はない。数値そのものは小さい。対象は形状、二次速度、面の重み、力を読み取る試験関数を固定したときに、圧力補正の RT0 成分が弱形式の移流反力に与える寄与である。寄与を正確に足し合わせて <strong>最後に一度だけ</strong> binary64 へ丸める。非線形反復の続き、計算機での積和の順序、抗力全体、連続解や実機との差は含めない。</p>
+<h2 id="一つの面から何が分かるか">一つの面から何が分かるか</h2>
+<p><a href="../../records/force-write/cube-x" class="outside">立方体の配列</a>は流路長・高さ・幅、入口平均速度、密度を 1 とした。物体は中心 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo>&#x0002C;</mo><mn>0.53</mn><mo>&#x0002C;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo></mrow></math>、一辺 0.6 の立方体。動粘度 0.05。全 270 面のうち自由面は 200。11 面で保存流量の減算が厳密に表せず、そのうち 7 面では真値が隣り合う倍精度数のちょうど中点にある。</p>
+<p>全ての中点を偶数側に丸める場合を 0 とする。配列の面番号 65、99、118、156、170、220、223 に順に 1、2、4、8、16、32、64 を対応させ、逆側を選ぶ面の番号に対応する数を足す。面番号とセル番号は 0 始まり。</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>比較</th>
+<th style="text-align:right">変更面</th>
+<th style="text-align:right">重み付き流量二乗誤差 × <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mn>32</mn></mrow></msup></mrow></math></th>
+<th style="text-align:right">抗力寄与の符号付き誤差 × <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mn>18</mn></mrow></msup></mrow></math></th>
+<th>最終丸め</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 → 2</td>
+<td style="text-align:right">65</td>
+<td style="text-align:right">6.554229 → 6.546622</td>
+<td style="text-align:right">−1.05776 → −1.19756</td>
+<td>正解 → 一つ下</td>
+</tr>
+<tr>
+<td>20 → 28</td>
+<td style="text-align:right">156</td>
+<td style="text-align:right">6.551998 → 6.551145</td>
+<td style="text-align:right">−0.05783 → +0.59726</td>
+<td>両方とも正解</td>
+</tr>
+<tr>
+<td>偶数側 → 絶対値が大きい側</td>
+<td style="text-align:right">99 と 118</td>
+<td style="text-align:right">6.554908 → 6.535744</td>
+<td style="text-align:right">−2.36669 → +0.00261</td>
+<td>一つ下 → 正解</td>
+</tr>
+</tbody>
+</table></div>
+<p>上 2 行は各面で独立に最近接値を選ぶ。下の行は統一した規則を変えた例である。各列は無次元の概数。理想値の丸め先は <code>0x1.f7337959eb599p-5</code>、直下は <code>0x1.f7337959eb598p-5</code> で、差は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>57</mn></mrow></msup></mrow></math>。誤差は適用値から理想値を引く。</p>
+<ul>
+<li><strong>収支</strong>　上 2 行では 1 面だけが <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>59</mn></mrow></msup></mrow></math> 増加し、同符号の 2 セルの正味流出量が和を保って近づく。全セルの正味流出量に対する置換不変な凸関数は非増加、狭義凸なら厳密に低下する。任意の実数 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0003C;</mo><mi>p</mi><mo>&#x0003C;</mo><mo>&#x0221E;</mo></mrow></math> の絶対値の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> 乗和は減る。絶対値の和と最大値は変わらない。</li>
+<li><strong>体積の影響</strong>　セル体積で割った平均発散を無重みで足す評価には結論を移せない。独立の有理数検算では平均発散の絶対値和は両方で増加した。</li>
+<li><strong>向き</strong>　20 → 28 の誤差ベクトルの平面成分は平行でない。任意の <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> に対し、誤差が逆符号で絶対値の比が <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> になる単位方向を選べる。方向は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math> に依存する。固定した流れ方向での実測比は約 10.32837。</li>
+<li><strong>全候補</strong>　各面で真値の両隣を許し、表現可能ならその値に固定する忠実丸めは 2,048 通り。全てで残差上位 3 セル（77、24、75）の順序と値が同じ。最近接 128 通りでは誤差が正 44、負 84。絶対値が大きい側への統一丸めがこの 128 通りの中でのみ一意に絶対誤差を最小にする。独立検算では最近接でない 4 通りがさらに小さい。</li>
+<li><strong>最少面数</strong>　偶数側から出発すると流れ方向の最終丸めを変えるには 1 面（例 223）、誤差の符号を反転するには 2 面（例 223 と 118）が必要。各軸・任意の整数線形結合で、別の最近接値を選ぶときの寄与の増減を正負別に並べる。高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> 面を変える場合の両端が得られるため、丸め先を調べるための全列挙は不要になる。同じ面集合で複数軸の極値に同時に達するという主張はしていない。</li>
+</ul>
+<h2 id="参照解を必要としない理由">参照解を必要としない理由</h2>
+<p>面からセルへの符号付き接続を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>、自由面の列を <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math>、正の対角重みを <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> とする。入力面流量 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> に対する理想補正は <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mi>d</mi><mo>&#x0003D;</mo><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mi>H</mi><mi>x</mi></mrow></math> を満たすうち <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>d</mi><mi>T</mi></msup><msup><mi>W</mi><mrow><mo form="prefix" lspace="0" rspace="0">&#x02212;</mo><mn>1</mn></mrow></msup><mi>d</mi></mrow></math> が最小のもの。出口は一つの外部頂点につなぐ。実装の木上の流量、主・補助の近似圧力から理想補正との差を整数で囲む。厳密解を数値的に求めてから差し引く必要はない。適用した寄与の正確な内積から誤差区間を引き、両端の丸め先が同じ場合に限り理想寄与の語を確定する。区間が広い場合は「未確定」を返す。</p>
+<p>保存面流量 <code>raw</code> に対する理想補正と、保存された二次形状・二次速度を面上で正確に積分して得た流量に対する理想補正は異なる。どちらも重みは固定する。<a href="../../records/force-write/drag" class="outside">40 三角形の円柱</a>では保存流量を基準にすると一つの丸めで誤差が正から負に変わる。面積分をやり直した基準ではどちらも負になる。<a href="../../records/force-write/cylinder" class="outside">69 三角形の円柱</a>では中点が一つもないのに、抗力寄与の 3 倍から揚力寄与を引いた量の誤差が減算の前後で反転する。<a href="../../records/force-write/cube-z" class="outside">回転した立方体</a>は第三成分の数値例である。<a href="../../../kasumi-cae/docs/moment-check.md" class="outside">離散式の詳細</a>も参照されたい。</p>
+<h2 id="形式化の境界">形式化の境界</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>論点</th>
+<th>主な Lean ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>二つの基準と弱形式の積分</td>
+<td><a href="../../proofs/formal/CaseForceStages.lean">Stages</a>、<a href="../../proofs/formal/CaseForceEdge.lean">Edge</a>、<a href="../../proofs/formal/CaseForceWeak.lean">Weak</a>、<a href="../../proofs/formal/CaseForceAdjacency.lean">Adjacency</a></td>
+</tr>
+<tr>
+<td>有限 binary64 値と中点、最近接、忠実丸め</td>
+<td><a href="../../proofs/formal/CaseForceIEEEGrid.lean">IEEEGrid</a>、<a href="../../proofs/formal/CaseForceIEEE.lean">IEEE</a>、<a href="../../proofs/formal/CaseForceCube.lean">Cube</a></td>
+</tr>
+<tr>
+<td>1 面の変更、全対称凸評価、方向</td>
+<td><a href="../../proofs/formal/CaseForceParadox.lean">Paradox</a>、<a href="../../proofs/formal/CaseForcePinch.lean">Pinch</a></td>
+</tr>
+<tr>
+<td>理想寄与の復元と隣接 2 語、全 200 面の誤差</td>
+<td><a href="../../proofs/formal/CaseForceRecover.lean">Recover</a>、<a href="../../proofs/formal/CaseForceBit.lean">Bit</a>、<a href="../../proofs/formal/CaseForceBitBound.lean">BitBound</a></td>
+</tr>
+<tr>
+<td>高々 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> 面の極値、最小個数と実現例</td>
+<td><a href="../../proofs/formal/CaseForceBudget.lean">Budget</a>、<a href="../../proofs/formal/CaseForceBudgetOrder.lean">BudgetOrder</a>、<a href="../../proofs/formal/CaseForceBudgetCell.lean">BudgetCell</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>3D の閉じた比較定理の出発点は <a href="../../proofs/formal/CaseForceCubeSource.lean">Lean の整数表</a>。NPZ の読込みから表を作る処理は別の検査である。<a href="../../examples/check_force_write.py">独立検算</a>はソルバーを読み込まず、別の有理数求積で 117 個の負荷、400 個の反力係数、面の端点 400 個、重み 200 個、810 語を照合し、116 元の系を有理数で直接解いて比較する。2D の <code>drag</code> は表にある各要素の二次式の積分までを Lean でつないでいる。定理の総数は既存の依存先を含む。監査と再生は <a href="../../records/force-write/audit.txt">検証記録</a> の該当行で確認できる。</p>
+<h2 id="再現">再現</h2>
+<p>リポジトリ直下から実行する。Python 環境は <code>uv</code>、Lean 環境は<a href="../../README.md">研究索引の手順</a>を使う。</p>
+<pre><code class="language-sh">make -C kasumi-cae check-records
+cd kasumi-cae
+PYTHONPATH=. build/runtime/bin/python -B -W error -m unittest discover -s tests -p 'test_ties.py'
+build/runtime/bin/python -m solvers.certify ../research/records/force-write/cube-x --moments --force 1 0 0
+PYTHONPATH=. build/runtime/bin/python tests/study_sign.py build/signs
+PYTHONPATH=. build/runtime/bin/python tests/study_writes.py build/writes
+cd ../research
+python3 verify.py force-write
+python3 -B check_records.py
+</code></pre>
+<p><code>check-records</code> は保存配列から 5 本の Lean ソースを再出力してバイト単位で照合する。別の有理数解を使い 49 方向・128 出発点で最少面数と証人を 12,544 件検査する。正負方向の極値と両端による判定は一般補題であり、全ての数値が Lean に直接入力されるわけではない。<code>study_*</code> の出力先には新しいディレクトリ名を使う。格子を再生成したときはライブラリと計算環境に依存し得る。論文の再検査には固定した配列を使う。</p>
+<p><a href="../../records/force-write/cases.csv">全 150 試行</a>中、147 試行が解けた。2 件は格子の向きを確定できず、1 件は非線形反復が収束しなかった。<a href="../../records/force-write/contrasts.csv">全 2,352 比較</a>では符号反転の検出は 1 件だった。ほかの例は別途選んだ。発生率は推定していない。<code>cube-x</code> は通常画面の最小分割 3 より小さい分割 2 の算術試験であり、力の二評価の差 7.47% と入口規格化 2.36% は基準を超えた。<code>cube-z</code> の力の差も 19.60% と大きい。工学的な荷重値としての利用は避ける。</p>
+<p><a href="../../records/force-write/prior-art.md">関連研究と新規性の範囲</a>に既存の構成と今回の比較を整理した。先行例を確認できなかったことから世界初とは断定していない。</p>
+</div></main>
+</body>
+</html>

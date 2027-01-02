@@ -1,15 +1,15 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 19",
   title:"A smaller flux error can cost the last bit of a drag contribution",
   short:"One-face rounding in a pressure correction",
   date:"28 December 2026",
 )
-#set par(leading:6.05pt,spacing:7.6pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:4.5pt),..body))
 #let dec(x)=text(font:"DejaVu Sans Mono",size:8.4pt,x)
-#label[Abstract] \
+#abstract[
 We exhibit two pairs of nearest binary64 writes on the same graph of 116 tetrahedra. In each pair one shared face changes by $2^(-59)$. The weighted squared error in the full correction decreases. So does every strictly convex symmetric measure of the cell imbalance. Yet in one pair the exactly accumulated streamwise reaction term, rounded once, moves from the correct word to its predecessor. In the other pair the signed error reverses and grows more than tenfold in magnitude, with no change in the final word. A tree routing and two inexact potentials suffice to certify the signs without a reference pressure solve. We give Lean proofs on integer tables and an independent exact reconstruction from the archived quadratic fields.
+]
 
 #mini[Keywords #h(4pt) Pressure projection · Flux reconstruction · Weak drag · Rounding · Lean]
 
@@ -31,7 +31,7 @@ A conservative correction is often computed in two stages. One first stores the 
 The observable is the linear contribution of the applied lowest-order Raviart–Thomas correction to a weak convective reaction. The quadratic velocity, geometry, force test and positive face weights stay fixed. No nonlinear iteration follows a changed write. The cells are deliberately coarse. The discrepancies are small in absolute terms and provide no evidence of a material change in the total drag on a real body. They distinguish two numerical decisions that coincide on many ordinary tests.
 
 #v(8pt)
-#block(width:100%,height:106pt,fill:rgb("#f4f7f7"),radius:4pt)[
+#drawing(height:106pt,fill:rgb("#f4f7f7"),radius:4pt)[
   #let at(x,y,body)=place(top+left,dx:x*1pt,dy:y*1pt,body)
   #let mx(v)=243+625*v
   #let dotAt(v,y,c) = at(mx(v)-3,y - 3,circle(radius:3pt,fill:c))
@@ -52,8 +52,6 @@ The observable is the linear contribution of the applied lowest-order Raviart–
 ]
 #caption[Figure 1.][Distance above the rounding midpoint in units of the local binary64 spacing. Squares denote the initial choices, discs the alternatives. Moving the point across zero changes the output word. The ideal contribution lies at $+0.17055$. The third row changes two faces.]
 
-#set par(leading:7.1pt,spacing:9pt)
-#set text(size:11.55pt)
 #linebreak-section(2)[The two fluxes that enter a correction]
 
 Let $H$ be the incidence matrix from oriented faces to volume elements, with outward flow positive. Interior faces contribute with opposite signs. A boundary face has one entry. The free columns $B$ include interior faces and outlets, and $F$ indexes these columns. One may append the negative row sum to form a graph with a single exterior vertex. A constraint on that row is redundant. We omit it from all cell diagnostics. Each component has an outlet.
@@ -112,11 +110,11 @@ For each real dot product the paired endpoints are compared before any decimal c
 
 #linebreak-section(4)[How the signs are certified in Lean]
 
-For the reintegrated target we can translate the unknown by $g_F$. Work with corrections alone, with origin zero, right-hand side $-H g$ and candidate $w$. This makes the ideal correction the unique feasible vector of minimum $R$-norm. For a stored predictor the original variables on page 3 give the corresponding comparison.
+For the reintegrated target we can translate the unknown by $g_F$. Work with corrections alone, with origin zero, right-hand side $-H g$ and candidate $w$. This makes the ideal correction the unique feasible vector of minimum $R$-norm. For a stored predictor the original variables in Section 3 give the corresponding comparison.
 
 == An integer check with no inverse
 
-Use integers for $W$, the potentials and load, and the fluxes, in units of $1/L$, $1/P$ and $1/(L P)$ respectively. We have $P=2^192 dot 2 (D+4)!$ and $L=2^51$ for the two planar records or $2^53$ for the cube on page 5. Scaling does not change feasibility or the minimizer when all rows and units are converted consistently. The following quantities are now in lattice units.
+Use integers for $W$, the potentials and load, and the fluxes, in units of $1/L$, $1/P$ and $1/(L P)$ respectively. We have $P=2^192 dot 2 (D+4)!$ and $L=2^51$ for the two planar records or $2^53$ for the cube in Section 5. Scaling does not change feasibility or the minimizer when all rows and units are converted consistently. The following quantities are now in lattice units.
 
 Set $A=ell^top (y-q)+z^top B h$. Test positivity of all integer weights and the two integer conservation equations for $h,m$. For $E=ell^top (y-s)$,
 $ (E-A)^2=⟨Q h,m⟩_R^2 <= (sum_i h_i^2)(sum_i m_i^2)=:M. $
@@ -128,11 +126,11 @@ Indeed $Q$ is a contraction and every integer weight is at least one. Thus $A>0$
 
 For `drag` the proof also binds the graph data to integral definitions. The table has 118 quadratic nodes, 79 faces and 45 free columns. Coordinates are multiplied by $2^107$, velocity by $2^56$. On each oriented edge a quadratic velocity times a linear tangent is cubic, so endpoint and midpoint values with Simpson weights integrate it exactly. The product scale is $2^163$. Signed sums give all 40 demands. The proof checks matching traces, orientation inequalities, stationary body data and the vanishing outlet test.
 
-Inside each reference triangle the integrand on page 2 has degree at most four. Its highest homogeneous terms cancel in the skew difference. Integrating the remaining polynomial proves the stored coefficient identity after division by $480 dot 2^56$. Superposition proves it for every free correction. The resulting force sign theorem refers to those integrals, with the stored weights as coefficients. For the three-dimensional witness we instead start Lean at the graph tables and verify the transfer from geometry independently.
+Inside each reference triangle the integrand in Section 2 has degree at most four. Its highest homogeneous terms cancel in the skew difference. Integrating the remaining polynomial proves the stored coefficient identity after division by $480 dot 2^56$. Superposition proves it for every free correction. The resulting force sign theorem refers to those integrals, with the stored weights as coefficients. For the three-dimensional witness we instead start Lean at the graph tables and verify the transfer from geometry independently.
 
 #linebreak-section(5)[All nearest choices on one tetrahedral graph]
 
-The archived `cube-x` channel has unit width, height and length. A stationary cube of side $0.6$ is centered at $(0.5,0.53,0.5)$. The approach speed and density are one, the kinematic viscosity is $0.05$. The tetrahedra give 116 cell rows and one exterior row, 200 free and 70 prescribed faces. We compare only to $d=d_*(g)$ on this page and the next two pages. Write
+The archived `cube-x` channel has unit width, height and length. A stationary cube of side $0.6$ is centered at $(0.5,0.53,0.5)$. The approach speed and density are one, the kinematic viscosity is $0.05$. The tetrahedra give 116 cell rows and one exterior row, 200 free and 70 prescribed faces. We compare only to $d=d_*(g)$ in Sections 5–7. Write
 $ a(w)=ell_x^top (w-d), quad L(w)=norm(w-d)_R^2, quad c(w)=B w+H g. $
 Here $L$ denotes the loss in the original stored weights. In `CaseForceParadox` it is $2^53$ times `loss` because that definition retains the integer weights.
 
@@ -215,7 +213,7 @@ Include the transverse component in two error vectors $v_20,v_28 in RR^2$. The r
 
 == An independent count
 
-The exact solve gives the ideal final $x$ word on 70 of 128 nearest fields and 1,505 of 2,048 faithful fields. These are counts of fields, with no probability weights. For 3 → 2 the error magnitude ratio is about 1.13216 and for 20 → 28 about 10.32837. The midpoint figure on page 1 uses these exact dot products. The counts of final words and the decimal ratios are external numerical checks. The strict comparisons and adjacency are kernel results.
+The exact solve gives the ideal final $x$ word on 70 of 128 nearest fields and 1,505 of 2,048 faithful fields. These are counts of fields, with no probability weights. For 3 → 2 the error magnitude ratio is about 1.13216 and for 20 → 28 about 10.32837. Figure 1 uses these exact dot products. The counts of final words and the decimal ratios are external numerical checks. The strict comparisons and adjacency are kernel results.
 
 #linebreak-section(8)[How many ties must change?]
 
@@ -258,7 +256,7 @@ Take `drag`, a unit-height channel of length 1.5 with diameter 0.9 and center $(
 
 #lead[Theorem 4.][For `drag`, the unrounded difference has positive signed error against the stored predictor and negative error against the reintegrated predictor. Of the two faithful choices exactly the even one gives a negative error against the first target. Both give negative errors against the second.]
 
-#proof[For the stored predictor the two applied errors are $B$ and $2A-B$, where $A,B$ denote the first two entries of the first row before display rounding. The integer inequalities give $B<0<A$. The reference shift is a constant for every write. Repeating the tests with the exact demands of page 4 bounds even the larger shifted error strictly below zero. See `Snapshot.two_targets`.]
+#proof[For the stored predictor the two applied errors are $B$ and $2A-B$, where $A,B$ denote the first two entries of the first row before display rounding. The integer inequalities give $B<0<A$. The reference shift is a constant for every write. Repeating the tests with the exact demands of Section 4 bounds even the larger shifted error strictly below zero. See `Snapshot.two_targets`.]
 
 == A reversal without any free tie
 

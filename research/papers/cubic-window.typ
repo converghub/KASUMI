@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 07",
   title:"The least oscillation of a monic cubic at every window width",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 How small can the largest change of a monic cubic be between any two points at most $h$ apart? On the unit interval we find three regimes. Below the first transition, a fixed step of length $h$ detects the optimum. Then a shorter boundary interval becomes decisive. At width $1/2$ the minimum reaches its final value. We prove uniqueness up to constants and give a rational test for every proposed error bound. A passing test supplies a polynomial and a recovery rule for a cubic power sum. We apply the rule to a pressure measurement in a specified shock train and exhibit a case where averaging two endpoint values misses the target.
 ]
 #mini[Keywords #h(5pt) Modulus of continuity · Cubic polynomials · Optimal recovery · Exact arithmetic · Lean]
@@ -85,7 +84,6 @@ $ u^2 (3/2-2u) = h(3(1/2-u)^2 - h^2/4). $
 #window-plot
 #caption([Figure 1.])[Width $h$ is on the horizontal axis. At $h=1/2$ the true minimum exceeds the fixed-step bound by one third. The middle branch is drawn by bisection. Section 3 proves its existence and uniqueness.]
 #linebreak-section(2, [Two boundary steps and a central step])
-#set par(leading:6.65pt)
 
 For a step $s in [0,1]$, write $Delta_s p(x)=p(x+s)-p(x)$ on $0<=x<=1-s$. Every monic cubic has a unique representation
 $ p(x) = P_D (x)+ b (x^2-x)+c, quad L_D (s)=s(D-s^2/4). $
@@ -121,7 +119,6 @@ This is nonnegative through the smaller root $tau$. Also $D>=3/16$ in this range
 
 The general threshold theorem in [2] proves this first row as well. The Lean proof uses that theorem at degree three and identifies its critical ratio $(3-sqrt(6))/2$ with $tau/(1-tau)$.
 #linebreak-section(3, [The shorter interval that determines the minimum])
-#set par(leading:6.5pt)
 
 For $0<u<=1/4$ introduce
 $ D(u)=3(1/2-u)^2, quad K(u)=u^2(3/2-2u). $
@@ -195,7 +192,6 @@ At $h=1/2$ the balanced cubic is $P_(3/16) (x)=x(x-3/4)^2$. It lies between zero
 
 Adding a constant to center this last cubic gives $frac(T_3 (2x-1),32)$, with $T_3$ the classical Chebyshev polynomial. The full oscillation is twice its uniform norm. The same minimum therefore persists even when #box[$h>1$] and the width restriction becomes redundant.
 #linebreak-section(4, [An exact decision without solving the cubic])
-#set par(leading:6.85pt)
 
 The minimum in Theorem 1 involves an algebraic root. For designing an instrument we often need a different answer. Can we meet a specified tolerance $A$, and can we produce coefficients using only the arithmetic of the inputs?
 
@@ -238,7 +234,6 @@ For a passing target with $h<=1/2$, the selected cubic spends exactly $A$ at the
 
 An implementation only needs field operations and order comparisons. At a fixed width its number of such operations is bounded independently of the input denominators. This count does not bound the cost in bits. The sizes of integer numerators and denominators affect the actual running time.
 #linebreak-section(5, [Recovering a cubic power sum])
-#set par(leading:6.7pt)
 
 Take $m>=1$ true entries $X=(x_1,dots,x_m)$ and raw reports $V=(v_1,dots,v_m)$ in $[0,1]^m$. Fix $d>0$. Every pair of lists with $abs(x_j-v_j)<=d$ is allowed, including repetitions. Let $S_i=sum_j x_j^i$. The target is $S_3$. We have two more inputs $H_1,H_2$ with independent deterministic bounds $abs(H_i-S_i)<=E_i$, where $E_i>=0$. The count $m$ is exact. No distribution is assigned to any error.
 
@@ -272,7 +267,6 @@ If the response can depend nonlinearly on the exact lower sums, the two lists in
 $ S_3=(3 S_1 S_2-S_1^3)/2 $
 determines the answer even with no raw reports. In either example the unrestricted risk is zero. Theorem 4 is useful when calibration fixes two linear coefficients in advance, while later processing of the raw reports can be more flexible. The physical application in Section 8 has $m=3$.
 #linebreak-section(6, [Two endpoint evaluations with a one-sided bound])
-#set par(leading:6.6pt)
 
 At a rational target $B$ per entry, apply Theorem 3 with $h=k d$ and $A=k B$. On success use the resulting polynomial $P_D$. Direct mode evaluates the cubic at each report. In response mode, the true input is somewhere in $I_v=[a,b]$, potentially containing a turning point of the cubic. A conditional midpoint can require an irrational number even for rational data. We give a different response that stays rational.
 
@@ -339,7 +333,6 @@ Proposition 5 returns $B$ since the lower endpoint value is zero. The compatible
 #excess-plot
 #caption([Figure 3.])[A detail of the interval $[0,1/4]$ at $v=1/8$. The horizontal coordinate is the true entry $x$. The dots mark $x=2/9$. This is a comparison for the same cubic and the same report.]
 #linebreak-section(7, [Computing the minimum and choosing a tolerance])
-#set par(leading:6.6pt)
 
 Theorem 3 compares any rational $A$ to the *real* minimum, including equality. It therefore supports two searches that answer different engineering questions. Both use exact rationals throughout.
 
@@ -375,7 +368,6 @@ For $c=3/4-D$, the returned pair consists of
 $ sum_j r(v_j)-c H_1+frac(3 H_2,2), quad m B + abs(c) E_1 + frac(3 E_2,2). $
 Here direct mode uses $r(v)=P_D (v)$. The response is computed once per entry and accumulated. The arithmetic cost after parameter selection is linear in the list length when counting field operations. The theorem compares these rational outputs with all compatible real true lists.
 #linebreak-section(8, [Pressure accuracy for three unresolved tiles])
-#set par(leading:6.55pt)
 
 We specialize the finite-volume transfer of [2, Section 8] to three tiles. Each has two opposed fronts in a prescribed three-continuum shock train with slip, a fluidized solid, shifted pressures and adiabatic exponent two. For effective pressure ratios $p_j in [ell,H]$, $1<ell<H$, set $x_j=(p_j-ell)/(H-ell)$. Nonnegative time steps must have sum
 $ 0<T<=1/(32(1+(ell+3)/(2(ell-1)))). $
@@ -411,7 +403,6 @@ The endpoint-average analysis in [3] stops at $2d=tau$. At $d=1/8$ its lower bou
 
 The six-component statement is a sufficient condition. Its estimator uses a conditional center of feasible shock heats. The program computes the cubic estimate and design tolerance. The final six-dimensional estimator is an existence result. Other uses of the history might secure the targets with less information.
 #linebreak-section(9, [Reproduction and independent checks])
-#set par(leading:6.6pt)
 
 After setup, run #box[`python3 verify.py cubic-window --keep`]. Next start the console with #box[`python3 run.py cubic-window`]. Every command takes a mode, either `direct` or `response`. Give exact integers or fractions with positive denominators. To reproduce the design in Section 8, its tolerance check and one readout, enter the lines below.
 
@@ -443,7 +434,6 @@ Inserting $h=lambda u$ in the balance equation and dividing through by $u$ gives
 
 The independent check matched 1,938 program replies, including 27 rejection or boundary cases. It tested 18,810 compatible true entries and 1,734 pairs near rational contacts. In 167 readouts the error reached the stated bound. These finite tests exercise the implementation. The uniform statements rely on the proofs.
 #linebreak-section(10, [Relation to earlier work and scope of the proof])
-#set par(leading:5.7pt)
 
 Classical minimax approximation [1] supplies the fixed-step lower bound and explains the terminal polynomial. The all-degree theory of [2] identifies when the first bound is attained. The general optimal recovery principle in [4, Section 1] explains the conditional midpoint in Theorem 4. The repeated-list argument and the lower-sum surcharge are from [2, 3]. Our use of these results fixes a linear correction in advance and permits nonlinear processing of the remaining reports.
 

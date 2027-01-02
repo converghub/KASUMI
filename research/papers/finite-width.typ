@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id:"WP 03",
   title:"A sharp width threshold for the modulus of monic polynomials",
@@ -6,8 +6,7 @@
   date:"27 December 2026",
 )
 
-#block(inset:(x:0pt,y:3pt))[
-#label("Abstract") \
+#abstract[
 How small can the largest change of a monic polynomial be when its argument moves by at most a given distance? Fixing the distance gives a classical Chebyshev bound, but a shorter move can cost more. We find the exact interval of widths on which the fixed-distance answer solves the full problem, for every degree. Its endpoint is a rational transform of the first positive zero of an explicit polynomial. The proof uses one-sided signs at extremal pairs, then counts roots of three related derivatives. It yields an exact rational decision procedure and a sharp scalar error bound for recovering a missing power sum. In a model of unresolved shocks this gives a sufficient accuracy for six energy terms, with no reference flow as input.
 ]
 #mini[Keywords #h(5pt) First modulus of continuity · Chebyshev polynomials · Finite differences · Lean]
@@ -98,7 +97,6 @@ There is no issue of a strict inequality being lost at an unattained infimum. Su
 
 #linebreak-section(3, [What the saturated intervals force])
 
-#set par(leading:7.2pt)
 In this section write $G=G_r$, $F=F_r$, $q=q_r$ and $I_i=[t_i,t_i+1]$. The endpoints $0,S$ of the domain are included. Two identities will be useful. First, $F(1/r-z)=sigma_n F(z)$. Applying $Delta$ to $-sigma_n G(S-z)$ and using uniqueness modulo constants gives
 $ q(S-z)=sigma_n q(z). $
 Second, $q(t_i+1)=q(t_i)$ for $0<i<n$, by differentiating $Delta G=F$ at an interior extremum of $F$.
@@ -183,7 +181,7 @@ Strict convexity gives strictness on the right. Substitute $M=chi_n (r)+k$.
 
 On $4/3<=k<=4$, the upper bound is at most $1-k+k^2/6<0$. Indeed this quadratic is convex and negative at both endpoints. Thus feasibility implies $k<4/3$. If $n>=2$, at $k=1$ Lemma 3 gives strict positivity. Lemma 2 and continuity give precisely one zero $rho_n$ in $0<r<=b_1$, with
 $ 1<n^2 rho_n<4/3. $
-For $n=1$, $G_r (z)=z-r(z^2-z)$, so $chi_1 (r)=1-r$ and $rho_1=1=b_1$. In all degrees $rho_n$ is the first positive zero. The transformation $d=r/(1+r)$ is increasing, which gives the bounds on page 1. We have shown necessity. We next show that no interior pair gives an earlier obstruction.
+For $n=1$, $G_r (z)=z-r(z^2-z)$, so $chi_1 (r)=1-r$ and $rho_1=1=b_1$. In all degrees $rho_n$ is the first positive zero. The transformation $d=r/(1+r)$ is increasing, which gives the bounds in Section 1. We have shown necessity. We next show that no interior pair gives an earlier obstruction.
 
 == 4.2#h(.45em)A check on the signs
 
@@ -336,7 +334,6 @@ The imported estimator takes the midpoint of the possible shock heats consistent
 
 #linebreak-section(9, [A cubic design for three pressure readings])
 
-#set par(leading:8.9pt)
 Take $N=m=3$, $[ell,h]=[2,10]$, one step of length $1/128$ and $x=7/8$. The time limit is $1/112$. For $ell+(h-ell)x=9$, the recurrence gives $b=5$, $u=7/4$, $s_3=1107/16$ and
 $ R(7/8)=343/88560. $
 
@@ -378,7 +375,6 @@ The first line returns the target, exponent, normalized width, scalar mean bound
 
 #linebreak-section(10, [Related work and limits])
 
-#set par(leading:5.65pt)
 == 10.1#h(.45em)What is classical
 
 For steps of exactly one width, Section 2 reduces the problem to the monic Chebyshev theorem [1]. The inverse step operator on polynomials is also classical. Equation 24.4.1 of [2] gives the Bernoulli formula used for Table 1. Neither fact ensures that the resulting primitive meets the shorter-step constraints.

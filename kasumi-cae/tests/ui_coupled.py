@@ -8,6 +8,7 @@ import subprocess
 from fractions import Fraction as Q
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
@@ -211,6 +212,17 @@ def exercise(page, out, runs):
     node("#result").evaluate("el=>el.scrollTop=0")
     snap("history")
 
+    # Open the same result from the home screen without starting another run.
+    before = {p.name for p in runs.iterdir() if p.is_dir()}
+    node("a.brand").click()
+    # The automatic cylinder and this run can have the same creation second.
+    label = json.loads((folder / "case.json").read_text())["label"]
+    node("#recent button.done").filter(has_text=label).click()
+    loaded("overview", 96)
+    assert page.url.endswith("analysis.html#case=" + name)
+    assert node("#save").get_attribute("href").split("/")[0] == name
+    assert {p.name for p in runs.iterdir() if p.is_dir()} == before
+
     # A deliberate one-iteration stop remains replayable but misses
     # the original engineering limits. Ensure the screen exposes the failure.
     node("#preset").select_option("4")
@@ -226,6 +238,38 @@ def exercise(page, out, runs):
     node("#verify").click()
     node("#verify:enabled").wait_for()
     assert "CAEで再計算済み" in node("#verified").inner_text()
+
+    # Reloading a deep link must keep the newly selected run and its verdict.
+    latest = node("#save").get_attribute("href").split("/")[0]
+    assert latest != name
+    assert page.url.endswith("analysis.html#case=" + latest)
+    page.reload()
+    loaded("overview", 96)
+    assert node("#save").get_attribute("href").split("/")[0] == latest
+    assert node("#title").inner_text() == "One pass"
+    assert node("#badge.warn").is_visible()
+
+    # Removing a result in a second tab invalidates the open export, not its files.
+    home = page.context.new_page()
+    home.goto(urljoin(page.url, "./"))
+    home.locator("#openHistory").click()
+    entry = home.locator("#past .entryLine").filter(has_text="One pass")
+    entry.locator("[data-tip=履歴から消す]").click()
+    entry.wait_for(state="detached")
+    home.close()
+    node("#save").wait_for(state="hidden", timeout=15000)
+    assert node("#save").get_attribute("href") is None
+    assert node("#readings").is_hidden()
+    assert "履歴から外されました" in node("#title").inner_text()
+    assert (runs / "Removed" / latest / "report.json").is_file()
+    restore = page.request.post(
+        urljoin(page.url, latest + "/restore"), data="", headers={"X-Kasumi": "1"}
+    )
+    assert restore.ok
+    page.reload()
+    loaded("overview", 96)
+    assert node("#save").get_attribute("href").split("/")[0] == latest
+    assert node("#badge.warn").is_visible()
     assert not failures, failures
 
 
@@ -247,8 +291,10 @@ def run(out, engine):
                 )
             )
             try:
-                page = browser.new_page(viewport={"width": 1512, "height": 982})
+                context = browser.new_context(viewport={"width": 1512, "height": 982})
+                page = context.new_page()
                 page.goto(url)
+                page.locator("#analysis").click()
                 exercise(page, out, runs)
                 print(
                     engine,

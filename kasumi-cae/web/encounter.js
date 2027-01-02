@@ -25,7 +25,9 @@ async function eventView(canvas, caption, p, n, loadBytes) {
         resize.disconnect();
         return;
       }
-      const env = ctx2d(canvas);
+      // Keep the arrival snapshot on one raster path across pixel reads.
+      // Chromium can otherwise switch paths when the camera returns home.
+      const env = ctx2d(canvas, { willReadFrequently: true });
       if (!env.w || !env.h) return;
       backdrop(env.c, env.w, env.h);
       drawCoupled(env, s, view);

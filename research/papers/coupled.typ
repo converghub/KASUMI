@@ -1,16 +1,15 @@
-#import "style.typ": *
+#import "_guide_style.typ": *
 #show: paper.with(
   id: "WP 24",
   title: "What five heat totals cannot reveal",
   short: "Shocks, shear and the limits of heat measurements",
   date: "29 December 2026",
 )
-#set text(size:11.9pt)
-#set par(leading:7.7pt,spacing:10.4pt)
 #let tbl(cols,..body)=tight(table(columns:cols,inset:(x:5pt,y:5pt),..body))
 #let theorem(title,body)=lead(title,body)
-#label[Abstract] \
+#abstract[
 We construct three-dimensional fields with a gas shock, a sliding material interface, viscous shear in a fluid and an elastic solid, and drag between two further phases. Each of the five heat integrals is positive. Even their exact values, supplemented by finitely many exact shock heat readings and an arbitrarily accurate image, leave the central incident vorticity unbounded. In a second experiment, we compute the sharp error in the five integrals before and after one temperature reading. We prove both results in Lean, together with a thermal balance on moving graph domains. The same results hold with heat exchange connecting all phases when individual boundary heat fluxes can vary.
+]
 
 = 1#h(.65em)A shock that conceals shear
 

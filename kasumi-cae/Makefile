@@ -28,10 +28,13 @@ build/runtime/.ready: requirements.txt
 	uv pip sync --python $(PY) requirements.txt
 	uv pip check --python $(PY)
 	touch $@
-water: $(W)/solver $(W)/transport.metallib
+water: $(W)/solver $(W)/motion $(W)/transport.metallib
 $(W):
 	mkdir -p $@
 $(W)/solver: solvers/water.mm solvers/water.hpp $(wildcard $(T)/*.hpp) $(T)/Transport.h | $(W)
+	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=14.0 -I$(T) $< -framework Metal -framework Foundation -o $@
+# Playback of the liquid surface. It never writes a measurement.
+$(W)/motion: motion/motion.mm solvers/water.mm solvers/water.hpp $(wildcard $(T)/*.hpp) $(T)/Transport.h | $(W)
 	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -fobjc-arc -mmacosx-version-min=14.0 -I$(T) $< -framework Metal -framework Foundation -o $@
 $(W)/transport.air: $(T)/transport.metal $(T)/Transport.h $(wildcard $(T)/*.metalh) | $(W)
 	xcrun -sdk macosx metal -std=metal3.1 -mmacosx-version-min=14.0 -Wall -Wextra -fno-fast-math -c $< -o $@
@@ -125,12 +128,12 @@ check-shock-lean: setup
 
 .PHONY: check-coupled check-coupled-lean
 check-coupled check-coupled-lean: setup moments
-	@set -eu; out=$(mktemp -d build/coupled.XXXXXXXX); \
-	echo "Three-phase case, independent comparison and viewer in $out"; \
-	$(PY) -W error cae.py run --case examples/coupled/case.json --out "$out/run"; \
-	$(PY) -W error cae.py verify $(if $(filter check-coupled-lean,$@),--lean --benchmark) "$out/run"; \
-	$(PY) -W error tests/study_coupled.py "$out/run" --json "$out/comparison.json"; \
-	$(PY) -W error playback.py "$out/run" "$out/view.html"
+	@set -eu; out=$$(mktemp -d build/coupled.XXXXXXXX); \
+	echo "Three-phase case, independent comparison and viewer in $$out"; \
+	$(PY) -W error cae.py run --case examples/coupled/case.json --out "$$out/run"; \
+	$(PY) -W error cae.py verify $(if $(filter check-coupled-lean,$@),--lean --benchmark) "$$out/run"; \
+	$(PY) -W error tests/study_coupled.py "$$out/run" --json "$$out/comparison.json"; \
+	$(PY) -W error playback.py "$$out/run" "$$out/view.html"
 
 # These studies keep their engineering targets. Exit 1 records missed targets.
 studies:

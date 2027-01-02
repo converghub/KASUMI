@@ -85,6 +85,9 @@ class Output:
             self.progress(0.03 + 0.91 * fraction, msg)
             self.last_fraction = fraction
 
+    def watch(self, time, w):
+        """Sees every accepted state. A saved run needs only the last."""
+
     def metric(self, name, label, unit, value):
         self.metrics.append([name, label, unit, float(value)])
 
