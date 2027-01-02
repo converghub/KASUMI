@@ -7,35 +7,24 @@ saved binary64 values, are outside the Lean kernel.
 
 import hashlib
 import json
-import math
-import re
 import sys
 from fractions import Fraction as Q
 from pathlib import Path
 
+from .field_certificate import (
+    GRID,
+    ceiling,
+    check,
+    field_box,
+    read_polynomial,
+    sample_errors,
+)
+
 POLY = Path(__file__).resolve().parents[2] / "research/examples/medium_acc_poly.lean"
-UNIT = 2**112
-GRID = 32
 
 
 def coefficients(source, name):
-    # Accept only a literal degree-19 expansion with the exponents in order.
-    header = f"def {name} (u : ℝ) :="
-    chunks = source.split(header)
-    if len(chunks) != 2 or not chunks[0].endswith("\n"):
-        raise ValueError(f"ambiguous or missing polynomial {name}")
-    body, end, rest = chunks[1].partition("\n\n")
-    terms = body.split("+")
-    if not end or not rest.startswith(f"def {name}v (") or len(terms) != 20:
-        raise ValueError(f"unexpected definition of {name}")
-    result = []
-    for i, term in enumerate(terms):
-        power = rf"\*u\^{i}" if i else ""
-        m = re.fullmatch(r"\((-?[0-9]+)/([1-9][0-9]*)\)" + power, term.strip())
-        if not m:
-            raise ValueError(f"unexpected term in {name} at power {i}")
-        result.append(Q(int(m[1]), int(m[2])))
-    return result
+    return read_polynomial(source, name, 19)
 
 
 def _fields(x, s, w):
@@ -54,42 +43,7 @@ def _fields(x, s, w):
 
 
 def field_bounds(polys, h):
-    def value(poly):
-        y = Q(0)
-        for c in reversed(poly):
-            y = c + h * y
-        return y
-
-    xl, xu, sl, su = map(value, polys)
-    if not (0 <= h <= 1 and 0 < xl < xu and 0 < sl < su):
-        raise ValueError("invalid polynomial enclosure")
-    a = _fields(xl, sl, 1 - h)
-    b = _fields(xu, su, 1 - h)
-    return {k: (min(a[k], b[k]), max(a[k], b[k])) for k in a}
-
-
-def _check(name, item, bounds):
-    """Test intersection separately. The reported error uses only box_two."""
-    a, b = bounds
-    if (
-        set(item) != {"lo", "hi", "rk", "error"}
-        or any(type(item[k]) is not int for k in ("lo", "hi", "error"))
-        or type(item["rk"]) is not float
-        or not math.isfinite(item["rk"])
-    ):
-        raise ValueError(f"invalid measurement {name}")
-    lo, hi = Q(item["lo"], UNIT), Q(item["hi"], UNIT)
-    if max(a, lo) > min(b, hi):
-        raise ValueError(f"disjoint enclosures for {name}")
-    v = Q(item["rk"])
-    if math.ceil(UNIT * max(v - lo, hi - v)) != item["error"]:
-        raise ValueError(f"inconsistent error ceiling for {name}")
-    return max(v - a, b - v)
-
-
-def _ceiling(x):
-    # Integer units of 10^-16, rounded upwards only at the output boundary.
-    return math.ceil(10**16 * x)
+    return field_box(polys, h, _fields)
 
 
 def report(raw, source):
@@ -108,21 +62,14 @@ def report(raw, source):
         raise ValueError("expected the 512-step Mach-two record with t in [1/2,1]")
     text = source.decode("utf-8")
     polys = [coefficients(text, key) for key in ("xl", "xu", "sl", "su")]
-    errors = {}
-    for i, row in enumerate(data["samples"]):
-        fields = field_bounds(polys, Q(i, GRID))
-        if row.keys() != fields.keys():
-            raise ValueError("unexpected sample fields")
-        for k, bounds in fields.items():
-            err = _check(f"{i}/{k}", row[k], bounds)
-            errors[k] = max(errors.get(k, 0), _ceiling(err))
+    errors, fields = sample_errors(data["samples"], field_bounds, polys)
 
     # Both the surface and the last gas sample are at h=1. The pressure
     # minimum over the window occurs at t=1/2 and J is smallest at t=1.
     wall = {}
     for key, field in (("b", "x"), ("wallP", "pressure")):
         item = data["budget"][key]
-        wall[key] = _ceiling(_check(key, item, fields[field]))
+        wall[key] = ceiling(check(key, item, fields[field]))
         # P is evaluated as S²/(2K) in the budget and (S/K)S/2 in the
         # field. Both interval expressions must contain the same pressure
         # even when the two binary64 results differ by a rounding step.
@@ -140,8 +87,7 @@ def report(raw, source):
     for j, suffix in enumerate("ABCD", 1):
         heat["damper" + suffix] = tuple(factor * j * b[k] * p[k] / 10 for k in (0, 1))
     heat_errors = {
-        key: _check(key, interval["budget"][key], bounds)
-        for key, bounds in heat.items()
+        key: check(key, interval["budget"][key], bounds) for key, bounds in heat.items()
     }
     return {
         "theorem": "Kasumi.FreeBoundary.Medium.Driven.box_two",
@@ -152,8 +98,8 @@ def report(raw, source):
         "sampleMax": errors,
         "wall": wall,
         "heatWindow": [0.5, 1],
-        "heat": {k: _ceiling(v) for k, v in heat_errors.items()},
-        "heatSum": _ceiling(sum(heat_errors.values())),
+        "heat": {k: ceiling(v) for k, v in heat_errors.items()},
+        "heatSum": ceiling(sum(heat_errors.values())),
         "overlappingIntervals": (GRID + 1) * len(errors) + len(wall) + len(heat),
     }
 

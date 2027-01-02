@@ -22,6 +22,11 @@ import medium_swell_record
 import medium_acc_material
 import medium_acc_field
 import medium_acc_observe
+import medium_ann_system
+import medium_ann_minimax
+import medium_ann_optimum
+import medium_ann_record
+import medium_ann_heatrecord
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -490,6 +495,47 @@ theorem certified_front :
       norm_num
     simpa only [one_pow,hs] using he
 
+open Annulus
+
+/-- A shock-relative Mach number fixes the gas. The liquid and solid
+parameters remain free, with the compatible outer loading in CoupledRing. -/
+theorem cylindrical_contact {M : ℝ} (hM : 1 < M) :
+    ∃ c b Q U R V X, RingExperiment M c b Q U R V X :=
+  Annulus.experiment hM
+
+/-- In a concentric liquid band, for instantaneous measurements of
+the two corrected differences, even nonlinear estimators have a sharp
+floor. There is one and only one best intermediate radius. -/
+theorem optimal_sensor {H q u ε : ℝ} (hH : 0 < H) (hq : 0 < q)
+    (hu : q < u) (hε : 0 < ε) :
+    let x := optimalRadius H q u
+    x ∈ Ioo q u ∧ Minimax H q x u ε ∧
+    ∀ m ∈ Ioo q u, Minimax H q m u ε ∧
+      (m ≠ x → liquidCap H q x u ε < liquidCap H q m u ε) := by
+  obtain ⟨hl,hr,_⟩ := inside_optimum hH hq hu
+  exact ⟨⟨hl,hr⟩,minimax hH hq hl hr hε,fun _ hm =>
+    ⟨minimax hH hq hm.1 hm.2 hε,fun he => (strict_optimum hH hq hm.1 hm.2 he hε).2⟩⟩
+
+/-- A single solution supplies the moving gas, both material regions,
+the measurement inverse and the nine binary64 comparisons. -/
+theorem certified_ring :
+    ∃ c b Q U R V X, RingExperiment 2 c b Q U R V X ∧
+      RingReading b (wallP 2 b R) ∧
+      (∀ t : ℝ, 0 < t → Annulus.Joined 2 c b Q U R V spiral t ∧
+        CoupledRing 2 b t R V (1/8) (1/4) 1 3 (1/4) (1/32) 2 (1/16) (3/4) (1/2) ∧
+        ∀ u ∈ Icc (0:ℝ) 1, Annulus.FieldError R V X u t) ∧
+      (∀ i, |savedFive i -
+        irreversible 2 b (5/4) (1/8) (1/4) (1/4) (1/32) (1/16) (3/4) (1/2) i| ≤ savedLimit i) ∧
+      (∑ i, |savedFive i -
+        irreversible 2 b (5/4) (1/8) (1/4) (1/4) (1/32) (1/16) (3/4) (1/2) i|) ≤ 56/10^13 := by
+  obtain ⟨c,b,Q,U,R,V,X,h⟩ := cylindrical_contact (M := 2) (by norm_num)
+  have hr := Annulus.read_two h.layer h.chart
+  refine ⟨c,b,Q,U,R,V,X,h,hr,?_,heat_reading hr.bracket,heat_deviation hr.bracket⟩
+  intro t ht
+  refine ⟨h.contact spiral periodic_shear.1 t ht,?_,
+    fun u hu => Annulus.field_error h.layer h.chart u hu t ht⟩
+  apply h.link <;> first | exact ht | norm_num
+
 end
 
 end Kasumi.FreeBoundary
@@ -517,3 +563,6 @@ end
 #print axioms Kasumi.FreeBoundary.measured_endpoint
 #print axioms Kasumi.FreeBoundary.accelerating_front
 #print axioms Kasumi.FreeBoundary.certified_front
+#print axioms Kasumi.FreeBoundary.cylindrical_contact
+#print axioms Kasumi.FreeBoundary.optimal_sensor
+#print axioms Kasumi.FreeBoundary.certified_ring
