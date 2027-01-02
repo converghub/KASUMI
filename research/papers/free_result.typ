@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][A gas exchanges work with liquid and solid. Sections 93–104 recover compression from a single reversal time and prove a sharp count of reversals when particles turn at different times.]
+#lead[Main result.][Sections 105–116 test continuation of a three-dimensional material law by removing an added stress. An independent numerical enclosure separates five heat readings for a deforming specimen.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -2400,3 +2400,266 @@ The offline calculator forms a polynomial over the rationals. It divides by the 
 == What a recorded time can tell us
 The matched cylinder identifies a compression from a single event. The history class of Section 94 ensures one event without identifying a unique motion. In the last example even the number of events is sensitive to the inputs. Inferring a pressure field or five separate heat histories from a single unrestricted crossing time would need further measurements and a stability estimate for the selected solution class.
 #tight[#ref(24)[M. Eberl, #link("https://isa-afp.org/entries/Sturm_Sequences.html")[Sturm’s Theorem], Archive of Formal Proofs (2014). Our rational computation uses the classical algorithm.]]
+
+#sc(105, [Material motion with a compression energy])
+#set text(size:12.6pt)
+#set par(leading:10.4pt,spacing:11pt)
+When can the stress used to prevent local collapse be removed? We return to the common material map of Section 1. The question concerns the evolution law itself, including its acceleration and thermal feedback. No particular trajectory is prescribed.
+
+== The test space
+Let $K$ be a compact body equal to the closure of its interior. Assign the three labels by measurable sets. For a real Hilbert space $H$ and three $C^2$ functions $e_i : RR^3 -> H$, put
+$ u_i (q,X) = ⟨e_i (X),q⟩, quad y_q (X)=X+u(q,X), $
+$ F = nabla_X y_q, quad J=det F, quad G = {q : J(q,X)>0 " for every " X in K}. $
+The mass form $m$ is bounded and coercive on $H$. The stored energy $W$ includes the pressure contribution $p (J+1/J)$ in all phases and quartic shear in the solid. The four loss observations and the compressive inlet act on the common velocity.
+
+#lead[An adjustable law.][Define $g(J)=(J-1)^4/J^3$ and $P(q)=integral_K g(J) dif X$. For each test $w in H$ require
+$ m(dot(v),w) + D W(q) w+r D P(q) w = ⟨f(v,z),w⟩, $
+where $dot(q)=v$ and the book $z$ follows the original seven scalar rates. The coefficient $r$ is nonnegative. At zero the equation is exactly the previous material test law.]
+
+The new stress is $r g'(J) "cof"(F)$ with $g'(J)=(J-1)^3(J+3)/J^4$. Its power is an exact time derivative. Counting that work as dissipated heat would change the balance. Lean differentiates the volume integral on the open admissible set and proves local Lipschitz bounds for both the energy and its force.
+#verified("original", "guard_rate", "guard_work", "flow_lip", "motion_iff")
+
+#sc(106, [How much material near a vanishing determinant?])
+Suppose the parameter tends to $a$ from admissible states and $P$ stays bounded. At a label $X$ say that the body has positive upper volume density if there is a $d>0$ such that, at arbitrarily small positive radii $s$,
+$ |K inter B(X,s)| >= d s^3. $
+Neither a common coefficient for all labels nor a fixed ratio of successive radii is required.
+
+#lead[Local conclusion.][At every such label $J(a,X)>0$. The assertion includes boundary labels, even if the volume estimate is available only at a sparse sequence of scales.]
+
+#proof[If $J(a,X)<=0$, local Lipschitz continuity in parameter and position gives $0<J(q,Y)<=C s$ when $Y in K inter B(X,s)$ and $q$ is sufficiently close to $a$. Take $C s<=1/2$. Then
+$ g(J(q,Y)) >= 1/(16 C^3 s^3). $
+Choose an inner ball with volume at most $d s^3/2$. The portion of material between these balls costs at least $d/(32 C^3)$. Start the next shell inside the smaller ball. Given any finite budget, choose sufficiently many shells, then take the parameter close enough for all their estimates to hold together. This contradicts the budget.]
+
+== Why the boundary matters
+The hypothesis holds in the interior, at a vertex of any solid cone in the body and on a convex subset with nonempty interior. In particular a finite union of closed solid tetrahedra satisfies it, including the edges and vertices. The exponent three exactly cancels the spatial volume scaling in this argument.
+#verified("thick_cone", "thick_convex", "critical_accumulation", "thick_positive")
+#tight[#ref(25)[T. J. Healey and S. Krömer, #link("https://www.numdam.org/item/COCV_2009__15_4_863_0/")[Injective weak solutions in second-gradient nonlinear elasticity], ESAIM COCV 15 (2009), 863–871. They obtained strict determinant positivity for finite-energy deformations under different regularity and constitutive assumptions. Here the compactness needed in time comes from a parameter limit.]]
+
+#sc(107, [Continuation without a shape ansatz])
+Call a body and kernel protected if at each label either the density hypothesis of Section 106 holds or the kernel guarantees $J(q,X)>0$ for every $q in H$. This condition can be checked from the reference configuration alone. For a convex body every kernel qualifies.
+
+#lead[Existence and uniqueness.][For protected data, $r>0$, $q(0) in G$ and any initial velocity, there is a single trajectory on all nonnegative times. Its restriction to any finite interval is unique. There is no smallness condition on the initial velocity.]
+
+== Energy and continuation
+Write $E_r=m(v,v)/2+W(q)+r P(q)$. Denote the five cumulative losses by $Q_i$, reversible compression by $R$ and supplied work by $A$. Along the exact trajectory
+$ E_r (t) + sum_i Q_i (t)+R(t) = E_r (0)+A(t). $
+The losses and $R$ are nonnegative. The inlet bounds $A(t)$ above by $t$ times a finite cap $U$. If $m(w,w)>=c norm(w)^2$, then for $t<=T$,
+$ norm(v(t)) <= sqrt((2(E_r (0)+T U))/c), quad r P(q(t)) <= E_r (0)+T U. $
+
+At a putative finite endpoint the first bound makes $q$ Cauchy. The second and Section 106 keep its limit in $G$. The force is locally bounded there. The port bounds control the acceleration and book rates, so the full state has a limit and local continuation applies. The proof uses completeness even when bounded balls in $H$ are noncompact.
+#verified("energy_book", "controls", "extend_motion", "guarded_path", "guarded_horizon")
+
+== What this leaves open
+The bound on $r P$ deteriorates when used to estimate $P$ as $r$ decreases. A positive determinant controls local orientation. It cannot by itself rule out a distant part of the body arriving at the same point.
+
+#sc(108, [One map for every material interface])
+For geometry we ask for a stronger conclusion at each admissible $q$. Suppose $y_q$ agrees off $K$ with an orientation-preserving $C^1$ homeomorphism $h_q$ of the ambient space whose derivative has positive determinant everywhere. The exterior hypothesis concerns all parameters, so it also protects thin boundary labels.
+
+#lead[Global inversion.][Every admissible placement has a $C^2$ inverse. For any two sets $A,D$ of material labels,
+$ partial (y_q (A)) inter partial (y_q (D)) = y_q (partial A inter partial D). $
+The result holds simultaneously for all pairs, including triple junctions and irregular interfaces.]
+
+#proof[Off the interior of the body, continuity identifies the spatial derivative with that of the frame. Inside it, admissibility supplies the determinant test. The inverse function theorem gives local homeomorphisms. Compose with the inverse frame. The composition is the identity off a compact set and is a closed map. The set of targets with a singleton fibre is both open and closed. A point outside the compact set and its image has that property. Connectedness gives exactly one preimage everywhere. Now transport frontiers by the homeomorphism.]
+
+== Moving and prescribed boundaries
+A translation or a triangular shear may serve as the exterior frame. Three substitutions invert the triangular map. The occupied region is exactly $h_q (K)$, so the exterior constraint has a physical consequence. It prescribes how the outer shape depends on the parameter.
+
+There is another route for a spatially affine placement on a nonempty body. Its derivative is constant in space. Admissibility at one label suffices for global inversion at that parameter. The continuation argument for a thick body can then operate with a freely changing affine outer surface.
+#verified("exterior_bijective", "exterior_region", "affine_invertible", "good_interface")
+
+#sc(109, [Local deformations coupling all three axes])
+The admissible class contains maps that couple every spatial direction and change volume. Choose any positive integer $n$ and any nonempty reference body of Section 105. Select $n$ different interior labels $X_k$ and disjoint smooth windows $eta_k$ supported in the interior, each equal to one near its centre.
+
+== Prescribing the local deformation
+Use one amplitude per window. With vectors $d_k$ and matrices $A_k$, set
+$ u(q,X)=sum_k q_k eta_k (X)(d_k+A_k (X-X_k)). $
+The displacement and its gradient at the centre are $q_k d_k$ and $q_k A_k$. If every $d_k$ is nonzero, an undetectable amplitude vector must vanish at every centre. This is the visibility needed by the physical inertia construction.
+
+#lead[A fully coupled example.][Take every $d_k=(1,1,1)$ and $A_k$ with diagonal two and every other entry one. At each centre
+$ J(q,X_k)=(1+q_k)^2 (1+4q_k). $
+There are arbitrarily small admissible states with all amplitudes positive. The nine entries of each gradient of the placement are positive there and the determinant exceeds one.]
+
+The windows fix the exterior and the interface theorem applies. Section 107 gives a global evolution from these data at every positive strength. The centre calculation describes the initial states. It does not require their expansion to persist.
+#verified("patches_at", "patch_gradient", "patch_visible", "dense_volume", "expanding_patches")
+
+== Physical inertia and incident speed
+In finite dimension visibility permits zero auxiliary inertia. At any chosen initial shock Mach number $M>1$, prescribing a relative closing speed $2(M^2-1)/(3M)$ gives that inlet Mach number at launch. Subsequent speed is determined by the response. In infinite dimension the earlier coercivity obstruction for unmodified physical mass still applies.
+#verified("ordinary_launch", "global_guard")
+
+#sc(110, [Removing the additional stress])
+Fix $T>=0$, the initial state and inertia. Call a family separated if some $delta>0$ works for arbitrarily small $r>0$. For each selected strength a trajectory must exist on $[0,T]$ and satisfy $J>=delta$ on the whole space-time cylinder of labels. The selected strengths need not form an interval.
+
+#lead[Necessary and sufficient condition.][For every kernel of Section 105 and admissible initial data, the original test law has a solution on $[0,T]$ if and only if a separated family exists. This equivalence requires no protection condition, convexity or independently given exterior frame.]
+
+== From a regular solution to separation
+The image of a regular trajectory on a closed time interval is compact in the state space. Around it local Lipschitz bounds yield a tube for the perturbed equation. The additional vector field has size at most $C r$ there. The comparison estimate constructs a perturbed solution at every sufficiently small strength, with uniform state error at most $B r$. Compactness of the original orbit and of the label set gives one strictly positive lower bound on $J$ throughout a smaller tube.
+#verified("remove_guard", "uniform_margin")
+
+== From separation to a regular solution
+Apply the forward comparison on any closed prefix of the maximal original solution. Uniqueness identifies the perturbed trajectory on that prefix with the restriction of the selected trajectory on the entire interval. Taking arbitrarily small strengths transfers the same volume floor to the original solution.
+
+A finite endpoint of a shorter interval would have a limiting placement by the velocity estimate. Continuity at each label preserves the positive floor at this limit, so continuation is possible. This rules out a shorter existence time. There is no subsequence extraction from a bounded Hilbert ball.
+#verified("bounded_prefix", "margin_iff", "collapse_iff")
+
+A finite list of successful computations alone cannot establish the quantifier over arbitrarily small strengths. Section 112 gives a different test for one computed curve.
+
+#sc(111, [A simultaneous test for loss of regularity])
+For protected data we may replace the volume floor by a bound on the unweighted integral $P$. The added energy in the equation is $r P$ and the distinction between the two bounds is essential.
+
+#lead[Dichotomy at a fixed time horizon.][Exactly one of the following holds.
++ The original solution exists and is unique. For arbitrarily small positive strengths there are solutions whose unweighted $P$ stays below a common finite constant.
++ For every finite $E$ and every $delta>0$, at every sufficiently small positive strength there is a solution and an instant $t in [0,T]$ at which $P(t)>E$ and some label satisfies $J(t,X)<delta$.]
+
+== Why the witnesses coincide
+A regular original orbit gives a uniform bound on $P$ in its neighborhood. Conversely, a cofinal family satisfying that bound transfers it to every regular prefix by the argument of Section 110. The shell estimate prevents collapse at the endpoint.
+#verified("bounded_value", "original_iff", "divergent_iff")
+
+For the simultaneous statement note the pointwise comparison
+$ p g(J) <= max(1, delta^(-2)) p (J + 1/J) quad (J >= delta). $
+For $J>=1$ use $g(J)<=J$. Below one, use $g(J)<=1/J^3$. For $0<r<=1$ the energy bound thus gives
+$ P(t) <= max(1,delta^(-2)) (E_1 (0)+T U)/p $
+whenever the volume floor holds at $t$. On failure, request an energy larger than both this ceiling and the given $E$. Existence of the perturbed trajectory follows from Section 107. At the resulting instant the floor must fail.
+#verified("floor_bound", "joint_failure", "material_dichotomy")
+
+This theorem makes no assertion that a singularity actually occurs for a given body. On a regular branch the recovered motion controls positions, velocities, their material gradients and the full thermal book with error of order $r$.
+#verified("uniform_recovery")
+
+#sc(112, [A finite test for a computed trajectory])
+Suppose a continuous trial $Y$ with right derivatives has residual at most $epsilon$ for the law with strength $r$. Let $M$ bound the norm of the *unweighted* added acceleration along this trial. The original residual is at most $epsilon+r M$. Both quantities may also be estimated by testing virtual work using the coercivity constant.
+
+== A determinant test for the entire tube
+Let $C$ bound the norms of the evaluation kernels and their first derivatives on the body. Pad each of the nine entries of the trial placement gradient by $C R$ on either side, where $R$ is the state radius. Each interval must enclose all times and labels in its cell.
+#lead[Corner rule.][For an independent product of nine closed intervals the determinant is bounded below by $m$ throughout if and only if all corner determinants are at least $m$. There are at most 512 different corners.]
+#proof[In each entry the determinant is affine, with slope equal to the corresponding cofactor. Move that entry to a nonincreasing endpoint and repeat for the remaining entries. For a correlated family the enclosing box may lose information. A failed check can be inconclusive.]
+#verified("box_corner_below", "box_lower_iff", "valid_tube")
+
+== The finite-horizon certificate
+Let $K_0$ bound the Lipschitz constant of the original vector field on the tube. For initial discrepancy $a$ use
+$ B(t)=a exp(K_0 t)+(epsilon+r M)(exp(K_0 t)-1)/K_0, $
+with the continuous limit at zero. Strict corner positivity and $B(T)<=R$ together with the stated trial and Lipschitz bounds imply existence of the original solution and state error at most $B(t)$. The proof does not evaluate that solution.
+
+Positions, velocities and both material gradients have error at most $C B(t)$. Under global inversion a single ambient diffeomorphism matches all interfaces, with this displacement bound on body labels. The state norm already bounds each of the five heat channels.
+#verified("bulk_residual", "trial_transfer", "certified_box", "match_fronts")
+
+#sc(113, [A nine-mode specimen with arbitrary tetrahedra])
+#set text(size:11.8pt)
+#set par(leading:9.4pt, spacing:9.6pt)
+To exercise the test, choose $u(Q,X)=Q X$ for a general real three-by-three matrix $Q$ with the Frobenius norm. The state now contains $F=I+Q$, $V=dot(F)$ and seven book entries. All nine modes move independently. Each phase follows the same map. This is a spatially affine restriction of the test law.
+
+== Exact integration of the geometry
+A mesh consists of finitely many closed tetrahedra with disjoint interiors and rational vertices. The program tests separation along face normals and cross products of edges. Zero-volume contact is permitted. With phase densities one, two and three, respectively, form $H=integral_K rho X X^T dif X$. A tetrahedron of volume $b$, vertex vectors $a_i$ and sum $s$ contributes
+$ rho b (s s^T + sum_i a_i a_i^T)/20. $
+For the cube $[-1,1]^3$, centre a solid cube of side one at the origin and fill the lower half outside the solid with water. Then $H=(33/8) I$. In a second partition the largest coordinate determines the phase. Let $X_1,X_2,X_3$ designate solid, liquid and gas in that order. The inverse moment matrix is now
+$ H^(-1)=1/8416 mat(1511,114,-9;114,1596,-126;-9,-126,1671). $
+
+== A common momentum equation
+Write $b$ for total volume, $s$ for solid volume and $I_1=F : F$. With pressure $1/8$ and rigidity one the stored energy is
+$ W=b/8 (J+1/J) + s I_1 (I_1 /3-J^(2/3)). $
+The acceleration is the applied load less the gradients of $W$ and $r P$, multiplied on the right by $H^(-1)$. The mass matrix is positive definite since a nonzero linear function cannot vanish on an open tetrahedron.
+#lead[Geometric scope.][Adding elements changes the moments and the positions of the material boundaries. It does not increase the number of velocity modes. Independent slip and changes in interface topology remain outside this calculation.]
+
+#let aruns = json("../records/free_result/affine.json").runs
+#let slice(name, skew) = block(width: 205pt, height: 115pt, [
+  #let f = aruns.at(if skew {1} else {0}).knots.last().at(0)
+  #let point(x,z) = ((101+49*(f.at(0)*x+f.at(2)*z)/281474976710656)*1pt,
+                       (50-49*(f.at(6)*x+f.at(8)*z)/281474976710656)*1pt)
+  #let fillpoly(c,..ps) = place(top+left, polygon(..ps.pos().map(p=>point(..p)), fill:c, stroke:.45pt+ink))
+  #let g=rgb("#d2e7df")
+  #let w=rgb("#75b7cc")
+  #let s=rgb("#d9805c")
+  #if skew {
+    fillpoly(g,(-1,0),(0,0),(1,1),(-1,1))
+    fillpoly(w,(-1,0),(0,0),(0,-1),(-1,-1))
+    fillpoly(s,(0,0),(0,-1),(1,-1),(1,1))
+  } else {
+    fillpoly(g,(-1,0),(1,0),(1,1),(-1,1))
+    fillpoly(w,(-1,0),(1,0),(1,-1),(-1,-1))
+    fillpoly(s,(-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5))
+  }
+  #place(top+left,dx:52pt,dy:1pt,rect(width:98pt,height:98pt,stroke:(paint:grey,dash:"dashed",thickness:.5pt)))
+  #place(top+left,dy:103pt,block(width:204pt,align(center,mini(name))))
+])
+#align(center, grid(columns:(205pt,205pt),slice([Centred solid],false),slice([Oblique interfaces],true)))
+#caption[Figure 18.][Projection of the material slice $X_2=0$ at $T=1/8$ in the first two records. Dashed lines show the reference cube. Gas, liquid and solid appear in green, blue and rust.]
+
+#sc(114, [Continuous-time enclosures from cubic data])
+#set text(size:12.6pt)
+#set par(leading:10.4pt,spacing:11pt)
+Start at the identity with
+$ V_0=mat(-1/2,-1/2,1/4;1/2,-1/4,-1/8;-1/8,1/8,-1/4). $
+The inlet observes $-V_(11)$ with wind $3/2$, giving initial closing speed one and shock Mach number two. Four unit ports observe $V_(11),V_(12),V_(22),V_(33)$. Their losses are the squared observations multiplied by one plus one eighth of the positive part of total cumulative heat. The corresponding drag feeds back into momentum.
+
+== From stored knots to a derivative bound
+Classical fourth-order Runge–Kutta steps generate candidate states. Save both state and slope at each knot in units of $2^(-48)$. Use the unique cubic Hermite interpolant matching the saved data. On a slab of duration $h$ its four Bernstein controls are
+$ y_0, quad y_0 + h d_0 /3, quad y_1 - h d_1 /3, quad y_1. $
+The control hull and the tube padding give exact rational input to the corner test. For each component of the continuous residual $D=dot(Y)-f_r (Y)$, use the larger endpoint magnitude plus
+$ h^2/8 sup |D''|, quad D''=Y'''-(f_r (Y))''. $
+The factor follows by bounding the error of linear interpolation. Interval differentiation encloses the second derivative on the entire slab. If a positive-part branch cannot be certified, direct interval evaluation on 128 subintervals avoids differentiating at a kink.
+
+== Bounding the field variation
+Enclose the tube in a convex box and check positivity there separately. Propagate direction intervals $[-1,1]$ through the original field, using slopes in $[0,1]$ for positive parts. Take the maximum of the two matrix Frobenius bounds and all scalar bounds. This overestimates the induced norm and supplies $K_0$. Arb runs at 144-bit precision.
+#tight[The interval implementation, geometry reduction and translation to the formal hypotheses are numerical work outside the Lean kernel. The stored certificate rounds upper bounds upward to multiples of $10^(-12)$.]
+
+#sc(115, [Separating two close heat readings])
+Consider a heat component whose rate $f_i$ is unchanged by the additional stress. Suppose $L_i$ bounds its Lipschitz constant on the tube. The trial and exact component start at zero. At a query time $t$ let $B$ bound the state error up to that time. The component error satisfies
+$ |Q_i (t)-Y_i (t)| <= min(B, t(epsilon+L_i B)). $
+#proof[The derivative of the difference is bounded in absolute value by the rate variation $L_i B$ and the trial residual $epsilon$. The added stress has zero book component. Use the mean value inequality with right derivatives and intersect the resulting interval with the common state bound.]
+
+== The two nearest readings
+For 64 steps, $T=1/8$ and $r=1/16384$ in the centred cube, the unmodified state has error at most $927808 times 10^(-12)$. The two closest readings differ by about $1.100 times 10^(-6)$. Their common intervals overlap. The rate estimate resolves them.
+#table(columns:(1.1fr,1.3fr,1.2fr,1.3fr),align:(left,right,right,right),inset:5pt,
+  [*Channel*],[*Trial value*],[$L_i$#h(3pt) *approx.*],[*Radius* #mini[× 10⁻¹²]],
+  [Drag],[0.034127082],[1.27769],[153687],
+  [Fluid],[0.030583189],[1.17674],[141979],
+  [Solid],[0.007579492],[0.55030],[69328],
+  [Slip],[0.007578392],[0.55030],[69328],
+  [Inlet shock],[0.058361524],[2.60985],[308186],
+)
+#caption[Component bounds.][Centres and rates are displayed approximately. The order test uses the full dyadic centres and outward rate bounds. Radii are in units of the last column’s scale.]
+
+#block(width:100%,height:88pt,[
+  #let test = aruns.first()
+  #let x(i) = 280 + (test.knots.last().at(0).at(i+18)/281474976710656 - .007579) * 1e8
+  #for (idx,k) in (2,3).enumerate() {
+    let a=x(k)
+    let col=if k==2 {teal} else {rust}
+    for (row,b) in (test.certificate.state_error.last(),test.certificate.heat_error.last().at(k)).enumerate() {
+      let y=10+row*46+idx*18
+      let r=b/10000
+      place(top+left,dx:2pt,dy:(y - 6)*1pt,mini(if k==2 {[Solid]}else{[Slip]}))
+      place(top+left,dx:46pt,dy:(y - 6)*1pt,mini(if row==0 {[Common]}else{[Rate]}))
+      place(top+left,line(start:((a - r)*1pt,y*1pt),end:((a+r)*1pt,y*1pt),stroke:2pt+col))
+      place(top+left,dx:(a - 3)*1pt,dy:(y - 3)*1pt,circle(radius:3pt,fill:col))
+    }
+  }
+])
+#caption[Figure 19.][The same horizontal scale in both rows, increasing to the right. Each bar extends one rigorous radius either side of its computed value.]
+
+#lead[Strict order under the certified inputs.][Slip is smaller than solid, followed by fluid, drag and inlet shock. All ten comparisons follow from these four strict inequalities. The scalar companion proof checks the error lemma, the numerical implication and the overlap with the coarser estimate.]
+#tight[#label[Lean companion] #h(4pt) #mono("heat_order.lean   /   rate_bound   /   standard_order   /   common_overlap")]
+The five rates were specified before solving. Their ordering does not identify five unknown physical sources from a single temperature measurement.
+
+#sc(116, [What the eight runs establish])
+The table gives upper bounds for the state error relative to the original affine law. All runs use 64 steps up to $1/8$ and strength $1/16384$ unless indicated. Both geometries use the same force and heat laws.
+#let ar(i,name) = {
+  let z=aruns.at(i).certificate
+  ([#name], [#z.state_error.last()], [#(calc.floor(z.tube_determinants.map(t=>t.first()).sorted().first()/1e6)/1e6)], [#(10-z.unresolved.last().len())])
+}
+#table(columns:(2.15fr,1.05fr,1fr,.7fr),align:(left,right,right,right),inset:5pt,
+  [*Experiment*],[*Error* #mini[× 10⁻¹²]],[*J floor*],[*Pairs*],
+  ..ar(6,[Cube, 16 steps, $r=1/1024$]),
+  ..ar(7,[Cube, 32 steps, $r=1/4096$]),
+  ..ar(0,[Cube, initial $M=2$]),
+  ..ar(1,[Oblique interfaces]),
+  ..ar(2,[Cube, $r=0$]),
+  ..ar(3,[Wind 0.49, switching]),
+  ..ar(4,[Zero wind]),
+  ..ar(5,[$M=20$, $T=1/2048$]),
+)
+#caption[Eight computations.][The floor is rounded down over all padded slabs. The last column counts the strictly ordered pairs at the endpoint. Changing both the step and the strength is a sensitivity study. The high Mach experiment has a much shorter duration.]
+
+== Three different diagnostics
+For the centred cube at $M=2$, $r=1/16384$, the signed energy discrepancy of the trial in the original law lies in $[-132866,-132865] times 10^(-12)$. After including recoverable compression energy the discrepancy lies in $[0,1] times 10^(-12)$. Neither is the state error. Direct integration at zero strength gives a tighter state bound in this regular case.
+
+The spatial velocity gradient is $V F^(-1)$. The spatial velocity field’s curl component along the third axis stays above 0.987 throughout this run. Compression enters through one boundary observation. The affine velocity field precludes an interior propagating shock.
+#tight[#ref(26)[M. Kampschulte, B. Muha and S. Trifunović, #link("https://arxiv.org/abs/2304.11809")[Global weak solutions to a 3D/3D fluid-structure interaction problem including possible contacts] (2023). Their weak formulation admits pressure defects at contact. The present material test class has a different solution concept. Arbitrary initial-boundary data, independent phase motions and an error bound for the unrestricted field remain open here.]]

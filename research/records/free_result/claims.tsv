@@ -1960,3 +1960,118 @@ theorem	module	declaration
 103. Attaining the bound at every size	medium_rv_capacity	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.capacity
 103. Attaining the bound at every size	medium_rv_capacity	Kasumi.FreeBoundary.Medium.Annulus.Feedback.Parcels.three_changes
 96. The same zero on every mesh	free_result	Kasumi.FreeBoundary.heat_reversal
+105. Material motion with a compression energy	medium_energy	Kasumi.FreeBoundary.Medium.book_losses
+105. Material motion with a compression energy	medium_energy	Kasumi.FreeBoundary.Medium.book_work_ceiling
+108. One map for every material interface	medium_gc_homeo_topology	Kasumi.FreeBoundary.Medium.Global.closed_of_fixed_exterior
+108. One map for every material interface	medium_gc_homeo_topology	Kasumi.FreeBoundary.Medium.Global.singleton_fibres_clopen
+108. One map for every material interface	medium_gc_homeo_topology	Kasumi.FreeBoundary.Medium.Global.bijective_of_fixed_exterior
+108. One map for every material interface	medium_gc_homeo	Kasumi.FreeBoundary.Medium.Global.place_smooth
+108. One map for every material interface	medium_gc_homeo	Kasumi.FreeBoundary.Medium.Global.place_det
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_agreement
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_deriv
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_boundary
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_positive
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.strict_of_positive
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.local_of_positive
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_bijective
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_invertible
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.affine_invertible
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.good_inverse_smooth
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.good_interface
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_inverse_smooth
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_frontier
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_interface
+108. One map for every material interface	medium_gc_exterior	Kasumi.FreeBoundary.Medium.Global.exterior_region
+108. One map for every material interface	medium_gc_exterior_triangular	Kasumi.FreeBoundary.Medium.Global.triangular_preimage
+108. One map for every material interface	medium_gc_exterior_triangular	Kasumi.FreeBoundary.Medium.Global.triangular_bijective
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patches_at
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patches_exist
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.window_away
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.mode_smooth
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.mode_zero
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.mode_derivative
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patch_anchored
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patch_near
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patch_value
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patch_gradient
+109. Local deformations coupling all three axes	medium_gc_kernel	Kasumi.FreeBoundary.Medium.Global.patch_visible
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.coupled_entry
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_anchored
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_visible
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_value
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_matrix
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_volume
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_expands
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_small
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.dense_nontriangular
+109. Local deformations coupling all three axes	medium_gc_kernel_dense	Kasumi.FreeBoundary.Medium.Global.expanding_patches
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.original
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.perturb_lip
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.flow_lip
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.flow_eq
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.solve_acceleration
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.motion_iff
+105. Material motion with a compression energy	medium_gc_law	Kasumi.FreeBoundary.Medium.Global.motion_unique
+105. Material motion with a compression energy	medium_gc_balance	Kasumi.FreeBoundary.Medium.Global.nonnegative
+105. Material motion with a compression energy	medium_gc_balance	Kasumi.FreeBoundary.Medium.Global.work_limit
+105. Material motion with a compression energy	medium_gc_balance	Kasumi.FreeBoundary.Medium.Global.balance_rate
+105. Material motion with a compression energy	medium_gc_balance	Kasumi.FreeBoundary.Medium.Global.balance_const
+105. Material motion with a compression energy	medium_gc_balance	Kasumi.FreeBoundary.Medium.Global.energy_book
+107. Continuation without a shape ansatz	medium_gc_continue	Kasumi.FreeBoundary.Medium.Global.controls
+107. Continuation without a shape ansatz	medium_gc_continue	Kasumi.FreeBoundary.Medium.Global.internal_lip
+107. Continuation without a shape ansatz	medium_gc_continue	Kasumi.FreeBoundary.Medium.Global.bounded_flow
+107. Continuation without a shape ansatz	medium_gc_continue	Kasumi.FreeBoundary.Medium.Global.extend_motion
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_nonneg
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guardSlope_rate
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guardReaction_work
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_density_rate
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.smooth_guard_density
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.smooth_guardReaction
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_lip
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_integrable
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guardForce_lip
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.integrated_guardReaction
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_work
+105. Material motion with a compression energy	medium_gc_energy	Kasumi.FreeBoundary.Medium.Global.guard_rate
+106. How much material near a vanishing determinant?	medium_gc_density	Kasumi.FreeBoundary.Medium.Global.thick_cone
+106. How much material near a vanishing determinant?	medium_gc_density	Kasumi.FreeBoundary.Medium.Global.thick_of_convex_subset
+106. How much material near a vanishing determinant?	medium_gc_density	Kasumi.FreeBoundary.Medium.Global.thick_interior
+106. How much material near a vanishing determinant?	medium_gc_density	Kasumi.FreeBoundary.Medium.Global.thick_convex
+106. How much material near a vanishing determinant?	medium_gc_critical	Kasumi.FreeBoundary.Medium.Global.inner_radius
+106. How much material near a vanishing determinant?	medium_gc_critical	Kasumi.FreeBoundary.Medium.Global.critical_shell
+106. How much material near a vanishing determinant?	medium_gc_critical	Kasumi.FreeBoundary.Medium.Global.critical_density
+106. How much material near a vanishing determinant?	medium_gc_critical	Kasumi.FreeBoundary.Medium.Global.critical_accumulation
+106. How much material near a vanishing determinant?	medium_gc_critical	Kasumi.FreeBoundary.Medium.Global.thick_positive
+110. Removing the additional stress	medium_gc_limit	Kasumi.FreeBoundary.Medium.Global.remove_guard
+110. Removing the additional stress	medium_gc_limit	Kasumi.FreeBoundary.Medium.Global.bounded_value
+107. Continuation without a shape ansatz	medium_gc_global	Kasumi.FreeBoundary.Medium.Global.convex_protected
+107. Continuation without a shape ansatz	medium_gc_global	Kasumi.FreeBoundary.Medium.Global.good_limit
+107. Continuation without a shape ansatz	medium_gc_global	Kasumi.FreeBoundary.Medium.Global.guarded_path
+107. Continuation without a shape ansatz	medium_gc_global	Kasumi.FreeBoundary.Medium.Global.guarded_work
+107. Continuation without a shape ansatz	medium_gc_global	Kasumi.FreeBoundary.Medium.Global.guarded_horizon
+110. Removing the additional stress	medium_gc_test	Kasumi.FreeBoundary.Medium.Global.bounded_prefix
+110. Removing the additional stress	medium_gc_test	Kasumi.FreeBoundary.Medium.Global.original_iff
+110. Removing the additional stress	medium_gc_test	Kasumi.FreeBoundary.Medium.Global.divergent_iff
+110. Removing the additional stress	medium_gc_separation	Kasumi.FreeBoundary.Medium.Global.uniform_margin
+110. Removing the additional stress	medium_gc_separation	Kasumi.FreeBoundary.Medium.Global.margin_iff
+110. Removing the additional stress	medium_gc_separation	Kasumi.FreeBoundary.Medium.Global.collapse_iff
+111. A simultaneous test for loss of regularity	medium_gc_floor	Kasumi.FreeBoundary.Medium.Global.guard_pressure
+111. A simultaneous test for loss of regularity	medium_gc_floor	Kasumi.FreeBoundary.Medium.Global.guard_stored
+111. A simultaneous test for loss of regularity	medium_gc_floor	Kasumi.FreeBoundary.Medium.Global.stored_allowance
+111. A simultaneous test for loss of regularity	medium_gc_floor	Kasumi.FreeBoundary.Medium.Global.floor_bound
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.exterior_protected
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.global_guard
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.separated_bounded
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.uniform_recovery
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.ordinary_launch
+111. A simultaneous test for loss of regularity	medium_gc_system	Kasumi.FreeBoundary.Medium.Global.joint_failure
+112. A finite test for a computed trajectory	medium_gc_box	Kasumi.FreeBoundary.Medium.Global.jac_box_update
+112. A finite test for a computed trajectory	medium_gc_box	Kasumi.FreeBoundary.Medium.Global.box_corner_below
+112. A finite test for a computed trajectory	medium_gc_box	Kasumi.FreeBoundary.Medium.Global.box_lower
+112. A finite test for a computed trajectory	medium_gc_box	Kasumi.FreeBoundary.Medium.Global.box_lower_iff
+112. A finite test for a computed trajectory	medium_gc_certificate	Kasumi.FreeBoundary.Medium.Global.valid_tube
+112. A finite test for a computed trajectory	medium_gc_certificate	Kasumi.FreeBoundary.Medium.Global.match_fronts
+112. A finite test for a computed trajectory	medium_gc_certificate	Kasumi.FreeBoundary.Medium.Global.bulk_residual
+112. A finite test for a computed trajectory	medium_gc_certificate	Kasumi.FreeBoundary.Medium.Global.trial_transfer
+112. A finite test for a computed trajectory	medium_gc_certificate	Kasumi.FreeBoundary.Medium.Global.certified_box
+111. A simultaneous test for loss of regularity	free_result	Kasumi.FreeBoundary.material_dichotomy

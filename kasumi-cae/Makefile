@@ -54,6 +54,9 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup build/pulse-refine.dylib
+	$(PY) -W error -m solvers.material_run --study --out build/affine-replay
+	cmp build/affine-replay/affine.json ../research/records/free_result/affine.json
+	cmp build/affine-replay/affine.html ../research/records/free_result/affine.html
 	$(PY) -W error -m solvers.pulse_refine | cmp - ../research/records/free_result/pulse_refine.json
 	$(PY) -W error -m solvers.rebound_view | cmp - ../research/records/free_result/rebound.html
 	$(PY) -W error -m unittest tests.test_feedback tests.test_feedback_certificate tests.test_feedback_verified tests.test_feedback_series

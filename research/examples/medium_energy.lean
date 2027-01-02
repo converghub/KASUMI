@@ -28,32 +28,41 @@ theorem grows {f d : ℝ → ℝ} (h : ∀ s ∈ Icc 0 T, HasDerivAt f (d s) s �
 
 variable {M : H → H → ℝ}
 
-theorem losses (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+theorem book_losses (hi : x 0 = start q v)
+    (hd : ∀ s ∈ Icc 0 T, HasDerivAt (fun r => (x r).2.2) (changes S (x s).2.1 (x s).2.2) s) (ht : t ∈ Icc 0 T) :
     (∀ i, 0 ≤ (x t).2.2.1 i) ∧ 0 ≤ (x t).2.2.2.1 ∧ 0 ≤ (x t).2.2.2.2.1 := by
   have base := left_mem_Icc.mpr (ht.1.trans ht.2)
-  have hd := fun s hs => (hx.2 s hs).2.2.2
   refine ⟨fun i => ?_,?_,?_⟩
   · have h := grows (f:=fun s => (x s).2.2.1 i) (T:=T)
       (d:=fun s => factor S (x s).2.2 * (S.ports i).loss (x s).2.1)
       (fun s hs => ⟨hasDerivAt_pi.mp (first_rate (hd s hs)) i,
         mul_nonneg (factor_positive S _).le (Port.loss_nonneg _ _)⟩) base ht ht.1
-    simpa [hx.1,start] using h
+    simpa [hi,start] using h
   · have h := grows (f:=fun s => (x s).2.2.2.1) (T:=T)
       (d:=fun s => S.inlet.shock (x s).2.1)
       (fun s hs => ⟨first_rate (second_rate (hd s hs)),Port.shock_nonneg _ _⟩) base ht ht.1
-    simpa [hx.1,start] using h
+    simpa [hi,start] using h
   · have h := grows (f:=fun s => (x s).2.2.2.2.1) (T:=T)
       (d:=fun s => S.inlet.rev (x s).2.1)
       (fun s hs => ⟨first_rate (second_rate (second_rate (hd s hs))),Port.rev_nonneg _ _⟩)
       base ht ht.1
-    simpa [hx.1,start] using h
+    simpa [hi,start] using h
 
-theorem work_ceiling (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+theorem book_work_ceiling (hi : x 0 = start q v)
+    (hd : ∀ s ∈ Icc 0 T, HasDerivAt (fun r => (x r).2.2) (changes S (x s).2.1 (x s).2.2) s) (ht : t ∈ Icc 0 T) :
     (x t).2.2.2.2.2 ≤ t * S.inlet.cap := by
   have h := cap_path (E:=fun s => (x s).2.2.2.2.2) (C:=S.inlet.cap) ht.1
     (fun s hs => ⟨_, second_rate (second_rate (second_rate
-      ((hx.2 s ⟨hs.1,hs.2.trans ht.2⟩).2.2.2))), S.inlet.input_le _⟩)
-  simpa [hx.1,start] using h
+      (hd s ⟨hs.1,hs.2.trans ht.2⟩))), S.inlet.input_le _⟩)
+  simpa [hi,start] using h
+
+theorem losses (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+    (∀ i, 0 ≤ (x t).2.2.1 i) ∧ 0 ≤ (x t).2.2.2.1 ∧ 0 ≤ (x t).2.2.2.2.1 :=
+  book_losses (S:=S) hx.1 (fun s hs => (hx.2 s hs).2.2.2) ht
+
+theorem work_ceiling (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+    (x t).2.2.2.2.2 ≤ t * S.inlet.cap :=
+  book_work_ceiling (S:=S) hx.1 (fun s hs => (hx.2 s hs).2.2.2) ht
 
 variable [CompleteSpace H]
 
@@ -138,3 +147,5 @@ end
 #print axioms Kasumi.FreeBoundary.Medium.test_stationary
 #print axioms Kasumi.FreeBoundary.Medium.test_conserved
 #print axioms Kasumi.FreeBoundary.Medium.test_ledger
+#print axioms Kasumi.FreeBoundary.Medium.book_losses
+#print axioms Kasumi.FreeBoundary.Medium.book_work_ceiling

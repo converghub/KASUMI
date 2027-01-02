@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1961
+    new_count = 2076
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -553,6 +553,42 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_rv_many_path",
         ),
         "medium_rv_capacity": ("medium_rv_attain",),
+        "medium_gc_homeo_topology": (),
+        "medium_gc_homeo": ("medium_map", "medium_gc_homeo_topology"),
+        "medium_gc_exterior": ("medium_gc_homeo",),
+        "medium_gc_exterior_triangular": ("medium_gc_exterior", "medium_triangular"),
+        "medium_gc_kernel": ("medium_physical", "medium_gc_homeo"),
+        "medium_gc_kernel_dense": ("medium_gc_kernel", "medium_triangular"),
+        "medium_gc_law": ("medium_collapse", "medium_limit"),
+        "medium_gc_balance": ("medium_gc_law",),
+        "medium_gc_continue": ("medium_gc_balance",),
+        "medium_gc_energy": ("medium_potential",),
+        "medium_gc_density": ("medium_gc_energy",),
+        "medium_gc_critical": ("medium_gc_density",),
+        "medium_gc_limit": ("medium_gc_law",),
+        "medium_gc_global": (
+            "medium_gc_continue",
+            "medium_gc_critical",
+            "medium_gc_limit",
+        ),
+        "medium_gc_test": ("medium_gc_global",),
+        "medium_gc_separation": ("medium_gc_test",),
+        "medium_gc_floor": ("medium_gc_global",),
+        "medium_gc_system": (
+            "medium_gc_exterior_triangular",
+            "medium_gc_kernel_dense",
+            "medium_gc_separation",
+            "medium_gc_floor",
+            "medium_certificate",
+            "medium_mach",
+        ),
+        "medium_gc_box": ("medium_map",),
+        "medium_gc_certificate": (
+            "medium_gc_global",
+            "medium_gc_box",
+            "medium_certificate",
+            "medium_gc_exterior",
+        ),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -593,8 +629,73 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_rv_system",
             "medium_rv_asynchronous",
             "medium_rv_capacity",
+            "medium_gc_system",
+            "medium_gc_certificate",
         ),
     }
+
+    def test_heat_order_audit(self):
+        """The scalar corollary has a separate proof closure and replay."""
+        local, _, files = sources("heat_order")
+        self.assertEqual(local, [])
+        self.assertEqual(list(files), ["heat_order"])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "formal").mkdir()
+            for path in paths(local):
+                copyfile(PROOFS / path, root / path)
+            (root / "formal" / "CheckedExample.lean").write_bytes(files["heat_order"])
+            self.check_audit(
+                self.records / "heat-order-audit.txt", ["CheckedExample"], root
+            )
+
+    def test_affine_readings(self):
+        data = json.loads((self.records / "affine.json").read_bytes())
+        self.assertEqual(data["heat"], ["drag", "fluid", "solid", "slip", "shock"])
+        self.assertEqual(len(data["runs"]), 8)
+        first = data["runs"][0]
+        c = first["certificate"]
+        trial = first["knots"][-1][0][18:23]
+        proof = sources("heat_order")[2]["heat_order"].decode()
+        for name, numbers in [("reading", trial), ("rate", c["heat_rates"])]:
+            body = proof.split(f"def {name} ", 1)[1].split("\n\n", 1)[0]
+            self.assertEqual([int(s) for s in re.findall(r"=> (\d+)", body)], numbers)
+        scale = c["scale"]
+        self.assertEqual((data["knot_scale"], scale, c["end"]), (2**48, 10**12, "1/8"))
+        self.assertEqual((c["epsilon"], c["state_error"][-1]), (44044, 927808))
+        self.assertIn(
+            "min (927808 / 10^12 : ℝ) (((rate i / 10^12)*(927808 / 10^12) + 44044 / 10^12) * (1/8))",
+            proof,
+        )
+        self.assertIn("reading i / 2^48", proof)
+        self.assertEqual(c["common_unresolved"][-1], [[2, 3]])
+        self.assertEqual(c["unresolved"][-1], [])
+        for case in data["runs"]:
+            cert = case["certificate"]
+            size = cert["steps"]
+            self.assertEqual(len(cert["tube_determinants"]), size)
+            self.assertEqual(len(case["knots"]), size + 1)
+            self.assertTrue(all(0 < lo <= hi for lo, hi in cert["tube_determinants"]))
+            self.assertTrue(all(0 < lo <= hi for lo, hi in cert["curl_z"]))
+            self.assertLessEqual(Q(cert["state_error"][-1], scale), Q(cert["radius"]))
+            for i, b in enumerate(cert["state_error"]):
+                t = Q(cert["end"]) * i / size
+                heat = cert["heat_error"][i]
+                self.assertEqual(
+                    heat,
+                    [
+                        min(b, -((-t * (cert["epsilon"] + Q(k * b, scale))) // 1))
+                        for k in cert["heat_rates"]
+                    ],
+                )
+                y = case["knots"][i][0][18:23]
+                unresolved = [
+                    [u, v]
+                    for u in range(5)
+                    for v in range(u + 1, 5)
+                    if Q(abs(y[u] - y[v]), 2**48) <= Q(heat[u] + heat[v], scale)
+                ]
+                self.assertEqual(unresolved, cert["unresolved"][i])
 
     def test_refinement(self):
         """Section 100 is a mesh experiment, with an enclosure only for N = 8."""

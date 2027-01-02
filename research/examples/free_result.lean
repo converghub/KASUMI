@@ -37,10 +37,12 @@ import medium_vf_taylor_chain
 import medium_rv_system
 import medium_rv_asynchronous
 import medium_rv_capacity
+import medium_gc_system
+import medium_gc_certificate
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
-The final results compare ordinary and regularized inertia. -/
+The last dichotomy concerns removal of a volumetric stress at fixed inertia. -/
 noncomputable section
 namespace Kasumi.FreeBoundary
 open Coupled hiding elastic
@@ -692,6 +694,33 @@ theorem heat_reversal {d : LoadModel} {c a κ β : ℝ} {F : ℝ → ℝ}
 
 end
 
+section
+open Medium Medium.Global
+
+/-- Two observations on regularized solutions decide existence for the
+original material law. Failure produces simultaneous witnesses. -/
+theorem material_dichotomy {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [CompleteSpace H] (S : Medium.System H) (safe : Protected S.L S.b)
+    {q : H} (hq : q ∈ Good S.L S.b.region) (v : H) {T : ℝ} (hT : 0 ≤ T) :
+    ((∃ x, Medium.Weak S q v T x) ↔ Global.Separated S q v T) ∧
+    (Global.Separated S q v T ↔ BoundedFamily S q v T) ∧
+    ((¬ ∃ x, Medium.Weak S q v T x) ↔
+      ∀ E : ℝ, ∀ δ > (0:ℝ), ∃ ρ > (0:ℝ), ∀ r ∈ Ioc (0:ℝ) ρ,
+        ∃ x, Global.Motion (bulk S) r q v T x ∧ ∃ t ∈ Icc 0 T,
+          E < guard S.L S.b (x t).1 ∧ ∃ p ∈ S.b.region, vol S.L (x t).1 p < δ) := by
+  refine ⟨margin_iff hq hT,⟨separated_bounded hq,fun hb =>
+    (margin_iff hq hT).mp ((original_iff safe hq hT).mpr hb)⟩,
+    fun hn E _ hd => joint_failure safe hq hT hn E hd,?_⟩
+  intro hf he
+  obtain ⟨M,hm⟩ := (original_iff safe hq hT).mp he
+  obtain ⟨ρ,hρ,h⟩ := hf M 1 one_pos
+  obtain ⟨r,hr,x,hx,hu⟩ := hm ρ hρ
+  obtain ⟨y,hy,t,ht,hg,_⟩ := h r hr
+  rw [motion_unique hy hx ht] at hg
+  exact not_le_of_gt hg (hu t ht)
+
+end
+
 end Kasumi.FreeBoundary
 end
 #print axioms Kasumi.FreeBoundary.must_change
@@ -726,3 +755,4 @@ end
 #print axioms Kasumi.FreeBoundary.radial_continuum
 #print axioms Kasumi.FreeBoundary.shock_vortex
 #print axioms Kasumi.FreeBoundary.heat_reversal
+#print axioms Kasumi.FreeBoundary.material_dichotomy
