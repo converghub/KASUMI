@@ -51,7 +51,7 @@ open output/Kasumi-CAE.app
 
 ## 外圧を変えて気液面を動かす
 
-[断面と時系列を開く](../research/records/free_result/feedback.html)には HTML を保存してブラウザで開きます。**加圧**と**減圧**を切り替え、時刻1で外圧が元に戻った後の中心圧と液面を比較できます。断面を押すとセルの熱力学圧力、粘性を含む有効圧、体積を表示します。「絶対誤差上限」は、標準条件の解が取り得る範囲を使った保守的な値です。
+[断面と時系列を開く](../research/records/free_result/feedback.html)には HTML を保存してブラウザで開きます。**加圧**と**減圧**を切り替え、時刻1で外圧が元に戻った後の中心圧と液面を比較できます。断面を押すとセルの熱力学圧力、粘性を含む有効圧、体積を表示します。絶対誤差は同じ8セルの解を区間計算で囲った上限です。外圧から得る先験評価も画面下部に残しています。
 
 `kasumi-cae` で `make setup` を実行してから、次のように再現できます。
 
@@ -61,6 +61,19 @@ build/runtime/bin/python -m solvers.feedback_certificate < build/feedback/feedba
 build/runtime/bin/python -m solvers.feedback_view
 open build/feedback/index.html
 ```
+
+### 保存時刻の間を区間で照会する
+
+`solvers.feedback_view` は高精度で解き直した2ケースの係数と誤差上限を `build/feedback` に保存します。最初の生成に時間がかかります。以下はその後の照会で、積分の再実行はありません。
+
+```sh
+build/runtime/bin/python -m solvers.feedback_verified --out build/feedback --at 35/32
+```
+
+- `--at` は時刻0〜2の分数または有限小数です。出力の `interval` は整数の下限と上限で、どちらも `ticks`（10²⁰）で割った値を使います。`Q,H,K,p,P` は軸側から各8セル、`radius` は気液面半径、`bulk,drag,liquid,solid,slip` は5種類の累積熱です。
+- 加圧時の中心セルの `p` は時刻35/32に [2.35486690615252563732, 2.35486690615252563742] に入ります。33時点をつないだ直線との差は0.0268788以上です。画面では保存値・直線補間・区間多項式の上限を別々に示します。
+- 区間ごとの有理係数は `feedback_polynomials.json`、振幅と係数と上限の照合に使うダイジェストは `feedback_verified.json` にあります。前者はローカルで再生成します。時刻照会にはPythonの有理数演算を使います。
+- 標準の8セルで外圧振幅が3/5と−3/10の場合に限定します。区間伝播の定理はLeanで証明済みです。係数生成と各区間の数値検査はPythonとArbを信頼します。[数表の条件と限界](../research/records/free_result/README.md#発熱の履歴と時刻補間の誤差)も参照してください。
 
 ### 任意の時刻歴と初期状態で走らせる
 

@@ -81,7 +81,9 @@ class FeedbackCertificate(unittest.TestCase):
             (self.root / "feedback_certificate.json").read_bytes(),
             encode(self.report).encode(),
         )
-        html = render(self.record)
+        html = render(
+            self.record, json.loads((self.root / "feedback_verified.json").read_bytes())
+        )
         self.assertEqual((self.root / "feedback.html").read_bytes(), html.encode())
         self.assertNotIn("http", html)
         embedded = html.split('id="data" type="application/json">', 1)[1].split(

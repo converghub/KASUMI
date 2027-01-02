@@ -6,3 +6,4 @@ netgen-occt==7.8.1
 shapely==2.2.0
 trimesh==5.2.6
 rtree==1.4.1
+python-flint==0.8.0

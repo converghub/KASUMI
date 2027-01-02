@@ -28,6 +28,12 @@ import medium_ann_optimum
 import medium_ann_record
 import medium_ann_heatrecord
 import medium_fb_system
+import medium_vf_radial
+import medium_vf_grid_energy
+import medium_vf_particles
+import medium_vf_shock_entropy
+import medium_vf_history_link
+import medium_vf_taylor_chain
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -564,6 +570,85 @@ theorem pulse_experiment (n : ℕ) {a : ℝ} (ha : -1 < a) :
   have path := hx.allTime T (ht.1.trans ht.2)
   exact ⟨caps ha hT path ht,reading_error ha hT path ht⟩
 
+/-- Substituting the endpoint excess in the five-channel mechanical
+balance incurs exactly the signed history integral shown here. -/
+theorem corrected_balance {n : ℕ} {S : Feedback.Model n} {z : Phase n}
+    {β s b : ℝ} {x : ℝ → Phase n} (hx : Evolution S z β s x) (hb : 0 ≤ b) :
+    Feedback.mechanical S β s b (x b) - Feedback.mechanical S β s 0 z +
+      (∫ t in (0:ℝ)..b, Feedback.compression (x t)) +
+      ((∑ i, (Feedback.K (x b) i - Feedback.K z i) / Feedback.V (x b) i) +
+        spent S x b b + β*s^2*b) =
+    (∫ t in (0:ℝ)..b, input S β s t (x t)) +
+      ∑ i, ∫ t in (0:ℝ)..b, (Feedback.V (x t) i / Feedback.V (x b) i - 1) *
+        HeatPath.source S x i t := by
+  rw [← HeatPath.cell_bias hx hb,← hx.ledger b hb]
+  ring
+
+open Feedback.Radial Filter
+
+/-- The same exterior load drives the continuum and every mesh. -/
+theorem radial_continuum {d : LoadModel} {c a κ β : ℝ} {F : ℝ → ℝ}
+    (hd : ShellPositive d) (hb : 0 < d.b) (hc : 0 < c) (ha : c/2 < a) (hk : 0 ≤ κ)
+    (hβ : 0 ≤ β) (hF : Differentiable ℝ F) (s : ℝ) :
+    (∀ t : ℝ, 0 ≤ t →
+      (∀ X Y Z, X^2 + Y^2 ≤ Radial.scale c t → GasPoint c a κ F t X Y Z) ∧
+      (∀ X Y, X^2 + Y^2 = Radial.scale c t → GasWall c a κ t X Y) ∧
+      (∃ T U, LoadBalance d (Radial.scale c t) (c*t) c (effective c a κ t (1/2))
+        (effective c a κ t (1/2) - Radial.exterior d c a κ t) T U ∧
+        ShellLocal d (Radial.scale c) (fun u => c*u) t c T U ∧
+        SleeveLaws d (Radial.scale c t) β s t) ∧
+      HasDerivAt (continuousMechanical d c a κ β s F)
+        (-Radial.exterior d c a κ t*(c*t)+β*s*(sleeveSpeed d β s t+s)-gasCompression c a κ t -
+          ∑ i, powers d c κ β s t i) t) ∧
+    (∀ n : ℕ, let S := Radial.model n hd hb hc hk a
+      let z := Radial.sample n c a κ
+      Evolution S (z 0) β s z ∧ (∀ y, Evolution S (z 0) β s y → EqOn y z (Ici 0)) ∧
+      (∀ t i, accumulated S β s z t i = ∫ r in (0:ℝ)..t, powers d c κ β s r i) ∧
+      (∀ t, Feedback.inside (z t) + (∑ i, Feedback.kinetic S (z t) i) +
+        (∫ x in (0:ℝ)..(1/2), (F x)^2/2) = gasTotal c a κ F t - c*Radial.step n/4) ∧
+      |Feedback.pressure S (z 0) 0 - effective c a κ 0 0| = c*Radial.step n) ∧
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ t x : ℝ, x ∈ Icc 0 (1/2:ℝ) →
+      ∃ i : Fin (n+1), x ∈ Icc (node i - Radial.step n) (node i) ∧
+      |Feedback.pressure (Radial.model n hd hb hc hk a) (Radial.sample n c a κ t) i -
+        effective c a κ t x| < ε) := by
+  refine ⟨fun t ht => ⟨fun _ _ Z h => gas_point hc ha hk hF ht h Z,
+    fun _ _ h => gas_wall hc a κ t h, continuous_contact hd hb hc a κ β s t,
+    continuous_mechanical_rate hd hc hF.continuous a κ β s t⟩,?_,?_⟩
+  · intro n
+    obtain ⟨he,hu⟩ := sample_unique n hd hb hc ha hk hβ s
+    exact ⟨he,hu,sample_accumulated n hd hb hc hk a β s,
+      sample_total n hd hb hc hk hF.continuous a,(sample_error_sharp hd hb hc hk a n).1⟩
+  · intro ε hε
+    filter_upwards [sample_limit hd hb hc hk a ε hε] with n hn
+    intro t x hx
+    obtain ⟨i,hi,_,_,hp,_⟩ := hn t x hx
+    exact ⟨i,hi,hp⟩
+
+open Feedback.Shock
+
+/-- The transported shear, the material geometry, the two heat
+measures and the entropy flux use the very same normal speed and physical coordinate. -/
+theorem shock_vortex {M κ : ℝ} {F : Profile2} (hM : 1 < M) (hκ : 0 < κ)
+    (hf : Shock.Regular F) (hc : Continuous (fun p : ℝ × ℝ => F p.1 p.2)) :
+    (∀ t x y z, Conservation hM hκ (Shock.axial hM hκ F) t x y z) ∧
+    (∀ t (A : Set Triple), Function.Bijective (deform hM hκ F t) ∧
+      deform hM hκ F t '' frontier A = frontier (deform hM hκ F t '' A)) ∧
+    (∀ a y, let w := -deriv (fun b => F b y) a / M
+      Tendsto (fun t => -(deriv (fun r => Shock.axial hM hκ F t r y)
+        (Shock.position M κ (a+t)))) atTop (𝓝 (w / Shock.down M))) ∧
+    (0 < bulkPower M ∧ bulkPower M < Reaction.heat (incident M)) ∧
+    (∀ (φ : ℝ → ℝ) (B : ℝ), Continuous φ → (∀ x, |φ x| ≤ B) →
+      Tendsto (fun k => ∫ x, φ x * spatialDensity hM k id x)
+        (𝓝[>] 0) (𝓝 (φ 0 * bulkPower M)) ∧
+      Tendsto (fun k => ∫ x, φ x * spatialDensity hM k (fun _ => Shock.down M) x)
+        (𝓝[>] 0) (𝓝 (φ 0 * Reaction.heat (incident M))) ∧
+      Tendsto (fun k => ∫ x, φ x * spatialDensity hM k (Shock.adiabatic M) x)
+        (𝓝[>] 0) (𝓝 (φ 0 * entropyMass M))) :=
+  ⟨fun t x y => conserved hM hκ (Shock.transport hM hκ hf t x y),
+    surfaces hM hκ hc,fun a y => (curl_jump hM hκ hf a y).2,
+    bulk_strict hM,fun _ _ h b => ⟨(spatial_deltas hM h b).1,
+      (spatial_deltas hM h b).2,entropy_delta hM h b⟩⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -596,3 +681,6 @@ end
 #print axioms Kasumi.FreeBoundary.certified_ring
 #print axioms Kasumi.FreeBoundary.pressure_feedback
 #print axioms Kasumi.FreeBoundary.pulse_experiment
+#print axioms Kasumi.FreeBoundary.corrected_balance
+#print axioms Kasumi.FreeBoundary.radial_continuum
+#print axioms Kasumi.FreeBoundary.shock_vortex

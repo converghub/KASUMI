@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][Sections 64–73 join a cylindrical shock to liquid and solid. Sections 74–80 prescribe the outer load and prove a unique global response with a finite number of gas cells.]
+#lead[Main result.][A gas layer exchanges work with liquid and solid. Sections 81–92 give a sharp mesh error, distinguish two measures of shock heating and bound the time error for two pressure pulses.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -1867,3 +1867,261 @@ The last column bounds the error of the stored final radius. Python interprets b
 On eight cells, the largest absolute difference between 1024-step RK4 and a separate DOP853 implementation was about $2.37 times 10^(-9)$ across the sampled state vectors, works, compression and heats. The maximum absolute energy-balance residual was below $5.71 times 10^(-12)$. Neither quantity proves the trajectory error.
 
 With 90 cells the same time step gave a residual of $0.271$ despite positive volumes. The solver now rejects this run. At 2048 and 4096 steps the squared wall radius at $t=1/2$ agrees to ten decimal places at $0.9464945886$. Such time refinement still leaves the error of the gas model unresolved.
+
+#set text(size:12.5pt)
+#set par(leading:10.8pt,spacing:11.4pt)
+#show math.equation: set text(size:11.9pt)
+#sc(81, [An accelerating gas continuum])
+A small mechanical residual leaves two questions unanswered. How close is the gas field to a continuum solution? And how much of a measured increase in internal energy was produced as heat? We first give a continuum example for which both questions have exact answers.
+
+== A family with nonzero radial acceleration
+Use Cartesian position $(X,Y,Z)$, constants $c>0$, $a>c/2$, $kappa >= 0$ and $t>=0$. The gas occupies $X^2+Y^2 <= S(t)$, where
+$ S=1+c t^2, quad x=(X^2+Y^2)/(2S), quad K(t,x)=a-c x+4 kappa c^2 t^3/3. $
+The field is independent of $Z$. For any differentiable scalar function $F$ the density, velocity, specific internal energy and pressures are
+$ rho=1/S, quad u=(c t X/S,c t Y/S,F(x)), quad e=K/S, $
+$ p=rho e, quad P=p-kappa "div" u=K/S^2-2 kappa c t/S. $
+The ratio of specific heats is two. Only volume viscosity enters the stress. The material derivative of $x$ vanishes. The acceleration of $(X,Y)$ is $c (X,Y)/S^2$, exactly the acceleration due to $-nabla P/rho$. The curl is $F'(x)(Y,-X,0)/S$, which may be nonzero away from the axis.
+
+#lead[Local balances.][Lean checks mass, three components of momentum and total energy in Cartesian coordinates, including the axis. The internal power per unit volume splits as $-p "div" u + kappa ("div" u)^2$.]
+The normal gas velocity at the wall is $c t/sqrt(S)$. The tangential trace $F(1/2)$ is free. There is no tangential traction in this gas model.
+#verified("gas_point", "gas_conservation", "gas_transport", "gas_curl", "gas_wall")
+#tight[#ref(19)[T. C. Sideris, #link("https://arxiv.org/abs/1512.03288")[affine motion of ideal fluids in vacuum]. Here the contact traction can be nonzero, axial shear need not be affine and the shell has inertia.]]
+
+#sc(82, [One load for every mesh])
+Couple the gas to the incompressible liquid and elastic solid of Section 75. Use the same positive geometry, densities and shear modulus. At a material label $y$ in the two layers the radius is $sqrt(S+2y)$. The common interface has squared radius $Q=S$, radial variable $H=c t$ and $dot(H)=c$.
+
+== Specifying the load
+Let $I$ and $J$ denote the exact shell inertia and resistance in the load equation. Apply the exterior pressure
+$ p_e (t)=P(t,1/2)-I(S)c-J(S,c t). $
+This signed input realizes the motion. There is no constraint forcing compressive contact. For $c=a=kappa=t=1$ the thermodynamic pressure at the wall is $11/24$ while the effective pressure is $-13/24$. The example would require a different boundary law if tensile traction caused separation.
+
+== A continuum balance with five mechanisms
+Use energy per unit angle and axial length. With $r^2=X^2+Y^2$, the substitution $r thin d r=S thin d x$ gives the gas internal and total energies
+$ U=(a/2-c/8+2 kappa c^2 t^3/3)/S, $
+$ E_g=U+c^2 t^2/(8S)+integral_0^(1/2) F(x)^2/2 dif x. $
+The gas power is $-c t P(t,1/2)$. Its opposite acts on the wet side. Write $C$ for the integral of $-p "div" u$, and use $M$ for gas kinetic energy plus shell storage and sleeve kinetic energy. Then
+$ dot(M) + C + sum_(i=1)^5 B_i = -p_e c t + beta s (u_s+s). $
+Here $B_1=2 kappa c^2 t^2/S$. The other terms are the drag, liquid viscosity, solid viscosity and external slip rates in Section 76. The sleeve speed $u_s$ follows the prescribed axial drive.
+#verified("gas_radial_integral", "gas_total_rate", "continuous_contact", "continuous_mechanical_rate")
+
+#sc(83, [A constant energy defect])
+For every integer $N>=1$, set $Delta=1/(2N)$ and $x_i=i Delta$ for $1<=i<=N$. Give each interior face mass $Delta$ and the wall zero extra mass. Use the same $p_e$ and $kappa$ for every mesh. The following samples solve the finite system of Section 74 exactly.
+$ Q_i=2 x_i S, quad H_i=2 c t x_i, quad K_i=Delta^2 K(t,x_i). $
+#lead[Continuum to mesh.][This is the unique forward solution of the finite system with these initial data. Linear reconstruction in the material coordinate gives the exact $Q$ and $H$. The interface and all five accumulated heats agree for every $N$.]
+== An error that the balance cannot detect
+Within a cell use the pressure at its outer face. At $x in [x_i-Delta,x_i]$ both thermodynamic and effective pressure errors have magnitude
+$ c(x_i-x)/S^2 <= c/(2N). $
+The bound is attained at the axis at time zero. It gives uniform convergence on the entire forward half-line. The cell internal and interior radial kinetic energies use opposite quadrature endpoints.
+#table(columns:(1.65fr,1fr,1fr),inset:5pt,align:(left,right,right),
+  [*Gas quantity*],[*Continuum*],[*Mesh minus exact*],
+  [Internal],[$U$],[$-c Delta/(4S)$],
+  [Radial kinetic],[$c^2 t^2/(8S)$],[$-c^2 t^2 Delta/(4S)$],
+  [Sum],[$U+c^2 t^2/(8S)$],[$-c/(8N)$],
+)
+#block(height:107pt,width:100%,[
+  #for (j,n) in (4,8).enumerate() {
+    let x = 30 + 223*j
+    let pt(r,y) = ((x+180*r)*1pt,(79 - 65*y)*1pt)
+    for k in (0,0.5,1) {
+      place(top+left,dx:(x - 19)*1pt,dy:(74 - 65*k)*1pt,mini(str(k)))
+      place(top+left,line(start:pt(0,k),end:pt(1,k),stroke:.4pt+rule))
+    }
+    for i in range(n) {
+      let a = i/n
+      let b = (i+1)/n
+      place(top+left,line(start:pt(a,4/n),end:pt(b,0),stroke:1.4pt+teal))
+      let (u,v) = pt(a,4/n)
+      place(top+left,dx:u - 1.6pt,dy:v - 1.6pt,circle(radius:1.6pt,fill:rust))
+    }
+    place(top+left,dx:x*1pt,dy:82pt,mini("Axis"))
+    place(top+left,dx:x*1pt+70pt,dy:82pt,mini(str(n)+" cells"))
+    place(top+left,dx:x*1pt+163pt,dy:82pt,mini("Wall"))
+  }
+])
+#caption[Figure 12.][Absolute pressure error divided by $c/8$, at $t=0$. The horizontal axis is $2x$. The maximum halves on refinement even though every mesh has exact wall motion.]
+The bias is constant, hence invisible to a time derivative or an energy increment. Both totals include the same analytic axial integral when shear is present. The finite state carries no axial samples. For $F(x)=x$ omitting this integral would lose another $1/48$, even in the limit. The calculation proves convergence for the chosen load and initial profiles.
+#verified("radial_continuum", "sample_limit", "sample_error_sharp", "sample_total", "sample_accumulated")
+
+#sc(84, [Resolving the shock layer])
+We now use a planar front in its rest frame. The upstream density and sound speed are one, the upstream pressure is $1/2$ and the incident normal Mach number $M$ is any real number greater than one. The stress uses the same gas law as Section 81 with $kappa>0$.
+== A material clock
+Let $r$ be time along a particle, measured from the middle of its compression. Its specific volume $v$, downstream value $d$ and internal energy are
+$ d=(M^2+2)/(3M^2), quad v(r)=d+(1-d)/(1+exp((M^2-1)r/kappa)), $
+$ e(v)=1/2+(1-v)/2+M^2 (1-v)^2/2. $
+Writing $A(v)=v e(v)$, the derivative of $A$ with respect to $v$ is $3M^2(v-1)(v-d)/2=kappa v'$. It follows that
+$ p=e/v, quad P=p-kappa v'/v=1/2+M^2(1-v), $
+$ d/(d r) A(v(r))=kappa (v')^2. $
+The normal speed $M v$ and mass flux $M$ give the same two far states as the corresponding ideal jump.
+== From time to distance
+The map $X(r)=integral_0^r M v(s) dif s$ has derivative between $M d$ and $M$. This gives a global inverse $R$ with $R'(x)=1/(M v(R(x)))$. In space the divergence is $v'/v$. Integrating local power over distance therefore introduces a factor $M v$ even when the front is very thin.
+#verified("traction_eq", "heating_rate", "downstream_state", "position_bijective", "travel_rate")
+#tight[#ref(20)[B. M. Johnson, #link("https://arxiv.org/abs/1305.7132")[analytical shock solutions at large and small Prandtl number]. Exact viscous profiles have precedents. We compare measures on one profile without heat conduction.]]
+
+#sc(85, [Shear and transported surfaces])
+Fix $M,kappa$ as in Section 84. Take an axial profile $F(a,y)$, continuous jointly and differentiable in each variable. The three components of the velocity at $(x,y,z)$ are
+$ u=(M v(R(x)),0,W), quad W=F(R(x)-t,y). $
+Since $R'(x) u_1=1$, axial velocity is transported without any change along a trajectory. The axial kinetic-energy flux contributes $M W^2/2$ to the normal energy current. Its time derivative in the energy density cancels the spatial derivative of this extra current. Lean checks all five conservation equations.
+
+== Tracking a set without regularity assumptions
+At time zero write $a=R(x_0)$. The particle with initial coordinates $(x_0,y,z_0)$ moves to
+$ Phi_t (x_0,y,z_0)=(X(a+t),y,z_0+t F(a,y)). $
+The first coordinate fixes $a$ uniquely. Subtraction recovers the initial axial position. Lean proves uniqueness of trajectories and constructs a homeomorphism carrying the frontier of every set $B subset RR^3$ onto the frontier of $Phi_t (B)$. The marker can be curved or disconnected. Its motion adds no traction, mass or surface energy.
+#lead[Vorticity along one particle.][The normal component is $partial_y F$. The transverse component is $-partial_a F/(M v(a+t))$. Thus its downstream limit is the upstream limit divided by $d$. For $M=2$ the amplification factor is two.]
+This mechanism transports an arbitrary axial shear through a plane layer. It leaves the pressure profile unchanged. It cannot predict the distortion of a shock by an incident three-dimensional vortex. In particular the curved marker is a surface in a single gas, separate from the loaded material interfaces in Section 82.
+#verified("conserved", "particle", "particle_unique", "surfaces", "curl_at", "curl_jump")
+
+#sc(86, [Two heat measures and one entropy jump])
+There are three distinct questions about the same fluid crossing the shock. What viscous heat was released? How much warmer is the downstream gas than an isentropic compression would predict? How much entropy was generated? Set $D=kappa ("div" u)^2$ and take specific heat at constant volume equal to one.
+#table(columns:(1.27fr,0.74fr,1.38fr,0.63fr),inset:4pt,align:(left,center,center,right),
+  [*Diagnostic*],[*Density*],[*Integral over $x$*],[$M=2$],
+  [Viscous heat],[$D$],[$B$],[0.341117],
+  [Energy excess],[$D v/d$],[$J=M (A(d)-A(1))/d$],[0.500000],
+  [Entropy],[$D/e$],[$M log(A(d)/A(1))$],[0.446287],
+)
+$ B=(3 M^3)/2 ((1-d^2)/2 +d log d), quad J=2(M^2-1)^3/(9 M (M^2+2)). $
+The primitive of $kappa (v')^2/v$ in material time reduces to an elementary function of $v$. Weighting each contribution by $v/d$ accounts for further compression. The entropy calculation integrates the logarithmic derivative of $A$. Entropy has different units from either energy.
+#block(height:127pt,width:100%,[
+  #let pt(k,y) = ((28+3.2*k)*1pt,(99 - 151*y)*1pt)
+  #let val(k,w) = {
+    let z = calc.exp(3*(k/30 - 2))
+    let v = .5+.5/(1+z)
+    let dv = 1.5*z/(1+z)/(1+z)
+    2*dv*dv/w(v)
+  }
+  #for y in (0,0.2,0.4,0.6) {
+    place(top+left,line(start:pt(0,y),end:pt(120,y),stroke:.45pt+rule))
+    place(top+left,dx:8pt,dy:(94 - 151*y)*1pt,mini(str(y)))
+  }
+  #for i in (-2,-1,0,1,2) {
+    place(top+left,dx:(216 + 96*i)*1pt,dy:102pt,mini(str(i)))
+  }
+  #for (col,w) in ((rust,v=>0.5),(teal,v=>v)) {
+    for k in range(120) {
+      place(top+left,line(start:pt(k,val(k,w)),end:pt(k+1,val(k+1,w)),stroke:1.6pt+col))
+    }
+  }
+  #place(top+left,dx:42pt,dy:17pt,text(size:9pt,fill:rust)[Downstream weighting])
+  #place(top+left,dx:303pt,dy:46pt,text(size:9pt,fill:teal)[Local heating])
+])
+#caption[Figure 13.][Power density in material time $r$, with $M=2$ and $kappa=1$. Multiplication by $M v$ converts each spatial density to this coordinate. The area between the curves is approximately 0.158883.]
+#lead[Three limits.][For any bounded continuous test function $phi$, each density integrated against $phi(x)$ tends to its tabulated mass times $phi(0)$ as $kappa$ decreases to zero. The strict inequality $0<B<J$ holds for every $M>1$.]
+Indeed $X_k (k r)=k X_1 (r)$ for viscosity $k>0$. After rescaling, each integral has the fixed integrable weight at viscosity one. Dominated convergence gives the limit. The entropy mass times $t^3$ also equals the entropy flux jump at the moving front used earlier. This last equality matches fluxes. It does not turn the steady layer into an accelerating solution.
+#verified("shock_vortex", "whole_layer", "bulk_strict", "spatial_deltas", "entropy_delta", "entropy_flux_match")
+
+#sc(87, [Heating along any material path])
+The discrepancy in Section 86 also occurs away from shocks. Follow a material parcel from $a$ to $b$ with positive specific volume $v$, its rate $v'$, specific internal energy $e$ and continuous specific heating power $q$. Assume the calorically perfect gas law with $g=gamma-1$ and the first law
+$ e'=q-g e v'/v. $
+The result allows both signs of $q$ and any differentiable volume history. No spatial symmetry or velocity bound occurs in this argument.
+#lead[Weighted heat identity.][Define $w(t)=(v(t)/v(b))^g$. The energy in excess of reversible compression from the same initial state is
+$ J=e(b)-w(a)e(a)=integral_a^b w(t) q(t) dif t. $
+Thus $J-integral_a^b q(t) dif t=integral_a^b (w(t)-1) q(t) dif t$.]
+#proof[Differentiating $w e$ cancels the mechanical compression term exactly. The positive volume keeps the real power differentiable. Integrate the remaining continuous derivative on the closed interval.]
+== Bounds from a volume range
+For $q>=0$ and measured bounds $0<l<=w<=u$, the actual heating lies in $[J/u,J/l]$. In pure compression with $g>0$, $w>=1$ and $J$ overstates or equals the generated heat. In expansion the inequality reverses. With compression followed by expansion, the timing of the heating matters.
+== Two direct applications
+On the shock profile use $g=1$ and $q=kappa (v')^2/v$. For a moving gas cell use the extensive version with $v=V_i$, $e=K_i/V_i$ and $q_i=kappa_i D_i^2/V_i$. Lean derives the first law in both settings. The latter applies to every forward evolution in Section 77.
+#verified("history_identity", "history_gap", "history_bounds", "layer_first_law", "cell_first_law")
+
+#sc(88, [A sign change after release])
+Replace the gas term in the five-channel balance by the endpoint quantity $J(t)=sum_i (K_i (t)-K_i (0))/V_i (t)$. Let $B_g$ denote cumulative gas viscous heat on this page. The resulting excess on the left of the balance is
+$ b(t)=J(t)-B_g (t)=sum_i integral_0^t (V_i (r)/V_i (t)-1) q_i (r) dif r, $
+$ b'(t)=-sum_i (K_i (t)-K_i (0)) D_i (t)/V_i (t)^2. $
+The other four heat terms are unchanged. The difference represents mechanical work on energy that was generated earlier.
+#block(height:124pt,width:100%,[
+  #for (j,case) in runs.enumerate() {
+    let x = 29 + 221*j
+    let lim = if j==0 {0.0006} else {0.00015}
+    let zero = (1.3783531751,1.5589647489).at(j)
+    let pt(i,b) = ((x+5.8*i)*1pt,(55 - 45*b/lim)*1pt)
+    for k in (-1,0,1) {
+      place(top+left,dx:x*1pt,dy:(55 - 45*k)*1pt,line(length:185.6pt,stroke:0.5pt+rule))
+      place(top+left,dx:(x - 23)*1pt,dy:(50 - 45*k)*1pt,mini(str(calc.round(k*lim*1000000))))
+    }
+    place(top+left,line(start:pt(zero*16,lim),end:pt(zero*16,-lim),stroke:(paint:grey,thickness:.6pt,dash:"dashed")))
+    for (i,r) in case.rows.enumerate() {
+      let b = -r.heat.bulk
+      for h in range(8) {
+        let l = if h==0 {0} else {r.Q.at(h - 1)}
+        b += 2*(r.K.at(h) - 1/256)/(r.Q.at(h) - l)
+      }
+      let (u,w)=pt(i,b)
+      place(top+left,dx:u - 2pt,dy:w - 2pt,circle(radius:2pt,fill:if b>0 {rust} else {teal}))
+    }
+    for i in (0,8,16,24,32) {
+      place(top+left,dx:(x+5.8*i - 4)*1pt,dy:102pt,mini(str(i/16)))
+    }
+  }
+])
+#caption[Figure 14.][The two pulse experiments, in the order used in Figure 11. Dots show $10^6 b$ from the stored states. Dashed lines mark interval estimates of the crossing. Vertical scales differ.]
+#table(columns:(1fr,1fr,1fr,2.2fr),inset:4pt,align:(left,right,right,center),
+  [*Load*],[$10^6 b(1)$],[$10^6 b(2)$],[*Zero in the interval $[1,2]$*],
+  [$+60%$],[125.059],[$-597.234$],[$[1.3783531751457,1.3783531751459]$],
+  [$-30%$],[$-11.754$],[127.651],[$[1.5589647489098,1.5589647489100]$],
+)
+After release each run has exactly one crossing. On each time step, interval evaluation either excludes zero or proves strict monotonicity. In the latter case endpoint signs decide existence. On the crossing step we bisect 38 times. Lean proves the rate and the criterion. Section 89 describes the external computation supplying the inequalities.
+#verified("corrected_balance", "bias_value", "bias_rate", "bias_crossing")
+
+#sc(89, [Bounding a full time interval])
+Each run uses the exact rational constants of the standard model. The state consists of eight values each of $Q,H,K$ and four integrated powers. The remaining slip integral is $3t/16$. Compression and exterior work follow from the energy balances. No auxiliary solution enters the enclosure.
+== A check before a step
+On a slab of length $h$ set $theta=(t-t_0)/h$. Given the initial box $[p,q]$, enclose the scaled right-hand side $h f$ by $[a,b]$ on a tentative box $[l,u]$ for the full slab. Require, component by component,
+$ l<p+min(0,a), quad q+max(0,b)<u. $
+If any component first reached a face, the mean value theorem up to that contact would put it strictly inside. In the implementation every accepted box also has strictly positive volumes, gas invariants and shell inertia. Failure to enclose any step stops the calculation.
+
+== Normalized coefficients
+Let $A_0$ be one component and $A_k'=(k+1)A_(k+1)$ in normalized time. Only the open interval needs these derivative relations. Lower and upper bounds on $A_k (0)$ for $k<m$, together with bounds on $A_m$ throughout the slab, enclose $A_0(theta)$ between the two corresponding polynomials for $0<=theta<=1$. Lean proves the comparison by downward induction and propagates it over any finite sequence of steps.
+#lead[Scope of verification.][Lean proves these implications. Python evaluates the recurrences using Arb at 512-bit working precision. The coefficient code, ball operations, numerical inequalities and saved bits are outside the Lean kernel.]
+The pulse has a change of analytic branch at $t=1$. No Taylor step straddles the switch. Each closed slab uses its own analytic extension, even at the common endpoint.
+#verified("tube_strict", "taylor_enclosure", "taylor_nodes", "taylor_dense", "taylor_reading_error")
+
+#sc(90, [What survives time sampling?])
+Compare the 1024-step RK4 run to enclosures of the same eight-cell differential system. The independent enclosure uses 512 time steps, Taylor coefficients through order 41 and an interval coefficient of order 42 on each slab. The saved observations are interpreted as exact binary64 numbers. Each interval endpoint is rounded outwards on a lattice of spacing $10^(-20)$.
+#table(columns:(1.53fr,1fr,1fr,1fr),inset:4pt,align:(left,right,right,right),
+  [*Quantity*],[*Load*],[*Saved times*],[*Linear trace*],
+  [Wall radius],[$+60%$],[$2.63 times 10^(-11)$],[$0.000337$],
+  [Gas pressure],[$+60%$],[$5.37 times 10^(-9)$],[$0.02733$],
+  [Effective pressure],[$+60%$],[$5.32 times 10^(-9)$],[$0.02709$],
+  [Five heats, $ell_1$],[$+60%$],[$2.20 times 10^(-12)$],[$0.00001244$],
+  [Wall radius],[$-30%$],[$2.99 times 10^(-12)$],[$0.000164$],
+  [Gas pressure],[$-30%$],[$4.41 times 10^(-10)$],[$0.003358$],
+  [Effective pressure],[$-30%$],[$4.24 times 10^(-10)$],[$0.003285$],
+  [Five heats, $ell_1$],[$-30%$],[$1.24 times 10^(-13)$],[$0.000003133$],
+)
+#caption[Table.][Absolute upper bounds, maximized over the cells where applicable. The saved column covers 33 times. The trace column covers every time from zero to two for straight segments through the very same samples.]
+== How large is the interpolation error?
+Subtract the linear trace from the first two normalized coefficients before interval evaluation. For derived pressures and radius use first-order expansions with second-order remainder on the slab. The five-heat column bounds the sum of absolute deviations at the same time.
+#lead[A lower bound.][At $t=35/32$ the increased-load centre pressure differs from the displayed straight line by at least $0.0268788$. At $61/32$ the corresponding error for reduced load is at least $0.00329835$.]
+These lower bounds compare an enclosed pressure at a time node of the verifier with the exact rational value of the interpolant. Even an accurate set of saved readings can conceal a large excursion.
+
+#sc(91, [Time queries with integer coefficients])
+The verifier already computes the data needed to evaluate between frames. For each slab keep coefficients through degree 18 for every state component, pressure, radius and heat. Round each to an integer multiple of $delta=10^(-20)$. Drop trailing zeros.
+== A bound after storage
+Write $I_j$ for the ball containing the normalized initial coefficient, $C_j$ for the stored integer and $R_(19)$ for the ball containing the nineteenth coefficient on the entire slab. Since $0<=theta<=1$, a uniform absolute error bound for the stored polynomial is
+$ sum_(j=0)^18 sup_(x in I_j) abs(x-delta C_j)+sup_(x in R_(19)) abs(x). $
+We use the upper endpoint of interval arithmetic for this expression and round upwards. Each step is initialized from the higher order enclosure in Section 90. Errors from the stored polynomials do not feed back into integration.
+#table(columns:(1.8fr,1fr,1fr),inset:5pt,align:(left,right,right),
+  [*Maximum in ticks of $delta$*],[$+60%$],[$-30%$],
+  [Any of 40 gas readings],[5],[5],
+  [Wall radius],[4],[4],
+  [Any one heat],[4],[4],
+  [Five heats, $ell_1$],[15],[13],
+)
+== Evaluating a rational time
+Use exact rational Horner evaluation and expand by the stored error before rounding both endpoints outwards. At $35/32$ the centre pressure for the increased load is enclosed by
+$ [2.35486690615252563732,2.35486690615252563742]. $
+Each adjacent pair of polynomials need only agree within its error intervals. A checksum binds the coefficient blocks, the units, the error vector and the amplitude. The CAE tests compare the one-sided values at all 1,022 joins of the two runs.
+#tight[#ref(21)[See #link("https://www.cs.toronto.edu/pub/reports/na/Taylor_Models_ODES_2006.pdf")[On Taylor Model Based Integration of ODEs] for the validated integration method and #link("https://flintlib.org/doc/arb/elementary.html")[FLINT] for ball evaluation of elementary functions.]]
+
+#sc(92, [What the three results establish])
+The same pressure convention runs through the work. The gas has $p=rho e$ and normal traction corresponding to $P=p-kappa "div" u$. This permits direct comparison of local heating, energy excess and compression work. It does not identify all the solutions as one motion.
+#table(columns:(1fr,1.5fr,1.5fr),inset:5pt,
+  [*Problem*],[*Controlled inputs*],[*Conclusion*],
+  [Expanding cylinder],[Matched exterior load, arbitrary axial shear],[Exact continuum fields, sharp mesh error and a constant energy deficit],
+  [Planar shock],[Any normal $M>1$, axial shear and arbitrary material markers],[Transported vorticity and three concentrated measures],
+  [Pressure pulses],[Two prescribed loads, eight gas cells and continuous material layers],[Time enclosures, five heats and the sign of the endpoint bias],
+)
+== What was checked independently
+For two amplitudes and seven expansion points or one-sided extensions per amplitude, a second series implementation reconstructs the unsimplified material stresses. It checks the 28 differential equations through the order used in integration. A separate run with 480 steps and order 48 gave overlapping intervals at all 6,716 comparisons on 73 rational times per case. Both implementations use the same physical equations. Agreement is a check on the computation.
+== Limit of the result
+The pressure pulses have no proved continuum limit here. The planar layer does not deform a solid. No argument transfers the mesh estimate of Section 83 to an arbitrary moving shock. The shear is transported without changing the normal pressure. General three-dimensional feedback with a free interface, shock selection and deformable solid still needs a solution class, existence and stability estimates for that class, and a computable bound for the spatial residual.
+#lead[Practical consequence.][A reliable comparison must identify the heat observable, the spatial model and the time representation. Changing any of the three can change a result even with an exact energy balance.]

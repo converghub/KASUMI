@@ -51,11 +51,13 @@ check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
 check-records: setup
-	$(PY) -W error -m unittest tests.test_feedback tests.test_feedback_certificate
+	$(PY) -W error -m unittest tests.test_feedback tests.test_feedback_certificate tests.test_feedback_verified tests.test_feedback_series
 	$(PY) -W error -m solvers.feedback --out build/feedback-replay
 	cmp build/feedback-replay/feedback.json ../research/records/free_result/feedback.json
 	$(PY) -W error -m solvers.feedback_certificate < build/feedback-replay/feedback.json | cmp - ../research/records/free_result/feedback_certificate.json
 	$(PY) -W error -m solvers.feedback_view --out build/feedback-replay
+	cmp build/feedback-replay/feedback_verified.json ../research/records/free_result/feedback_verified.json
+	$(PY) -W error -m tests.check_feedback_polynomials build/feedback-replay
 	cmp build/feedback-replay/index.html ../research/records/free_result/feedback.html
 	$(PY) -W error -m unittest tests.test_annulus tests.test_annulus_load tests.test_annulus_view tests.test_annulus_certificate
 	$(PY) -W error -m solvers.annulus --out build/annulus-replay
