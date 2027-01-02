@@ -103,18 +103,16 @@ structure GasPoint (c a κ : ℝ) (F : ℝ → ℝ) (t X Y Z : ℝ) : Prop
   nonnegative : 0 ≤ κ * (gasDiv c F t X Y Z)^2
   conservation : GasConservation c a κ F t X Y Z
 
-theorem gas_point {c a κ : ℝ} {F : ℝ → ℝ} (hc : 0 < c) (ha : c/2 < a) (hk : 0 ≤ κ)
-    (hF : Differentiable ℝ F) {t X Y : ℝ} (ht : 0 ≤ t) (hxy : X^2 + Y^2 ≤ scale c t) (Z : ℝ) :
+theorem gas_point_on {c a κ : ℝ} {F : ℝ → ℝ} (hc : 0 < c) (hk : 0 ≤ κ)
+    (hF : Differentiable ℝ F) {t X Y : ℝ} (ha : c/2 < a+4*κ*c^2*t^3/3) (hxy : X^2 + Y^2 ≤ scale c t) (Z : ℝ) :
     GasPoint c a κ F t X Y Z := by
   have hs := scale_pos hc t
   have hx : label c t X Y ∈ Set.Icc (0:ℝ) (1/2) := by
     unfold label
     exact ⟨by positivity,(div_le_iff₀ (by positivity)).mpr (by linarith only [hxy])⟩
   have hi : 0 < invariant c a κ t (label c t X Y) := by
-    have h₁ : 0 < a - c*label c t X Y := by
-      linarith only [ha,mul_le_mul_of_nonneg_left hx.2 hc.le]
     unfold invariant
-    positivity
+    linarith only [ha,mul_le_mul_of_nonneg_left hx.2 hc.le]
   have h := gas_laws hc hF a κ t X Y Z
   obtain ⟨_,hp⟩ := gas_traction_rate hc a κ t X Y Z
   have hs' : gasTraction c a κ t X Y Z = gasP c a κ t X Y Z - κ * gasDiv c F t X Y Z := by
@@ -132,6 +130,11 @@ theorem gas_point {c a κ : ℝ} {F : ℝ → ℝ} (hc : 0 < c) (ha : c/2 < a) (
   · exact gas_conservation h (gas_rho_rate hc t X Y Z) (gas_u_rate hc t X Y Z)
       (gas_v_rate hc t X Y Z) (gas_w_rate hc hF t X Y Z) hp (gas_e_rate hc a κ t X Y Z)
 
+theorem gas_point {c a κ : ℝ} {F : ℝ → ℝ} (hc : 0 < c) (ha : c/2 < a) (hk : 0 ≤ κ)
+    (hF : Differentiable ℝ F) {t X Y : ℝ} (ht : 0 ≤ t) (hxy : X^2 + Y^2 ≤ scale c t) (Z : ℝ) :
+    GasPoint c a κ F t X Y Z := by
+  exact gas_point_on hc hk hF (ha.trans_le (le_add_of_nonneg_right (by positivity))) hxy Z
+
 end Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial
 end
 
@@ -141,4 +144,5 @@ end
 #print axioms Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_curl_ne
 #print axioms Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_transport
 #print axioms Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_laws
+#print axioms Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_point_on
 #print axioms Kasumi.FreeBoundary.Medium.Annulus.Feedback.Radial.gas_point

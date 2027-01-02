@@ -4,13 +4,15 @@
 
 ## 固体の加速、界面の初期条件と水面への反作用
 
-**発熱後の圧縮・膨張が、状態から逆算した熱量に及ぼす影響を証明しました。** [第81〜92節](output/pdf/free_result.pdf#page=81)で、[膨張する円筒の格子誤差](examples/free_result.lean#L590)、[平面衝撃波を通る渦と熱の集中](examples/free_result.lean#L631)、[8セルのパルス実験で誤差が反転する時刻](records/free_result/README.md#発熱の履歴と時刻補間の誤差)を扱います。これらは異なる条件の解です。
+**一度だけ一致する条件と、何度も一致し得る条件を分けました。** [第93〜104節](output/pdf/free_result.pdf#page=93)では気体の断熱変化を差し引いたエネルギーと、実際の累積発熱を比較します。[外圧を運動に合わせた円筒](examples/free_result.lean#L659)では、初期を除く一致時刻から体積の減少率が一意に決まり、任意の気体セル数で最大圧力誤差を計算できます。[一定発熱率で二次関数の体積履歴を持つ $n$ 粒子](examples/medium_rv_capacity.lean#L9)では一致回数の上限が $2n-1$ 回であり、任意の正整数 $n$ で達成できます。[逆算と零点の比較画面](records/free_result/rebound.html)では、別の外圧パルスを与えた8〜256セルの実験も比較できます。
 
-**外圧を先に指定し、有限個の気体セルと連続体の液体・固体が双方向に作用する円筒モデルで、全時刻の状態軌道の存在と一意性を証明しました。** [外圧の変化を比較](records/free_result/feedback.html)すると、同じ静止状態から気液面の動きと気体内部の圧力が分かれます。[第74〜80節](output/pdf/free_result.pdf#page=74)で任意の連続微分可能な外圧への[大域解](examples/free_result.lean#L550)と、指定パルスへの[半径・5熱の上限](records/free_result/README.md#外圧と気体の相互作用)を示します。気体体積粘性をモデル化した計算で、このパルスに対する気体の連続極限と一般の衝撃波問題は未証明です。
+**発熱後の圧縮・膨張が、状態から逆算した熱量に及ぼす影響を証明しました。** [第81〜92節](output/pdf/free_result.pdf#page=81)で、[膨張する円筒の格子誤差](examples/free_result.lean#L593)、[平面衝撃波を通る渦と熱の集中](examples/free_result.lean#L634)、[8セルのパルス実験で誤差が反転する時刻](records/free_result/README.md#発熱の履歴と時刻補間の誤差)を扱います。これらは異なる条件の解です。
 
-**相対マッハ数が1を超える任意の入射条件で、円筒状の衝撃波・液層・せん断変形する固体を接続しました。** [断面と応力計の位置を操作する](records/free_result/annulus.html)と、液体の抵抗熱と粘性熱を分けるときの最悪誤差が変わります。[最適な測定位置](examples/free_result.lean#L516)と、[マッハ2の保存値9個に対する保証](examples/free_result.lean#L528)をLeanで証明しました。[統合論文 第64〜73節](output/pdf/free_result.pdf#page=64) · [仮定・数値・残課題](records/free_result/README.md#円筒衝撃波と加熱の識別)
+**外圧を先に指定し、有限個の気体セルと連続体の液体・固体が双方向に作用する円筒モデルで、全時刻の状態軌道の存在と一意性を証明しました。** [外圧の変化を比較](records/free_result/feedback.html)すると、同じ静止状態から気液面の動きと気体内部の圧力が分かれます。[第74〜80節](output/pdf/free_result.pdf#page=74)で任意の連続微分可能な外圧への[大域解](examples/free_result.lean#L553)と、指定パルスへの[半径・5熱の上限](records/free_result/README.md#外圧と気体の相互作用)を示します。気体体積粘性をモデル化した計算で、このパルスに対する気体の連続極限と一般の衝撃波問題は未証明です。
 
-**加速する衝撃波から、液面と変形する棒まで一つの解でつなぎました。** [時間と観測点を動かす](records/free_result/driven.html)と、気体の圧力分布、渦度、棒の圧縮と熱量を追えます。[第55〜63節](output/pdf/free_result.pdf#page=55)では、相対法線マッハ数が1を超える任意の入力に対する[整合解の存在と下流の一意性](examples/free_result.lean#L459)、[マッハ2での場と5項の熱の誤差上限](examples/free_result.lean#L471)を証明しました。平面対称の軸方向運動と移流される横速度、設計した初期応力と構成係数を用います。[日本語解説と保証範囲](records/free_result/README.md#加速する衝撃波と変形する棒)
+**相対マッハ数が1を超える任意の入射条件で、円筒状の衝撃波・液層・せん断変形する固体を接続しました。** [断面と応力計の位置を操作する](records/free_result/annulus.html)と、液体の抵抗熱と粘性熱を分けるときの最悪誤差が変わります。[最適な測定位置](examples/free_result.lean#L519)と、[マッハ2の保存値9個に対する保証](examples/free_result.lean#L531)をLeanで証明しました。[統合論文 第64〜73節](output/pdf/free_result.pdf#page=64) · [仮定・数値・残課題](records/free_result/README.md#円筒衝撃波と加熱の識別)
+
+**加速する衝撃波から、液面と変形する棒まで一つの解でつなぎました。** [時間と観測点を動かす](records/free_result/driven.html)と、気体の圧力分布、渦度、棒の圧縮と熱量を追えます。[第55〜63節](output/pdf/free_result.pdf#page=55)では、相対法線マッハ数が1を超える任意の入力に対する[整合解の存在と下流の一意性](examples/free_result.lean#L462)、[マッハ2での場と5項の熱の誤差上限](examples/free_result.lean#L474)を証明しました。平面対称の軸方向運動と移流される横速度、設計した初期応力と構成係数を用います。[日本語解説と保証範囲](records/free_result/README.md#加速する衝撃波と変形する棒)
 
 **熱から仕事を受け取った固体が波を送り、衝撃波と水面を動かす平面三層解を構成しました。** [同じ計算の断面と5項の発熱](records/reaction_result/echo.html)では駆動の有無を比較できます。[統合定理](examples/reaction_result.lean#L326)と[誤差評価](records/reaction_result/README.md#格子から全粒子の誤差を評価する)は時刻1までの単一衝撃波を対象にしています。
 
@@ -48,7 +50,7 @@
 
 **表面の接触をどこまで許すかで、解が存在する期間が変わります。** 共通圧力の三次元モデルで初速度勾配に近傍条件を課し、加速を許した候補の中で存在期間と一意性を証明しました。初期の面間距離が2の二箱がそれぞれ速さ $U$ で向かい合うとき、一つの位置で速度が一つに決まる解の条件は $TU<1$ です。表面の接触を許し、接触を越えるときに両面中心で時空間 $C^1$ を要求すると $TU\le1$ です。一般のせん断弾性、衝撃波、熱を同時に含む存在・一意性は未解決です。
 
-[統合報告 全92ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L99) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
+[統合報告 全104ページ](output/pdf/free_result.pdf) · [証明の仮定と再現](records/free_result/README.md) · [二重せん断の格子と接触判定](records/free_result/horizon.html) · [主定理](examples/free_result.lean#L102) · [CAEの有理数出力をLeanで照合](examples/horizon_snapshot.lean) · [カーネル再検査記録](records/free_result/audit.txt)
 
 ## 連続体の存在・一意性と、格子からの誤差保証
 

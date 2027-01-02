@@ -18,6 +18,9 @@ moments: build/grid-moments.dylib
 build/grid-moments.dylib: solvers/coupled_moments.cpp
 	mkdir -p build
 	xcrun -sdk macosx clang++ -std=c++20 -O3 -Wall -Wextra -Werror -dynamiclib -mmacosx-version-min=14.0 $< -o $@
+build/pulse-refine.dylib: solvers/pulse_refine.cpp
+	mkdir -p build
+	xcrun -sdk macosx clang++ -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Werror -dynamiclib -mmacosx-version-min=14.0 $< -o $@
 setup: build/runtime/.ready
 build/runtime/.ready: requirements.txt
 	@mkdir -p build
@@ -50,7 +53,9 @@ check: all check-records check-simplex check-evidence
 check-evidence: setup
 	$(PY) -W error tests/check_evidence.py
 
-check-records: setup
+check-records: setup build/pulse-refine.dylib
+	$(PY) -W error -m solvers.pulse_refine | cmp - ../research/records/free_result/pulse_refine.json
+	$(PY) -W error -m solvers.rebound_view | cmp - ../research/records/free_result/rebound.html
 	$(PY) -W error -m unittest tests.test_feedback tests.test_feedback_certificate tests.test_feedback_verified tests.test_feedback_series
 	$(PY) -W error -m solvers.feedback --out build/feedback-replay
 	cmp build/feedback-replay/feedback.json ../research/records/free_result/feedback.json

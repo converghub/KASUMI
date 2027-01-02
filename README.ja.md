@@ -14,11 +14,13 @@ Apple Silicon 搭載の Mac、Xcode、Metal コンパイラ、uv がある環境
 
 ## 実際の加熱と数値計算の誤差を分ける
 
+[二つの熱量が一致する時刻から圧縮率を逆算する](research/records/free_result/rebound.html)。外圧を運動に合わせた円筒では、気体のセル数によらず一つの時刻で圧縮率が決まります。一方、一定の発熱率を持つ粒子が別々の時刻に膨張へ移る例では、初期を除く一致回数は [粒子数 $n$ に対して最大 $2n-1$ 回](research/examples/medium_rv_capacity.lean#L9)です。[第93〜104節](research/output/pdf/free_result.pdf#page=93)に適用条件と証明があります。HTMLを保存してブラウザで開くと、接点が二つの零点に分かれる例も確認できます。
+
 [気体の発熱を状態から逆算すると、誤差の符号が途中で変わります](research/records/free_result/README.md#発熱の履歴と時刻補間の誤差)。[時刻ごとの誤差を比較する](research/records/free_result/feedback.html)画面と、[任意の時刻を区間で照会する機能](kasumi-cae/README.md#保存時刻の間を区間で照会する)を追加しました。対象は標準8セルの加圧と減圧です。
 
-[外圧を変えて気液面と内部圧力を比較する](research/records/free_result/feedback.html)。気体を半径方向に分割し、連続体の液層と弾性体に接続しました。正の任意の有限セル数と連続微分可能な外圧で、[状態軌道の全時刻での存在と一意性](research/examples/free_result.lean#L550)を証明しました。[第74〜80節](research/output/pdf/free_result.pdf#page=74)では指定のパルスに対し、参照解なしで半径と5種類の累積熱を囲えます。ここでの気体発熱は体積粘性によるものです。[条件を変えて試す](kasumi-cae/README.md#外圧を変えて気液面を動かす)。
+[外圧を変えて気液面と内部圧力を比較する](research/records/free_result/feedback.html)。気体を半径方向に分割し、連続体の液層と弾性体に接続しました。正の任意の有限セル数と連続微分可能な外圧で、[状態軌道の全時刻での存在と一意性](research/examples/free_result.lean#L553)を証明しました。[第74〜80節](research/output/pdf/free_result.pdf#page=74)では指定のパルスに対し、参照解なしで半径と5種類の累積熱を囲えます。ここでの気体発熱は体積粘性によるものです。[条件を変えて試す](kasumi-cae/README.md#外圧を変えて気液面を動かす)。
 
-[円筒状の衝撃波と変形する固体を調べる](research/records/free_result/annulus.html)。圧力や渦度、固体の応力をたどり、5種類の加熱を分けて計測する位置を比較できます。相対マッハ2の例で、保存した5発熱率の絶対誤差の和が5.6×10⁻¹²以下と[Leanで証明](research/examples/free_result.lean#L528)しました。[統合論文 第64〜73節](research/output/pdf/free_result.pdf#page=64)で円筒対称な運動、荷重、計測条件を示します。
+[円筒状の衝撃波と変形する固体を調べる](research/records/free_result/annulus.html)。圧力や渦度、固体の応力をたどり、5種類の加熱を分けて計測する位置を比較できます。相対マッハ2の例で、保存した5発熱率の絶対誤差の和が5.6×10⁻¹²以下と[Leanで証明](research/examples/free_result.lean#L531)しました。[統合論文 第64〜73節](research/output/pdf/free_result.pdf#page=64)で円筒対称な運動、荷重、計測条件を示します。
 
 [加速する衝撃波・液層・変形する棒を動かす](research/records/free_result/driven.html)。相対法線マッハ数が1を超える任意の入射条件に対し、気体の平面相似解と整合する液層・棒を構成しました。[第55〜63節](research/output/pdf/free_result.pdf#page=55)では、マッハ2の保存値に対して液面位置の絶対誤差が $8.1×10^{-10}$ 以下と証明しました。5項は衝撃加熱と係数を指定した棒の4散逸です。[誤差保証の範囲](research/records/free_result/README.md#加速する衝撃波と変形する棒) · [再現手順](kasumi-cae/README.md#加速する衝撃波と棒を調べる)
 
