@@ -12,6 +12,10 @@ import medium_limit
 import medium_mach
 import medium_duo_motion
 import medium_duo_bounds
+import medium_ordinary_trial
+import medium_removal
+import medium_thin
+import medium_mixed_error
 
 /-! Launch, contact and reconstruction for three-dimensional bodies.
 The finite mesh and the continuum have separate evolution laws.
@@ -284,6 +288,82 @@ theorem physical_release :
   simp only [Side,if_pos hl] at hu
   exact ⟨hu.1,h.2.1,h⟩
 
+/-- Arbitrary distributed port measures and passive gain. The stress
+preimage is controlled in the topology of mass observations. -/
+theorem physical_global (S : Medium.System H) (B : Feedback S.L S.b) (q v : H) :
+    let W := weighted S
+    ∃ x, ∀ T : ℝ, 0 ≤ T →
+      OrdinaryMotion W q v T x ∧
+      (∀ y, OrdinaryMotion W q v T y → EqOn x y (Icc 0 T)) ∧
+      Sweep.Balanced (physicalEnergy W (start q v)) (physicalEnergy W (x T))
+        (account (x T).2.2 0) ∧ Sweep.Nonnegative (account (x T).2.2 0) ∧
+      Function.Injective (place S.L (x T).1) ∧
+      (∀ A D : Set Vec, A ⊆ S.b.region → D ⊆ S.b.region → Disjoint A D →
+        frontier (place S.L (x T).1 '' A) ∩ frontier (place S.L (x T).1 '' D) =
+          place S.L (x T).1 '' (frontier A ∩ frontier D)) ∧
+      ∃ C > (0:ℝ), ∀ ε : ℝ, 0 < ε → ∃ ρ > (0:ℝ),
+        ∀ (r : ℝ) (hr : 0 < r), r ≤ ρ →
+          ∃ y, Medium.Weak (regularize W r hr) q v T y ∧
+            ∀ t ∈ Icc 0 T, Enclosed W (y t) (x t) C ε := by
+  obtain ⟨x,hx⟩ := feedback_global S B q v
+  refine ⟨x,fun T ht => ?_⟩
+  have hi := triangular_injective S.L B.triangular (x T).1
+  have he := ordinary_ledger (hx T ht) (right_mem_Icc.mpr ht)
+  exact ⟨hx T ht,fun _ hy => ordinary_unique (feedbackLift S B) (hx T ht) hy,he.1,he.2,hi,
+    fun _ _ ha hd hs => disjoint_front S.L S.b.compact hi.injOn ha hd hs,
+    remove_inertia (feedbackLift S B) ht (hx T ht)⟩
+
+/-- At fixed compression the admissible probes are dense but meagre.
+Local existence alone is equivalent to unique global evolution. -/
+theorem admissible_pulses (S : Medium.System H) (B : Feedback S.L S.b)
+    (hf : ¬ FiniteDimensional ℝ H) (q v : H) {M : ℝ} (hM : 1 < M) :
+    Dense (accepts S q v M) ∧ IsMeagre (accepts S q v M) ∧
+    ∀ u : H, (u ∈ accepts S q v M ↔ u ∈ Set.range (Medium.gram S.L S.b)) ∧
+      (u ∈ accepts S q v M ↔ ∃ x, ∀ t : ℝ, 0 ≤ t →
+        OrdinaryMotion (launched (weighted S) M v u) q v t x ∧
+        ∀ y, OrdinaryMotion (launched (weighted S) M v u) q v t y → EqOn x y (Icc 0 t)) :=
+  ⟨(pulse_category S B hf q v hM).1,(pulse_category S B hf q v hM).2,
+    fun u => ⟨pulse_range S B q v u hM,pulse_dichotomy S B q v u hM⟩⟩
+
+/-- All fluid strips move together with the solid. The common amplitude
+in the transverse direction changes the compression and all the rates. -/
+theorem active_lake {M : ℝ} (hM : 1 < M) :
+    let S := mixedPulse oceanRibbon M
+    ¬ FiniteDimensional ℝ Ocean ∧ 0 < tailMass ∧
+    ∃ x, HasDerivAt (fun t => (x t : State Ocean).2.1) (Reaction.push (incident M) • mixedMode) 0 ∧
+      ∀ t : ℝ, 0 ≤ t →
+        OrdinaryMotion S 0 0 t x ∧
+        (∀ y, OrdinaryMotion S 0 0 t y → EqOn x y (Icc 0 t)) ∧
+        Sweep.Balanced (physicalEnergy S (start 0 0)) (physicalEnergy S (x t))
+          (account (x t).2.2 0) ∧
+        expand (compress (x t)) = x t ∧
+        (∀ u : ℝ, |u| ≤ 1 →
+          place streamL (x t).1 (Benchmark.point u 0) ∈
+            frontier (place streamL (x t).1 '' lake.liquid) ∩
+            frontier (place streamL (x t).1 '' lake.gas)) ∧
+        (0 < t → Five (x t).2.2 ∧ ∀ n : ℕ,
+          0 < displ streamL (x t).1 (Benchmark.point (ribbonCenter n) 0) 2 ∧
+          0 < displ streamL (x t).2.1 (Benchmark.point (ribbonCenter n) 0) 2) := by
+  obtain ⟨x,hx⟩ := feedback_global (mixedBase M) (ribbonFeedback oceanRibbon) 0 0
+  have hh : ∀ t : ℝ, 0 ≤ t → OrdinaryMotion (mixedPulse oceanRibbon M) 0 0 t x := hx
+  refine ⟨ocean_infinite,tail_mass_pos,x,mixed_acceleration oceanRibbon hh,fun t ht => ?_⟩
+  have he := ((mixed_path hh).2 t ht).2
+  refine ⟨hh t ht,fun _ hy => ordinary_unique (mixedLift M) (hh t ht) hy,
+    (ordinary_ledger (hh t ht) (right_mem_Icc.mpr ht)).1,he,?_,fun hp =>
+      ⟨mixed_five oceanRibbon hh hM hp,fun n => ?_⟩⟩
+  · intro u hu
+    rw [disjoint_front (A:=lake.liquid) (B:=lake.gas) _ lake.compact
+      (triangular_injective _ stream_triangular _).injOn (fun _ h => h.1.1)
+      diff_subset lake.partition.2.1.symm]
+    exact mem_image_of_mem _ (surface_line hu)
+  · let p := Benchmark.point (ribbonCenter n) 0
+    have pos (a : Trio) (ha : 0 < a.2) : 0 < displ streamL (trioUp a) p 2 := by
+      change 0 < displ streamL (packOcean a.1 a.2) p 2
+      rw [tail_displ,show p 0 = ribbonCenter n from rfl,tail_sample]
+      exact mul_pos ha (by unfold tailError; positivity)
+    rw [← he]
+    exact ⟨pos _ (tail_height_pos hh hM hp),pos _ (tail_speed_pos hh hM hp)⟩
+
 end
 
 end Kasumi.FreeBoundary
@@ -303,3 +383,6 @@ end
 #print axioms Kasumi.FreeBoundary.global_interfaces
 #print axioms Kasumi.FreeBoundary.ordinary_regime
 #print axioms Kasumi.FreeBoundary.physical_release
+#print axioms Kasumi.FreeBoundary.physical_global
+#print axioms Kasumi.FreeBoundary.admissible_pulses
+#print axioms Kasumi.FreeBoundary.active_lake

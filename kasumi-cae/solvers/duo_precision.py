@@ -8,76 +8,11 @@ identity, reference solution or fit to the endpoint enters the update.
 import argparse
 import io
 import json
-from dataclasses import dataclass
 from pathlib import Path
 
-from . import duo
-from .medium import ZERO, ticks
+from . import duo, material_step
+from .medium import ticks
 from .sweep_box import ONE, Box
-
-
-@dataclass(frozen=True, slots=True)
-class _Jet:
-    """Real interval extension of a value and its two time derivatives."""
-
-    value: Box
-    d: Box
-    dd: Box = ZERO
-
-    def __neg__(self):
-        return _Jet(-self.value, -self.d, -self.dd)
-
-    def __add__(self, other):
-        if isinstance(other, _Jet):
-            return _Jet(self.value + other.value, self.d + other.d, self.dd + other.dd)
-        return _Jet(self.value + other, self.d, self.dd)
-
-    __radd__ = __add__
-
-    def __sub__(self, other):
-        return self + (-other)
-
-    def __mul__(self, other):
-        if isinstance(other, _Jet):
-            return _Jet(
-                self.value * other.value,
-                self.d * other.value + self.value * other.d,
-                self.dd * other.value + 2 * self.d * other.d + self.value * other.dd,
-            )
-        return _Jet(self.value * other, self.d * other, self.dd * other)
-
-    __rmul__ = __mul__
-
-    def __truediv__(self, other):
-        if isinstance(other, _Jet):
-            z = self.value / other.value
-            d = (self.d - z * other.d) / other.value
-            return _Jet(z, d, (self.dd - 2 * d * other.d - z * other.dd) / other.value)
-        return _Jet(self.value / other, self.d / other, self.dd / other)
-
-    def __pow__(self, n):
-        if n != 2:
-            return NotImplemented
-        return _Jet(
-            self.value**2,
-            2 * self.value * self.d,
-            2 * (self.d**2 + self.value * self.dd),
-        )
-
-    def sqrt(self):
-        z = self.value.sqrt()
-        d = self.d / (2 * z)
-        return _Jet(z, d, (self.dd - 2 * d**2) / (2 * z))
-
-    def positive_part(self):
-        # Use the analytic extension of the compressive branch, even if the
-        # coarse box straddles zero. _step checks the branch along the solution.
-        return self
-
-
-def _second(state, first, coeff):
-    path = tuple(_Jet(x, v) for x, v in zip(state, first, strict=True))
-    return tuple(w.d for w in duo.rates(path, coeff))
 
 
 def _step(left, window, h, coeff):
@@ -87,18 +22,7 @@ def _step(left, window, h, coeff):
     speed = duo.rates(window, coeff)
     if (speed[2] + 2 * speed[3]).hi >= 0:
         raise ValueError("edge compression not certified")
-    accel = _second(window, speed, coeff)
-    path = tuple(_Jet(x, d, q) for x, d, q in zip(window, speed, accel, strict=True))
-    third = tuple(w.dd for w in duo.rates(path, coeff))
-
-    first = duo.rates(left, coeff)
-    second = _second(left, first, coeff)
-    # Apply scalar Taylor's theorem component by component. No common
-    # intermediate time is required for the eleven remainder values.
-    return tuple(
-        x + h * d + h**2 * q / 2 + h**2 * h * j / 6
-        for x, d, q, j in zip(left, first, second, third, strict=True)
-    )
+    return material_step.taylor(left, window, h, coeff, duo.rates, speed)
 
 
 def refine(data, trace: bytes):

@@ -936,3 +936,204 @@ theorem	module	declaration
 34. Time enclosures	medium_duo_bounds	Kasumi.FreeBoundary.Medium.heat_enclosure
 31. Vanishing added mass	free_result	Kasumi.FreeBoundary.ordinary_regime
 33. Reversal and heating	free_result	Kasumi.FreeBoundary.physical_release
+36. Physical load tests	medium_energy	Kasumi.FreeBoundary.Medium.test_stationary
+36. Physical load tests	medium_energy	Kasumi.FreeBoundary.Medium.test_conserved
+36. Physical load tests	medium_energy	Kasumi.FreeBoundary.Medium.test_ledger
+38. Global motion	medium_collapse	Kasumi.FreeBoundary.Medium.assemble_path
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.gram_inner
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.gram_flip
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.gram_self_zero
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.gram_inj
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.gram_dense
+36. Physical load tests	medium_dual	Kasumi.FreeBoundary.Medium.dominated_load
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.lift_iff
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.drift_lip
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.source_test
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.ordinary_path_iff
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.ordinary_local
+36. Physical load tests	medium_source	Kasumi.FreeBoundary.Medium.ordinary_unique
+36. Physical load tests	medium_ordinary_trial	Kasumi.FreeBoundary.Medium.physical_residual
+36. Physical load tests	medium_ordinary_trial	Kasumi.FreeBoundary.Medium.ordinary_certified
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.penalized_eq
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_energy
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_norm
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_contract
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_source
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_error
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.filtered_compact
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.penalized_test
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.penalized_escape
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.penalized_bound_iff
+37. Removal of added inertia	medium_filter	Kasumi.FreeBoundary.Medium.penalized_error
+37. Removal of added inertia	medium_removal	Kasumi.FreeBoundary.Medium.regularized_field
+37. Removal of added inertia	medium_removal	Kasumi.FreeBoundary.Medium.regularized_lip
+37. Removal of added inertia	medium_removal	Kasumi.FreeBoundary.Medium.remove_inertia
+38. Global motion	medium_natural	Kasumi.FreeBoundary.Medium.ordinary_rate
+38. Global motion	medium_natural	Kasumi.FreeBoundary.Medium.ordinary_positive
+38. Global motion	medium_natural	Kasumi.FreeBoundary.Medium.gram_speed
+38. Global motion	medium_natural	Kasumi.FreeBoundary.Medium.ordinary_ledger
+38. Global motion	medium_natural	Kasumi.FreeBoundary.Medium.ordinary_control
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_cap
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_probe
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_mach
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_launch
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_load
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_drag
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_rates
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_changes
+40. Material strips	medium_weighted	Kasumi.FreeBoundary.Medium.weighted_applied
+38. Global motion	medium_feedback	Kasumi.FreeBoundary.Medium.feedback_valid
+38. Global motion	medium_feedback	Kasumi.FreeBoundary.Medium.feedback_horizon
+39. Admissible pulses	medium_probe_range	Kasumi.FreeBoundary.Medium.feedback_global
+39. Admissible pulses	medium_probe_range	Kasumi.FreeBoundary.Medium.pulse_global
+39. Admissible pulses	medium_probe_range	Kasumi.FreeBoundary.Medium.pulse_range
+39. Admissible pulses	medium_probe_range	Kasumi.FreeBoundary.Medium.pulse_dichotomy
+39. Admissible pulses	medium_thin	Kasumi.FreeBoundary.Medium.response_closed
+39. Admissible pulses	medium_thin	Kasumi.FreeBoundary.Medium.response_thin
+39. Admissible pulses	medium_thin	Kasumi.FreeBoundary.Medium.pulse_category
+39. Admissible pulses	medium_thin	Kasumi.FreeBoundary.Medium.pulse_unbounded
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ocean_read
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ocean_orthonormal
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ocean_infinite
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_center_pos
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_center_succ
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_center_anti
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_center_inside
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_shape_smooth
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_shape_inside
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_shape_compact
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_bump_smooth
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_center_cancel
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_inside
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_separate
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_unique
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_mode_smooth
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_mode_compact
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_weight_pos
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_shape_bound
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_scale
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_derivative
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_smooth
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_off
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_nonpos
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_on
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_probe
+40. Material strips	medium_ribbon_curve	Kasumi.FreeBoundary.Medium.ribbon_orthogonal
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_pick_apply
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_embed_tail
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_pick_embed
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_triangular
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_vertical
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_transverse
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_unit
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_solid
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_probe
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_visible
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_deriv
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_left_edge
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_gradient_probe
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_gradient_active
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_summable
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_pick_mode
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_all_pick
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_pick
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_all_tail
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_tail
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_all_gradient
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.ribbon_mode_read
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_formula
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.ribbon_term_sharp
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.ribbon_term_bound
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_sharp
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_bound
+40. Material strips	medium_ribbon	Kasumi.FreeBoundary.Medium.stream_cut_attained
+40. Material strips	medium_ribbon_work	Kasumi.FreeBoundary.Medium.triangular_pressure
+40. Material strips	medium_ribbon_work	Kasumi.FreeBoundary.Medium.ribbon_spatial
+40. Material strips	medium_ribbon_work	Kasumi.FreeBoundary.Medium.ribbon_work
+40. Material strips	medium_ribbon_work	Kasumi.FreeBoundary.Medium.ribbon_mass
+40. Material strips	medium_ribbon_work	Kasumi.FreeBoundary.Medium.carrier_test
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.pick_embed
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_probe
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_changes
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_applied
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_balance
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_accel
+41. Active coupling	medium_ribbon_trace	Kasumi.FreeBoundary.Medium.trace_motion
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_pick
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_tail
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_load
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_loss
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_shock
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_acceleration
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_active
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_response
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_coupling
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.early_gain
+41. Active coupling	medium_mixed_pulse	Kasumi.FreeBoundary.Medium.mixed_five
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.trace_affine
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.trace_free
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.transverse_free
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.withTail_value
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.withTail_eq
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.reconstruct_trace
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.withTail_gradient
+41. Active coupling	medium_ribbon_tail	Kasumi.FreeBoundary.Medium.trace_errors
+40. Material strips	medium_ribbon_force	Kasumi.FreeBoundary.Medium.shear_observation
+40. Material strips	medium_ribbon_force	Kasumi.FreeBoundary.Medium.shear_force_lip
+40. Material strips	medium_ribbon_force	Kasumi.FreeBoundary.Medium.shear_recovery
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.pack_pick
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.ocean_mass
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.ocean_orthogonal
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.tail_mass_pos
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_reading
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_channel
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_rates
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.ocean_embed_apply
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.ocean_carrier_apply
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_drag
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_stress
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_force
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_difference
+41. Active coupling	medium_mixed_reduce	Kasumi.FreeBoundary.Medium.mixed_reduction
+42. Invariant subsystem	medium_mixed_panel	Kasumi.FreeBoundary.Medium.mixed_damping
+42. Invariant subsystem	medium_mixed_panel	Kasumi.FreeBoundary.Medium.mixed_compression
+42. Invariant subsystem	medium_mixed_panel	Kasumi.FreeBoundary.Medium.mixed_packed
+42. Invariant subsystem	medium_invariant	Kasumi.FreeBoundary.Medium.invariant_path
+42. Invariant subsystem	medium_mixed_path	Kasumi.FreeBoundary.Medium.trio_inverse
+42. Invariant subsystem	medium_mixed_path	Kasumi.FreeBoundary.Medium.state_inverse
+42. Invariant subsystem	medium_mixed_path	Kasumi.FreeBoundary.Medium.mixed_maps
+42. Invariant subsystem	medium_mixed_path	Kasumi.FreeBoundary.Medium.mixed_path
+42. Invariant subsystem	medium_mixed_path	Kasumi.FreeBoundary.Medium.mixed_enclosure
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_displ
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.profile_unit
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_sample
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_interval
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_exact
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.mixed_surface
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_speed_pos
+43. Reconstruction	medium_mixed_motion	Kasumi.FreeBoundary.Medium.tail_height_pos
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_cosh_bound
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_fraction_bound
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_glue_deriv
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_transition_deriv
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_exp_pair
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_transition_bound
+43. Reconstruction	medium_ribbon_slope	Kasumi.FreeBoundary.Medium.ribbon_lipschitz
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_line_rate
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_bump_difference
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_amplitude
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_tail_on
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_tail_nonneg
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.stream_cut_gradient
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_half_rate
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.ribbon_flank_rate
+43. Reconstruction	medium_ribbon_gradient	Kasumi.FreeBoundary.Medium.stream_cut_gradient_attained
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.slope_unit
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.slope_interval
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.tail_matrix
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.mixed_errors
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.axis_grad
+43. Reconstruction	medium_mixed_error	Kasumi.FreeBoundary.Medium.pack_slope
+38. Global motion	free_result	Kasumi.FreeBoundary.physical_global
+39. Admissible pulses	free_result	Kasumi.FreeBoundary.admissible_pulses
+41. Active coupling	free_result	Kasumi.FreeBoundary.active_lake

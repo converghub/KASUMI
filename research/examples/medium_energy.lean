@@ -26,7 +26,9 @@ theorem grows {f d : ℝ → ℝ} (h : ∀ s ∈ Icc 0 T, HasDerivAt f (d s) s �
     (fun s hs => (h s (interior_subset hs)).1.differentiableAt.differentiableWithinAt)
     (fun s hs => (h s (interior_subset hs)).2.trans (h s (interior_subset hs)).1.deriv.ge)
 
-theorem losses (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
+variable {M : H → H → ℝ}
+
+theorem losses (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
     (∀ i, 0 ≤ (x t).2.2.1 i) ∧ 0 ≤ (x t).2.2.2.1 ∧ 0 ≤ (x t).2.2.2.2.1 := by
   have base := left_mem_Icc.mpr (ht.1.trans ht.2)
   have hd := fun s hs => (hx.2 s hs).2.2.2
@@ -46,62 +48,84 @@ theorem losses (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
       base ht ht.1
     simpa [hx.1,start] using h
 
-theorem work_ceiling (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
+theorem work_ceiling (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
     (x t).2.2.2.2.2 ≤ t * S.inlet.cap := by
   have h := cap_path (E:=fun s => (x s).2.2.2.2.2) (C:=S.inlet.cap) ht.1
     (fun s hs => ⟨_, second_rate (second_rate (second_rate
-      (((restrict_time hx ht.2).2 s hs).2.2.2))), S.inlet.input_le _⟩)
+      ((hx.2 s ⟨hs.1,hs.2.trans ht.2⟩).2.2.2))), S.inlet.input_le _⟩)
   simpa [hx.1,start] using h
 
 variable [CompleteSpace H]
 
-theorem stationary (hx : Weak S q v T x) (ht : t ∈ interior (Icc 0 T)) :
-    HasDerivAt (fun s => invariant S (x s)) 0 t := by
-  have hu := weak_iff.mp hx
-  have hd := (hu.2 t (interior_subset ht)).2
+def testEnergy (S : System H) (M : H → H → ℝ) (y : State H) :=
+  M y.2.1 y.2.1 / 2 + stored S.L S.b y.1
+
+def testInvariant (S : System H) (M : H → H → ℝ) (y : State H) :=
+  testEnergy S M y + heat y.2.2 + y.2.2.2.2.1 - y.2.2.2.2.2
+
+def KineticRate (M : H → H → ℝ) : Prop :=
+  ∀ {u : ℝ → H} {a : H} {s : ℝ}, HasDerivAt u a s →
+    HasDerivAt (fun r => M (u r) (u r) / 2) (M a (u s)) s
+
+theorem test_stationary (rate : KineticRate M) (hx : TestMotion S M q v T x)
+    (ht : t ∈ interior (Icc 0 T)) :
+    HasDerivAt (fun s => testInvariant S M (x s)) 0 t := by
+  obtain ⟨hg,_,⟨a,hv,ha⟩,hz⟩ := hx.2 t (interior_subset ht)
   have hp := stored_rate S.L S.b (q:=fun s => (x s).1) (v:=fun s => (x s).2.1) (t:=t) (by
     filter_upwards [mem_interior_iff_mem_nhds.mp ht] with s hs
-    exact ⟨(hx.2 s hs).1,(hx.2 s hs).2.1,(first_rate (second_rate (hu.2 s hs).2)).continuousAt⟩)
-  have hk := metric_rate S.inertia (first_rate (second_rate hd))
-  have hz := second_rate (second_rate hd)
+    obtain ⟨h,hq,⟨_,hd,_⟩,_⟩ := hx.2 s hs
+    exact ⟨h,hq,hd.continuousAt⟩)
   have hc := second_rate (second_rate hz)
-  refine ((((hk.add hp).add (heat_rate hz)).add (first_rate hc)).sub (second_rate hc)).congr_deriv ?_
-  change bilinear S.inertia (acceleration S (x t)) (x t).2.1 + _ +
+  refine (((((rate hv).add hp).add (heat_rate hz)).add (first_rate hc)).sub
+    (second_rate hc)).congr_deriv ?_
+  change M a (x t).2.1 + ⟪stress S.L S.b (x t).1,(x t).2.1⟫ +
     heat (changes S (x t).2.1 (x t).2.2) + S.inlet.rev (x t).2.1 - S.inlet.input (x t).2.1 = 0
-  rw [acceleration,solve_work,inner_sub_left,sub_add_cancel,applied_power,sub_self]
+  rw [stress_work _ _ hg,ha,applied_power,sub_self]
 
-theorem conserved (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
-    invariant S (x t) = energy S (start q v) := by
-  let f := fun s => invariant S (x s)
+theorem test_conserved (rate : KineticRate M) (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+    testInvariant S M (x t) = testEnergy S M (start q v) := by
+  let f := fun s => testInvariant S M (x s)
   have hc : ContinuousOn f (Icc 0 T) := by
     intro s hs
-    have hd := ((weak_iff.mp hx).2 s hs).2
-    have hk := (metric_rate S.inertia (first_rate (second_rate hd))).continuousAt
-    have hp : ContinuousAt (fun t => stored S.L S.b (x t).1) s := (stored_lip S.L S.b (hx.2 s hs).1).at_continuous.comp (f:=fun t => (x t).1) (first_rate hd).continuousAt
-    have hz := second_rate (second_rate hd)
+    obtain ⟨hg,hq,⟨_,hv,_⟩,hz⟩ := hx.2 s hs
+    have hk := (rate hv).continuousAt
+    have hp : ContinuousAt (fun t => stored S.L S.b (x t).1) s := (stored_lip S.L S.b hg).at_continuous.comp (f:=fun t => (x t).1) hq.continuousAt
     have hw := second_rate (second_rate hz)
     exact ((((hk.add hp).add (heat_rate hz).continuousAt).add (first_rate hw).continuousAt).sub
       (second_rate hw).continuousAt).continuousWithinAt
   have hd : DifferentiableOn ℝ f (interior (Icc 0 T)) :=
-    fun s hs => (stationary hx hs).differentiableAt.differentiableWithinAt
+    fun s hs => (test_stationary rate hx hs).differentiableAt.differentiableWithinAt
   have hi := left_mem_Icc.mpr (ht.1.trans ht.2)
   have he : f t = f 0 := le_antisymm
     (antitoneOn_of_deriv_nonpos (convex_Icc 0 T) hc hd
-      (fun _ h => (stationary hx h).deriv.le) hi ht ht.1)
+      (fun _ h => (test_stationary rate hx h).deriv.le) hi ht ht.1)
     (monotoneOn_of_deriv_nonneg (convex_Icc 0 T) hc hd
-      (fun _ h => (stationary hx h).deriv.ge) hi ht ht.1)
+      (fun _ h => (test_stationary rate hx h).deriv.ge) hi ht ht.1)
   refine he.trans ?_
-  simp [f,invariant,hx.1,start,heat]
+  simp [f,testInvariant,hx.1,start,heat]
 
-theorem ledger (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
-    Sweep.Balanced (energy S (start q v)) (energy S (x t)) (account (x t).2.2 0) ∧
+theorem test_ledger (rate : KineticRate M) (hx : TestMotion S M q v T x) (ht : t ∈ Icc 0 T) :
+    Sweep.Balanced (testEnergy S M (start q v)) (testEnergy S M (x t)) (account (x t).2.2 0) ∧
       Sweep.Nonnegative (account (x t).2.2 0) := by
   obtain ⟨hf,hs,hr⟩ := losses hx ht
   refine ⟨?_,hs,hf 0,hf 1,hf 2,hf 3,hr⟩
-  have he := conserved hx ht
-  simp only [invariant,heat,Fin.sum_univ_four] at he
+  have he := test_conserved rate hx ht
+  simp only [testInvariant,heat,Fin.sum_univ_four] at he
   simp only [Sweep.Balanced,account]
   linarith only [he]
+
+theorem stationary (hx : Weak S q v T x) (ht : t ∈ interior (Icc 0 T)) :
+    HasDerivAt (fun s => invariant S (x s)) 0 t :=
+  test_stationary (fun h => metric_rate S.inertia h) hx ht
+
+theorem conserved (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
+    invariant S (x t) = energy S (start q v) :=
+  test_conserved (fun h => metric_rate S.inertia h) hx ht
+
+theorem ledger (hx : Weak S q v T x) (ht : t ∈ Icc 0 T) :
+    Sweep.Balanced (energy S (start q v)) (energy S (x t)) (account (x t).2.2 0) ∧
+      Sweep.Nonnegative (account (x t).2.2 0) :=
+  test_ledger (fun h => metric_rate S.inertia h) hx ht
 
 end Kasumi.FreeBoundary.Medium
 end
@@ -111,3 +135,6 @@ end
 #print axioms Kasumi.FreeBoundary.Medium.stationary
 #print axioms Kasumi.FreeBoundary.Medium.conserved
 #print axioms Kasumi.FreeBoundary.Medium.ledger
+#print axioms Kasumi.FreeBoundary.Medium.test_stationary
+#print axioms Kasumi.FreeBoundary.Medium.test_conserved
+#print axioms Kasumi.FreeBoundary.Medium.test_ledger

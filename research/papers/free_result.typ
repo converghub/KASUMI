@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion, solve a shock-loaded mesh and test when ordinary mass suffices in a continuum model. Sections 29–35 show why adding inertia can reverse an observable and resolve five losses in a sheared body.]
+#lead[Main result.][We characterize straight motion, solve a shock-loaded mesh and test when ordinary mass suffices in a continuum model. Sections 36–45 classify admissible loads, prove global motion with infinitely many fluid modes and measure the resulting change in five losses.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -867,3 +867,212 @@ The full surface error radius is below $9.756 times 10^(-11)$ and the velocity r
 The solver uses outward intervals at 112 fractional bits. A second implementation integrates the ball slices independently and checks the refined recurrence using 192 fractional bits and normalized power series. These checks do not bound spatial modeling error, identify physical losses from measurements or propagate an interior shock through a vortex.
 
 #longref(13)[#mini[Chiodaroli and Kreml, #link("https://arxiv.org/abs/1704.01747")[Non-uniqueness of admissible weak solutions to the Riemann problem for the isentropic Euler equations]. Their multidimensional Euler examples illustrate why a uniqueness statement depends on the choice of equation and solution class. They concern a different system.]]
+
+#sc(36, [Which forces admit an acceleration?])
+#set text(size:12.45pt)
+#set par(leading:10.4pt,spacing:11pt)
+The negative result of Section 30 concerns an open ball of loads. We now determine which individual loads work. Let $A$ represent ordinary material mass on the real Hilbert space $H$, with $⟨A v,w⟩=G(v,w)$. Keep the visibility hypothesis of Section 29. The operator is bounded, positive and self-adjoint. It is injective because a zero quadratic form implies zero displacement throughout the material. Its range is dense since the orthogonal complement is its kernel.
+
+#lead[Exact force test.][For $z in H$ and $C>=0$ there is an $a$ with $A a=z$ and $norm(a)<=C$ exactly when
+$ abs(⟨z,w⟩) <= C norm(A w) quad "for every" w in H. $]
+#proof[Define a linear functional by $A w mapsto ⟨z,w⟩$. The test gives a bound $C$ in the inherited norm. Extend it by Hahn–Banach and represent it by a vector $a$. Symmetry gives the equation. The converse follows from Cauchy–Schwarz.]
+#verified("gram_inj", "gram_dense", "dominated_load")
+
+== From a force to a trajectory
+At state $y=(q,v,Z)$ write $F(y)$ for applied load minus internal stress. Apply the test to $F(y)$ with some finite bound at each admissible point. On a neighborhood of each point require the same test on $F(y)-F(y')$ with bound $K norm(y-y')$. These two requirements are together equivalent to a locally Lipschitz acceleration solving $A a(y)=F(y)$. Uniqueness of the preimage makes the pointwise choices consistent. The open-set evolution argument of Section 25 now gives local existence and uniqueness for the ordinary weak tests.
+#verified("lift_iff", "ordinary_path_iff", "ordinary_local", "ordinary_unique")
+
+== A posteriori test
+For trial acceleration $b$ use the force test on $A b-F(y)$. Its best constant is exactly $norm(b-a(y))$. If this and the kinematic and account residuals are bounded by $epsilon$, the tube argument of Section 26 controls every material point, including both gradients. This needs control over every test direction, a valid tube and a Lipschitz constant on it. A small residual in the original force norm alone can miss a large acceleration error.
+#verified("physical_residual", "ordinary_certified")
+
+#sc(37, [Removing inertia without a mass floor])
+Let $r>0$ and $P_r=(A+r I)^(-1) A$. For a physical acceleration $a$ write $v=P_r a$. Positivity and $A(a-v)=r v$ give $⟨v,a-v⟩>=0$. Thus
+$ norm(P_r a)^2 + norm((I-P_r)a)^2 <= norm(a)^2 . $
+Both maps are contractions in the nonexpansive sense. On $a=A u$ the bias equals $r P_r u$. Splitting an arbitrary $a$ at $A u$ gives the estimate below for a perturbed load $z$.
+
+#lead[Load error and bias.][$ norm((A+r I)^(-1) z-a) <= norm(z-A a)/r + norm(a-A u) + r norm(u). $
+The right side is valid for every $u$. Smaller added mass reduces the last term and amplifies force error in the first.]
+#verified("filtered_energy", "filtered_error", "penalized_error")
+
+== A converse and a uniform limit
+The regularized response to fixed $z$ stays within a ball of radius $C>=0$ for all $r>0$ precisely when the ordinary equation has a solution in that ball. Indeed the regularized equation bounds $abs(⟨z,w⟩)$ by $C(norm(A w)+r norm(w))$. Send $r$ to zero and use Section 36. If this fails at radius $C$, the response exceeds $C$ for all sufficiently small $r$.
+
+For a compact set of accelerations choose approximants $A u$ within half the desired tolerance. A finite subcover bounds the required $norm(u)$ uniformly. This yields uniform convergence on that compact set.
+#verified("penalized_bound_iff", "penalized_escape", "filtered_compact")
+
+== Persistence of a physical path
+Take a solution through $T$ satisfying the hypotheses of Section 36. Only the acceleration component of its vector field changes, from $a(y)$ to $P_r a(y)$. The original local Lipschitz bound still works in the maximum norm. Thicken the compact set of pairs of path points inside the open comparison set of Section 31. The resulting tube need not be compact. The uniform acceleration bias on the path tends to zero. Section 26 gives existence up to $T$ for small $r$, with uniform convergence of the state and both spatial gradients. The theorem supplies no universal linear rate.
+#verified("regularized_lip", "remove_inertia")
+#longref(14)[#mini[For the underlying Lavrentiev regularization see #link("https://arxiv.org/abs/1607.04879")[Plato (2016)] and #link("https://arxiv.org/abs/1506.01803")[Hofmann, Kaltenbacher and Resmerita (2015)]. The path argument also uses the material evolution law.]]
+
+#sc(38, [Global motion under a stress condition])
+Let the displacement be triangular as in Section 27. Each component can depend on earlier coordinates. Every placement is injective and has unit determinant. Keep arbitrary compactly supported port measures, smooth probes, wind and nonnegative gain from Section 24. Replace each probe $d$ by $A d$ in both the velocity measurement and the applied force.
+
+#lead[Global result.][Suppose the modes are visible and the internal stress vector is $A R(A q)$ for some locally Lipschitz $R:H arrow.r H$. For every $q_0,v_0 in H$ there is one forward solution of the ordinary material tests. It transports the common frontiers of any two disjoint material subsets. The signed work balance holds through every time, and the added-mass limit of Section 37 holds on every finite interval.]
+#verified("physical_global", "weighted_applied", "weighted_changes")
+
+== Why this is enough
+Write $f(v,Z)$ and $b(v,Z)$ for the original applied load and account rates. Symmetry gives $⟨A d,v⟩=⟨d,A v⟩$. Move the bounded operator through the load integrals. Injectivity then reduces the equations to
+$ q'=v, quad v'= f(A v,Z)-R(A q), quad Z'=b(A v,Z). $
+Section 36 applies. Test the momentum equation with velocity. With $E=G(v,v)/2+"stored"(q)$ the same physical work identity holds as in Section 25. In particular the five irreversible losses and recoverable compression are nonnegative. The supply ceiling controls both $G(v,v)$ and total heat on any finite interval.
+
+== The continuation argument
+The first velocity estimate is
+$ 2 norm(A v) <= G(v,v)+norm(A). $
+Take $w=A v/norm(A v)$ when nonzero and expand $G(v-w,v-w)>=0$. Thus $A q$ has a limit at any finite open endpoint. Continuity bounds $R(A q)$ there, and the port estimates bound $f$ and $b$ using only observed speed and heat. Bounded acceleration gives a limit of $v$ in $H$, then of $q$ and the accounts. Every limiting placement is valid. Continue and glue by uniqueness. No compactness of a Hilbert ball enters.
+#verified("gram_speed", "ordinary_control", "feedback_horizon", "feedback_global")
+
+#sc(39, [Dense admissibility and its limits])
+Use the material and four weighted dissipation channels of Section 38. Replace just the inlet with the experiment of Section 30. Allow an arbitrary unweighted direction $u in H$, with wind $U_u=r_0+⟨u,v_0⟩$ for the prescribed initial compression Mach number $cal(M)>1$.
+
+#lead[Classification.][The following three statements are equivalent.
++ Some trajectory exists through a positive time.
++ The inlet direction $u$ belongs to the actual range of $A$.
++ A unique forward trajectory exists for all time.]
+
+#proof[If $u=A d$, use the original probe $d$ at observed initial velocity $A v_0$. The port transformation of Section 38 gives exactly the prescribed experiment. Conversely compare its acceleration at zero with that of the zero probe, which is always admissible. Subtraction yields $A(a_u-a_0)=p u$ with $p="push"(r_0)>0$. The range is linear.]
+#verified("weighted_launch", "pulse_range", "pulse_dichotomy")
+
+== Every neighborhood contains both kinds of load
+In infinite dimension the admissible set is dense and meagre. For $C>=0$ let $B_C$ be the image of the closed radius-$C$ ball under $A$. Section 36 expresses $B_C$ as an intersection of closed slabs. If it contained an open ball, every probe in that ball would be admissible. Section 30 would force finite dimension. Thus each $B_C$ is nowhere dense, and their union over integer radii is the admissible set.
+
+Inside any nonempty open ball one can first avoid $B_C$ and then choose an admissible probe by density. Its preimage has norm above $C$. By the same launch subtraction its acceleration differs from the zero-probe acceleration by more than $p C$.
+#verified("response_closed", "pulse_category", "pulse_unbounded", "admissible_pulses")
+
+#lead[Implication for computation.][A probe can be very close to a measured force yet have an arbitrarily large acceleration. The test in Section 36 or an explicit mass preimage carries information that a measurement tolerance in $H$ loses.]
+
+The classification fixes the material, the gain and the two initial fields. It changes wind along with the direction. It does not assert the same dichotomy for a prescribed geometric normal or for general weak solutions with distributional acceleration.
+
+#sc(40, [A visible family of fluid strips])
+Take the lake of Section 27. Write $s=X_0$ for the first coordinate, with water below $X_1=0$. The elastic ball has center $(-1/2,-1/2,0)$ and radius $1/4$. Let $H=ell^2(NN,RR)$ and set
+$ u(q,X)=(0,q_0+(1+s^2) q_1,⟨psi(s),q⟩). $
+The first two modes translate and shear the solid. Only the fluid on the positive side of $s=0$ has transverse motion.
+
+== Explicit smooth features
+Let $g(t)=exp(-1/t)$ for $t>0$ and zero otherwise. Write $S(t)=g(t)/(g(t)+g(1-t))$. With $e_j$ the standard basis, set
+$ B(x)=S(2-abs(8(x-1))), quad s_n=2^(-n-1), $
+$ psi(s)=sum_(n>=0) 2^(-n(n+1)) B(s/s_n) e_(n+2). $
+The support intervals $[3s_n/4,5s_n/4]$ are disjoint. For each derivative order $j$ a common bound on the derivatives of $B$ gives a summable majorant proportional to $2^((n+1)(j-n))$. Thus the series is smooth through the accumulation plane. At $s=s_n$ one reads off precisely $2^(-n(n+1))q_(n+2)$. Every nonzero coefficient also produces a nonzero spatial gradient somewhere in that strip. Two vertical readings recover $q_0,q_1$. All modes are visible.
+#verified("ocean_infinite", "ribbon_smooth", "stream_visible", "stream_gradient_active")
+
+== Checking the stress hypothesis
+The map is triangular. At unit determinant the internal pressure cancels the external pressure term in the material tests. The strip field vanishes on an open neighborhood of the solid. Hence for every $w in H$ the stress work equals $(a q_1+b q_1^3) w_1$, with the stiffness moments of Section 28. The ordinary two-mode mass inverse gives a vector $d$ with $G(d,w)=w_1$ for all $w$. Therefore
+$ R(z)=(a⟨d,z⟩+b⟨d,z⟩^3)d $
+verifies Section 38 for the full space. No truncation enters this calculation.
+#verified("ribbon_work", "carrier_test", "shear_force_lip", "shear_recovery")
+
+#sc(41, [A pulse that accelerates every strip])
+Write $J$ for the embedding of the two vertical coordinates and $L$ for their projection. Let $w=sum_(n>=0)2^(-n)e_(n+2)$ and $d=J(0,1)+w$. Launch from rest with $q=0$, wind $r_0$ as in Section 30 and inlet probe $A d$. Take unit point measures and the four conjugate loss channels of Section 32. Use unit feedback gain.
+
+#lead[Active lake.][For every prescribed initial compression Mach $cal(M)>1$, this ordinary-mass solution is global and unique. The initial acceleration is $"push"(r_0)d$. At each positive time, displacement and velocity along the transverse axis are strictly positive at every strip center. All five cumulative heats are strictly positive, and the physical work identity closes.]
+#verified("active_lake", "mixed_acceleration", "mixed_five", "mixed_coupling")
+
+== Why all five losses appear
+The compression is initially positive. Each of the four velocity readings vanishes at rest and has strictly positive initial derivative, since each sees the shear component of $d$. Their squared readings times the positive gain are positive on a common right interval. The shock heat rate is continuous and positive at release. Nonnegative rates preserve all strict cumulative inequalities subsequently. Section 42 supplies the all-time strip claim.
+
+== A test for feedback
+For $v=J(x,y)+c w$ the conjugate inlet velocity is
+$ U=⟨d,A v⟩=m_1 x+m_2 y+k c, quad k=G(w,w)>0. $
+Changing the transverse speed changes the relative compression $r_0-U$ at fixed vertical velocity. In the special case of Section 32 with only vertical probes, transverse acceleration vanishes. There, the two-coordinate computation and the affine motion of the missing components recover the full trajectory for arbitrary initial fields. The pulse here has a different coupling.
+#verified("mixed_reading", "tail_mass_pos", "trace_motion", "reconstruct_trace")
+
+#longref(15)[#mini[For variational fluid–solid coupling see Heltai and Costanzo, #link("https://arxiv.org/abs/1110.2063")[Variational Implementation of Immersed Finite Element Methods]. Here a common smooth material map and a generalized inlet define a more restricted system.]]
+
+#sc(42, [Why thirteen variables suffice here])
+Use the states $q=J(a,b)+h w$ and $v=J(x,y)+c w$. The seven accounts complete the reduced state. Put $P="push"(r_0-U)$ with $U$ from Section 41. Write $D$ for the two-component sum of conjugate drag forces before applying the minus sign. Let $K(b)$ be the cubic restoring force and $G_2$ the ordinary two-mode matrix.
+$ (a',b',h')=(x,y,c), quad c'=P, $
+$ (x',y')=(0,P)-G_2^(-1)(D+(0,K(b))). $
+The four loss rates use $(x,y)$, the compression rates use $r_0-U$, and the input work uses both $P$ and $U$. Expanding the inverse and collecting velocity coefficients gives the interval formula in the solver.
+#verified("mixed_reduction", "mixed_damping", "mixed_packed")
+
+== Invariance requires an argument
+Let $E$ embed all thirteen variables and $Q$ read them back. The first strip coefficient of $w$ equals one, so $Q E=I$. For the full and reduced vector fields $f$ and $g$, the exact computation gives $f(E y)=E g(y)$. Thus $g=Q f E$ is locally Lipschitz. Lift a local reduced path and compare it by uniqueness to the known global full path $x$. At any putative finite endpoint $t$, the reduced path has limit $Q x(t)$. Continuation and uniqueness yield $E Q x(t)=x(t)$ at every nonnegative time.
+#verified("state_inverse", "invariant_path", "mixed_path", "mixed_enclosure")
+
+== Consequence for the water surface
+Since $P>=0$ and $P(0)>0$, both $c$ and $h$ stay positive after release. Put $phi(s)=⟨psi(s),w⟩$. The initial water–gas line $(s,0,0)$ moves on their common frontier to
+$ (s,a+(1+s^2)b,h phi(s)), quad abs(s)<=1 . $
+At $s_n$ the profile value is $2^(-n(n+2))>0$, giving the claimed simultaneous motion. All transverse coefficients follow one amplitude in this experiment. The global theorem in Section 38 permits independent initial fields and more general loads.
+#verified("mixed_surface", "tail_speed_pos", "tail_height_pos", "tail_sample")
+
+#sc(43, [Exact cost of spatial truncation])
+For rendering retain the first $N$ terms of $phi$ to obtain $phi_N$. The force calculation still uses the mass of the full profile. A sharp estimate is available for each of the two quantities needed for the material field.
+
+#lead[Sharp uniform errors.][Let $E_N=2^(-N(N+2))$ and $D_N=32 dot 2^(-N(N+1))$. Then
+$ sup_s abs(phi(s)-phi_N (s))=E_N, quad sup_s abs(phi'(s)-phi_N'(s))=D_N . $
+The first maximum occurs at $s_N$. The second occurs at $13 s_N/16$. Both locations lie in the material.]
+
+#proof[Disjoint supports and the plateau give the value estimate. The transition slope is at most two. On $(0,1)$ put $a=1/t$, $b=1/(1-t)$ and $y=a-b$. The slope is $(a^2+b^2)/(2+exp(y)+exp(-y))$. Use $exp(y)+exp(-y)>=2+y^2$ and $a b=a+b$ to obtain the bound. Equality holds at $t=1/2$. Rescaling strip $n$ gives slope at most $32 dot 2^(-n(n+1))$. For two points in different supports use the strip at the larger nonnegative tail value, which vanishes at the other point. This proves the common Lipschitz estimate across the accumulating supports as well.]
+#verified("tail_exact", "stream_cut_gradient", "stream_cut_gradient_attained")
+
+== Joining spatial and temporal errors
+Let the three computed amplitudes have lower midpoint ticks $a_star, b_star, h_star$ and uncertainty radii $r,s,e$. Relative to the reconstructed real profile with those midpoints, each component at every label obeys
+$ B_0=max(r+2s,e+abs(h_star) E_N), $
+$ B_1=max(2s,32e+abs(h_star) D_N). $
+Here $B_0$ bounds displacement error and $B_1$ bounds each spatial derivative. Apply the same expressions to velocity amplitudes. Use the full profile for the coefficient error and only the approximate amplitude for the truncation term. The estimates concern material fields. They exclude sampling, interpolation and screen projection of the diagram.
+#verified("tail_interval", "slope_interval", "tail_matrix", "mixed_errors")
+
+#let stripPlot(slope: false) = block(width:212pt,height:98pt,[
+  #place(top+left,text(size:10pt,fill:teal,weight:"bold", if slope [Slope divided by its maximum] else [Height divided by its maximum]))
+  #let mark(j) = {
+    let u = (j - 60)/20
+    let t = 2 - calc.abs(u)
+    let a = if t <= 0 {0} else if t >= 1 {1} else {
+      1/(1 + calc.exp(1/t - 1/(1 - t)))
+    }
+    let b = if t <= 0 or t >= 1 {0} else {
+      (if u < 0 {1} else {-1})*a*(1 - a)*(1/(t*t) + 1/((1 - t)*(1 - t)))/2
+    }
+    (6pt+1.64pt*j, if slope {48pt-27pt*b} else {75pt-54pt*a})
+  }
+  #place(top+left,dx:6pt,dy:if slope {48pt} else {75pt},line(length:197pt,stroke:.55pt+grey))
+  #for j in (30,60,90) {
+    place(top+left,line(start:(6pt+1.64pt*j,20pt),end:(6pt+1.64pt*j,76pt),stroke:.55pt+rule))
+    place(top+left,dx:1.64pt*j - 4pt,dy:79pt,mini(if j==30 [13/16] else if j==60 [  1] else [19/16]))
+  }
+  #for i in range(120) {
+    place(top+left,line(start:mark(i),end:mark(i+1),stroke:1.5pt+if slope {rust} else {teal}))
+  }
+])
+#block(above:11pt,grid(columns:(1fr,1fr),column-gutter:12pt,stripPlot(),stripPlot(slope:true)))
+#caption[Figure 4.][One strip in the scaled coordinate $s/s_N$. The plateau gives the largest missed displacement. Its two flanks give the largest missed gradient. The normalizations use different powers of two.]
+
+#sc(44, [A numerical test of transverse feedback])
+#lead[Protocol.][Start at rest with $cal(M)=2$, so the prescribed relative speed is one. Integrate to $T=1/32$. In the control, omit the transverse component of the inlet in both the measurement and its conjugate force. This sets $c=h=0$ throughout the control. The full simulation keeps the transverse mass even when the figure shows only five strips.]
+
+== Mass by disjoint supports
+At $s>0$ the solid is absent. The cross-sectional mass is six, from equal areas of gas and liquid with densities one and two. The plateau has length $1/4$ and each transition has length $1/8$ in the scaled coordinate of a strip. Consequently
+$ k=6(1+I) sum_(n>=0) 2^(-2n(n+2)-n-3), quad I=integral_0^1 S(t)^2 dif t . $
+After six terms the ratio of successive omitted terms is at most $2^(-31)$. For the shape integral, symmetry gives
+$ I=1/2-2 integral_0^(1/2) v/(1+v)^2 dif t, quad v=exp(-1/t+1/(1-t)). $
+On this half interval, with $y=-ln v$, the first four derivatives of $v/(1+v)^2$ in $y$ are bounded in absolute value by $(j+1)! v$ at order $j$. The absolute derivative of order $j$ of $y$ is at most $2 j! t^(-j-1)$ for positive $t$. The fourth derivative of the integrand in $t$ is bounded by $5184 v t^(-8)<=5184 dot 8 dot 8!$. Composite Simpson quadrature with spacing $1/16384$, a fourth derivative remainder and directed exponential bounds give
+$ 1.06251951557 <= k <= 1.06251951578 . $
+
+== Time integration and evidence
+Each run uses 512 swept boxes, with a strictly positive closing velocity throughout. A 112-bit fractional grid encloses the full time step. The smooth extension of the rate law on the compressive branch permits a second-order Taylor update with a third-order remainder bounded on the swept box. The heat argument stays nonnegative by the five rate laws. A separate implementation replays the windows, both endpoint enclosures and all accounts using normalized power series with 192 fractional bits.
+
+#lead[Verification boundary.][Lean proves the reduction and conditional panel theorem for the active system. The moment integrals, individual interval operations, Taylor data and the control calculation are checked outside the kernel. Both implementations use the same enclosure of $k$. The control removes the transverse force, while the active reduction always has $c'=P$.]
+
+#sc(45, [Five resolved changes in heating])
+The pressure reading at the final time falls from about $0.43973$ in the control to $0.41717$ in the coupled run. All five terminal heat intervals move down. Even before the Taylor refinement, the lower bound on each relative reduction exceeds $1.3%$.
+#table(columns:(1fr,1.35fr,1.35fr,1.21fr),align:center,inset:4pt,
+  [*Loss*],[*Coupled*],[*Control*],[*Decrease (%)*],
+  [Drag],[$[12.25628,12.25630]$],[$[12.75966,12.75968]$],[$[3.9450,3.9452]$],
+  [Fluid],[$[47.76073,47.76077]$],[$[49.72598,49.72601]$],[$[3.9521,3.9522]$],
+  [Solid],[$[18.95201,18.95203]$],[$[19.73098,19.73099]$],[$[3.9478,3.9480]$],
+  [Slip],[$[11.62868,11.62870]$],[$[12.10808,12.10809]$],[$[3.9592,3.9594]$],
+  [Shock],[$[3540.092,3540.097]$],[$[3689.510,3689.514]$],[$[4.0497,4.0499]$])
+#caption[Table 11.][Nondimensional losses in units of $10^(-6)$ at $T=1/32$. The last column encloses $100(1-Q_"coupled"/Q_"control")$ using the unrounded intervals. Changing the loading direction also changes input work. These percentages are specific to this experiment.]
+
+== Work and resolution
+In the coupled case the input work is in $[0.02822367,0.02822369]$, recoverable compression in $[0.01498853,0.01498855]$ and mechanical energy change in $[0.00960444,0.00960446]$. Adding the five losses and subtracting the input gives a signed closure interval inside $[-1.25,1.20] times 10^(-8)$. Closure is a diagnostic. The component bounds below use the step enclosures and Section 43.
+#table(columns:(.7fr,1fr,1fr,1fr,1fr),align:center,inset:4pt,
+  [*Steps*],[*Position*],[*Velocity*],[*Pos. grad.*],[*Vel. grad.*],
+  [32],[$3.93 dot 10^(-7)$],[$2.35 dot 10^(-5)$],[$6.05 dot 10^(-6)$],[$3.58 dot 10^(-4)$],
+  [128],[$6.20 dot 10^(-9)$],[$3.66 dot 10^(-7)$],[$9.53 dot 10^(-8)$],[$5.57 dot 10^(-6)$],
+  [512],[$9.70 dot 10^(-11)$],[$5.71 dot 10^(-9)$],[$1.51 dot 10^(-9)$],[$8.79 dot 10^(-8)$])
+#caption[Table 12.][Upper bounds for the coupled field at the final time, uniform over material labels, with five displayed strips. The exact profile is evaluated at the retained modes. No reference solution was used.]
+
+== Scope
+This motion preserves volume. The incident Mach number parametrizes a compression law at a port. The model does not evolve an interior shock through a vortex. The four passive losses are constitutive assignments. Inferring their physical origin from a single balance would require independent observations. General three-dimensional initial and boundary data, independent phase velocities, unrestricted solid deformation and model error remain outside the result.

@@ -49,6 +49,25 @@ open output/Kasumi-CAE.app
 
 各モデルの全検査を通った場合も、保証は表示された量と仮定に限る。全マッハ数の固気液連成問題を一つの系として解く機能、格子や物性を含む総誤差の一括保証、実機での設計認証には達していない。[検証データと未達条件](evidence/README.md)を参照。
 
+## 無限個の横変形が入口の圧縮に与える影響
+
+[17時刻の比較画面](../research/records/free_result/mixed.html)から、水中の弾性球、自由界面、5種の累積加熱、誤差上限を確認できます。下のコマンドは `kasumi-cae` で実行します。
+
+```sh
+make setup
+build/runtime/bin/python -B -m solvers.mixed --out build/mixed
+build/runtime/bin/python -B -m tests.check_mixed build/mixed
+build/runtime/bin/python -B -m solvers.mixed_view < build/mixed/mixed.json > build/mixed/index.html
+build/runtime/bin/python -B -m solvers.mixed_grid build/mixed --out build/mixed/lake.vtk --frame 16 --cells 32
+open build/mixed/index.html
+```
+
+既定値は初期相対圧縮マッハ数2、終端時刻1/32、512区間、表示5項です。`--mach 3/2 --time 1/48 --steps 128 --modes 4` のように変えられます。マッハ数は1超の有理数、区間数は16の正の倍数です。相対速度が圧縮側に保たれることを確認できないときは、区間を細かくするか、終端時刻を短くしてください。解が存在しても区間評価が広がりすぎることがあります。
+
+- `mixed.json` は横運動を連成した計算と、横荷重とその測定を外した対照の両方を含みます。数値は小数部112ビットの整数端点です。`panels.jsonl` は全時間区間での検算用で、両方を一緒に保存します。独立検算は小数部192ビットです。
+- `lake.vtk` は横運動を含む側の指定時刻の三次元格子です。`--frame` は0から16で、16が終端です。ParaViewで `phase` を選ぶと気体0、液体1、固体2が区別できます。格子点間の補間や描画誤差は節点の誤差上限に含みません。熱量は全体系の累積値です。
+- 横方向の無限個の係数は、今回の入射で共通の振幅を持ちます。表示項数は観測場の打ち切りにのみ使い、入口の圧縮には全モードの質量を使います。体積保存の物質写像と入口での圧縮を扱う専用の実証例です。[モデル・証明・保証範囲](../research/records/free_result/README.md#追加慣性なしで無限個の流体モードを動かす)を参照してください。
+
 ## 追加慣性による水面の反転を調べる
 
 [時刻と追加慣性を切り替えて比較する](../research/records/free_result/duo.html)と、二自由度の水槽で中央と端が逆向きに動く条件と、5項の区間と収支差を確認できます。表示は無次元です。[証明の対象と検証方法](../research/records/free_result/README.md#追加慣性を外せる条件と水面の反転)に、通常の物質質量だけを使える条件を記載しました。
