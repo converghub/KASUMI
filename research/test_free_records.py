@@ -30,7 +30,7 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "reaction_load",
         "reaction_shock",
     }
-    new_count = 1558
+    new_count = 1675
     graph: ClassVar[dict[str, tuple[str, ...]]] = {
         "free_body": (),
         "free_elastic": (),
@@ -446,6 +446,51 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
         "medium_ann_heatrecord_log": ("medium_ann_ledger",),
         "medium_ann_heatrecord_bands": ("medium_ann_heatrecord_log",),
         "medium_ann_heatrecord": ("medium_ann_heatrecord_bands",),
+        "medium_fb_geo": ("medium_ann_load",),
+        "medium_fb_shell_base": ("medium_ann_load",),
+        "medium_fb_shell": ("medium_fb_shell_base",),
+        "medium_fb_model": ("medium_fb_geo", "medium_fb_shell", "medium_extend"),
+        "medium_fb_rates": ("medium_fb_model",),
+        "medium_fb_energy": ("medium_fb_rates",),
+        "medium_fb_growth": ("medium_fb_energy",),
+        "medium_fb_smooth": ("medium_fb_model",),
+        "medium_fb_trap": ("medium_fb_growth", "medium_fb_smooth"),
+        "medium_fb_global": ("medium_fb_trap",),
+        "medium_fb_drive": ("medium_fb_model",),
+        "medium_fb_core": ("medium_fb_geo",),
+        "medium_fb_relative": ("medium_fb_model", "medium_fb_core"),
+        "medium_fb_sample": ("medium_fb_drive", "medium_fb_relative"),
+        "medium_fb_pulse": ("medium_fb_model",),
+        "medium_fb_response": (
+            "medium_fb_global",
+            "medium_fb_sample",
+            "medium_fb_pulse",
+        ),
+        "medium_fb_integrals": ("medium_fb_global",),
+        "medium_fb_heatcap": (
+            "medium_fb_sample",
+            "medium_fb_global",
+            "medium_fb_integrals",
+        ),
+        "medium_fb_shell_integral": ("medium_fb_shell",),
+        "medium_fb_shell_local": ("medium_fb_shell_integral",),
+        "medium_fb_shell_bound": ("medium_fb_shell_integral",),
+        "medium_fb_axial": ("medium_fb_shell_base", "medium_ann_axial_motion"),
+        "medium_fb_ledger": (
+            "medium_fb_global",
+            "medium_fb_shell_local",
+            "medium_fb_shell_bound",
+            "medium_fb_axial",
+            "medium_fb_core",
+        ),
+        "medium_fb_caps": (
+            "medium_fb_response",
+            "medium_fb_heatcap",
+            "medium_fb_ledger",
+        ),
+        "medium_fb_certificate": ("medium_fb_caps",),
+        "medium_fb_work": ("medium_fb_ledger", "medium_fb_integrals"),
+        "medium_fb_system": ("medium_fb_certificate", "medium_fb_work"),
         "free_result": (
             "free_geometry",
             "free_benchmark",
@@ -476,8 +521,40 @@ class FreeSurfaceRecords(GraphArticle, unittest.TestCase):
             "medium_ann_optimum",
             "medium_ann_record",
             "medium_ann_heatrecord",
+            "medium_fb_system",
         ),
     }
+
+    def test_feedback_groups(self):
+        """Test all cell sets against the pressure budget, independent of RK stages."""
+        run = json.loads((self.records / "feedback.json").read_bytes())
+        caps = json.loads((self.records / "feedback_certificate.json").read_bytes())
+        self.assertEqual((run["cells"], run["steps"], run["end"]), (8, 1024, 2))
+        for case, cap, a in zip(run["cases"], caps, (Q(3, 5), Q(-3, 10)), strict=True):
+            self.assertEqual((case["amplitude"], Q(cap["amplitude"])), (float(a), a))
+            budget = a**2 / (2 * (1 + a))
+            self.assertEqual(Q(cap["budget"]), budget)
+            self.assertEqual(Q(cap["bulkCap"]), (2 + 16 * budget) ** 2 * budget)
+            self.assertEqual(len(case["rows"]), 33)
+            for j, row in enumerate(case["rows"]):
+                self.assertEqual(Q(row["time"]), Q(j, 16))
+                edges = [Q(0), *map(Q, row["Q"])]
+                self.assertEqual(len(edges), 9)
+                self.assertLessEqual((1 + a) * (edges[-1] - 1) ** 2, a**2 * edges[-1])
+                groups = [(Q(0), Q(0))]
+                for i in range(8):
+                    volume = (edges[i + 1] - edges[i]) / 2
+                    self.assertGreater(volume, 0)
+                    groups += [(v + volume, v0 + Q(1, 16)) for v, v0 in groups]
+                self.assertEqual(len(groups), 256)
+                for v, v0 in groups:
+                    self.assertLessEqual((v - v0) ** 2, budget * v)
+                heat = row["heat"]
+                e = Q(row["energy"]) - Q(3, 8) * Q(row["u"]) ** 2 + edges[-1] / 2 - 1
+                spent = sum(Q(heat[k]) for k in ("drag", "liquid", "solid"))
+                self.assertLessEqual(e + spent, budget)
+                self.assertLessEqual(Q(heat["bulk"]), (2 + 16 * budget) ** 2 * e)
+                self.assertEqual(Q(heat["slip"]), Q(3, 16) * row["time"])
 
     def test_ring_record(self):
         """The compiled record constants bind the nine nominal binary64 values."""

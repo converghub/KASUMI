@@ -16,7 +16,7 @@
 #v(3pt)
 Take a volume of gas, water and elastic material. Assign a different velocity to each particle. When will the balances of momentum and energy let those velocities persist, even as the water surface bends?
 
-#lead[Main result.][We characterize straight motion and construct a compressing lake. Sections 64–73 join a cylindrical shock to liquid and a sheared solid, certify five heating rates and locate the best stress probe.]
+#lead[Main result.][Sections 64–73 join a cylindrical shock to liquid and solid. Sections 74–80 prescribe the outer load and prove a unique global response with a finite number of gas cells.]
 
 #image("../records/free_result/section.pdf",width:100%)
 #caption[Figure 1.][The middle section of a three-dimensional cube. Both panels use the same scale. A water surface curves above an expanding sphere S. The interface label P attains the maximum interpolation error in Section 6. The curves follow the proved map. Grid lines mark material coordinates.]
@@ -1558,7 +1558,7 @@ The proof constructs both stress profiles and proves the converse by their endpo
 
 For any $C^1$ input $g$ on $Q>0$, every initial state in this domain admits a positive-length forward interval with a solution. The state is unique on common intervals. The inner pressure fixes the stress offset. An explicit feedback $g=I(Q) 6 b^2 t^2+J(Q,H)$ reproduces the similarity trajectory with matching initial data.
 
-Changing this feedback generally changes the motion. Solving the gas problem inside the new moving surface remains a separate task. This local assertion gives no continuation through $Q=0$.
+Changing this feedback generally changes the motion. Section 74 closes the gas side with a finite model. This local assertion alone gives no continuation through $Q=0$.
 #verified("load_reduction", "load_equivalent", "load_matched", "prescribed_load")
 #tight[
 #ref(13)[J. K. Knowles, #link("https://doi.org/10.1090/QAM/112336")[Large amplitude oscillations of a tube of incompressible elastic material] (1960). The radial reduction of tube motion has a long history.]
@@ -1689,3 +1689,181 @@ For the full Euler Riemann problem of [16], $c_v>1/2$ and a shock in the one-dim
 #ref(15)[E. Chiodaroli and O. Kreml, #link("https://arxiv.org/abs/1704.01747")[Non-uniqueness of admissible weak solutions to the Riemann problem for the isentropic Euler equations]. Their planar examples concern a different class.]
 #ref(16)[C. Klingenberg, O. Kreml, V. Mácha and S. Markfelder, #link("https://arxiv.org/abs/1912.13074")[Shocks Make the Riemann Problem for the Full Euler System in Multiple Space Dimensions Ill-posed], Theorem 1.1. This gas result alone does not prove nonuniqueness for the coupled boundary conditions here.]
 ]
+
+#sc(74, [Pressure feedback])
+Section 68 leaves the pressure on the gas side open. We now give the interior its own dynamics. Only the exterior normal load is prescribed in the radial problem. The gas is spatially discrete, while the annular momentum equations hold at every material label.
+
+#lead[Theorem.][For any finite $N >= 1$, positive initial cell volumes and adiabatic variables, arbitrary finite face velocities and any $C^1$ exterior pressure, a unique forward state trajectory exists for all times. The liquid and solid admit stress profiles along it. Sections 75–77 give the hypotheses and proof.]
+
+== Moving gas volumes
+Number the moving faces $i=1,...,N$ and start at the fixed axis $Q_0=H_0=0$. Write $Q_i=r_i^2$, $dot(Q)_i=2H_i$. Per radian and per unit axial length,
+$ V_i=(Q_i-Q_(i-1))/2, quad D_i=dot(V)_i=H_i-H_(i-1). $
+For an insulated gas with heat capacity ratio two, take $K_i=p_i V_i^2>0$, $U_i=K_i/V_i$. Given bulk coefficients $kappa_i >= 0$, set
+$ p_i=K_i/V_i^2, quad P_i=p_i-kappa_i D_i/V_i, quad dot(K)_i=kappa_i D_i^2. $
+Thus $dot(U)_i=-P_i D_i$. Only the thermodynamic pressure $p_i$ must be positive. For interior faces give each node a mass $m_i>0$ and impose
+$ dot(H)_i=H_i^2/Q_i+Q_i (P_i-P_(i+1))/m_i. $
+The shared face carries the inertia of both annuli and no additional gas mass. The adjacent cell still stores internal energy. Moving this face changes its pressure and hence the load on the next interior node.
+
+#let runs = json("../records/free_result/feedback.json").cases
+#let section-view(z) = block(width:130pt,height:120pt,[
+  #let layer(u,c) = {
+    let r = 43pt * calc.sqrt(u)
+    place(top+left,dx:65pt - r,dy:60pt - r,circle(radius:r,fill:c,stroke:.45pt+white))
+  }
+  #layer(z.Q.last()+.75,grey)
+  #layer(z.Q.last()+.25,teal)
+  #for i in range(8).rev() {layer(z.Q.at(i),if calc.even(i) {rgb("c2e5dc")} else {rgb("89c6bb")})}
+])
+#grid(columns:(1fr,1fr,1fr),align:center,
+  section-view(runs.first().rows.at(16)),section-view(runs.first().rows.first()),section-view(runs.last().rows.at(16)))
+#caption[Figure 10.][The two runs of Section 80 at $t=1$ flank their common initial state. From left to right, increased load, rest and reduced load. The alternating fills distinguish gas cells. The liquid is teal and the solid grey.]
+#verified("adjoint", "wall_balance", "internal_rate", "kinetic_rate")
+#tight[
+#ref(17)[E. J. Caramana et al., #link("https://www.sciencedirect.com/science/article/pii/S0021999198960296")[The construction of compatible hydrodynamics algorithms utilizing conservation of total energy] (1998). The pairing of nodal work with cell energy on a staggered grid has this precedent.]
+]
+
+#sc(75, [Two mechanical regions])
+Let $Q=Q_N$, $H=H_N$. Keep the annular laws of Section 68. Liquid and solid areas $L,A$, densities $rho_l,rho_s$, reference inner radius $b$ and shear modulus $G$ are positive. Drag and viscosity coefficients are nonnegative. In terms of the inertia $I$ and resistance $J$ already derived, the wall law is
+$ I(Q) dot(H) + J(Q,H) = P_N - p_e (t). $
+The gas fixes the inner radial traction at $-P_N$. Stress continuity fixes the solid's inner traction. The outer value is $-p_e (t)$, so changing the exterior drive can change the gas state.
+
+== Material reconstruction
+At area label $y$ the physical radius is $r=sqrt(Q+2y)$. Its velocity and acceleration are $H/r$ and $dot(H)/r-H^2/r^3$. The stress gradient and local energy balances hold throughout each layer with one-sided material values at the join. Put $F(Q)=log((Q+2(L+A))/(Q+2L))$. The integral of kinetic and elastic energy for the radial motion is
+$ E_m = I(Q) H^2/2 + G/4 (Q-b^2)(F(b^2)-F(Q)). $
+The elastic term controls the outer displacement from the reference. For $R=sqrt(Q+2(L+A))$, $R_0=sqrt(b^2+2(L+A))$ it is at least
+$ G A (R-R_0)^2/(2 R_0^2). $
+
+== Independent sleeve drive
+Keep a constant relative axial slip $s$ with friction $beta >= 0$. The solid speed $u=beta s t/(rho_s A)$ starts at zero. The axial shear traction times radius equals $beta s (y-L)/A$. Its value vanishes at the liquid contact, which permits tangential slip. The sleeve moves at $u+s$. The energy reference subtracts the constant axial prestrain energy.
+== Why the wall cannot be an independent actuator
+Integrating the local traction power over the two materials gives
+$ dot(E)_m = H(P_N - p_e) - B_m, $
+where $B_m$ is defined on the next page. The inner face contributes $H P_N$ exactly once. Prescribing that pressure separately would replace one of the gas equations. If the last node were given an additional mass, its kinetic power would also have to enter the wall equation.
+#verified("stresses", "shell_local", "shell_integrals", "shell_radius_bound")
+#verified("sleeve_laws", "sleeve_power")
+
+#sc(76, [Where the heat goes])
+The following powers are nonnegative. The last four use the laws of the annulus. The first measures a prescribed constitutive mechanism in the finite gas model. It differs from the entropy jump in Section 69.
+#table(columns:(1fr,2fr),inset:4pt,
+  [*Mechanism*],[*Power*],
+  [Gas bulk viscosity],[$B_g=sum_i kappa_i D_i^2/V_i$],
+  [Liquid drag],[$B_d=alpha H^2 log((Q+2 L)/Q)/2$],
+  [Liquid viscosity],[$B_l=2 mu H^2(1/Q-1/(Q+2 L))$],
+  [Solid viscosity],[$B_s=2 eta H^2(1/(Q+2 L)-1/(Q+2(L+A)))$],
+  [Sleeve slip],[$B_f=beta s^2$],
+)
+Set $U=sum_i U_i$, $C=-sum_i p_i D_i$ and $B_m=B_d+B_l+B_s$. The reversible transfer $C$ may change sign. The radial total and mechanical energies are
+$ E=U+sum_(i<N) m_i H_i^2/(2Q_i)+ E_m, $
+$ M=E-U+rho_s A u^2/2. $
+Interior kinetic powers are $H_i (P_i-P_(i+1))$. Their sum plus $H P_N$ equals $sum_i D_i P_i$. The latter cancels the gas internal power. Differentiating the shell energy and using the wall equation gives
+$ dot(E)=-p_e H-B_m, quad dot(U)=C+B_g. $
+#lead[Integrated balance.][With $W=-p_e H+beta s(u+s)$, every forward time obeys
+$ M(t)-M(0)+ integral_0^t (C+B_g+B_m+B_f) dif tau = integral_0^t W dif tau. $]
+Gas viscous heat stays in $U$. Deducting it again from the total energy would count it twice. The other losses are recorded without resolving heat conduction or solid temperature.
+== Interpretation of the five channels
+Radial drag is relative to a stationary medium, so it can produce heat even with no applied axial motion. The sleeve term, in contrast, can remain positive when all radial velocities vanish. The gas term vanishes for $kappa_i=0$ in every cell, even when cell volumes change. These are predictions with known coefficients. The single balance does not reconstruct five unknown inputs from an observed total.
+#verified("match_power", "energy_rate", "gas_identity", "work_identity")
+
+#sc(77, [Preventing collapse])
+Adjoin a clock to the vectors $Q_i,H_i,K_i$. The vector field is locally Lipschitz on the open region $V_i,K_i>0$. The obstruction to continuing a solution would be escape from every compact subset.
+
+== A bound for signed exterior pressure
+Let $Y=E+(Q+2L)/2$, $c=1+1/(rho_l L)$. The inertia satisfies $I(Q)>=rho_l L/(Q+2L)$. Young's inequality gives
+$ abs(H) <= I(Q) H^2/2 + 1/(2 I(Q)) <= c Y. $
+By Section 76, $dot(Y)=(1-p_e)H-B_m$. On $[0,T]$ take $d>=max abs(1-p_e)$. An exponential integrating factor yields
+$ Y(t) <= Y(0) exp(c d T) =: B. $
+Thus $Q_i<=2B$, $V_i<= B$ and $K_i/V_i<=B$. Since $K_i$ cannot decrease,
+$ V_i >= K_i (0)/B >0, quad K_i (0) <= K_i <= B^2. $
+The kinetic terms bound $abs(H_i)$ by $2 B/sqrt(m_i)$ at interior nodes, and $abs(H)<=c B$ at the wall. Along with the clock interval these bounds define a compact set inside the admissible region. The vector field is bounded there, so every finite limit from the left at a proposed terminal time exists and stays admissible. Uniqueness joins the solutions into one forward path.
+
+== Resolution and the gas core
+If $K_i (0)>=c_0 w_i^2$ for nonnegative $c_0$, any cell set $A'$ satisfies
+$ c_0 (sum_(i in A') w_i)^2 <= (sum_(i in A') U_i) (sum_(i in A') V_i). $
+This protects a group of fixed total weight under a common energy bound. The individual floors can deteriorate with refinement. No gas continuum limit follows.
+== Why the finite cell argument works
+For the standard data, $K_i (0)=1/(4N^2)$. The barrier above for a single cell therefore scales as $1/N^2$ at fixed $B$, whereas the initial volume scales as $1/N$. For the entire gas take $w_i=1/(2N)$ and $c_0=1$. Then $U Q >= 1/2$, independent of the number of cells. A lower bound for the whole gas can coexist with very small individual volumes.
+#verified("growth", "trapped", "group_floor", "existence", "pressure_feedback")
+
+#sc(78, [A pulse of either sign])
+Take $b=1$, zero radial velocity, $V_i (0)=v=1/(2N)$ and $K_i (0)=v^2$. Use the material constants of Section 73, $m_i=v$ on interior nodes, and $kappa_i=3/200$. Apply $p_e=1+a f$ with $a> -1$ and
+$ f(t)=sin^2(pi t) quad (0<=t<=1), quad f(t)=0 quad "otherwise". $
+The two ends have zero slope. The following comparison only uses a single monotone rise of $f$ from zero to one and a monotone return within $[0,1]$. The verified experiment instantiates it with this particular pulse.
+
+== A bound independent of duration and cell count
+Define the excess $e=E+Q/2-1$, the accumulated radial loss $J_m=integral_0^t B_m dif tau$ and $e_* = e+J_m$. All three are nonnegative. Indeed
+$ U_i + V_i - 2v >= (V_i-v)^2/V_i. $
+Summation and Cauchy–Schwarz give $(Q-1)^2<=2e Q$. By the radial energy identity, $W=2e_*+f a Q$ satisfies $dot(W)=dot(f) a Q$.
+
+#proof[Set $Z=a Q$. During the rise, let $M$ be the largest $Z$. Then $W<=f M$. At an instant realizing $M$ this forces $e_*=0$ and $Q=1$, so $M=a$. Let $m$ be the smallest $Z$ over the whole observation window, which includes the peak. On the descent $W<=a-(1-f)m$. Together the two inequalities give $2e_*<=a-m$. At a minimizing instant this implies $(Q-1)^2<=Q(a-a Q)$. Factoring yields $m>=a/(1+a)$ for either sign of $a$.]
+#lead[Conclusion.][Writing $k=1+a$ and $B=a^2/(2k)$,
+$ e+J_m <= B, quad min(k,1/k)<=Q<=max(k,1/k). $
+The wall estimate follows by factoring $(Q-k)(Q-1/k)<=0$.]
+== The two experiments
+#table(columns:(1.2fr,1fr,1fr,1fr),inset:4pt,align:(left,right,right,right),
+  [*Input amplitude*],[$B$],[$min(k,1/k)$],[$max(k,1/k)$],
+  [$3/5$],[$9/80$],[$5/8$],[$8/5$],
+  [$-3/10$],[$9/140$],[$7/10$],[$10/7$],
+)
+These intervals bound squared radii. They cover the ringing after the load has returned to baseline. If $a=0$, the same argument gives $Q=1$ and zero excess at every time.
+#verified("displacement_bound", "pulse_bound", "response", "roots", "caps")
+
+#sc(79, [Reference-free limits])
+For any subset of cells with total volume $V$ and initial volume $V_0$, the same inequality gives $(V-V_0)^2<= B V$. It applies to noncontiguous sets too. It does not require a numerical approximation.
+
+== Accumulated heat
+Write $J_g=integral_0^t B_g dif tau$. Each nonnegative contribution $g_i=U_i+V_i-2v$ satisfies $sum_i g_i<=e$. Take $F=B+2v$. Then
+$ v^2/F <= V_i <= F, quad K_i-v^2<= V_i g_i. $
+Because $dot(K)_i>=0$, summing and integrating gives
+$ J_g <= F/v^2 sum_i (K_i (t)-v^2) <= (F/v)^2 e(t). $
+Each radial loss is bounded by $J_m<= B-e(t)$, while slip produces exactly $3 t/16$. The bound for $J_g$ deteriorates with $N$. In particular it does not establish convergence to a continuum shock heating rate.
+
+== What a candidate value certifies
+If an observable lies in $[l,u]$, the absolute error of any reading $y$ is at most $max(y-l,u-y)$. The proof applies to the radius and the five accumulated heats simultaneously. It can reject a reading outside the admissible interval, but an enclosure can be far wider than the discrete trajectory's time integration error.
+
+#lead[Example.][With eight cells and $a=3/5$, $B=9/80$ and $J_g<=3249/2000$. The final computed bulk heat is about $0.002898$. This bound alone cannot certify its significant digits.]
+== Reading the bounds
+For $a=3/5$ the exact radius lies between $sqrt(5/8)$ and $sqrt(8/5)$. At the stored time $t=2$ the reading is about $1.07865$. The lower endpoint is farther away, so its distance determines the outer bound. In contrast the slip reading $0.375$ is exact because the drive fixes that heat independently of the radial evolution.
+#verified("entropy_gain_cap", "bulk_cap", "accumulated_bounds")
+#verified("reading_error", "pulse_experiment")
+#tight[
+#ref(18)[D. Breit and S. Schwarzacher, #link("https://arxiv.org/abs/2101.00824")[Navier–Stokes–Fourier fluids interacting with elastic shells]. They study a continuum weak solution up to possible geometric or elastic breakdown. Our forward uniqueness concerns the reduced finite state.]
+]
+
+#sc(80, [When the load returns to baseline])
+In both runs the exterior pressure returns to one at $t=1$. The gas at the centre is still responding to earlier motion. The interface then reverses direction.
+#block(height:134pt,width:100%,[
+  #for (j,case) in runs.enumerate() {
+    let x = 25 + 223*j
+    let pt(i,p) = ((x+5.8*i)*1pt,(108 - 40*p)*1pt)
+    for k in (0.5,1,1.5,2) {
+      place(top+left,dx:(x - 17)*1pt,dy:(104 - 40*k)*1pt,mini(str(k)))
+      place(top+left,dx:x*1pt,dy:(108 - 40*k)*1pt,line(length:185.6pt,stroke:0.4pt+rule))
+    }
+    for i in (0,8,16,24,32) {
+      place(top+left,dx:(x+5.8*i - 4)*1pt,dy:95pt,mini(str(i/16)))
+    }
+    for (c,fn) in ((grey,r=>r.external),(teal,r=>r.P.last()),(rust,r=>r.p.first())) {
+      for i in range(32) {
+        place(top+left,line(start:pt(i,fn(case.rows.at(i))),end:pt(i+1,fn(case.rows.at(i+1))),stroke:1.6pt+c))
+      }
+    }
+    place(top+left,dx:(x+58)*1pt,dy:111pt,mini(if j==0 {"Increase by 60%"} else {"Decrease by 30%"}))
+  }
+])
+#caption[Figure 11.][Pressure versus time. Grey gives the exterior input, teal the effective wall pressure and rust the centre cell pressure. Lines join the 33 stored samples.]
+#table(columns:(1fr,1fr,1fr,1fr,1fr),inset:4pt,align:(left,right,right,right,right),
+  [*Pulse*],[$r_N (1)$],[$p_1(1)$],[$r_N (2)$],[*Error cap*],
+  [$+60%$],[0.894469],[2.082649],[1.078647],[0.288078],
+  [$-30%$],[1.059237],[0.783578],[0.989602],[0.205627],
+)
+The last column bounds the error of the stored final radius. Python interprets binary64 readings as rational numbers, encloses square roots by integer arithmetic and rounds limits outwards. Lean checks the general formulas. Parsing, integration code and rendering are outside the kernel.
+
+#table(columns:(1fr,1fr,1fr,1fr,1fr,1fr),inset:3pt,align:(left,right,right,right,right,right),
+  [*At $t=2$*],[$J_g$],[Drag],[Liquid],[Solid],[Slip],
+  [$+60%$],[0.002898],[0.001681],[0.000782],[0.001752],[0.375],
+  [$-30%$],[0.000823],[0.000352],[0.000151],[0.000352],[0.375],
+)
+== Numerical checks
+On eight cells, the largest absolute difference between 1024-step RK4 and a separate DOP853 implementation was about $2.37 times 10^(-9)$ across the sampled state vectors, works, compression and heats. The maximum absolute energy-balance residual was below $5.71 times 10^(-12)$. Neither quantity proves the trajectory error.
+
+With 90 cells the same time step gave a residual of $0.271$ despite positive volumes. The solver now rejects this run. At 2048 and 4096 steps the squared wall radius at $t=1/2$ agrees to ten decimal places at $0.9464945886$. Such time refinement still leaves the error of the gas model unresolved.
